@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
-from playwright.sync_api import Browser, BrowserContext, Page, expect
+from playwright.sync_api import Browser, BrowserContext, Locator, Page, expect
 
 from tests.support.accounts import Account, body, login
 from tests.support.approvals import approve, asked, interrupts, resumed
@@ -78,7 +78,7 @@ def _call(tool: str, device_id: str) -> str:
     return f"tool:{tool} {json.dumps({'device': device_id})}"
 
 
-def _approval(page: Page) -> Any:
+def _approval(page: Page) -> Locator:
     approval = page.get_by_role("region", name="Approval needed")
     expect(approval).to_be_visible(timeout=30_000)
     return approval
