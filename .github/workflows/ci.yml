@@ -251,6 +251,10 @@ jobs:
           mkdir -p build/device
           docker cp "$container:/out/." build/device
           docker rm "$container"
+      # The repository image, which signs releases and writes the repositories at sibillo.org (DEV-013, ADR-0149).
+      - name: Build the repository image
+        if: matrix.part == 'device'
+        run: docker build --quiet --file deploy/images/repository/Dockerfile --tag sibillo-test/repository:ci .
       - name: Pull the images the device service is installed on
         if: matrix.part == 'device'
         run: |
@@ -288,6 +292,7 @@ jobs:
           TEST_NETGUARD_IMAGE: sibillo-test/netguard:ci
           TEST_DEPLOYMENT_IMAGES: built
           SIBILLO_TEST_DEVICE_DIR: ${{ matrix.part == 'device' && 'build/device' || '' }}
+          SIBILLO_TEST_REPOSITORY_IMAGE: ${{ matrix.part == 'device' && 'sibillo-test/repository:ci' || '' }}
         # TEST_PATHS is word-split on purpose: it lists paths and options. Listed
         # test files a branch does not have yet are left out, so that a rules
         # change can name the files of a milestone before the milestone merges.

@@ -8,7 +8,10 @@ Fails when:
   unless it names a stage of the same file or a build context of the compose
   file;
 - an `image:` of deploy/compose.yaml names an image without a digest, unless
-  the same block builds it;
+  the same block builds it or it is one of the project's own,
+  `ghcr.io/sibillo-ai/<image>:${SIBILLO_VERSION:-<channel>}`, verified by its
+  signature (ADR-0149);
+- an `image:` of deploy/compose.build.yaml is not built in the same block;
 - the web app's `packageManager` carries no hash;
 - Dependabot does not watch the actions, uv, npm and Docker.
 
@@ -24,6 +27,8 @@ import sys
 from pathlib import Path
 
 DIGEST = re.compile(r"@sha256:[0-9a-f]{64}$")
+# The project's own images, named by the channel that SIBILLO_VERSION may pin (OPS-012, ADR-0149).
+PROJECT_IMAGE = re.compile(r"^ghcr\.io/sibillo-ai/[a-z]+:\$\{SIBILLO_VERSION:-[a-z0-9.]+\}$")
 FROM = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?", re.IGNORECASE)
 IMAGE = re.compile(r"^(\s*)image:\s*['\"]?([^'\"\s#]+)")
 CONTEXT = re.compile(r"^\s+([\w.-]+):\s*(?:service:|docker-image://|\S)")
@@ -65,12 +70,13 @@ def dockerfile_problems(path: Path, where: str, contexts: set[str]) -> list[str]
     return found
 
 
-def compose_problems(compose: list[str], where: str) -> list[str]:
-    """An `image:` is pinned, or built in its own block: the lines around it at its indentation or deeper."""
+def compose_problems(compose: list[str], where: str, *, project_images: bool = True) -> list[str]:
+    """An `image:` is pinned, or built in its own block: the lines around it at its indentation or deeper. In
+    compose.yaml, the project's own images by channel pass too."""
     found: list[str] = []
     for index, line in enumerate(compose):
         match = IMAGE.match(line)
-        if not match or DIGEST.search(match.group(2)):
+        if not match or DIGEST.search(match.group(2)) or (project_images and PROJECT_IMAGE.match(match.group(2))):
             continue
         indent = len(match.group(1))
         start = index
@@ -93,10 +99,13 @@ def check(root: Path) -> list[str]:
     found: list[str] = []
     compose_path = root / "deploy" / "compose.yaml"
     compose = compose_path.read_text(encoding="utf-8").splitlines() if compose_path.exists() else []
-    contexts = build_contexts(compose)
+    building_path = root / "deploy" / "compose.build.yaml"
+    building = building_path.read_text(encoding="utf-8").splitlines() if building_path.exists() else []
+    contexts = build_contexts(compose) | build_contexts(building)
     for path in sorted((root / "deploy" / "images").glob("*/Dockerfile")):
         found += dockerfile_problems(path, path.relative_to(root).as_posix(), contexts)
     found += compose_problems(compose, "deploy/compose.yaml")
+    found += compose_problems(building, "deploy/compose.build.yaml", project_images=False)
     package = root / "src" / "web" / "package.json"
     if package.exists():
         manager = json.loads(package.read_text(encoding="utf-8")).get("packageManager", "")

@@ -24,6 +24,7 @@ updates:
       - /deploy/images/device
       - /deploy/images/engine
       - /deploy/images/netguard
+      - /deploy/images/repository
       - /deploy/images/sandbox
       - /deploy/images/sandboxd
       - /deploy/images/server

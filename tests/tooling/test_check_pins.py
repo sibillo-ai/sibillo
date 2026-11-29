@@ -38,6 +38,38 @@ services:
       additional_contexts:
         sandbox-image: service:sandbox
 """
+# The project's own images, pulled by channel, and built by a checkout with the second Compose file (ADR-0149).
+PULLING = f"""name: sibillo
+x-server: &server
+  image: ghcr.io/sibillo-ai/server:${{SIBILLO_VERSION:-alpha}}
+
+services:
+  api:
+    <<: *server
+  postgres:
+    image: postgres:17.6@{DIGEST}
+  engine:
+    image: ghcr.io/sibillo-ai/engine:${{SIBILLO_VERSION:-alpha}}
+"""
+BUILDING = """services:
+  api:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+  engine:
+    image: sibillo/engine:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/engine/Dockerfile
+      additional_contexts:
+        sandbox-image: service:sandbox
+  sandbox:
+    image: sibillo/sandbox:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/sandbox/Dockerfile
+"""
 PACKAGE = {"name": "web", "packageManager": "pnpm@12.14.0+sha512." + "b" * 128}
 DEPENDABOT = """version: 2
 updates:
@@ -54,7 +86,7 @@ updates:
 """
 
 
-@mark.spec("REPO-012")
+@mark.spec("REPO-012", "OPS-012")
 class CheckPinsTest(unittest.TestCase):
     def problems(
         self,
@@ -62,12 +94,15 @@ class CheckPinsTest(unittest.TestCase):
         compose: str = COMPOSE,
         package: dict[str, str] | None = None,
         dependabot: str = DEPENDABOT,
+        building: str | None = None,
     ) -> list[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "deploy" / "images" / "server").mkdir(parents=True)
             (root / "deploy" / "images" / "server" / "Dockerfile").write_text(dockerfile)
             (root / "deploy" / "compose.yaml").write_text(compose)
+            if building is not None:
+                (root / "deploy" / "compose.build.yaml").write_text(building)
             (root / "src" / "web").mkdir(parents=True)
             (root / "src" / "web" / "package.json").write_text(json.dumps(PACKAGE if package is None else package))
             (root / ".github").mkdir()
@@ -81,8 +116,9 @@ class CheckPinsTest(unittest.TestCase):
         compose: str = COMPOSE,
         package: dict[str, str] | None = None,
         dependabot: str = DEPENDABOT,
+        building: str | None = None,
     ) -> None:
-        found = self.problems(dockerfile, compose, package, dependabot)
+        found = self.problems(dockerfile, compose, package, dependabot, building)
         self.assertTrue(any(fragment in problem for problem in found), found)
 
     def test_pinned_files_pass(self) -> None:
@@ -103,6 +139,25 @@ class CheckPinsTest(unittest.TestCase):
 
     def test_built_images_need_no_digest(self) -> None:
         self.assertEqual(self.problems(compose=COMPOSE), [])
+
+    def test_the_projects_images_by_channel_and_a_build_file_pass(self) -> None:
+        self.assertEqual(self.problems(compose=PULLING, building=BUILDING), [])
+
+    def test_a_project_image_by_a_fixed_tag_is_refused(self) -> None:
+        self.assertProblem(
+            "ghcr.io/sibillo-ai/engine:0.1.0",
+            compose=PULLING.replace("engine:${SIBILLO_VERSION:-alpha}", "engine:0.1.0"),
+            building=BUILDING,
+        )
+
+    def test_an_image_of_another_owner_by_tag_is_refused(self) -> None:
+        self.assertProblem("ghcr.io/someone/engine", compose=PULLING.replace("sibillo-ai/engine", "someone/engine"))
+
+    def test_an_image_the_build_file_does_not_build_is_refused(self) -> None:
+        without = BUILDING.replace(
+            "    build:\n      context: ..\n      dockerfile: deploy/images/sandbox/Dockerfile\n", ""
+        )
+        self.assertProblem("sibillo/sandbox", compose=PULLING, building=without)
 
     def test_the_package_manager_carries_its_hash(self) -> None:
         self.assertProblem("packageManager", package={"name": "web", "packageManager": "pnpm@12.14.0"})
