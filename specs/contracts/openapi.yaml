@@ -58,6 +58,7 @@ tags:
   - name: runs
   - name: tasks
   - name: speech
+  - name: devices
   - name: health
 
 paths:
@@ -769,6 +770,83 @@ paths:
       x-requirements: [AUTH-004]
       responses:
         "204": { description: Session revoked. }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /me/devices:
+    get:
+      tags: [devices]
+      operationId: listMyDevices
+      summary: The user's connected devices, with their status.
+      description: |
+        Each device session of the web app is a connected device (DEV-008,
+        ADR-0147), listed while it is valid, most recently seen first. The
+        device protocol is described in `device-protocol.md`, not here: a
+        device connects with a WebSocket to `/v1/devices/connect`.
+      x-requirements: [DEV-006, DEV-008, UX-046, TEN-006]
+      responses:
+        "200":
+          description: The user's devices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Device" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+
+  /me/devices/{device_id}:
+    parameters:
+      - $ref: "#/components/parameters/DeviceId"
+    patch:
+      tags: [devices]
+      operationId: renameMyDevice
+      summary: Change the name of one of the user's devices.
+      description: |
+        Announces `device_changed` on the user's stream of changes (ADR-0147).
+      x-requirements: [DEV-008, UX-046, TEN-006]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeviceName" }
+      responses:
+        "200":
+          description: The renamed device.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Device" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+
+  /me/devices/{device_id}/connections:
+    parameters:
+      - $ref: "#/components/parameters/DeviceId"
+    get:
+      tags: [devices]
+      operationId: listMyDeviceConnections
+      summary: The device connections of one of the user's devices, of the last 30 days.
+      x-requirements: [DEV-002, UX-046, TEN-006]
+      responses:
+        "200":
+          description: Its connections, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/DeviceConnection" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -3129,6 +3207,12 @@ components:
         and paths through a link are refused with `request.validation_failed`
         (SBX-014, T-34).
       schema: { type: string, maxLength: 4096 }
+    DeviceId:
+      name: device_id
+      in: path
+      required: true
+      description: A connected device; for the web app, the ID of its device session (ADR-0147).
+      schema: { $ref: "#/components/schemas/Id" }
     SessionId:
       name: session_id
       in: path
@@ -3459,6 +3543,7 @@ components:
         - auth.passkeys_unavailable
         - auth.passkey_rejected
         - auth.password_change_required
+        - device.origin_refused
         - permission.denied
         - resource.not_found
         - resource.conflict
@@ -3665,6 +3750,65 @@ components:
           allOf:
             - $ref: "#/components/schemas/Timestamp"
         current: { type: boolean, description: "True for the session making the request." }
+
+    Device:
+      type: object
+      description: A connected device of the user (DEV-006, DEV-008, ADR-0147).
+      required: [id, name, kind, online, last_seen_at, status, current]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        name: { type: string }
+        kind: { type: string, enum: [sibillo-web] }
+        online: { type: boolean, description: "Whether it has a device connection open (DEV-002)." }
+        last_seen_at:
+          description: The latest refresh of its connections; null if it never connected.
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+        status:
+          description: |
+            Its latest device status, as the device protocol contract
+            describes it, with the time it was reported in `reported_at`;
+            null if it never reported one. Untrusted: shown, never followed.
+          type: [object, "null"]
+          additionalProperties: true
+        current: { type: boolean, description: "True for the device session making the request." }
+
+    DeviceName:
+      type: object
+      required: [name]
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60 }
+
+    DeviceConnection:
+      type: object
+      required: [id, opened_at, seen_at, closed_at]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        opened_at: { $ref: "#/components/schemas/Timestamp" }
+        seen_at: { $ref: "#/components/schemas/Timestamp" }
+        closed_at:
+          description: Null while open; for one that counts as closed after two minutes without a status, its `seen_at` (DEV-002).
+          oneOf:
+            - $ref: "#/components/schemas/Timestamp"
+            - type: "null"
+
+    DeviceCallRequest:
+      type: object
+      description: |
+        A device call that waits for its device (DEV-005, ADR-0147), built by
+        the server from the stored call.
+      required: [device_id, device_name, device_online, tool, arguments]
+      properties:
+        device_id: { $ref: "#/components/schemas/Id" }
+        device_name: { type: string }
+        device_online: { type: boolean }
+        tool: { type: string, enum: [current_location, take_photo, pick_file] }
+        arguments:
+          type: object
+          additionalProperties: true
+          description: The call's arguments as approved, without `device`.
 
     NotificationSettings:
       type: object
@@ -5033,12 +5177,16 @@ components:
         `reason` `approval`, the ID `apr-internet-` followed by the run's
         ID, no `toolCallId`, and `metadata.internet_access` in place of
         `metadata.approval`: one for all the calls of the run that wait for
-        it (AGT-034, ADR-0113).
+        it (AGT-034, ADR-0113). A device call that waits for its device has
+        `reason` `device_call`, the ID `dev-` followed by its `toolCallId`, and
+        `metadata.device_call`; the device's result answers it, or the user
+        gives up on it with a resume whose answer is `cancelled` (DEV-005,
+        ADR-0147).
       required: [id, reason]
       additionalProperties: true
       properties:
         id: { type: string }
-        reason: { type: string, enum: [ask_user, approval] }
+        reason: { type: string, enum: [ask_user, approval, device_call] }
         toolCallId: { type: string }
         expiresAt:
           description: For an approval request, when it is denied unless answered (AGT-007).
@@ -5052,6 +5200,7 @@ components:
               items: { $ref: "#/components/schemas/Question" }
             approval: { $ref: "#/components/schemas/ApprovalRequest" }
             internet_access: { $ref: "#/components/schemas/InternetAccessRequest" }
+            device_call: { $ref: "#/components/schemas/DeviceCallRequest" }
 
     InternetAccessRequest:
       type: object
@@ -5628,7 +5777,12 @@ components:
                   one per question, each `{"header", "selected": [labels]}`
                   or `{"header", "custom_answer"}` with the user's own words,
                   at most 2000 characters; `cancelled` declines the question
-                  (AGT-015, ADR-0083).
+                  (AGT-015, ADR-0083). A device call (`device_call`) can only
+                  be `cancelled`, to give up on it (DEV-005, ADR-0147); its
+                  result comes from the device, and the run that the device's
+                  result would start carries the answers the user gave to the
+                  run's other interrupts, if any, as soon as they are all
+                  answered.
         voice:
           type: string
           enum: [dictated, hands_free]
@@ -6004,13 +6158,18 @@ components:
       description: |
         What changed for the user, with identifiers only (API-008, ADR-0108):
         a conversation created or given its automatic title (CNV-006,
-        ADR-0146), a run started or finished, or a task fired.
+        ADR-0146), a run started or finished, a task fired, a connected
+        device that connected, disconnected, was renamed, reported a status
+        or was revoked (`device_changed`, with `device_id`), or a device call
+        that waits (`device_call`, with `conversation_id`, `run_id` and
+        `device_id`) (ADR-0147).
       required: [type]
       properties:
-        type: { type: string, enum: [conversation_created, conversation_titled, run_started, run_finished, task_fired] }
+        type: { type: string, enum: [conversation_created, conversation_titled, run_started, run_finished, task_fired, device_changed, device_call] }
         conversation_id: { $ref: "#/components/schemas/Id" }
         run_id: { $ref: "#/components/schemas/Id" }
         task_id: { $ref: "#/components/schemas/Id" }
+        device_id: { $ref: "#/components/schemas/Id" }
 
     TaskConversationPage:
       type: object

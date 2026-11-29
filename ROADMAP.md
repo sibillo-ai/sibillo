@@ -123,6 +123,13 @@ time (MOD-004, MOD-021, UX-045, ADR-0144, ADR-0145). Budgets moved here
 from phase 4: a household that pays a provider needed them before the
 devices, and accounts could not be managed without a terminal.
 
+**Then:** the web app as the first connected device, on the protocol the
+device service will use: it connects while in the foreground, reports its
+status, and offers its location, a photo and a picked file over MCP, each
+call approved in the conversation and waiting for the device when it is
+closed (DEV-002, DEV-004 to DEV-006, DEV-008, DEV-011, UX-046, ADR-0147).
+It comes before the device service to try the whole path on a small scale.
+
 **Goal:** the assistant helps with the household's own machines: diagnosing a
 server, installing updates, checking logs and firewall rules, editing files,
 from any device where the user is signed in.

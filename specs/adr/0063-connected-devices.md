@@ -21,10 +21,14 @@ Inference stays on the instance; only the tools need to run on the device.
    ports, and keeps the connection open (DEV-002). Pairing ties it to exactly
    one user: the service shows a code, the signed-in user confirms it, and the
    device receives a credential of its own, revocable at any time (DEV-001).
+   Amended by ADR-0147: the device protocol is MCP over a WebSocket, and a
+   signed-in web app is a device without pairing.
 2. **A device is a set of tools, not a workspace.** Devices offer different
    tools (a server a shell, a phone its location), and one run may use the
    sandbox and several devices at once, so each device's tools are offered
-   under its name next to the sandbox's (DEV-004). The workspace abstraction
+   under its name next to the sandbox's (DEV-004). Amended by ADR-0147: the
+   tools are offered once per kind of device, with an argument naming the
+   device. The workspace abstraction
    of ADR-0035, one place where commands run per run, stays for the sandbox.
 3. **MCP over the device's connection.** The instance is an MCP client of each
    connected device, over the connection the device opened: the device lists
@@ -40,7 +44,8 @@ Inference stays on the instance; only the tools need to run on the device.
    to an offline device waits until it reconnects, and the conversation is
    marked as waiting (DEV-005). Amended by ADR-0106: in the runs of a task,
    a fixed grant approves one exact call in advance, and other calls are
-   denied without waiting.
+   denied without waiting. Amended by ADR-0147: an approved call ends the
+   run with an interrupt, which the device's result answers.
 6. **Status.** About once a minute a device reports a short status, of which
    only the latest is kept, visible to its owner (DEV-006).
 7. **Least privilege.** The service runs as a dedicated unprivileged user

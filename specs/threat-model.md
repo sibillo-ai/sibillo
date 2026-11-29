@@ -126,7 +126,10 @@ beyond keeping them configurable and updatable.
 | T-27 | A tenant admin who is not the instance admin configures a connection that leads the control plane to the household's network or the host, through a private address, DNS rebinding or a redirect | X2 | MOD-009 |
 | T-28 | Injected instructions, such as a crafted log line, make the agent run commands or change files on a user's connected device | X1 | AGT-003, AGT-018, DEV-007 |
 | T-29 | A remote MCP server, malicious or compromised, injects instructions through its tool descriptions or results, or changes its tools after they were reviewed | X1, X5 | AGT-003, AGT-018, AGT-019, AGT-028 |
-| T-30 | A stolen device credential lets an attacker pose as the device, receive its tool calls and return forged results | X4 | DEV-001, DEV-002 |
+| T-30 | A stolen device credential, or a stolen device session of the web app, lets an attacker pose as the device, receive its tool calls and return forged results | X4 | AUTH-004, DEV-001, DEV-002, DEV-005, DEV-011 |
+| T-52 | A page of another site opens the device connection with the user's session cookie, poses as one of their devices, receives their device calls, with their arguments, and answers them | X1, X4 | DEV-011, AUTH-005 |
+| T-53 | A device lists tools of its own, or descriptions and schemas that carry instructions, so that the model calls them or follows them | X1, X4 | AGT-003, DEV-004 |
+| T-54 | Injected instructions make the assistant ask for the user's location, a photo or a file of their phone, so that what it holds can be sent out | X1 | AGT-003, AGT-004, AGT-018, MOD-003, UX-046 |
 | T-31 | A tenant admin uses connection tests to probe the household's network, or to read what internal services answer, through the details of failed steps | X2 | MOD-009, MOD-013 |
 | T-32 | A dependency or an asset of the web app contacts a third party at run time, telling it who uses the instance and when, or making the instance depend on it | X5 | OBS-001, OBS-006 |
 | T-33 | Injected instructions plant files or programs in a sandbox that steer or attack later runs, and are carried into backups | X1 | SBX-001, SBX-018, SBX-019, OPS-006, AGT-003, AGT-022 |

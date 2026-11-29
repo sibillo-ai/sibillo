@@ -258,10 +258,51 @@ Every foreign key that references `users` deletes on cascade, so that
 | `last_used_at` | timestamptz | not null |
 | `expires_at` | timestamptz | not null; 90 days after the last use (ADR-0049) |
 | `revoked_at` | timestamptz | null while valid |
+| `device_status` | jsonb | the latest device status the web app reported over its device connection (DEV-006, ADR-0147); null until it first connects |
+| `status_at` | timestamptz | when `device_status` was reported |
 
 Policies: all operations where `tenant_id = app_tenant_id()` and
 `user_id = app_user_id()`. `INSERT` at login happens after the context is set
-from the verified credentials.
+from the verified credentials. A device session of the web app is a
+connected device (DEV-008): `device_name` is its name, which its user may
+change.
+
+### `device_connections` (private)
+
+The device connections of a user's connected devices (DEV-002, ADR-0147).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `tenant_id`, `user_id` | uuid | as in `device_sessions` |
+| `session_id` | uuid | not null; the device; (`tenant_id`, `user_id`, `session_id`) references `device_sessions` on delete cascade; indexed |
+| `opened_at` | timestamptz | not null; when the connection was authenticated |
+| `seen_at` | timestamptz | not null; refreshed with every device status, and at least every minute while the connection is open |
+| `closed_at` | timestamptz | null while open; a connection whose `seen_at` is more than two minutes old counts as closed at `seen_at` |
+
+A device is online while it has a connection that is open and does not count
+as closed; it was last seen at the latest `seen_at` of its connections. When
+a device connects, the API deletes the connections of its user closed more
+than 30 days earlier.
+
+### `device_calls` (private)
+
+The device calls of a user's runs (DEV-005, ADR-0147).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `tenant_id`, `owner_id` | uuid | as in `runs` |
+| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade |
+| `run_id` | uuid | not null; the run the call interrupted; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade |
+| `tool_call_id` | text | not null; unique with `run_id`; the interrupt's ID is `dev-` followed by it |
+| `session_id` | uuid | not null; the device the call names; (`tenant_id`, `owner_id`, `session_id`) references `device_sessions` (`tenant_id`, `user_id`, `id`) on delete cascade; indexed with `status` |
+| `tool` | text | not null; a tool of the device's kind, as Sibillo defines it (DEV-004) |
+| `arguments` | jsonb | not null; the call's arguments, as approved |
+| `status` | text | `pending`, `answered` or `given_up` |
+| `sent_connection_id` | uuid | the connection the call was last sent on; (`tenant_id`, `owner_id`, `sent_connection_id`) references `device_connections` (`tenant_id`, `user_id`, `id`) on delete set null (`sent_connection_id`); a call is sent at most once per connection |
+| `result` | jsonb | what the model receives, built by the server from the device's checked and bounded result; null until answered |
+| `created_at`, `answered_at` | timestamptz | `created_at` not null |
 
 ### `notification_subscriptions` (private)
 
@@ -959,14 +1000,17 @@ The API and the worker announce the changes of API-008 with
 `pg_notify('sibillo_changes', payload)` in the transaction that makes them,
 where the payload is a JSON object `{tenant_id, user_id, event}` and `event`
 is a `ChangeEvent` of the API contract (ADR-0108): when a conversation is
-created, a run starts or reaches a final status, or a task fires. Each API
+created, a run starts or reaches a final status, a task fires, a connected
+device connects, disconnects, is renamed, reports a status or is revoked,
+or a device call is pending (ADR-0147). Each API
 process listens on the channel with one connection of `sibillo_app`, outside
 any request context, and forwards an event only to the streams of that
-tenant and user. Payloads carry no content.
+tenant and user, and closes the device connections it holds of a device
+session the event says was revoked. Payloads carry no content.
 
 ### Policies for private tables
 
-`device_sessions`, `notification_subscriptions`, `passkey_challenges`, `folders`, `user_settings`, `memory_items`, `skills`, `skill_files`, `conversations`,
+`device_sessions`, `device_connections`, `device_calls`, `notification_subscriptions`, `passkey_challenges`, `folders`, `user_settings`, `memory_items`, `skills`, `skill_files`, `conversations`,
 `conversation_plans`, `conversation_messages`, `compaction_checkpoints`, `delegations`, `runs`, `run_followers`, `usage_ledger`,
 `audit_events`, `mcp_credentials`, `mcp_sign_ins`, `tasks`, `task_grants`,
 `task_triggers` and `task_firings` use the same policy for
@@ -977,7 +1021,7 @@ USING      (tenant_id = app_tenant_id() AND owner_id = app_user_id())
 WITH CHECK (tenant_id = app_tenant_id() AND owner_id = app_user_id())
 ```
 
-(`device_sessions` and `passkey_challenges` use `user_id` in place of
+(`device_sessions`, `device_connections` and `passkey_challenges` use `user_id` in place of
 `owner_id`.)
 
 ## Privileges of `sibillo_app`
@@ -990,7 +1034,9 @@ keys, not by privileges of `sibillo_app`.
 |---|---|
 | `tenants` | `SELECT`, `INSERT` |
 | `users` | `SELECT` on every column except `password_hash`; `INSERT`; `UPDATE` of `display_name`, `password_hash`, `password_change_required`, `role`, `disabled_at` |
-| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at` |
+| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at`, `device_name`, `device_status` and `status_at` |
+| `device_connections` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `seen_at` and `closed_at` |
+| `device_calls` | `SELECT`, `INSERT`; `UPDATE` of `status`, `sent_connection_id`, `result` and `answered_at` |
 | `notification_subscriptions` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `login_attempts` | none |
 | `passkeys` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `sign_count` and `last_used_at` |

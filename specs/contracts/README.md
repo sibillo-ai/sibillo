@@ -10,6 +10,7 @@ through `spec/*` pull requests, and code must conform to them.
 | Database schema | [`database.md`](database.md) and the migrations | Phase 0 draft | Design tests on the live schema: RLS, ownership columns, roles, security-definer functions (TEN-002, TEN-003, TEN-004) |
 | Configuration | [`configuration.md`](configuration.md) | Phase 0 draft | The server refuses to start on missing, invalid or unknown variables; the test harness starts the server with it (ADR-0050) |
 | Test harness | [`test-harness.md`](test-harness.md) | Phase 0 draft | The test suite, which follows it to reach the system under test (ADR-0045) |
+| Device protocol | [`device-protocol.md`](device-protocol.md) | Phase 3 draft | Integration and security tests that connect as a device (DEV-002, DEV-011) |
 | Sandbox driver API | [`sandbox-driver.yaml`](sandbox-driver.yaml) | Phase 0 draft | Contract tests between the control plane and the driver (SBX-009) |
 | On-disk formats | `formats.md` | Planned (phase 1) | Backup/restore and upgrade tests (OPS-005, OPS-006) |
 

@@ -99,7 +99,10 @@ new entry here first (ADR-0005).
 
 | Term | Definition |
 |---|---|
-| Connected device | A machine or phone of a user, paired to their account, that offers tools running on it to that user's runs (ADR-0063). Not to be confused with a device session, which is a sign-in. |
+| Connected device | A machine or phone of a user that offers tools running on it to that user's runs: one paired to their account, or a device session of the web app (ADR-0063, ADR-0147). A web app's device session is a connected device too; other device sessions are only sign-ins. |
+| Device connection | The WebSocket a connected device opens to the instance, over which it is the MCP server of the instance; recorded with when it opened and closed (DEV-002, ADR-0147). |
+| Device status | The short report a connected device sends when it connects and about once a minute, of which only the latest is kept (DEV-006, ADR-0147). |
+| Device call | An approved call to a tool of a connected device: it ends the run with an interrupt of reason `device_call`, waits until the device is connected, and its result continues the run (DEV-005, ADR-0147). |
 | Device service | The program that runs on a connected device, keeps its connection to the instance and runs its tools (ADR-0063). |
 | Remote MCP server | A service reached over Streamable HTTP with the Model Context Protocol, added by a tenant admin, whose accepted tools the assistant can call, each call approved, with the user's server credential when it needs one (AGT-018, AGT-019, ADR-0064, ADR-0099). |
 | Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added and fixed (AGT-019, ADR-0099). |

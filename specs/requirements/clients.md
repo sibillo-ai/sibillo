@@ -865,3 +865,25 @@ budget the household's admin set is used up, and until when (ADR-0145).
 
 Rationale: a limit that is reached without warning stops a member in the
 middle of their work, with no word of why.
+
+## UX-046: Devices in the app
+
+- **Status:** accepted
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** e2e
+
+Among their own settings, clients SHOULD show each user their connected
+devices (DEV-008): each with its name, which they can change, whether it is
+online, when it was last seen, its latest status (DEV-006) and its
+connections of the last 30 days (DEV-002), and SHOULD mark the device they
+are using. An approval of a device call SHOULD name the device and say what
+the call takes from it. A call that waits for a device SHOULD say which
+device it waits for, and offer to give up on it. On the device a call
+names, approving a call to take a photo or pick a file SHOULD open the camera
+or the file picker with the same press; a call approved elsewhere SHOULD be
+shown on the device the next time it is open, with a button to take the
+photo or pick the file and one to decline (ADR-0147).
+
+Rationale: a call that waits for a phone left in a drawer must say so, or
+the conversation looks stuck.
