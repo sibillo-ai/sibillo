@@ -20,7 +20,7 @@ device MUST be disconnected at once and unable to reconnect.
 
 ## DEV-002: Outbound connection
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -50,7 +50,7 @@ needs.
 
 ## DEV-004: Several devices in one run
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -69,7 +69,7 @@ schemas; what a device says of its tools MUST NOT reach the model.
 
 ## DEV-005: A call waits for an offline device
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -85,7 +85,7 @@ in the conversation list (ADR-0147).
 
 ## DEV-006: Device status
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration
@@ -110,7 +110,7 @@ choice of the device's owner at installation.
 
 ## DEV-008: The web app as a device
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** e2e
@@ -150,7 +150,7 @@ server's (TSK-008). Only the device's owner MUST be able to subscribe to them
 
 ## DEV-011: An authenticated device connection
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** security

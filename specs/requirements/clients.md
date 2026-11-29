@@ -868,7 +868,7 @@ middle of their work, with no word of why.
 
 ## UX-046: Devices in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** e2e

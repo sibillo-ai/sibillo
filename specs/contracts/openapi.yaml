@@ -5785,11 +5785,13 @@ components:
                   or `{"header", "custom_answer"}` with the user's own words,
                   at most 2000 characters; `cancelled` declines the question
                   (AGT-015, ADR-0083). A device call (`device_call`) can only
-                  be `cancelled`, to give up on it (DEV-005, ADR-0147); its
-                  result comes from the device, and the run that the device's
-                  result would start carries the answers the user gave to the
-                  run's other interrupts, if any, as soon as they are all
-                  answered.
+                  be `cancelled`, to give up on it (DEV-005, ADR-0147), and
+                  may be left out: its result comes from the device. The
+                  device's result starts the resume run itself when no other
+                  interrupt of the run is pending; otherwise the run that
+                  answers the others carries it, and is refused with
+                  `approval.invalid` while the device has not answered and
+                  the call is not given up on.
         voice:
           type: string
           enum: [dictated, hands_free]

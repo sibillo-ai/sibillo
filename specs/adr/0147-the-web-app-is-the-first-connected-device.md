@@ -113,6 +113,12 @@ and a run should not wait, for days, on a device that is closed.
   approval that names the device and the tool.
 - Every web app session becomes a device, so a session the user no longer
   uses stays offered until it has not connected for 30 days or is revoked.
+- The app's `Permissions-Policy` allows the location and the camera to the
+  app's own origin, as ADR-0131 allows where the app needs them; every other
+  origin is still denied them.
+- A user who answers a run's other interrupts while one of its device calls
+  still waits is refused until the device answers or they give up on it;
+  once the device has answered, their answer carries its result.
 
 ## Alternatives considered
 
