@@ -1,8 +1,9 @@
 # The device service for Linux (ADR-0148, specs/contracts/device-service.md), built and checked in containers only:
 #
-#   docker build --file deploy/images/device/Dockerfile --output type=local,dest=DIR .
+#   docker build --file deploy/images/device/Dockerfile --tag IMAGE .
 #
-# writes the static binaries, the .deb and .rpm packages, the tarballs and SHA256SUMS to DIR.
+# gives an image whose /out holds the static binaries, the .deb and .rpm packages, the tarballs and SHA256SUMS;
+# `docker create IMAGE` and `docker cp CONTAINER:/out/. DIR` copy them out.
 FROM golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS build
 ENV GOTOOLCHAIN=local GOFLAGS=-buildvcs=false CGO_ENABLED=0 GOOS=linux
 WORKDIR /src
@@ -23,6 +24,3 @@ RUN apt-get update \
 COPY --from=build /out/ /out/
 COPY deploy/packages/ /packages/
 RUN sh /packages/build.sh /out
-
-FROM scratch
-COPY --from=package /out/ /
