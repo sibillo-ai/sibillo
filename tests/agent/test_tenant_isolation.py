@@ -19,6 +19,7 @@ from psycopg.types.json import Jsonb
 from tests.support.assertions import assert_changes_nothing, assert_denied
 from tests.support.database import (
     CONTRACT_TABLES,
+    FUNCTION_TABLES,
     OWNER_COLUMN,
     PRIVATE_TABLES,
     Context,
@@ -297,7 +298,8 @@ def test_own_private_rows_cannot_be_given_to_others(
     [
         table
         for table in CONTRACT_TABLES
-        if table not in ("login_attempts", "connections", "connection_models", "served_context_windows")
+        # Tables reached only through functions are checked by the privilege tests (ADR-0148).
+        if table not in (*FUNCTION_TABLES, "connections", "connection_models", "served_context_windows")
     ],
 )
 def test_nothing_is_visible_without_a_request_context(database: Database, world: World, table: str) -> None:

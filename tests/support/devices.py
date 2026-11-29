@@ -1,10 +1,11 @@
-"""A connected device the tests play: the web app's side of the device protocol (DEV-002, ADR-0147).
+"""A connected device the tests play: the device's side of the device protocol (DEV-002, DEV-001, ADR-0147,
+ADR-0148).
 
 See specs/contracts/device-protocol.md. A `FakeDevice` opens the device
-connection with a session's cookie, answers `initialize` and `tools/list`
-as the web app does, reports its status, and keeps the device calls it
-receives, which the test answers. It reads the connection in a thread of its
-own.
+connection with a session's cookie, as the web app does, or with a device
+credential, as the device service does; answers `initialize` and
+`tools/list`, reports its status, and keeps the device calls it receives,
+which the test answers. It reads the connection in a thread of its own.
 """
 
 from __future__ import annotations
@@ -35,6 +36,31 @@ WEB_TOOLS: list[dict[str, Any]] = [
     },
 ]
 
+# The tools of the device service, as it lists them (DEV-003).
+SERVICE_TOOLS: list[dict[str, Any]] = [
+    {"name": name, "description": f"The device's own {name}.", "inputSchema": {"type": "object"}}
+    for name in (
+        "run_command",
+        "read_file",
+        "write_file",
+        "edit_file",
+        "list_directory",
+        "find_files",
+        "search_text",
+    )
+]
+
+SERVICE_STATUS: dict[str, Any] = {
+    "kind": "sibillo-device",
+    "version": "0.0.0-test",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "hostname": "nas",
+    "uptime_s": 3600,
+    "disk_free_bytes": 10_000_000_000,
+    "account": "sibillo-device",
+    "sudo": False,
+}
+
 DEFAULT_STATUS: dict[str, Any] = {
     "kind": "sibillo-web",
     "version": "0.0.0-test",
@@ -55,9 +81,17 @@ def origin_of(server: Server) -> str:
 
 
 def connect(
-    server: Server, token: str | None, *, origin: str | None = None, subprotocols: tuple[str, ...] = ("mcp",)
+    server: Server,
+    token: str | None,
+    *,
+    origin: str | None = None,
+    subprotocols: tuple[str, ...] = ("mcp",),
+    credential: str | None = None,
+    protocols: str | None = None,
+    no_origin: bool = False,
 ) -> Any:
-    """A WebSocket to the device endpoint, with `token` as the session cookie, from `origin`.
+    """A WebSocket to the device endpoint, with `token` as the session cookie, from `origin`; with `credential`,
+    a device credential as `Authorization: Bearer`, and `protocols` as `Sibillo-Device-Protocols` (ADR-0148).
 
     Raises what the client library raises when the handshake is refused.
     """
@@ -67,22 +101,36 @@ def connect(
     headers: dict[str, str] = {}
     if token is not None:
         headers["Cookie"] = f"{SESSION_COOKIE}={token}"
+    if credential is not None:
+        headers["Authorization"] = f"Bearer {credential}"
+    if protocols is not None:
+        headers["Sibillo-Device-Protocols"] = protocols
     return open_websocket(
         websocket_url(server),
         subprotocols=[Subprotocol(name) for name in subprotocols],
         additional_headers=headers,
-        origin=Origin(origin if origin is not None else origin_of(server)),
+        origin=None if no_origin else Origin(origin if origin is not None else origin_of(server)),
         open_timeout=10,
         max_size=None,
     )
 
 
-def refusal(server: Server, token: str | None, *, origin: str | None = None) -> tuple[int, dict[str, Any]]:
+def refusal(
+    server: Server,
+    token: str | None,
+    *,
+    origin: str | None = None,
+    credential: str | None = None,
+    protocols: str | None = None,
+    no_origin: bool = False,
+) -> tuple[int, dict[str, Any]]:
     """The status and the problem of a refused handshake."""
     from websockets.exceptions import InvalidStatus
 
     try:
-        websocket = connect(server, token, origin=origin)
+        websocket = connect(
+            server, token, origin=origin, credential=credential, protocols=protocols, no_origin=no_origin
+        )
     except InvalidStatus as error:
         response = error.response
         problem: dict[str, Any] = json.loads(response.body or b"{}")
@@ -93,7 +141,8 @@ def refusal(server: Server, token: str | None, *, origin: str | None = None) -> 
 
 @dataclass
 class FakeDevice:
-    """One device connection of the web app, played by the test."""
+    """One device connection of the web app, played by the test; with `credential`, of a paired device, whose
+    owner's session is `token` (ADR-0148)."""
 
     server: Server
     token: str
@@ -105,6 +154,12 @@ class FakeDevice:
     calls: list[dict[str, Any]] = field(default_factory=list[dict[str, Any]])
     close_code: int | None = None
     initialized: threading.Event = field(default_factory=threading.Event)
+    credential: str | None = None
+    device_id: str | None = None
+    protocols: str | None = None
+    # The headers of the instance's answer to the handshake.
+    response_headers: dict[str, str] = field(default_factory=dict[str, str])
+    initialize_params: dict[str, Any] = field(default_factory=dict[str, Any])
     _websocket: Any = None
     _lock: threading.Lock = field(default_factory=threading.Lock)
     _closed: threading.Event = field(default_factory=threading.Event)
@@ -119,8 +174,15 @@ class FakeDevice:
     def open(self) -> None:
         """Connect, and return once the instance has recorded the connection, after `tools/list`."""
         before = self._connection_ids()
-        self._websocket = connect(self.server, self.token)
+        if self.credential is None:
+            self._websocket = connect(self.server, self.token)
+        else:
+            self._websocket = connect(
+                self.server, None, credential=self.credential, protocols=self.protocols, no_origin=True
+            )
         assert self._websocket.subprotocol == "mcp"
+        response = self._websocket.response
+        self.response_headers = {name.lower(): value for name, value in response.headers.raw_items()}
         threading.Thread(target=self._read, daemon=True).start()
         assert self.initialized.wait(ARRIVAL_SECONDS), "the instance did not initialize the device"
         deadline = time.monotonic() + ARRIVAL_SECONDS
@@ -129,7 +191,7 @@ class FakeDevice:
             time.sleep(0.05)
 
     def _connection_ids(self) -> set[str]:
-        device_id = current_device(self.server, self.token)["id"]
+        device_id = self.device_id or current_device(self.server, self.token)["id"]
         with self.server.client(self.token) as client:
             response = client.get(f"/me/devices/{device_id}/connections")
         assert response.status_code == 200, response.text
@@ -175,6 +237,7 @@ class FakeDevice:
                 message: dict[str, Any] = json.loads(raw)
                 method = message.get("method")
                 if method == "initialize":
+                    self.initialize_params = message["params"]
                     self.result(
                         message["id"],
                         {

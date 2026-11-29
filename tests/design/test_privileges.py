@@ -42,7 +42,10 @@ GRANTS: dict[str, dict[str, Columns]] = {
         "SELECT": EVERY,
         "INSERT": EVERY,
         "DELETE": EVERY,
-        "UPDATE": Columns(only=("revoked_at", "device_name", "device_status", "status_at", "device_tools")),
+        # Which side needs an update, after a handshake refused for its protocol version (DEV-014, ADR-0148).
+        "UPDATE": Columns(
+            only=("revoked_at", "device_name", "device_status", "status_at", "device_tools", "needs_update")
+        ),
     },
     # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
     "device_connections": {
@@ -59,6 +62,9 @@ GRANTS: dict[str, dict[str, Columns]] = {
     # A device session's notification subscription (UX-004, ADR-0101).
     "notification_subscriptions": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "login_attempts": {},
+    # The pairings of device services, reached only through functions (DEV-001, ADR-0148).
+    "device_pairings": {},
+    "pairing_attempts": {},
     "passkeys": {
         "SELECT": EVERY,
         "INSERT": EVERY,
@@ -113,6 +119,11 @@ EXECUTABLE_FUNCTIONS = {
     "app_is_instance_admin()",
     "auth_find_login(text)",
     "auth_find_session(bytea)",
+    "auth_find_device(bytea)",
+    "device_pairing_start(bytea, bytea, text, text, text, inet, integer)",
+    "device_pairing_find(bytea)",
+    "device_pairing_confirm(bytea, uuid)",
+    "device_pairing_claim(bytea, bytea)",
     "auth_touch_session(uuid)",
     "auth_record_login_attempt(text, inet, boolean)",
     # Read-only, before a password is checked (ADR-0118).
@@ -144,6 +155,9 @@ OWNER_POLICIES = {
     # Usage over time, as sums per day (MOD-021, ADR-0145).
     "usage_ledger": {"SELECT"},
     "login_attempts": {"SELECT", "INSERT", "DELETE"},
+    # The pairings of device services, and the failed lookups of their codes (DEV-001, ADR-0148).
+    "device_pairings": {"SELECT", "INSERT", "UPDATE", "DELETE"},
+    "pairing_attempts": {"SELECT", "INSERT", "DELETE"},
     "passkey_challenges": {"SELECT", "DELETE"},
     "passkeys": {"SELECT", "DELETE"},
     "runs": {"SELECT"},
