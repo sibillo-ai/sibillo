@@ -1,0 +1,244 @@
+"""A connected device the tests play: the web app's side of the device protocol (DEV-002, ADR-0147).
+
+See specs/contracts/device-protocol.md. A `FakeDevice` opens the device
+connection with a session's cookie, answers `initialize` and `tools/list`
+as the web app does, reports its status, and keeps the device calls it
+receives, which the test answers. It reads the connection in a thread of its
+own.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import threading
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from tests.support.accounts import body
+from tests.support.server import Server
+
+SESSION_COOKIE = "__Host-sibillo_session"
+# How long a test waits for something the instance does over the connection.
+ARRIVAL_SECONDS = 5
+
+# The tools of the web app, as it lists them: Sibillo's own definitions are what the instance offers (DEV-004).
+WEB_TOOLS: list[dict[str, Any]] = [
+    {"name": "current_location", "description": "Where the device is.", "inputSchema": {"type": "object"}},
+    {"name": "take_photo", "description": "Take a photo.", "inputSchema": {"type": "object"}},
+    {
+        "name": "pick_file",
+        "description": "Pick a file.",
+        "inputSchema": {"type": "object", "properties": {"accept": {"type": "array", "items": {"type": "string"}}}},
+    },
+]
+
+DEFAULT_STATUS: dict[str, Any] = {
+    "kind": "sibillo-web",
+    "version": "0.0.0-test",
+    "os": "Linux",
+    "browser": "Chromium 140",
+    "visible": True,
+    "battery": {"level": 0.5, "charging": False},
+}
+
+
+def websocket_url(server: Server) -> str:
+    return server.base_url.replace("http://", "ws://", 1) + "/devices/connect"
+
+
+def origin_of(server: Server) -> str:
+    assert server.public_origin is not None
+    return server.public_origin
+
+
+def connect(
+    server: Server, token: str | None, *, origin: str | None = None, subprotocols: tuple[str, ...] = ("mcp",)
+) -> Any:
+    """A WebSocket to the device endpoint, with `token` as the session cookie, from `origin`.
+
+    Raises what the client library raises when the handshake is refused.
+    """
+    from websockets.sync.client import connect as open_websocket
+
+    headers: dict[str, str] = {}
+    if token is not None:
+        headers["Cookie"] = f"{SESSION_COOKIE}={token}"
+    return open_websocket(
+        websocket_url(server),
+        subprotocols=list(subprotocols),  # pyright: ignore[reportArgumentType]
+        additional_headers=headers,
+        origin=origin if origin is not None else origin_of(server),  # pyright: ignore[reportArgumentType]
+        open_timeout=10,
+        max_size=None,
+    )
+
+
+def refusal(server: Server, token: str | None, *, origin: str | None = None) -> tuple[int, dict[str, Any]]:
+    """The status and the problem of a refused handshake."""
+    from websockets.exceptions import InvalidStatus
+
+    try:
+        websocket = connect(server, token, origin=origin)
+    except InvalidStatus as error:
+        response = error.response
+        problem: dict[str, Any] = json.loads(response.body or b"{}")
+        return response.status_code, problem
+    websocket.close()
+    raise AssertionError("the handshake was accepted")
+
+
+@dataclass
+class FakeDevice:
+    """One device connection of the web app, played by the test."""
+
+    server: Server
+    token: str
+    tools: list[dict[str, Any]] = field(default_factory=lambda: [dict(tool) for tool in WEB_TOOLS])
+    status: dict[str, Any] = field(default_factory=lambda: dict(DEFAULT_STATUS))
+    kind: str = "sibillo-web"
+    # Whether to answer a call by itself, with what `answer` returns.
+    answer: Callable[[dict[str, Any]], dict[str, Any]] | None = None
+    calls: list[dict[str, Any]] = field(default_factory=list[dict[str, Any]])
+    close_code: int | None = None
+    initialized: threading.Event = field(default_factory=threading.Event)
+    _websocket: Any = None
+    _lock: threading.Lock = field(default_factory=threading.Lock)
+    _closed: threading.Event = field(default_factory=threading.Event)
+
+    def __enter__(self) -> FakeDevice:
+        self.open()
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+    def open(self) -> None:
+        self._websocket = connect(self.server, self.token)
+        assert self._websocket.subprotocol == "mcp"
+        threading.Thread(target=self._read, daemon=True).start()
+        assert self.initialized.wait(ARRIVAL_SECONDS), "the instance did not initialize the device"
+
+    def close(self) -> None:
+        if self._websocket is not None:
+            self._websocket.close()
+            self._closed.wait(ARRIVAL_SECONDS)
+
+    def send(self, message: dict[str, Any]) -> None:
+        self._websocket.send(json.dumps(message))
+
+    def report(self, status: dict[str, Any]) -> None:
+        self.send({"jsonrpc": "2.0", "method": "notifications/sibillo/status", "params": status})
+
+    def result(self, call_id: str, result: dict[str, Any]) -> None:
+        self.send({"jsonrpc": "2.0", "id": call_id, "result": result})
+
+    def wait_for_call(self, timeout: float = ARRIVAL_SECONDS) -> dict[str, Any]:
+        """The first device call received, once it arrives."""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            with self._lock:
+                if self.calls:
+                    return self.calls[0]
+            time.sleep(0.05)
+        raise AssertionError("no device call arrived")
+
+    def received(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return list(self.calls)
+
+    def wait_closed(self, timeout: float = ARRIVAL_SECONDS) -> int | None:
+        assert self._closed.wait(timeout), "the instance did not close the connection"
+        return self.close_code
+
+    def _read(self) -> None:
+        from websockets.exceptions import ConnectionClosed
+
+        try:
+            for raw in self._websocket:
+                message: dict[str, Any] = json.loads(raw)
+                method = message.get("method")
+                if method == "initialize":
+                    self.result(
+                        message["id"],
+                        {
+                            "protocolVersion": message["params"]["protocolVersion"],
+                            "serverInfo": {"name": self.kind, "version": "0.0.0-test"},
+                            "capabilities": {"tools": {}},
+                        },
+                    )
+                elif method == "notifications/initialized":
+                    self.report(self.status)
+                elif method == "tools/list":
+                    self.result(message["id"], {"tools": self.tools})
+                    self.initialized.set()
+                elif method == "tools/call":
+                    with self._lock:
+                        self.calls.append(message)
+                    if self.answer is not None:
+                        self.result(message["id"], self.answer(message))
+        except ConnectionClosed:
+            pass
+        finally:
+            close = getattr(self._websocket, "close_code", None)
+            self.close_code = close
+            self._closed.set()
+
+
+def location(latitude: float = 45.4642, longitude: float = 9.19) -> dict[str, Any]:
+    """A result of `current_location`."""
+    return {
+        "content": [{"type": "text", "text": json.dumps({"latitude": latitude, "longitude": longitude})}],
+        "structuredContent": {
+            "latitude": latitude,
+            "longitude": longitude,
+            "accuracy_m": 12.0,
+            "measured_at": "2026-11-29T10:00:00Z",
+        },
+    }
+
+
+def picked_file(name: str, data: bytes, mime_type: str = "text/plain") -> dict[str, Any]:
+    """A result of `pick_file`."""
+    blob = base64.b64encode(data).decode()
+    return {
+        "content": [{"type": "resource", "resource": {"uri": f"file:///{name}", "mimeType": mime_type, "blob": blob}}]
+    }
+
+
+def photo(data: bytes) -> dict[str, Any]:
+    """A result of `take_photo`."""
+    return {"content": [{"type": "image", "data": base64.b64encode(data).decode(), "mimeType": "image/jpeg"}]}
+
+
+def declined() -> dict[str, Any]:
+    return {"isError": True, "content": [{"type": "text", "text": "declined"}]}
+
+
+def devices(server: Server, token: str) -> list[dict[str, Any]]:
+    with server.client(token) as client:
+        response = client.get("/me/devices")
+    assert response.status_code == 200, response.text
+    items: list[dict[str, Any]] = body(response)["items"]
+    return items
+
+
+def current_device(server: Server, token: str) -> dict[str, Any]:
+    """The device of the session `token`."""
+    (device,) = [device for device in devices(server, token) if device["current"]]
+    return device
+
+
+def device_named(server: Server, token: str, device_id: str) -> dict[str, Any]:
+    (device,) = [device for device in devices(server, token) if device["id"] == device_id]
+    return device
+
+
+def wait_until(check: Callable[[], bool], timeout: float = ARRIVAL_SECONDS) -> None:
+    deadline = time.monotonic() + timeout
+    while not check():
+        if time.monotonic() > deadline:
+            raise AssertionError("the condition did not hold in time")
+        time.sleep(0.05)

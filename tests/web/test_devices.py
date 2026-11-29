@@ -1,0 +1,188 @@
+"""The web app as a connected device, and devices in the app (DEV-005, DEV-008, UX-046, ADR-0147).
+
+The app is opened at `http://localhost:PORT/`, the public origin of the API
+that serves it, as the device connection requires (DEV-011). The model the
+tests serve calls a device's tool when a message is `tool:<name> <arguments>`
+(tests/support/model.py).
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from playwright.sync_api import Browser, BrowserContext, Page, expect
+
+from tests.support.accounts import Account, body, login
+from tests.support.approvals import approve, asked, interrupts, resumed
+from tests.support.devices import FakeDevice, current_device
+from tests.support.runs import create_conversation, messages
+from tests.support.server import Server, free_port
+from tests.web.conftest import accessibility_violations, sign_in
+
+LATITUDE = 45.4642
+LONGITUDE = 9.19
+
+
+@pytest.fixture(scope="module")
+def device_origin(server: Server, web_build: Any) -> Iterator[str]:
+    """An API serving the app at an origin of its own, which is also its public origin."""
+    port = free_port()
+    origin = f"http://localhost:{port}"
+    api, _ = server.start_twin_api(port=port, SIBILLO_WEB_ROOT=str(web_build), SIBILLO_PUBLIC_ORIGIN=origin)
+    yield origin
+    api.close()
+
+
+@pytest.fixture
+def context(browser: Browser, device_origin: str) -> Iterator[BrowserContext]:
+    context = browser.new_context(
+        base_url=device_origin,
+        locale="en-US",
+        geolocation={"latitude": LATITUDE, "longitude": LONGITUDE, "accuracy": 10},
+        permissions=["geolocation"],
+    )
+    yield context
+    context.close()
+
+
+@pytest.fixture
+def device_page(context: BrowserContext) -> Page:
+    page = context.new_page()
+    page.set_default_timeout(15_000)
+    return page
+
+
+def _send(page: Page, text: str) -> None:
+    page.get_by_label("Message").fill(text)
+    page.get_by_role("button", name="Send").click()
+
+
+def _this_device(page: Page) -> dict[str, Any]:
+    """This page's device, once it is online."""
+    deadline = time.monotonic() + 15
+    while True:
+        response = page.request.get("/v1/me/devices")
+        assert response.ok, response.text()
+        (device,) = [d for d in response.json()["items"] if d["current"]]
+        if device["online"] or time.monotonic() > deadline:
+            assert device["online"], device
+            return device
+        time.sleep(0.2)
+
+
+def _call(tool: str, device_id: str) -> str:
+    return f"tool:{tool} {json.dumps({'device': device_id})}"
+
+
+def _approval(page: Page) -> Any:
+    approval = page.get_by_role("region", name="Approval needed")
+    expect(approval).to_be_visible(timeout=30_000)
+    return approval
+
+
+@pytest.mark.spec("UX-046", "DEV-006", "DEV-008", "UX-007")
+def test_the_settings_show_this_device_online_and_rename_it(device_page: Page, member: Account) -> None:
+    sign_in(device_page, member)
+    _this_device(device_page)
+    device_page.goto("/settings?section=devices")
+    device = device_page.get_by_role("region", name="browser test")
+    expect(device).to_contain_text("This device")
+    expect(device).to_contain_text("Online")
+    expect(device).to_contain_text("Chrome")
+    assert accessibility_violations(device_page) == []
+    device.get_by_role("button", name="Rename").click()
+    device_page.get_by_label("Device name").fill("Hall tablet")
+    device_page.get_by_role("button", name="Save").click()
+    renamed = device_page.get_by_role("region", name="Hall tablet")
+    expect(renamed).to_contain_text("This device")
+    # Its connections of the last 30 days.
+    renamed.get_by_role("button", name="Connections").click()
+    expect(renamed).to_contain_text("Connected")
+    assert accessibility_violations(device_page) == []
+
+
+@pytest.mark.spec("DEV-008", "UX-046")
+def test_the_assistant_learns_where_this_device_is_after_one_approval(device_page: Page, member: Account) -> None:
+    sign_in(device_page, member)
+    device = _this_device(device_page)
+    _send(device_page, _call("current_location", device["id"]))
+    approval = _approval(device_page)
+    expect(approval).to_contain_text("browser test")
+    expect(approval).to_contain_text("location")
+    expect(approval.get_by_role("button")).to_have_text(["Deny", "Allow once"])
+    approval.get_by_role("button", name="Allow once").click()
+    expect(device_page.get_by_role("main")).to_contain_text(str(LATITUDE), timeout=30_000)
+    expect(device_page.get_by_label("Message")).to_be_visible()
+
+
+@pytest.mark.spec("DEV-008", "UX-046")
+def test_approving_on_this_device_opens_the_file_picker_with_the_same_press(device_page: Page, member: Account) -> None:
+    sign_in(device_page, member)
+    device = _this_device(device_page)
+    _send(device_page, _call("pick_file", device["id"]))
+    approval = _approval(device_page)
+    expect(approval).to_contain_text("file")
+    with device_page.expect_file_chooser() as chooser:
+        approval.get_by_role("button", name="Allow once").click()
+    chooser.value.set_files(files=[{"name": "notes.txt", "mimeType": "text/plain", "buffer": b"milk, eggs"}])
+    expect(device_page.get_by_role("main")).to_contain_text("uploads/notes.txt", timeout=30_000)
+
+
+@pytest.mark.spec("DEV-005", "UX-046", "UX-007")
+def test_a_call_waiting_for_another_device_says_so_and_is_given_up(
+    device_page: Page, server: Server, member: Account
+) -> None:
+    sign_in(device_page, member)
+    # Another device of the member, which connected once and is closed now.
+    tablet_token = login(server, member, "Kitchen tablet")
+    with FakeDevice(server, tablet_token):
+        pass
+    tablet = current_device(server, tablet_token)
+    _send(device_page, _call("take_photo", tablet["id"]))
+    approval = _approval(device_page)
+    expect(approval).to_contain_text("Kitchen tablet")
+    approval.get_by_role("button", name="Allow once").click()
+    waiting = device_page.get_by_role("region", name="Waiting for a device")
+    expect(waiting).to_be_visible(timeout=30_000)
+    expect(waiting).to_contain_text("Kitchen tablet")
+    expect(waiting).to_contain_text("photo")
+    expect(device_page.get_by_label("Message")).to_have_count(0)
+    assert accessibility_violations(device_page) == []
+    waiting.get_by_role("button", name="Give up").click()
+    expect(device_page.get_by_role("main")).to_contain_text("gave up", timeout=30_000)
+    expect(device_page.get_by_label("Message")).to_be_visible()
+
+
+@pytest.mark.spec("UX-046", "DEV-005", "UX-007")
+def test_a_call_approved_elsewhere_is_shown_on_this_device_which_declines_it(
+    device_page: Page, server: Server, member: Account
+) -> None:
+    sign_in(device_page, member)
+    device = _this_device(device_page)
+    # Approved from another device of the member, through the API.
+    token = login(server, member, "phone")
+    conversation_id = create_conversation(server, token)["id"]
+    _, request = asked(server, token, conversation_id, _call("take_photo", device["id"]))
+    events = resumed(server, token, conversation_id, [approve(request["id"])])
+    (waiting,) = interrupts(events)
+    assert waiting["reason"] == "device_call"
+    asked_here = device_page.get_by_role("region", name="Asked of this device")
+    expect(asked_here).to_be_visible(timeout=30_000)
+    expect(asked_here).to_contain_text("photo")
+    expect(asked_here.get_by_role("button")).to_have_text(["Decline", "Take photo"])
+    assert accessibility_violations(device_page) == []
+    asked_here.get_by_role("button", name="Decline").click()
+    expect(asked_here).to_have_count(0)
+    deadline = time.monotonic() + 30
+    while True:
+        with server.client(token) as client:
+            conversation = body(client.get(f"/conversations/{conversation_id}"))
+        said = json.dumps(messages(server, token, conversation_id))
+        if not conversation["interrupts"] and "declined" in said:
+            break
+        assert time.monotonic() < deadline, conversation["interrupts"]
+        time.sleep(0.2)
