@@ -75,8 +75,22 @@ INTERNET_TOOLS = frozenset({"web_search", "read_page", REQUEST_INTERNET_ACCESS})
 SERVER_CLASSES: frozenset[CapabilityClass] = frozenset(
     {"reads_private_data", "ingests_untrusted", "external_communication"}
 )
-# The tools of the user's connected devices, which Sibillo defines for each kind of device (DEV-004, ADR-0147).
-DEVICE_TOOLS = frozenset({"current_location", "take_photo", "pick_file"})
+# The tools of the user's connected devices, which Sibillo defines for each kind of device: the web app's, and the
+# device service's, offered as device_<tool> (DEV-003, DEV-004, ADR-0147, ADR-0148).
+DEVICE_TOOLS = frozenset(
+    {
+        "current_location",
+        "take_photo",
+        "pick_file",
+        "device_run_command",
+        "device_read_file",
+        "device_write_file",
+        "device_edit_file",
+        "device_list_directory",
+        "device_find_files",
+        "device_search_text",
+    }
+)
 # Separates a server's prefix from its tool's name; no tool of Sibillo has it (ADR-0099).
 SERVER_SEPARATOR = "__"
 # Labels the part of a user's message that lists its attachments (CNV-017).

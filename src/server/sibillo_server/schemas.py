@@ -107,16 +107,18 @@ class DeviceSessionList(Response):
     items: list[DeviceSession]
 
 
-# Connected devices (DEV-002, DEV-006, DEV-008, ADR-0147).
+# Connected devices (DEV-001, DEV-002, DEV-006, DEV-008, DEV-014, ADR-0147, ADR-0148).
 class Device(Response):
     id: uuid.UUID
     name: str
-    kind: Literal["sibillo-web"]
+    kind: Literal["sibillo-web", "sibillo-device"]
     online: bool
     last_seen_at: Timestamp | None
     # The latest device status, untrusted, with when it was reported.
     status: dict[str, Any] | None
     current: bool
+    # Which side needs an update, after a handshake refused for its protocol version.
+    needs_update: Literal["device", "instance"] | None
 
 
 class DeviceList(Response):
@@ -127,6 +129,61 @@ class DeviceList(Response):
 
 class DeviceName(Request):
     name: Annotated[str, Field(min_length=1, max_length=60)]
+
+
+# Pairing a device service to a user (DEV-001, DEV-014, ADR-0148).
+class ProtocolRange(Request):
+    min: Annotated[int, Field(ge=1, le=1000)]
+    max: Annotated[int, Field(ge=1, le=1000)]
+
+
+class PairingStart(Request):
+    hostname: Annotated[str, Field(min_length=1, max_length=253)]
+    os: Annotated[str, Field(min_length=1, max_length=200)]
+    version: Annotated[str, Field(min_length=1, max_length=50)]
+    protocols: ProtocolRange
+
+
+class Pairing(Response):
+    code: str
+    poll_token: str
+    expires_at: Timestamp
+    interval_s: int
+    protocol: int
+    instance_protocols: dict[str, int]
+    instance_version: str
+
+
+class PairingClaim(Request):
+    poll_token: Annotated[str, Field(min_length=1, max_length=100)]
+
+
+class PairingPending(Response):
+    status: Literal["pending"]
+
+
+class PairedDevice(Response):
+    device_id: uuid.UUID
+    name: str
+    credential: str
+
+
+class PairingCode(Request):
+    code: Annotated[str, Field(min_length=1, max_length=20)]
+
+
+class PairingConfirmation(Request):
+    code: Annotated[str, Field(min_length=1, max_length=20)]
+    name: Annotated[str, Field(min_length=1, max_length=60)]
+
+
+class PairingRequest(Response):
+    hostname: str
+    os: str
+    version: str
+    source_address: str | None
+    requested_at: Timestamp
+    expires_at: Timestamp
 
 
 class DeviceConnection(Response):
