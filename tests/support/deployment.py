@@ -25,6 +25,8 @@ from tests.support.runs import parse_events
 from tests.support.sandbox import free_port
 
 COMPOSE_FILE = ROOT / "deploy" / "compose.yaml"
+# The README's commands for a checkout, which builds the images instead of pulling them (ADR-0149).
+BUILD_FILE = ROOT / "deploy" / "compose.build.yaml"
 UP_TIMEOUT_SECONDS = 1800
 # CI builds the deployment's images with its build cache; `up` then uses them (ADR-0059).
 BUILT = os.environ.get("TEST_DEPLOYMENT_IMAGES") == "built"
@@ -65,7 +67,7 @@ def compose(
     project: str, config_dir: Path, *args: str, stdin: str | None = None, timeout: float = 600, check: bool = True
 ) -> str:
     env_file = config_dir / ".env"
-    command = ["docker", "compose", "--file", str(COMPOSE_FILE), "--project-name", project]
+    command = ["docker", "compose", "--file", str(COMPOSE_FILE), "--file", str(BUILD_FILE), "--project-name", project]
     if env_file.exists():
         command += ["--env-file", str(env_file)]
     result = subprocess.run(  # noqa: S603 - Docker Compose with arguments from the test

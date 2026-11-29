@@ -73,3 +73,27 @@ def test_an_instance_where_no_household_has_a_default_model_is_degraded(
         with database.superuser() as conn:
             for connection_id, model in defaults:
                 conn.execute("UPDATE connections SET default_model = %s WHERE id = %s", (model, connection_id))
+
+
+def _release_version() -> str:
+    """The server's version as a release names it: `0.1.0-alpha.1` for PEP 440's `0.1.0a1` (ADR-0149)."""
+    import re
+    import tomllib
+
+    from tests.support.database import ROOT
+
+    version = tomllib.loads((ROOT / "src" / "server" / "pyproject.toml").read_text())["project"]["version"]
+    return re.sub(r"a(\d+)$", r"-alpha.\1", version)
+
+
+@pytest.mark.spec("UX-048")
+def test_instance_admins_see_the_version_and_nobody_else(
+    database: Database, server: Server, instance_admin: Account, some_default: None
+) -> None:
+    with server.client(login(server, instance_admin)) as client:
+        assert client.get("/health").json()["version"] == _release_version()
+    member = create_account(database, create_tenant(database))
+    with server.client(login(server, member)) as client:
+        assert "version" not in client.get("/health").json()
+    with server.client() as client:
+        assert "version" not in client.get("/health").json()

@@ -111,3 +111,83 @@ def test_the_operator_removes_the_passkeys_of_the_instance_admin(database: Datab
 def test_removing_the_passkeys_of_nobody_fails(database: Database) -> None:
     result = _remove_passkeys(database, f"nobody-{uuid7()}")
     assert result.returncode != 0
+
+
+# The files `init` writes next to `.env`, from the server image or, run from a checkout, from its deploy/
+# (OPS-012, ADR-0149).
+DEPLOY = ROOT / "deploy"
+
+
+@pytest.mark.spec("OPS-012")
+def test_init_writes_the_compose_file_and_what_it_mounts_next_to_the_configuration(tmp_path: Path) -> None:
+    ran = _init(tmp_path / ".env")
+    assert ran.returncode == 0, ran.stderr
+    assert (tmp_path / "compose.yaml").read_text() == (DEPLOY / "compose.yaml").read_text()
+    assert (tmp_path / "postgres" / "initdb.sh").read_text() == (DEPLOY / "postgres" / "initdb.sh").read_text()
+    assert os.access(tmp_path / "postgres" / "initdb.sh", os.X_OK)
+    assert (tmp_path / "search" / "settings.yml").read_text() == (DEPLOY / "search" / "settings.yml").read_text()
+    for name in ("compose.yaml", "postgres/initdb.sh", "search/settings.yml"):
+        assert name in ran.stdout, name
+    assert not (tmp_path / "compose.yaml.previous").exists()
+
+
+@pytest.mark.spec("OPS-012")
+def test_init_replaces_an_old_compose_file_keeps_it_beside_and_never_the_search_settings(tmp_path: Path) -> None:
+    assert _init(tmp_path / ".env").returncode == 0
+    old = "# an older Compose file\nservices: {}\n"
+    (tmp_path / "compose.yaml").write_text(old)
+    (tmp_path / "postgres" / "initdb.sh").write_text("#!/bin/sh\necho old\n")
+    mine = "# the operator's own search settings\nuse_default_settings: true\n"
+    (tmp_path / "search" / "settings.yml").write_text(mine)
+    secrets_before = (tmp_path / ".env").read_text()
+
+    ran = _init(tmp_path / ".env")
+    assert ran.returncode == 0, ran.stderr
+    assert (tmp_path / "compose.yaml").read_text() == (DEPLOY / "compose.yaml").read_text()
+    assert (tmp_path / "compose.yaml.previous").read_text() == old
+    assert (tmp_path / "postgres" / "initdb.sh").read_text() == (DEPLOY / "postgres" / "initdb.sh").read_text()
+    assert (tmp_path / "search" / "settings.yml").read_text() == mine
+    assert (tmp_path / ".env").read_text() == secrets_before
+    assert "compose.yaml" in ran.stdout
+    assert "search/settings.yml" not in ran.stdout
+
+    # Up to date, nothing is written again.
+    (tmp_path / "compose.yaml.previous").unlink()
+    again = _init(tmp_path / ".env")
+    assert again.returncode == 0
+    assert not (tmp_path / "compose.yaml.previous").exists()
+    assert "compose.yaml" not in again.stdout.replace(str(tmp_path / ".env"), "")
+
+
+def _migrate(environment: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    clean = {name: value for name, value in os.environ.items() if not name.startswith("SIBILLO_")}
+    return subprocess.run(
+        [sys.executable, "-m", "sibillo_server", "migrate"],
+        cwd=ROOT,
+        env={**clean, **environment},
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+
+
+@pytest.mark.spec("OPS-012")
+def test_migrate_refuses_an_older_compose_file_before_it_touches_the_database() -> None:
+    from sibillo_server.releases import COMPOSE_VERSION
+
+    # A database that does not exist: the refusal must come before any connection.
+    unreachable = "postgresql://sibillo_owner:x@127.0.0.1:9/none"
+    for stated in ({}, {"SIBILLO_COMPOSE_VERSION": str(COMPOSE_VERSION - 1)}):
+        ran = _migrate({"SIBILLO_DATABASE_URL": unreachable, **stated})
+        assert ran.returncode == 78, (stated, ran.stdout, ran.stderr)
+        assert "docker compose run --rm init" in ran.stderr
+        assert "Compose file" in ran.stderr
+
+
+@pytest.mark.spec("OPS-012")
+def test_migrate_with_the_compose_file_it_needs_migrates_the_database(database: Database) -> None:
+    from sibillo_server.releases import COMPOSE_VERSION
+
+    ran = _migrate({"SIBILLO_DATABASE_URL": database.owner_url, "SIBILLO_COMPOSE_VERSION": str(COMPOSE_VERSION)})
+    assert ran.returncode == 0, ran.stderr
