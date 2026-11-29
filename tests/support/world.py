@@ -106,7 +106,9 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         trigger_id,
         firing_id,
         delegation_id,
-    ) = (uuid7() for _ in range(20))
+        connection_id,
+        device_call_id,
+    ) = (uuid7() for _ in range(22))
     username, token_hash = f"user-{user_id}", user_id.bytes * 2
     conn.execute(
         "INSERT INTO users (id, tenant_id, username, display_name, password_hash, role, instance_admin, created_at)"
@@ -250,6 +252,18 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         "INSERT INTO run_followers (id, tenant_id, owner_id, run_id, seen_at) VALUES (%s, %s, %s, %s, now())",
         (follower_id, tenant_id, user_id, run_id),
     )
+    # The session is a device that connected, and a call of the run waits for it (DEV-002, DEV-005, ADR-0147).
+    conn.execute(
+        "INSERT INTO device_connections (id, tenant_id, user_id, session_id, opened_at, seen_at)"
+        " VALUES (%s, %s, %s, %s, now(), now())",
+        (connection_id, tenant_id, user_id, session_id),
+    )
+    conn.execute(
+        "INSERT INTO device_calls (id, tenant_id, owner_id, conversation_id, run_id, tool_call_id, session_id, tool,"
+        " arguments, status, created_at) VALUES (%s, %s, %s, %s, %s, 'call-device', %s, 'current_location', '{}',"
+        " 'pending', now())",
+        (device_call_id, tenant_id, user_id, conversation_id, run_id, session_id),
+    )
     # A task with a grant and a schedule, which fired once and started the user's conversation (ADR-0106).
     conn.execute(
         "INSERT INTO tasks (id, tenant_id, owner_id, name, instructions, time_zone, created_at, updated_at)"
@@ -298,6 +312,8 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         "task_grants": (grant_id,),
         "task_triggers": (trigger_id,),
         "task_firings": (firing_id,),
+        "device_connections": (connection_id,),
+        "device_calls": (device_call_id,),
     }
     assert set(rows) == set(PRIVATE_TABLES)
     return User(user_id, tenant_id, username, role, token_hash, conversation_id, run_id, mcp_server_id, rows)

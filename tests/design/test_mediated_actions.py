@@ -42,6 +42,9 @@ ALLOWED_CAPABILITIES = {
     # The accepted tools of the household's remote MCP servers, each call approved: the one exception of
     # AGT-013, a client of remote servers at checked addresses, never a program (AGT-018, AGT-019, ADR-0099).
     "sibillo_server.mcp_runs.McpServers",
+    # The tools of the user's connected devices, each call approved: it never runs a call, but ends the run with a
+    # deferred call that the API sends to the device over the device's own connection (DEV-004, DEV-005, ADR-0147).
+    "sibillo_server.device_runs.Devices",
     # The browser of the conversation's sandbox, which the model loads on request: its tools run a client in the
     # sandbox, through the sandbox driver (AGT-039, ADR-0138).
     BROWSER_CAPABILITY,

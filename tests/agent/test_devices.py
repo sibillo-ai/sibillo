@@ -145,6 +145,9 @@ def test_a_device_of_an_unknown_kind_is_closed(server: Server, member: Member) -
 @pytest.mark.spec("DEV-002", "DEV-008")
 def test_a_signed_in_web_app_is_a_device_whose_connections_are_recorded(server: Server, member: Member) -> None:
     (listed,) = devices(server, member.token)
+    # The only origin the connection accepts, so that the app opened elsewhere does not try (DEV-011).
+    with server.client(member.token) as client:
+        assert body(client.get("/me/devices"))["connect_origin"] == server.public_origin
     assert listed["current"] is True
     assert listed["kind"] == "sibillo-web"
     assert listed["name"] == "test device"
