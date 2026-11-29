@@ -83,13 +83,15 @@ with the backup key, or one with entries its manifest does not list
 
 ## OPS-007: Verifiable release images
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** review
 
-Release container images MUST be published for amd64 and arm64, signed, and
-accompanied by a software bill of materials.
+Release container images MUST be published at `ghcr.io/sibillo-ai` for
+amd64 and arm64, as one multi-architecture image each, signed with keyless
+cosign by the release workflow, and accompanied by a software bill of
+materials and the provenance of their build (ADR-0018, ADR-0149).
 
 ## OPS-008: Models are not bundled
 
@@ -134,3 +136,25 @@ admin can change, 14 by default (ADR-0077).
 The instance's health MUST be `degraded` when the newest backup attempt
 failed, or when the last successful backup is older than two days
 (ADR-0077).
+
+## OPS-012: Updates by pull
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 3
+- **Verification:** integration, design
+
+An installation MUST be made from the server image alone and updated with
+`docker compose pull` and `docker compose up --detach`. `deploy/compose.yaml`
+MUST name the project's images by the channel of `SIBILLO_VERSION`, build
+nothing, and state its version in `SIBILLO_COMPOSE_VERSION`; `migrate` MUST
+refuse a Compose file older than the server image needs before it changes
+anything, naming the command that writes the new one. `init` MUST write the
+Compose file and the files it mounts next to `.env`, keep the previous
+Compose file beside the new one, and never replace the search settings. A
+checkout MUST be able to build the images instead, with a second Compose
+file that changes only the services' images and builds (ADR-0149).
+
+Rationale: `pull` brings new images and never a new Compose file; an
+installation must stop before an old file breaks it, not after.
+

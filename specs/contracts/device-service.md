@@ -27,6 +27,10 @@ build is pinned by its digest (REPO-012):
 | `sibillo-device-<version>-linux-<arch>.tar.gz` | A directory `sibillo-device-<version>-linux-<arch>/` with the binary `sibillo-device` |
 | `SHA256SUMS` | The SHA-256 of every other file, as `sha256sum` writes them |
 
+A release publishes these files, signed, and the repositories at
+`sibillo.org` serve its packages, as the [releases contract](releases.md)
+says (DEV-013, ADR-0149).
+
 The build fails when the Go code is not formatted (`gofmt`), when `go vet`
 finds a problem, or when the module has a dependency.
 

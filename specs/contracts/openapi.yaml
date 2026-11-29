@@ -3311,12 +3311,13 @@ paths:
       description: |
         Anonymous callers receive only `status`, as found at most five
         seconds before (ADR-0131). Instance admins also receive
-        the individual checks (OPS-002). The status is `unavailable` when the
+        the individual checks (OPS-002) and the version the instance runs
+        (UX-048, ADR-0149). The status is `unavailable` when the
         database is unreachable or the sandbox driver refuses sandboxes, then
         the answer is `503`; `degraded` when no tenant has a default model
         (ADR-0069), or when backups fail (OPS-011, ADR-0077); `ok` otherwise
         (ADR-0054).
-      x-requirements: [OPS-002, OPS-011, SBX-003, SBX-015, SBX-017]
+      x-requirements: [OPS-002, OPS-011, SBX-003, SBX-015, SBX-017, UX-048]
       security: [{}, { deviceSession: [] }]
       responses:
         "200":
@@ -6467,6 +6468,11 @@ components:
       required: [status]
       properties:
         status: { $ref: "#/components/schemas/HealthStatus" }
+        version:
+          type: string
+          description: |
+            The version the instance runs, such as `0.1.0-alpha.1`. Present
+            only for instance admins (UX-048).
         checks:
           type: object
           description: Present only for instance admins.

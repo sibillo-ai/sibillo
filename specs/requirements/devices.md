@@ -210,18 +210,20 @@ Pairing MUST be the command `sibillo-device pair` (ADR-0148).
 
 ## DEV-013: Repositories of the packages
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** SHOULD
-- **Phase:** 4
-- **Verification:** review
+- **Phase:** 3
+- **Verification:** integration
 
 The packages of DEV-012 SHOULD be served from signed apt and rpm
 repositories at `https://sibillo.org/apt` and `https://sibillo.org/rpm`,
-published with the project's site by a release workflow of the repository,
-so that installed devices receive updates from their package manager. The
-key that signs them MUST be readable only by that workflow, after a
-maintainer's approval of the release, and its public part published at
-`https://sibillo.org/` (ADR-0148).
+rebuilt at every release from the packages of every device service release
+and published with the project's site, so that installed devices receive
+updates from their package manager. The rpm packages, the apt `InRelease`
+and `Release` and the rpm `repomd.xml` MUST be signed with a subkey of the
+project's key, readable only by the release workflow after a maintainer's
+approval, and the key's public part published at `https://sibillo.org/sibillo.asc`
+(ADR-0148, ADR-0149).
 
 Rationale: whoever signs the repositories ships code to every machine that
 installed the packages (T-35).

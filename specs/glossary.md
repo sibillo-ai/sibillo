@@ -182,6 +182,9 @@ new entry here first (ADR-0005).
 | Test tier | One of the four kinds of tests by what they need: unit, database, agent and infrastructure; the first three are the fast tier (REPO-013, ADR-0139). |
 | Fast tier | The unit, database and agent tiers of the tests, run before every commit within two minutes, starting no sandbox, browser or durable worker (REPO-013, ADR-0139). |
 | Checked fake | A stand-in for a real component in the agent tier, such as the sandbox driver, whose behavior a contract suite compares with the real component's in the infrastructure tier (ADR-0139). |
+| Release | A version of the instance (`vX.Y.Z`, or `vX.Y.Z-alpha.N` for a pre-release) or of the device service (`device/vX.Y.Z`), published from its tag by the release workflow after a maintainer's approval (REPO-014, ADR-0149). |
+| Release channel | The tag that follows the latest release of a line, such as `alpha` or `0.1`, by which the Compose file pulls the project's images unless `SIBILLO_VERSION` pins one (OPS-012, ADR-0149). |
+| Compose file version | The whole number `SIBILLO_COMPOSE_VERSION` that a Compose file states, which grows when a release needs a new one; `migrate` refuses an older one (OPS-012, ADR-0149). |
 | Pending test | A test whose requirements are all `accepted` and not yet `implemented`; its failures are reported as expected (ADR-0045). |
 | Invariant | A property that must always hold, typically a security property, verified by tests. |
 | Eval | A repeatable scenario that measures agent behavior against one or more models. |

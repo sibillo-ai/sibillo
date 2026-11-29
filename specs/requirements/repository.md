@@ -162,9 +162,12 @@ pull requests MAY raise them (ADR-0059).
 Every base image of the Dockerfiles of `deploy/images/`, other than a stage
 of the same file or a build context, and every image that
 `deploy/compose.yaml` pulls, MUST be named with its digest, and the web
-app's package manager with its hash; CI MUST fail otherwise. Dependabot
-MUST watch the actions, the Python and web dependencies and the Docker
-images (ADR-0121).
+app's package manager with its hash; CI MUST fail otherwise. The project's
+own images, `ghcr.io/sibillo-ai/<image>:${SIBILLO_VERSION:-<channel>}`, are
+the exception: they are named by tag and verified by their signature
+(OPS-007), and `deploy/compose.build.yaml` names only images it builds.
+Dependabot MUST watch the actions, the Python and web dependencies and the
+Docker images (ADR-0121, ADR-0149).
 
 Rationale: threats T-16 and T-17; a tag can point to other contents
 tomorrow.
@@ -189,4 +192,22 @@ their budgets from CI's workflow (ADR-0139).
 Rationale: in November 2026 most of the suite's hour was spent starting
 infrastructure that the tests did not check, and every feature waited for
 it.
+
+## REPO-014: Releases
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 3
+- **Verification:** unit, review
+
+Releases MUST be made only by the release workflow, from a tag: `vX.Y.Z`
+or `vX.Y.Z-alpha.N` for the instance, `device/vX.Y.Z` for the device
+service, each matching the version in its sources. The workflow MUST run
+in an environment that a maintainer approves for each run, whose secrets no
+other workflow reads, and MUST NOT run for pull requests. Each release MUST
+publish its artifacts on a GitHub Release with their checksums, signed for
+the device service (ADR-0149).
+
+Rationale: whoever releases ships code to every installation and every
+device (T-35).
 
