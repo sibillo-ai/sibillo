@@ -2,7 +2,7 @@
 
 See specs/contracts/device-service.md and the device service section of
 specs/contracts/test-harness.md. The service is built once per test session
-with `docker build --output`, unless `SIBILLO_TEST_DEVICE_DIR` names a
+into an image whose files are copied out, unless `SIBILLO_TEST_DEVICE_DIR` names a
 directory where it was built already. A `ServiceContainer` runs the binary
 in a container of the pinned Debian image, with host networking, so that it
 reaches a device connection the test plays (`FakeInstance`) or the test
@@ -38,7 +38,10 @@ BINARY = "sibillo-device-linux-amd64"
 
 
 def built_device(directory: Path) -> Path:
-    """The directory of the built device service: `SIBILLO_TEST_DEVICE_DIR`, or built into `directory`."""
+    """The directory of the built device service: `SIBILLO_TEST_DEVICE_DIR`, or built into `directory`.
+
+    The build is an image whose `/out` holds the files (device-service.md), copied out with `docker cp`.
+    """
     given = os.environ.get("SIBILLO_TEST_DEVICE_DIR")
     if given:
         path = Path(given)
@@ -47,16 +50,9 @@ def built_device(directory: Path) -> Path:
         assert (path / BINARY).is_file(), f"{path} holds no built device service"
         return path
     directory.mkdir(parents=True, exist_ok=True)
+    image = f"sibillo-test/device-build:{uuid.uuid4().hex[:12]}"
     result = subprocess.run(  # noqa: S603 - a fixed command
-        [  # noqa: S607 - the docker CLI, from the PATH
-            "docker",
-            "build",
-            "--file",
-            "deploy/images/device/Dockerfile",
-            "--output",
-            f"type=local,dest={directory}",
-            ".",
-        ],
+        ["docker", "build", "--quiet", "--file", "deploy/images/device/Dockerfile", "--tag", image, "."],  # noqa: S607
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -64,6 +60,14 @@ def built_device(directory: Path) -> Path:
         check=False,
     )
     assert result.returncode == 0, f"the device service did not build:\n{result.stdout}\n{result.stderr}"
+    try:
+        container = docker("create", image, "true").strip()
+        try:
+            docker("cp", f"{container}:/out/.", str(directory))
+        finally:
+            docker("rm", container, check=False)
+    finally:
+        docker("image", "rm", image, check=False)
     return directory
 
 
