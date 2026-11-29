@@ -78,7 +78,12 @@ minimum needed and nothing else.
 | Function | Returns | Purpose |
 |---|---|---|
 | `auth_find_login(username text)` | `user_id, tenant_id, password_hash, role, instance_admin, disabled` | Password verification (AUTH-001); matches the username ignoring case |
-| `auth_find_session(token_hash bytea)` | `session_id, user_id, tenant_id, role, instance_admin, password_change_required, expires_at, revoked` | Token verification on every request (AUTH-004); no row for a session of a disabled account (AUTH-009, ADR-0105) |
+| `auth_find_session(token_hash bytea)` | `session_id, user_id, tenant_id, role, instance_admin, password_change_required, expires_at, revoked` | Token verification on every request (AUTH-004); no row for a session of a disabled account (AUTH-009, ADR-0105), nor for a paired device (DEV-001, ADR-0148) |
+| `auth_find_device(token_hash bytea)` | `session_id, user_id, tenant_id, role, instance_admin, revoked` | A device credential on the device connection (DEV-001, DEV-011, ADR-0148): only a device session of kind `sibillo-device`, of an account that is not disabled |
+| `device_pairing_start(code_hash bytea, poll_hash bytea, hostname text, os text, version text, source inet, protocol integer)` | `allowed boolean, retry_after_seconds integer, expires_at timestamptz` | A device service asks for a pairing code (DEV-001): refused when 10 pairings were started from `source` in the hour before; else records the pairing, valid for ten minutes. Deletes pairings that expired more than a day earlier |
+| `device_pairing_find(code_hash bytea)` | `allowed boolean, retry_after_seconds integer, found boolean, hostname, os, version, source, requested_at, expires_at` | A signed-in user looks a code up (DEV-001, UX-047): refused when the request context's user had 10 failed lookups or confirmations in the 10 minutes before; a code that is unknown, expired or confirmed is a failure, and recorded |
+| `device_pairing_confirm(code_hash bytea, session_id uuid)` | `allowed boolean, retry_after_seconds integer, confirmed boolean` | Ties the pending pairing with that code to the device session `session_id`, of kind `sibillo-device`, of the request context's user; limited and recorded like `device_pairing_find` |
+| `device_pairing_claim(poll_hash bytea, token_hash bytea)` | `status text, session_id uuid, device_name text`, or no row | A device service polls (DEV-001): `pending` while the pairing waits; once confirmed, and within ten minutes of the confirmation, sets the device session's `token_hash`, marks the pairing claimed and answers `claimed`, once; no row otherwise |
 | `auth_touch_session(session_id uuid)` | — | Sets `last_used_at` to now and `expires_at` to 90 days later, for a session that is neither revoked nor expired (ADR-0049) |
 | `auth_record_login_attempt(username text, source inet, success boolean)` | `allowed boolean, retry_after_seconds integer` | Rate limiting (AUTH-006), by the rules below |
 | `auth_check_login_attempt(username text, source inet)` | `allowed boolean, retry_after_seconds integer` | Whether an attempt would be refused now, by the same rules, recording and deleting nothing; called before a password is checked (AUTH-006, ADR-0118) |
@@ -126,7 +131,9 @@ these are the only policies for that role:
 |---|---|---|
 | `tenants` | `SELECT`, `INSERT` | `bootstrap_instance` |
 | `users` | `SELECT`, `INSERT`, `DELETE` | `auth_find_login`, `auth_find_session`, `auth_take_sign_in`, `bootstrap_instance`, `remove_passkeys`, the task functions, for the account's state, and the administration functions; `DELETE` only by `delete_account` |
-| `device_sessions` | `SELECT`, `UPDATE` | `auth_find_session`, `auth_touch_session`, `revoke_sessions_of_user` |
+| `device_sessions` | `SELECT`, `UPDATE` | `auth_find_session`, `auth_find_device`, `auth_touch_session`, `revoke_sessions_of_user`, `device_pairing_confirm`, `device_pairing_claim` |
+| `device_pairings` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | the `device_pairing_*` functions |
+| `pairing_attempts` | `SELECT`, `INSERT`, `DELETE` | `device_pairing_find`, `device_pairing_confirm`, which also delete rows older than the window |
 | `notification_subscriptions` | `SELECT`, `DELETE` | `revoke_sessions_of_user`, as a password is reset (AUTH-013) |
 | `usage_ledger` | `SELECT` | `usage_of_user` |
 | `login_attempts` | `SELECT`, `INSERT`, `DELETE` | `auth_record_login_attempt`, which also deletes rows older than the rate-limit window, and `auth_check_login_attempt`, which only reads |
@@ -256,8 +263,10 @@ Every foreign key that references `users` deletes on cascade, so that
 | `device_name` | text | not null |
 | `created_at` | timestamptz | not null |
 | `last_used_at` | timestamptz | not null |
-| `expires_at` | timestamptz | not null; 90 days after the last use (ADR-0049) |
+| `expires_at` | timestamptz | not null; 90 days after the last use (ADR-0049); `infinity` for a paired device (ADR-0148) |
 | `revoked_at` | timestamptz | null while valid |
+| `kind` | text | not null, default `sibillo-web`; `sibillo-web` for a sign-in of the web app, `sibillo-device` for a paired device, whose token is its device credential (DEV-001, ADR-0148) |
+| `needs_update` | text | `device` or `instance` while the device's latest handshake was refused for its protocol version, else null (DEV-014) |
 | `device_status` | jsonb | the latest device status the web app reported over its device connection (DEV-006, ADR-0147); null until it first connects |
 | `status_at` | timestamptz | when `device_status` was reported |
 | `device_tools` | text[] | not null, default `{}`; the tools of its kind that Sibillo defines and that the device listed on its latest device connection (DEV-004, ADR-0147) |
@@ -266,7 +275,10 @@ Policies: all operations where `tenant_id = app_tenant_id()` and
 `user_id = app_user_id()`. `INSERT` at login happens after the context is set
 from the verified credentials. A device session of the web app is a
 connected device (DEV-008): `device_name` is its name, which its user may
-change.
+change. A paired device is a device session of kind `sibillo-device`,
+inserted by the API as its user confirms the pairing code, with a token hash
+of a random value that no one knows until `device_pairing_claim` sets the
+hash of its device credential; it is not a sign-in.
 
 ### `device_connections` (private)
 
@@ -332,6 +344,38 @@ A subscription is used only while its device session is valid (ADR-0101).
 
 No policies for `sibillo_app`: accessed only through
 `auth_record_login_attempt`. Rows older than the rate-limit window are deleted.
+
+### `device_pairings`
+
+The pairings device services asked for (DEV-001, ADR-0148). Not private: a
+pairing has no user until it is confirmed.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `code_hash` | bytea | not null, unique; SHA-256 of the pairing code, without its dash |
+| `poll_hash` | bytea | not null, unique; SHA-256 of the poll token |
+| `hostname`, `os`, `version` | text | not null; as the device gave them, untrusted |
+| `source` | inet | the address the request came from |
+| `protocol` | integer | not null; the device protocol version agreed (DEV-014) |
+| `requested_at`, `expires_at` | timestamptz | not null; `expires_at` ten minutes after `requested_at` |
+| `tenant_id`, `user_id`, `session_id` | uuid | null until confirmed; the paired device, (`tenant_id`, `user_id`, `session_id`) references `device_sessions` on delete cascade |
+| `confirmed_at`, `claimed_at` | timestamptz | null until confirmed, and claimed |
+
+No policies for `sibillo_app`: accessed only through the `device_pairing_*`
+functions.
+
+### `pairing_attempts`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | bigint | identity |
+| `tenant_id`, `user_id` | uuid | not null; the user who looked a code up |
+| `created_at` | timestamptz | not null |
+
+The failed lookups and confirmations of pairing codes (DEV-001). No policies
+for `sibillo_app`: accessed only through `device_pairing_find` and
+`device_pairing_confirm`. Rows older than 10 minutes are deleted.
 
 ### `passkeys`
 
@@ -1035,11 +1079,13 @@ keys, not by privileges of `sibillo_app`.
 |---|---|
 | `tenants` | `SELECT`, `INSERT` |
 | `users` | `SELECT` on every column except `password_hash`; `INSERT`; `UPDATE` of `display_name`, `password_hash`, `password_change_required`, `role`, `disabled_at` |
-| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at`, `device_name`, `device_status`, `status_at` and `device_tools` |
+| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at`, `device_name`, `device_status`, `status_at`, `device_tools` and `needs_update` |
 | `device_connections` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `seen_at` and `closed_at` |
 | `device_calls` | `SELECT`, `INSERT`; `UPDATE` of `status`, `sent_connection_id`, `result` and `answered_at` |
 | `notification_subscriptions` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `login_attempts` | none |
+| `device_pairings` | none |
+| `pairing_attempts` | none |
 | `passkeys` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `sign_count` and `last_used_at` |
 | `passkey_challenges` | `SELECT`, `INSERT`, `DELETE` |
 | `folders` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |

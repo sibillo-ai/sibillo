@@ -1,0 +1,83 @@
+# Device service contract
+
+The program `sibillo-device`, the device service for Linux (DEV-001,
+DEV-003, DEV-007, DEV-009, DEV-012, DEV-014, ADR-0148): its commands, its
+files and how it is built. It talks to the instance as the
+[device protocol contract](device-protocol.md) says, with the kind
+`sibillo-device`, and supports device protocol versions 1 to 1.
+
+## Build
+
+From the repository root,
+
+```
+docker build --file deploy/images/device/Dockerfile --output type=local,dest=DIR .
+```
+
+builds and checks the service in containers only, and writes to `DIR`:
+
+| File | What |
+|---|---|
+| `sibillo-device-linux-amd64`, `sibillo-device-linux-arm64`, `sibillo-device-linux-armv7` | The static binaries |
+| `sibillo-device_<version>_amd64.deb`, `_arm64.deb`, `_armhf.deb` | The Debian packages |
+| `sibillo-device-<version>-1.x86_64.rpm`, `.aarch64.rpm`, `.armv7hl.rpm` | The RPM packages |
+| `sibillo-device-<version>-linux-<arch>.tar.gz` | A directory `sibillo-device-<version>-linux-<arch>/` with the binary `sibillo-device` |
+| `SHA256SUMS` | The SHA-256 of every other file, as `sha256sum` writes them |
+
+The build fails when the Go code is not formatted (`gofmt`), when `go vet`
+finds a problem, or when the module has a dependency.
+
+## Commands
+
+Every command but `run` and `version` needs root. A command that fails
+writes why on stderr and exits with a code other than 0.
+
+| Command | What it does |
+|---|---|
+| `sibillo-device version` | Prints `sibillo-device <version> (device protocol <min>-<max>)` |
+| `sibillo-device pair <instance URL>` | Starts a pairing, prints `Pairing code: XXXX-XXXX` and `Confirm it at <instance URL>/settings?section=devices`, each on a line of its own, and polls. Once confirmed, writes the configuration and the credential, prints `Paired as "<name>".`, and, when systemd runs, enables and starts the service. Exits `1` when the code expires, `2` when the protocol versions do not meet, after printing whether the device or the instance needs an update |
+| `sibillo-device run` | The service: keeps the device connection, reports the status and runs the tools; exits `0` on `SIGTERM`, `3` when it is not paired, `4` when its device was revoked (`4401`) |
+| `sibillo-device status` | Prints the instance, the device's name and the account it runs as, and the latest state of its connection, from its state file |
+| `sibillo-device configure --dedicated`, `--as-user <name>`, `--sudo` or `--root` | Chooses the account the service runs as (DEV-007), and restarts it when systemd runs |
+| `sibillo-device install` | Sets the binary up as the packages do (DEV-012): copies itself to `/usr/local/bin/sibillo-device`, writes the unit to `/etc/systemd/system/` and the user to `/etc/sysusers.d/`, and creates the user; it does not start the service |
+| `sibillo-device uninstall` | Stops the service and removes what `install` wrote; with `--purge`, also the configuration and the state |
+
+The instance URL must be `https`, except for a loopback host, which may be
+`http`. `run` reconnects as the device protocol contract says; after `4409`
+it waits 60 seconds, and after a refusal for its protocol version, an hour.
+
+## Files
+
+| Path | What |
+|---|---|
+| `/etc/sibillo-device/config.json` | `{"instance": <URL>, "device_id": <ID>, "name": <name>}`, mode `0644` |
+| `/etc/sibillo-device/credential` | The device credential, mode `0600`, owned by root |
+| `/var/lib/sibillo-device/` | The state directory, owned by the service's account: `state.json`, the latest state of the connection, and `outputs/`, the whole outputs that a result cut (DEV-003), each mode `0600`, removed after 24 hours |
+| `sibillo-device.service` | The systemd unit: `User=sibillo-device`, `NoNewPrivileges=yes`, `StateDirectory=sibillo-device`, `LoadCredential=credential:/etc/sibillo-device/credential`, `ConditionPathExists=/etc/sibillo-device/credential`, `Restart=on-failure`, `RestartPreventExitStatus=3 4` |
+| `sibillo-device.conf` of `sysusers.d` | The system user `sibillo-device`, home `/var/lib/sibillo-device`, no login shell |
+| `/etc/systemd/system/sibillo-device.service.d/account.conf` | Written by `configure` for any account but the dedicated one: `User=` of the account, and, for `--sudo` and `--root`, `NoNewPrivileges=no` |
+| `/etc/sudoers.d/sibillo-device` | Written by `configure --sudo`, removed by any other choice: `sibillo-device ALL=(ALL) NOPASSWD: ALL` |
+
+The service reads its credential from `$CREDENTIALS_DIRECTORY/credential`
+when systemd gives it one, else from the configuration directory. The
+environment variables `SIBILLO_DEVICE_CONFIG_DIR` and
+`SIBILLO_DEVICE_STATE_DIR` move the configuration and the state directory,
+for tests; the state directory is otherwise `$STATE_DIRECTORY`, when systemd
+gives one.
+
+## Packages
+
+The `.deb` and the `.rpm` are named `sibillo-device`. They install
+`/usr/bin/sibillo-device`, the unit in `/usr/lib/systemd/system/` and the
+user in `/usr/lib/sysusers.d/`, create the user as they are installed, and
+never pair or start the service. Removing a package stops the service and
+keeps `/etc/sibillo-device/`.
+
+## Status
+
+The service reports, as `notifications/sibillo/status`, `kind`, `version`,
+`os` (the `PRETTY_NAME` of `/etc/os-release`, else `Linux`), `hostname`,
+`uptime_s`, `disk_free_bytes` of the file system of its state directory,
+`temperature_c` where the kernel gives one, `account`, the name of the
+account it runs as, and `sudo`, whether that account may run `sudo` without
+a password.

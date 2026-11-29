@@ -3,20 +3,37 @@
 A user's own machines and phone, connected to the instance, offering tools
 that run on them: diagnosing a server, installing updates, reading logs,
 editing files. Background: ADR-0063. The web app is the first device, on
-the protocol the device service will use (ADR-0147).
+the protocol the device service uses (ADR-0147); the device service for
+Linux is ADR-0148.
 
 ## DEV-001: Pairing a device to one user
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
-- **Verification:** integration
+- **Verification:** integration, security
 
 A user MUST be able to pair a device to their account by confirming, while
 signed in, a code the device service shows. A paired device MUST belong to
 exactly one user and MUST NOT be shared with or usable by any other user. The
 user MUST be able to list their devices and revoke any of them; a revoked
 device MUST be disconnected at once and unable to reconnect.
+
+A code MUST be valid for ten minutes and confirmed once. Before the user
+confirms it, the app MUST show the name and operating system the device
+gave, the address its request came from and when it was made, with a
+warning to confirm only a code shown by their own machine. The device MUST
+receive its device credential once, on its first poll after the
+confirmation. Starting a pairing MUST be limited per source address, and
+looking up a code per user. The device credential MUST be accepted only by
+the device connection, never as a sign-in of the API; it MUST NOT expire
+with time, and MUST end when the device is revoked, or the user's account
+is disabled or given a new initial password. Paired devices MUST NOT be
+listed among the user's sign-ins (AUTH-004) (ADR-0148).
+
+Rationale: a stranger may try to have a user confirm the code of the
+stranger's machine, which would then receive the user's approved calls
+(T-34).
 
 ## DEV-002: Outbound connection
 
@@ -36,17 +53,23 @@ closed (ADR-0147).
 
 ## DEV-003: The device service's tools
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
 
 On Linux, the device service MUST offer the tools `run_command`, `read_file`
 (with line ranges), `write_file`, `edit_file` (replacing an exact piece of
-text), `list_directory`, `find_files` and `search_text`. Output returned to
-the instance MUST be bounded like the sandbox's (AGT-014), and the agent's
-instructions MUST tell it to search before reading and to read only what it
-needs.
+text), `list_directory`, `find_files` and `search_text`, which the model is
+offered as `device_<tool>`, as the device protocol contract describes them.
+`run_command` MUST run its command with `bash -c`, without a terminal and
+with stdin closed, and MUST kill the command's whole process group after its
+timeout, 120 seconds unless the call gives another of at most 600. The text
+of a result MUST be at most 10 000 characters; a longer output MUST be cut
+to its beginning and end and kept whole on the device for 24 hours, where
+`device_read_file` can read the rest (AGT-014). The agent's instructions
+MUST tell it to search before reading and to read only what it needs
+(ADR-0148).
 
 ## DEV-004: Several devices in one run
 
@@ -99,14 +122,17 @@ status is kept, and only the device's owner can see it (ADR-0147).
 
 ## DEV-007: Least privilege by default
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
 
 The device service MUST run as a dedicated unprivileged user without `sudo`
-by default. Running it with `sudo` rights or as root MUST be an explicit
-choice of the device's owner at installation.
+by default. Running it as another existing user, with `sudo` rights or as
+root MUST be an explicit choice of the device's owner, made on the device
+with `sibillo-device configure`. The device's status MUST say which account
+the service runs as and whether it has `sudo`, and its credential MUST stay
+readable by root alone, whatever the account (ADR-0148).
 
 ## DEV-008: The web app as a device
 
@@ -127,13 +153,14 @@ SHOULD receive its path (ADR-0147).
 
 ## DEV-009: Platforms
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
-- **Verification:** e2e
+- **Verification:** integration
 
-The device service MUST support Linux. Support for macOS and Windows MAY
-follow later.
+The device service MUST support Linux with systemd on `amd64`, `arm64` and
+`armv7`, as one static binary per architecture that needs nothing else
+installed. Support for macOS and Windows MAY follow later (ADR-0148).
 
 ## DEV-010: Events of a connected device
 
@@ -165,3 +192,53 @@ act only as the device it authenticated as, of its own user (ADR-0147).
 Rationale: a WebSocket handshake carries cookies but no CSRF token, so
 another site could otherwise open the device connection with the user's
 session, receive their calls and answer them.
+
+## DEV-012: Packages of the device service
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 3
+- **Verification:** integration
+
+The device service MUST be built, from the repository alone, as a `.deb`
+and an `.rpm` for each architecture of DEV-009, and as a tarball with its
+binary. Installing a package MUST install the binary, a systemd unit and
+the dedicated user of DEV-007, and MUST NOT pair the device or start the
+service unpaired. The binary of the tarball MUST set itself up the same way
+with `sibillo-device install`, and undo it with `sibillo-device uninstall`.
+Pairing MUST be the command `sibillo-device pair` (ADR-0148).
+
+## DEV-013: Repositories of the packages
+
+- **Status:** draft
+- **Priority:** SHOULD
+- **Phase:** 4
+- **Verification:** review
+
+The packages of DEV-012 SHOULD be served from signed apt and rpm
+repositories at `https://sibillo.org/apt` and `https://sibillo.org/rpm`,
+published with the project's site by a release workflow of the repository,
+so that installed devices receive updates from their package manager. The
+key that signs them MUST be readable only by that workflow, after a
+maintainer's approval of the release, and its public part published at
+`https://sibillo.org/` (ADR-0148).
+
+Rationale: whoever signs the repositories ships code to every machine that
+installed the packages (T-35).
+
+## DEV-014: Versions of the device protocol
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 3
+- **Verification:** integration
+
+A device and the instance MUST each state the range of device protocol
+versions they support, and MUST use the highest version in both. When the
+ranges do not meet, the instance MUST refuse the device connection and the
+pairing with the range it supports and its version, the device service MUST
+say whether the device or the instance needs an update, and the user's list
+of devices MUST show which (ADR-0148).
+
+Rationale: a package manager updates a device on its own schedule, and the
+instance admin the instance on theirs.

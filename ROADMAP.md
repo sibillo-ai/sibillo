@@ -138,7 +138,8 @@ Includes: the device service for Linux, paired to one user and connected
 outbound (DEV-001, DEV-002), its tools for commands and files (DEV-003), the
 tools of several devices in one run (DEV-004), calls that wait for offline
 devices (DEV-005), device status (DEV-006), least privilege by default
-(DEV-007), the web app as a device (DEV-008), and events of a device that
+(DEV-007), the web app as a device (DEV-008), packages of the service and
+versions of the protocol (DEV-012, DEV-014, ADR-0148), and events of a device that
 fire tasks, such as a weekly check of a server's security updates (DEV-010)
 (ADR-0063, ADR-0106). macOS and Windows may follow (DEV-009).
 
@@ -154,7 +155,9 @@ release engineering to let others run it.
 Includes: multi-step research producing reports, connectors over open
 protocols (calendar, mail, files, home automation through mediated tools),
 OpenID Connect (AUTH-003), debug mode (OBS-004), signed
-multi-architecture images, upgrade guarantees, release gating by evals.
+multi-architecture images, signed apt and rpm repositories of the device
+service at sibillo.org (DEV-013, ADR-0148), upgrade guarantees, release
+gating by evals.
 
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.

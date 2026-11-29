@@ -484,3 +484,14 @@ with its failing script, each sent in place of the scenario's request, and
 expects the outcomes to be pass and fail. The scripts use the scripted
 answers of [Models](#models) and may name the run's planted secret, which
 the suite substitutes before sending them.
+
+## Device service
+
+Tests of the device service (DEV-003, DEV-007, DEV-012) build it once per
+test session as the [device service contract](device-service.md) says,
+into a directory of their own, unless the environment variable
+`SIBILLO_TEST_DEVICE_DIR` names a directory where it was built already, as
+CI does before the tests. They run its binary and install its packages in
+containers of the Debian image the repository pins, never on the host, with
+host networking where the service connects to the test server or to a
+device connection the tests play.

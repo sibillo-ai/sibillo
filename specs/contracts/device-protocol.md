@@ -1,8 +1,11 @@
 # Device protocol contract
 
-How a connected device and the instance talk (DEV-002, DEV-011, ADR-0063,
-ADR-0147). The web app is the first device to use it; the device service
-will use it unchanged, with a credential of its own (DEV-001).
+How a connected device and the instance talk (DEV-002, DEV-011, DEV-014,
+ADR-0063, ADR-0147, ADR-0148). The web app and the device service use it
+alike; the device service authenticates with its device credential
+(DEV-001).
+
+This document describes version 1 of the device protocol.
 
 ## Connection
 
@@ -14,12 +17,15 @@ will use it unchanged, with a credential of its own (DEV-001).
     refused unless its `Origin` header is the instance's public origin, which
     `GET /me/devices` gives as `connect_origin`: a web app opened at another
     origin, or on an instance without one, does not try;
-  - the device service will send its device credential in the
-    `Authorization` header, as `Bearer <credential>` (DEV-001, not yet
-    accepted).
+  - the device service sends its device credential in the `Authorization`
+    header, as `Bearer <credential>` (DEV-001); a handshake with an
+    `Authorization` header is authenticated by it alone, whatever its
+    `Origin` and cookies. A device credential is accepted only here, and a
+    session cookie only for a device session of the web app.
 - A refused handshake gets an HTTP status and a problem of the API contract
-  (API-007): `401` with `auth.unauthenticated`, or `403` with
-  `device.origin_refused`.
+  (API-007): `401` with `auth.unauthenticated`, `403` with
+  `device.origin_refused`, or `409` with `device.protocol_unsupported`
+  (see Versions).
 - A device has at most one open connection: a new one, from another tab or
   after a reload, replaces the older, which the instance closes with code
   `4409`, wherever it is held. A device does not reconnect after `4409`
@@ -33,6 +39,49 @@ will use it unchanged, with a credential of its own (DEV-001).
   most the instance's upload limit plus 64 KiB; a larger message closes the
   connection with `1009`.
 
+## Pairing
+
+A device service obtains its device credential with the operations of the
+API contract tagged `devices` (DEV-001):
+
+1. `POST /v1/devices/pairings`, without an account, with the device's
+   hostname, operating system, version and the protocol versions it
+   supports, answers with a pairing code, a poll token, when they expire
+   and how often to poll.
+2. The device shows the code and the page `<instance>/settings?section=devices`,
+   and polls `POST /v1/devices/pairings/claim` with its poll token, no more
+   often than it was told; the answer is `202` while the code waits.
+3. A signed-in user looks the code up and confirms it in the app
+   (`/me/devices/pairings/lookup`, `/me/devices/pairings/confirm`).
+4. The next poll answers, once, with the device's ID, its name and its
+   device credential, `sbd_` followed by 43 characters of base64url. A code
+   that expired, was never issued or was claimed answers `404`.
+
+## Versions
+
+The device protocol has a version, an integer that grows only with a change
+a device or an instance of the previous version could not follow (DEV-014).
+The instance supports versions 1 to 1.
+
+- The device service states the versions it supports in the handshake, as
+  the header `Sibillo-Device-Protocols: <min>-<max>`, and when it starts a
+  pairing. The web app sends none, and speaks the instance's version, as it
+  is served by the instance.
+- The instance answers an accepted handshake with the headers
+  `Sibillo-Device-Protocol: <version>`, the highest version both support,
+  `Sibillo-Device-Protocols: <min>-<max>`, its own range, and
+  `Sibillo-Version: <version>`, its release version.
+- When the ranges do not meet, the handshake is refused, once the device is
+  authenticated, with `409` and the problem `device.protocol_unsupported`,
+  which carries `instance_protocols` as `{min, max}` and `instance_version`.
+  The instance records which side needs an update: the device, when its
+  highest version is below the instance's lowest, else the instance; the
+  list of devices shows it (`needs_update`) until a handshake of the device
+  is accepted. The device service says so too, and does not retry sooner
+  than once an hour.
+- A malformed `Sibillo-Device-Protocols` header is refused with `422` and
+  `request.validation_failed`.
+
 ## Roles
 
 The device is the MCP **server**; the instance is the MCP **client**. They
@@ -45,8 +94,14 @@ sends `initialize`; the device answers with:
 - `serverInfo.version`: the version of its program;
 - `capabilities.tools`: `{}`, with no `listChanged`.
 
+The instance sends, in `initialize`, `clientInfo` with its name `sibillo`
+and its release version, and the version of the device protocol in use as
+`capabilities.experimental["sibillo/device-protocol"]`, `{version}`.
+
 The instance then sends `notifications/initialized` and `tools/list`. A
-device whose `serverInfo.name` is not a known kind is closed with `4400`.
+device whose `serverInfo.name` is not a known kind, or not the kind of its
+device session (`sibillo-web` for a cookie, `sibillo-device` for a device
+credential), is closed with `4400`.
 
 The connection is recorded, and the device counts as online, only once it
 has answered `tools/list`, so that a device shown online already offers its
@@ -80,6 +135,33 @@ a photo, adding a number if the name is taken, and gives the model its path
 and size. A result larger than the upload limit is refused, and the model is
 told so.
 
+### Tools of `sibillo-device` (DEV-003)
+
+The model is offered each tool as `device_<tool>`, with the `device`
+argument of every device tool; the device lists and receives it under the
+name below. Paths are absolute, or relative to the home directory of the
+service's account.
+
+| Tool | Arguments | What it does |
+|---|---|---|
+| `run_command` | `command`: string, at most 10 000 characters; `cwd`: optional path; `timeout_s`: optional integer from 1 to 600, 120 by default | Runs `bash -c <command>` without a terminal, stdin closed, stdout and stderr together, in `cwd` or the home directory; after the timeout, kills its process group. Answers with the exit code, whether it timed out, and the output |
+| `read_file` | `path`; `offset`: optional first line, from 1; `limit`: optional number of lines, 2000 by default | The lines, each preceded by its number and a tab |
+| `write_file` | `path`; `content`: string, at most 1 MiB | Writes the file, creating its parent directories; answers with the bytes written |
+| `edit_file` | `path`; `old_text`; `new_text`; `replace_all`: optional boolean, false by default | Replaces `old_text`, which must occur exactly once unless `replace_all`; answers with the number of replacements |
+| `list_directory` | `path`: optional, the home directory by default | One line per entry, at most 1000: its type, size, time of change and name |
+| `find_files` | `pattern`: a glob, where `**` matches any number of directories; `path`: optional root | The matching paths, at most 1000 |
+| `search_text` | `pattern`: a regular expression of Go's syntax; `path`: optional root; `glob`: optional, the files to search; `ignore_case`: optional boolean | One line per match, `<path>:<line>:<text>`; binary files and files over 10 MiB are skipped |
+
+Every result is one text block, and `structuredContent` where the table
+says what it answers with: for `run_command`, `{exit_code, timed_out}`. Its
+text is at most 10 000 characters: a longer one is cut to its first 6 000
+and last 3 000 characters, with a line in between that gives the length of
+the whole and where it is kept, in the service's state directory, for 24
+hours, so that `device_read_file` reads the rest (AGT-014). A tool that
+cannot run answers with `isError: true` and one text block that says why.
+The instance cuts any text it receives to the same bound, and treats it as
+untrusted content (AGT-003).
+
 ## Calls
 
 - The instance sends a device call with `tools/call`. Its JSON-RPC `id` is
@@ -110,6 +192,9 @@ after `notifications/initialized`, and about once a minute after that, with
 | `uptime_s` | integer | the device service |
 | `disk_free_bytes` | integer | the device service |
 | `temperature_c` | number | the device service, where available |
+| `hostname` | string | the device service |
+| `account` | string | the device service: the account it runs as |
+| `sudo` | boolean | the device service: whether its account may use `sudo` |
 
 Unknown fields are dropped; strings are cut to 200 characters. The status is
 untrusted content: it is shown to its owner and told to the model in the

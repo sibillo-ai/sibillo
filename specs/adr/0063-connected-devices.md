@@ -22,7 +22,9 @@ Inference stays on the instance; only the tools need to run on the device.
    one user: the service shows a code, the signed-in user confirms it, and the
    device receives a credential of its own, revocable at any time (DEV-001).
    Amended by ADR-0147: the device protocol is MCP over a WebSocket, and a
-   signed-in web app is a device without pairing.
+   signed-in web app is a device without pairing. Amended by ADR-0148: the
+   code is confirmed in the app, which shows where the request came from,
+   and the credential is never a sign-in.
 2. **A device is a set of tools, not a workspace.** Devices offer different
    tools (a server a shell, a phone its location), and one run may use the
    sandbox and several devices at once, so each device's tools are offered
@@ -50,7 +52,8 @@ Inference stays on the instance; only the tools need to run on the device.
    only the latest is kept, visible to its owner (DEV-006).
 7. **Least privilege.** The service runs as a dedicated unprivileged user
    without `sudo`, unless the owner chooses otherwise at installation
-   (DEV-007).
+   (DEV-007). Amended by ADR-0148: the owner chooses on the device, with a
+   command, since a package cannot ask.
 8. **The web app is a device too,** while in the foreground, with the tools a
    browser allows: location, a photo, a picked file (DEV-008).
 9. **Linux first**; macOS and Windows may follow (DEV-009).

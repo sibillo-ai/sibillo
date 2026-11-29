@@ -689,6 +689,9 @@ paths:
       tags: [auth]
       operationId: listMySessions
       summary: List the user's device sessions.
+      description: |
+        Only the sign-ins of the user: paired devices are listed with their
+        devices (DEV-001, ADR-0148).
       x-requirements: [AUTH-004]
       responses:
         "200":
@@ -781,10 +784,11 @@ paths:
       summary: The user's connected devices, with their status.
       description: |
         Each device session of the web app is a connected device (DEV-008,
-        ADR-0147), listed while it is valid, most recently seen first. The
+        ADR-0147), and each paired device too (DEV-001, ADR-0148), listed
+        while it is valid, most recently seen first. The
         device protocol is described in `device-protocol.md`, not here: a
         device connects with a WebSocket to `/v1/devices/connect`.
-      x-requirements: [DEV-006, DEV-008, UX-046, TEN-006]
+      x-requirements: [DEV-001, DEV-006, DEV-008, DEV-014, UX-046, UX-047, TEN-006]
       responses:
         "200":
           description: The user's devices.
@@ -833,6 +837,21 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "413": { $ref: "#/components/responses/PayloadTooLarge" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
+    delete:
+      tags: [devices]
+      operationId: revokeMyDevice
+      summary: Revoke one of the user's devices.
+      description: |
+        A paired device's credential ends; a web app's device session is
+        revoked, as with `revokeMySession`. Its open connection is closed
+        with `4401` at once, and `device_changed` is announced (DEV-001,
+        DEV-011, ADR-0148).
+      x-requirements: [DEV-001, DEV-011, UX-047, TEN-006]
+      responses:
+        "204": { description: Device revoked. }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
 
   /me/devices/{device_id}/connections:
     parameters:
@@ -857,6 +876,131 @@ paths:
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "404": { $ref: "#/components/responses/NotFound" }
+
+  /me/devices/pairings/lookup:
+    post:
+      tags: [devices]
+      operationId: lookUpDevicePairing
+      summary: What a device service that shows a pairing code said of itself.
+      description: |
+        The code may be typed in either case, with or without its dash. A
+        code that is unknown, expired or already confirmed answers `404`;
+        more than ten such answers to a user within ten minutes are refused
+        with `429` and `Retry-After`, whatever the code (DEV-001, ADR-0148).
+        The name and the operating system are the device's own words:
+        untrusted, shown and never followed.
+      x-requirements: [DEV-001, UX-047]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PairingCode" }
+      responses:
+        "200":
+          description: The pairing that waits for the code.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PairingRequest" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /me/devices/pairings/confirm:
+    post:
+      tags: [devices]
+      operationId: confirmDevicePairing
+      summary: Pair the device service that shows this code to the user, under a name.
+      description: |
+        Makes a paired device of the user, which receives its device
+        credential on its next poll, and announces `device_changed` on the
+        user's stream of changes. Answered and limited like a lookup
+        (DEV-001, ADR-0148).
+      x-requirements: [DEV-001, UX-047, TEN-006]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PairingConfirmation" }
+      responses:
+        "201":
+          description: The paired device, not yet connected.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Device" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /devices/pairings:
+    post:
+      tags: [devices]
+      operationId: startDevicePairing
+      summary: A device service asks for a pairing code.
+      description: |
+        Needs no account. At most ten pairings are started from one source
+        address in an hour; more are refused with `429` and `Retry-After`.
+        When the device's protocol versions do not meet the instance's, the
+        answer is `409` with `device.protocol_unsupported` (DEV-014). The
+        poll token and the code are returned only once (DEV-001, ADR-0148).
+      x-requirements: [DEV-001, DEV-014]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PairingStart" }
+      responses:
+        "201":
+          description: The pairing, waiting for its code to be confirmed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Pairing" }
+        "409": { $ref: "#/components/responses/ProtocolUnsupported" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /devices/pairings/claim:
+    post:
+      tags: [devices]
+      operationId: claimDevicePairing
+      summary: A device service polls for its device credential.
+      description: |
+        Needs no account: the poll token is the proof. `202` while the code
+        waits for a user; once confirmed, the first poll answers `200` with
+        the device credential, and every later one `404`, as do a token
+        that is unknown and a pairing that expired (DEV-001, ADR-0148).
+      x-requirements: [DEV-001]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PairingClaim" }
+      responses:
+        "200":
+          description: The device credential, returned only once.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PairedDevice" }
+        "202":
+          description: The code waits for a user to confirm it.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, enum: [pending] }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
 
   /me/passkeys:
     get:
@@ -3218,7 +3362,7 @@ components:
       name: device_id
       in: path
       required: true
-      description: A connected device; for the web app, the ID of its device session (ADR-0147).
+      description: A connected device; the ID of its device session, of the web app or paired (ADR-0147, ADR-0148).
       schema: { $ref: "#/components/schemas/Id" }
     SessionId:
       name: session_id
@@ -3435,6 +3579,21 @@ components:
         application/problem+json:
           schema: { $ref: "#/components/schemas/Problem" }
           example: { type: "about:blank", title: "Not found", status: 404, code: "resource.not_found" }
+    ProtocolUnsupported:
+      description: |
+        The device's protocol versions do not meet the instance's
+        (`device.protocol_unsupported`, DEV-014); the problem carries
+        `instance_protocols` and `instance_version`.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+          example:
+            type: "about:blank"
+            title: "Unsupported device protocol"
+            status: 409
+            code: "device.protocol_unsupported"
+            instance_protocols: { min: 1, max: 1 }
+            instance_version: "0.1.0"
     Conflict:
       description: A resource with the same unique name already exists.
       content:
@@ -3551,6 +3710,7 @@ components:
         - auth.passkey_rejected
         - auth.password_change_required
         - device.origin_refused
+        - device.protocol_unsupported
         - permission.denied
         - resource.not_found
         - resource.conflict
@@ -3614,6 +3774,11 @@ components:
             properties:
               location: { type: string, description: "JSON pointer or parameter name." }
               code: { type: string }
+        instance_protocols:
+          description: For `device.protocol_unsupported`, the device protocol versions the instance supports (DEV-014).
+          allOf:
+            - $ref: "#/components/schemas/ProtocolRange"
+        instance_version: { type: string, description: "For `device.protocol_unsupported`, the instance's release version." }
 
     LoginRequest:
       type: object
@@ -3760,12 +3925,21 @@ components:
 
     Device:
       type: object
-      description: A connected device of the user (DEV-006, DEV-008, ADR-0147).
-      required: [id, name, kind, online, last_seen_at, status, current]
+      description: A connected device of the user (DEV-001, DEV-006, DEV-008, ADR-0147, ADR-0148).
+      required: [id, name, kind, online, last_seen_at, status, current, needs_update]
       properties:
         id: { $ref: "#/components/schemas/Id" }
         name: { type: string }
-        kind: { type: string, enum: [sibillo-web] }
+        kind:
+          type: string
+          enum: [sibillo-web, sibillo-device]
+          description: "`sibillo-web` for a device session of the web app, `sibillo-device` for a paired device."
+        needs_update:
+          type: [string, "null"]
+          enum: [device, instance, null]
+          description: |
+            Which side needs an update, when the device's latest handshake
+            was refused for its protocol version; null otherwise (DEV-014).
         online: { type: boolean, description: "Whether it has a device connection open (DEV-002)." }
         last_seen_at:
           description: The latest refresh of its connections; null if it never connected.
@@ -3780,6 +3954,89 @@ components:
           type: [object, "null"]
           additionalProperties: true
         current: { type: boolean, description: "True for the device session making the request." }
+
+    ProtocolRange:
+      type: object
+      required: [min, max]
+      additionalProperties: false
+      properties:
+        min: { type: integer, minimum: 1, maximum: 1000 }
+        max: { type: integer, minimum: 1, maximum: 1000 }
+
+    PairingStart:
+      type: object
+      required: [hostname, os, version, protocols]
+      additionalProperties: false
+      properties:
+        hostname: { type: string, minLength: 1, maxLength: 253 }
+        os: { type: string, minLength: 1, maxLength: 200 }
+        version: { type: string, minLength: 1, maxLength: 50 }
+        protocols: { $ref: "#/components/schemas/ProtocolRange" }
+
+    Pairing:
+      type: object
+      required: [code, poll_token, expires_at, interval_s, protocol, instance_protocols, instance_version]
+      properties:
+        code:
+          type: string
+          pattern: "^[23456789BCDFGHJKLMNPQRSTVWXZ]{4}-[23456789BCDFGHJKLMNPQRSTVWXZ]{4}$"
+          description: The pairing code, which the device shows.
+        poll_token: { type: string, description: "The secret the device polls with; returned only once." }
+        expires_at:
+          description: Ten minutes after the pairing started.
+          allOf:
+            - $ref: "#/components/schemas/Timestamp"
+        interval_s: { type: integer, minimum: 1, description: "How long to wait between polls." }
+        protocol: { type: integer, minimum: 1, description: "The device protocol version to use (DEV-014)." }
+        instance_protocols: { $ref: "#/components/schemas/ProtocolRange" }
+        instance_version: { type: string }
+
+    PairingClaim:
+      type: object
+      required: [poll_token]
+      additionalProperties: false
+      properties:
+        poll_token: { type: string, minLength: 1, maxLength: 100, writeOnly: true }
+
+    PairedDevice:
+      type: object
+      required: [device_id, name, credential]
+      properties:
+        device_id: { $ref: "#/components/schemas/Id" }
+        name: { type: string }
+        credential:
+          type: string
+          pattern: "^sbd_[A-Za-z0-9_-]{43}$"
+          description: The device credential, for the device connection only (DEV-001, DEV-011).
+
+    PairingCode:
+      type: object
+      required: [code]
+      additionalProperties: false
+      properties:
+        code: { type: string, minLength: 1, maxLength: 20 }
+
+    PairingConfirmation:
+      type: object
+      required: [code, name]
+      additionalProperties: false
+      properties:
+        code: { type: string, minLength: 1, maxLength: 20 }
+        name: { type: string, minLength: 1, maxLength: 60 }
+
+    PairingRequest:
+      type: object
+      description: What a device service said of itself when it asked for its code; untrusted (DEV-001, UX-047).
+      required: [hostname, os, version, source_address, requested_at, expires_at]
+      properties:
+        hostname: { type: string }
+        os: { type: string }
+        version: { type: string }
+        source_address:
+          type: [string, "null"]
+          description: The address the request came from, as the instance saw it; null when unknown.
+        requested_at: { $ref: "#/components/schemas/Timestamp" }
+        expires_at: { $ref: "#/components/schemas/Timestamp" }
 
     DeviceName:
       type: object
@@ -3811,7 +4068,19 @@ components:
         device_id: { $ref: "#/components/schemas/Id" }
         device_name: { type: string }
         device_online: { type: boolean }
-        tool: { type: string, enum: [current_location, take_photo, pick_file] }
+        tool:
+          type: string
+          enum:
+            - current_location
+            - take_photo
+            - pick_file
+            - device_run_command
+            - device_read_file
+            - device_write_file
+            - device_edit_file
+            - device_list_directory
+            - device_find_files
+            - device_search_text
         arguments:
           type: object
           additionalProperties: true
