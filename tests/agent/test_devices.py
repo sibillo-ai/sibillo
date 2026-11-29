@@ -37,7 +37,7 @@ from tests.support.devices import (
 )
 from tests.support.fixtures import HarnessModel
 from tests.support.households import Member, new_member
-from tests.support.runs import create_conversation, messages, start_run, wait_for_run
+from tests.support.runs import create_conversation, get_run, messages, start_run, wait_for_run
 from tests.support.server import Server
 
 WEB_TOOLS = {"current_location", "take_photo", "pick_file"}
@@ -83,7 +83,10 @@ def _settled(server: Server, member: Member, conversation_id: str, text: str, ti
     while True:
         conversation = _conversation(server, member, conversation_id)
         said = json.dumps(messages(server, member.token, conversation_id))
-        if conversation["active_run_id"] is None and not conversation["interrupts"] and text in said:
+        # The conversation keeps its last run as its active run, once it has ended.
+        active = conversation["active_run_id"]
+        ended = active is None or get_run(server, member.token, active)["status"] in ("completed", "failed")
+        if ended and not conversation["interrupts"] and text in said:
             return
         if time.monotonic() > deadline:
             raise AssertionError(f"the run did not continue with {text!r}: {conversation['interrupts']}")
