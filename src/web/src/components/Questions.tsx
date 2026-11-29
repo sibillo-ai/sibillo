@@ -137,10 +137,14 @@ const STATUS_ICONS = {
   blocked: Circle,
 } as const;
 
-/** The task list, as a checklist: what is done, what goes on, what is left (UX-009). */
-export function TaskList({ steps }: { steps: PlanStep[] }) {
+/**
+ * The task list, as a checklist: what is done, what goes on, what is left (UX-009). It goes once no task is
+ * left, unless `shown` keeps it, as while the run that wrote it goes on.
+ */
+export function TaskList({ steps, shown = false }: { steps: PlanStep[]; shown?: boolean }) {
   const { t } = useTranslation();
-  if (steps.length === 0) return null;
+  const left = steps.some((step) => step.status !== "completed" && step.status !== "cancelled");
+  if (steps.length === 0 || (!left && !shown)) return null;
   const done = steps.filter((step) => step.status === "completed").length;
   return (
     <StepList summary={t("tasks.progress", { done, total: steps.length })} label={t("tasks.title")}>

@@ -169,7 +169,7 @@ Rationale: journey J12.
 
 ## UX-009: Progress and questions during long tasks
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 1
 - **Verification:** e2e
@@ -177,11 +177,14 @@ Rationale: journey J12.
 The assistant SHOULD keep a task list for long tasks, one per conversation,
 which lasts from one run to the next. During a run, clients SHOULD show the
 task list as it updates, and its latest state when the conversation is
-opened. Clients MUST show the questions the assistant asks the user
-(AGT-015) as choices the user can answer, in their own words or by skipping
-the question, in place of the message box, also when the conversation is
-opened later; several questions are shown one at a time, and the controls to
-answer stay in view on any screen (ADR-0083).
+opened. Clients MUST let the user fold the task list to its progress and
+unfold it again with one press, and MUST NOT show it while no run is going
+and no task is left: each one done or given up. Clients MUST show the
+questions the assistant asks the user (AGT-015) as choices the user can
+answer, in their own words or by skipping the question, in place of the
+message box, also when the conversation is opened later; several questions
+are shown one at a time, and the controls to answer stay in view on any
+screen (ADR-0083).
 
 Rationale: journey J7.
 
