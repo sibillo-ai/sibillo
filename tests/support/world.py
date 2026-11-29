@@ -44,6 +44,8 @@ KEY_COLUMNS: dict[str, tuple[str, ...]] = {
     "task_grants": ("id",),
     "task_triggers": ("id",),
     "task_firings": ("id",),
+    "device_connections": ("id",),
+    "device_calls": ("id",),
 }
 
 
