@@ -62,15 +62,16 @@ def connect(
     Raises what the client library raises when the handshake is refused.
     """
     from websockets.sync.client import connect as open_websocket
+    from websockets.typing import Origin, Subprotocol
 
     headers: dict[str, str] = {}
     if token is not None:
         headers["Cookie"] = f"{SESSION_COOKIE}={token}"
     return open_websocket(
         websocket_url(server),
-        subprotocols=list(subprotocols),  # pyright: ignore[reportArgumentType]
+        subprotocols=[Subprotocol(name) for name in subprotocols],
         additional_headers=headers,
-        origin=origin if origin is not None else origin_of(server),  # pyright: ignore[reportArgumentType]
+        origin=Origin(origin if origin is not None else origin_of(server)),
         open_timeout=10,
         max_size=None,
     )
@@ -116,10 +117,23 @@ class FakeDevice:
         self.close()
 
     def open(self) -> None:
+        """Connect, and return once the instance has recorded the connection, after `tools/list`."""
+        before = self._connection_ids()
         self._websocket = connect(self.server, self.token)
         assert self._websocket.subprotocol == "mcp"
         threading.Thread(target=self._read, daemon=True).start()
         assert self.initialized.wait(ARRIVAL_SECONDS), "the instance did not initialize the device"
+        deadline = time.monotonic() + ARRIVAL_SECONDS
+        while not self._connection_ids() - before:
+            assert time.monotonic() < deadline, "the instance did not record the connection"
+            time.sleep(0.05)
+
+    def _connection_ids(self) -> set[str]:
+        device_id = current_device(self.server, self.token)["id"]
+        with self.server.client(self.token) as client:
+            response = client.get(f"/me/devices/{device_id}/connections")
+        assert response.status_code == 200, response.text
+        return {str(connection["id"]) for connection in body(response)["items"]}
 
     def close(self) -> None:
         if self._websocket is not None:
