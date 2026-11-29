@@ -23,6 +23,11 @@ PRE_AUTHENTICATION_FUNCTIONS = (
     "waiting_task_firings",
     "find_webhook_trigger",
     "find_event_subscription",
+    # The pairing of a device service, before it has a credential and for its user (DEV-001, ADR-0148).
+    "device_pairing_start",
+    "device_pairing_find",
+    "device_pairing_confirm",
+    "device_pairing_claim",
     # The administration functions check the request context themselves (ADR-0144, ADR-0145).
     "usage_of_user",
     "account_storage",
