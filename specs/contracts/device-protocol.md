@@ -48,6 +48,11 @@ sends `initialize`; the device answers with:
 The instance then sends `notifications/initialized` and `tools/list`. A
 device whose `serverInfo.name` is not a known kind is closed with `4400`.
 
+The connection is recorded, and the device counts as online, only once it
+has answered `tools/list`, so that a device shown online already offers its
+tools; a device closed with `4400` is never recorded, and no call is sent
+before the connection is recorded.
+
 ## Tools
 
 Of the tools a device lists, the instance offers only those that Sibillo
