@@ -189,6 +189,11 @@ func (w *websocket) writeFrame(opcode byte, payload []byte) error {
 	return nil
 }
 
+// Ping asks the other side for a pong, which keeps the connection known to be alive.
+func (w *websocket) Ping() error {
+	return w.writeFrame(opPing, nil)
+}
+
 // WriteText sends one text message.
 func (w *websocket) WriteText(message []byte) error {
 	return w.writeFrame(opText, message)

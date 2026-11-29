@@ -272,6 +272,8 @@ func (s *session) report() {
 	facts := newFacts()
 	for {
 		s.send(rpcMessage{Method: "notifications/sibillo/status", Params: mustJSON(facts.status())})
+		// The instance's pong is a frame to read: a connection that answers nothing for idleLimit is dead.
+		_ = s.socket.Ping()
 		select {
 		case <-s.ctx.Done():
 			return
