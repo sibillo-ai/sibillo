@@ -353,7 +353,6 @@ class DeviceConnection:
                 {"tools": tools, "id": self.session_id},
             )
             await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
-        self.ready = True
         return True
 
     async def report(self, params: Any) -> None:
@@ -557,28 +556,32 @@ class DeviceHub:
             return
         await websocket.accept(subprotocol=SUBPROTOCOL)
         device = DeviceConnection(websocket, identity, self)
-        await device.open()
-        self.connections.setdefault(device.session_id, set()).add(device)
-        stop_watching = self.listener.watch(identity, device.changed)
         reading = asyncio.create_task(device.read())
-        watching = asyncio.create_task(device.watchdog())
         try:
+            # The handshake comes first: a device counts as online only once its tools are known (DEV-002).
             try:
                 known = await device.initialize()
             except TimeoutError:
                 known = False
             if not known:
                 await device.close(CLOSE_UNKNOWN_KIND)
-            else:
+                return
+            await device.open()
+            self.connections.setdefault(device.session_id, set()).add(device)
+            stop_watching = self.listener.watch(identity, device.changed)
+            watching = asyncio.create_task(device.watchdog())
+            try:
+                device.ready = True
                 device.last_status = asyncio.get_running_loop().time()
                 await device.deliver()
                 await reading
+            finally:
+                stop_watching()
+                watching.cancel()
+                self.connections.get(device.session_id, set()).discard(device)
+                await device.finish()
         finally:
-            stop_watching()
             reading.cancel()
-            watching.cancel()
-            self.connections.get(device.session_id, set()).discard(device)
-            await device.finish()
             await device.close(CLOSE_GOING_AWAY)
 
     async def close_all(self) -> None:
