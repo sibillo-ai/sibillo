@@ -106,6 +106,46 @@ def test_the_task_list_shows_how_far_the_assistant_got(
     expect(steps).to_contain_text("Summarizing it", timeout=30_000)
 
 
+@pytest.mark.spec("UX-009", "UX-007")
+def test_the_task_list_folds_and_unfolds_with_one_press(
+    page: Page, member: Account, default_model: HarnessModel
+) -> None:
+    sign_in(page, member)
+    _send(page, f"tool:write_plan {json.dumps({'items': STEPS})}")
+    steps = page.get_by_role("list", name="Task list")
+    expect(steps).to_contain_text("Summarizing it", timeout=30_000)
+    fold = page.get_by_role("button", name="Tasks: 1 of 2 done")
+    expect(fold).to_have_attribute("aria-expanded", "true")
+    fold.click()
+    # Folded, only its progress is left.
+    expect(fold).to_have_attribute("aria-expanded", "false")
+    expect(steps).to_have_count(0)
+    assert accessibility_violations(page) == []
+    fold.click()
+    expect(fold).to_have_attribute("aria-expanded", "true")
+    expect(steps).to_contain_text("Summarizing it")
+
+
+@pytest.mark.spec("UX-009")
+def test_the_task_list_goes_once_nothing_is_left_to_do(
+    page: Page, member: Account, default_model: HarnessModel
+) -> None:
+    sign_in(page, member)
+    done = [
+        {"id": "find", "content": "Find the file", "status": "completed"},
+        {"id": "sum", "content": "Summarize it", "status": "cancelled"},
+    ]
+    _send(page, f"tool:write_plan {json.dumps({'items': done})}")
+    # Once the run ends, no task is left: the task list and its progress are gone.
+    expect(page.get_by_role("main")).to_contain_text("Tool said:", timeout=30_000)
+    expect(page.get_by_role("button", name="Tasks: 1 of 2 done")).to_have_count(0)
+    expect(page.get_by_role("list", name="Task list")).to_have_count(0)
+    # Also when the conversation is opened again.
+    page.reload()
+    expect(page.get_by_role("main")).to_contain_text("Tool said:", timeout=30_000)
+    expect(page.get_by_role("list", name="Task list")).to_have_count(0)
+
+
 @pytest.mark.spec("AGT-015", "UX-009", "UX-007")
 def test_several_questions_are_shown_one_at_a_time(
     browser: Browser, web_origin: str, member: Account, default_model: HarnessModel

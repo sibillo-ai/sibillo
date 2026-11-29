@@ -18,7 +18,7 @@ from playwright.sync_api import Browser, Page, expect
 from tests.support.accounts import Account, body, create_account, create_tenant, login
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.mcp import McpServer, McpService
+from tests.support.mcp import McpServer, McpService, tool
 from tests.support.server import Server, free_port
 from tests.web.conftest import accessibility_violations, sign_in
 
@@ -95,6 +95,28 @@ def test_an_admin_adds_a_server_and_reviews_its_tools(
     review = page.get_by_role("dialog", name=f"Tools of {name}")
     expect(review).to_contain_text("Changed")
     expect(review).to_contain_text("unlocks the door")
+
+
+@pytest.mark.spec("UX-029", "AGT-028")
+def test_every_tool_of_a_long_list_can_be_reached_and_accepted(
+    page: Page, server: Server, admin: Account, mcp_service: McpService
+) -> None:
+    # More tools than the dialog holds: the list scrolls, so that the last one can be accepted.
+    mcp = mcp_service.new(tools=[tool(f"tool_{n:02}", title=f"Tool {n:02}") for n in range(1, 31)])
+    name = _add(server, login(server, admin), mcp)["name"]
+    sign_in(page, admin)
+    page.goto("/settings?section=mcp-servers")
+    page.get_by_role("button", name=f"Review the tools of {name}").click()
+    review = page.get_by_role("dialog", name=f"Tools of {name}")
+    last = review.get_by_role("checkbox", name="Accept Tool 30")
+    expect(review.get_by_role("checkbox", name="Accept Tool 01")).to_be_in_viewport(timeout=30_000)
+    expect(last).not_to_be_in_viewport()
+    # Scrolled by the wheel, as a user scrolls, not by the test's own scrolling into view.
+    review.get_by_role("checkbox", name="Accept Tool 01").hover()
+    for _ in range(40):
+        page.mouse.wheel(0, 400)
+    expect(last).to_be_in_viewport()
+    expect(review.get_by_role("button", name="Save")).to_be_in_viewport()
 
 
 @pytest.mark.spec("UX-029", "AGT-029", "AGT-030", "UX-007")
