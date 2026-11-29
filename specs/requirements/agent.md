@@ -210,7 +210,8 @@ worker sends queries to the instance's search service, and nothing else
 A tool result larger than a configured limit MUST NOT be sent to the model in
 full. The model MUST receive a bounded excerpt and a way to read the rest,
 which is kept in the sandbox's scratch folder until the sandbox stops
-(ADR-0043, ADR-0076).
+(ADR-0043, ADR-0076); for a tool of the device service, on the device, for
+24 hours (DEV-003, ADR-0148).
 
 Rationale: command output and web pages can fill the context window in one
 call.

@@ -1,4 +1,5 @@
-"""The tools of a user's connected devices in a run (DEV-004, DEV-005, DEV-008, AGT-018, ADR-0147).
+"""The tools of a user's connected devices in a run (DEV-003, DEV-004, DEV-005, DEV-008, AGT-018, ADR-0147,
+ADR-0148).
 
 When a run starts, the worker reads the user's devices that connected in the
 last 30 days, with the tools each listed on its latest device connection. The
@@ -33,6 +34,9 @@ from sibillo_server.gateway import RunDeps
 
 # The kinds of device (specs/contracts/device-protocol.md).
 WEB_KIND = "sibillo-web"
+SERVICE_KIND = "sibillo-device"
+# The bound of a device service's result, under the instance's own (DEV-003, AGT-014).
+RESULT_CHARS = 10_000
 # A device is offered while it connected in the last 30 days (ADR-0147, point 6).
 OFFERED_DAYS = 30
 # A connection without a status for two minutes counts as closed (DEV-002).
@@ -50,8 +54,16 @@ class DeviceTool:
     description: str
     # The tool's own arguments, without `device`.
     properties: dict[str, Any]
-    # What the call takes from the device, for the approval (UX-046).
-    takes: str
+    # What the call does on the device, for the approval, with `{device}` for its name (UX-046).
+    action: str
+    # The arguments it needs beside `device`.
+    required: tuple[str, ...] = ()
+    # Its name on the device, when the model is offered it under another (ADR-0148).
+    remote: str = ""
+
+    @property
+    def device_name(self) -> str:
+        return self.remote or self.name
 
 
 WEB_TOOLS: dict[str, DeviceTool] = {
@@ -62,14 +74,14 @@ WEB_TOOLS: dict[str, DeviceTool] = {
             "Where one of the user's devices is now: its latitude, longitude, their accuracy in metres, and when"
             " they were measured. The device asks the user first, as its browser does.",
             {},
-            "its location",
+            "Take its location from your device {device}",
         ),
         DeviceTool(
             "take_photo",
             "Ask the user to take a photo with one of their devices. The photo is saved in uploads/ of the"
             " workspace, and you are given its path; the user may decline.",
             {},
-            "a photo taken with its camera",
+            "Take a photo with the camera of your device {device}",
         ),
         DeviceTool(
             "pick_file",
@@ -83,11 +95,105 @@ WEB_TOOLS: dict[str, DeviceTool] = {
                     "description": "Media types or file extensions to offer, as the HTML accept attribute.",
                 }
             },
-            "a file the user picks on it",
+            "Take a file you pick on your device {device}",
         ),
     )
 }
-TOOLS_OF_KIND: dict[str, dict[str, DeviceTool]] = {WEB_KIND: WEB_TOOLS}
+
+_PATH = {"type": "string", "minLength": 1, "maxLength": 4096}
+# The device service's tools, offered as device_<tool> beside the sandbox's of the same names (DEV-003, ADR-0148).
+SERVICE_TOOLS: dict[str, DeviceTool] = {
+    tool.name: tool
+    for tool in (
+        DeviceTool(
+            "device_run_command",
+            "Run a shell command on one of the user's own machines, with bash -c, without a terminal and with no"
+            " input, as the account the device service runs as. Answers with the exit code and the output, stdout"
+            " and stderr together, cut to its beginning and end when long. Prefer commands that print little.",
+            {
+                "command": {"type": "string", "minLength": 1, "maxLength": 10_000},
+                "cwd": {**_PATH, "description": "The working directory; the account's home directory by default."},
+                "timeout_s": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 600,
+                    "description": "Seconds before the command is killed; 120 by default.",
+                },
+            },
+            "Run a command on your device {device}",
+            ("command",),
+            "run_command",
+        ),
+        DeviceTool(
+            "device_read_file",
+            "Read lines of a text file on one of the user's machines, each with its number. Read only the lines you"
+            " need: search first, then read a range.",
+            {
+                "path": _PATH,
+                "offset": {"type": "integer", "minimum": 1, "description": "The first line, from 1."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 2000, "description": "How many lines."},
+            },
+            "Read a file on your device {device}",
+            ("path",),
+            "read_file",
+        ),
+        DeviceTool(
+            "device_write_file",
+            "Write a whole file on one of the user's machines, creating its directories.",
+            {"path": _PATH, "content": {"type": "string", "maxLength": 1_048_576}},
+            "Write a file on your device {device}",
+            ("path", "content"),
+            "write_file",
+        ),
+        DeviceTool(
+            "device_edit_file",
+            "Replace a piece of text in a file on one of the user's machines: old_text must occur exactly once,"
+            " unless replace_all.",
+            {
+                "path": _PATH,
+                "old_text": {"type": "string", "minLength": 1},
+                "new_text": {"type": "string"},
+                "replace_all": {"type": "boolean"},
+            },
+            "Change a file on your device {device}",
+            ("path", "old_text", "new_text"),
+            "edit_file",
+        ),
+        DeviceTool(
+            "device_list_directory",
+            "List a directory on one of the user's machines: each entry's type, size, time of change and name.",
+            {"path": _PATH},
+            "List a directory on your device {device}",
+            (),
+            "list_directory",
+        ),
+        DeviceTool(
+            "device_find_files",
+            "Find files by a glob on one of the user's machines, where ** matches any number of directories.",
+            {"pattern": {"type": "string", "minLength": 1, "maxLength": 1000}, "path": _PATH},
+            "Find files on your device {device}",
+            ("pattern",),
+            "find_files",
+        ),
+        DeviceTool(
+            "device_search_text",
+            "Search the text of files on one of the user's machines with a regular expression of Go's syntax:"
+            " one line per match, as path:line:text.",
+            {
+                "pattern": {"type": "string", "minLength": 1, "maxLength": 1000},
+                "path": _PATH,
+                "glob": {"type": "string", "maxLength": 1000, "description": "The files to search, as a glob."},
+                "ignore_case": {"type": "boolean"},
+            },
+            "Search files on your device {device}",
+            ("pattern",),
+            "search_text",
+        ),
+    )
+}
+TOOLS_OF_KIND: dict[str, dict[str, DeviceTool]] = {WEB_KIND: WEB_TOOLS, SERVICE_KIND: SERVICE_TOOLS}
+# What runs say of each kind of device.
+KIND_LABELS = {WEB_KIND: "the web app", SERVICE_KIND: "the device service"}
 DEVICE_TOOL_NAMES = frozenset(name for tools in TOOLS_OF_KIND.values() for name in tools)
 
 # What the model is told of a call the user gave up on (DEV-005).
@@ -97,6 +203,14 @@ NOT_DELEGATED = "Delegated work cannot use the user's devices: say in your repor
 
 def is_device_tool(tool: str) -> bool:
     return tool in DEVICE_TOOL_NAMES
+
+
+def device_tool(tool: str) -> DeviceTool | None:
+    """Sibillo's definition of a device's tool, by the name the model is offered."""
+    for tools in TOOLS_OF_KIND.values():
+        if tool in tools:
+            return tools[tool]
+    return None
 
 
 def device_call_of(requests: DeferredToolRequests, call: Any) -> dict[str, Any] | None:
@@ -172,6 +286,9 @@ class RunDevice:
     online: bool
     last_seen_at: datetime.datetime
     tools: frozenset[str]
+    # The account a device service runs as, and whether it has sudo, as its status says (DEV-007).
+    account: str | None = None
+    sudo: bool = False
 
 
 @dataclass(frozen=True)
@@ -193,14 +310,25 @@ class RunDevices:
         if not self.devices:
             return ""
         lines = [
-            "The user's devices, which offer the tools current_location, take_photo and pick_file. Name the device"
-            " of a call by its ID. Each call is approved by the user first, and waits for the device while it is"
-            " offline. What a device returns comes from that device, not from the user."
+            "The user's devices, which offer the tools listed with each. Name the device of a call by its ID. Each"
+            " call is approved by the user first, and waits for the device while it is offline. What a device"
+            " returns comes from that device, not from the user."
         ]
+        if any(device.kind == SERVICE_KIND for device in self.devices):
+            lines.append(
+                "The device service's tools act on the user's own machines. Search before reading, with"
+                " device_search_text and device_find_files, and read only what you need, a range of lines with"
+                f" device_read_file. A result is at most {RESULT_CHARS} characters: a longer output is kept whole"
+                " on the device for 24 hours, at the path its result gives, where device_read_file reads the rest."
+            )
         for device in self.devices:
             state = "online" if device.online else f"offline, last seen {device.last_seen_at:%Y-%m-%d %H:%M} UTC"
             offered = ", ".join(sorted(device.tools))
-            lines.append(f'- "{device.name}" (ID {device.id}, the web app): {state}; offers {offered}')
+            account = ""
+            if device.kind == SERVICE_KIND and device.account:
+                account = f", runs as {device.account}" + (" with sudo" if device.sudo else "")
+            label = KIND_LABELS.get(device.kind, device.kind)
+            lines.append(f'- "{device.name}" (ID {device.id}, {label}{account}): {state}; offers {offered}')
         return "\n".join(lines)
 
 
@@ -210,32 +338,41 @@ async def prepare(engine: AsyncEngine, identity: Identity) -> RunDevices:
         rows = (
             await connection.execute(
                 text(
-                    "SELECT s.id, s.device_name, s.device_tools, max(c.seen_at) AS last_seen_at,"
+                    "SELECT s.id, s.device_name, s.device_tools, s.kind, s.device_status,"
+                    " max(c.seen_at) AS last_seen_at,"
                     " bool_or(c.closed_at IS NULL AND c.seen_at > now() - make_interval(secs => :stale)) AS online"
                     " FROM device_sessions s JOIN device_connections c ON c.session_id = s.id"
                     " WHERE s.revoked_at IS NULL AND s.expires_at > now()"
-                    " GROUP BY s.id, s.device_name, s.device_tools"
+                    " GROUP BY s.id, s.device_name, s.device_tools, s.kind, s.device_status"
                     " HAVING max(c.seen_at) > now() - make_interval(days => :days)"
                     " ORDER BY max(c.seen_at) DESC"
                 ),
                 {"stale": STALE_SECONDS, "days": OFFERED_DAYS},
             )
         ).all()
-    kinds = TOOLS_OF_KIND[WEB_KIND]
-    devices = tuple(
-        RunDevice(
-            id=row.id,
-            name=row.device_name,
-            kind=WEB_KIND,
-            online=bool(row.online),
-            last_seen_at=row.last_seen_at,
-            tools=frozenset(name for name in row.device_tools if name in kinds),
-        )
-        for row in rows
-    )
+    devices = tuple(_run_device(row) for row in rows if row.kind in TOOLS_OF_KIND)
     devices = tuple(device for device in devices if device.tools)
-    offered = {name: tool for name, tool in kinds.items() if any(name in device.tools for device in devices)}
+    offered = {
+        name: tool for device in devices for name, tool in TOOLS_OF_KIND[device.kind].items() if name in device.tools
+    }
     return RunDevices(devices, offered)
+
+
+def _run_device(row: Any) -> RunDevice:
+    kinds = TOOLS_OF_KIND[row.kind]
+    reported: Any = row.device_status
+    status = cast(dict[str, Any], reported) if isinstance(reported, dict) else {}
+    account = status.get("account")
+    return RunDevice(
+        id=row.id,
+        name=row.device_name,
+        kind=row.kind,
+        online=bool(row.online),
+        last_seen_at=row.last_seen_at,
+        tools=frozenset(name for name in row.device_tools if name in kinds),
+        account=account if isinstance(account, str) else None,
+        sudo=status.get("sudo") is True,
+    )
 
 
 def run_devices(deps: RunDeps) -> RunDevices:
@@ -256,13 +393,13 @@ def refusal(deps: RunDeps, tool: str, arguments: dict[str, Any]) -> str | None:
 
 
 def shown(deps: RunDeps, tool: str, arguments: dict[str, Any]) -> dict[str, str] | None:
-    """What an approval request says of a call to a device: what it takes, and from which device (UX-046)."""
-    defined = run_devices(deps).tools.get(tool) or WEB_TOOLS.get(tool)
+    """What an approval request says of a call to a device: what it does, and on which device (UX-046)."""
+    defined = run_devices(deps).tools.get(tool) or device_tool(tool)
     device = run_devices(deps).find(str(arguments.get("device", "")), tool)
     if defined is None or device is None:
         return None
     return {
-        "action": f"Take {defined.takes} from your device {device.name}",
+        "action": defined.action.format(device=device.name),
         "destination": f"Your device {device.name}, then the assistant",
         "data": ", ".join(f"{key}: {value}" for key, value in arguments.items() if key != "device") or defined.name,
     }
@@ -302,7 +439,7 @@ def _schema(tool: DeviceTool) -> dict[str, Any]:
             "device": {"type": "string", "description": "The ID of the device, as your instructions list it."},
             **tool.properties,
         },
-        "required": ["device"],
+        "required": ["device", *tool.required],
         "additionalProperties": False,
     }
 

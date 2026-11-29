@@ -228,12 +228,14 @@ async def open_session(
                 },
             )
         ).one()
-        # At most fifty sessions: the least recently used gives way (ADR-0131).
+        # At most fifty sessions: the least recently used gives way (ADR-0131). Paired devices are not sign-ins
+        # (ADR-0148).
         await connection.execute(
             text(
                 "UPDATE device_sessions SET revoked_at = now() WHERE user_id = :user AND revoked_at IS NULL"
-                " AND id NOT IN (SELECT id FROM device_sessions WHERE user_id = :user AND revoked_at IS NULL"
-                " ORDER BY last_used_at DESC, created_at DESC LIMIT :keep)"
+                " AND kind = 'sibillo-web' AND id NOT IN (SELECT id FROM device_sessions WHERE user_id = :user"
+                " AND revoked_at IS NULL AND kind = 'sibillo-web' ORDER BY last_used_at DESC, created_at DESC"
+                " LIMIT :keep)"
             ),
             {"user": user.user_id, "keep": MAX_SESSIONS},
         )
@@ -337,8 +339,10 @@ async def list_my_sessions(identity: Authenticated, engine: Engine) -> schemas.D
         rows = (
             await connection.execute(
                 text(
+                    # Only sign-ins: paired devices are listed with the user's devices (DEV-001, ADR-0148).
                     "SELECT id, device_name, created_at, last_used_at, expires_at FROM device_sessions"
-                    " WHERE revoked_at IS NULL AND expires_at > now() ORDER BY created_at, id"
+                    " WHERE revoked_at IS NULL AND expires_at > now() AND kind = 'sibillo-web'"
+                    " ORDER BY created_at, id"
                 )
             )
         ).all()
@@ -361,7 +365,10 @@ async def list_my_sessions(identity: Authenticated, engine: Engine) -> schemas.D
 async def revoke_my_session(session_id: uuid.UUID, identity: Authenticated, engine: Engine) -> Response:
     async with transaction(engine, identity) as connection:
         result = await connection.execute(
-            text("UPDATE device_sessions SET revoked_at = now() WHERE id = :id AND revoked_at IS NULL"),
+            text(
+                "UPDATE device_sessions SET revoked_at = now() WHERE id = :id AND revoked_at IS NULL"
+                " AND kind = 'sibillo-web'"
+            ),
             {"id": session_id},
         )
         await _forget_subscription(connection, session_id)

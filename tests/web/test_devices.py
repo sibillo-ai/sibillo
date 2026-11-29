@@ -1,4 +1,5 @@
-"""The web app as a connected device, and devices in the app (DEV-005, DEV-008, UX-046, ADR-0147).
+"""The web app as a connected device, and devices in the app (DEV-005, DEV-008, UX-046, UX-047, ADR-0147,
+ADR-0148).
 
 The app is opened at `http://localhost:PORT/`, the public origin of the API
 that serves it, as the device connection requires (DEV-011). The model the
@@ -18,7 +19,8 @@ from playwright.sync_api import Browser, BrowserContext, Locator, Page, expect
 
 from tests.support.accounts import Account, body, login
 from tests.support.approvals import approve, asked, interrupts, resumed
-from tests.support.devices import FakeDevice, current_device
+from tests.support.devices import SERVICE_STATUS, SERVICE_TOOLS, FakeDevice, current_device, refusal
+from tests.support.pairing import claim, start
 from tests.support.runs import create_conversation, messages
 from tests.support.server import Server, free_port
 from tests.web.conftest import accessibility_violations, sign_in
@@ -186,3 +188,49 @@ def test_a_call_approved_elsewhere_is_shown_on_this_device_which_declines_it(
             break
         assert time.monotonic() < deadline, conversation["interrupts"]
         time.sleep(0.2)
+
+
+@pytest.mark.spec("UX-047", "DEV-001", "DEV-007", "DEV-014")
+def test_the_settings_pair_a_device_service_show_its_account_and_revoke_it(
+    device_page: Page, member: Account, server: Server
+) -> None:
+    sign_in(device_page, member)
+    pairing = body(start(server, hostname="garage-nas", os="Debian GNU/Linux 13 (trixie)", source="198.51.100.7"))
+    device_page.goto("/settings?section=devices")
+    device_page.get_by_role("button", name="Pair a device").click()
+    device_page.get_by_label("Pairing code").fill(pairing["code"].lower())
+    device_page.get_by_role("button", name="Look up").click()
+    # What the device said of itself, where it asked from, and a warning, before anything is paired.
+    found = device_page.get_by_role("region", name="Pair this device?")
+    expect(found).to_contain_text("garage-nas")
+    expect(found).to_contain_text("Debian GNU/Linux 13 (trixie)")
+    expect(found).to_contain_text("198.51.100.7")
+    expect(found).to_contain_text("your own")
+    assert accessibility_violations(device_page) == []
+    found.get_by_label("Device name").fill("Garage NAS")
+    found.get_by_role("button", name="Pair").click()
+    paired = device_page.get_by_role("region", name="Garage NAS")
+    expect(paired).to_contain_text("Never connected")
+    claimed = body(claim(server, pairing["poll_token"]))
+    status = dict(SERVICE_STATUS) | {"account": "root", "sudo": True}
+    with FakeDevice(
+        server,
+        login(server, member),
+        credential=claimed["credential"],
+        device_id=claimed["device_id"],
+        kind="sibillo-device",
+        tools=[dict(tool) for tool in SERVICE_TOOLS],
+        status=status,
+        protocols="1-1",
+    ):
+        expect(paired).to_contain_text("Online")
+        expect(paired).to_contain_text("root")
+        expect(paired).to_contain_text("sudo")
+    # A device the instance refused for its protocol version says which side needs an update.
+    refusal(server, None, credential=claimed["credential"], protocols="3-4", no_origin=True)
+    device_page.reload()
+    expect(device_page.get_by_role("region", name="Garage NAS")).to_contain_text("The instance needs an update")
+    device_page.get_by_role("region", name="Garage NAS").get_by_role("button", name="Revoke").click()
+    device_page.get_by_role("dialog").get_by_role("button", name="Revoke").click()
+    expect(device_page.get_by_role("region", name="Garage NAS")).to_have_count(0)
+    assert accessibility_violations(device_page) == []

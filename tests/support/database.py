@@ -78,7 +78,10 @@ TENANT_TABLES = (
     # The event types of a household's remote MCP servers (TSK-008, ADR-0106).
     "mcp_server_events",
 )
-CONTRACT_TABLES = ("tenants", "login_attempts", *TENANT_TABLES, *PRIVATE_TABLES)
+# Tables without policies for sibillo_app, reached only through functions; the pairings of device services have
+# no user until confirmed (DEV-001, ADR-0148).
+FUNCTION_TABLES = ("login_attempts", "device_pairings", "pairing_attempts")
+CONTRACT_TABLES = ("tenants", *FUNCTION_TABLES, *TENANT_TABLES, *PRIVATE_TABLES)
 # Column holding the owning user of each private table.
 OWNER_COLUMN = {
     table: "user_id" if table in ("device_sessions", "device_connections", "passkey_challenges") else "owner_id"
@@ -91,6 +94,12 @@ DURABLE_EXECUTION_SCHEMA = "dbos"
 SECURITY_DEFINER_FUNCTIONS = (
     "auth_find_login",
     "auth_find_session",
+    # A device credential, on the device connection only, and the pairing of a device service (DEV-001, ADR-0148).
+    "auth_find_device",
+    "device_pairing_start",
+    "device_pairing_find",
+    "device_pairing_confirm",
+    "device_pairing_claim",
     "auth_touch_session",
     "auth_record_login_attempt",
     # Read-only, before a password is checked (ADR-0118).

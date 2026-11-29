@@ -27,6 +27,8 @@ CONTRACT_TABLES = (
     "device_sessions",
     "notification_subscriptions",
     "login_attempts",
+    "device_pairings",
+    "pairing_attempts",
     "passkeys",
     "passkey_challenges",
     "connections",
@@ -237,6 +239,11 @@ TABLES = [
       device_status jsonb,
       status_at timestamptz,
       device_tools text[] NOT NULL DEFAULT '{}',
+      -- A paired device is a device session of its own kind, whose token is its device credential, never a
+      -- sign-in; which side needs an update after a handshake refused for its protocol version (DEV-001,
+      -- DEV-014, ADR-0148).
+      kind text NOT NULL DEFAULT 'sibillo-web' CHECK (kind IN ('sibillo-web', 'sibillo-device')),
+      needs_update text CHECK (needs_update IN ('device', 'instance')),
       UNIQUE (tenant_id, user_id, id),
       FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
     )
@@ -286,6 +293,41 @@ TABLES = [
     "CREATE INDEX login_attempts_username_idx ON login_attempts (lower(username), created_at)",
     "CREATE INDEX login_attempts_source_idx ON login_attempts (source, created_at)",
     "CREATE INDEX login_attempts_created_at_idx ON login_attempts (created_at)",
+    # The pairings device services asked for, with no user until confirmed, and the failed lookups of their codes
+    # (DEV-001, ADR-0148). Reached only through the device_pairing_* functions.
+    """
+    CREATE TABLE device_pairings (
+      id uuid PRIMARY KEY,
+      code_hash bytea NOT NULL UNIQUE,
+      poll_hash bytea NOT NULL UNIQUE,
+      hostname text NOT NULL,
+      os text NOT NULL,
+      version text NOT NULL,
+      source inet,
+      protocol integer NOT NULL,
+      requested_at timestamptz NOT NULL,
+      expires_at timestamptz NOT NULL,
+      tenant_id uuid,
+      user_id uuid,
+      session_id uuid,
+      confirmed_at timestamptz,
+      claimed_at timestamptz,
+      FOREIGN KEY (tenant_id, user_id, session_id)
+        REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE
+    )
+    """,
+    "CREATE INDEX device_pairings_source_idx ON device_pairings (source, requested_at)",
+    "CREATE INDEX device_pairings_expires_idx ON device_pairings (expires_at)",
+    """
+    CREATE TABLE pairing_attempts (
+      id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+      tenant_id uuid NOT NULL,
+      user_id uuid NOT NULL,
+      created_at timestamptz NOT NULL,
+      FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
+    )
+    """,
+    "CREATE INDEX pairing_attempts_user_idx ON pairing_attempts (tenant_id, user_id, created_at)",
     # The passkeys of each user, a second factor (AUTH-010, ADR-0094).
     """
     CREATE TABLE passkeys (
@@ -1238,7 +1280,176 @@ PRE_AUTHENTICATION_FUNCTIONS = [
              least(s.expires_at, s.created_at + interval '365 days'), s.revoked_at IS NOT NULL
       FROM public.device_sessions s
       JOIN public.users u ON u.tenant_id = s.tenant_id AND u.id = s.user_id
-      WHERE s.token_hash = $1 AND u.disabled_at IS NULL
+      -- A paired device's credential is never a sign-in (DEV-001, ADR-0148).
+      WHERE s.token_hash = $1 AND u.disabled_at IS NULL AND s.kind = 'sibillo-web'
+    $$
+    """,
+    # A device credential, on the device connection only: a paired device of an account that is not disabled,
+    # which does not expire with time (DEV-001, DEV-011, ADR-0148).
+    """
+    CREATE FUNCTION auth_find_device(token_hash bytea)
+    RETURNS TABLE (session_id uuid, user_id uuid, tenant_id uuid, role text, instance_admin boolean, revoked boolean)
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+      SELECT s.id, s.user_id, s.tenant_id, u.role, u.instance_admin, s.revoked_at IS NOT NULL
+      FROM public.device_sessions s
+      JOIN public.users u ON u.tenant_id = s.tenant_id AND u.id = s.user_id
+      WHERE s.token_hash = $1 AND u.disabled_at IS NULL AND s.kind = 'sibillo-device'
+    $$
+    """,
+    # A device service asks for a pairing code (DEV-001, ADR-0148): ten from one source address in an hour, each
+    # valid for ten minutes. Pairings that expired a day ago are forgotten.
+    """
+    CREATE FUNCTION device_pairing_start(code_hash bytea, poll_hash bytea, hostname text, os text, version text,
+                                         source inet, protocol integer)
+    RETURNS TABLE (allowed boolean, retry_after_seconds integer, expires_at timestamptz)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      limit_since timestamptz;
+      ends timestamptz := now() + interval '10 minutes';
+    BEGIN
+      IF $6 IS NOT NULL THEN
+        PERFORM pg_advisory_xact_lock(hashtextextended('sibillo.device_pairings:' || host($6), 0));
+        SELECT p.requested_at INTO limit_since FROM public.device_pairings p
+        WHERE p.source = $6 AND p.requested_at > now() - interval '1 hour'
+        ORDER BY p.requested_at DESC OFFSET 9 LIMIT 1;
+        IF limit_since IS NOT NULL THEN
+          RETURN QUERY SELECT false,
+            greatest(1, ceil(extract(epoch FROM limit_since + interval '1 hour' - now())))::integer,
+            NULL::timestamptz;
+          RETURN;
+        END IF;
+      END IF;
+      DELETE FROM public.device_pairings p WHERE p.expires_at < now() - interval '1 day';
+      INSERT INTO public.device_pairings (id, code_hash, poll_hash, hostname, os, version, source, protocol,
+                                          requested_at, expires_at)
+      VALUES (public.uuid7(), $1, $2, $3, $4, $5, $6, $7, now(), ends);
+      RETURN QUERY SELECT true, 0, ends;
+    END
+    $$
+    """,
+    # A signed-in user looks a code up (DEV-001, UX-047): ten failed lookups or confirmations of the request
+    # context's user in ten minutes, and the next is refused; a code unknown, expired or confirmed is a failure.
+    """
+    CREATE FUNCTION device_pairing_find(code_hash bytea)
+    RETURNS TABLE (allowed boolean, retry_after_seconds integer, found boolean, hostname text, os text,
+                   version text, source inet, requested_at timestamptz, expires_at timestamptz)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      tenant uuid := public.app_tenant_id();
+      member uuid := public.app_user_id();
+      limit_since timestamptz;
+      hit public.device_pairings%ROWTYPE;
+    BEGIN
+      IF tenant IS NULL OR member IS NULL THEN
+        RAISE EXCEPTION 'looking a pairing code up needs a request context' USING ERRCODE = 'insufficient_privilege';
+      END IF;
+      PERFORM pg_advisory_xact_lock(hashtextextended('sibillo.pairing_attempts:' || member::text, 0));
+      DELETE FROM public.pairing_attempts a WHERE a.created_at < now() - interval '10 minutes';
+      SELECT a.created_at INTO limit_since FROM public.pairing_attempts a
+      WHERE a.tenant_id = tenant AND a.user_id = member ORDER BY a.created_at DESC OFFSET 9 LIMIT 1;
+      IF limit_since IS NOT NULL THEN
+        RETURN QUERY SELECT false,
+          greatest(1, ceil(extract(epoch FROM limit_since + interval '10 minutes' - now())))::integer, false,
+          NULL::text, NULL::text, NULL::text, NULL::inet, NULL::timestamptz, NULL::timestamptz;
+        RETURN;
+      END IF;
+      SELECT * INTO hit FROM public.device_pairings p
+      WHERE p.code_hash = $1 AND p.confirmed_at IS NULL AND p.expires_at > now();
+      IF NOT FOUND THEN
+        INSERT INTO public.pairing_attempts (tenant_id, user_id, created_at) VALUES (tenant, member, now());
+        RETURN QUERY SELECT true, 0, false,
+          NULL::text, NULL::text, NULL::text, NULL::inet, NULL::timestamptz, NULL::timestamptz;
+        RETURN;
+      END IF;
+      RETURN QUERY SELECT true, 0, true, hit.hostname, hit.os, hit.version, hit.source, hit.requested_at,
+        hit.expires_at;
+    END
+    $$
+    """,
+    # The user confirms a code: the pending pairing is tied to their paired device, a device session of kind
+    # sibillo-device the API has just inserted for them; limited and recorded as a lookup (DEV-001, ADR-0148).
+    """
+    CREATE FUNCTION device_pairing_confirm(code_hash bytea, session_id uuid)
+    RETURNS TABLE (allowed boolean, retry_after_seconds integer, confirmed boolean)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      tenant uuid := public.app_tenant_id();
+      member uuid := public.app_user_id();
+      limit_since timestamptz;
+    BEGIN
+      IF tenant IS NULL OR member IS NULL THEN
+        RAISE EXCEPTION 'confirming a pairing code needs a request context' USING ERRCODE = 'insufficient_privilege';
+      END IF;
+      PERFORM pg_advisory_xact_lock(hashtextextended('sibillo.pairing_attempts:' || member::text, 0));
+      DELETE FROM public.pairing_attempts a WHERE a.created_at < now() - interval '10 minutes';
+      SELECT a.created_at INTO limit_since FROM public.pairing_attempts a
+      WHERE a.tenant_id = tenant AND a.user_id = member ORDER BY a.created_at DESC OFFSET 9 LIMIT 1;
+      IF limit_since IS NOT NULL THEN
+        RETURN QUERY SELECT false,
+          greatest(1, ceil(extract(epoch FROM limit_since + interval '10 minutes' - now())))::integer, false;
+        RETURN;
+      END IF;
+      UPDATE public.device_pairings p
+      SET tenant_id = tenant, user_id = member, session_id = $2, confirmed_at = now()
+      WHERE p.code_hash = $1 AND p.confirmed_at IS NULL AND p.expires_at > now()
+        AND EXISTS (SELECT 1 FROM public.device_sessions s
+                    WHERE s.id = $2 AND s.tenant_id = tenant AND s.user_id = member
+                      AND s.kind = 'sibillo-device' AND s.revoked_at IS NULL);
+      IF NOT FOUND THEN
+        INSERT INTO public.pairing_attempts (tenant_id, user_id, created_at) VALUES (tenant, member, now());
+        RETURN QUERY SELECT true, 0, false;
+        RETURN;
+      END IF;
+      RETURN QUERY SELECT true, 0, true;
+    END
+    $$
+    """,
+    # A device service polls with its poll token (DEV-001, ADR-0148): pending while the code waits; once
+    # confirmed, and for ten minutes after, its device session takes the hash of the device credential, once.
+    """
+    CREATE FUNCTION device_pairing_claim(poll_hash bytea, token_hash bytea)
+    RETURNS TABLE (status text, session_id uuid, device_name text)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      hit public.device_pairings%ROWTYPE;
+      named text;
+    BEGIN
+      SELECT * INTO hit FROM public.device_pairings p WHERE p.poll_hash = $1 FOR UPDATE;
+      IF NOT FOUND OR hit.claimed_at IS NOT NULL THEN
+        RETURN;
+      END IF;
+      IF hit.confirmed_at IS NULL THEN
+        IF hit.expires_at > now() THEN
+          RETURN QUERY SELECT 'pending'::text, NULL::uuid, NULL::text;
+        END IF;
+        RETURN;
+      END IF;
+      IF hit.confirmed_at < now() - interval '10 minutes' THEN
+        RETURN;
+      END IF;
+      UPDATE public.device_sessions s SET token_hash = $2
+      WHERE s.id = hit.session_id AND s.kind = 'sibillo-device' AND s.revoked_at IS NULL
+      RETURNING s.device_name INTO named;
+      IF NOT FOUND THEN
+        RETURN;
+      END IF;
+      UPDATE public.device_pairings p SET claimed_at = now() WHERE p.id = hit.id;
+      RETURN QUERY SELECT 'claimed'::text, hit.session_id, named;
+    END
     $$
     """,
     # A session lasts 90 days from its last use; a revoked or expired one is
@@ -1802,6 +2013,14 @@ OWNER_POLICIES = [
     "CREATE POLICY login_attempts_owner_select ON login_attempts FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY login_attempts_owner_insert ON login_attempts FOR INSERT TO sibillo_owner WITH CHECK (true)",
     "CREATE POLICY login_attempts_owner_delete ON login_attempts FOR DELETE TO sibillo_owner USING (true)",
+    # The pairings of device services, and the failed lookups of their codes (DEV-001, ADR-0148).
+    "CREATE POLICY device_pairings_owner_select ON device_pairings FOR SELECT TO sibillo_owner USING (true)",
+    "CREATE POLICY device_pairings_owner_insert ON device_pairings FOR INSERT TO sibillo_owner WITH CHECK (true)",
+    "CREATE POLICY device_pairings_owner_update ON device_pairings FOR UPDATE TO sibillo_owner USING (true)",
+    "CREATE POLICY device_pairings_owner_delete ON device_pairings FOR DELETE TO sibillo_owner USING (true)",
+    "CREATE POLICY pairing_attempts_owner_select ON pairing_attempts FOR SELECT TO sibillo_owner USING (true)",
+    "CREATE POLICY pairing_attempts_owner_insert ON pairing_attempts FOR INSERT TO sibillo_owner WITH CHECK (true)",
+    "CREATE POLICY pairing_attempts_owner_delete ON pairing_attempts FOR DELETE TO sibillo_owner USING (true)",
     "CREATE POLICY passkey_challenges_owner_select ON passkey_challenges FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY passkey_challenges_owner_delete ON passkey_challenges FOR DELETE TO sibillo_owner USING (true)",
     "CREATE POLICY passkeys_owner_select ON passkeys FOR SELECT TO sibillo_owner USING (true)",
@@ -1829,7 +2048,10 @@ PRIVILEGES = [
     "GRANT UPDATE (display_name, password_hash, password_change_required, role, disabled_at) ON users TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON device_sessions TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON notification_subscriptions TO sibillo_app",
-    "GRANT UPDATE (revoked_at, device_name, device_status, status_at, device_tools) ON device_sessions TO sibillo_app",
+    """
+    GRANT UPDATE (revoked_at, device_name, device_status, status_at, device_tools, needs_update)
+    ON device_sessions TO sibillo_app
+    """,
     # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
     "GRANT SELECT, INSERT, DELETE ON device_connections TO sibillo_app",
     "GRANT UPDATE (seen_at, closed_at) ON device_connections TO sibillo_app",
@@ -1870,6 +2092,8 @@ PRIVILEGES = [
     """,
     """
     GRANT EXECUTE ON FUNCTION auth_find_login(text), auth_find_session(bytea), auth_touch_session(uuid),
+      auth_find_device(bytea), device_pairing_start(bytea, bytea, text, text, text, inet, integer),
+      device_pairing_find(bytea), device_pairing_confirm(bytea, uuid), device_pairing_claim(bytea, bytea),
       auth_record_login_attempt(text, inet, boolean), auth_check_login_attempt(text, inet), auth_take_sign_in(bytea),
       retention_expired_runs(integer), abandoned_runs(integer),
       expired_temporary_conversations(integer), expired_approvals(), default_model_configured(),
@@ -1929,6 +2153,11 @@ def downgrade() -> None:
             "DROP FUNCTION abandoned_runs(integer)",
             "DROP FUNCTION auth_check_login_attempt(text, inet)",
             "DROP FUNCTION auth_record_login_attempt(text, inet, boolean)",
+            "DROP FUNCTION device_pairing_claim(bytea, bytea)",
+            "DROP FUNCTION device_pairing_confirm(bytea, uuid)",
+            "DROP FUNCTION device_pairing_find(bytea)",
+            "DROP FUNCTION device_pairing_start(bytea, bytea, text, text, text, inet, integer)",
+            "DROP FUNCTION auth_find_device(bytea)",
             "DROP FUNCTION auth_touch_session(uuid)",
             "DROP FUNCTION auth_find_session(bytea)",
             "DROP FUNCTION auth_find_login(text)",

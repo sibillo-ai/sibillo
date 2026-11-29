@@ -1,0 +1,11 @@
+Package: sibillo-device
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Sibillo <maintainers@sibillo.org>
+Section: admin
+Priority: optional
+Homepage: https://sibillo.org/
+Description: Sibillo device service
+ Connects this machine to a Sibillo instance, so that its user's assistant
+ can run commands and read and change files on it, each call approved by the
+ user first. Pair it with: sudo sibillo-device pair <instance URL>

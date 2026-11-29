@@ -103,7 +103,11 @@ new entry here first (ADR-0005).
 | Device connection | The WebSocket a connected device opens to the instance, over which it is the MCP server of the instance; recorded with when it opened and closed (DEV-002, ADR-0147). |
 | Device status | The short report a connected device sends when it connects and about once a minute, of which only the latest is kept (DEV-006, ADR-0147). |
 | Device call | An approved call to a tool of a connected device: it ends the run with an interrupt of reason `device_call`, waits until the device is connected, and its result continues the run (DEV-005, ADR-0147). |
-| Device service | The program that runs on a connected device, keeps its connection to the instance and runs its tools (ADR-0063). |
+| Device service | The program that runs on a connected device, keeps its connection to the instance and runs its tools; `sibillo-device`, for Linux (ADR-0063, ADR-0148). |
+| Paired device | A connected device whose device service a user paired to their account by confirming the code it showed; a device session of kind `sibillo-device` (DEV-001, ADR-0148). |
+| Pairing code | The code of eight letters and digits a device service shows while it is paired, valid for ten minutes, which its user confirms in the app (DEV-001, ADR-0148). |
+| Device credential | The secret a paired device presents on its device connection, never accepted as a sign-in, and ended by revoking the device (DEV-001, DEV-011, ADR-0148). |
+| Device protocol version | The number of the device protocol's version, which grows only with a change the previous version could not follow; a device and the instance use the highest both support (DEV-014, ADR-0148). |
 | Remote MCP server | A service reached over Streamable HTTP with the Model Context Protocol, added by a tenant admin, whose accepted tools the assistant can call, each call approved, with the user's server credential when it needs one (AGT-018, AGT-019, ADR-0064, ADR-0099). |
 | Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added and fixed (AGT-019, ADR-0099). |
 | Accepted tool | A tool of a remote MCP server that a tenant admin accepted as the server listed it; offered only while the server lists its title, description and input schema unchanged (AGT-028, ADR-0099). |

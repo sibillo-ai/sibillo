@@ -23,6 +23,7 @@ from sibillo_server import (
     mcp_servers,
     memory,
     notifications,
+    pairing,
     passkeys,
     permissions,
     runs,
@@ -96,6 +97,7 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
     app.include_router(tasks.router, prefix=API_PREFIX)
     app.include_router(changes.router, prefix=API_PREFIX)
     app.include_router(devices.router, prefix=API_PREFIX)
+    app.include_router(pairing.router, prefix=API_PREFIX)
     app.include_router(workspace.router, prefix=API_PREFIX)
     app.include_router(health.router, prefix=API_PREFIX)
     if configuration.web_root.is_dir():

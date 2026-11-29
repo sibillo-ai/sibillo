@@ -887,3 +887,20 @@ photo or pick the file and one to decline (ADR-0147).
 
 Rationale: a call that waits for a phone left in a drawer must say so, or
 the conversation looks stuck.
+
+## UX-047: Pairing and revoking devices in the app
+
+- **Status:** implemented
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** e2e
+
+Among their devices (UX-046), clients SHOULD let each user pair a device
+service: they type the code the device shows, see the name and operating
+system the device gave, the address its request came from and when it was
+made, with a warning to confirm only a code their own machine shows, name
+the device and confirm it (DEV-001). Clients SHOULD let them revoke any of
+their devices, asking first, and SHOULD say, for a device the instance
+refused for its protocol version, whether the device or the instance needs
+an update (DEV-014). A paired device SHOULD show which account it runs as
+and whether it has `sudo` (DEV-007) (ADR-0148).
