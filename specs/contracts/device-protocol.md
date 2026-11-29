@@ -11,7 +11,9 @@ will use it unchanged, with a credential of its own (DEV-001).
   a device.
 - Authentication happens in the handshake, before any message (DEV-011):
   - the web app sends its session cookie (AUTH-005); the handshake is
-    refused unless its `Origin` header is the instance's public origin;
+    refused unless its `Origin` header is the instance's public origin, which
+    `GET /me/devices` gives as `connect_origin`: a web app opened at another
+    origin, or on an instance without one, does not try;
   - the device service will send its device credential in the
     `Authorization` header, as `Bearer <credential>` (DEV-001, not yet
     accepted).

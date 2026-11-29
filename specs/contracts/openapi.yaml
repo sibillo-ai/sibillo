@@ -792,11 +792,18 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required: [items, connect_origin]
                 properties:
                   items:
                     type: array
                     items: { $ref: "#/components/schemas/Device" }
+                  connect_origin:
+                    type: [string, "null"]
+                    description: |
+                      The only origin the device connection accepts: the
+                      instance's public origin, or null when it has none. A
+                      web app opened at another origin does not connect
+                      (DEV-011, ADR-0147).
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
 
