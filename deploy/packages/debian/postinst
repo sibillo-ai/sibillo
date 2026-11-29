@@ -1,0 +1,19 @@
+#!/bin/sh
+# Creates the service's user; never pairs or starts the service unpaired (DEV-012, ADR-0148).
+set -e
+if [ "$1" = configure ]; then
+  if ! getent passwd sibillo-device > /dev/null; then
+    if command -v systemd-sysusers > /dev/null 2>&1; then
+      systemd-sysusers sibillo-device.conf
+    else
+      useradd --system --home-dir /var/lib/sibillo-device --no-create-home --shell /usr/sbin/nologin \
+        --comment "Sibillo device service" sibillo-device
+    fi
+  fi
+  if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    # An update restarts a service that runs; a new installation starts nothing.
+    systemctl try-restart sibillo-device.service || true
+  fi
+fi
+exit 0
