@@ -80,21 +80,24 @@ Hardware virtualization is not needed (OPS-009).
   one privileged container, and each workspace is a disk of its own,
   attached to a loop device (ADR-0098).
 - About 8 GB of disk for the images and the sandbox engine, and internet
-  access to build them.
+  access to download them.
 
 **Install**
 
+Sibillo is published as signed images at `ghcr.io/sibillo-ai`, for amd64
+and arm64 (OPS-007, ADR-0149). In an empty directory:
+
 ```bash
-git clone https://github.com/sibillo-ai/sibillo.git
-cd sibillo/deploy
-docker compose run --rm --no-deps init
-docker compose up --detach --build --wait
+mkdir sibillo && cd sibillo
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+docker compose up --detach --wait
 docker compose run --rm setup
 ```
 
-1. `init` writes `deploy/.env` with fresh random secrets. Keep it private; it
-   is never overwritten. There are no default passwords anywhere (AUTH-007).
-2. `up` builds the images and starts the database, the API, the worker, the
+1. `init` writes `.env` with fresh random secrets, and the Compose file and
+   the files it mounts beside it. Keep `.env` private; it is never
+   overwritten. There are no default passwords anywhere (AUTH-007).
+2. `up` downloads the images and starts the database, the API, the worker, the
    search service, the backup service, the sandbox engine, the sandbox
    driver and the network guard. The engine is a Docker of its own, where
    the sandboxes run under gVisor; the guard keeps them away from your home
@@ -108,6 +111,31 @@ docker compose run --rm setup
 The web app now opens at `http://127.0.0.1:8080/` on the server itself, and
 the API answers at `http://127.0.0.1:8080/v1`; `curl
 http://127.0.0.1:8080/v1/health` says `degraded` until a model is configured.
+
+The Compose file follows the channel `alpha`, the newest alpha release; set
+`SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to stay
+on one version. Each image is signed by the project's release workflow, and
+`cosign verify` checks it:
+
+```bash
+cosign verify ghcr.io/sibillo-ai/server:alpha \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'
+```
+
+**From a checkout**
+
+To run what a checkout holds, such as to work on Sibillo, build the images
+instead of downloading them, with `deploy/compose.build.yaml`:
+
+```bash
+git clone https://github.com/sibillo-ai/sibillo.git
+cd sibillo/deploy
+echo COMPOSE_FILE=compose.yaml:compose.build.yaml >> .env
+docker compose run --rm --no-deps init
+docker compose up --detach --build --wait
+docker compose run --rm setup
+```
 
 **Connect a model**
 
@@ -178,17 +206,35 @@ when it listens, works and answers. Once an answer is read, it listens
 again by itself, so a conversation needs one press per turn, to end it. Keep the phone unlocked with the app
 open: a web app stops recording when the screen locks.
 
-**Updating before the first release**
+**Updating**
 
-Until the first release, the database schema is rewritten instead of
-migrated (ADR-0071). After an update that changes it, set the installation
-up again, which deletes its conversations, accounts and settings; `deploy/.env`
-and its secrets stay:
+Sibillo never checks for new versions by itself: it sends nothing to the
+project, so look at the [releases and their changelog](https://github.com/sibillo-ai/sibillo/releases)
+now and then; **Settings**, then **Updates**, reminds the instance's
+administrator, with the version it runs (UX-048). To update, in the
+installation's directory:
 
 ```bash
-cd deploy
+docker compose pull
+docker compose up --detach --wait
+```
+
+The database is migrated before the API and the worker start. When a
+release needs a new Compose file, `migrate` stops before it changes
+anything and says so (OPS-012): `docker compose run --rm init` writes the
+new file, keeping `.env`, your search settings and the previous Compose file
+as `compose.yaml.previous`; then run `up` again. A checkout updates with
+`git pull` and `docker compose up --detach --build --wait`.
+
+Until the first release, `0.1.0`, the database schema is rewritten instead
+of migrated (ADR-0071), and the alpha releases promise no upgrade from one
+to the next. After an update whose release notes say so, set the
+installation up again, which deletes its conversations, accounts and
+settings; `.env` and its secrets stay:
+
+```bash
 docker compose down --volumes
-docker compose up --detach --build --wait
+docker compose up --detach --wait
 docker compose run --rm setup
 ```
 
@@ -322,7 +368,32 @@ the device service, `sibillo-device`, which connects to Sibillo on its own,
 so it needs no open port, and belongs to one person. Every command and every
 file it touches is shown to that person, who approves it first.
 
-The service is built from this repository, in containers only:
+Install it from the project's signed repositories at `sibillo.org`
+(DEV-013, ADR-0149), on Debian and Ubuntu:
+
+```bash
+sudo install -d /etc/apt/keyrings
+curl -fsSL https://sibillo.org/apt/sibillo-archive-keyring.gpg | sudo tee /etc/apt/keyrings/sibillo.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/sibillo.gpg] https://sibillo.org/apt stable main" | sudo tee /etc/apt/sources.list.d/sibillo.list
+sudo apt update && sudo apt install sibillo-device
+```
+
+on Fedora and RHEL:
+
+```bash
+sudo curl -fsSL -o /etc/yum.repos.d/sibillo.repo https://sibillo.org/rpm/sibillo.repo
+sudo dnf install sibillo-device
+```
+
+and on any other Linux with systemd, unpack the tarball for its
+architecture from the [releases](https://github.com/sibillo-ai/sibillo/releases)
+and run `sudo ./sibillo-device install`. The package manager then updates
+it with the rest of the machine. The repositories, the packages and each
+release's `SHA256SUMS` are signed with the project's key,
+[`sibillo.asc`](https://sibillo.org/sibillo.asc), whose fingerprint is
+`8DA5 B7B0 AD21 B38A C172 7B4F 9F19 1BEA 3E92 AFF6`.
+
+To build it from a checkout instead, in containers only:
 
 ```bash
 docker build --file deploy/images/device/Dockerfile --tag sibillo-device-build .
@@ -330,10 +401,7 @@ docker cp "$(docker create sibillo-device-build true):/out/." device-build
 ```
 
 `device-build/` then holds a `.deb` and an `.rpm` for `amd64`, `arm64` and
-`armv7`, a tarball for any other Linux with systemd, and `SHA256SUMS`. On
-the machine, install the package that fits (`sudo apt install
-./sibillo-device_*_amd64.deb`, `sudo dnf install ./sibillo-device-*.rpm`),
-or unpack the tarball and run `sudo ./sibillo-device install`. Then pair it
+`armv7`, a tarball, and `SHA256SUMS`. Then pair it
 with your account:
 
 ```bash
@@ -364,8 +432,7 @@ machine. `sudo sibillo-device status` says whether the service is connected,
 and whether the machine or Sibillo needs an update to talk to the other.
 **Revoke** in **Settings**, then **Devices**, disconnects a machine at once,
 for good; `sudo sibillo-device uninstall --purge` removes the service from
-it. Signed apt and rpm repositories at `sibillo.org`, for updates through
-the package manager, will come with the first release.
+it.
 
 **Sharing into Sibillo**
 
@@ -641,7 +708,7 @@ Every service logs to Docker, so `docker compose logs` shows them, for
 example `docker compose logs --follow worker`. Docker keeps at most three
 files of 10 MB per service and drops the oldest lines first (OBS-005), with
 no change to the host: services created before this setting get it when they
-are recreated, as `docker compose up --detach --build --wait` does. Logs
+are recreated, as `docker compose up --detach --wait` does after an update. Logs
 never carry messages, files, memory or credentials (OBS-003), and nothing
 sends them anywhere. Sibillo collects no metrics (OBS-002, ADR-0104).
 
@@ -700,8 +767,9 @@ docker compose run --rm restore --workspace alice /backups/sibillo-20261101T0300
 
 **Uninstall**
 
+In the installation's directory (`sibillo/deploy` in a checkout):
+
 ```bash
-cd sibillo/deploy
 docker compose down --volumes
 ```
 
