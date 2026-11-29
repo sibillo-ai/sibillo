@@ -11,10 +11,13 @@ files and how it is built. It talks to the instance as the
 From the repository root,
 
 ```
-docker build --file deploy/images/device/Dockerfile --output type=local,dest=DIR .
+docker build --file deploy/images/device/Dockerfile --tag IMAGE .
 ```
 
-builds and checks the service in containers only, and writes to `DIR`:
+builds and checks the service in containers only, into an image whose
+directory `/out` holds the files below, which `docker create` and
+`docker cp CONTAINER:/out/. DIR` copy to `DIR`; every base image of the
+build is pinned by its digest (REPO-012):
 
 | File | What |
 |---|---|
