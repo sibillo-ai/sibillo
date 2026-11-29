@@ -314,6 +314,59 @@ on one of the person's devices.
 While they are off on a device, the app says so in its menu, with a button
 that turns them on; **Hide** hides that sign on that device.
 
+**Your own machines**
+
+The assistant can work on your own Linux machines, a home server or a
+laptop: run commands, read logs, change files (ADR-0148). Each machine runs
+the device service, `sibillo-device`, which connects to Sibillo on its own,
+so it needs no open port, and belongs to one person. Every command and every
+file it touches is shown to that person, who approves it first.
+
+The service is built from this repository, in containers only:
+
+```bash
+docker build --file deploy/images/device/Dockerfile --tag sibillo-device-build .
+docker cp "$(docker create sibillo-device-build true):/out/." device-build
+```
+
+`device-build/` then holds a `.deb` and an `.rpm` for `amd64`, `arm64` and
+`armv7`, a tarball for any other Linux with systemd, and `SHA256SUMS`. On
+the machine, install the package that fits (`sudo apt install
+./sibillo-device_*_amd64.deb`, `sudo dnf install ./sibillo-device-*.rpm`),
+or unpack the tarball and run `sudo ./sibillo-device install`. Then pair it
+with your account:
+
+```bash
+sudo sibillo-device pair https://sibillo.example
+```
+
+It shows a code: open **Settings**, then **Devices**, choose **Pair a
+device** and type it. The app shows the machine's name and system and the
+address the request came from: confirm only a code your own machine shows,
+never one someone else gives you. The machine then appears among your
+devices, and the assistant can ask it for things once you approve.
+
+By default the service runs as its own user, `sibillo-device`, without
+`sudo`, and sees only what any user of the machine sees. To let it work on
+your own files, or to administer the machine, choose its account on the
+machine itself:
+
+```bash
+sudo sibillo-device configure --as-user YOUR-USERNAME   # your files and checkouts
+sudo sibillo-device configure --sudo                    # sudo without a password
+sudo sibillo-device configure --root                    # everything
+sudo sibillo-device configure --dedicated               # back to the default
+```
+
+Your devices show which account each one runs as. With `--sudo` or `--root`,
+a command you approve without reading it can change anything on that
+machine. `sudo sibillo-device status` says whether the service is connected,
+and whether the machine or Sibillo needs an update to talk to the other.
+**Revoke** in **Settings**, then **Devices**, disconnects a machine at once,
+for good; `sudo sibillo-device uninstall --purge` removes the service from
+it. Signed apt and rpm repositories at `sibillo.org`, for updates through
+the package manager, will come with the first release.
+
 **Sharing into Sibillo**
 
 On Android, Sibillo installed on the home screen appears in the share sheet
