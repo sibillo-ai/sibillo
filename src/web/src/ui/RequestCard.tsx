@@ -1,7 +1,7 @@
 // What waits above the message box, or in its place: the card of an approval or a question, and the list of
 // the steps of a long task (UX-009, UX-022, UX-037, ADR-0111).
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { type ReactNode, useId } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
+import { type ReactNode, useId, useState } from "react";
 
 import { IconButton } from "./Button";
 import { Checkbox, Radio } from "./Choice";
@@ -132,12 +132,27 @@ export function CodeBlock({ children }: { children: ReactNode }) {
 
 /** The steps of a long task under a line that says how far it got (UX-009). */
 export function StepList({ summary, label, children }: { summary: string; label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(true);
+  const list = useId();
+  const Chevron = open ? ChevronDown : ChevronUp;
   return (
     <div className="mb-2 flex flex-col gap-2 rounded-md border border-line bg-surface px-3 py-2">
-      <p className="text-caption font-medium text-ink-3">{summary}</p>
-      <ul aria-label={label} className="flex max-h-40 flex-col gap-1 overflow-y-auto">
-        {children}
-      </ul>
+      {/* One press folds the list to its progress, and unfolds it (UX-009). */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? list : undefined}
+        onClick={() => setOpen((was) => !was)}
+        className="-mx-1 flex items-center gap-2 rounded-sm px-1 text-start text-caption font-medium text-ink-3 hover:text-ink-2"
+      >
+        <span className="min-w-0 flex-1">{summary}</span>
+        <Chevron aria-hidden="true" className="size-4 flex-none" />
+      </button>
+      {open && (
+        <ul id={list} aria-label={label} className="flex max-h-40 flex-col gap-1 overflow-y-auto">
+          {children}
+        </ul>
+      )}
     </div>
   );
 }

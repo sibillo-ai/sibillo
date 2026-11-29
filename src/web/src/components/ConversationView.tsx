@@ -557,7 +557,8 @@ function Conversation({
       <div className="relative flex-none pt-1 pb-safe">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-6 bg-linear-to-b from-transparent to-canvas" />
         <div className="mx-auto w-full max-w-read px-6 max-md:px-4">
-          <TaskList steps={live?.plan ?? conversation.data?.plan ?? []} />
+          {/* Once no task is left, the list stays only while the run that wrote it goes on (UX-009). */}
+          <TaskList steps={live?.plan ?? conversation.data?.plan ?? []} shown={running && live?.plan !== undefined} />
           {/* A pending approval or question takes the message box's place until it is answered (AGT-015, UX-009, UX-022). */}
           {!running && approvals.length > 0 && decisions === null ? (
             <ApprovalCard

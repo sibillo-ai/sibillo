@@ -45,7 +45,9 @@ export function Dialog({
   const { t } = useTranslation();
   const body = (
     <>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">{children}</div>
+      {/* The body scrolls, and what is in it keeps its height: a card, which clips its corners, would otherwise
+          shrink to the dialog and hide its last rows out of reach (UX-029). */}
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6 [&>*]:flex-none">{children}</div>
       {footer && (
         <footer className="flex flex-none flex-wrap items-center justify-end gap-2 border-t border-line px-6 py-4 max-sm:flex-col-reverse max-sm:items-stretch">
           {footerStart && <div className="flex sm:me-auto max-sm:flex-col">{footerStart}</div>}
