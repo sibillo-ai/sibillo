@@ -164,6 +164,12 @@ jobs:
           - part: web-files
             paths: tests/web/test_workspace_panel.py
             budget: 180
+          # The device service (ADR-0148), built once below: its binary against a device connection the
+          # tests play and the test server, and its packages installed in Debian and Fedora containers.
+          # About 50 seconds with four workers on a developer's machine.
+          - part: device
+            paths: tests/device -n 4
+            budget: 240
     env:
       MAX_TEST_SECONDS: "30"
     steps:
@@ -235,6 +241,21 @@ jobs:
           docker build --builder default --file deploy/images/engine/Dockerfile
           --build-context sandbox-image=docker-image://sibillo-test/sandbox:ci
           --tag sibillo-test/engine:ci --tag sibillo/engine:local .
+      # The device service and its packages, built and checked (gofmt, go vet, no dependency) in containers
+      # only (ADR-0148, specs/contracts/device-service.md); the tests use the build instead of making their own.
+      - name: Build the device service
+        if: matrix.part == 'device'
+        run: |
+          docker build --quiet --file deploy/images/device/Dockerfile --tag sibillo-test/device:ci .
+          container="$(docker create sibillo-test/device:ci true)"
+          mkdir -p build/device
+          docker cp "$container:/out/." build/device
+          docker rm "$container"
+      - name: Pull the images the device service is installed on
+        if: matrix.part == 'device'
+        run: |
+          docker pull --quiet debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885
+          docker pull --quiet fedora:43
       - name: Build the server image
         if: matrix.part == 'end-to-end' || matrix.part == 'restore'
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -266,6 +287,7 @@ jobs:
           TEST_ENGINE_IMAGE: sibillo-test/engine:ci
           TEST_NETGUARD_IMAGE: sibillo-test/netguard:ci
           TEST_DEPLOYMENT_IMAGES: built
+          SIBILLO_TEST_DEVICE_DIR: ${{ matrix.part == 'device' && 'build/device' || '' }}
         # TEST_PATHS is word-split on purpose: it lists paths and options. Listed
         # test files a branch does not have yet are left out, so that a rules
         # change can name the files of a milestone before the milestone merges.
