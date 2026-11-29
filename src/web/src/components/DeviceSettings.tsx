@@ -1,22 +1,28 @@
-// The user's connected devices (UX-046, DEV-002, DEV-006, DEV-008, ADR-0147): each signed-in web app, with whether
-// it is online, its latest status and its connections of the last 30 days, and a name the user may change.
+// The user's connected devices (UX-046, UX-047, DEV-001, DEV-002, DEV-006, DEV-008, DEV-014, ADR-0147, ADR-0148):
+// each signed-in web app and each paired device service, with whether it is online, its latest status and its
+// connections of the last 30 days, a name the user may change, and a way to revoke it; and the pairing of a device
+// service with the code it shows.
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Laptop, Smartphone } from "lucide-react";
+import { Laptop, Server, Smartphone, TriangleAlert } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { api, unwrap, type Schemas } from "../api/client";
+import { api, ApiError, unwrap, type Schemas } from "../api/client";
 import { DEVICES, useDevices } from "../device";
 import { useNotify } from "../notices";
-import { Badge, Button, Card, EmptyState, FormField, Loading, Page, Row, TextInput, Tile } from "../ui";
+import { Badge, Button, Card, Dialog, EmptyState, FormField, Loading, Notice, Page, Row, TextInput, Tile } from "../ui";
 
 type Device = Schemas["Device"];
+type PairingRequest = Schemas["PairingRequest"];
 
 interface ReportedStatus {
   os?: string;
   browser?: string;
   visible?: boolean;
   battery?: { level: number; charging: boolean };
+  version?: string;
+  account?: string;
+  sudo?: boolean;
 }
 
 export function DevicesSection() {
@@ -24,6 +30,7 @@ export function DevicesSection() {
   const devices = useDevices();
   return (
     <Page title={t("devices.title")} description={t("devices.hint")}>
+      <PairDevice />
       {devices.isPending && (
         <Card>
           <Loading />
@@ -45,6 +52,139 @@ export function DevicesSection() {
   );
 }
 
+/** Pairing a device service: the code it shows, what it said of itself, and a name (DEV-001, UX-047). */
+function PairDevice() {
+  const { t, i18n } = useTranslation();
+  const queries = useQueryClient();
+  const notify = useNotify();
+  const heading = useId();
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState("");
+  const [found, setFound] = useState<PairingRequest | null>(null);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium", timeStyle: "short" });
+
+  function failed(problem: unknown) {
+    if (problem instanceof ApiError && problem.status === 429) setError(t("devices.tooManyAttempts"));
+    else if (problem instanceof ApiError && problem.status === 404) setError(t("devices.lookUpFailed"));
+    else setError(t("devices.pairFailed"));
+  }
+
+  function reset() {
+    setOpen(false);
+    setCode("");
+    setFound(null);
+    setName("");
+    setError(null);
+  }
+
+  async function lookUp(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const request = unwrap(await api.POST("/me/devices/pairings/lookup", { body: { code: code.trim() } }));
+      setFound(request);
+      setName(request.hostname.slice(0, 60));
+    } catch (problem) {
+      failed(problem);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirm(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const paired = unwrap(await api.POST("/me/devices/pairings/confirm", { body: { code: code.trim(), name: name.trim() } }));
+      await queries.invalidateQueries({ queryKey: DEVICES });
+      notify({ kind: "info", title: t("devices.paired", { name: paired.name }) });
+      reset();
+    } catch (problem) {
+      failed(problem);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!open) {
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <Button onClick={() => setOpen(true)}>{t("devices.pair")}</Button>
+      </div>
+    );
+  }
+  return (
+    <Card>
+      <div className="flex flex-col gap-4 p-4">
+        <p className="max-w-prose text-small text-ink-2">{t("devices.pairHint")}</p>
+        {found === null ? (
+          <form onSubmit={(event) => void lookUp(event)} className="flex flex-col gap-3">
+            <FormField label={t("devices.pairingCode")} error={error ?? undefined}>
+              {(ties) => (
+                <div className="flex flex-wrap gap-2">
+                  <TextInput
+                    {...ties}
+                    mono
+                    required
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={20}
+                    value={code}
+                    onChange={(event) => setCode(event.target.value)}
+                  />
+                  <Button type="submit" busy={busy} disabled={busy || code.trim() === ""}>
+                    {t("devices.lookUp")}
+                  </Button>
+                  <Button variant="ghost" onClick={reset}>
+                    {t("devices.cancel")}
+                  </Button>
+                </div>
+              )}
+            </FormField>
+          </form>
+        ) : (
+          <section aria-labelledby={heading} className="flex flex-col gap-3">
+            <h2 id={heading} className="text-title">
+              {t("devices.confirmTitle")}
+            </h2>
+            {/* What the device said of itself: untrusted, shown and never followed (DEV-001). */}
+            <div className="flex flex-col gap-1 text-small">
+              <p className="break-words font-mono">{found.hostname}</p>
+              <p className="break-words text-ink-2">{t("devices.requestFrom", { os: found.os, version: found.version })}</p>
+              <p className="text-ink-2">
+                {found.source_address
+                  ? t("devices.requestSource", { address: found.source_address, date: date.format(new Date(found.requested_at)) })
+                  : t("devices.requestSourceUnknown", { date: date.format(new Date(found.requested_at)) })}
+              </p>
+            </div>
+            <Notice tone="warn" role="note" icon={<TriangleAlert aria-hidden="true" />}>
+              {t("devices.pairWarning")}
+            </Notice>
+            <form onSubmit={(event) => void confirm(event)} className="flex flex-col gap-3">
+              <FormField label={t("devices.name")} error={error ?? undefined}>
+                {(ties) => <TextInput {...ties} required maxLength={60} value={name} onChange={(event) => setName(event.target.value)} />}
+              </FormField>
+              <div className="flex flex-wrap gap-2">
+                <Button type="submit" variant="primary" busy={busy} disabled={busy || name.trim() === ""}>
+                  {t("devices.pairConfirm")}
+                </Button>
+                <Button variant="ghost" onClick={reset}>
+                  {t("devices.cancel")}
+                </Button>
+              </div>
+            </form>
+          </section>
+        )}
+      </div>
+    </Card>
+  );
+}
+
 function DeviceRow({ device }: { device: Device }) {
   const { t, i18n } = useTranslation();
   const queries = useQueryClient();
@@ -54,9 +194,24 @@ function DeviceRow({ device }: { device: Device }) {
   const [name, setName] = useState(device.name);
   const [busy, setBusy] = useState(false);
   const [history, setHistory] = useState(false);
+  const [revoking, setRevoking] = useState(false);
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium", timeStyle: "short" });
   const reported = (device.status ?? {}) as ReportedStatus;
   const phone = /Android|iOS/.test(reported.os ?? "");
+  const service = device.kind === "sibillo-device";
+
+  async function revoke() {
+    setRevoking(false);
+    setBusy(true);
+    try {
+      unwrap(await api.DELETE("/me/devices/{device_id}", { params: { path: { device_id: device.id } } }));
+      await queries.invalidateQueries({ queryKey: DEVICES });
+    } catch {
+      notify({ kind: "error", title: t("devices.revokeFailed") });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function rename(event: FormEvent) {
     event.preventDefault();
@@ -72,14 +227,19 @@ function DeviceRow({ device }: { device: Device }) {
     }
   }
 
-  const facts = [
-    reported.browser && reported.os ? t("devices.browserOn", { browser: reported.browser, os: reported.os }) : (reported.browser ?? reported.os),
-    reported.battery ? t(reported.battery.charging ? "devices.batteryCharging" : "devices.battery", { level: Math.round(reported.battery.level * 100) }) : undefined,
-  ].filter(Boolean);
+  const facts = service
+    ? [
+        reported.os ? t("devices.deviceService", { version: reported.version ?? "", os: reported.os }) : undefined,
+        reported.account ? t(reported.sudo ? "devices.runsAsSudo" : "devices.runsAs", { account: reported.account }) : undefined,
+      ].filter(Boolean)
+    : [
+        reported.browser && reported.os ? t("devices.browserOn", { browser: reported.browser, os: reported.os }) : (reported.browser ?? reported.os),
+        reported.battery ? t(reported.battery.charging ? "devices.batteryCharging" : "devices.battery", { level: Math.round(reported.battery.level * 100) }) : undefined,
+      ].filter(Boolean);
   return (
     <section aria-labelledby={heading}>
       <Row
-        leading={<Tile>{phone ? <Smartphone /> : <Laptop />}</Tile>}
+        leading={<Tile>{service ? <Server /> : phone ? <Smartphone /> : <Laptop />}</Tile>}
         title={
           <>
             <span id={heading} className="min-w-0 break-words">
@@ -95,9 +255,12 @@ function DeviceRow({ device }: { device: Device }) {
                 ? t("devices.online")
                 : device.last_seen_at
                   ? t("devices.lastSeen", { date: date.format(new Date(device.last_seen_at)) })
-                  : t("devices.neverConnected")}
+                  : t(service ? "devices.neverConnectedPaired" : "devices.neverConnected")}
             </span>
             {facts.length > 0 && <span className="block">{facts.join(" · ")}</span>}
+            {device.needs_update && (
+              <span className="block text-warn">{t(device.needs_update === "instance" ? "devices.needsUpdateInstance" : "devices.needsUpdateDevice")}</span>
+            )}
           </>
         }
         below={
@@ -123,9 +286,28 @@ function DeviceRow({ device }: { device: Device }) {
                 <Button size="sm" variant="ghost" aria-expanded={history} onClick={() => setHistory(!history)}>
                   {t("devices.connections")}
                 </Button>
+                <Button size="sm" variant="ghost" busy={busy} onClick={() => setRevoking(true)}>
+                  {t("devices.revoke")}
+                </Button>
               </div>
             )}
             {history && <Connections device={device} />}
+            {revoking && (
+              <Dialog
+                size="sm"
+                onClose={() => setRevoking(false)}
+                title={t("devices.revokeTitle", { device: device.name })}
+                description={t(device.current ? "devices.revokeThisBody" : "devices.revokeBody")}
+                footer={
+                  <>
+                    <Button onClick={() => setRevoking(false)}>{t("devices.cancel")}</Button>
+                    <Button variant="danger-solid" onClick={() => void revoke()}>
+                      {t("devices.revoke")}
+                    </Button>
+                  </>
+                }
+              />
+            )}
           </div>
         }
       >
