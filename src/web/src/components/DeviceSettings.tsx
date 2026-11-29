@@ -199,6 +199,8 @@ function DeviceRow({ device }: { device: Device }) {
   const reported = (device.status ?? {}) as ReportedStatus;
   const phone = /Android|iOS/.test(reported.os ?? "");
   const service = device.kind === "sibillo-device";
+  const Icon = service ? Server : phone ? Smartphone : Laptop;
+  const icon = <Icon />;
 
   async function revoke() {
     setRevoking(false);
@@ -239,7 +241,7 @@ function DeviceRow({ device }: { device: Device }) {
   return (
     <section aria-labelledby={heading}>
       <Row
-        leading={<Tile>{service ? <Server /> : phone ? <Smartphone /> : <Laptop />}</Tile>}
+        leading={<Tile>{icon}</Tile>}
         title={
           <>
             <span id={heading} className="min-w-0 break-words">
