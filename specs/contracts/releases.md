@@ -135,7 +135,8 @@ a whole number: the version of the Compose file, which grows when a release
 needs a new one.
 
 The server image holds, in `/opt/sibillo/deploy/`, its `compose.yaml`,
-`postgres/initdb.sh` and `search/settings.yml`. `init --output DIR/.env`
+`postgres/initdb.sh` and `search/settings.yml`; run from a checkout, without
+that directory, `init` takes them from the checkout's `deploy/`. `init --output DIR/.env`
 writes `.env` as before (or adds the secrets it lacks), and, next to it:
 
 - `compose.yaml` and `postgres/initdb.sh`, replaced when they differ from

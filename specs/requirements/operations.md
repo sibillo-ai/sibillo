@@ -85,7 +85,7 @@ with the backup key, or one with entries its manifest does not list
 
 - **Status:** accepted
 - **Priority:** MUST
-- **Phase:** 4
+- **Phase:** 3
 - **Verification:** review
 
 Release container images MUST be published at `ghcr.io/sibillo-ai` for
