@@ -37,7 +37,25 @@ GRANTS: dict[str, dict[str, Columns]] = {
         "INSERT": EVERY,
         "UPDATE": Columns(only=("display_name", "password_hash", "password_change_required", "role", "disabled_at")),
     },
-    "device_sessions": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY, "UPDATE": Columns(only=("revoked_at",))},
+    # A web app's device session is a connected device: its name, status and tools change (DEV-008, ADR-0147).
+    "device_sessions": {
+        "SELECT": EVERY,
+        "INSERT": EVERY,
+        "DELETE": EVERY,
+        "UPDATE": Columns(only=("revoked_at", "device_name", "device_status", "status_at", "device_tools")),
+    },
+    # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
+    "device_connections": {
+        "SELECT": EVERY,
+        "INSERT": EVERY,
+        "DELETE": EVERY,
+        "UPDATE": Columns(only=("seen_at", "closed_at")),
+    },
+    "device_calls": {
+        "SELECT": EVERY,
+        "INSERT": EVERY,
+        "UPDATE": Columns(only=("status", "sent_connection_id", "result", "answered_at")),
+    },
     # A device session's notification subscription (UX-004, ADR-0101).
     "notification_subscriptions": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "login_attempts": {},

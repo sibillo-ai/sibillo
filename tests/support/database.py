@@ -55,6 +55,9 @@ PRIVATE_TABLES = (
     "task_grants",
     "task_triggers",
     "task_firings",
+    # The connections of a user's connected devices, and their device calls (DEV-002, DEV-005, ADR-0147).
+    "device_connections",
+    "device_calls",
 )
 # Configuration of the instance, without a tenant.
 INSTANCE_TABLES = ("tenants",)
@@ -78,7 +81,8 @@ TENANT_TABLES = (
 CONTRACT_TABLES = ("tenants", "login_attempts", *TENANT_TABLES, *PRIVATE_TABLES)
 # Column holding the owning user of each private table.
 OWNER_COLUMN = {
-    table: "user_id" if table in ("device_sessions", "passkey_challenges") else "owner_id" for table in PRIVATE_TABLES
+    table: "user_id" if table in ("device_sessions", "device_connections", "passkey_challenges") else "owner_id"
+    for table in PRIVATE_TABLES
 }
 # Schemas that are not part of the application schema.
 SYSTEM_SCHEMAS = ("pg_catalog", "information_schema", "pg_toast")
