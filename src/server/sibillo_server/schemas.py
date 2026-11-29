@@ -107,6 +107,39 @@ class DeviceSessionList(Response):
     items: list[DeviceSession]
 
 
+# Connected devices (DEV-002, DEV-006, DEV-008, ADR-0147).
+class Device(Response):
+    id: uuid.UUID
+    name: str
+    kind: Literal["sibillo-web"]
+    online: bool
+    last_seen_at: Timestamp | None
+    # The latest device status, untrusted, with when it was reported.
+    status: dict[str, Any] | None
+    current: bool
+
+
+class DeviceList(Response):
+    items: list[Device]
+    # The only origin the device connection accepts (DEV-011, ADR-0147).
+    connect_origin: str | None
+
+
+class DeviceName(Request):
+    name: Annotated[str, Field(min_length=1, max_length=60)]
+
+
+class DeviceConnection(Response):
+    id: uuid.UUID
+    opened_at: Timestamp
+    seen_at: Timestamp
+    closed_at: Timestamp | None
+
+
+class DeviceConnectionList(Response):
+    items: list[DeviceConnection]
+
+
 # Passkeys, a second factor (AUTH-010, ADR-0094). WebAuthn's own JSON forms
 # pass through as objects, checked by the WebAuthn library.
 

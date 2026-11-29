@@ -5,10 +5,11 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { API_BASE, type Schemas } from "./api/client";
 import { CONVERSATIONS } from "./conversations";
+import { DEVICES } from "./device";
 
 type ChangeEvent = Schemas["ChangeEvent"];
 
-const KINDS = ["conversation_created", "conversation_titled", "run_started", "run_finished", "task_fired"] as const;
+const KINDS = ["conversation_created", "conversation_titled", "run_started", "run_finished", "task_fired", "device_changed", "device_call"] as const;
 
 // The conversations with a run in progress, as the stream announced them.
 let running = new Set<string>();
@@ -54,6 +55,15 @@ export function useChangeStream() {
       if (change.type === "run_started" && change.conversation_id) setRunning(change.conversation_id, true);
       if (change.type === "run_finished" && change.conversation_id) {
         setRunning(change.conversation_id, false);
+        void queries.invalidateQueries({ queryKey: ["conversation", change.conversation_id] });
+      }
+      // A device connected, left, was renamed or reported a status (ADR-0147).
+      if (change.type === "device_changed") {
+        void queries.invalidateQueries({ queryKey: DEVICES });
+        return;
+      }
+      // A call waits for a device: the conversation shows it (DEV-005).
+      if (change.type === "device_call" && change.conversation_id) {
         void queries.invalidateQueries({ queryKey: ["conversation", change.conversation_id] });
       }
       // A title can arrive after the run that asked for it (ADR-0146).

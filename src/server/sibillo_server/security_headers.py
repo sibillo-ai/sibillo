@@ -10,11 +10,13 @@ from __future__ import annotations
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+# The microphone for voice turns (UX-005), and the location and camera for the web app as a device (ADR-0147),
+# to the app's own origin only (ADR-0131).
 COMMON = (
     (b"referrer-policy", b"no-referrer"),
     (b"cross-origin-opener-policy", b"same-origin"),
     (b"cross-origin-resource-policy", b"same-origin"),
-    (b"permissions-policy", b"camera=(), microphone=(self), geolocation=(), payment=(), usb=(), serial=()"),
+    (b"permissions-policy", b"camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), serial=()"),
 )
 API = ((b"x-content-type-options", b"nosniff"), (b"cache-control", b"no-store"))
 HSTS = (b"strict-transport-security", b"max-age=31536000")

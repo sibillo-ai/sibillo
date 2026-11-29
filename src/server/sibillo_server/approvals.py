@@ -27,11 +27,13 @@ from pydantic_ai.tools import ToolDefinition
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from sibillo_server import device_runs
 from sibillo_server.credentials import uuid7
 from sibillo_server.database import Identity, transaction
 from sibillo_server.gateway import RunDeps
 from sibillo_server.internet import current_allowances
-from sibillo_server.mcp_runs import offered_names, shown
+from sibillo_server.mcp_runs import offered_names as server_tools
+from sibillo_server.mcp_runs import shown
 from sibillo_server.skills import save_preview
 from sibillo_server.task_policy import NOT_GRANTED, Grant, covering, refusal
 from sibillo_server.tool_policy import (
@@ -135,6 +137,11 @@ def _granted(deps: RunDeps, tool: str, arguments: dict[str, Any]) -> Grant | Non
     return found
 
 
+def offered_names(deps: RunDeps) -> frozenset[str]:
+    """The tools of remote MCP servers and of the user's devices this run offers (ADR-0099, ADR-0147)."""
+    return server_tools(deps) | device_runs.offered_names(deps)
+
+
 class Approvals(AbstractCapability[RunDeps]):
     """Takes denied tools away, asks before the calls that need approval, and audits every call."""
 
@@ -186,6 +193,21 @@ class Approvals(AbstractCapability[RunDeps]):
     ) -> Any:
         deps = ctx.deps
         run_id = deps.run_id
+        # A call to a device the user does not have is refused before anything is asked (DEV-004, ADR-0147).
+        if device_runs.is_device_tool(call.tool_name) and not ctx.tool_call_approved:
+            refused = device_runs.refusal(deps, call.tool_name, args)
+            if refused is not None:
+                async with transaction(deps.engine, deps.identity) as connection:
+                    await record(
+                        connection,
+                        deps.identity,
+                        conversation_id=deps.conversation_id,
+                        run_id=run_id,
+                        tool_call_id=call.tool_call_id,
+                        tool=call.tool_name,
+                        outcome="refused",
+                    )
+                return refused
         # Internet access is read again before each call that needs it: its user may have changed it (ADR-0115).
         allowances = await current_allowances(deps) if call.tool_name in INTERNET_TOOLS else deps.allowances
         if ctx.tool_call_approved:
@@ -272,6 +294,9 @@ class Approvals(AbstractCapability[RunDeps]):
                 # A remote MCP server's tool says what it is and where the call goes (AGT-018, ADR-0099).
                 if (described := shown(deps, call.tool_name)) is not None:
                     metadata["approval"] = described
+                # A device's tool says what it takes, and from which device (UX-046, ADR-0147).
+                if (taken := device_runs.shown(deps, call.tool_name, args)) is not None:
+                    metadata["approval"] = taken
                 # A save shows the skill its folder holds now, and saves only that (AGT-026, ADR-0124).
                 if call.tool_name == SAVE_SKILL:
                     preview = await save_preview(deps, str(args.get("path", "")))

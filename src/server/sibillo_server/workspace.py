@@ -111,8 +111,7 @@ type WorkspacePath = Annotated[str, Query(alias="path", max_length=4096)]
 class _Driver:
     """The sandbox driver, for one conversation's workspace."""
 
-    def __init__(self, request: Request, identity: Identity, conversation_id: uuid.UUID) -> None:
-        configuration = request.app.state.configuration
+    def __init__(self, configuration: Any, identity: Identity, conversation_id: uuid.UUID) -> None:
         self.base = f"{configuration.sandboxd_url}/sandboxes/{identity.tenant_id}/{identity.user_id}/{conversation_id}"
         self.headers = {"Authorization": f"Bearer {configuration.sandboxd_token}"}
 
@@ -153,7 +152,7 @@ def _raise_for(response: httpx.Response) -> None:
 async def _driver(request: Request, identity: Identity, engine: Any, conversation_id: uuid.UUID) -> _Driver:
     async with transaction(engine, identity) as connection:
         await find_conversation(connection, conversation_id)
-    return _Driver(request, identity, conversation_id)
+    return _Driver(request.app.state.configuration, identity, conversation_id)
 
 
 def _entry(item: dict[str, Any]) -> schemas.WorkspaceEntry:
@@ -191,7 +190,7 @@ async def reset_workspace(
         ).one_or_none()
     if active is not None:
         raise errors.ApiError(409, "run.in_progress", "Run in progress")
-    await _Driver(request, identity, conversation_id).call("DELETE", "/workspace")
+    await _Driver(request.app.state.configuration, identity, conversation_id).call("DELETE", "/workspace")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -367,7 +366,11 @@ async def upload_attachment(
     name: Annotated[str, Query(min_length=1, max_length=255)],
 ) -> schemas.WorkspaceEntry:
     driver = await _driver(request, identity, engine, conversation_id)
-    wanted = _attachment_name(name)
+    return await _write(request, driver, await _free_upload_path(driver, _attachment_name(name)))
+
+
+async def _free_upload_path(driver: _Driver, wanted: str) -> str:
+    """Where a file of that name goes in `uploads/`, numbered when the name is taken (CNV-017)."""
     taken: set[str] = set()
     try:
         response = await driver.call("GET", "/entries", params={"path": UPLOADS})
@@ -379,7 +382,26 @@ async def upload_attachment(
     number = 1
     while _numbered(wanted, number) in taken:
         number += 1
-    return await _write(request, driver, f"{UPLOADS}/{_numbered(wanted, number)}")
+    return f"{UPLOADS}/{_numbered(wanted, number)}"
+
+
+async def save_upload(
+    configuration: Any, identity: Identity, conversation_id: uuid.UUID, name: str, data: bytes
+) -> str:
+    """Save a file a device gave into `uploads/` of the conversation's workspace: its path (DEV-008, ADR-0147).
+
+    The caller has checked the conversation and the size; the name is a file name, never a path.
+    """
+    driver = _Driver(configuration, identity, conversation_id)
+    path = await _free_upload_path(driver, _attachment_name(name))
+    await driver.call(
+        "PUT",
+        "/files",
+        params={"path": path},
+        content=data,
+        headers={"Content-Length": str(len(data)), "Content-Type": "application/octet-stream"},
+    )
+    return path
 
 
 @router.get("/conversations/{conversation_id}/workspace/archive")
@@ -436,7 +458,7 @@ async def attachment_entries(
     """The attached files, as `{path, size}`: each must be a file of `uploads/` (CNV-017)."""
     if not paths:
         return []
-    driver = _Driver(request, identity, conversation_id)
+    driver = _Driver(request.app.state.configuration, identity, conversation_id)
     try:
         listed = (await driver.call("GET", "/entries", params={"path": UPLOADS})).json()["entries"]
     except errors.ApiError as error:

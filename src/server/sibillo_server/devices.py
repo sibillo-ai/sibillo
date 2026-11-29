@@ -1,0 +1,732 @@
+"""Connected devices in the API: the device connection, its calls, and the user's devices (DEV-002, DEV-004 to
+DEV-006, DEV-008, DEV-011, ADR-0147).
+
+A device opens a WebSocket to `/v1/devices/connect` and is the MCP server of
+the connection (specs/contracts/device-protocol.md). The handshake is
+authenticated before it is accepted: the web app's session cookie, from the
+instance's public origin only. The API records the connection, initializes
+MCP, keeps the tools of the device's kind that it lists, and keeps its
+status. Calls that wait for the device are stored by the worker and
+announced on the stream of changes; the API that holds the device's
+connection sends them, checks and bounds each result, keeps it, and starts
+the resume run once nothing else of the run is pending.
+
+The endpoint is an ASGI middleware, not a route: the API contract describes
+HTTP operations, and the device protocol has a contract of its own.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import base64
+import binascii
+import contextlib
+import datetime
+import json
+import logging
+import math
+import uuid
+from dataclasses import dataclass, field
+from typing import Any, cast
+from urllib.parse import unquote, urlsplit
+
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
+from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.websockets import WebSocket, WebSocketDisconnect, WebSocketState
+
+from sibillo_server import errors, schemas
+from sibillo_server.auth import SESSION_COOKIE, Authenticated, Engine
+from sibillo_server.changes import Listener, announce, event
+from sibillo_server.conversations import find_conversation
+from sibillo_server.credentials import token_hash, uuid7
+from sibillo_server.database import Identity, transaction
+from sibillo_server.device_runs import (
+    DEVICE_PREFIX,
+    OFFERED_DAYS,
+    STALE_SECONDS,
+    TOOLS_OF_KIND,
+    WEB_KIND,
+    arrived_results,
+    device_call_of,
+)
+from sibillo_server.questions import REQUESTS, answer
+from sibillo_server.workspace import save_upload
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+
+CONNECT_PATH = "/v1/devices/connect"
+SUBPROTOCOL = "mcp"
+MCP_VERSION = "2025-11-25"
+# How long the device may take to answer `initialize` and `tools/list`.
+HANDSHAKE_SECONDS = 10
+# How often a connection checks that its session is still valid, and whether its status is late (DEV-011).
+CHECK_SECONDS = 15
+# A status is announced on the stream of changes at most this often, but the first (ADR-0147).
+ANNOUNCE_SECONDS = 10
+STATUS_CHARS = 200
+TEXT_CHARS = 500
+# Close codes of the device protocol.
+CLOSE_REVOKED = 4401
+CLOSE_UNKNOWN_KIND = 4400
+CLOSE_LATE = 4408
+CLOSE_REPLACED = 4409
+CLOSE_GOING_AWAY = 1001
+# The media types of a photo, and the extensions its file gets.
+PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
+STATUS_STRINGS = ("kind", "version", "os", "browser")
+STATUS_NUMBERS = ("uptime_s", "disk_free_bytes", "temperature_c")
+
+
+def _problem(status_code: int, code: str, title: str) -> JSONResponse:
+    return JSONResponse(
+        {"type": "about:blank", "title": title, "status": status_code, "code": code},
+        status_code=status_code,
+        media_type="application/problem+json",
+    )
+
+
+async def _authenticated(engine: AsyncEngine, token: str | None) -> Identity | None:
+    """The identity of the device session the handshake presents; None when there is none (DEV-011)."""
+    if not token:
+        return None
+    async with transaction(engine, None) as connection:
+        row = (
+            await connection.execute(
+                text(
+                    "SELECT session_id, user_id, tenant_id, role, instance_admin, password_change_required"
+                    " FROM auth_find_session(:token_hash) WHERE NOT revoked AND expires_at > now()"
+                ),
+                {"token_hash": token_hash(token.strip())},
+            )
+        ).one_or_none()
+        if row is None or row.password_change_required:
+            return None
+        await connection.execute(text("SELECT auth_touch_session(:session_id)"), {"session_id": row.session_id})
+    return Identity(row.session_id, row.user_id, row.tenant_id, row.role, row.instance_admin, False)
+
+
+def _status(params: Any) -> dict[str, Any]:
+    """A device status, as the contract lists it: unknown fields dropped, strings cut (DEV-006)."""
+    if not isinstance(params, dict):
+        return {}
+    given = cast(dict[str, Any], params)
+    found: dict[str, Any] = {}
+    for name in STATUS_STRINGS:
+        if isinstance(given.get(name), str):
+            found[name] = given[name][:STATUS_CHARS]
+    if isinstance(given.get("visible"), bool):
+        found["visible"] = given["visible"]
+    for name in STATUS_NUMBERS:
+        value = given.get(name)
+        if isinstance(value, int | float) and not isinstance(value, bool) and math.isfinite(value):
+            found[name] = value
+    battery = given.get("battery")
+    if isinstance(battery, dict):
+        level, charging = cast(dict[str, Any], battery).get("level"), cast(dict[str, Any], battery).get("charging")
+        if isinstance(level, int | float) and not isinstance(level, bool) and 0 <= level <= 1:
+            found["battery"] = {"level": level, "charging": bool(charging)}
+    return found
+
+
+def _text_of(result: dict[str, Any]) -> str:
+    content: Any = result.get("content")
+    blocks = cast(list[Any], content) if isinstance(content, list) else []
+    said = " ".join(
+        str(cast(dict[str, Any], block).get("text", ""))
+        for block in blocks
+        if isinstance(block, dict) and cast(dict[str, Any], block).get("type") == "text"
+    )
+    return said.strip()[:TEXT_CHARS]
+
+
+def _first(result: dict[str, Any], kind: str) -> dict[str, Any] | None:
+    content: Any = result.get("content")
+    for block in cast(list[Any], content) if isinstance(content, list) else []:
+        if isinstance(block, dict) and cast(dict[str, Any], block).get("type") == kind:
+            return cast(dict[str, Any], block)
+    return None
+
+
+def _decoded(data: Any, limit: int) -> bytes | str:
+    """The bytes of a base64 field, or why they cannot be kept."""
+    if not isinstance(data, str):
+        return "The device's answer carried no data."
+    if len(data) > (limit * 4) // 3 + 4:
+        return "The file is larger than the instance's uploads may be, so it was not kept."
+    try:
+        decoded = base64.b64decode(data, validate=True)
+    except (binascii.Error, ValueError):
+        return "The device's answer could not be read."
+    if len(decoded) > limit:
+        return "The file is larger than the instance's uploads may be, so it was not kept."
+    return decoded
+
+
+def _location(result: dict[str, Any], device: str) -> str:
+    raw: Any = result.get("structuredContent")
+    given = cast(dict[str, Any], raw) if isinstance(raw, dict) else {}
+    latitude, longitude = given.get("latitude"), given.get("longitude")
+    if not all(isinstance(v, int | float) and not isinstance(v, bool) for v in (latitude, longitude)):
+        return "The device's answer could not be read."
+    if not (-90 <= cast(float, latitude) <= 90 and -180 <= cast(float, longitude) <= 180):
+        return "The device's answer could not be read."
+    where: dict[str, Any] = {"latitude": latitude, "longitude": longitude}
+    accuracy = given.get("accuracy_m")
+    if isinstance(accuracy, int | float) and not isinstance(accuracy, bool) and accuracy >= 0:
+        where["accuracy_m"] = accuracy
+    measured = given.get("measured_at")
+    if isinstance(measured, str):
+        where["measured_at"] = measured[:40]
+    return f"The location of the device {device}: {json.dumps(where)}"
+
+
+@dataclass
+class _Call:
+    id: uuid.UUID
+    conversation_id: uuid.UUID
+    run_id: uuid.UUID
+    tool_call_id: str
+    tool: str
+
+
+@dataclass(eq=False)
+class DeviceConnection:
+    """One open device connection, in this API process."""
+
+    websocket: WebSocket
+    identity: Identity
+    hub: DeviceHub
+    id: uuid.UUID = field(default_factory=uuid7)
+    kind: str = WEB_KIND
+    name: str = ""
+    ready: bool = False
+    closed: bool = False
+    last_status: float = 0.0
+    last_announced: float = 0.0
+    _answers: dict[str, asyncio.Future[dict[str, Any]]] = field(default_factory=dict[str, asyncio.Future[Any]])
+    _delivering: asyncio.Lock = field(default_factory=asyncio.Lock)
+    _results: asyncio.Lock = field(default_factory=asyncio.Lock)
+    _tasks: set[asyncio.Task[Any]] = field(default_factory=set[asyncio.Task[Any]])
+
+    @property
+    def session_id(self) -> uuid.UUID:
+        return self.identity.session_id
+
+    @property
+    def engine(self) -> AsyncEngine:
+        return self.hub.engine
+
+    def spawn(self, work: Any) -> None:
+        task = asyncio.ensure_future(work)
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+
+    async def send(self, message: dict[str, Any]) -> None:
+        if not self.closed:
+            await self.websocket.send_text(json.dumps(message, separators=(",", ":")))
+
+    async def close(self, code: int) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        with contextlib.suppress(Exception):
+            if self.websocket.application_state != WebSocketState.DISCONNECTED:
+                await self.websocket.close(code)
+
+    async def request(self, request_id: str, method: str, params: dict[str, Any]) -> dict[str, Any]:
+        future: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+        self._answers[request_id] = future
+        await self.send({"jsonrpc": "2.0", "id": request_id, "method": method, "params": params})
+        try:
+            return await asyncio.wait_for(future, HANDSHAKE_SECONDS)
+        finally:
+            self._answers.pop(request_id, None)
+
+    # Reading.
+
+    async def read(self) -> None:
+        """Read the device's messages until the connection closes."""
+        while True:
+            try:
+                raw = await self.websocket.receive_text()
+            except (WebSocketDisconnect, RuntimeError):
+                return
+            try:
+                message: Any = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(message, dict):
+                self._received(cast(dict[str, Any], message))
+
+    def _received(self, message: dict[str, Any]) -> None:
+        if message.get("method") == "notifications/sibillo/status":
+            self.spawn(self.report(message.get("params")))
+            return
+        request_id = message.get("id")
+        if not isinstance(request_id, str):
+            return
+        if request_id in self._answers:
+            future = self._answers[request_id]
+            if not future.done():
+                future.set_result(message)
+        elif request_id.startswith(DEVICE_PREFIX) and isinstance(message.get("result"), dict):
+            self.spawn(self.answered(request_id.removeprefix(DEVICE_PREFIX), cast(dict[str, Any], message["result"])))
+
+    # The connection's life.
+
+    async def open(self) -> None:
+        """Record the connection; an older one of the device is replaced (DEV-002, ADR-0147)."""
+        async with transaction(self.engine, self.identity) as connection:
+            replaced = (
+                await connection.execute(
+                    text(
+                        "UPDATE device_connections SET closed_at = now() WHERE session_id = :device"
+                        " AND closed_at IS NULL RETURNING id"
+                    ),
+                    {"device": self.session_id},
+                )
+            ).all()
+            await connection.execute(
+                text(
+                    "DELETE FROM device_connections WHERE closed_at < now() - make_interval(days => :days)"
+                    " OR (closed_at IS NULL AND seen_at < now() - make_interval(days => :days))"
+                ),
+                {"days": OFFERED_DAYS},
+            )
+            await connection.execute(
+                text(
+                    "INSERT INTO device_connections (id, tenant_id, user_id, session_id, opened_at, seen_at)"
+                    " VALUES (:id, :tenant, :user, :device, now(), now())"
+                ),
+                {
+                    "id": self.id,
+                    "tenant": self.identity.tenant_id,
+                    "user": self.identity.user_id,
+                    "device": self.session_id,
+                },
+            )
+            self.name = (
+                await connection.execute(
+                    text("SELECT device_name FROM device_sessions WHERE id = :id"), {"id": self.session_id}
+                )
+            ).scalar_one()
+            await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
+        if replaced:
+            for other in list(self.hub.connections.get(self.session_id, ())):
+                if other is not self:
+                    await other.close(CLOSE_REPLACED)
+
+    async def initialize(self) -> bool:
+        """MCP's handshake, as the instance is the client: whether the device is of a known kind."""
+        answer_ = await self.request(
+            "initialize",
+            "initialize",
+            {
+                "protocolVersion": MCP_VERSION,
+                "capabilities": {},
+                "clientInfo": {"name": "sibillo", "version": "0"},
+            },
+        )
+        result: Any = answer_.get("result")
+        info: Any = cast(dict[str, Any], result).get("serverInfo") if isinstance(result, dict) else None
+        kind = cast(dict[str, Any], info).get("name") if isinstance(info, dict) else None
+        if kind not in TOOLS_OF_KIND:
+            return False
+        self.kind = str(kind)
+        await self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        listing = await self.request("tools/list", "tools/list", {})
+        listed: Any = cast(dict[str, Any], listing.get("result") or {}).get("tools")
+        names = {
+            str(cast(dict[str, Any], tool).get("name"))
+            for tool in (cast(list[Any], listed) if isinstance(listed, list) else [])
+            if isinstance(tool, dict)
+        }
+        # Only Sibillo's own tools of the kind, never what the device says of them (DEV-004).
+        tools = sorted(name for name in TOOLS_OF_KIND[self.kind] if name in names)
+        async with transaction(self.engine, self.identity) as connection:
+            await connection.execute(
+                text("UPDATE device_sessions SET device_tools = CAST(:tools AS text[]) WHERE id = :id"),
+                {"tools": tools, "id": self.session_id},
+            )
+            await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
+        self.ready = True
+        return True
+
+    async def report(self, params: Any) -> None:
+        """Keep the latest status, and refresh the connection (DEV-006)."""
+        found = _status(params)
+        loop = asyncio.get_running_loop()
+        self.last_status = loop.time()
+        announcing = loop.time() - self.last_announced >= ANNOUNCE_SECONDS
+        async with transaction(self.engine, self.identity) as connection:
+            await connection.execute(
+                text(
+                    "UPDATE device_sessions SET device_status = CAST(:status AS jsonb), status_at = now()"
+                    " WHERE id = :id"
+                ),
+                {"status": json.dumps(found), "id": self.session_id},
+            )
+            await connection.execute(
+                text("UPDATE device_connections SET seen_at = now() WHERE id = :id AND closed_at IS NULL"),
+                {"id": self.id},
+            )
+            if announcing:
+                await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
+        if announcing:
+            self.last_announced = loop.time()
+
+    async def check(self) -> None:
+        """Close the connection if its session ended, it was replaced, or its status is late (DEV-002, DEV-011)."""
+        async with transaction(self.engine, self.identity) as connection:
+            row = (
+                await connection.execute(
+                    text(
+                        "SELECT s.revoked_at IS NULL AND s.expires_at > now() AS valid,"
+                        " (SELECT c.closed_at IS NOT NULL FROM device_connections c WHERE c.id = :connection)"
+                        " AS replaced FROM device_sessions s WHERE s.id = :id"
+                    ),
+                    {"id": self.session_id, "connection": self.id},
+                )
+            ).one_or_none()
+        if row is None or not row.valid:
+            await self.close(CLOSE_REVOKED)
+        elif row.replaced:
+            await self.close(CLOSE_REPLACED)
+        elif asyncio.get_running_loop().time() - self.last_status > STALE_SECONDS:
+            await self.close(CLOSE_LATE)
+
+    async def watchdog(self) -> None:
+        while not self.closed:
+            await asyncio.sleep(CHECK_SECONDS)
+            with contextlib.suppress(Exception):
+                await self.check()
+
+    def changed(self, change: dict[str, Any]) -> None:
+        """A change of the user: a call for this device, or a change of the device (ADR-0147)."""
+        if change.get("device_id") != str(self.session_id) or self.closed:
+            return
+        if change.get("type") == "device_call" and self.ready:
+            self.spawn(self.deliver())
+        elif change.get("type") == "device_changed":
+            self.spawn(self.check())
+
+    async def finish(self) -> None:
+        self.closed = True
+        for task in list(self._tasks):
+            task.cancel()
+        with contextlib.suppress(Exception):
+            async with transaction(self.engine, self.identity) as connection:
+                await connection.execute(
+                    text("UPDATE device_connections SET closed_at = now() WHERE id = :id AND closed_at IS NULL"),
+                    {"id": self.id},
+                )
+                await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
+
+    # Calls.
+
+    async def deliver(self) -> None:
+        """Send the device each call that waits for it and was not sent on this connection (DEV-005)."""
+        async with self._delivering:
+            async with transaction(self.engine, self.identity) as connection:
+                rows = (
+                    await connection.execute(
+                        text(
+                            "UPDATE device_calls SET sent_connection_id = :connection WHERE session_id = :device"
+                            " AND status = 'pending' AND sent_connection_id IS DISTINCT FROM :connection"
+                            " RETURNING tool_call_id, tool, arguments, created_at"
+                        ),
+                        {"device": self.session_id, "connection": self.id},
+                    )
+                ).all()
+            for row in sorted(rows, key=lambda r: r.created_at):
+                await self.send(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": f"{DEVICE_PREFIX}{row.tool_call_id}",
+                        "method": "tools/call",
+                        "params": {"name": row.tool, "arguments": row.arguments or {}},
+                    }
+                )
+
+    async def answered(self, tool_call_id: str, result: dict[str, Any]) -> None:
+        """A device's result: kept only for a pending call sent on this connection, the first time (DEV-005)."""
+        async with self._results:
+            async with transaction(self.engine, self.identity) as connection:
+                row = (
+                    await connection.execute(
+                        text(
+                            "SELECT id, conversation_id, run_id, tool_call_id, tool FROM device_calls"
+                            " WHERE session_id = :device AND tool_call_id = :call AND status = 'pending'"
+                            " AND sent_connection_id = :connection"
+                        ),
+                        {"device": self.session_id, "call": tool_call_id, "connection": self.id},
+                    )
+                ).one_or_none()
+            if row is None:
+                return
+            call = _Call(row.id, row.conversation_id, row.run_id, row.tool_call_id, row.tool)
+            told = await self.result_for(call, result)
+            async with transaction(self.engine, self.identity) as connection:
+                kept = (
+                    await connection.execute(
+                        text(
+                            "UPDATE device_calls SET status = 'answered', result = CAST(:result AS jsonb),"
+                            " answered_at = now() WHERE id = :id AND status = 'pending'"
+                            " AND sent_connection_id = :connection RETURNING id"
+                        ),
+                        {"id": call.id, "result": json.dumps(told), "connection": self.id},
+                    )
+                ).one_or_none()
+            if kept is not None:
+                await self.hub.continue_run(self.identity, call.conversation_id, call.run_id)
+
+    async def result_for(self, call: _Call, result: dict[str, Any]) -> str:
+        """What the model receives of a device's result: checked, bounded, files kept in the workspace (DEV-008)."""
+        name = self.name
+        if result.get("isError") is True:
+            return f"The device {name} answered that the call did not run: {_text_of(result) or 'declined'}"
+        if call.tool == "current_location":
+            return _location(result, name)
+        limit = self.hub.upload_limit
+        if call.tool == "take_photo":
+            image = _first(result, "image")
+            if image is None or image.get("mimeType") not in PHOTO_TYPES:
+                return "The device's answer carried no photo."
+            data = _decoded(image.get("data"), limit)
+            if isinstance(data, str):
+                return data
+            taken = datetime.datetime.now(datetime.UTC)
+            file_name = f"photo-{taken:%Y%m%d-%H%M%S}.{PHOTO_TYPES[str(image['mimeType'])]}"
+            path = await self._save(call, file_name, data)
+            return f"The photo taken with the device {name} is saved at {path} ({len(data)} bytes)."
+        if call.tool == "pick_file":
+            resource = _first(result, "resource")
+            raw: Any = resource.get("resource") if resource is not None else None
+            picked = cast(dict[str, Any], raw) if isinstance(raw, dict) else {}
+            data = _decoded(picked.get("blob"), limit)
+            if isinstance(data, str):
+                return data
+            uri = str(picked.get("uri", ""))
+            file_name = unquote(urlsplit(uri).path.rsplit("/", 1)[-1])[:255] or "file"
+            path = await self._save(call, file_name, data)
+            return f"The user picked a file on the device {name}, saved at {path} ({len(data)} bytes)."
+        return "The device's answer could not be read."
+
+    async def _save(self, call: _Call, file_name: str, data: bytes) -> str:
+        try:
+            return await save_upload(self.hub.configuration, self.identity, call.conversation_id, file_name, data)
+        except errors.ApiError as error:
+            logger.warning("a device's file could not be kept: %s", error.code)
+            return "(not kept: the workspace refused the file)"
+
+
+class DeviceHub:
+    """The device connections of one API process."""
+
+    def __init__(self, engine: AsyncEngine, durable: Any, listener: Listener, configuration: Any) -> None:
+        self.engine = engine
+        self.durable = durable
+        self.listener = listener
+        self.configuration = configuration
+        self.connections: dict[uuid.UUID, set[DeviceConnection]] = {}
+
+    @property
+    def upload_limit(self) -> int:
+        return int(self.configuration.upload_max_mb) * 1024 * 1024
+
+    async def serve(self, websocket: WebSocket) -> None:
+        public_origin = self.configuration.public_origin
+        if public_origin is None or websocket.headers.get("origin") != public_origin:
+            await websocket.send_denial_response(
+                _problem(403, "device.origin_refused", "The device connection must come from the instance's origin")
+            )
+            return
+        identity = await _authenticated(self.engine, websocket.cookies.get(SESSION_COOKIE))
+        if identity is None:
+            await websocket.send_denial_response(_problem(401, "auth.unauthenticated", "Authentication required"))
+            return
+        requested: list[str] = list(websocket.scope.get("subprotocols") or [])
+        if SUBPROTOCOL not in requested:
+            await websocket.send_denial_response(
+                _problem(422, "request.validation_failed", "The device protocol is offered as the subprotocol mcp")
+            )
+            return
+        await websocket.accept(subprotocol=SUBPROTOCOL)
+        device = DeviceConnection(websocket, identity, self)
+        await device.open()
+        self.connections.setdefault(device.session_id, set()).add(device)
+        stop_watching = self.listener.watch(identity, device.changed)
+        reading = asyncio.create_task(device.read())
+        watching = asyncio.create_task(device.watchdog())
+        try:
+            try:
+                known = await device.initialize()
+            except TimeoutError:
+                known = False
+            if not known:
+                await device.close(CLOSE_UNKNOWN_KIND)
+            else:
+                device.last_status = asyncio.get_running_loop().time()
+                await device.deliver()
+                await reading
+        finally:
+            stop_watching()
+            reading.cancel()
+            watching.cancel()
+            self.connections.get(device.session_id, set()).discard(device)
+            await device.finish()
+            await device.close(CLOSE_GOING_AWAY)
+
+    async def close_all(self) -> None:
+        for devices in list(self.connections.values()):
+            for device in list(devices):
+                await device.close(CLOSE_GOING_AWAY)
+
+    async def continue_run(self, identity: Identity, conversation_id: uuid.UUID, run_id: uuid.UUID) -> None:
+        """Start the resume run once every interrupt of the run is a device call that its device answered."""
+        # Imported here: `runs` imports what imports this module's neighbours.
+        from sibillo_server.runs import create_run, enqueue, fail_unqueued
+
+        resume_id = uuid7()
+        try:
+            async with transaction(self.engine, identity) as connection:
+                conversation = await find_conversation(connection, conversation_id, lock=True)
+                if conversation.active_run_id != run_id or conversation.pending_interrupts is None:
+                    return
+                requests = REQUESTS.validate_python(conversation.pending_interrupts)
+                if requests.approvals or any(device_call_of(requests, c) is None for c in requests.calls):
+                    # The user answers the rest, and their answer brings the device's result (DEV-005).
+                    return
+                arrived = await arrived_results(connection, run_id)
+                if any(call.tool_call_id not in arrived for call in requests.calls):
+                    return
+                answers = answer(conversation.pending_interrupts, [], conversation.approvals_expire_at, arrived)
+                workflow_input = await create_run(connection, identity, conversation, run_id=resume_id, answers=answers)
+        except errors.ApiError as error:
+            logger.warning("the run a device's result continues could not start: %s", error.code)
+            return
+        try:
+            await enqueue(self.durable, workflow_input)
+        except Exception:
+            logger.exception("the run a device's result continues could not be queued")
+            await fail_unqueued(self.engine, identity, resume_id)
+
+
+class DeviceEndpoint:
+    """The device connection's endpoint, in front of the API's routes (ADR-0147)."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "websocket" or scope["path"] != CONNECT_PATH:
+            await self.app(scope, receive, send)
+            return
+        hub = scope["app"].state.devices
+        if not isinstance(hub, DeviceHub):
+            raise RuntimeError("the device connections are not started")
+        await hub.serve(WebSocket(scope, receive, send))
+
+
+# The user's devices.
+
+DEVICES = (
+    "SELECT s.id, s.device_name, s.device_status, s.status_at,"
+    " max(c.seen_at) AS last_seen_at,"
+    " coalesce(bool_or(c.closed_at IS NULL AND c.seen_at > now() - make_interval(secs => :stale)), false) AS online"
+    " FROM device_sessions s LEFT JOIN device_connections c ON c.session_id = s.id"
+    " WHERE s.revoked_at IS NULL AND s.expires_at > now()"
+)
+
+
+def _device(row: Any, identity: Identity) -> schemas.Device:
+    reported: dict[str, Any] | None = None
+    if row.device_status is not None:
+        reported = {**cast(dict[str, Any], row.device_status), "reported_at": row.status_at}
+    return schemas.Device(
+        id=row.id,
+        name=row.device_name,
+        kind=WEB_KIND,
+        online=bool(row.online),
+        last_seen_at=row.last_seen_at,
+        status=reported,
+        current=row.id == identity.session_id,
+    )
+
+
+async def _one(connection: AsyncConnection, identity: Identity, device_id: uuid.UUID) -> schemas.Device:
+    row = (
+        await connection.execute(
+            text(f"{DEVICES} AND s.id = :id GROUP BY s.id"),
+            {"stale": STALE_SECONDS, "id": device_id},
+        )
+    ).one_or_none()
+    if row is None:
+        raise errors.not_found()
+    return _device(row, identity)
+
+
+@router.get("/me/devices", response_model=schemas.DeviceList)
+async def list_my_devices(identity: Authenticated, engine: Engine, request: Request) -> schemas.DeviceList:
+    # Row-level security limits the rows to the user's own devices (TEN-006).
+    async with transaction(engine, identity) as connection:
+        rows = (
+            await connection.execute(
+                text(f"{DEVICES} GROUP BY s.id ORDER BY max(c.seen_at) DESC NULLS LAST, s.created_at"),
+                {"stale": STALE_SECONDS},
+            )
+        ).all()
+    return schemas.DeviceList(
+        items=[_device(row, identity) for row in rows], connect_origin=request.app.state.configuration.public_origin
+    )
+
+
+@router.patch("/me/devices/{device_id}", response_model=schemas.Device)
+async def rename_my_device(
+    device_id: uuid.UUID, body: schemas.DeviceName, identity: Authenticated, engine: Engine
+) -> schemas.Device:
+    cleaned = body.name.strip()
+    if not cleaned:
+        raise errors.invalid("/name", "blank")
+    async with transaction(engine, identity) as connection:
+        renamed = await connection.execute(
+            text(
+                "UPDATE device_sessions SET device_name = :name WHERE id = :id AND revoked_at IS NULL"
+                " AND expires_at > now()"
+            ),
+            {"name": cleaned, "id": device_id},
+        )
+        if renamed.rowcount == 0:
+            raise errors.not_found()
+        await announce(connection, identity, event("device_changed", device_id=device_id))
+        return await _one(connection, identity, device_id)
+
+
+@router.get("/me/devices/{device_id}/connections", response_model=schemas.DeviceConnectionList)
+async def list_my_device_connections(
+    device_id: uuid.UUID, identity: Authenticated, engine: Engine
+) -> schemas.DeviceConnectionList:
+    async with transaction(engine, identity) as connection:
+        await _one(connection, identity, device_id)
+        rows = (
+            await connection.execute(
+                text(
+                    "SELECT id, opened_at, seen_at, CASE WHEN closed_at IS NULL AND seen_at <"
+                    " now() - make_interval(secs => :stale) THEN seen_at ELSE closed_at END AS closed_at"
+                    " FROM device_connections WHERE session_id = :id"
+                    " AND coalesce(closed_at, seen_at) > now() - make_interval(days => :days)"
+                    " ORDER BY opened_at DESC"
+                ),
+                {"id": device_id, "stale": STALE_SECONDS, "days": OFFERED_DAYS},
+            )
+        ).all()
+    return schemas.DeviceConnectionList(
+        items=[
+            schemas.DeviceConnection(id=row.id, opened_at=row.opened_at, seen_at=row.seen_at, closed_at=row.closed_at)
+            for row in rows
+        ]
+    )

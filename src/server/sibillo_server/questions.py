@@ -25,6 +25,7 @@ from pydantic_ai_harness.ask_user import (
 )
 
 from sibillo_server import errors
+from sibillo_server.device_runs import DEVICE_PREFIX, GAVE_UP, device_call_of
 from sibillo_server.tool_policy import REQUEST_INTERNET_ACCESS, describe
 
 INTERRUPT_PREFIX = "int-"
@@ -38,10 +39,28 @@ REQUESTS: TypeAdapter[DeferredToolRequests] = TypeAdapter(DeferredToolRequests)
 
 
 def asks_user(requests: DeferredToolRequests) -> bool:
-    """Whether the run ended only to ask the user, or for approvals: for nothing it cannot answer."""
-    return all(c.tool_name == TOOL_NAME for c in requests.calls) and all(
+    """Whether the run ended only to ask the user, for approvals, or for calls that wait for a device: for nothing
+    it cannot answer (ADR-0147)."""
+    return all(c.tool_name == TOOL_NAME or device_call_of(requests, c) is not None for c in requests.calls) and all(
         isinstance(requests.metadata.get(c.tool_call_id), dict) for c in requests.approvals
     )
+
+
+def waits_only_for_devices(requests: DeferredToolRequests) -> bool:
+    """Whether the run ended only with calls that wait for a device, which ask the user nothing (UX-046)."""
+    return (
+        not requests.approvals
+        and bool(requests.calls)
+        and all(device_call_of(requests, c) is not None for c in requests.calls)
+    )
+
+
+def _questions(requests: DeferredToolRequests) -> list[Any]:
+    return [call for call in requests.calls if device_call_of(requests, call) is None]
+
+
+def _device_calls(requests: DeferredToolRequests) -> list[Any]:
+    return [call for call in requests.calls if device_call_of(requests, call) is not None]
 
 
 def _rfc3339(value: datetime.datetime) -> str:
@@ -114,8 +133,11 @@ def internet_access_request(requests: DeferredToolRequests, calls: list[Any]) ->
     }
 
 
-def interrupts(stored: Any, expires_at: datetime.datetime | None = None) -> list[dict[str, Any]]:
-    """The AG-UI interrupts of the stored requests: the questions, as the model asked them, and the approvals."""
+def interrupts(
+    stored: Any, expires_at: datetime.datetime | None = None, online: frozenset[str] = frozenset()
+) -> list[dict[str, Any]]:
+    """The AG-UI interrupts of the stored requests: the questions, as the model asked them, the approvals, and the
+    calls that wait for a device, with whether it is online (`online`, the IDs of the devices that are)."""
     if stored is None:
         return []
     requests = REQUESTS.validate_python(stored)
@@ -130,8 +152,26 @@ def interrupts(stored: Any, expires_at: datetime.datetime | None = None) -> list
                 ]
             },
         }
-        for call in requests.calls
+        for call in _questions(requests)
     ]
+    for call in _device_calls(requests):
+        waiting = device_call_of(requests, call) or {}
+        found.append(
+            {
+                "id": f"{DEVICE_PREFIX}{call.tool_call_id}",
+                "reason": "device_call",
+                "toolCallId": call.tool_call_id,
+                "metadata": {
+                    "device_call": {
+                        "device_id": str(waiting.get("device_id", "")),
+                        "device_name": str(waiting.get("device_name", "")),
+                        "device_online": str(waiting.get("device_id", "")) in online,
+                        "tool": str(waiting.get("tool", "")),
+                        "arguments": waiting.get("arguments") or {},
+                    }
+                },
+            }
+        )
     for interrupt_id, calls in _groups(requests).items():
         if interrupt_id.startswith(INTERNET_PREFIX):
             interrupt: dict[str, Any] = {
@@ -201,6 +241,8 @@ class Answers:
 
     calls: dict[str, Any] = field(default_factory=dict[str, Any])
     approvals: list[Decision] = field(default_factory=list[Decision])
+    # The calls that waited for a device which the user gave up on (DEV-005, ADR-0147).
+    given_up: list[str] = field(default_factory=list[str])
 
 
 def _decision(requests: DeferredToolRequests, call: Any, entry: dict[str, Any]) -> Decision:
@@ -237,8 +279,17 @@ def _decision(requests: DeferredToolRequests, call: Any, entry: dict[str, Any]) 
     )
 
 
-def answer(stored: Any, resume: list[dict[str, Any]], expires_at: datetime.datetime | None = None) -> Answers:
-    """The answers to every pending question and approval request; refused unless every one fits (AGT-012)."""
+def answer(
+    stored: Any,
+    resume: list[dict[str, Any]],
+    expires_at: datetime.datetime | None = None,
+    device_results: dict[str, Any] | None = None,
+) -> Answers:
+    """The answers to every pending question and approval request; refused unless every one fits (AGT-012).
+
+    A call that waits for a device is answered by the device's result, in `device_results` by the call's ID
+    once the device gave it, or given up on by the user, with `cancelled`; nothing else answers it (DEV-005).
+    """
     if stored is None:
         raise _invalid("Nothing is pending")
     requests = REQUESTS.validate_python(stored)
@@ -246,11 +297,25 @@ def answer(stored: Any, resume: list[dict[str, Any]], expires_at: datetime.datet
         raise _invalid("The approval request has expired")
     entries = {str(entry.get("interruptId")): entry for entry in resume}
     groups = _groups(requests)
-    expected = {f"{INTERRUPT_PREFIX}{call.tool_call_id}" for call in requests.calls} | set(groups)
-    if set(entries) != expected or len(entries) != len(resume):
+    devices = {f"{DEVICE_PREFIX}{call.tool_call_id}": call for call in _device_calls(requests)}
+    expected = {f"{INTERRUPT_PREFIX}{call.tool_call_id}" for call in _questions(requests)} | set(groups)
+    if not expected <= set(entries) or not set(entries) <= expected | set(devices) or len(entries) != len(resume):
         raise _invalid("Answer every pending request, and nothing else")
     results: dict[str, Any] = {}
-    for call in requests.calls:
+    given_up: list[str] = []
+    arrived = device_results or {}
+    for interrupt_id, call in devices.items():
+        entry = entries.get(interrupt_id)
+        if entry is not None:
+            if entry.get("status") != "cancelled":
+                raise _invalid("A call that waits for a device can only be given up on")
+            results[call.tool_call_id] = GAVE_UP
+            given_up.append(call.tool_call_id)
+        elif call.tool_call_id in arrived:
+            results[call.tool_call_id] = arrived[call.tool_call_id]
+        else:
+            raise _invalid("A call waits for its device: give up on it, or wait for the device")
+    for call in _questions(requests):
         request = AskUserRequest.from_tool_call(call)
         response = _response(entries[f"{INTERRUPT_PREFIX}{call.tool_call_id}"])
         try:
@@ -262,16 +327,17 @@ def answer(stored: Any, resume: list[dict[str, Any]], expires_at: datetime.datet
     decisions = [
         _decision(requests, call, entries[interrupt_id]) for interrupt_id, calls in groups.items() for call in calls
     ]
-    return Answers(results, decisions)
+    return Answers(results, decisions, given_up)
 
 
 def expired(stored: Any) -> Answers:
     """The answers of an expired interrupt: every approval denied, every question declined (AGT-007)."""
     requests = REQUESTS.validate_python(stored)
-    results = {
+    results: dict[str, Any] = {
         call.tool_call_id: ask_user_result(AskUserRequest.from_tool_call(call), AskUserResponse(cancelled=True))
-        for call in requests.calls
+        for call in _questions(requests)
     }
+    results |= {call.tool_call_id: GAVE_UP for call in _device_calls(requests)}
     decisions = [
         Decision(call.tool_call_id, call.tool_name, str(approval_request(requests, call)["reason"]), approved=False)
         for call in requests.approvals

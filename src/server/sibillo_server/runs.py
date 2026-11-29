@@ -27,6 +27,7 @@ from sibillo_server.changes import announce, event
 from sibillo_server.connections import allowed, default_model
 from sibillo_server.conversations import Durable, find_conversation
 from sibillo_server.database import UNIQUE_VIOLATION, Identity, sqlstate, transaction
+from sibillo_server.device_runs import arrived_results, give_up
 from sibillo_server.durable import APPLICATION_VERSION, EVENTS_STREAM, RUN_QUEUE, RUN_WORKFLOW
 from sibillo_server.notifications import add_follower, following
 from sibillo_server.questions import Answers, answer
@@ -408,7 +409,12 @@ async def start_run(
                 raise errors.ApiError(409, "run.in_progress", "Run in progress")
             answers: Answers | None = None
             if resuming:
-                answers = answer(conversation.pending_interrupts, body.resume or [], conversation.approvals_expire_at)
+                # A call that waits for a device is answered by what the device gave, if it did (DEV-005).
+                arrived = await arrived_results(connection, conversation.active_run_id)
+                answers = answer(
+                    conversation.pending_interrupts, body.resume or [], conversation.approvals_expire_at, arrived
+                )
+                await give_up(connection, conversation.active_run_id, answers.given_up)
             elif conversation.pending_interrupts is not None:
                 raise errors.interrupt_pending()
             # A conversation never branches: a run continues the active run (ADR-0068).

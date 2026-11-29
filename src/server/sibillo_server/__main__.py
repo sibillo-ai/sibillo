@@ -29,6 +29,8 @@ def _api() -> int:
         proxy_headers=False,
         server_header=False,
         log_level="info",
+        # A device's photo or file comes in one message, in base64 (specs/contracts/device-protocol.md).
+        ws_max_size=(configuration.upload_max_mb * 1024 * 1024 * 4) // 3 + 64 * 1024,
     )
     return 0
 

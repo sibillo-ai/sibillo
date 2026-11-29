@@ -271,6 +271,14 @@ async def _forget_subscription(connection: AsyncConnection, session_id: uuid.UUI
     )
 
 
+async def _announce_revoked(connection: AsyncConnection, identity: Identity, session_id: uuid.UUID) -> None:
+    """A revoked session's device connection closes at once, wherever it is held (DEV-011, ADR-0147)."""
+    # Imported here: the stream of changes depends on this module.
+    from sibillo_server.changes import announce, event
+
+    await announce(connection, identity, event("device_changed", device_id=session_id))
+
+
 @router.post("/auth/logout", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
 async def logout(identity: SignedIn, engine: Engine) -> Response:
     async with transaction(engine, identity) as connection:
@@ -278,6 +286,7 @@ async def logout(identity: SignedIn, engine: Engine) -> Response:
             text("UPDATE device_sessions SET revoked_at = now() WHERE id = :id"), {"id": identity.session_id}
         )
         await _forget_subscription(connection, identity.session_id)
+        await _announce_revoked(connection, identity, identity.session_id)
     response = Response(status_code=status.HTTP_204_NO_CONTENT)
     response.delete_cookie(SESSION_COOKIE, path="/", secure=True, httponly=True, samesite="lax")
     return response
@@ -356,6 +365,7 @@ async def revoke_my_session(session_id: uuid.UUID, identity: Authenticated, engi
             {"id": session_id},
         )
         await _forget_subscription(connection, session_id)
+        await _announce_revoked(connection, identity, session_id)
     # Another user's session is invisible, so it is reported as not found (TEN-006).
     if result.rowcount == 0:
         raise errors.not_found()

@@ -9,6 +9,8 @@ import { useBusy } from "../busy";
 import { useSignOut } from "../session";
 import { useLeavingTemporary } from "../temporary";
 import { useChangeStream } from "../changes";
+import { useDeviceConnection } from "../device";
+import { AskedOfThisDevice } from "./DeviceCards";
 import { Avatar, cx, IconButton, NAV_ITEM } from "../ui";
 import { ConversationList, NewFolderButton } from "./ConversationList";
 import { NotificationsSign } from "./NotificationSettings";
@@ -57,6 +59,8 @@ export function Shell({ me }: { me: User }) {
   useLeavingTemporary();
   // What changes elsewhere, such as a conversation a task started, shows at once (UX-032).
   useChangeStream();
+  // While open, the app is a device of its user (DEV-008, ADR-0147).
+  useDeviceConnection();
   // On a phone the open list is an entry of the history over the page it was opened from: Back closes it, and
   // choosing a conversation, or the settings, leaves it behind as the step they go back to (UX-039).
   const open = menuOpen(location.state);
@@ -114,6 +118,7 @@ export function Shell({ me }: { me: User }) {
             <main className="relative flex min-h-0 flex-1 flex-col">
               <Outlet />
               <HandsFreeOverlay />
+              <AskedOfThisDevice />
             </main>
           </div>
         </div>

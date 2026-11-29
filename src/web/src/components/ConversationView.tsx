@@ -29,6 +29,7 @@ import { ChatSettings } from "./AssistantSettings";
 import { Composer } from "./Composer";
 import { InternetSwitch } from "./InternetSwitch";
 import { Markdown } from "./Markdown";
+import { WaitingForDevice } from "./DeviceCards";
 import { QuestionCard, TaskList } from "./Questions";
 import { Sprite } from "./Sprite";
 import { type Reveal, WorkspacePanel } from "./WorkspacePanel";
@@ -230,7 +231,9 @@ function Conversation({
   // Pending approvals first, then questions; both are answered together (UX-022, ADR-0090).
   const pendingInterrupts = conversation.data?.interrupts ?? [];
   const approvals = pendingInterrupts.filter((interrupt) => interrupt.reason === "approval");
-  const questions = pendingInterrupts.filter((interrupt) => interrupt.reason !== "approval");
+  const questions = pendingInterrupts.filter((interrupt) => interrupt.reason === "ask_user");
+  // Calls that wait for one of the user's devices, which only the device or giving up answers (DEV-005).
+  const deviceCalls = pendingInterrupts.filter((interrupt) => interrupt.reason === "device_call");
   const pendingKey = pendingInterrupts.map((interrupt) => interrupt.id).join();
   const [decided, setDecided] = useState<{ key: string; entries: ResumeEntry[] } | null>(null);
   const decisions = decided?.key === pendingKey ? decided.entries : null;
@@ -568,6 +571,8 @@ function Conversation({
             />
           ) : !running && questions.length > 0 ? (
             <QuestionCard key={questions.map((question) => question.id).join()} interrupts={questions} onAnswer={(resume) => resumeWith([...(decisions ?? []), ...resume])} />
+          ) : !running && deviceCalls.length > 0 ? (
+            <WaitingForDevice interrupts={deviceCalls} onGiveUp={(resume) => resumeWith(resume)} />
           ) : (
             <Composer
               onSend={(text, files, voice) => start({ conversationId, text, attachments: files, ...(voice ? { voice } : {}) })}

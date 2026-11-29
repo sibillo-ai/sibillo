@@ -58,6 +58,8 @@ CONTRACT_TABLES = (
     "mcp_credentials",
     "mcp_sign_ins",
     "task_firings",
+    "device_connections",
+    "device_calls",
 )
 # Who may write a row of `egress_policies`: an admin what admins set, a user their own choice (MOD-003).
 EGRESS_WRITER = (
@@ -88,6 +90,7 @@ PRIVATE_TABLES = (
     "task_grants",
     "task_triggers",
     "task_firings",
+    "device_calls",
 )
 # The tools a user can switch off, every tool by its name (CNV-013, ADR-0081, ADR-0087).
 TOOL_NAMES = (
@@ -230,11 +233,32 @@ TABLES = [
       last_used_at timestamptz NOT NULL,
       expires_at timestamptz NOT NULL,
       revoked_at timestamptz,
+      -- A web app's device session is a connected device (DEV-006, DEV-008, ADR-0147).
+      device_status jsonb,
+      status_at timestamptz,
+      device_tools text[] NOT NULL DEFAULT '{}',
       UNIQUE (tenant_id, user_id, id),
       FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
     )
     """,
     "CREATE INDEX device_sessions_user_idx ON device_sessions (tenant_id, user_id)",
+    # The device connections of a user's connected devices (DEV-002, ADR-0147).
+    """
+    CREATE TABLE device_connections (
+      id uuid PRIMARY KEY,
+      tenant_id uuid NOT NULL,
+      user_id uuid NOT NULL,
+      session_id uuid NOT NULL,
+      opened_at timestamptz NOT NULL,
+      seen_at timestamptz NOT NULL,
+      closed_at timestamptz,
+      UNIQUE (tenant_id, user_id, id),
+      FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, user_id, session_id)
+        REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE
+    )
+    """,
+    "CREATE INDEX device_connections_session_idx ON device_connections (session_id, seen_at)",
     # The Web Push subscription of a device session (UX-004, ADR-0101).
     """
     CREATE TABLE notification_subscriptions (
@@ -731,6 +755,36 @@ TABLES = [
     )
     """,
     "CREATE INDEX run_followers_run_idx ON run_followers (tenant_id, owner_id, run_id)",
+    # The device calls of a user's runs, which wait for their device (DEV-005, ADR-0147).
+    """
+    CREATE TABLE device_calls (
+      id uuid PRIMARY KEY,
+      tenant_id uuid NOT NULL,
+      owner_id uuid NOT NULL,
+      conversation_id uuid NOT NULL,
+      run_id uuid NOT NULL,
+      tool_call_id text NOT NULL,
+      session_id uuid NOT NULL,
+      tool text NOT NULL,
+      arguments jsonb NOT NULL,
+      status text NOT NULL CHECK (status IN ('pending', 'answered', 'given_up')),
+      sent_connection_id uuid,
+      result jsonb,
+      created_at timestamptz NOT NULL,
+      answered_at timestamptz,
+      UNIQUE (run_id, tool_call_id),
+      FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, conversation_id)
+        REFERENCES conversations (tenant_id, owner_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, conversation_id, run_id)
+        REFERENCES runs (tenant_id, owner_id, conversation_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, session_id)
+        REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, sent_connection_id)
+        REFERENCES device_connections (tenant_id, user_id, id) ON DELETE SET NULL (sent_connection_id)
+    )
+    """,
+    "CREATE INDEX device_calls_session_idx ON device_calls (session_id, status)",
     "CREATE INDEX runs_conversation_idx ON runs (conversation_id)",
     # The runs of a conversation form one chain (ADR-0068): one child per run, one first run.
     "CREATE UNIQUE INDEX runs_one_child ON runs (parent_run_id) WHERE parent_run_id IS NOT NULL",
@@ -1609,7 +1663,7 @@ APPLICATION_POLICIES = [
         USING (tenant_id = app_tenant_id() AND user_id = app_user_id())
         WITH CHECK (tenant_id = app_tenant_id() AND user_id = app_user_id())
         """
-        for table in ("device_sessions", "passkey_challenges")
+        for table in ("device_sessions", "device_connections", "passkey_challenges")
     ),
     # Users reach their own passkeys; tenant admins also count and remove a
     # user's, but never add or change one (AUTH-010, ADR-0094).
@@ -1775,7 +1829,12 @@ PRIVILEGES = [
     "GRANT UPDATE (display_name, password_hash, password_change_required, role, disabled_at) ON users TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON device_sessions TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON notification_subscriptions TO sibillo_app",
-    "GRANT UPDATE (revoked_at) ON device_sessions TO sibillo_app",
+    "GRANT UPDATE (revoked_at, device_name, device_status, status_at, device_tools) ON device_sessions TO sibillo_app",
+    # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
+    "GRANT SELECT, INSERT, DELETE ON device_connections TO sibillo_app",
+    "GRANT UPDATE (seen_at, closed_at) ON device_connections TO sibillo_app",
+    "GRANT SELECT, INSERT ON device_calls TO sibillo_app",
+    "GRANT UPDATE (status, sent_connection_id, result, answered_at) ON device_calls TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON passkeys TO sibillo_app",
     "GRANT UPDATE (sign_count, last_used_at) ON passkeys TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON passkey_challenges TO sibillo_app",

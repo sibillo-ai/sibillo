@@ -573,7 +573,10 @@
       "search_conversations": "Cerca nelle tue chat",
       "read_conversation": "Leggi una delle tue chat",
       "delegate": "Delega lavoro",
-      "request_internet_access": "Chiedi l'accesso a internet"
+      "request_internet_access": "Chiedi l'accesso a internet",
+      "current_location": "Posizione di un dispositivo",
+      "take_photo": "Foto da un dispositivo",
+      "pick_file": "File da un dispositivo"
     },
     "cannotReason": "Questo modello non è in grado di ragionare.",
     "additional": "Prompt aggiuntivo",
@@ -1295,5 +1298,48 @@
     "until": "Riparte {{until}}.",
     "warning": "Hai usato il {{share}}. Riparte {{until}}.",
     "exhausted": "Il budget che l'admin della casa ha assegnato è esaurito: {{share}}. Non viene inviato altro fino a {{until}}."
+  },
+  "devices": {
+    "title": "Dispositivi",
+    "hint": "Ogni browser in cui hai effettuato l'accesso a Sibillo è uno dei tuoi dispositivi. Mentre è aperto, l'assistente può chiedergli, con la tua approvazione ogni volta, la sua posizione, una foto o un file.",
+    "none": "Ancora nessun dispositivo",
+    "thisDevice": "Questo dispositivo",
+    "online": "Online ora",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Visto l'ultima volta {{date}}",
+    "neverConnected": "Non ancora connesso",
+    "browserOn": "{{browser}} su {{os}}",
+    "battery": "Batteria {{level}}%",
+    "batteryCharging": "Batteria {{level}}%, in carica",
+    "rename": "Rinomina",
+    "name": "Nome del dispositivo",
+    "save": "Salva",
+    "renameFailed": "Non è stato possibile rinominare il dispositivo",
+    "connections": "Connessioni",
+    "connectionsOf": "Connessioni di {{device}}",
+    "noConnections": "Nessuna connessione negli ultimi 30 giorni",
+    "connectedFromTo": "Connesso da {{from}} a {{to}}",
+    "connectedSince": "Connesso da {{from}}, ancora connesso",
+    "takes": {
+      "current_location": "la sua posizione",
+      "take_photo": "una foto",
+      "pick_file": "un file"
+    },
+    "waiting": {
+      "title": "In attesa di un dispositivo",
+      "online": "L'assistente aspetta {{what}} da {{device}}.",
+      "offline": "L'assistente aspetta {{what}} da {{device}}, che è offline: la richiesta gli arriva appena Sibillo è aperto lì.",
+      "hint": "Puoi rinunciare, e l'assistente prosegue senza.",
+      "giveUp": "Rinuncia"
+    },
+    "asked": {
+      "title": "Richiesta a questo dispositivo",
+      "photo": "L'assistente chiede una foto scattata con questo dispositivo. L'hai approvata da un altro dispositivo.",
+      "file": "L'assistente chiede un file da questo dispositivo. L'hai approvata da un altro dispositivo.",
+      "decline": "Rifiuta",
+      "takePhoto": "Scatta foto",
+      "chooseFile": "Scegli file"
+    }
   }
 }

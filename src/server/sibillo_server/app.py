@@ -16,6 +16,7 @@ from sibillo_server import (
     connections,
     conversations,
     costs,
+    devices,
     egress,
     folders,
     health,
@@ -54,9 +55,13 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
         listener = changes.Listener(configuration.database_url)
         listener.start()
         app.state.changes = listener
+        # The device connections this process holds (DEV-002, ADR-0147).
+        hub = devices.DeviceHub(engine, durable, listener, configuration)
+        app.state.devices = hub
         try:
             yield
         finally:
+            await hub.close_all()
             await listener.stop()
             durable.destroy()
             await engine.dispose()
@@ -90,12 +95,15 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
     app.include_router(speech.router, prefix=API_PREFIX)
     app.include_router(tasks.router, prefix=API_PREFIX)
     app.include_router(changes.router, prefix=API_PREFIX)
+    app.include_router(devices.router, prefix=API_PREFIX)
     app.include_router(workspace.router, prefix=API_PREFIX)
     app.include_router(health.router, prefix=API_PREFIX)
     if configuration.web_root.is_dir():
         # After the API's routes, so that the app never hides an operation (ADR-0067).
         app.include_router(web.router(configuration.web_root))
     install_error_handlers(app)
+    # The device connection is a WebSocket, outside the API's HTTP operations (DEV-002, ADR-0147).
+    app.add_middleware(devices.DeviceEndpoint)
     # Outermost, so that a body over its limit is refused before any route or session check (API-009, ADR-0119).
     app.add_middleware(BodyLimits, prefix=API_PREFIX)
     # Outside the body limits, so that their answers carry the headers too (AUTH-005, ADR-0131).

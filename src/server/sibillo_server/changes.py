@@ -16,7 +16,7 @@ import json
 import logging
 import uuid
 from collections import defaultdict
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from typing import Any
 
 import asyncpg  # pyright: ignore[reportMissingTypeStubs]
@@ -58,6 +58,8 @@ class Listener:
     def __init__(self, database_url: str) -> None:
         self._url = database_url
         self._streams: dict[tuple[str, str], set[asyncio.Queue[dict[str, Any] | None]]] = defaultdict(set)
+        # The process's own followers of a user's changes, such as its device connections (ADR-0147).
+        self._watchers: dict[tuple[str, str], set[Callable[[dict[str, Any]], None]]] = defaultdict(set)
         self._task: asyncio.Task[None] | None = None
         self._ready = asyncio.Event()
 
@@ -102,11 +104,28 @@ class Listener:
             change = dict(message["event"])
         except (ValueError, KeyError, TypeError):
             return
+        for watcher in list(self._watchers.get(key, ())):
+            try:
+                watcher(change)
+            except Exception:
+                logger.exception("a follower of the user's changes failed")
         for queue in list(self._streams.get(key, ())):
             if queue.qsize() >= QUEUE_EVENTS:
                 queue.put_nowait(None)
             else:
                 queue.put_nowait(change)
+
+    def watch(self, identity: Identity, watcher: Callable[[dict[str, Any]], None]) -> Callable[[], None]:
+        """Call `watcher` with each change of the user, in the event loop, until the returned function is called."""
+        key = (str(identity.tenant_id), str(identity.user_id))
+        self._watchers[key].add(watcher)
+
+        def stop() -> None:
+            self._watchers[key].discard(watcher)
+            if not self._watchers[key]:
+                del self._watchers[key]
+
+        return stop
 
     async def follow(self, identity: Identity) -> AsyncIterator[str]:
         key = (str(identity.tenant_id), str(identity.user_id))

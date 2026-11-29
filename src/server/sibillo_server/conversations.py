@@ -44,6 +44,12 @@ TURN_INTERNET_ACCESS = (
     "coalesce((SELECT r.turn_allows_internet_access AND r.status IN ('queued', 'running', 'interrupted')"
     " FROM runs r WHERE r.id = conversations.active_run_id), false) AS turn_internet_access"
 )
+# The devices that the conversation's pending device calls wait for and that are online (DEV-005, ADR-0147).
+WAITED_DEVICES_ONLINE = (
+    "ARRAY(SELECT DISTINCT d.session_id::text FROM device_calls d JOIN device_connections c"
+    " ON c.session_id = d.session_id AND c.closed_at IS NULL AND c.seen_at > now() - interval '2 minutes'"
+    " WHERE d.conversation_id = conversations.id AND d.status = 'pending') AS waited_devices_online"
+)
 CONVERSATION_COLUMNS = (
     "id, title, archived_at IS NOT NULL AS archived, temporary, task_id, task_name, active_run_id, connection_id,"
     " model, reasoning,"
@@ -52,7 +58,7 @@ CONVERSATION_COLUMNS = (
     " additional_instructions, folder_id,"
     " pinned_at IS NOT NULL AS pinned, forked_from_conversation_id, forked_from_run_id, last_message_at,"
     f" pending_interrupts, approvals_expire_at, {CONVERSATION_PLAN}, created_at, updated_at, {CONVERSATION_COST},"
-    f" {TURN_INTERNET_ACCESS}"
+    f" {TURN_INTERNET_ACCESS}, {WAITED_DEVICES_ONLINE}"
 )
 ACTIVE_STATUSES = ("queued", "running")
 # The most of a model's stated reason a failed run's error repeats (MOD-015).
@@ -100,7 +106,7 @@ def conversation_response(row: Any) -> schemas.Conversation:
         forked_from=None
         if row.forked_from_conversation_id is None and row.forked_from_run_id is None
         else schemas.ForkedFrom(conversation_id=row.forked_from_conversation_id, run_id=row.forked_from_run_id),
-        interrupts=interrupts(row.pending_interrupts, row.approvals_expire_at),
+        interrupts=interrupts(row.pending_interrupts, row.approvals_expire_at, frozenset(row.waited_devices_online)),
         plan=[schemas.PlanStep(**step) for step in plan_steps(row.plan)],
         cost=money(row.cost),
         last_message_at=row.last_message_at,

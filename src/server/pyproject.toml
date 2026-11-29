@@ -20,6 +20,7 @@ dependencies = [
     "tzdata==2026.6",
     "uvicorn==0.54.0",
     "webauthn==3.0.1",
+    "websockets==17.4",
 ]
 
 [build-system]

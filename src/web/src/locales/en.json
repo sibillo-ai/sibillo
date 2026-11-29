@@ -565,7 +565,10 @@
       "search_conversations": "Search your chats",
       "read_conversation": "Read one of your chats",
       "delegate": "Delegate work",
-      "request_internet_access": "Ask for internet access"
+      "request_internet_access": "Ask for internet access",
+      "current_location": "Location of a device",
+      "take_photo": "Photo from a device",
+      "pick_file": "File from a device"
     },
     "cannotReason": "This model can't reason.",
     "additional": "Additional prompt",
@@ -1268,5 +1271,48 @@
     "until": "It starts again on {{until}}.",
     "warning": "You have used {{share}}. It starts again on {{until}}.",
     "exhausted": "The budget your household's admin set is used up: {{share}}. Nothing more is sent until {{until}}."
+  },
+  "devices": {
+    "title": "Devices",
+    "hint": "Each browser where you are signed in to Sibillo is one of your devices. While it is open, the assistant can ask it, with your approval each time, for its location, a photo or a file.",
+    "none": "No devices yet",
+    "thisDevice": "This device",
+    "online": "Online now",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Last seen {{date}}",
+    "neverConnected": "Not connected yet",
+    "browserOn": "{{browser}} on {{os}}",
+    "battery": "Battery {{level}}%",
+    "batteryCharging": "Battery {{level}}%, charging",
+    "rename": "Rename",
+    "name": "Device name",
+    "save": "Save",
+    "renameFailed": "The device could not be renamed",
+    "connections": "Connections",
+    "connectionsOf": "Connections of {{device}}",
+    "noConnections": "No connections in the last 30 days",
+    "connectedFromTo": "Connected from {{from}} to {{to}}",
+    "connectedSince": "Connected since {{from}}",
+    "takes": {
+      "current_location": "its location",
+      "take_photo": "a photo",
+      "pick_file": "a file"
+    },
+    "waiting": {
+      "title": "Waiting for a device",
+      "online": "The assistant waits for {{what}} from {{device}}.",
+      "offline": "The assistant waits for {{what}} from {{device}}, which is offline: the call reaches it once Sibillo is open on it.",
+      "hint": "You can give up, and the assistant goes on without it.",
+      "giveUp": "Give up"
+    },
+    "asked": {
+      "title": "Asked of this device",
+      "photo": "The assistant asks for a photo taken with this device. You approved it on another device.",
+      "file": "The assistant asks for a file from this device. You approved it on another device.",
+      "decline": "Decline",
+      "takePhoto": "Take photo",
+      "chooseFile": "Choose file"
+    }
   }
 }

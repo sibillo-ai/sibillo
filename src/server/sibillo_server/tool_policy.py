@@ -75,6 +75,8 @@ INTERNET_TOOLS = frozenset({"web_search", "read_page", REQUEST_INTERNET_ACCESS})
 SERVER_CLASSES: frozenset[CapabilityClass] = frozenset(
     {"reads_private_data", "ingests_untrusted", "external_communication"}
 )
+# The tools of the user's connected devices, which Sibillo defines for each kind of device (DEV-004, ADR-0147).
+DEVICE_TOOLS = frozenset({"current_location", "take_photo", "pick_file"})
 # Separates a server's prefix from its tool's name; no tool of Sibillo has it (ADR-0099).
 SERVER_SEPARATOR = "__"
 # Labels the part of a user's message that lists its attachments (CNV-017).
@@ -358,8 +360,9 @@ class Decision:
 
 def decide(tool: str, permissions: Permissions, untrusted: bool, allowances: Allowances) -> Decision:
     """Whether a call of `tool`, in a run with or without untrusted content, needs approval."""
-    if is_server_tool(tool):
-        # Every call to a server is approved, once, and nothing lifts it (AGT-018, ADR-0099).
+    if is_server_tool(tool) or tool in DEVICE_TOOLS:
+        # Every call to a server or a device is approved, once, and nothing lifts it (AGT-018, ADR-0099,
+        # ADR-0147).
         return Decision(Request("device", ("once",)))
     if tool in TASK_PROPOSALS:
         return Decision(Request("task_proposal", ("once",)))

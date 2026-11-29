@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, House, KeyRound, Minus, Palette, Plug, Plus, ShieldCheck, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
+import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, House, KeyRound, Minus, Palette, Plug, Plus, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
 import { type FormEvent, Fragment, type ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
@@ -11,6 +11,7 @@ import { useNotify } from "../notices";
 import { type Theme, useTheme } from "../theme";
 import { Badge, Button, Card, Checkbox, cx, Dialog, EmptyState, FormField, Group, IconButton, Loading, NamedByTopBar, NavItem, NavLabel, Notice, Page, Radio, Row, Select, TextArea, TextInput, Tile, ToggleGroup, TopBar } from "../ui";
 import { AssistantSection } from "./AssistantSettings";
+import { DevicesSection } from "./DeviceSettings";
 import { ModelSelect } from "./ModelPicker";
 import { HouseholdEgressSection } from "./EgressSettings";
 import { McpServersSection, ServicesSection } from "./McpSettings";
@@ -31,7 +32,7 @@ const CONNECTIONS = ["connections"] as const;
 // The window of a connection to your own server unless set (ADR-0073).
 const DEFAULT_CONTEXT_WINDOW = 8192;
 
-type Tab = "models" | "mcp-servers" | "permissions" | "members" | "assistant" | "tasks" | "memory" | "skills" | "services" | "activity" | "usage" | "notifications" | "security" | "appearance";
+type Tab = "models" | "mcp-servers" | "permissions" | "members" | "assistant" | "tasks" | "memory" | "skills" | "services" | "devices" | "activity" | "usage" | "notifications" | "security" | "appearance";
 
 // Where the sections sit beside the open one: Tailwind's `md`.
 const WIDE = window.matchMedia("(min-width: 48rem)");
@@ -61,6 +62,7 @@ export function Settings({ me }: { me: User }) {
     { id: "memory", label: t("settings.memory"), icon: <Brain aria-hidden="true" /> },
     { id: "skills", label: t("settings.skills"), icon: <Sparkles aria-hidden="true" /> },
     { id: "services", label: t("mcp.services.title"), icon: <Cable aria-hidden="true" /> },
+    { id: "devices", label: t("devices.title"), icon: <Smartphone aria-hidden="true" /> },
     { id: "activity", label: t("activity.page.title"), icon: <Activity aria-hidden="true" /> },
     { id: "usage", label: t("usage.page"), icon: <Gauge aria-hidden="true" /> },
     { id: "notifications", label: t("notifications.title"), icon: <Bell aria-hidden="true" /> },
@@ -147,6 +149,8 @@ export function Settings({ me }: { me: User }) {
                 <SkillsSection />
               ) : tab === "services" ? (
                 <ServicesSection />
+              ) : tab === "devices" ? (
+                <DevicesSection />
               ) : tab === "activity" ? (
                 <ActivitySection />
               ) : tab === "usage" ? (

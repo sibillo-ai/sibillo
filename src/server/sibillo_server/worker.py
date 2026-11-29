@@ -66,7 +66,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from sibillo_server import budgets, errors, schemas
-from sibillo_server.approvals import Approvals, record
+from sibillo_server.approvals import Approvals, offered_names, record
 from sibillo_server.browser import Browser
 from sibillo_server.budgets import BudgetExhaustedError
 from sibillo_server.changes import announce
@@ -80,6 +80,8 @@ from sibillo_server.delegations import AT_ONCE as DELEGATIONS_AT_ONCE
 from sibillo_server.delegations import DELEGATED_INSTRUCTIONS, DelegationInput
 from sibillo_server.delegations import TOOLS as DELEGATION_TOOLS
 from sibillo_server.delegations import configure as configure_delegations
+from sibillo_server.device_runs import Devices, record_device_calls
+from sibillo_server.device_runs import prepare as prepare_devices
 from sibillo_server.durable import (
     APPLICATION_NAME,
     APPLICATION_VERSION,
@@ -106,7 +108,7 @@ from sibillo_server.gateway import (
 from sibillo_server.images import CANNOT_SEE, with_images
 from sibillo_server.images import TOOLS as IMAGE_TOOLS
 from sibillo_server.images import references as image_references
-from sibillo_server.mcp_runs import CHANGED, McpServers, offered_names
+from sibillo_server.mcp_runs import CHANGED, McpServers
 from sibillo_server.mcp_runs import prepare as prepare_servers
 from sibillo_server.memory import MEMORY_INSTRUCTIONS, MEMORY_TOOLS, memory_section, run_memory
 from sibillo_server.memory import TOOLS as MEMORY_TOOL_LIST
@@ -114,7 +116,7 @@ from sibillo_server.notifications import Kind, is_followed, notify
 from sibillo_server.offers import TOOLS as OFFER_TOOLS
 from sibillo_server.permissions import permissions_of
 from sibillo_server.plans import ConversationPlanStore, plan_steps
-from sibillo_server.questions import REQUESTS, asks_user, expired, interrupts
+from sibillo_server.questions import REQUESTS, asks_user, expired, interrupts, waits_only_for_devices
 from sibillo_server.runs import create_run, enqueue, fail_unqueued
 from sibillo_server.sandbox import CommandPurposes, SandboxDriver, SandboxWorkspace, sandbox_ref, stop_sandbox
 from sibillo_server.settings import BUILT_IN_BASE_INSTRUCTIONS
@@ -447,6 +449,9 @@ agent = Agent[RunDeps, str | DeferredToolRequests](
         Browser(),
         # The accepted tools of the household's remote MCP servers, each call asked (AGT-018, ADR-0099).
         McpServers(),
+        # The tools of the user's connected devices, each call asked, then waiting for its device (DEV-004,
+        # DEV-005, ADR-0147).
+        Devices(),
         # Tool permissions, approvals and audit events (AGT-002, AGT-004, AGT-006, AGT-008, ADR-0090).
         Approvals(),
         DBOSDurability(event_stream_handler=_handle_events),
@@ -636,6 +641,8 @@ async def _run(run: RunWorkflowInput) -> None:
     servers = await prepare_servers(
         _engine(), identity, _WORKER.secret_key, frozenset(run.disabled_servers), permissions
     )
+    # Read again for each run: which devices the user has, and which are online (DEV-004, ADR-0147).
+    devices = await prepare_devices(_engine(), identity)
     deps = RunDeps(
         engine=_engine(),
         identity=identity,
@@ -676,6 +683,7 @@ async def _run(run: RunWorkflowInput) -> None:
         parent_run_id=parent_run_id,
         mcp=servers,
         mcp_call_seconds=_WORKER.mcp_call_seconds,
+        devices=devices,
         unattended=unattended,
         grants=grants,
         public_origin=_WORKER.public_origin,
@@ -845,6 +853,7 @@ async def _execute(
     if isinstance(output, DeferredToolRequests) and not asks_user(output):
         raise RuntimeError("the run left calls that are neither questions to the user nor approval requests")
     expires_at = None
+    online: frozenset[str] = frozenset()
     if pending is not None:
         # The run waits for the user's answer, which the next run brings (ADR-0033, ADR-0083); approval
         # requests expire after a day (AGT-007, ADR-0090).
@@ -865,18 +874,22 @@ async def _execute(
                     },
                 )
             ).scalar_one()
+            # Calls that wait for a device are kept for the API that holds its connection (DEV-005, ADR-0147).
+            online = await record_device_calls(connection, identity, deps.conversation_id, deps.run_id, output)
     # Whether a client follows the run is read before its last event, which ends the client's stream (ADR-0101).
     followed = await _followed(identity, deps.run_id)
     async for event in encoder.after_stream():
         encoded = _encoded(event)
         if pending is not None and encoded["type"] == "RUN_FINISHED":
-            encoded["outcome"] = {"type": "interrupt", "interrupts": interrupts(pending, expires_at)}
+            encoded["outcome"] = {"type": "interrupt", "interrupts": interrupts(pending, expires_at, online)}
         await _write(run.run_id, encoded)
     await _set_status(identity, deps.run_id, "completed" if pending is None else "interrupted")
     kind: Kind = "run_finished"
     if isinstance(output, DeferredToolRequests):
         kind = "approval_pending" if output.approvals else "question_pending"
-    await _notify(identity, run, kind, followed)
+    # A call that only waits for a device asks the user nothing: the device shows it (UX-046, ADR-0147).
+    if not (isinstance(output, DeferredToolRequests) and waits_only_for_devices(output)):
+        await _notify(identity, run, kind, followed)
     return pending is not None
 
 

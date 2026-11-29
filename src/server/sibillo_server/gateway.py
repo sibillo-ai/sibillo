@@ -146,6 +146,9 @@ class RunDeps:
     # as memory is. And how long a call to one may take (AGT-019, ADR-0099).
     mcp: Any = None
     mcp_call_seconds: float = 120
+    # The user's connected devices this run offers, as `device_runs.RunDevices`; typed loosely, as memory is
+    # (DEV-004, ADR-0147).
+    devices: Any = None
     # Whether the run is of a task's first turn, which nobody watches, and the task's grants it follows, as
     # `task_policy.Grant`s; typed loosely, as memory is (TSK-004, ADR-0106). And the origin users open, for
     # what a proposed task says of its webhook address.

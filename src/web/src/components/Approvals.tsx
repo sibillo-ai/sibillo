@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import type { ApprovalScope, Interrupt } from "../api/client";
 import type { ResumeEntry } from "../api/stream";
+import { prepareWithApproval, useThisDevice } from "../device";
 import { toolLabel } from "../tools";
 import { Button, Notice } from "../ui";
 import { CodeBlock, Fact, Facts, RequestCard } from "../ui/RequestCard";
@@ -110,6 +111,7 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
 export function ApprovalCard({ interrupts, onDecided }: { interrupts: Interrupt[]; onDecided: (resume: ResumeEntry[]) => void }) {
   const { t } = useTranslation();
   const [decisions, setDecisions] = useState<ResumeEntry[]>([]);
+  const thisDevice = useThisDevice();
   const current = interrupts[decisions.length];
   if (!current) return null;
   const scopes = scopesOf(current);
@@ -120,7 +122,17 @@ export function ApprovalCard({ interrupts, onDecided }: { interrupts: Interrupt[
     else setDecisions(all);
   }
 
-  const decideWith = (scope: ApprovalScope) => decide({ interruptId: current.id, status: "resolved", payload: { approved: true, scope } });
+  const decideWith = (scope: ApprovalScope) => {
+    // A photo or a file from this very device: the same press opens the camera or the picker (UX-046, ADR-0147).
+    const request = current.metadata?.approval;
+    const tool = request?.tool;
+    const args = (request?.arguments ?? {}) as { device?: unknown; accept?: unknown };
+    if ((tool === "take_photo" || tool === "pick_file") && current.toolCallId && thisDevice && args.device === thisDevice.id) {
+      const accept = Array.isArray(args.accept) ? args.accept.filter((item): item is string => typeof item === "string") : [];
+      prepareWithApproval(current.toolCallId, tool, accept);
+    }
+    decide({ interruptId: current.id, status: "resolved", payload: { approved: true, scope } });
+  };
   // The narrowest answer the request offers is the action; the ones that last longer stand apart.
   const [narrowest, ...longer] = scopes;
   return (
