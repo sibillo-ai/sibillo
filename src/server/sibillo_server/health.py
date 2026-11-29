@@ -23,6 +23,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sibillo_server import errors
 from sibillo_server.auth import SESSION_COOKIE, Engine, authenticate
 from sibillo_server.database import Identity, transaction
+from sibillo_server.releases import release_version
 
 router = APIRouter()
 
@@ -127,4 +128,6 @@ async def get_health(request: Request, engine: Engine) -> JSONResponse:
     _last.update(answer=(status,), at=time.monotonic())
     if admin:
         body["checks"] = checks
+        # Only the instance admin sees the version: an anonymous caller learns nothing of the installation (UX-048).
+        body["version"] = release_version()
     return JSONResponse(body, status_code=503 if status == "unavailable" else 200)

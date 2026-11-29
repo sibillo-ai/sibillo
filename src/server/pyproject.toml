@@ -1,6 +1,6 @@
 [project]
 name = "sibillo-server"
-version = "0.0.0"
+version = "0.1.0a1"
 description = "Sibillo control plane: API and worker (ADR-0026, ADR-0028)."
 requires-python = "==3.13.*"
 license = "AGPL-3.0-or-later"

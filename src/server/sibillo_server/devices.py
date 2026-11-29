@@ -24,7 +24,6 @@ import base64
 import binascii
 import contextlib
 import datetime
-import importlib.metadata
 import json
 import logging
 import math
@@ -59,6 +58,7 @@ from sibillo_server.device_runs import (
     device_call_of,
 )
 from sibillo_server.questions import REQUESTS, answer
+from sibillo_server.releases import release_version
 from sibillo_server.workspace import save_upload
 
 logger = logging.getLogger(__name__)
@@ -96,11 +96,8 @@ TAIL_CHARS = 3_000
 
 
 def instance_version() -> str:
-    """The instance's release version, as devices are told it."""
-    try:
-        return importlib.metadata.version("sibillo-server")
-    except importlib.metadata.PackageNotFoundError:
-        return "0.0.0"
+    """The instance's release version, as devices are told it (ADR-0149)."""
+    return release_version()
 
 
 def protocol_problem() -> dict[str, Any]:

@@ -1,8 +1,17 @@
-# Sibillo on one host with Docker Compose (OPS-001, ADR-0054).
+# Sibillo on one host with Docker Compose (OPS-001, ADR-0054), from the
+# project's published images (OPS-012, ADR-0149). In an empty directory:
 #
-#   docker compose run --rm --no-deps init   # writes .env with fresh secrets
-#   docker compose up --detach --build --wait
+#   docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" \
+#       ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+#   docker compose up --detach --wait
 #   docker compose run --rm setup            # creates the first administrator
+#
+# To update: `docker compose pull`, then `docker compose up --detach --wait`.
+# When a release needs a new Compose file, `migrate` stops before it changes
+# anything and says so: `docker compose run --rm init` writes it.
+#
+# A checkout builds the images instead, with compose.build.yaml: set
+# COMPOSE_FILE=compose.yaml:compose.build.yaml in .env.
 #
 # Only the API is published (OPS-003). Every setting comes from .env; see
 # specs/contracts/configuration.md.
@@ -18,10 +27,7 @@ x-logging: &logging
     max-file: "3"
 
 x-server: &server
-  image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
-  build:
-    context: ..
-    dockerfile: deploy/images/server/Dockerfile
+  image: ghcr.io/sibillo-ai/server:${SIBILLO_VERSION:-alpha}
   networks: [internal]
   restart: unless-stopped
   logging: *logging
@@ -89,9 +95,12 @@ services:
     cap_drop: [ALL]
     read_only: true
     tmpfs: [/tmp]
-    command: ["alembic", "-c", "migrations/alembic.ini", "upgrade", "head"]
+    # Refuses a Compose file older than the image needs, before it changes anything (OPS-012, ADR-0149).
+    command: ["sibillo_server", "migrate"]
     environment:
       <<: *owner-database
+      # The version of this Compose file: it grows when a release needs a new one.
+      SIBILLO_COMPOSE_VERSION: "1"
     depends_on:
       postgres: { condition: service_healthy }
     restart: "no"
@@ -157,15 +166,12 @@ services:
       search: { condition: service_healthy }
 
   sandboxd:
-    image: sibillo/sandboxd:${SIBILLO_IMAGE_TAG:-local}
+    image: ghcr.io/sibillo-ai/sandboxd:${SIBILLO_VERSION:-alpha}
     logging: *logging
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
     # What it reads of sandboxes cannot take the host's memory (SBX-011, ADR-0129).
     mem_limit: 1g
-    build:
-      context: ..
-      dockerfile: deploy/images/sandboxd/Dockerfile
     environment:
       SIBILLO_SANDBOXD_TOKEN: ${SIBILLO_SANDBOXD_TOKEN:-}
       # The engine's Docker, never the host's (SBX-025).
@@ -263,11 +269,8 @@ services:
     restart: unless-stopped
 
   netguard:
-    image: sibillo/netguard:${SIBILLO_IMAGE_TAG:-local}
+    image: ghcr.io/sibillo-ai/netguard:${SIBILLO_VERSION:-alpha}
     logging: *logging
-    build:
-      context: ..
-      dockerfile: deploy/images/netguard/Dockerfile
     # The sandbox engine's network namespace and NET_ADMIN, nothing else, and
     # never host networking (ADR-0021, SBX-025). A guard whose engine restarted
     # stops, and starts again in the engine's new namespace.
@@ -293,34 +296,15 @@ services:
   # listens on its Unix socket only, and the host's Docker socket is mounted
   # nowhere.
   engine:
-    image: sibillo/engine:${SIBILLO_IMAGE_TAG:-local}
+    image: ghcr.io/sibillo-ai/engine:${SIBILLO_VERSION:-alpha}
     logging: *logging
-    build:
-      context: ..
-      dockerfile: deploy/images/engine/Dockerfile
-      additional_contexts:
-        sandbox-image: service:sandbox
     privileged: true
     volumes:
       - engine:/var/lib/docker
       - engine-socket:/run/sibillo-engine
-    # The service that builds the sandbox image has ended, as `up --wait` expects of it.
-    depends_on:
-      sandbox: { condition: service_completed_successfully }
     networks: [sandboxes]
     stop_grace_period: 30s
     restart: unless-stopped
-
-  # Builds the sandbox image for the engine, then exits.
-  sandbox:
-    image: sibillo/sandbox:${SIBILLO_IMAGE_TAG:-local}
-    logging: *logging
-    build:
-      context: ..
-      dockerfile: deploy/images/sandbox/Dockerfile
-    command: ["true"]
-    network_mode: none
-    restart: "no"
 
   init:
     <<: *server

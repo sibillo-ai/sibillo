@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, House, KeyRound, Minus, Palette, Plug, Plus, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
+import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, House, KeyRound, Minus, Palette, Plug, Plus, RefreshCw, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
 import { type FormEvent, Fragment, type ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
@@ -23,6 +23,7 @@ import { PasskeysSection } from "./SecuritySettings";
 import { SkillsSection } from "./SkillsSettings";
 import { TasksSection } from "./TaskSettings";
 import { ActivitySection, ToolPermissionsSection } from "./ToolSettings";
+import { UpdatesSection } from "./UpdateSettings";
 import { UsageSection } from "./UsageSettings";
 import { useOpenMenu } from "./Shell";
 
@@ -32,7 +33,7 @@ const CONNECTIONS = ["connections"] as const;
 // The window of a connection to your own server unless set (ADR-0073).
 const DEFAULT_CONTEXT_WINDOW = 8192;
 
-type Tab = "models" | "mcp-servers" | "permissions" | "members" | "assistant" | "tasks" | "memory" | "skills" | "services" | "devices" | "activity" | "usage" | "notifications" | "security" | "appearance";
+type Tab = "updates" | "models" | "mcp-servers" | "permissions" | "members" | "assistant" | "tasks" | "memory" | "skills" | "services" | "devices" | "activity" | "usage" | "notifications" | "security" | "appearance";
 
 // Where the sections sit beside the open one: Tailwind's `md`.
 const WIDE = window.matchMedia("(min-width: 48rem)");
@@ -77,13 +78,15 @@ export function Settings({ me }: { me: User }) {
         { id: "members", label: t("settings.members"), icon: <UserRound aria-hidden="true" /> },
       ]
     : [];
+  // The instance's own settings, for its admin alone (UX-048).
+  const instance: TabItem[] = me.instance_admin ? [{ id: "updates", label: t("updates.title"), icon: <RefreshCw aria-hidden="true" /> }] : [];
   // The open section is in the address, so that a link opens it, such as the Memory page from a chat
   // (UX-027), and a reload keeps it.
   const [search, setSearch] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
   const openMenu = useOpenMenu();
-  const entered = [...yours, ...household].find((item) => item.id === search.get("section"))?.id;
+  const entered = [...yours, ...household, ...instance].find((item) => item.id === search.get("section"))?.id;
   const tab = entered ?? (admin ? "models" : "assistant");
   // On a phone no section is open until the user enters one, so none is marked as the current one.
   const beside = useSyncExternalStore(watchWidth, () => WIDE.matches);
@@ -100,7 +103,7 @@ export function Settings({ me }: { me: User }) {
     } else if (from?.fromMenu) void navigate(-1);
     else openMenu();
   }
-  const title = [...yours, ...household].find((item) => item.id === entered)?.label ?? t("settings.title");
+  const title = [...yours, ...household, ...instance].find((item) => item.id === entered)?.label ?? t("settings.title");
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* On a phone the top bar names the open page and leads back (UX-039). */}
@@ -121,10 +124,13 @@ export function Settings({ me }: { me: User }) {
             <h1 className="sr-only">{t("settings.title")}</h1>
             <TabGroup title={t("settings.yours")} items={yours} tab={shown} onChoose={setTab} />
             {household.length > 0 && <TabGroup title={t("settings.household")} items={household} tab={shown} onChoose={setTab} />}
+            {instance.length > 0 && <TabGroup title={t("settings.instance")} items={instance} tab={shown} onChoose={setTab} />}
           </nav>
           <div className={cx("flex w-full min-w-0 max-w-form flex-col gap-8", !entered && "max-md:hidden")}>
             <NamedByTopBar value>
-              {tab === "models" && admin ? (
+              {tab === "updates" && me.instance_admin ? (
+                <UpdatesSection />
+              ) : tab === "models" && admin ? (
                 <ModelsSection />
               ) : tab === "mcp-servers" && admin ? (
                 <McpServersSection />

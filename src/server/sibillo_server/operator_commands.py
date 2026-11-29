@@ -25,6 +25,7 @@ from sibillo_server import backup
 from sibillo_server.config import PREFIX, BackupConfiguration, ConfigurationError, load_backup_configuration
 from sibillo_server.credentials import hash_password
 from sibillo_server.database import create_engine, sqlstate
+from sibillo_server.releases import deploy_files
 
 SECRETS = (
     "SIBILLO_POSTGRES_PASSWORD",
@@ -49,8 +50,55 @@ def _fresh_secrets() -> dict[str, str]:
     return values
 
 
+# The files `init` writes next to `.env`, from the image or the checkout, and whether it replaces them: the search
+# settings are the operator's to change (OPS-012, ADR-0149).
+DEPLOYMENT_FILES = (("compose.yaml", True), ("postgres/initdb.sh", True), ("search/settings.yml", False))
+PREVIOUS_COMPOSE = "compose.yaml.previous"
+
+
 def init(output: Path) -> int:
-    """Write a deployment's `.env` with fresh secrets, or add the secrets an existing one lacks."""
+    """Write a deployment's `.env` with fresh secrets, or add the secrets an existing one lacks, then the Compose
+    file and the files it mounts next to it."""
+    written = _write_secrets(output)
+    if written != 0:
+        return written
+    _write_deployment_files(output.parent)
+    return 0
+
+
+def _write_deployment_files(directory: Path) -> None:
+    source = deploy_files()
+    for name, replaced in DEPLOYMENT_FILES:
+        wanted = (source / name).read_bytes()
+        target = directory / name
+        if target.exists() and (not replaced or target.read_bytes() == wanted):
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name == "compose.yaml" and target.exists():
+            target.replace(directory / PREVIOUS_COMPOSE)
+            _own(directory / PREVIOUS_COMPOSE, directory)
+        temporary = target.with_name(f".{target.name}.new")
+        temporary.write_bytes(wanted)
+        temporary.chmod((source / name).stat().st_mode & 0o777 | 0o444)
+        temporary.replace(target)
+        _own(target, directory)
+        _own(target.parent, directory)
+        kept = (
+            f", the previous one kept as {PREVIOUS_COMPOSE}"
+            if name == "compose.yaml" and (directory / PREVIOUS_COMPOSE).exists()
+            else ""
+        )
+        print(f"sibillo: wrote {target}{kept}")
+
+
+def _own(path: Path, directory: Path) -> None:
+    """Run in a container as root: what `init` writes belongs to whoever owns the directory."""
+    if os.geteuid() == 0:
+        owner = directory.stat()
+        os.chown(path, owner.st_uid, owner.st_gid)
+
+
+def _write_secrets(output: Path) -> int:
     values = _fresh_secrets()
     if output.exists():
         existing = output.read_text()
@@ -73,10 +121,7 @@ def init(output: Path) -> int:
     descriptor = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(descriptor, "w") as file:
         file.write("\n".join(lines))
-    if os.geteuid() == 0:
-        # Run in a container as root: the file belongs to whoever owns the directory.
-        directory = output.parent.stat()
-        os.chown(output, directory.st_uid, directory.st_gid)
+    _own(output, output.parent)
     print(f"sibillo: wrote {output}")
     return 0
 
