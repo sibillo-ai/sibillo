@@ -8,7 +8,7 @@ Linux is ADR-0148.
 
 ## DEV-001: Pairing a device to one user
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration, security
@@ -53,7 +53,7 @@ closed (ADR-0147).
 
 ## DEV-003: The device service's tools
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -122,7 +122,7 @@ status is kept, and only the device's owner can see it (ADR-0147).
 
 ## DEV-007: Least privilege by default
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -153,7 +153,7 @@ SHOULD receive its path (ADR-0147).
 
 ## DEV-009: Platforms
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -195,7 +195,7 @@ session, receive their calls and answer them.
 
 ## DEV-012: Packages of the device service
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
@@ -228,7 +228,7 @@ installed the packages (T-35).
 
 ## DEV-014: Versions of the device protocol
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration
