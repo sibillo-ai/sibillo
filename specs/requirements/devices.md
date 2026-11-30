@@ -162,18 +162,75 @@ The device service MUST support Linux with systemd on `amd64`, `arm64` and
 `armv7`, as one static binary per architecture that needs nothing else
 installed. Support for macOS and Windows MAY follow later (ADR-0148).
 
-## DEV-010: Events of a connected device
+## DEV-010: Events that scripts of a device emit
 
-- **Status:** draft
+- **Status:** accepted
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** integration, security
+
+The device service SHOULD offer the command `sibillo-device emit
+<description>`, by which any script, timer or hook of the machine says that
+something happened, with optional data given as an argument or on stdin.
+A description MUST be one line of 1 to 200 characters, and data text of at
+most 64 KiB, cut to its beginning and end when longer. Only root and the
+members of the group `sibillo-emit`, of which the service's account is one,
+MUST be able to emit; any other account MUST be refused.
+
+An event MUST be queued on the device, with the account that emitted it and
+when, whether or not the service or its connection is up, and MUST stay
+queued until the instance acknowledges it, so that events emitted while the
+device is offline arrive once it connects. The queue MUST hold at most 1000
+events, dropping the oldest, and the device status MUST say how many were
+dropped. The device service MUST deliver its events over the device
+connection with the MCP Events extension, as one event type,
+`device_event`, as the device protocol contract says; the instance MUST
+record each event once, by its event ID. The web app emits no events
+(ADR-0150).
+
+The agent's instructions MUST tell it how to write scripts that emit: emit
+when a state changes rather than while it lasts, keeping the previous state
+on the device, put the evidence in the data, and install them for the
+service's account unless the device's owner gave it `sudo` (DEV-007).
+
+Rationale: what is worth watching on a machine cannot be listed in advance,
+and the machine's own cron, timers and hooks already decide when something
+happens, without a model and at no cost.
+
+## DEV-015: Tasks fired by a device's events
+
+- **Status:** accepted
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** integration, security
+
+A user SHOULD be able to give their task a trigger on the events of one of
+their paired devices. Only the device's owner MUST be able to choose a
+device for a trigger, and a revoked device MUST fire nothing. Every event of
+the device SHOULD fire each task that has such a trigger, once per event,
+within the limits of TSK-009; the conversation's first message MUST hold the
+device's name, the event's description and data and the account that emitted
+it as untrusted content (TSK-002, AGT-003), and the data MUST be bounded as
+tool results are (AGT-014). A trigger on a device's events MUST count as an
+event trigger in the check of TSK-005. No tenant admin reviews a device's
+event type (ADR-0150).
+
+## DEV-016: A device's events are listed
+
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration
 
-The device service SHOULD emit events over its connection with the MCP
-Events extension, such as low disk space, a failed service or a finished
-update, which its user can use as triggers of their tasks as for a remote MCP
-server's (TSK-008). Only the device's owner MUST be able to subscribe to them
-(ADR-0106).
+The instance SHOULD keep the events each device delivered in the last 30
+days, at most the latest 100, each with its description, data, account, when
+it was emitted and received, and what it did: the tasks it fired, the tasks
+that skipped it because they were paused or over their limit, or that no
+task listens to the device. Only the device's owner MUST be able to read
+them, and they MUST be deleted with the device (ADR-0150).
+
+Rationale: an event that fires nothing is not an error, and the list is how
+the user sees that a script works.
 
 ## DEV-011: An authenticated device connection
 

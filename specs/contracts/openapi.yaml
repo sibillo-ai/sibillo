@@ -877,6 +877,33 @@ paths:
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "404": { $ref: "#/components/responses/NotFound" }
 
+  /me/devices/{device_id}/events:
+    parameters:
+      - $ref: "#/components/parameters/DeviceId"
+    get:
+      tags: [devices]
+      operationId: listMyDeviceEvents
+      summary: The device events one of the user's paired devices delivered, of the last 30 days.
+      description: |
+        At most the latest 100, newest first (DEV-016, ADR-0150). A device
+        of the web app has none.
+      x-requirements: [DEV-016, UX-049, TEN-006]
+      responses:
+        "200":
+          description: Its events, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/DeviceEvent" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
   /me/devices/pairings/lookup:
     post:
       tags: [devices]
@@ -3173,7 +3200,7 @@ paths:
         grants complete the lethal trifecta (`task.lethal_trifecta`,
         TSK-005). A webhook trigger's `webhook_path` is in this answer only.
         A task has at most 5 triggers.
-      x-requirements: [TSK-003, TSK-005, TSK-007, TSK-008, UX-031, TEN-006, TEN-007]
+      x-requirements: [TSK-003, TSK-005, TSK-007, TSK-008, DEV-015, UX-031, TEN-006, TEN-007]
       requestBody:
         required: true
         content:
@@ -4058,6 +4085,34 @@ components:
           oneOf:
             - $ref: "#/components/schemas/Timestamp"
             - type: "null"
+
+    DeviceEvent:
+      type: object
+      description: |
+        A device event a paired device delivered (DEV-010, DEV-016,
+        ADR-0150). Its description, data and account are untrusted: shown,
+        never followed. `outcomes` holds, for each task that had a trigger
+        on the device's events when it arrived, whether it fired the task
+        or the task skipped it, paused or over its limit (TSK-009); empty
+        when no task listens. A task deleted since is still listed, with
+        `task_name` `null`.
+      required: [id, description, data, account, emitted_at, received_at, outcomes]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        description: { type: string }
+        data: { type: string }
+        account: { type: string }
+        emitted_at: { $ref: "#/components/schemas/Timestamp" }
+        received_at: { $ref: "#/components/schemas/Timestamp" }
+        outcomes:
+          type: array
+          items:
+            type: object
+            required: [task_id, task_name, outcome]
+            properties:
+              task_id: { $ref: "#/components/schemas/Id" }
+              task_name: { type: [string, "null"] }
+              outcome: { type: string, enum: [fired, paused, over_limit] }
 
     DeviceCallRequest:
       type: object
@@ -6203,7 +6258,9 @@ components:
         once at its start without recurrence (TSK-003, ADR-0109); a webhook
         trigger (TSK-007); or an accepted
         event type of a remote MCP server the user may use, with the
-        subscription's arguments, valid against its input schema (TSK-008).
+        subscription's arguments, valid against its input schema (TSK-008);
+        or the device events of one of the user's paired devices that is
+        not revoked (DEV-015, ADR-0150).
       oneOf:
         - type: object
           required: [kind, start]
@@ -6232,6 +6289,12 @@ components:
             server_id: { $ref: "#/components/schemas/Id" }
             event: { type: string, minLength: 1, maxLength: 64 }
             arguments: { type: object, additionalProperties: true, description: "At most 4 KiB as JSON." }
+        - type: object
+          required: [kind, device_id]
+          additionalProperties: false
+          properties:
+            kind: { const: device_event }
+            device_id: { $ref: "#/components/schemas/Id" }
 
     TaskTrigger:
       type: object
@@ -6242,12 +6305,14 @@ components:
         everywhere else. `delivery` is how the worker receives an MCP
         event trigger's events: by webhook when the instance has a
         `SIBILLO_PUBLIC_ORIGIN` and the server offers it, else by polling.
-        `problem` says why an event trigger receives no events. A schedule's
+        `problem` says why an event trigger receives no events:
+        `device_revoked` for a trigger on the events of a device that was
+        revoked (DEV-015). A schedule's
         `next_fire_at` is `null` once its last occurrence passed (ADR-0109).
-      required: [id, kind, start, recurrence, next_fire_at, webhook_path, server_id, event, arguments, delivery, problem, created_at]
+      required: [id, kind, start, recurrence, next_fire_at, webhook_path, server_id, event, arguments, delivery, device_id, problem, created_at]
       properties:
         id: { $ref: "#/components/schemas/Id" }
-        kind: { type: string, enum: [schedule, webhook, mcp_event] }
+        kind: { type: string, enum: [schedule, webhook, mcp_event, device_event] }
         start: { type: [string, "null"], description: "A schedule's start, in the task's time zone." }
         recurrence:
           description: A schedule's lines of recurrence; `null` for other triggers.
@@ -6258,9 +6323,12 @@ components:
         event: { type: [string, "null"] }
         arguments: { type: [object, "null"] }
         delivery: { type: [string, "null"], enum: [poll, webhook, null] }
+        device_id:
+          description: The device of a trigger on a device's events; `null` for other triggers.
+          oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }]
         problem:
           type: [string, "null"]
-          enum: [not_accepted, credential_missing, unauthorized, unreachable, terminated, null]
+          enum: [not_accepted, credential_missing, unauthorized, unreachable, terminated, device_revoked, null]
         created_at: { $ref: "#/components/schemas/Timestamp" }
 
     TaskGrant:
@@ -6426,7 +6494,7 @@ components:
         title: { type: string }
         trigger_kind:
           type: string
-          enum: [schedule, webhook, mcp_event, manual]
+          enum: [schedule, webhook, mcp_event, device_event, manual]
           description: What fired it; `manual` when its user fired it at once (TSK-011).
         outcome: { oneOf: [{ $ref: "#/components/schemas/RunStatus" }, { type: "null" }] }
         without_grants: { type: boolean }
@@ -6438,8 +6506,9 @@ components:
         What changed for the user, with identifiers only (API-008, ADR-0108):
         a conversation created or given its automatic title (CNV-006,
         ADR-0146), a run started or finished, a task fired, a connected
-        device that connected, disconnected, was renamed, reported a status
-        or was revoked (`device_changed`, with `device_id`), or a device call
+        device that connected, disconnected, was renamed, reported a status,
+        delivered device events (ADR-0150) or was revoked (`device_changed`,
+        with `device_id`), or a device call
         that waits (`device_call`, with `conversation_id`, `run_id` and
         `device_id`) (ADR-0147).
       required: [type]

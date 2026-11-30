@@ -1,7 +1,7 @@
 # Device protocol contract
 
-How a connected device and the instance talk (DEV-002, DEV-011, DEV-014,
-ADR-0063, ADR-0147, ADR-0148). The web app and the device service use it
+How a connected device and the instance talk (DEV-002, DEV-010, DEV-011,
+DEV-014, ADR-0063, ADR-0147, ADR-0148, ADR-0150). The web app and the device service use it
 alike; the device service authenticates with its device credential
 (DEV-001).
 
@@ -92,11 +92,16 @@ sends `initialize`; the device answers with:
 - `serverInfo.name`: the device's kind, `sibillo-web` for the web app or
   `sibillo-device` for the device service;
 - `serverInfo.version`: the version of its program;
-- `capabilities.tools`: `{}`, with no `listChanged`.
+- `capabilities.tools`: `{}`, with no `listChanged`;
+- `capabilities.extensions["io.modelcontextprotocol/events"]`: `{}`, from a
+  device service that delivers device events (see Events); the web app
+  omits it.
 
 The instance sends, in `initialize`, `clientInfo` with its name `sibillo`
 and its release version, and the version of the device protocol in use as
 `capabilities.experimental["sibillo/device-protocol"]`, `{version}`.
+It declares `capabilities.extensions["io.modelcontextprotocol/events"]`,
+`{}`, when it receives device events.
 
 The instance then sends `notifications/initialized` and `tools/list`. A
 device whose `serverInfo.name` is not a known kind, or not the kind of its
@@ -195,7 +200,46 @@ after `notifications/initialized`, and about once a minute after that, with
 | `hostname` | string | the device service |
 | `account` | string | the device service: the account it runs as |
 | `sudo` | boolean | the device service: whether its account may use `sudo` |
+| `events_queued` | integer | the device service: the device events waiting in its queue |
+| `events_dropped` | integer | the device service: the device events dropped since it was paired, because its queue was full |
 
 Unknown fields are dropped; strings are cut to 200 characters. The status is
 untrusted content: it is shown to its owner and told to the model in the
 list of devices (DEV-004), never as instructions.
+
+## Events
+
+A device service delivers its device events with the MCP Events extension
+(`io.modelcontextprotocol/events`), on the device connection, when both
+sides declared it in `initialize` (DEV-010, ADR-0150). Otherwise no events
+are exchanged, and the device keeps them queued.
+
+- A device has one event type, `device_event`, which Sibillo defines for the
+  kind `sibillo-device`; the instance never asks for `events/list`, and does
+  not subscribe.
+- The device sends `notifications/sibillo/events`, without `params`, within
+  five seconds of an event being queued while the connection is open.
+- The instance sends `events/poll` with `params`
+  `{name: "device_event", arguments: {}, cursor, maxEvents: 20}`, where
+  `cursor` is the one it stored for the device, or `null` before its first
+  event, once the connection is recorded and whenever the device sends
+  `notifications/sibillo/events`, one poll at a time. It polls again at once
+  while an answer holds `maxEvents` events.
+- The device answers with `{events, cursor}`: the queued events after
+  `cursor`, oldest first, at most `maxEvents`, and the cursor of the last of
+  them, or the cursor it was given when there are none. A cursor the device
+  does not know answers every queued event.
+- Each event is `{eventId, name: "device_event", timestamp, data}`, where
+  `eventId` is the event's ID on the device, unique and growing in the order
+  of emission, `timestamp` when it was emitted, in RFC 3339, and `data`
+  `{description, data, account}`: the description, one line of at most 200
+  characters; the data, a string of at most 64 KiB, possibly empty; and the
+  name of the account that emitted it.
+- A poll's `cursor` acknowledges every event up to it: the device removes
+  them from its queue. The instance stores the cursor of an answer in the
+  transaction that records its events and their firings, so that an event is
+  recorded once, by its `eventId`, even when an answer is lost and the next
+  poll repeats it.
+- The instance drops an event whose `data` is not of this shape, cuts a
+  longer description or data to these bounds, and treats all of it as
+  untrusted content (AGT-003).

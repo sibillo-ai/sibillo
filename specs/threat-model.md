@@ -136,6 +136,7 @@ beyond keeping them configurable and updatable.
 | T-34 | A stranger has a user confirm the pairing code of the stranger's machine, which then receives the user's approved calls and answers them, or guesses a code that someone else's machine shows | X4 | DEV-001, UX-047 |
 | T-35 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013, REPO-014 |
 | T-55 | A tampered image of the instance, published under the project's name or a moved tag, runs an attacker's code on every installation that pulls it | X5 | OPS-007, OPS-012, REPO-012, REPO-014 |
+| T-56 | Another account or process of a paired device emits events, or a script quotes a log line or a file name an attacker wrote into an event's data, so that the owner's tasks act on injected instructions | X1 | DEV-010, DEV-015, TSK-004, TSK-005, AGT-003 |
 
 ## The lethal trifecta in Sibillo
 

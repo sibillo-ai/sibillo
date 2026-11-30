@@ -107,6 +107,7 @@ new entry here first (ADR-0005).
 | Paired device | A connected device whose device service a user paired to their account by confirming the code it showed; a device session of kind `sibillo-device` (DEV-001, ADR-0148). |
 | Pairing code | The code of eight letters and digits a device service shows while it is paired, valid for ten minutes, which its user confirms in the app (DEV-001, ADR-0148). |
 | Device credential | The secret a paired device presents on its device connection, never accepted as a sign-in, and ended by revoking the device (DEV-001, DEV-011, ADR-0148). |
+| Device event | Something a script, timer or hook of a paired device says happened, with `sibillo-device emit`: a description of one line, its data and the account that emitted it; queued on the device until the instance has it, and able to fire the tasks of the device's owner (DEV-010, DEV-015, ADR-0150). |
 | Device protocol version | The number of the device protocol's version, which grows only with a change the previous version could not follow; a device and the instance use the highest both support (DEV-014, ADR-0148). |
 | Remote MCP server | A service reached over Streamable HTTP with the Model Context Protocol, added by a tenant admin, whose accepted tools the assistant can call, each call approved, with the user's server credential when it needs one (AGT-018, AGT-019, ADR-0064, ADR-0099). |
 | Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added and fixed (AGT-019, ADR-0099). |

@@ -270,6 +270,7 @@ Every foreign key that references `users` deletes on cascade, so that
 | `device_status` | jsonb | the latest device status the web app reported over its device connection (DEV-006, ADR-0147); null until it first connects |
 | `status_at` | timestamptz | when `device_status` was reported |
 | `device_tools` | text[] | not null, default `{}`; the tools of its kind that Sibillo defines and that the device listed on its latest device connection (DEV-004, ADR-0147) |
+| `event_cursor` | text | the cursor of the last answer to `events/poll` the instance recorded, which acknowledged the device events up to it (DEV-010, ADR-0150); null before the first |
 
 Policies: all operations where `tenant_id = app_tenant_id()` and
 `user_id = app_user_id()`. `INSERT` at login happens after the context is set
@@ -316,6 +317,29 @@ The device calls of a user's runs (DEV-005, ADR-0147).
 | `sent_connection_id` | uuid | the connection the call was last sent on; (`tenant_id`, `owner_id`, `sent_connection_id`) references `device_connections` (`tenant_id`, `user_id`, `id`) on delete set null (`sent_connection_id`); a call is sent at most once per connection |
 | `result` | jsonb | what the model receives, built by the server from the device's checked and bounded result; null until answered |
 | `created_at`, `answered_at` | timestamptz | `created_at` not null |
+
+### `device_events` (private)
+
+The device events a paired device delivered (DEV-010, DEV-016, ADR-0150).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `tenant_id`, `owner_id` | uuid | not null |
+| `session_id` | uuid | not null; the device; (`tenant_id`, `owner_id`, `session_id`) references `device_sessions` (`tenant_id`, `user_id`, `id`) on delete cascade |
+| `event_id` | text | not null; the event's ID on the device; unique with `session_id` |
+| `description` | text | not null; at most 200 characters |
+| `data` | text | not null; at most 64 KiB |
+| `account` | text | not null; the account that emitted it, at most 64 characters |
+| `emitted_at` | timestamptz | not null; when the device says it was emitted |
+| `received_at` | timestamptz | not null; when the instance recorded it; indexed with `session_id` |
+| `outcomes` | jsonb | not null; for each task with a trigger on the device's events, `{task_id, outcome}`, where `outcome` is `fired`, `paused` or `over_limit`; empty when no task listens |
+
+The API process holding the device connection inserts the events of an
+answer to `events/poll`, their firings (`task_firings`) and the device's new
+`event_cursor` in one transaction, with `ON CONFLICT DO NOTHING` on
+(`session_id`, `event_id`). It then deletes the device's events received
+more than 30 days earlier, and all but its latest 100.
 
 ### `notification_subscriptions` (private)
 
@@ -984,14 +1008,14 @@ cover a server's tool. No row names `web_search`, `read_page` or
 
 ### `task_triggers` (private)
 
-The triggers of a task (TSK-003, TSK-007, TSK-008, ADR-0106).
+The triggers of a task (TSK-003, TSK-007, TSK-008, DEV-015, ADR-0106, ADR-0150).
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id`, `owner_id` | uuid | not null |
 | `task_id` | uuid | not null; (`tenant_id`, `owner_id`, `task_id`) references `tasks` on delete cascade |
-| `kind` | text | not null; `schedule`, `webhook` or `mcp_event` |
+| `kind` | text | not null; `schedule`, `webhook`, `mcp_event` or `device_event` |
 | `schedule_start` | timestamp | for `schedule`, its start, a date and time without time zone, read in the task's time zone (ADR-0109); else null |
 | `recurrence` | text[] | for `schedule`, its lines of RFC 5545 recurrence, at most 5; empty for once; else null |
 | `next_fire_at` | timestamptz | for `schedule`, its next firing time, null once its last occurrence passed; indexed; else null |
@@ -1000,12 +1024,13 @@ The triggers of a task (TSK-003, TSK-007, TSK-008, ADR-0106).
 | `server_generation` | uuid | for `mcp_event`, the server's `generation` when the subscription was made; a subscription of another generation is made again, with the owner's credential of the new one |
 | `event_name` | text | for `mcp_event`, the event type; else null |
 | `event_arguments` | jsonb | for `mcp_event`, the subscription's arguments, a JSON object of at most 4 KiB; else null |
+| `device_id` | uuid | for `device_event`, the paired device; (`tenant_id`, `owner_id`, `device_id`) references `device_sessions` (`tenant_id`, `user_id`, `id`) on delete cascade; indexed; else null (DEV-015, ADR-0150) |
 | `delivery` | text | for `mcp_event`, `poll` or `webhook`; else null |
 | `cursor` | text | for `mcp_event`, the server's cursor after the last event received; null to start from now |
 | `next_poll_at` | timestamptz | for `poll`, when to poll next: the server's `nextPollMs`, at least one minute after the last poll; indexed |
 | `secret_ciphertext` | bytea | for `webhook` delivery, the subscription's secret (`whsec_` and 32 random bytes in base64), encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY` with the row's ID followed by `:secret` as associated data (MOD-002); else null |
 | `refresh_before` | timestamptz | for `webhook` delivery, the server's `refreshBefore` of the subscription |
-| `problem` | text | for `mcp_event`, why it receives no events: `not_accepted` (the type is not, or no longer, an accepted event type), `credential_missing`, `unauthorized`, `unreachable` or `terminated`; else null |
+| `problem` | text | for `mcp_event`, why it receives no events: `not_accepted` (the type is not, or no longer, an accepted event type), `credential_missing`, `unauthorized`, `unreachable` or `terminated`; else null. A `device_event` trigger has none: the API answers `device_revoked` while its device is revoked |
 | `created_at` | timestamptz | not null |
 
 At most 5 rows per task, and at least one while the task exists. Resuming a
@@ -1025,8 +1050,8 @@ counts them.
 | `task_id` | uuid | not null; (`tenant_id`, `owner_id`, `task_id`) references `tasks` on delete cascade |
 | `trigger_id` | uuid | (`tenant_id`, `owner_id`, `trigger_id`) references `task_triggers` on delete set null (`trigger_id`) |
 | `trigger_kind` | text | not null; the trigger's `kind`, or `manual` when the user fired the task at once (TSK-011) |
-| `fire_key` | text | not null; what makes a firing one: the trigger's ID followed by `:` and, for a schedule, the firing time it stands for, for an MCP event, its event ID, for a webhook request, a random UUID; `manual:` and a random UUID for a manual firing |
-| `event` | jsonb | the event, `{name, data}` for an MCP event, `{content_type, body}` for a webhook request, at most 64 KiB; set to null when the firing is `done`, so that its first run can be queued again after a crash until then |
+| `fire_key` | text | not null; what makes a firing one: the trigger's ID followed by `:` and, for a schedule, the firing time it stands for, for an MCP event or a device event, its event ID, for a webhook request, a random UUID; `manual:` and a random UUID for a manual firing |
+| `event` | jsonb | the event, `{name, data}` for an MCP event, `{content_type, body}` for a webhook request, `{device, description, data, account, emitted_at}` for a device event, at most 64 KiB; set to null when the firing is `done`, so that its first run can be queued again after a crash until then |
 | `status` | text | not null; `waiting`, `running` (its conversation's first run has not ended) or `done` |
 | `without_grants` | boolean | not null, default false; the task failed the check of TSK-005 at the firing |
 | `conversation_id` | uuid | the conversation it started; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
@@ -1046,8 +1071,8 @@ The API and the worker announce the changes of API-008 with
 where the payload is a JSON object `{tenant_id, user_id, event}` and `event`
 is a `ChangeEvent` of the API contract (ADR-0108): when a conversation is
 created, a run starts or reaches a final status, a task fires, a connected
-device connects, disconnects, is renamed, reports a status or is revoked,
-or a device call is pending (ADR-0147). Each API
+device connects, disconnects, is renamed, reports a status, delivers device
+events or is revoked, or a device call is pending (ADR-0147, ADR-0150). Each API
 process listens on the channel with one connection of `sibillo_app`, outside
 any request context, and forwards an event only to the streams of that
 tenant and user, and closes the device connections it holds of a device
@@ -1055,7 +1080,7 @@ session the event says was revoked. Payloads carry no content.
 
 ### Policies for private tables
 
-`device_sessions`, `device_connections`, `device_calls`, `notification_subscriptions`, `passkey_challenges`, `folders`, `user_settings`, `memory_items`, `skills`, `skill_files`, `conversations`,
+`device_sessions`, `device_connections`, `device_calls`, `device_events`, `notification_subscriptions`, `passkey_challenges`, `folders`, `user_settings`, `memory_items`, `skills`, `skill_files`, `conversations`,
 `conversation_plans`, `conversation_messages`, `compaction_checkpoints`, `delegations`, `runs`, `run_followers`, `usage_ledger`,
 `audit_events`, `mcp_credentials`, `mcp_sign_ins`, `tasks`, `task_grants`,
 `task_triggers` and `task_firings` use the same policy for
@@ -1079,9 +1104,10 @@ keys, not by privileges of `sibillo_app`.
 |---|---|
 | `tenants` | `SELECT`, `INSERT` |
 | `users` | `SELECT` on every column except `password_hash`; `INSERT`; `UPDATE` of `display_name`, `password_hash`, `password_change_required`, `role`, `disabled_at` |
-| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at`, `device_name`, `device_status`, `status_at`, `device_tools` and `needs_update` |
+| `device_sessions` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `revoked_at`, `device_name`, `device_status`, `status_at`, `device_tools`, `needs_update` and `event_cursor` |
 | `device_connections` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `seen_at` and `closed_at` |
 | `device_calls` | `SELECT`, `INSERT`; `UPDATE` of `status`, `sent_connection_id`, `result` and `answered_at` |
+| `device_events` | `SELECT`, `INSERT`, `DELETE` |
 | `notification_subscriptions` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `login_attempts` | none |
 | `device_pairings` | none |

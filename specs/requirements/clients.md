@@ -921,3 +921,16 @@ that checking is up to them (OBS-002, ADR-0149).
 Rationale: an instance that never calls home cannot warn of a security
 release; its administrator must know to look.
 
+## UX-049: A device's events in the app
+
+- **Status:** accepted
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** e2e
+
+Among a paired device's details (UX-046), clients SHOULD list the events it
+delivered (DEV-016), newest first, each with its description, when it was
+emitted, the account that emitted it and what it did, with its data on
+demand, and SHOULD say how many events the device dropped when its queue was
+full (DEV-010). Among a task's triggers (UX-031), clients SHOULD offer the
+events of each of the user's paired devices (DEV-015) (ADR-0150).

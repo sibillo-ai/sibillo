@@ -142,9 +142,11 @@ devices (DEV-005), device status (DEV-006), least privilege by default
 versions of the protocol (DEV-012, DEV-014, ADR-0148), alpha releases of the
 instance with signed multi-architecture images that installations update by
 pull, and signed apt and rpm repositories of the service at sibillo.org
-(OPS-007, OPS-012, REPO-014, DEV-013, UX-048, ADR-0149), and events of a device that
-fire tasks, such as a weekly check of a server's security updates (DEV-010)
-(ADR-0063, ADR-0106). macOS and Windows may follow (DEV-009).
+(OPS-007, OPS-012, REPO-014, DEV-013, UX-048, ADR-0149), and events that
+the scripts, timers and hooks of a device emit, which fire the tasks of its
+owner, so that "watch my server" wakes the assistant only when something
+happens (DEV-010, DEV-015, DEV-016, UX-049, ADR-0150) (ADR-0063, ADR-0106).
+macOS and Windows may follow (DEV-009).
 
 **Exit criteria:** the maintainer administers their own servers through
 Sibillo for a month, with every device call approved, in a conversation or
@@ -169,7 +171,8 @@ documentation verified on a clean machine; public announcement.
 
 Candidates: tenant administration for operators hosting several households,
 Kata Containers and Kubernetes providers, a native mobile app with push
-notifications, reviews of the model-made translations by their communities,
+notifications and the events of the phone, such as other apps'
+notifications, places and the alarm (ADR-0150), reviews of the model-made translations by their communities,
 a second maintainer and the governance transition described in
 [GOVERNANCE.md](GOVERNANCE.md).
 
