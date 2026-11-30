@@ -115,7 +115,8 @@ http://127.0.0.1:8080/v1/health` says `degraded` until a model is configured.
 The Compose file follows the channel `alpha`, the newest alpha release; set
 `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to stay
 on one version. Each image is signed by the project's release workflow, and
-`cosign verify` checks it:
+`cosign verify`, from cosign 3 or later, checks it (cosign 2 reads an older
+form of signatures, and finds none):
 
 ```bash
 cosign verify ghcr.io/sibillo-ai/server:alpha \
