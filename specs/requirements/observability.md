@@ -38,7 +38,7 @@ items and credentials by default.
 
 ## OBS-004: Per-user debug mode
 
-- **Status:** draft
+- **Status:** deprecated
 - **Priority:** SHOULD
 - **Phase:** 4
 - **Verification:** integration
@@ -46,6 +46,8 @@ items and credentials by default.
 A user SHOULD be able to enable, for themselves only, a debug mode that
 records unredacted traces locally. It SHOULD be visibly indicated and turn
 itself off automatically after at most 24 hours.
+
+Withdrawn: there is no debug mode, and logs stay redacted (ADR-0151).
 
 ## OBS-005: Logs bounded by size
 

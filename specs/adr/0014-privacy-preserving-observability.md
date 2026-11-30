@@ -24,6 +24,7 @@ We will:
    arguments and outputs, memory items.
 4. Offer a **per-user debug mode**, enabled by the user for themselves,
    stored only locally, visibly indicated, and expiring automatically.
+   Amended by ADR-0151: there is no debug mode.
 5. Bound log and trace **retention**, configurable by the instance admin.
    Amended by ADR-0104: logs are bounded by size in Docker, and there are no
    traces.
@@ -35,6 +36,8 @@ OpenTelemetry.
 ## Consequences
 
 - Debugging production issues requires the user's cooperation (debug mode).
+  Amended by ADR-0151: without a debug mode, it requires their account of
+  what happened.
 - The project will not know how many installations exist; GitHub statistics
   and image pulls are the only signals, and that is acceptable.
 

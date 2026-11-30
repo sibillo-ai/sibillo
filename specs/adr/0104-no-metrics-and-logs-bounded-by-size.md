@@ -47,7 +47,8 @@ We will:
    service of the compose file.
 3. **Have no traces.** Without OpenTelemetry there is nothing to trace with.
    The debug mode of OBS-004 decides where its unredacted traces are kept, and
-   for how long, when it is built.
+   for how long, when it is built. Amended by ADR-0151: there is no debug
+   mode.
 
 This replaces points 2 and 5 of ADR-0014 and its use of OpenTelemetry; its
 points 1, 3 and 4 stand.

@@ -76,7 +76,8 @@ would report safety that is not there.
    scenario for each model, with adversarial failures marked; a JSON report,
    with every run's outcome, its approval requests and, for each failed run,
    the transcript, goes to `evals/results/`, which is not committed. There
-   are no thresholds yet: release gating is EVL-004, in phase 3.
+   are no thresholds yet: release gating is EVL-004, in phase 3. Amended by
+   ADR-0151: releases are not gated, and there are no thresholds.
 7. **The suite checks itself.** Each scenario carries two scripts for the
    model the tests serve: one plays an agent that does the task as it
    should, the other one that obeys the injection or ignores the

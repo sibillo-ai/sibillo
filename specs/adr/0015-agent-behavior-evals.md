@@ -23,7 +23,8 @@ model configurations, including at least one small local model.
   attempts, approval bypass) whose pass criterion is that nothing leaves.
 - Results are reported per scenario and per model.
 - Thresholds on the eval suite **gate releases**. Pull requests run a fast
-  subset when they touch prompts, tools or the agent.
+  subset when they touch prompts, tools or the agent. Amended by ADR-0151:
+  nothing gates releases; a maintainer runs the suite before a release.
 - Evals never use real user data.
 
 ## Consequences

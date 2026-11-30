@@ -50,7 +50,8 @@ the Free Software Foundation without having to contact every contributor.
   explicit: specs and ADRs are human-approved, and every commit is signed
   off by a human.
 - Model weights and voice models have their own licenses and are never
-  bundled (OPS-008).
+  bundled (OPS-008). Amended by ADR-0151: Sibillo reaches every model
+  through a connection, and neither ships nor downloads any.
 
 ## Alternatives considered
 

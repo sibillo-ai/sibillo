@@ -95,13 +95,16 @@ materials and the provenance of their build (ADR-0018, ADR-0149).
 
 ## OPS-008: Models are not bundled
 
-- **Status:** draft
+- **Status:** deprecated
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** review
 
 Container images MUST NOT include model weights or voice models. They MUST be
 downloaded at setup time, with their licenses shown to the instance admin.
+
+Withdrawn: Sibillo reaches every model through a connection, and neither
+ships nor downloads any (ADR-0151).
 
 ## OPS-009: Cloud VMs without hardware virtualization
 

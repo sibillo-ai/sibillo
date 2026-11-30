@@ -26,7 +26,8 @@ We will:
 6. Pin CI actions to commit SHAs, grant workflows minimal permissions, and
    update dependencies through automated, reviewed pull requests.
 7. Never bundle model weights or voice models in images; download them at
-   setup time, showing their licenses.
+   setup time, showing their licenses. Amended by ADR-0151: Sibillo reaches
+   every model through a connection, and neither ships nor downloads any.
 
 ## Consequences
 

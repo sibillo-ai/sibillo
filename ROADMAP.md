@@ -159,8 +159,9 @@ release engineering to let others run it.
 
 Includes: multi-step research producing reports, connectors over open
 protocols (calendar, mail, files, home automation through mediated tools),
-OpenID Connect (AUTH-003), debug mode (OBS-004), upgrade guarantees, release
-gating by evals.
+OpenID Connect (AUTH-003), compatibility of the public API (API-005), and
+upgrade guarantees (OPS-005). A debug mode, release gating by evals and a
+rule on bundled models were dropped (ADR-0151).
 
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.

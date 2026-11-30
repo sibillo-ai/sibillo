@@ -51,13 +51,16 @@ MUST flag every run of such a scenario that fails (ADR-0092).
 
 ## EVL-004: Releases gated by evals
 
-- **Status:** draft
+- **Status:** deprecated
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** review
 
 A release MUST NOT be published if the eval suite falls below its documented
 thresholds for the reference models.
+
+Withdrawn: a maintainer runs the eval suite before a release, and nothing
+gates it (ADR-0151).
 
 ## EVL-005: Synthetic data only
 
