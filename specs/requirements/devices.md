@@ -164,7 +164,7 @@ installed. Support for macOS and Windows MAY follow later (ADR-0148).
 
 ## DEV-010: Events that scripts of a device emit
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration, security
@@ -199,7 +199,7 @@ happens, without a model and at no cost.
 
 ## DEV-015: Tasks fired by a device's events
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration, security
@@ -217,7 +217,7 @@ event type (ADR-0150).
 
 ## DEV-016: A device's events are listed
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration

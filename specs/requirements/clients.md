@@ -923,7 +923,7 @@ release; its administrator must know to look.
 
 ## UX-049: A device's events in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** e2e
