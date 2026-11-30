@@ -26,6 +26,14 @@ with migration notes.
 
 ### Added
 
+- Device events: scripts on a device run `sibillo-device emit` with a
+  description and optional data; the device queues them while offline,
+  the instance records them, fires the tasks with a trigger on that
+  device's events, and shows each device's latest events in its settings
+  (DEV-010, DEV-015, DEV-016, UX-049, ADR-0150). The device service
+  0.2.0 brings `emit`; installing it creates the group `sibillo-emit`,
+  whose members may emit. Migration notes: the database must be recreated
+  (migration 0001 changed).
 - Members in the settings: a household's admins add members, change their
   role, disable them, give a new initial password and delete a disabled
   account with everything of its user (AUTH-013, AUTH-014, UX-044,
