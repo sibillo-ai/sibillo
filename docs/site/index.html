@@ -50,7 +50,7 @@ docker compose up --detach --wait</code></pre>
 Alpha releases promise no upgrade from one to the next: read the release notes first.</p>
 
 <h3>Verify the images</h3>
-<p>Each image is signed by the project's release workflow, with Sigstore:</p>
+<p>Each image is signed by the project's release workflow, with Sigstore. Verify it with cosign 3 or later; cosign 2 reads an older form of signatures and finds none:</p>
 <pre><code>cosign verify ghcr.io/sibillo-ai/server:alpha \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</code></pre>

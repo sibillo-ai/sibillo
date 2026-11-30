@@ -51,7 +51,8 @@ The workflow builds from the tagged commit, and refuses a tag that
    with `images.txt` (`ghcr.io/sibillo-ai/<image>:<version>@sha256:<digest>`,
    one a line) and `compose.yaml`.
 
-An image is verified with
+An image is verified with cosign 3 or later, which reads the signatures in the
+form the workflow's cosign 3 stores them (cosign 2 finds none):
 
 ```
 cosign verify ghcr.io/sibillo-ai/server:0.1.0-alpha.1 \
