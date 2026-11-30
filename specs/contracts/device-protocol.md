@@ -223,8 +223,9 @@ are exchanged, and the device keeps them queued.
   `{name: "device_event", arguments: {}, cursor, maxEvents: 20}`, where
   `cursor` is the one it stored for the device, or `null` before its first
   event, once the connection is recorded and whenever the device sends
-  `notifications/sibillo/events`, one poll at a time. It polls again at once
-  while an answer holds `maxEvents` events.
+  `notifications/sibillo/events`, one poll at a time. It polls again at once,
+  with the new cursor, while an answer holds events, so that the device
+  learns that they were recorded and removes them.
 - The device answers with `{events, cursor}`: the queued events after
   `cursor`, oldest first, at most `maxEvents`, and the cursor of the last of
   them, or the cursor it was given when there are none. A cursor the device
