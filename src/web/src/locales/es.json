@@ -1191,7 +1191,8 @@
       "credential_missing": "conecta tu cuenta al servicio",
       "unauthorized": "el servicio rechazó tu cuenta",
       "unreachable": "no se puede contactar con el servicio",
-      "terminated": "el servicio lo terminó"
+      "terminated": "el servicio lo terminó",
+      "device_revoked": "el dispositivo fue revocado"
     },
     "grantNames": {
       "web_search": "Buscar en la web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Cada {{count}} horas",
     "times_one": ", una vez",
     "times_many": ", {{count}} veces",
-    "times_other": ", {{count}} veces"
+    "times_other": ", {{count}} veces",
+    "addDeviceEvents": "Añadir eventos del dispositivo",
+    "device": "Dispositivo",
+    "deviceHint": "Cada evento que emitan sus scripts activa la tarea.",
+    "deviceTrigger": "Eventos de {{device}}",
+    "unknownDevice": "un dispositivo"
   },
   "ui": {
     "close": "Cerrar",
@@ -1381,7 +1387,24 @@
       "decline": "Rechazar",
       "takePhoto": "Tomar foto",
       "chooseFile": "Elegir archivo"
-    }
+    },
+    "events": "Eventos",
+    "eventsOf": "Eventos de {{device}}",
+    "eventsHint": "Lo que los scripts de este dispositivo informaron con sibillo-device emit en los últimos 30 días, y las tareas que activaron.",
+    "noEvents": "Aún no hay eventos. Un script del dispositivo envía uno con sibillo-device emit.",
+    "eventEmitted": "{{date}} · por {{account}}",
+    "eventNoTask": "Ninguna tarea escucha a este dispositivo",
+    "eventOutcomes": {
+      "fired": "Activó {{task}}",
+      "paused": "Omitido por {{task}}, que está en pausa",
+      "over_limit": "Omitido por {{task}}, que alcanzó su límite por hora"
+    },
+    "eventDeletedTask": "una tarea eliminada",
+    "showData": "Mostrar datos",
+    "hideData": "Ocultar datos",
+    "eventsDropped_one": "{{count}} evento descartado",
+    "eventsDropped_many": "{{count}} eventos descartados",
+    "eventsDropped_other": "{{count}} eventos descartados"
   },
   "updates": {
     "title": "Actualizaciones",

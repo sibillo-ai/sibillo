@@ -1227,7 +1227,8 @@
       "credential_missing": "nasc do chuntas leis an tseirbhís",
       "unauthorized": "dhiúltaigh an tseirbhís do do chuntas",
       "unreachable": "ní féidir teacht ar an tseirbhís",
-      "terminated": "chuir an tseirbhís deireadh leis"
+      "terminated": "chuir an tseirbhís deireadh leis",
+      "device_revoked": "cúlghairmeadh an gléas"
     },
     "grantNames": {
       "web_search": "Cuardach ar an ngréasán",
@@ -1304,7 +1305,12 @@
     "times_two": ", {{count}} uair",
     "times_few": ", {{count}} huaire",
     "times_many": ", {{count}} n-uaire",
-    "times_other": ", {{count}} n-uaire"
+    "times_other": ", {{count}} n-uaire",
+    "addDeviceEvents": "Cuir imeachtaí gléis leis",
+    "device": "Gléas",
+    "deviceHint": "Déanfaidh gach imeacht a scaoileann a scripteanna an tasc a thosú.",
+    "deviceTrigger": "Imeachtaí {{device}}",
+    "unknownDevice": "gléas"
   },
   "ui": {
     "close": "Dún",
@@ -1435,7 +1441,26 @@
       "decline": "Diúltaigh",
       "takePhoto": "Tóg grianghraf",
       "chooseFile": "Roghnaigh comhad"
-    }
+    },
+    "events": "Imeachtaí",
+    "eventsOf": "Imeachtaí {{device}}",
+    "eventsHint": "Na himeachtaí a thuairiscigh scripteanna an ghléis seo le sibillo-device emit le 30 lá anuas, agus na tascanna a dhúisigh sé.",
+    "noEvents": "Níl aon imeachtaí fós. Seolann script ar an ngléas ceann le sibillo-device emit.",
+    "eventEmitted": "{{date}} · ag {{account}}",
+    "eventNoTask": "Níl aon tasc ag éisteacht leis an ngléas seo",
+    "eventOutcomes": {
+      "fired": "Thosaigh {{task}}",
+      "paused": "Scipeáil {{task}}, atá curtha ar sos",
+      "over_limit": "Scipeáil {{task}}, a shroich a theorainn uaireanta"
+    },
+    "eventDeletedTask": "tasc scriosta",
+    "showData": "Taispeáin sonraí",
+    "hideData": "Folaigh sonraí",
+    "eventsDropped_one": "{{count}} imeacht díchurtha",
+    "eventsDropped_two": "{{count}} imeacht dhíchurtha",
+    "eventsDropped_few": "{{count}} imeacht díchurtha",
+    "eventsDropped_many": "{{count}} imeacht díchurtha",
+    "eventsDropped_other": "{{count}} imeacht díchurtha"
   },
   "updates": {
     "title": "Nuashonruithe",

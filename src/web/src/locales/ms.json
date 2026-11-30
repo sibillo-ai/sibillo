@@ -1155,7 +1155,8 @@
       "credential_missing": "sambungkan akaun anda ke perkhidmatan",
       "unauthorized": "perkhidmatan menolak akaun anda",
       "unreachable": "perkhidmatan tidak dapat dihubungi",
-      "terminated": "perkhidmatan menamatkannya"
+      "terminated": "perkhidmatan menamatkannya",
+      "device_revoked": "peranti telah dibatalkan"
     },
     "grantNames": {
       "web_search": "Cari di web",
@@ -1204,7 +1205,12 @@
       "last": "terakhir"
     },
     "everyHours_other": "Setiap {{count}} jam",
-    "times_other": ", {{count}} kali"
+    "times_other": ", {{count}} kali",
+    "addDeviceEvents": "Tambah peristiwa peranti",
+    "device": "Peranti",
+    "deviceHint": "Setiap peristiwa yang dipancarkan oleh skripnya mencetuskan tugasan.",
+    "deviceTrigger": "Peristiwa {{device}}",
+    "unknownDevice": "sebuah peranti"
   },
   "ui": {
     "close": "Tutup",
@@ -1327,7 +1333,22 @@
       "decline": "Tolak",
       "takePhoto": "Ambil foto",
       "chooseFile": "Pilih fail"
-    }
+    },
+    "events": "Peristiwa",
+    "eventsOf": "Peristiwa {{device}}",
+    "eventsHint": "Apa yang dilaporkan oleh skrip peranti ini dengan sibillo-device emit dalam 30 hari lalu, dan tugasan yang dicetuskannya.",
+    "noEvents": "Belum ada peristiwa. Skrip pada peranti menghantar satu dengan sibillo-device emit.",
+    "eventEmitted": "{{date}} · oleh {{account}}",
+    "eventNoTask": "Tiada tugasan mendengar peranti ini",
+    "eventOutcomes": {
+      "fired": "Mencetuskan {{task}}",
+      "paused": "Dilangkau oleh {{task}}, yang dijeda",
+      "over_limit": "Dilangkau oleh {{task}}, yang telah mencapai had sejamnya"
+    },
+    "eventDeletedTask": "tugasan yang dipadam",
+    "showData": "Tunjukkan data",
+    "hideData": "Sembunyikan data",
+    "eventsDropped_other": "{{count}} peristiwa digugurkan"
   },
   "updates": {
     "title": "Kemas kini",

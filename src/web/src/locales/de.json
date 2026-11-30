@@ -1173,7 +1173,8 @@
       "credential_missing": "verbinde dein Konto mit dem Dienst",
       "unauthorized": "der Dienst hat dein Konto abgelehnt",
       "unreachable": "der Dienst ist nicht erreichbar",
-      "terminated": "der Dienst hat es beendet"
+      "terminated": "der Dienst hat es beendet",
+      "device_revoked": "das Gerät wurde widerrufen"
     },
     "grantNames": {
       "web_search": "Im Web suchen",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Jede Stunde",
     "everyHours_other": "Alle {{count}} Stunden",
     "times_one": ", einmal",
-    "times_other": ", {{count}} Mal"
+    "times_other": ", {{count}} Mal",
+    "addDeviceEvents": "Gerätereignisse hinzufügen",
+    "device": "Gerät",
+    "deviceHint": "Jedes Ereignis, das seine Skripte senden, startet die Aufgabe.",
+    "deviceTrigger": "Ereignisse von {{device}}",
+    "unknownDevice": "ein Gerät"
   },
   "ui": {
     "close": "Schließen",
@@ -1354,7 +1360,23 @@
       "decline": "Ablehnen",
       "takePhoto": "Foto aufnehmen",
       "chooseFile": "Datei auswählen"
-    }
+    },
+    "events": "Ereignisse",
+    "eventsOf": "Ereignisse von {{device}}",
+    "eventsHint": "Was die Skripte dieses Geräts in den letzten 30 Tagen mit sibillo-device emit gemeldet haben, und die Aufgaben, die sie geweckt haben.",
+    "noEvents": "Noch keine Ereignisse. Ein Skript auf dem Gerät sendet eines mit sibillo-device emit.",
+    "eventEmitted": "{{date}} · von {{account}}",
+    "eventNoTask": "Keine Aufgabe hört auf dieses Gerät",
+    "eventOutcomes": {
+      "fired": "{{task}} gestartet",
+      "paused": "Übersprungen von {{task}}, die pausiert ist",
+      "over_limit": "Übersprungen von {{task}}, die ihr stündliches Limit erreicht hat"
+    },
+    "eventDeletedTask": "eine gelöschte Aufgabe",
+    "showData": "Daten anzeigen",
+    "hideData": "Daten ausblenden",
+    "eventsDropped_one": "Ein Ereignis verworfen",
+    "eventsDropped_other": "{{count}} Ereignisse verworfen"
   },
   "updates": {
     "title": "Updates",

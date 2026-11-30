@@ -1173,7 +1173,8 @@
       "credential_missing": "সার্ভিসের সঙ্গে আপনার অ্যাকাউন্ট যুক্ত করুন",
       "unauthorized": "সার্ভিস আপনার অ্যাকাউন্ট প্রত্যাখ্যান করেছে",
       "unreachable": "সার্ভিসে পৌঁছানো যাচ্ছে না",
-      "terminated": "সার্ভিস এটি শেষ করেছে"
+      "terminated": "সার্ভিস এটি শেষ করেছে",
+      "device_revoked": "ডিভাইসের অনুমতি বাতিল করা হয়েছে"
     },
     "grantNames": {
       "web_search": "ওয়েবে খুঁজুন",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "প্রতি ঘণ্টা",
     "everyHours_other": "প্রতি {{count}} ঘণ্টা",
     "times_one": ", একবার",
-    "times_other": ", {{count}} বার"
+    "times_other": ", {{count}} বার",
+    "addDeviceEvents": "ডিভাইসের ইভেন্ট যোগ করো",
+    "device": "ডিভাইস",
+    "deviceHint": "ডিভাইসের স্ক্রিপ্ট যে প্রতিটি ইভেন্ট পাঠায়, তা কাজটি চালু করে।",
+    "deviceTrigger": "{{device}}-এর ইভেন্ট",
+    "unknownDevice": "একটি ডিভাইস"
   },
   "ui": {
     "close": "বন্ধ করুন",
@@ -1354,7 +1360,23 @@
       "decline": "প্রত্যাখ্যান",
       "takePhoto": "ছবি তোলো",
       "chooseFile": "ফাইল বেছে নাও"
-    }
+    },
+    "events": "ইভেন্ট",
+    "eventsOf": "{{device}}-এর ইভেন্ট",
+    "eventsHint": "গত ৩০ দিনে এই ডিভাইসের স্ক্রিপ্ট sibillo-device emit দিয়ে যা জানিয়েছে, এবং যে কাজগুলো সে জাগিয়েছে।",
+    "noEvents": "এখনো কোনো ইভেন্ট নেই। ডিভাইসের একটি স্ক্রিপ্ট sibillo-device emit দিয়ে একটি পাঠায়।",
+    "eventEmitted": "{{date}} · {{account}} দ্বারা",
+    "eventNoTask": "এই ডিভাইসের কোনো কাজ শুনছে না",
+    "eventOutcomes": {
+      "fired": "{{task}} চালু হয়েছে",
+      "paused": "{{task}} বন্ধ থাকায় বাদ গেছে",
+      "over_limit": "{{task}} ঘণ্টায় সীমা পূর্ণ হওয়ায় বাদ গেছে"
+    },
+    "eventDeletedTask": "একটি মুছে ফেলা কাজ",
+    "showData": "তথ্য দেখাও",
+    "hideData": "তথ্য লুকাও",
+    "eventsDropped_one": "{{count}}টি ইভেন্ট বাদ দেওয়া হয়েছে",
+    "eventsDropped_other": "{{count}}টি ইভেন্ট বাদ দেওয়া হয়েছে"
   },
   "updates": {
     "title": "আপডেট",

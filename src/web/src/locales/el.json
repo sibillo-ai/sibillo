@@ -1173,7 +1173,8 @@
       "credential_missing": "σύνδεσε τον λογαριασμό σου με την υπηρεσία",
       "unauthorized": "η υπηρεσία απέρριψε τον λογαριασμό σου",
       "unreachable": "η υπηρεσία δεν είναι προσβάσιμη",
-      "terminated": "η υπηρεσία το τερμάτισε"
+      "terminated": "η υπηρεσία το τερμάτισε",
+      "device_revoked": "η συσκευή ανακλήθηκε"
     },
     "grantNames": {
       "web_search": "Αναζήτηση στο διαδίκτυο",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Κάθε ώρα",
     "everyHours_other": "Κάθε {{count}} ώρες",
     "times_one": ", μία φορά",
-    "times_other": ", {{count}} φορές"
+    "times_other": ", {{count}} φορές",
+    "addDeviceEvents": "Προσθήκη συμβάντων συσκευής",
+    "device": "Συσκευή",
+    "deviceHint": "Κάθε συμβάν που εκπέμπουν τα σενάριά της ενεργοποιεί την εργασία.",
+    "deviceTrigger": "Συμβάντα της {{device}}",
+    "unknownDevice": "μια συσκευή"
   },
   "ui": {
     "close": "Κλείσιμο",
@@ -1354,7 +1360,23 @@
       "decline": "Απόρριψη",
       "takePhoto": "Λήψη φωτογραφίας",
       "chooseFile": "Επιλογή αρχείου"
-    }
+    },
+    "events": "Συμβάντα",
+    "eventsOf": "Συμβάντα της {{device}}",
+    "eventsHint": "Όσα ανέφεραν τα σενάρια αυτής της συσκευής με sibillo-device emit τις τελευταίες 30 ημέρες, και οι εργασίες που ξύπνησε.",
+    "noEvents": "Δεν υπάρχουν συμβάντα ακόμα. Ένα σενάριο της συσκευής στέλνει ένα με sibillo-device emit.",
+    "eventEmitted": "{{date}} · από {{account}}",
+    "eventNoTask": "Καμία εργασία δεν ακούει αυτή τη συσκευή",
+    "eventOutcomes": {
+      "fired": "Ενεργοποιήθηκε το {{task}}",
+      "paused": "Παρακάμφθηκε από το {{task}}, που είναι σε παύση",
+      "over_limit": "Παρακάμφθηκε από το {{task}}, που έφτασε το ωριαίο όριό του"
+    },
+    "eventDeletedTask": "μια διαγραμμένη εργασία",
+    "showData": "Εμφάνιση δεδομένων",
+    "hideData": "Απόκρυψη δεδομένων",
+    "eventsDropped_one": "Ένα συμβάν απορρίφθηκε",
+    "eventsDropped_other": "{{count}} συμβάντα απορρίφθηκαν"
   },
   "updates": {
     "title": "Ενημερώσεις",

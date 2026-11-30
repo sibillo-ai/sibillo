@@ -1227,7 +1227,8 @@
       "credential_missing": "qabbad il-kont tiegħek mas-servizz",
       "unauthorized": "is-servizz irrifjuta l-kont tiegħek",
       "unreachable": "is-servizz ma jistax jintlaħaq",
-      "terminated": "is-servizz temmu"
+      "terminated": "is-servizz temmu",
+      "device_revoked": "l-apparat ġie revokat"
     },
     "grantNames": {
       "web_search": "Fittex il-web",
@@ -1304,7 +1305,12 @@
     "times_two": ", {{count}} darbiet",
     "times_few": ", {{count}} darbiet",
     "times_many": ", {{count}} darba",
-    "times_other": ", {{count}} darba"
+    "times_other": ", {{count}} darba",
+    "addDeviceEvents": "Żid avvenimenti tal-apparat",
+    "device": "Apparat",
+    "deviceHint": "Kull avveniment li joħroġ l-iskripts tiegħu jattiva l-kompitu.",
+    "deviceTrigger": "Avvenimenti ta' {{device}}",
+    "unknownDevice": "apparat"
   },
   "ui": {
     "close": "Agħlaq",
@@ -1435,7 +1441,26 @@
       "decline": "Iċħad",
       "takePhoto": "Ħu ritratt",
       "chooseFile": "Agħżel fajl"
-    }
+    },
+    "events": "Avvenimenti",
+    "eventsOf": "Avvenimenti ta' {{device}}",
+    "eventsHint": "Dak li l-iskripts ta' dan l-apparat irrapportaw bil-sibillo-device emit matul l-aħħar 30 ġurnata, u l-kompiti li qajmu.",
+    "noEvents": "Għadu ma hemm l-ebda avveniment. Skript fuq l-apparat jibgħat wieħed bil-sibillo-device emit.",
+    "eventEmitted": "{{date}} · minn {{account}}",
+    "eventNoTask": "Ebda kompitu ma jisma' dan l-apparat",
+    "eventOutcomes": {
+      "fired": "Attivat {{task}}",
+      "paused": "Imqabbeż minn {{task}}, li hu mwaqqaf",
+      "over_limit": "Imqabbeż minn {{task}}, li laħaq il-limitu tas-siegħa"
+    },
+    "eventDeletedTask": "kompitu mħassar",
+    "showData": "Uri d-dejta",
+    "hideData": "Aħbi d-dejta",
+    "eventsDropped_one": "{{count}} avveniment skartat",
+    "eventsDropped_two": "{{count}} avvenimenti skartati",
+    "eventsDropped_few": "{{count}} avvenimenti skartati",
+    "eventsDropped_many": "{{count}} avveniment skartat",
+    "eventsDropped_other": "{{count}} avvenimenti skartati"
   },
   "updates": {
     "title": "Aġġornamenti",

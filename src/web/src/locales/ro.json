@@ -1191,7 +1191,8 @@
       "credential_missing": "conectează-ți contul la serviciu",
       "unauthorized": "serviciul a respins contul tău",
       "unreachable": "serviciul nu poate fi contactat",
-      "terminated": "serviciul a încheiat-o"
+      "terminated": "serviciul a încheiat-o",
+      "device_revoked": "dispozitivul a fost revocat"
     },
     "grantNames": {
       "web_search": "Caută pe web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "La fiecare {{count}} de ore",
     "times_one": ", o dată",
     "times_few": ", {{count}} ori",
-    "times_other": ", {{count}} de ori"
+    "times_other": ", {{count}} de ori",
+    "addDeviceEvents": "Adaugă evenimente de la dispozitiv",
+    "device": "Dispozitiv",
+    "deviceHint": "Fiecare eveniment emis de scripturile sale declanșează sarcina.",
+    "deviceTrigger": "Evenimentele lui {{device}}",
+    "unknownDevice": "un dispozitiv"
   },
   "ui": {
     "close": "Închide",
@@ -1381,7 +1387,24 @@
       "decline": "Refuză",
       "takePhoto": "Fă o fotografie",
       "chooseFile": "Alege fișierul"
-    }
+    },
+    "events": "Evenimente",
+    "eventsOf": "Evenimentele lui {{device}}",
+    "eventsHint": "Ce au raportat scripturile acestui dispozitiv cu sibillo-device emit în ultimele 30 de zile și sarcinile pe care le-au trezit.",
+    "noEvents": "Niciun eveniment încă. Un script de pe dispozitiv trimite unul cu sibillo-device emit.",
+    "eventEmitted": "{{date}} · de {{account}}",
+    "eventNoTask": "Nicio sarcină nu ascultă acest dispozitiv",
+    "eventOutcomes": {
+      "fired": "A declanșat {{task}}",
+      "paused": "Sărit de {{task}}, care este în pauză",
+      "over_limit": "Sărit de {{task}}, care a atins limita orară"
+    },
+    "eventDeletedTask": "o sarcină ștearsă",
+    "showData": "Afișează datele",
+    "hideData": "Ascunde datele",
+    "eventsDropped_one": "{{count}} eveniment eliminat",
+    "eventsDropped_few": "{{count}} evenimente eliminate",
+    "eventsDropped_other": "{{count}} de evenimente eliminate"
   },
   "updates": {
     "title": "Actualizări",

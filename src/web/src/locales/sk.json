@@ -1209,7 +1209,8 @@
       "credential_missing": "pripoj svoj účet k službe",
       "unauthorized": "služba odmietla tvoj účet",
       "unreachable": "služba je nedostupná",
-      "terminated": "služba to ukončila"
+      "terminated": "služba to ukončila",
+      "device_revoked": "bol zrušený prístup zariadenia"
     },
     "grantNames": {
       "web_search": "Hľadať na webe",
@@ -1279,7 +1280,12 @@
     "times_one": ", raz",
     "times_few": ", {{count}}-krát",
     "times_many": ", {{count}}-krát",
-    "times_other": ", {{count}}-krát"
+    "times_other": ", {{count}}-krát",
+    "addDeviceEvents": "Pridať udalosti zariadenia",
+    "device": "Zariadenie",
+    "deviceHint": "Každá udalosť, ktorú odošlú jeho skripty, spustí úlohu.",
+    "deviceTrigger": "Udalosti zariadenia {{device}}",
+    "unknownDevice": "zariadenie"
   },
   "ui": {
     "close": "Zavrieť",
@@ -1408,7 +1414,25 @@
       "decline": "Odmietnuť",
       "takePhoto": "Odfotiť",
       "chooseFile": "Vybrať súbor"
-    }
+    },
+    "events": "Udalosti",
+    "eventsOf": "Udalosti zariadenia {{device}}",
+    "eventsHint": "Čo nahlásili skripty tohto zariadenia pomocou sibillo-device emit za posledných 30 dní a aké úlohy prebudili.",
+    "noEvents": "Zatiaľ žiadne udalosti. Skript v zariadení ju odošle príkazom sibillo-device emit.",
+    "eventEmitted": "{{date}} · od {{account}}",
+    "eventNoTask": "Žiadna úloha nereaguje na toto zariadenie",
+    "eventOutcomes": {
+      "fired": "Spustená úloha {{task}}",
+      "paused": "Preskočené úlohou {{task}}, ktorá je pozastavená",
+      "over_limit": "Preskočené úlohou {{task}}, ktorá dosiahla hodinový limit"
+    },
+    "eventDeletedTask": "zmazaná úloha",
+    "showData": "Zobraziť údaje",
+    "hideData": "Skryť údaje",
+    "eventsDropped_one": "{{count}} udalosť zahodená",
+    "eventsDropped_few": "{{count}} udalosti zahodené",
+    "eventsDropped_many": "{{count}} udalostí zahodených",
+    "eventsDropped_other": "{{count}} udalosti zahodené"
   },
   "updates": {
     "title": "Aktualizácie",

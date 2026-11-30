@@ -1209,7 +1209,8 @@
       "credential_missing": "poveži svoj račun s storitvijo",
       "unauthorized": "storitev je zavrnila tvoj račun",
       "unreachable": "storitve ni mogoče doseči",
-      "terminated": "storitev ga je končala"
+      "terminated": "storitev ga je končala",
+      "device_revoked": "dostop naprave je bil preklican"
     },
     "grantNames": {
       "web_search": "Iskanje po spletu",
@@ -1279,7 +1280,12 @@
     "times_one": ", enkrat",
     "times_two": ", {{count}}-krat",
     "times_few": ", {{count}}-krat",
-    "times_other": ", {{count}}-krat"
+    "times_other": ", {{count}}-krat",
+    "addDeviceEvents": "Dodaj dogodke naprave",
+    "device": "Naprava",
+    "deviceHint": "Vsak dogodek, ki ga oddajo njeni skripti, zažene opravilo.",
+    "deviceTrigger": "Dogodki naprave {{device}}",
+    "unknownDevice": "naprava"
   },
   "ui": {
     "close": "Zapri",
@@ -1408,7 +1414,25 @@
       "decline": "Zavrni",
       "takePhoto": "Posnemi fotografijo",
       "chooseFile": "Izberi datoteko"
-    }
+    },
+    "events": "Dogodki",
+    "eventsOf": "Dogodki naprave {{device}}",
+    "eventsHint": "Kaj so skripti te naprave v zadnjih 30 dneh sporočili z ukazom sibillo-device emit in katera opravila so zbudili.",
+    "noEvents": "Dogodkov še ni. Skript v napravi pošlje dogodek z ukazom sibillo-device emit.",
+    "eventEmitted": "{{date}} · od {{account}}",
+    "eventNoTask": "Nobeno opravilo ne posluša te naprave",
+    "eventOutcomes": {
+      "fired": "Zagnano opravilo {{task}}",
+      "paused": "Preskočilo ga je opravilo {{task}}, ki je v premoru",
+      "over_limit": "Preskočilo ga je opravilo {{task}}, ki je doseglo urno omejitev"
+    },
+    "eventDeletedTask": "izbrisano opravilo",
+    "showData": "Pokaži podatke",
+    "hideData": "Skrij podatke",
+    "eventsDropped_one": "{{count}} dogodek zavržen",
+    "eventsDropped_two": "{{count}} dogodka zavržena",
+    "eventsDropped_few": "{{count}} dogodki zavrženi",
+    "eventsDropped_other": "{{count}} dogodkov zavrženih"
   },
   "updates": {
     "title": "Posodobitve",

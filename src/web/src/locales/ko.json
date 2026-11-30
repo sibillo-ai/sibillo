@@ -1155,7 +1155,8 @@
       "credential_missing": "서비스에 계정을 연결하세요",
       "unauthorized": "서비스가 계정을 거부했어요",
       "unreachable": "서비스에 연결할 수 없어요",
-      "terminated": "서비스가 종료했어요"
+      "terminated": "서비스가 종료했어요",
+      "device_revoked": "기기 접근 권한이 취소됨"
     },
     "grantNames": {
       "web_search": "웹 검색",
@@ -1204,7 +1205,12 @@
       "last": "마지막"
     },
     "everyHours_other": "{{count}}시간마다",
-    "times_other": ", {{count}}회"
+    "times_other": ", {{count}}회",
+    "addDeviceEvents": "기기 이벤트 추가",
+    "device": "기기",
+    "deviceHint": "스크립트가 보내는 모든 이벤트가 작업을 실행합니다.",
+    "deviceTrigger": "{{device}}의 이벤트",
+    "unknownDevice": "기기"
   },
   "ui": {
     "close": "닫기",
@@ -1327,7 +1333,22 @@
       "decline": "거절",
       "takePhoto": "사진 찍기",
       "chooseFile": "파일 선택"
-    }
+    },
+    "events": "이벤트",
+    "eventsOf": "{{device}}의 이벤트",
+    "eventsHint": "이 기기의 스크립트가 지난 30일 동안 sibillo-device emit으로 보고한 이벤트와 깨운 작업입니다.",
+    "noEvents": "아직 이벤트가 없습니다. 기기의 스크립트가 sibillo-device emit으로 이벤트를 보냅니다.",
+    "eventEmitted": "{{date}} · {{account}} 보냄",
+    "eventNoTask": "이 기기를 감시하는 작업이 없습니다",
+    "eventOutcomes": {
+      "fired": "{{task}} 실행됨",
+      "paused": "일시 중지된 {{task}}에서 건너뜀",
+      "over_limit": "시간당 한도에 도달한 {{task}}에서 건너뜀"
+    },
+    "eventDeletedTask": "삭제된 작업",
+    "showData": "데이터 보기",
+    "hideData": "데이터 숨기기",
+    "eventsDropped_other": "{{count}}개 이벤트 버려짐"
   },
   "updates": {
     "title": "업데이트",

@@ -1173,7 +1173,8 @@
       "credential_missing": "ikonekta ang iyong account sa serbisyo",
       "unauthorized": "tinanggihan ng serbisyo ang iyong account",
       "unreachable": "hindi maabot ang serbisyo",
-      "terminated": "tinapos ito ng serbisyo"
+      "terminated": "tinapos ito ng serbisyo",
+      "device_revoked": "na-revoke ang device"
     },
     "grantNames": {
       "web_search": "Maghanap sa web",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Bawat oras",
     "everyHours_other": "Bawat {{count}} oras",
     "times_one": ", minsan",
-    "times_other": ", {{count}} beses"
+    "times_other": ", {{count}} beses",
+    "addDeviceEvents": "Idagdag ang mga event ng device",
+    "device": "Device",
+    "deviceHint": "Bawat event na ipinapadala ng mga script nito ay magpapatakbo ng gawain.",
+    "deviceTrigger": "Mga event ng {{device}}",
+    "unknownDevice": "isang device"
   },
   "ui": {
     "close": "Isara",
@@ -1354,7 +1360,23 @@
       "decline": "Tanggihan",
       "takePhoto": "Kumuha ng larawan",
       "chooseFile": "Pumili ng file"
-    }
+    },
+    "events": "Mga event",
+    "eventsOf": "Mga event ng {{device}}",
+    "eventsHint": "Ang iniulat ng mga script ng device na ito gamit ang sibillo-device emit sa huling 30 araw, at ang mga gawaing ginising nito.",
+    "noEvents": "Wala pang event. Magpapadala ang isang script sa device ng event gamit ang sibillo-device emit.",
+    "eventEmitted": "{{date}} · ni {{account}}",
+    "eventNoTask": "Walang gawaing nakikinig sa device na ito",
+    "eventOutcomes": {
+      "fired": "Pinatakbo ang {{task}}",
+      "paused": "Nilaktawan ng {{task}}, na naka-pause",
+      "over_limit": "Nilaktawan ng {{task}}, na naabot na ang oras-oras na limitasyon"
+    },
+    "eventDeletedTask": "isang tinanggal na gawain",
+    "showData": "Ipakita ang data",
+    "hideData": "Itago ang data",
+    "eventsDropped_one": "{{count}} event ang naalis",
+    "eventsDropped_other": "{{count}} event ang naalis"
   },
   "updates": {
     "title": "Mga update",

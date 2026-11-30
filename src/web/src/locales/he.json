@@ -1191,7 +1191,8 @@
       "credential_missing": "חברו את החשבון שלכם לשירות",
       "unauthorized": "השירות דחה את החשבון שלכם",
       "unreachable": "אי אפשר להגיע לשירות",
-      "terminated": "השירות סיים אותה"
+      "terminated": "השירות סיים אותה",
+      "device_revoked": "הגישה של המכשיר בוטלה"
     },
     "grantNames": {
       "web_search": "חיפוש באינטרנט",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "כל {{count}} שעות",
     "times_one": ", פעם אחת",
     "times_two": ", {{count}} פעמים",
-    "times_other": ", {{count}} פעמים"
+    "times_other": ", {{count}} פעמים",
+    "addDeviceEvents": "הוספת אירועי מכשיר",
+    "device": "מכשיר",
+    "deviceHint": "כל אירוע שהסקריפטים שלו שולחים מפעיל את המשימה.",
+    "deviceTrigger": "אירועים של {{device}}",
+    "unknownDevice": "מכשיר"
   },
   "ui": {
     "close": "סגור",
@@ -1381,7 +1387,24 @@
       "decline": "סירוב",
       "takePhoto": "צילום תמונה",
       "chooseFile": "בחירת קובץ"
-    }
+    },
+    "events": "אירועים",
+    "eventsOf": "אירועים של {{device}}",
+    "eventsHint": "מה שהסקריפטים של המכשיר הזה דיווחו באמצעות sibillo-device emit ב-30 הימים האחרונים, וכן המשימות שהם העירו.",
+    "noEvents": "אין אירועים עדיין. סקריפט במכשיר שולח אירוע באמצעות sibillo-device emit.",
+    "eventEmitted": "{{date}} · על ידי {{account}}",
+    "eventNoTask": "אין משימה שמאזינה למכשיר הזה",
+    "eventOutcomes": {
+      "fired": "הפעיל את {{task}}",
+      "paused": "דולג על ידי {{task}}, כי היא מושהית",
+      "over_limit": "דולג על ידי {{task}}, כי היא הגיעה למגבלה השעתית"
+    },
+    "eventDeletedTask": "משימה שנמחקה",
+    "showData": "הצג נתונים",
+    "hideData": "הסתר נתונים",
+    "eventsDropped_one": "אירוע אחד נדחה",
+    "eventsDropped_two": "{{count}} אירועים נדחו",
+    "eventsDropped_other": "{{count}} אירועים נדחו"
   },
   "updates": {
     "title": "עדכונים",

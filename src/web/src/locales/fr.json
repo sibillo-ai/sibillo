@@ -1191,7 +1191,8 @@
       "credential_missing": "connectez votre compte au service",
       "unauthorized": "le service a refusé votre compte",
       "unreachable": "le service est injoignable",
-      "terminated": "le service y a mis fin"
+      "terminated": "le service y a mis fin",
+      "device_revoked": "l'appareil a été révoqué"
     },
     "grantNames": {
       "web_search": "Rechercher sur le web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Toutes les {{count}} heures",
     "times_one": ", une fois",
     "times_many": ", {{count}} fois",
-    "times_other": ", {{count}} fois"
+    "times_other": ", {{count}} fois",
+    "addDeviceEvents": "Ajouter des événements d'appareil",
+    "device": "Appareil",
+    "deviceHint": "Chaque événement émis par ses scripts déclenche la tâche.",
+    "deviceTrigger": "Événements de {{device}}",
+    "unknownDevice": "un appareil"
   },
   "ui": {
     "close": "Fermer",
@@ -1381,7 +1387,24 @@
       "decline": "Refuser",
       "takePhoto": "Prendre une photo",
       "chooseFile": "Choisir un fichier"
-    }
+    },
+    "events": "Événements",
+    "eventsOf": "Événements de {{device}}",
+    "eventsHint": "Ce que les scripts de cet appareil ont signalé avec sibillo-device emit au cours des 30 derniers jours, et les tâches qu'il a réveillées.",
+    "noEvents": "Aucun événement pour l'instant. Un script de l'appareil en envoie un avec sibillo-device emit.",
+    "eventEmitted": "{{date}} · par {{account}}",
+    "eventNoTask": "Aucune tâche n'écoute cet appareil",
+    "eventOutcomes": {
+      "fired": "A déclenché {{task}}",
+      "paused": "Ignoré par {{task}}, qui est en pause",
+      "over_limit": "Ignoré par {{task}}, qui a atteint sa limite horaire"
+    },
+    "eventDeletedTask": "une tâche supprimée",
+    "showData": "Afficher les données",
+    "hideData": "Masquer les données",
+    "eventsDropped_one": "{{count}} événement écarté",
+    "eventsDropped_many": "{{count}} événements écartés",
+    "eventsDropped_other": "{{count}} événements écartés"
   },
   "updates": {
     "title": "Mises à jour",

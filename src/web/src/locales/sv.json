@@ -1173,7 +1173,8 @@
       "credential_missing": "anslut ditt konto till tjänsten",
       "unauthorized": "tjänsten avvisade ditt konto",
       "unreachable": "tjänsten kan inte nås",
-      "terminated": "tjänsten avslutade den"
+      "terminated": "tjänsten avslutade den",
+      "device_revoked": "enhetens åtkomst återkallades"
     },
     "grantNames": {
       "web_search": "söka på webben",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Varje timme",
     "everyHours_other": "Var {{count}}:e timme",
     "times_one": ", en gång",
-    "times_other": ", {{count}} gånger"
+    "times_other": ", {{count}} gånger",
+    "addDeviceEvents": "Lägg till enhetshändelser",
+    "device": "Enhet",
+    "deviceHint": "Varje händelse som enhetens skript skickar startar uppgiften.",
+    "deviceTrigger": "Händelser för {{device}}",
+    "unknownDevice": "en enhet"
   },
   "ui": {
     "close": "Stäng",
@@ -1354,7 +1360,23 @@
       "decline": "Neka",
       "takePhoto": "Ta foto",
       "chooseFile": "Välj fil"
-    }
+    },
+    "events": "Händelser",
+    "eventsOf": "Händelser för {{device}}",
+    "eventsHint": "Vad enhetens skript rapporterade med sibillo-device emit de senaste 30 dagarna, och vilka uppgifter de startade.",
+    "noEvents": "Inga händelser än. Ett skript på enheten skickar en med sibillo-device emit.",
+    "eventEmitted": "{{date}} · av {{account}}",
+    "eventNoTask": "Ingen uppgift lyssnar på den här enheten",
+    "eventOutcomes": {
+      "fired": "Startade {{task}}",
+      "paused": "Hoppades över av {{task}}, som är pausad",
+      "over_limit": "Hoppades över av {{task}}, som nått sin timgräns"
+    },
+    "eventDeletedTask": "en raderad uppgift",
+    "showData": "Visa data",
+    "hideData": "Dölj data",
+    "eventsDropped_one": "{{count}} händelse kasserad",
+    "eventsDropped_other": "{{count}} händelser kasserade"
   },
   "updates": {
     "title": "Uppdateringar",

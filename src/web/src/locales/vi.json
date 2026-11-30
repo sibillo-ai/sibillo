@@ -1155,7 +1155,8 @@
       "credential_missing": "kết nối tài khoản của bạn với dịch vụ",
       "unauthorized": "dịch vụ đã từ chối tài khoản của bạn",
       "unreachable": "không thể kết nối đến dịch vụ",
-      "terminated": "dịch vụ đã kết thúc nó"
+      "terminated": "dịch vụ đã kết thúc nó",
+      "device_revoked": "thiết bị đã bị thu hồi"
     },
     "grantNames": {
       "web_search": "Tìm kiếm trên web",
@@ -1204,7 +1205,12 @@
       "last": "cuối cùng"
     },
     "everyHours_other": "Mỗi {{count}} giờ",
-    "times_other": ", {{count}} lần"
+    "times_other": ", {{count}} lần",
+    "addDeviceEvents": "Thêm sự kiện thiết bị",
+    "device": "Thiết bị",
+    "deviceHint": "Mỗi sự kiện mà script của thiết bị phát ra sẽ kích hoạt tác vụ.",
+    "deviceTrigger": "Sự kiện của {{device}}",
+    "unknownDevice": "một thiết bị"
   },
   "ui": {
     "close": "Đóng",
@@ -1327,7 +1333,22 @@
       "decline": "Từ chối",
       "takePhoto": "Chụp ảnh",
       "chooseFile": "Chọn tệp"
-    }
+    },
+    "events": "Sự kiện",
+    "eventsOf": "Sự kiện của {{device}}",
+    "eventsHint": "Những gì script của thiết bị này đã báo bằng sibillo-device emit trong 30 ngày qua, và các tác vụ mà chúng đã đánh thức.",
+    "noEvents": "Chưa có sự kiện nào. Một script trên thiết bị gửi sự kiện bằng sibillo-device emit.",
+    "eventEmitted": "{{date}} · bởi {{account}}",
+    "eventNoTask": "Không có tác vụ nào lắng nghe thiết bị này",
+    "eventOutcomes": {
+      "fired": "Đã kích hoạt {{task}}",
+      "paused": "{{task}} đã bỏ qua vì đang tạm dừng",
+      "over_limit": "{{task}} đã bỏ qua vì đã đạt giới hạn theo giờ"
+    },
+    "eventDeletedTask": "một tác vụ đã xóa",
+    "showData": "Hiện dữ liệu",
+    "hideData": "Ẩn dữ liệu",
+    "eventsDropped_other": "{{count}} sự kiện bị bỏ"
   },
   "updates": {
     "title": "Cập nhật",

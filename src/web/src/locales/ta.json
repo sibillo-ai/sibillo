@@ -1173,7 +1173,8 @@
       "credential_missing": "உங்கள் கணக்கைச் சேவையுடன் இணை",
       "unauthorized": "சேவை உங்கள் கணக்கை ஏற்கவில்லை",
       "unreachable": "சேவையை அணுக முடியவில்லை",
-      "terminated": "சேவை அதை முடித்துவிட்டது"
+      "terminated": "சேவை அதை முடித்துவிட்டது",
+      "device_revoked": "சாதனத்தின் அனுமதி ரத்து செய்யப்பட்டது"
     },
     "grantNames": {
       "web_search": "இணையத்தில் தேடு",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "ஒவ்வொரு மணி நேரமும்",
     "everyHours_other": "ஒவ்வொரு {{count}} மணி நேரங்களும்",
     "times_one": ", ஒரு முறை",
-    "times_other": ", {{count}} முறை"
+    "times_other": ", {{count}} முறை",
+    "addDeviceEvents": "சாதன நிகழ்வுகளைச் சேர்",
+    "device": "சாதனம்",
+    "deviceHint": "அதன் ஸ்கிரிப்ட்கள் அனுப்பும் ஒவ்வொரு நிகழ்வும் பணியைத் தொடங்கும்.",
+    "deviceTrigger": "{{device}} நிகழ்வுகள்",
+    "unknownDevice": "ஒரு சாதனம்"
   },
   "ui": {
     "close": "மூடு",
@@ -1354,7 +1360,23 @@
       "decline": "மறு",
       "takePhoto": "புகைப்படம் எடு",
       "chooseFile": "கோப்பைத் தேர்ந்தெடு"
-    }
+    },
+    "events": "நிகழ்வுகள்",
+    "eventsOf": "{{device}} நிகழ்வுகள்",
+    "eventsHint": "கடந்த 30 நாட்களில் இந்தச் சாதனத்தின் ஸ்கிரிப்ட்கள் sibillo-device emit மூலம் அறிவித்தவையும், அவை தூண்டிய பணிகளும்.",
+    "noEvents": "இன்னும் நிகழ்வுகள் இல்லை. சாதனத்தில் உள்ள ஸ்கிரிப்ட் sibillo-device emit மூலம் ஒன்றை அனுப்பும்.",
+    "eventEmitted": "{{date}} · {{account}} மூலம்",
+    "eventNoTask": "இந்தச் சாதனத்தைக் கேட்கும் பணி எதுவும் இல்லை",
+    "eventOutcomes": {
+      "fired": "{{task}} தூண்டப்பட்டது",
+      "paused": "{{task}} மூலம் தவிர்க்கப்பட்டது; அது இடைநிறுத்தப்பட்டுள்ளது",
+      "over_limit": "{{task}} மூலம் தவிர்க்கப்பட்டது; அது மணி வரம்பை எட்டியது"
+    },
+    "eventDeletedTask": "நீக்கப்பட்ட பணி",
+    "showData": "தரவைக் காட்டு",
+    "hideData": "தரவை மறை",
+    "eventsDropped_one": "{{count}} நிகழ்வு சேமிக்கப்படவில்லை",
+    "eventsDropped_other": "{{count}} நிகழ்வுகள் சேமிக்கப்படவில்லை"
   },
   "updates": {
     "title": "புதுப்பிப்புகள்",

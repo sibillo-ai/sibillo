@@ -1245,7 +1245,8 @@
       "credential_missing": "اربط حسابك بالخدمة الخارجية",
       "unauthorized": "رفضت الخدمة الخارجية حسابك",
       "unreachable": "تعذّر الوصول إلى الخدمة الخارجية",
-      "terminated": "أنهتها الخدمة الخارجية"
+      "terminated": "أنهتها الخدمة الخارجية",
+      "device_revoked": "تم إلغاء الجهاز"
     },
     "grantNames": {
       "web_search": "البحث في الويب",
@@ -1329,7 +1330,12 @@
     "times_two": "، {{count}} مرتين",
     "times_few": "، {{count}} مرات",
     "times_many": "، {{count}} مرة",
-    "times_other": "، {{count}} مرة"
+    "times_other": "، {{count}} مرة",
+    "addDeviceEvents": "إضافة أحداث الجهاز",
+    "device": "الجهاز",
+    "deviceHint": "كل حدث تُصدره سكربتات الجهاز يُشغّل المهمة التلقائية.",
+    "deviceTrigger": "أحداث {{device}}",
+    "unknownDevice": "جهاز"
   },
   "ui": {
     "close": "إغلاق",
@@ -1462,7 +1468,27 @@
       "decline": "رفض",
       "takePhoto": "التقاط صورة",
       "chooseFile": "اختيار ملف"
-    }
+    },
+    "events": "الأحداث",
+    "eventsOf": "أحداث {{device}}",
+    "eventsHint": "ما أبلغت عنه سكربتات هذا الجهاز عبر sibillo-device emit خلال الأيام الثلاثين الماضية، والمهام التلقائية التي أيقظها.",
+    "noEvents": "لا توجد أحداث بعد. يرسل سكربت على الجهاز حدثًا عبر sibillo-device emit.",
+    "eventEmitted": "{{date}} · بواسطة {{account}}",
+    "eventNoTask": "لا توجد مهمة تلقائية تستمع إلى هذا الجهاز",
+    "eventOutcomes": {
+      "fired": "شغّلت {{task}}",
+      "paused": "تخطّتها {{task}} لأنها متوقفة مؤقتًا",
+      "over_limit": "تخطّتها {{task}} لأنها بلغت حدّها الساعي"
+    },
+    "eventDeletedTask": "مهمة تلقائية محذوفة",
+    "showData": "عرض البيانات",
+    "hideData": "إخفاء البيانات",
+    "eventsDropped_zero": "أُسقط {{count}} حدث",
+    "eventsDropped_one": "أُسقط حدث واحد",
+    "eventsDropped_two": "أُسقط {{count}} حدثان",
+    "eventsDropped_few": "أُسقط {{count}} أحداث",
+    "eventsDropped_many": "أُسقط {{count}} حدثًا",
+    "eventsDropped_other": "أُسقط {{count}} حدث"
   },
   "updates": {
     "title": "التحديثات",

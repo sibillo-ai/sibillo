@@ -1173,7 +1173,8 @@
       "credential_missing": "kapcsold össze a fiókodat a szolgáltatással",
       "unauthorized": "a szolgáltatás elutasította a fiókodat",
       "unreachable": "a szolgáltatás nem érhető el",
-      "terminated": "a szolgáltatás befejezte"
+      "terminated": "a szolgáltatás befejezte",
+      "device_revoked": "az eszköz hozzáférését visszavonták"
     },
     "grantNames": {
       "web_search": "Keresés a weben",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Óránként",
     "everyHours_other": "{{count}} óránként",
     "times_one": ", egyszer",
-    "times_other": ", {{count}} alkalommal"
+    "times_other": ", {{count}} alkalommal",
+    "addDeviceEvents": "Eszközesemények hozzáadása",
+    "device": "Eszköz",
+    "deviceHint": "Minden esemény, amelyet a szkriptjei küldenek, elindítja a feladatot.",
+    "deviceTrigger": "{{device}} eseményei",
+    "unknownDevice": "egy eszköz"
   },
   "ui": {
     "close": "Bezárás",
@@ -1354,7 +1360,23 @@
       "decline": "Elutasítás",
       "takePhoto": "Fénykép készítése",
       "chooseFile": "Fájl kiválasztása"
-    }
+    },
+    "events": "Események",
+    "eventsOf": "{{device}} eseményei",
+    "eventsHint": "Az eszköz szkriptjei az elmúlt 30 napban a sibillo-device emit paranccsal mit jelentettek, és mely feladatokat ébresztették fel.",
+    "noEvents": "Még nincsenek események. Az eszközön lévő szkript a sibillo-device emit paranccsal küld egyet.",
+    "eventEmitted": "{{date}} · küldte: {{account}}",
+    "eventNoTask": "Egyetlen feladat sem figyeli ezt az eszközt",
+    "eventOutcomes": {
+      "fired": "Elindította: {{task}}",
+      "paused": "{{task}} kihagyta, mert szünetel",
+      "over_limit": "{{task}} kihagyta, mert elérte az óránkénti korlátot"
+    },
+    "eventDeletedTask": "egy törölt feladat",
+    "showData": "Adatok megjelenítése",
+    "hideData": "Adatok elrejtése",
+    "eventsDropped_one": "{{count}} esemény elvetve",
+    "eventsDropped_other": "{{count}} esemény elvetve"
   },
   "updates": {
     "title": "Frissítések",

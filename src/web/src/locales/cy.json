@@ -1245,7 +1245,8 @@
       "credential_missing": "cysyllta dy gyfrif â'r gwasanaeth",
       "unauthorized": "gwrthododd y gwasanaeth dy gyfrif",
       "unreachable": "ni ellir cyrraedd y gwasanaeth",
-      "terminated": "daeth y gwasanaeth â hi i ben"
+      "terminated": "daeth y gwasanaeth â hi i ben",
+      "device_revoked": "dirymwyd y ddyfais"
     },
     "grantNames": {
       "web_search": "Chwilio'r we",
@@ -1329,7 +1330,12 @@
     "times_two": ", {{count}} gwaith",
     "times_few": ", {{count}} gwaith",
     "times_many": ", {{count}} gwaith",
-    "times_other": ", {{count}} gwaith"
+    "times_other": ", {{count}} gwaith",
+    "addDeviceEvents": "Ychwanega ddigwyddiadau dyfais",
+    "device": "Dyfais",
+    "deviceHint": "Mae pob digwyddiad y mae ei sgriptiau'n ei allyrru yn sbarduno'r dasg.",
+    "deviceTrigger": "Digwyddiadau {{device}}",
+    "unknownDevice": "dyfais"
   },
   "ui": {
     "close": "Cau",
@@ -1462,7 +1468,27 @@
       "decline": "Gwrthod",
       "takePhoto": "Tynnu llun",
       "chooseFile": "Dewis ffeil"
-    }
+    },
+    "events": "Digwyddiadau",
+    "eventsOf": "Digwyddiadau {{device}}",
+    "eventsHint": "Beth yr adroddodd sgriptiau'r ddyfais hon gyda sibillo-device emit yn ystod y 30 diwrnod diwethaf, a'r tasgau a ddeffrodd.",
+    "noEvents": "Dim digwyddiadau eto. Mae sgript ar y ddyfais yn anfon un gyda sibillo-device emit.",
+    "eventEmitted": "{{date}} · gan {{account}}",
+    "eventNoTask": "Nid oes tasg yn gwrando ar y ddyfais hon",
+    "eventOutcomes": {
+      "fired": "Sbardunodd {{task}}",
+      "paused": "Hepgorwyd gan {{task}}, sydd wedi'i oedi",
+      "over_limit": "Hepgorwyd gan {{task}}, a gyrhaeddodd ei therfyn fesul awr"
+    },
+    "eventDeletedTask": "tasg a ddilëwyd",
+    "showData": "Dangos data",
+    "hideData": "Cuddio data",
+    "eventsDropped_zero": "{{count}} digwyddiad wedi'u gollwng",
+    "eventsDropped_one": "Gollyngwyd un digwyddiad",
+    "eventsDropped_two": "{{count}} digwyddiad wedi'u gollwng",
+    "eventsDropped_few": "{{count}} digwyddiad wedi'u gollwng",
+    "eventsDropped_many": "{{count}} o ddigwyddiadau wedi'u gollwng",
+    "eventsDropped_other": "{{count}} digwyddiad wedi'u gollwng"
   },
   "updates": {
     "title": "Diweddariadau",

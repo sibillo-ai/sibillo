@@ -1173,7 +1173,8 @@
       "credential_missing": "اپنا اکاؤنٹ سروس سے جوڑیں",
       "unauthorized": "سروس نے آپ کا اکاؤنٹ مسترد کر دیا",
       "unreachable": "سروس تک رسائی نہیں ہو سکتی",
-      "terminated": "سروس نے اسے ختم کر دیا"
+      "terminated": "سروس نے اسے ختم کر دیا",
+      "device_revoked": "ڈیوائس منسوخ کر دی گئی"
     },
     "grantNames": {
       "web_search": "ویب پر تلاش",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "ہر گھنٹہ",
     "everyHours_other": "ہر {{count}} گھنٹے",
     "times_one": "، ایک بار",
-    "times_other": "، {{count}} بار"
+    "times_other": "، {{count}} بار",
+    "addDeviceEvents": "ڈیوائس کے ایونٹس شامل کریں",
+    "device": "ڈیوائس",
+    "deviceHint": "اس کے اسکرپٹس جو بھی ایونٹ بھیجیں، وہ ٹاسک کو چلا دیتا ہے۔",
+    "deviceTrigger": "{{device}} کے ایونٹس",
+    "unknownDevice": "ایک ڈیوائس"
   },
   "ui": {
     "close": "بند کریں",
@@ -1354,7 +1360,23 @@
       "decline": "انکار کریں",
       "takePhoto": "تصویر کھینچیں",
       "chooseFile": "فائل منتخب کریں"
-    }
+    },
+    "events": "ایونٹس",
+    "eventsOf": "{{device}} کے ایونٹس",
+    "eventsHint": "گزشتہ 30 دنوں میں اس ڈیوائس کے اسکرپٹس نے sibillo-device emit کے ذریعے جو رپورٹ کیا، اور وہ ٹاسک جو انہوں نے جگائے۔",
+    "noEvents": "ابھی تک کوئی ایونٹ نہیں۔ ڈیوائس پر کوئی اسکرپٹ sibillo-device emit کے ذریعے ایونٹ بھیجتا ہے۔",
+    "eventEmitted": "{{date}} · {{account}} کی طرف سے",
+    "eventNoTask": "اس ڈیوائس کو کوئی ٹاسک نہیں سنتا",
+    "eventOutcomes": {
+      "fired": "{{task}} چلایا گیا",
+      "paused": "{{task}} نے چھوڑ دیا، کیونکہ وہ روکا ہوا ہے",
+      "over_limit": "{{task}} نے چھوڑ دیا، کیونکہ وہ اپنی گھنٹہ وار حد تک پہنچ چکا ہے"
+    },
+    "eventDeletedTask": "حذف شدہ ٹاسک",
+    "showData": "ڈیٹا دکھائیں",
+    "hideData": "ڈیٹا چھپائیں",
+    "eventsDropped_one": "{{count}} ایونٹ ضائع ہوا",
+    "eventsDropped_other": "{{count}} ایونٹس ضائع ہوئے"
   },
   "updates": {
     "title": "اپ ڈیٹس",

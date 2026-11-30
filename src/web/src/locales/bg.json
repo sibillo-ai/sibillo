@@ -1173,7 +1173,8 @@
       "credential_missing": "свържи акаунта си с услугата",
       "unauthorized": "услугата отказа акаунта ти",
       "unreachable": "услугата не може да бъде достигната",
-      "terminated": "услугата го прекрати"
+      "terminated": "услугата го прекрати",
+      "device_revoked": "устройството е оттеглено"
     },
     "grantNames": {
       "web_search": "Търсене в интернет",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Всеки час",
     "everyHours_other": "На всеки {{count}} часа",
     "times_one": ", веднъж",
-    "times_other": ", {{count}} пъти"
+    "times_other": ", {{count}} пъти",
+    "addDeviceEvents": "Добавяне на събития от устройство",
+    "device": "Устройство",
+    "deviceHint": "Всяко събитие, което скриптовете му изпращат, стартира задачата.",
+    "deviceTrigger": "Събития на {{device}}",
+    "unknownDevice": "устройство"
   },
   "ui": {
     "close": "Затвори",
@@ -1354,7 +1360,23 @@
       "decline": "Откажи",
       "takePhoto": "Направи снимка",
       "chooseFile": "Избери файл"
-    }
+    },
+    "events": "Събития",
+    "eventsOf": "Събития на {{device}}",
+    "eventsHint": "Какво са докладвали скриптовете на това устройство с sibillo-device emit през последните 30 дни и задачите, които е събудило.",
+    "noEvents": "Все още няма събития. Скрипт на устройството изпраща такова с sibillo-device emit.",
+    "eventEmitted": "{{date}} · от {{account}}",
+    "eventNoTask": "Никоя задача не слуша това устройство",
+    "eventOutcomes": {
+      "fired": "Стартира {{task}}",
+      "paused": "Пропусната от {{task}}, която е на пауза",
+      "over_limit": "Пропусната от {{task}}, която е достигнала часовия си лимит"
+    },
+    "eventDeletedTask": "изтрита задача",
+    "showData": "Показване на данните",
+    "hideData": "Скриване на данните",
+    "eventsDropped_one": "Едно събитие е отхвърлено",
+    "eventsDropped_other": "{{count}} събития са отхвърлени"
   },
   "updates": {
     "title": "Актуализации",

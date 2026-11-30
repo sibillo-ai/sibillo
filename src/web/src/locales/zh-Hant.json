@@ -1155,7 +1155,8 @@
       "credential_missing": "請把你的帳號連線到這個服務",
       "unauthorized": "服務拒絕了你的帳號",
       "unreachable": "無法連線到這個服務",
-      "terminated": "服務結束了它"
+      "terminated": "服務結束了它",
+      "device_revoked": "裝置已被撤銷"
     },
     "grantNames": {
       "web_search": "搜尋網路",
@@ -1204,7 +1205,12 @@
       "last": "最後一個"
     },
     "everyHours_other": "每 {{count}} 小時",
-    "times_other": "，{{count}} 次"
+    "times_other": "，{{count}} 次",
+    "addDeviceEvents": "新增裝置事件",
+    "device": "裝置",
+    "deviceHint": "裝置腳本發出的每個事件都會觸發任務。",
+    "deviceTrigger": "{{device}} 的事件",
+    "unknownDevice": "一個裝置"
   },
   "ui": {
     "close": "關閉",
@@ -1327,7 +1333,22 @@
       "decline": "拒絕",
       "takePhoto": "拍照",
       "chooseFile": "選擇檔案"
-    }
+    },
+    "events": "事件",
+    "eventsOf": "{{device}} 的事件",
+    "eventsHint": "此裝置的腳本在過去 30 天內透過 sibillo-device emit 回報的事件，以及它喚醒的任務。",
+    "noEvents": "尚無事件。裝置上的腳本可透過 sibillo-device emit 傳送事件。",
+    "eventEmitted": "{{date}} · 由 {{account}}",
+    "eventNoTask": "沒有任務監聽此裝置",
+    "eventOutcomes": {
+      "fired": "已觸發 {{task}}",
+      "paused": "{{task}} 已暫停，略過此事件",
+      "over_limit": "{{task}} 已達每小時上限，略過此事件"
+    },
+    "eventDeletedTask": "一個已刪除的任務",
+    "showData": "顯示資料",
+    "hideData": "隱藏資料",
+    "eventsDropped_other": "已捨棄 {{count}} 個事件"
   },
   "updates": {
     "title": "更新",

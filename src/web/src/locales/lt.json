@@ -1209,7 +1209,8 @@
       "credential_missing": "prijunk savo paskyrą prie paslaugos",
       "unauthorized": "paslauga atmetė tavo paskyrą",
       "unreachable": "paslauga nepasiekiama",
-      "terminated": "paslauga ją nutraukė"
+      "terminated": "paslauga ją nutraukė",
+      "device_revoked": "įrenginio prieiga panaikinta"
     },
     "grantNames": {
       "web_search": "Ieškoti internete",
@@ -1279,7 +1280,12 @@
     "times_one": ", kartą",
     "times_few": ", {{count}} kartus",
     "times_many": ", {{count}} kartų",
-    "times_other": ", {{count}} karto"
+    "times_other": ", {{count}} karto",
+    "addDeviceEvents": "Pridėti įrenginio įvykius",
+    "device": "Įrenginys",
+    "deviceHint": "Kiekvienas įvykis, kurį siunčia jo skriptai, paleidžia užduotį.",
+    "deviceTrigger": "{{device}} įvykiai",
+    "unknownDevice": "įrenginys"
   },
   "ui": {
     "close": "Uždaryti",
@@ -1408,7 +1414,25 @@
       "decline": "Atmesti",
       "takePhoto": "Padaryti nuotrauką",
       "chooseFile": "Pasirinkti failą"
-    }
+    },
+    "events": "Įvykiai",
+    "eventsOf": "{{device}} įvykiai",
+    "eventsHint": "Ką šio įrenginio skriptai pranešė per sibillo-device emit per pastarąsias 30 dienų ir kokias užduotis jie pažadino.",
+    "noEvents": "Įvykių dar nėra. Įrenginio skriptas siunčia įvykį su sibillo-device emit.",
+    "eventEmitted": "{{date}} · {{account}}",
+    "eventNoTask": "Šio įrenginio neklauso jokia užduotis",
+    "eventOutcomes": {
+      "fired": "Paleido {{task}}",
+      "paused": "Praleido {{task}}, kuri yra pristabdyta",
+      "over_limit": "Praleido {{task}}, kuri pasiekė valandinį limitą"
+    },
+    "eventDeletedTask": "ištrinta užduotis",
+    "showData": "Rodyti duomenis",
+    "hideData": "Slėpti duomenis",
+    "eventsDropped_one": "{{count}} įvykis atmestas",
+    "eventsDropped_few": "{{count}} įvykiai atmesti",
+    "eventsDropped_many": "{{count}} įvykio atmesta",
+    "eventsDropped_other": "{{count}} įvykių atmesta"
   },
   "updates": {
     "title": "Atnaujinimai",

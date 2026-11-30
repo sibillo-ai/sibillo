@@ -1173,7 +1173,8 @@
       "credential_missing": "tengdu reikninginn þinn við þjónustuna",
       "unauthorized": "þjónustan hafnaði reikningnum þínum",
       "unreachable": "ekki er hægt að ná sambandi við þjónustuna",
-      "terminated": "þjónustan stöðvaði það"
+      "terminated": "þjónustan stöðvaði það",
+      "device_revoked": "aðgangur tækisins var afturkallaður"
     },
     "grantNames": {
       "web_search": "Leita á vefnum",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "á klukkustundar fresti",
     "everyHours_other": "á {{count}} klukkustunda fresti",
     "times_one": ", einu sinni",
-    "times_other": ", {{count}} sinnum"
+    "times_other": ", {{count}} sinnum",
+    "addDeviceEvents": "Bæta við atburðum tækis",
+    "device": "Tæki",
+    "deviceHint": "Sérhver atburður sem skriftur tækisins sendir ræsir verkefnið.",
+    "deviceTrigger": "Atburðir {{device}}",
+    "unknownDevice": "tæki"
   },
   "ui": {
     "close": "Loka",
@@ -1354,7 +1360,23 @@
       "decline": "Hafna",
       "takePhoto": "Taka mynd",
       "chooseFile": "Velja skrá"
-    }
+    },
+    "events": "Atburðir",
+    "eventsOf": "Atburðir {{device}}",
+    "eventsHint": "Það sem skriftur þessa tækis tilkynntu með sibillo-device emit síðustu 30 daga, og verkefnin sem það vakti.",
+    "noEvents": "Engir atburðir enn. Skrift á tækinu sendir atburð með sibillo-device emit.",
+    "eventEmitted": "{{date}} · af {{account}}",
+    "eventNoTask": "Ekkert verkefni hlustar á þetta tæki",
+    "eventOutcomes": {
+      "fired": "Ræsti {{task}}",
+      "paused": "Sleppt af {{task}}, sem er í bið",
+      "over_limit": "Sleppt af {{task}}, sem náði klukkustundarmörkum sínum"
+    },
+    "eventDeletedTask": "eytt verkefni",
+    "showData": "Sýna gögn",
+    "hideData": "Fela gögn",
+    "eventsDropped_one": "{{count}} atburður felldur niður",
+    "eventsDropped_other": "{{count}} atburðir felldir niður"
   },
   "updates": {
     "title": "Uppfærslur",

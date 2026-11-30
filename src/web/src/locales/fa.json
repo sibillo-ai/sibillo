@@ -1173,7 +1173,8 @@
       "credential_missing": "حسابت را به سرویس متصل کن",
       "unauthorized": "سرویس حسابت را نپذیرفت",
       "unreachable": "به سرویس دسترسی نیست",
-      "terminated": "سرویس آن را پایان داد"
+      "terminated": "سرویس آن را پایان داد",
+      "device_revoked": "دسترسی دستگاه لغو شد"
     },
     "grantNames": {
       "web_search": "جست‌وجو در وب",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "هر ساعت",
     "everyHours_other": "هر {{count}} ساعت",
     "times_one": "، یک بار",
-    "times_other": "، {{count}} بار"
+    "times_other": "، {{count}} بار",
+    "addDeviceEvents": "افزودن رویدادهای دستگاه",
+    "device": "دستگاه",
+    "deviceHint": "هر رویدادی که اسکریپت‌های آن ارسال می‌کنند، وظیفه را اجرا می‌کند.",
+    "deviceTrigger": "رویدادهای {{device}}",
+    "unknownDevice": "یک دستگاه"
   },
   "ui": {
     "close": "بستن",
@@ -1354,7 +1360,23 @@
       "decline": "رد کردن",
       "takePhoto": "گرفتن عکس",
       "chooseFile": "انتخاب فایل"
-    }
+    },
+    "events": "رویدادها",
+    "eventsOf": "رویدادهای {{device}}",
+    "eventsHint": "رویدادهایی که اسکریپت‌های این دستگاه با sibillo-device emit در ۳۰ روز گذشته گزارش کرده‌اند، و وظیفه‌هایی که بیدار کرده‌اند.",
+    "noEvents": "هنوز رویدادی نیست. یک اسکریپت روی دستگاه با sibillo-device emit یکی ارسال می‌کند.",
+    "eventEmitted": "{{date}} · توسط {{account}}",
+    "eventNoTask": "هیچ وظیفه‌ای به این دستگاه گوش نمی‌دهد",
+    "eventOutcomes": {
+      "fired": "{{task}} اجرا شد",
+      "paused": "{{task}} که متوقف است، این رویداد را رد کرد",
+      "over_limit": "{{task}} که به سقف ساعتی‌اش رسیده، این رویداد را رد کرد"
+    },
+    "eventDeletedTask": "یک وظیفه حذف‌شده",
+    "showData": "نمایش داده‌ها",
+    "hideData": "پنهان کردن داده‌ها",
+    "eventsDropped_one": "{{count}} رویداد حذف شد",
+    "eventsDropped_other": "{{count}} رویداد حذف شد"
   },
   "updates": {
     "title": "به‌روزرسانی‌ها",

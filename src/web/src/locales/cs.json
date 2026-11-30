@@ -1209,7 +1209,8 @@
       "credential_missing": "připoj svůj účet ke službě",
       "unauthorized": "služba odmítla tvůj účet",
       "unreachable": "služba není dostupná",
-      "terminated": "služba to ukončila"
+      "terminated": "služba to ukončila",
+      "device_revoked": "zařízení bylo odvoláno"
     },
     "grantNames": {
       "web_search": "Hledat na webu",
@@ -1279,7 +1280,12 @@
     "times_one": ", jednou",
     "times_few": ", {{count}}krát",
     "times_many": ", {{count}}krát",
-    "times_other": ", {{count}}krát"
+    "times_other": ", {{count}}krát",
+    "addDeviceEvents": "Přidat události zařízení",
+    "device": "Zařízení",
+    "deviceHint": "Každá událost, kterou jeho skripty odešlou, spustí úlohu.",
+    "deviceTrigger": "Události zařízení {{device}}",
+    "unknownDevice": "zařízení"
   },
   "ui": {
     "close": "Zavřít",
@@ -1408,7 +1414,25 @@
       "decline": "Odmítnout",
       "takePhoto": "Pořídit fotku",
       "chooseFile": "Vybrat soubor"
-    }
+    },
+    "events": "Události",
+    "eventsOf": "Události zařízení {{device}}",
+    "eventsHint": "Co skripty tohoto zařízení nahlásily pomocí sibillo-device emit za posledních 30 dní a které úlohy probudily.",
+    "noEvents": "Zatím žádné události. Skript v zařízení jednu odešle pomocí sibillo-device emit.",
+    "eventEmitted": "{{date}} · od {{account}}",
+    "eventNoTask": "Na toto zařízení nenaslouchá žádná úloha",
+    "eventOutcomes": {
+      "fired": "Spustila {{task}}",
+      "paused": "Přeskočila {{task}}, která je pozastavena",
+      "over_limit": "Přeskočila {{task}}, která dosáhla hodinového limitu"
+    },
+    "eventDeletedTask": "smazaná úloha",
+    "showData": "Zobrazit data",
+    "hideData": "Skrýt data",
+    "eventsDropped_one": "Jedna událost zahozena",
+    "eventsDropped_few": "Zahozeny {{count}} události",
+    "eventsDropped_many": "Zahozeno {{count}} událostí",
+    "eventsDropped_other": "Zahozeno {{count}} událostí"
   },
   "updates": {
     "title": "Aktualizace",

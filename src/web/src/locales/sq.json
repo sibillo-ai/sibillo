@@ -1173,7 +1173,8 @@
       "credential_missing": "lidh llogarinë tënde me shërbimin",
       "unauthorized": "shërbimi e refuzoi llogarinë tënde",
       "unreachable": "shërbimi nuk arrihet",
-      "terminated": "shërbimi e mbylli"
+      "terminated": "shërbimi e mbylli",
+      "device_revoked": "qasja e pajisjes u hoq"
     },
     "grantNames": {
       "web_search": "Kërko në web",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Çdo orë",
     "everyHours_other": "Çdo {{count}} orë",
     "times_one": ", një herë",
-    "times_other": ", {{count}} herë"
+    "times_other": ", {{count}} herë",
+    "addDeviceEvents": "Shto ngjarjet e pajisjes",
+    "device": "Pajisja",
+    "deviceHint": "Çdo ngjarje që emetojnë skriptet e saj e nis detyrën.",
+    "deviceTrigger": "Ngjarjet e pajisjes {{device}}",
+    "unknownDevice": "një pajisje"
   },
   "ui": {
     "close": "Mbyll",
@@ -1354,7 +1360,23 @@
       "decline": "Refuzo",
       "takePhoto": "Bëj foto",
       "chooseFile": "Zgjidh skedarin"
-    }
+    },
+    "events": "Ngjarjet",
+    "eventsOf": "Ngjarjet e pajisjes {{device}}",
+    "eventsHint": "Ngjarjet që skriptet e kësaj pajisjeje i raportuan me sibillo-device emit në 30 ditët e fundit, dhe detyrat që zgjuan.",
+    "noEvents": "Ende pa ngjarje. Një skript në pajisje dërgon një me sibillo-device emit.",
+    "eventEmitted": "{{date}} · nga {{account}}",
+    "eventNoTask": "Asnjë detyrë nuk dëgjon këtë pajisje",
+    "eventOutcomes": {
+      "fired": "Nisi {{task}}",
+      "paused": "Kapërcyer nga {{task}}, që është në pauzë",
+      "over_limit": "Kapërcyer nga {{task}}, që arriti kufirin e orës"
+    },
+    "eventDeletedTask": "një detyrë e fshirë",
+    "showData": "Shfaq të dhënat",
+    "hideData": "Fshih të dhënat",
+    "eventsDropped_one": "{{count}} ngjarje e humbur",
+    "eventsDropped_other": "{{count}} ngjarje të humbura"
   },
   "updates": {
     "title": "Përditësimet",

@@ -1155,7 +1155,8 @@
       "credential_missing": "เชื่อมต่อบัญชีของคุณกับบริการ",
       "unauthorized": "บริการปฏิเสธบัญชีของคุณ",
       "unreachable": "ติดต่อบริการไม่ได้",
-      "terminated": "บริการยุติการทำงานนี้"
+      "terminated": "บริการยุติการทำงานนี้",
+      "device_revoked": "อุปกรณ์ถูกเพิกถอนการเข้าถึงแล้ว"
     },
     "grantNames": {
       "web_search": "ค้นหาเว็บ",
@@ -1204,7 +1205,12 @@
       "last": "สุดท้าย"
     },
     "everyHours_other": "ทุก {{count}} ชั่วโมง",
-    "times_other": ", {{count}} ครั้ง"
+    "times_other": ", {{count}} ครั้ง",
+    "addDeviceEvents": "เพิ่มเหตุการณ์ของอุปกรณ์",
+    "device": "อุปกรณ์",
+    "deviceHint": "ทุกเหตุการณ์ที่สคริปต์ของอุปกรณ์ส่งออกมาจะเริ่มงานอัตโนมัติ",
+    "deviceTrigger": "เหตุการณ์ของ {{device}}",
+    "unknownDevice": "อุปกรณ์"
   },
   "ui": {
     "close": "ปิด",
@@ -1327,7 +1333,22 @@
       "decline": "ปฏิเสธ",
       "takePhoto": "ถ่ายรูป",
       "chooseFile": "เลือกไฟล์"
-    }
+    },
+    "events": "เหตุการณ์",
+    "eventsOf": "เหตุการณ์ของ {{device}}",
+    "eventsHint": "สิ่งที่สคริปต์ของอุปกรณ์นี้รายงานด้วย sibillo-device emit ในช่วง 30 วันที่ผ่านมา และงานอัตโนมัติที่ถูกปลุก",
+    "noEvents": "ยังไม่มีเหตุการณ์ สคริปต์บนอุปกรณ์จะส่งเหตุการณ์ด้วยคำสั่ง sibillo-device emit",
+    "eventEmitted": "{{date}} · โดย {{account}}",
+    "eventNoTask": "ไม่มีงานอัตโนมัติที่รับเหตุการณ์จากอุปกรณ์นี้",
+    "eventOutcomes": {
+      "fired": "เริ่ม {{task}} แล้ว",
+      "paused": "{{task}} ข้ามไปเพราะหยุดชั่วคราวอยู่",
+      "over_limit": "{{task}} ข้ามไปเพราะถึงขีดจำกัดต่อชั่วโมงแล้ว"
+    },
+    "eventDeletedTask": "งานอัตโนมัติที่ถูกลบ",
+    "showData": "แสดงข้อมูล",
+    "hideData": "ซ่อนข้อมูล",
+    "eventsDropped_other": "{{count}} เหตุการณ์ไม่ได้ถูกบันทึก"
   },
   "updates": {
     "title": "การอัปเดต",

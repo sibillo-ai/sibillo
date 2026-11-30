@@ -1173,7 +1173,8 @@
       "credential_missing": "forbind din konto til tjenesten",
       "unauthorized": "tjenesten afviste din konto",
       "unreachable": "tjenesten kan ikke nås",
-      "terminated": "tjenesten afsluttede det"
+      "terminated": "tjenesten afsluttede det",
+      "device_revoked": "enheden blev tilbagekaldt"
     },
     "grantNames": {
       "web_search": "Søg på nettet",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Hver time",
     "everyHours_other": "Hvert {{count}}. time",
     "times_one": ", én gang",
-    "times_other": ", {{count}} gange"
+    "times_other": ", {{count}} gange",
+    "addDeviceEvents": "Tilføj enhedshændelser",
+    "device": "Enhed",
+    "deviceHint": "Hver hændelse, enhedens scripts sender, udløser opgaven.",
+    "deviceTrigger": "Hændelser fra {{device}}",
+    "unknownDevice": "en enhed"
   },
   "ui": {
     "close": "Luk",
@@ -1354,7 +1360,23 @@
       "decline": "Afvis",
       "takePhoto": "Tag foto",
       "chooseFile": "Vælg fil"
-    }
+    },
+    "events": "Hændelser",
+    "eventsOf": "Hændelser fra {{device}}",
+    "eventsHint": "Det enhedens scripts har rapporteret med sibillo-device emit de seneste 30 dage, og de opgaver det vækkede.",
+    "noEvents": "Ingen hændelser endnu. Et script på enheden sender en med sibillo-device emit.",
+    "eventEmitted": "{{date}} · af {{account}}",
+    "eventNoTask": "Ingen opgave lytter til denne enhed",
+    "eventOutcomes": {
+      "fired": "Startede {{task}}",
+      "paused": "Sprunget over af {{task}}, som er sat på pause",
+      "over_limit": "Sprunget over af {{task}}, som har nået sin timegrænse"
+    },
+    "eventDeletedTask": "en slettet opgave",
+    "showData": "Vis data",
+    "hideData": "Skjul data",
+    "eventsDropped_one": "En hændelse blev droppet",
+    "eventsDropped_other": "{{count}} hændelser blev droppet"
   },
   "updates": {
     "title": "Opdateringer",

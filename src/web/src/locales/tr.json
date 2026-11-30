@@ -1173,7 +1173,8 @@
       "credential_missing": "hesabını servise bağla",
       "unauthorized": "servis hesabını reddetti",
       "unreachable": "servise ulaşılamıyor",
-      "terminated": "servis sonlandırdı"
+      "terminated": "servis sonlandırdı",
+      "device_revoked": "cihazın erişimi iptal edildi"
     },
     "grantNames": {
       "web_search": "Web'de ara",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Her saat",
     "everyHours_other": "Her {{count}} saatte bir",
     "times_one": ", bir kez",
-    "times_other": ", {{count}} kez"
+    "times_other": ", {{count}} kez",
+    "addDeviceEvents": "Cihaz olaylarını ekle",
+    "device": "Cihaz",
+    "deviceHint": "Scriptlerinin yaydığı her olay görevi tetikler.",
+    "deviceTrigger": "{{device}} olayları",
+    "unknownDevice": "bir cihaz"
   },
   "ui": {
     "close": "Kapat",
@@ -1354,7 +1360,23 @@
       "decline": "Reddet",
       "takePhoto": "Fotoğraf çek",
       "chooseFile": "Dosya seç"
-    }
+    },
+    "events": "Olaylar",
+    "eventsOf": "{{device}} olayları",
+    "eventsHint": "Bu cihazın scriptlerinin son 30 günde sibillo-device emit ile bildirdiği olaylar ve uyandırdığı görevler.",
+    "noEvents": "Henüz olay yok. Cihazdaki bir script, sibillo-device emit ile olay gönderir.",
+    "eventEmitted": "{{date}} · {{account}} tarafından",
+    "eventNoTask": "Bu cihazı dinleyen görev yok",
+    "eventOutcomes": {
+      "fired": "{{task}} tetiklendi",
+      "paused": "{{task}} tarafından atlandı, görev duraklatılmış",
+      "over_limit": "{{task}} tarafından atlandı, saatlik sınıra ulaştı"
+    },
+    "eventDeletedTask": "silinmiş bir görev",
+    "showData": "Verileri göster",
+    "hideData": "Verileri gizle",
+    "eventsDropped_one": "{{count}} olay atıldı",
+    "eventsDropped_other": "{{count}} olay atıldı"
   },
   "updates": {
     "title": "Güncellemeler",

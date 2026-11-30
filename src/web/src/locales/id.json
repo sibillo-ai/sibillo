@@ -1155,7 +1155,8 @@
       "credential_missing": "hubungkan akunmu ke layanan",
       "unauthorized": "layanan menolak akunmu",
       "unreachable": "layanan tidak dapat dihubungi",
-      "terminated": "layanan mengakhirinya"
+      "terminated": "layanan mengakhirinya",
+      "device_revoked": "perangkat telah dicabut"
     },
     "grantNames": {
       "web_search": "Cari di web",
@@ -1204,7 +1205,12 @@
       "last": "terakhir"
     },
     "everyHours_other": "Setiap {{count}} jam",
-    "times_other": ", {{count}} kali"
+    "times_other": ", {{count}} kali",
+    "addDeviceEvents": "Tambah peristiwa perangkat",
+    "device": "Perangkat",
+    "deviceHint": "Setiap peristiwa yang dikirim skripnya akan memicu tugas.",
+    "deviceTrigger": "Peristiwa dari {{device}}",
+    "unknownDevice": "sebuah perangkat"
   },
   "ui": {
     "close": "Tutup",
@@ -1327,7 +1333,22 @@
       "decline": "Tolak",
       "takePhoto": "Ambil foto",
       "chooseFile": "Pilih file"
-    }
+    },
+    "events": "Peristiwa",
+    "eventsOf": "Peristiwa dari {{device}}",
+    "eventsHint": "Yang dilaporkan skrip perangkat ini dengan sibillo-device emit dalam 30 hari terakhir, dan tugas yang dibangunkannya.",
+    "noEvents": "Belum ada peristiwa. Skrip di perangkat mengirim peristiwa dengan sibillo-device emit.",
+    "eventEmitted": "{{date}} · oleh {{account}}",
+    "eventNoTask": "Tidak ada tugas yang memantau perangkat ini",
+    "eventOutcomes": {
+      "fired": "Memicu {{task}}",
+      "paused": "Dilewati oleh {{task}}, yang sedang dijeda",
+      "over_limit": "Dilewati oleh {{task}}, yang telah mencapai batas per jam"
+    },
+    "eventDeletedTask": "tugas yang dihapus",
+    "showData": "Tampilkan data",
+    "hideData": "Sembunyikan data",
+    "eventsDropped_other": "{{count}} peristiwa dibuang"
   },
   "updates": {
     "title": "Pembaruan",

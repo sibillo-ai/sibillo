@@ -1209,7 +1209,8 @@
       "credential_missing": "подключите аккаунт к сервису",
       "unauthorized": "сервис отклонил ваш аккаунт",
       "unreachable": "сервис недоступен",
-      "terminated": "сервис завершил её"
+      "terminated": "сервис завершил её",
+      "device_revoked": "доступ к устройству был отозван"
     },
     "grantNames": {
       "web_search": "Искать в интернете",
@@ -1279,7 +1280,12 @@
     "times_one": ", один раз",
     "times_few": ", {{count}} раза",
     "times_many": ", {{count}} раз",
-    "times_other": ", {{count}} раза"
+    "times_other": ", {{count}} раза",
+    "addDeviceEvents": "Добавить события устройства",
+    "device": "Устройство",
+    "deviceHint": "Каждое событие, которое отправят его скрипты, запускает задачу.",
+    "deviceTrigger": "События устройства {{device}}",
+    "unknownDevice": "устройство"
   },
   "ui": {
     "close": "Закрыть",
@@ -1408,7 +1414,25 @@
       "decline": "Отклонить",
       "takePhoto": "Сделать фото",
       "chooseFile": "Выбрать файл"
-    }
+    },
+    "events": "События",
+    "eventsOf": "События устройства {{device}}",
+    "eventsHint": "Что сообщили скрипты этого устройства через sibillo-device emit за последние 30 дней и какие задачи они запустили.",
+    "noEvents": "Событий пока нет. Скрипт на устройстве отправляет событие командой sibillo-device emit.",
+    "eventEmitted": "{{date}} · от {{account}}",
+    "eventNoTask": "Ни одна задача не реагирует на это устройство",
+    "eventOutcomes": {
+      "fired": "Запущена задача {{task}}",
+      "paused": "Пропущено задачей {{task}}: она на паузе",
+      "over_limit": "Пропущено задачей {{task}}: достигнут часовой лимит"
+    },
+    "eventDeletedTask": "удалённая задача",
+    "showData": "Показать данные",
+    "hideData": "Скрыть данные",
+    "eventsDropped_one": "{{count}} событие не сохранено",
+    "eventsDropped_few": "{{count}} события не сохранено",
+    "eventsDropped_many": "{{count}} событий не сохранено",
+    "eventsDropped_other": "{{count}} события не сохранено"
   },
   "updates": {
     "title": "Обновления",

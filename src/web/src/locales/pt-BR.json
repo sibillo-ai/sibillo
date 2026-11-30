@@ -1191,7 +1191,8 @@
       "credential_missing": "conecte sua conta ao serviço",
       "unauthorized": "o serviço recusou sua conta",
       "unreachable": "não dá para acessar o serviço",
-      "terminated": "o serviço encerrou"
+      "terminated": "o serviço encerrou",
+      "device_revoked": "o dispositivo foi revogado"
     },
     "grantNames": {
       "web_search": "Pesquisar na web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "A cada {{count}} horas",
     "times_one": ", uma vez",
     "times_many": ", {{count}} vezes",
-    "times_other": ", {{count}} vezes"
+    "times_other": ", {{count}} vezes",
+    "addDeviceEvents": "Adicionar eventos de dispositivo",
+    "device": "Dispositivo",
+    "deviceHint": "Cada evento emitido pelos scripts dele dispara a tarefa.",
+    "deviceTrigger": "Eventos de {{device}}",
+    "unknownDevice": "um dispositivo"
   },
   "ui": {
     "close": "Fechar",
@@ -1381,7 +1387,24 @@
       "decline": "Recusar",
       "takePhoto": "Tirar foto",
       "chooseFile": "Escolher arquivo"
-    }
+    },
+    "events": "Eventos",
+    "eventsOf": "Eventos de {{device}}",
+    "eventsHint": "O que os scripts deste dispositivo informaram com sibillo-device emit nos últimos 30 dias, e as tarefas que ele acionou.",
+    "noEvents": "Nenhum evento ainda. Um script no dispositivo envia um com sibillo-device emit.",
+    "eventEmitted": "{{date}} · por {{account}}",
+    "eventNoTask": "Nenhuma tarefa escuta este dispositivo",
+    "eventOutcomes": {
+      "fired": "{{task}} disparada",
+      "paused": "Ignorado por {{task}}, que está pausada",
+      "over_limit": "Ignorado por {{task}}, que atingiu o limite por hora"
+    },
+    "eventDeletedTask": "uma tarefa excluída",
+    "showData": "Mostrar dados",
+    "hideData": "Ocultar dados",
+    "eventsDropped_one": "{{count}} evento descartado",
+    "eventsDropped_many": "{{count}} de eventos descartados",
+    "eventsDropped_other": "{{count}} eventos descartados"
   },
   "updates": {
     "title": "Atualizações",

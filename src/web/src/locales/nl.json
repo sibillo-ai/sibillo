@@ -1173,7 +1173,8 @@
       "credential_missing": "koppel je account aan de dienst",
       "unauthorized": "de dienst weigerde je account",
       "unreachable": "de dienst is niet bereikbaar",
-      "terminated": "de dienst heeft het beëindigd"
+      "terminated": "de dienst heeft het beëindigd",
+      "device_revoked": "het apparaat is ingetrokken"
     },
     "grantNames": {
       "web_search": "Zoeken op het web",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Elk uur",
     "everyHours_other": "Elke {{count}} uur",
     "times_one": ", één keer",
-    "times_other": ", {{count}} keer"
+    "times_other": ", {{count}} keer",
+    "addDeviceEvents": "Apparaatgebeurtenissen toevoegen",
+    "device": "Apparaat",
+    "deviceHint": "Elke gebeurtenis die de scripts versturen, start de taak.",
+    "deviceTrigger": "Gebeurtenissen van {{device}}",
+    "unknownDevice": "een apparaat"
   },
   "ui": {
     "close": "Sluiten",
@@ -1354,7 +1360,23 @@
       "decline": "Weigeren",
       "takePhoto": "Foto maken",
       "chooseFile": "Bestand kiezen"
-    }
+    },
+    "events": "Gebeurtenissen",
+    "eventsOf": "Gebeurtenissen van {{device}}",
+    "eventsHint": "Wat de scripts van dit apparaat in de afgelopen 30 dagen met sibillo-device emit hebben gemeld, en de taken die daardoor zijn gestart.",
+    "noEvents": "Nog geen gebeurtenissen. Een script op het apparaat stuurt er een met sibillo-device emit.",
+    "eventEmitted": "{{date}} · door {{account}}",
+    "eventNoTask": "Geen taak luistert naar dit apparaat",
+    "eventOutcomes": {
+      "fired": "{{task}} gestart",
+      "paused": "Overgeslagen door {{task}}, die is gepauzeerd",
+      "over_limit": "Overgeslagen door {{task}}, die het uurlimiet heeft bereikt"
+    },
+    "eventDeletedTask": "een verwijderde taak",
+    "showData": "Gegevens tonen",
+    "hideData": "Gegevens verbergen",
+    "eventsDropped_one": "{{count}} gebeurtenis verworpen",
+    "eventsDropped_other": "{{count}} gebeurtenissen verworpen"
   },
   "updates": {
     "title": "Updates",

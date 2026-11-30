@@ -1191,7 +1191,8 @@
       "credential_missing": "connecta el teu compte al servei",
       "unauthorized": "el servei ha rebutjat el teu compte",
       "unreachable": "no es pot contactar amb el servei",
-      "terminated": "el servei l'ha finalitzat"
+      "terminated": "el servei l'ha finalitzat",
+      "device_revoked": "el dispositiu s'ha revocat"
     },
     "grantNames": {
       "web_search": "Cercar a la web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Cada {{count}} hores",
     "times_one": ", una vegada",
     "times_many": ", {{count}} vegades",
-    "times_other": ", {{count}} vegades"
+    "times_other": ", {{count}} vegades",
+    "addDeviceEvents": "Afegeix esdeveniments del dispositiu",
+    "device": "Dispositiu",
+    "deviceHint": "Cada esdeveniment que emeten els seus scripts activa la tasca.",
+    "deviceTrigger": "Esdeveniments de {{device}}",
+    "unknownDevice": "un dispositiu"
   },
   "ui": {
     "close": "Tanca",
@@ -1381,7 +1387,24 @@
       "decline": "Rebutja",
       "takePhoto": "Fes una foto",
       "chooseFile": "Tria un fitxer"
-    }
+    },
+    "events": "Esdeveniments",
+    "eventsOf": "Esdeveniments de {{device}}",
+    "eventsHint": "Què han informat els scripts d'aquest dispositiu amb sibillo-device emit en els darrers 30 dies, i les tasques que ha despertat.",
+    "noEvents": "Encara no hi ha esdeveniments. Un script del dispositiu n'envia un amb sibillo-device emit.",
+    "eventEmitted": "{{date}} · per {{account}}",
+    "eventNoTask": "Cap tasca escolta aquest dispositiu",
+    "eventOutcomes": {
+      "fired": "Ha activat {{task}}",
+      "paused": "Omesa per {{task}}, que està en pausa",
+      "over_limit": "Omesa per {{task}}, que ha arribat al límit horari"
+    },
+    "eventDeletedTask": "una tasca eliminada",
+    "showData": "Mostra les dades",
+    "hideData": "Amaga les dades",
+    "eventsDropped_one": "S'ha descartat un esdeveniment",
+    "eventsDropped_many": "S'han descartat {{count}} esdeveniments",
+    "eventsDropped_other": "S'han descartat {{count}} esdeveniments"
   },
   "updates": {
     "title": "Actualitzacions",

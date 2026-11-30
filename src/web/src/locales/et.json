@@ -1173,7 +1173,8 @@
       "credential_missing": "ühenda oma konto teenusega",
       "unauthorized": "teenus keeldus sinu kontost",
       "unreachable": "teenus pole kättesaadav",
-      "terminated": "teenus lõpetas selle"
+      "terminated": "teenus lõpetas selle",
+      "device_revoked": "seade tühistati"
     },
     "grantNames": {
       "web_search": "Otsi veebist",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Iga tund",
     "everyHours_other": "Iga {{count}} tunni tagant",
     "times_one": ", üks kord",
-    "times_other": ", {{count}} korda"
+    "times_other": ", {{count}} korda",
+    "addDeviceEvents": "Lisa seadme sündmused",
+    "device": "Seade",
+    "deviceHint": "Iga seadme skriptide saadetud sündmus käivitab ülesande.",
+    "deviceTrigger": "{{device}} sündmused",
+    "unknownDevice": "seade"
   },
   "ui": {
     "close": "Sulge",
@@ -1354,7 +1360,23 @@
       "decline": "Keeldu",
       "takePhoto": "Tee foto",
       "chooseFile": "Vali fail"
-    }
+    },
+    "events": "Sündmused",
+    "eventsOf": "{{device}} sündmused",
+    "eventsHint": "Selle seadme skriptide sibillo-device emit abil viimase 30 päeva jooksul saadetud sündmused ja ülesanded, mida need käivitasid.",
+    "noEvents": "Sündmusi pole veel. Seadme skript saadab sündmuse käsuga sibillo-device emit.",
+    "eventEmitted": "{{date}} · saatis {{account}}",
+    "eventNoTask": "Ükski ülesanne ei kuula seda seadet",
+    "eventOutcomes": {
+      "fired": "Käivitas {{task}}",
+      "paused": "{{task}} jättis vahele, sest see on peatatud",
+      "over_limit": "{{task}} jättis vahele, sest see jõudis tunnipiirini"
+    },
+    "eventDeletedTask": "kustutatud ülesanne",
+    "showData": "Näita andmeid",
+    "hideData": "Peida andmed",
+    "eventsDropped_one": "{{count}} sündmus eemaldati",
+    "eventsDropped_other": "{{count}} sündmust eemaldati"
   },
   "updates": {
     "title": "Uuendused",

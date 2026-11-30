@@ -1155,7 +1155,8 @@
       "credential_missing": "サービスにアカウントを接続してください",
       "unauthorized": "サービスがアカウントを拒否しました",
       "unreachable": "サービスに接続できません",
-      "terminated": "サービスによって終了されました"
+      "terminated": "サービスによって終了されました",
+      "device_revoked": "デバイスのアクセスが取り消されました"
     },
     "grantNames": {
       "web_search": "ウェブを検索",
@@ -1204,7 +1205,12 @@
       "last": "最後"
     },
     "everyHours_other": "{{count}}時間ごと",
-    "times_other": "、{{count}}回"
+    "times_other": "、{{count}}回",
+    "addDeviceEvents": "デバイスのイベントを追加",
+    "device": "デバイス",
+    "deviceHint": "スクリプトが送信するイベントはすべてタスクを起動します。",
+    "deviceTrigger": "{{device}} のイベント",
+    "unknownDevice": "デバイス"
   },
   "ui": {
     "close": "閉じる",
@@ -1327,7 +1333,22 @@
       "decline": "断る",
       "takePhoto": "写真を撮る",
       "chooseFile": "ファイルを選ぶ"
-    }
+    },
+    "events": "イベント",
+    "eventsOf": "{{device}} のイベント",
+    "eventsHint": "このデバイスのスクリプトが過去30日間に sibillo-device emit で報告したイベントと、起動したタスクです。",
+    "noEvents": "イベントはまだありません。デバイス上のスクリプトが sibillo-device emit でイベントを送信します。",
+    "eventEmitted": "{{date}} · {{account}} による",
+    "eventNoTask": "このデバイスを監視しているタスクはありません",
+    "eventOutcomes": {
+      "fired": "{{task}} を起動",
+      "paused": "一時停止中の {{task}} によりスキップ",
+      "over_limit": "1時間あたりの上限に達した {{task}} によりスキップ"
+    },
+    "eventDeletedTask": "削除されたタスク",
+    "showData": "データを表示",
+    "hideData": "データを非表示",
+    "eventsDropped_other": "{{count}} 件のイベントを破棄"
   },
   "updates": {
     "title": "アップデート",

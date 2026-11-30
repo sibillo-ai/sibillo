@@ -1191,7 +1191,8 @@
       "credential_missing": "повежи свој налог са услугом",
       "unauthorized": "услуга је одбила твој налог",
       "unreachable": "услуга није доступна",
-      "terminated": "услуга је прекинула извршавање"
+      "terminated": "услуга је прекинула извршавање",
+      "device_revoked": "приступ уређају је укинут"
     },
     "grantNames": {
       "web_search": "Претрага веба",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Сваких {{count}} сати",
     "times_one": ", једном",
     "times_few": ", {{count}} пута",
-    "times_other": ", {{count}} пута"
+    "times_other": ", {{count}} пута",
+    "addDeviceEvents": "Додај догађаје уређаја",
+    "device": "Уређај",
+    "deviceHint": "Сваки догађај који његове скрипте пошаљу покреће задатак.",
+    "deviceTrigger": "Догађаји уређаја {{device}}",
+    "unknownDevice": "уређај"
   },
   "ui": {
     "close": "Затвори",
@@ -1381,7 +1387,24 @@
       "decline": "Одбиј",
       "takePhoto": "Сними фотографију",
       "chooseFile": "Изабери фајл"
-    }
+    },
+    "events": "Догађаји",
+    "eventsOf": "Догађаји уређаја {{device}}",
+    "eventsHint": "Шта су скрипте овог уређаја пријавиле помоћу sibillo-device emit у последњих 30 дана и које задатке су покренуле.",
+    "noEvents": "Још нема догађаја. Скрипта на уређају шаље догађај помоћу sibillo-device emit.",
+    "eventEmitted": "{{date}} · од {{account}}",
+    "eventNoTask": "Ниједан задатак не слуша овај уређај",
+    "eventOutcomes": {
+      "fired": "Покренут задатак {{task}}",
+      "paused": "Прескочено од задатка {{task}}, који је паузиран",
+      "over_limit": "Прескочено од задатка {{task}}, који је достигао сатно ограничење"
+    },
+    "eventDeletedTask": "обрисан задатак",
+    "showData": "Прикажи податке",
+    "hideData": "Сакриј податке",
+    "eventsDropped_one": "{{count}} догађај одбачен",
+    "eventsDropped_few": "{{count}} догађаја одбачена",
+    "eventsDropped_other": "{{count}} догађаја одбачених"
   },
   "updates": {
     "title": "Ажурирања",

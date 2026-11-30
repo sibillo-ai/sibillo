@@ -1173,7 +1173,8 @@
       "credential_missing": "lotu zure kontua zerbitzuarekin",
       "unauthorized": "zerbitzuak zure kontua baztertu du",
       "unreachable": "ezin da zerbitzura iritsi",
-      "terminated": "zerbitzuak amaiera eman dio"
+      "terminated": "zerbitzuak amaiera eman dio",
+      "device_revoked": "gailua baliogabetu da"
     },
     "grantNames": {
       "web_search": "Bilatu webean",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Orduro",
     "everyHours_other": "{{count}} orduro",
     "times_one": ", behin",
-    "times_other": ", {{count}} aldiz"
+    "times_other": ", {{count}} aldiz",
+    "addDeviceEvents": "Gehitu gailuaren gertaerak",
+    "device": "Gailua",
+    "deviceHint": "Bere script-ek igortzen duten gertaera bakoitzak zeregina abiarazten du.",
+    "deviceTrigger": "{{device}}ren gertaerak",
+    "unknownDevice": "gailu bat"
   },
   "ui": {
     "close": "Itxi",
@@ -1354,7 +1360,23 @@
       "decline": "Ukatu",
       "takePhoto": "Atera argazkia",
       "chooseFile": "Aukeratu fitxategia"
-    }
+    },
+    "events": "Gertaerak",
+    "eventsOf": "{{device}}ren gertaerak",
+    "eventsHint": "Gailu honen script-ek sibillo-device emit bidez azken 30 egunetan jakinarazi dituztenak, eta piztu dituzten zereginak.",
+    "noEvents": "Oraindik ez dago gertaerarik. Gailuko script batek sibillo-device emit bidez bidaltzen du bat.",
+    "eventEmitted": "{{date}} · {{account}} bidez",
+    "eventNoTask": "Ez dago zeregin hau gailu honi entzuten",
+    "eventOutcomes": {
+      "fired": "{{task}} abiarazi da",
+      "paused": "{{task}}k saltatu du, geldituta dagoelako",
+      "over_limit": "{{task}}k saltatu du, orduko muga bete duelako"
+    },
+    "eventDeletedTask": "ezabatutako zeregina",
+    "showData": "Erakutsi datuak",
+    "hideData": "Ezkutatu datuak",
+    "eventsDropped_one": "{{count}} gertaera baztertu da",
+    "eventsDropped_other": "{{count}} gertaera baztertu dira"
   },
   "updates": {
     "title": "Eguneraketak",

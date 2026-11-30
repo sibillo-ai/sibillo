@@ -1173,7 +1173,8 @@
       "credential_missing": "yhdistä tilisi palveluun",
       "unauthorized": "palvelu hylkäsi tilisi",
       "unreachable": "palveluun ei saada yhteyttä",
-      "terminated": "palvelu lopetti sen"
+      "terminated": "palvelu lopetti sen",
+      "device_revoked": "laitteen käyttöoikeus peruttiin"
     },
     "grantNames": {
       "web_search": "Hae verkosta",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Joka tunti",
     "everyHours_other": "{{count}} tunnin välein",
     "times_one": ", kerran",
-    "times_other": ", {{count}} kertaa"
+    "times_other": ", {{count}} kertaa",
+    "addDeviceEvents": "Lisää laitteen tapahtumat",
+    "device": "Laite",
+    "deviceHint": "Jokainen laitteen skriptien lähettämä tapahtuma käynnistää tehtävän.",
+    "deviceTrigger": "{{device}}n tapahtumat",
+    "unknownDevice": "laite"
   },
   "ui": {
     "close": "Sulje",
@@ -1354,7 +1360,23 @@
       "decline": "Hylkää",
       "takePhoto": "Ota kuva",
       "chooseFile": "Valitse tiedosto"
-    }
+    },
+    "events": "Tapahtumat",
+    "eventsOf": "{{device}}n tapahtumat",
+    "eventsHint": "Tämän laitteen skriptien sibillo-device emit -komennolla viimeisen 30 päivän aikana ilmoittamat tapahtumat ja tehtävät, jotka ne herättivät.",
+    "noEvents": "Ei vielä tapahtumia. Laitteen skripti lähettää tapahtuman komennolla sibillo-device emit.",
+    "eventEmitted": "{{date}} · lähetti {{account}}",
+    "eventNoTask": "Mikään tehtävä ei kuuntele tätä laitetta",
+    "eventOutcomes": {
+      "fired": "Käynnisti {{task}}",
+      "paused": "{{task}} ohitti, koska se on keskeytetty",
+      "over_limit": "{{task}} ohitti, koska se saavutti tuntirajansa"
+    },
+    "eventDeletedTask": "poistettu tehtävä",
+    "showData": "Näytä tiedot",
+    "hideData": "Piilota tiedot",
+    "eventsDropped_one": "{{count}} tapahtuma hylätty",
+    "eventsDropped_other": "{{count}} tapahtumaa hylätty"
   },
   "updates": {
     "title": "Päivitykset",

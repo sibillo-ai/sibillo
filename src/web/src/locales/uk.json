@@ -1209,7 +1209,8 @@
       "credential_missing": "підключіть свій акаунт до сервісу",
       "unauthorized": "сервіс відхилив ваш акаунт",
       "unreachable": "сервіс недоступний",
-      "terminated": "сервіс завершив його"
+      "terminated": "сервіс завершив його",
+      "device_revoked": "пристрій відкликано"
     },
     "grantNames": {
       "web_search": "Пошук в інтернеті",
@@ -1279,7 +1280,12 @@
     "times_one": ", один раз",
     "times_few": ", {{count}} рази",
     "times_many": ", {{count}} разів",
-    "times_other": ", {{count}} раза"
+    "times_other": ", {{count}} раза",
+    "addDeviceEvents": "Додати події пристрою",
+    "device": "Пристрій",
+    "deviceHint": "Кожна подія, яку надсилають скрипти пристрою, запускає завдання.",
+    "deviceTrigger": "Події пристрою {{device}}",
+    "unknownDevice": "пристрій"
   },
   "ui": {
     "close": "Закрити",
@@ -1408,7 +1414,25 @@
       "decline": "Відмовити",
       "takePhoto": "Зробити фото",
       "chooseFile": "Вибрати файл"
-    }
+    },
+    "events": "Події",
+    "eventsOf": "Події пристрою {{device}}",
+    "eventsHint": "Що скрипти цього пристрою повідомили через sibillo-device emit за останні 30 днів, і які завдання вони запустили.",
+    "noEvents": "Подій ще немає. Скрипт на пристрої надсилає подію командою sibillo-device emit.",
+    "eventEmitted": "{{date}} · від {{account}}",
+    "eventNoTask": "Жодне завдання не слухає цей пристрій",
+    "eventOutcomes": {
+      "fired": "Запущено {{task}}",
+      "paused": "Пропущено завданням {{task}}, яке призупинено",
+      "over_limit": "Пропущено завданням {{task}}, яке досягло годинного ліміту"
+    },
+    "eventDeletedTask": "видалене завдання",
+    "showData": "Показати дані",
+    "hideData": "Приховати дані",
+    "eventsDropped_one": "{{count}} подію відкинуто",
+    "eventsDropped_few": "{{count}} події відкинуто",
+    "eventsDropped_many": "{{count}} подій відкинуто",
+    "eventsDropped_other": "{{count}} події відкинуто"
   },
   "updates": {
     "title": "Оновлення",

@@ -1173,7 +1173,8 @@
       "credential_missing": "koble kontoen din til tjenesten",
       "unauthorized": "tjenesten avviste kontoen din",
       "unreachable": "tjenesten kan ikke nås",
-      "terminated": "tjenesten avsluttet den"
+      "terminated": "tjenesten avsluttet den",
+      "device_revoked": "enheten ble tilbakekalt"
     },
     "grantNames": {
       "web_search": "Søke på nettet",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Hver time",
     "everyHours_other": "Hvert {{count}}. time",
     "times_one": ", én gang",
-    "times_other": ", {{count}} ganger"
+    "times_other": ", {{count}} ganger",
+    "addDeviceEvents": "Legg til enhetshendelser",
+    "device": "Enhet",
+    "deviceHint": "Hver hendelse skriptene sender fra enheten, starter oppgaven.",
+    "deviceTrigger": "Hendelser fra {{device}}",
+    "unknownDevice": "en enhet"
   },
   "ui": {
     "close": "Lukk",
@@ -1354,7 +1360,23 @@
       "decline": "Avslå",
       "takePhoto": "Ta bilde",
       "chooseFile": "Velg fil"
-    }
+    },
+    "events": "Hendelser",
+    "eventsOf": "Hendelser fra {{device}}",
+    "eventsHint": "Det skriptene på denne enheten har meldt med sibillo-device emit de siste 30 dagene, og oppgavene de vekket.",
+    "noEvents": "Ingen hendelser ennå. Et skript på enheten sender en med sibillo-device emit.",
+    "eventEmitted": "{{date}} · av {{account}}",
+    "eventNoTask": "Ingen oppgave lytter til denne enheten",
+    "eventOutcomes": {
+      "fired": "Startet {{task}}",
+      "paused": "Hoppet over av {{task}}, som er pauset",
+      "over_limit": "Hoppet over av {{task}}, som nådde timegrensen"
+    },
+    "eventDeletedTask": "en slettet oppgave",
+    "showData": "Vis data",
+    "hideData": "Skjul data",
+    "eventsDropped_one": "{{count}} hendelse forkastet",
+    "eventsDropped_other": "{{count}} hendelser forkastet"
   },
   "updates": {
     "title": "Oppdateringer",

@@ -1155,7 +1155,8 @@
       "credential_missing": "请把你的账号连接到该服务",
       "unauthorized": "服务拒绝了你的账号",
       "unreachable": "无法连接到该服务",
-      "terminated": "服务终止了它"
+      "terminated": "服务终止了它",
+      "device_revoked": "设备已被撤销"
     },
     "grantNames": {
       "web_search": "搜索网页",
@@ -1204,7 +1205,12 @@
       "last": "最后一个"
     },
     "everyHours_other": "每 {{count}} 小时",
-    "times_other": "，{{count}} 次"
+    "times_other": "，{{count}} 次",
+    "addDeviceEvents": "添加设备事件",
+    "device": "设备",
+    "deviceHint": "设备脚本发出的每个事件都会触发任务。",
+    "deviceTrigger": "{{device}} 的事件",
+    "unknownDevice": "一台设备"
   },
   "ui": {
     "close": "关闭",
@@ -1327,7 +1333,22 @@
       "decline": "拒绝",
       "takePhoto": "拍照",
       "chooseFile": "选择文件"
-    }
+    },
+    "events": "事件",
+    "eventsOf": "{{device}} 的事件",
+    "eventsHint": "此设备的脚本在过去 30 天内通过 sibillo-device emit 上报的事件，以及它唤醒的任务。",
+    "noEvents": "暂无事件。设备上的脚本可以通过 sibillo-device emit 发送事件。",
+    "eventEmitted": "{{date}} · 由 {{account}}",
+    "eventNoTask": "没有任务监听此设备",
+    "eventOutcomes": {
+      "fired": "已触发 {{task}}",
+      "paused": "{{task}} 已暂停，跳过此事件",
+      "over_limit": "{{task}} 已达到每小时上限，跳过此事件"
+    },
+    "eventDeletedTask": "一个已删除的任务",
+    "showData": "显示数据",
+    "hideData": "隐藏数据",
+    "eventsDropped_other": "已丢弃 {{count}} 个事件"
   },
   "updates": {
     "title": "更新",

@@ -1173,7 +1173,8 @@
       "credential_missing": "unganisha akaunti yako na huduma",
       "unauthorized": "huduma ilikataa akaunti yako",
       "unreachable": "huduma haipatikani",
-      "terminated": "huduma iliimaliza"
+      "terminated": "huduma iliimaliza",
+      "device_revoked": "ruhusa ya kifaa imebatilishwa"
     },
     "grantNames": {
       "web_search": "Tafuta kwenye wavuti",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Kila saa",
     "everyHours_other": "Kila saa {{count}}",
     "times_one": ", mara moja",
-    "times_other": ", mara {{count}}"
+    "times_other": ", mara {{count}}",
+    "addDeviceEvents": "Ongeza matukio ya kifaa",
+    "device": "Kifaa",
+    "deviceHint": "Kila tukio ambalo hati zake zinatoa huanzisha kazi.",
+    "deviceTrigger": "Matukio ya {{device}}",
+    "unknownDevice": "kifaa"
   },
   "ui": {
     "close": "Funga",
@@ -1354,7 +1360,23 @@
       "decline": "Kataa",
       "takePhoto": "Piga picha",
       "chooseFile": "Chagua faili"
-    }
+    },
+    "events": "Matukio",
+    "eventsOf": "Matukio ya {{device}}",
+    "eventsHint": "Yaliyoripotiwa na hati za kifaa hiki kwa sibillo-device emit katika siku 30 zilizopita, na kazi zilizoamshwa.",
+    "noEvents": "Hakuna matukio bado. Hati kwenye kifaa hutuma moja kwa sibillo-device emit.",
+    "eventEmitted": "{{date}} · na {{account}}",
+    "eventNoTask": "Hakuna kazi inayosikiliza kifaa hiki",
+    "eventOutcomes": {
+      "fired": "Imeanzisha {{task}}",
+      "paused": "Imeruka na {{task}}, ambayo imesimamishwa",
+      "over_limit": "Imeruka na {{task}}, ambayo imefikia kikomo cha saa"
+    },
+    "eventDeletedTask": "kazi iliyofutwa",
+    "showData": "Onyesha data",
+    "hideData": "Ficha data",
+    "eventsDropped_one": "tukio {{count}} limeachwa",
+    "eventsDropped_other": "matukio {{count}} yameachwa"
   },
   "updates": {
     "title": "Masasisho",

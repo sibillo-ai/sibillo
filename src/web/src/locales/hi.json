@@ -1173,7 +1173,8 @@
       "credential_missing": "अपना खाता सेवा से जोड़ें",
       "unauthorized": "सेवा ने आपका खाता अस्वीकार किया",
       "unreachable": "सेवा तक पहुँचा नहीं जा सकता",
-      "terminated": "सेवा ने इसे समाप्त कर दिया"
+      "terminated": "सेवा ने इसे समाप्त कर दिया",
+      "device_revoked": "डिवाइस की अनुमति रद्द कर दी गई थी"
     },
     "grantNames": {
       "web_search": "वेब में खोजें",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "हर घंटे",
     "everyHours_other": "हर {{count}} घंटे",
     "times_one": ", एक बार",
-    "times_other": ", {{count}} बार"
+    "times_other": ", {{count}} बार",
+    "addDeviceEvents": "डिवाइस इवेंट जोड़ें",
+    "device": "डिवाइस",
+    "deviceHint": "इसकी स्क्रिप्ट्स द्वारा भेजा गया हर इवेंट कार्य को शुरू करता है।",
+    "deviceTrigger": "{{device}} के इवेंट",
+    "unknownDevice": "एक डिवाइस"
   },
   "ui": {
     "close": "बंद करें",
@@ -1354,7 +1360,23 @@
       "decline": "मना करें",
       "takePhoto": "फ़ोटो लें",
       "chooseFile": "फ़ाइल चुनें"
-    }
+    },
+    "events": "इवेंट",
+    "eventsOf": "{{device}} के इवेंट",
+    "eventsHint": "पिछले 30 दिनों में इस डिवाइस की स्क्रिप्ट्स ने sibillo-device emit के साथ जो रिपोर्ट किया, और जिन कार्यों को इसने जगाया।",
+    "noEvents": "अभी कोई इवेंट नहीं है। डिवाइस की एक स्क्रिप्ट sibillo-device emit से इवेंट भेजती है।",
+    "eventEmitted": "{{date}} · {{account}} द्वारा",
+    "eventNoTask": "इस डिवाइस को कोई कार्य नहीं सुनता",
+    "eventOutcomes": {
+      "fired": "{{task}} शुरू किया",
+      "paused": "{{task}} ने छोड़ा, क्योंकि वह रुका हुआ है",
+      "over_limit": "{{task}} ने छोड़ा, क्योंकि वह प्रति घंटा की सीमा पर पहुँच चुका है"
+    },
+    "eventDeletedTask": "एक हटाया गया कार्य",
+    "showData": "डेटा दिखाएँ",
+    "hideData": "डेटा छिपाएँ",
+    "eventsDropped_one": "{{count}} इवेंट छोड़ा गया",
+    "eventsDropped_other": "{{count}} इवेंट छोड़े गए"
   },
   "updates": {
     "title": "अपडेट",

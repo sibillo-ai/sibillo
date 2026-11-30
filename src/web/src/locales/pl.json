@@ -1209,7 +1209,8 @@
       "credential_missing": "połącz swoje konto z usługą",
       "unauthorized": "usługa odrzuciła Twoje konto",
       "unreachable": "nie można połączyć się z usługą",
-      "terminated": "usługa to zakończyła"
+      "terminated": "usługa to zakończyła",
+      "device_revoked": "urządzenie zostało odwołane"
     },
     "grantNames": {
       "web_search": "Szukanie w internecie",
@@ -1279,7 +1280,12 @@
     "times_one": ", raz",
     "times_few": ", {{count}} razy",
     "times_many": ", {{count}} razy",
-    "times_other": ", {{count}} razy"
+    "times_other": ", {{count}} razy",
+    "addDeviceEvents": "Dodaj zdarzenia urządzenia",
+    "device": "Urządzenie",
+    "deviceHint": "Każde zdarzenie wysłane przez jego skrypty uruchamia zadanie.",
+    "deviceTrigger": "Zdarzenia: {{device}}",
+    "unknownDevice": "urządzenie"
   },
   "ui": {
     "close": "Zamknij",
@@ -1408,7 +1414,25 @@
       "decline": "Odmów",
       "takePhoto": "Zrób zdjęcie",
       "chooseFile": "Wybierz plik"
-    }
+    },
+    "events": "Zdarzenia",
+    "eventsOf": "Zdarzenia: {{device}}",
+    "eventsHint": "Zdarzenia zgłoszone przez skrypty tego urządzenia przez sibillo-device emit w ciągu ostatnich 30 dni oraz zadania, które uruchomiły.",
+    "noEvents": "Brak zdarzeń. Skrypt na urządzeniu wysyła zdarzenie przez sibillo-device emit.",
+    "eventEmitted": "{{date}} · przez {{account}}",
+    "eventNoTask": "Żadne zadanie nie nasłuchuje tego urządzenia",
+    "eventOutcomes": {
+      "fired": "Uruchomiono {{task}}",
+      "paused": "Pominięte przez {{task}}, które jest wstrzymane",
+      "over_limit": "Pominięte przez {{task}}, które osiągnęło godzinowy limit"
+    },
+    "eventDeletedTask": "usunięte zadanie",
+    "showData": "Pokaż dane",
+    "hideData": "Ukryj dane",
+    "eventsDropped_one": "{{count}} zdarzenie odrzucone",
+    "eventsDropped_few": "{{count}} zdarzenia odrzucone",
+    "eventsDropped_many": "{{count}} zdarzeń odrzuconych",
+    "eventsDropped_other": "{{count}} zdarzenia odrzucone"
   },
   "updates": {
     "title": "Aktualizacje",

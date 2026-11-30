@@ -1191,7 +1191,8 @@
       "credential_missing": "savieno savu kontu ar pakalpojumu",
       "unauthorized": "pakalpojums noraidīja tavu kontu",
       "unreachable": "pakalpojums nav sasniedzams",
-      "terminated": "pakalpojums to pārtrauca"
+      "terminated": "pakalpojums to pārtrauca",
+      "device_revoked": "ierīce tika atsaukta"
     },
     "grantNames": {
       "web_search": "Meklēt tīmeklī",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Ik pēc {{count}} stundām",
     "times_zero": ", {{count}} reizes",
     "times_one": ", vienreiz",
-    "times_other": ", {{count}} reizes"
+    "times_other": ", {{count}} reizes",
+    "addDeviceEvents": "Pievienot ierīces notikumus",
+    "device": "Ierīce",
+    "deviceHint": "Katrs notikums, ko izsūta tās skripti, palaiž uzdevumu.",
+    "deviceTrigger": "{{device}} notikumi",
+    "unknownDevice": "ierīce"
   },
   "ui": {
     "close": "Aizvērt",
@@ -1381,7 +1387,24 @@
       "decline": "Noraidīt",
       "takePhoto": "Uzņemt fotoattēlu",
       "chooseFile": "Izvēlēties failu"
-    }
+    },
+    "events": "Notikumi",
+    "eventsOf": "{{device}} notikumi",
+    "eventsHint": "Ko šīs ierīces skripti pēdējo 30 dienu laikā ziņoja ar sibillo-device emit un kurus uzdevumus tie aktivizēja.",
+    "noEvents": "Notikumu vēl nav. Skripts ierīcē nosūta vienu ar sibillo-device emit.",
+    "eventEmitted": "{{date}} · nosūtīja {{account}}",
+    "eventNoTask": "Šo ierīci neklausa neviens uzdevums",
+    "eventOutcomes": {
+      "fired": "Aktivizēja {{task}}",
+      "paused": "{{task}} izlaida, jo tas ir pauzēts",
+      "over_limit": "{{task}} izlaida, jo tas sasniedza stundas limitu"
+    },
+    "eventDeletedTask": "dzēsts uzdevums",
+    "showData": "Rādīt datus",
+    "hideData": "Slēpt datus",
+    "eventsDropped_zero": "{{count}} notikumu izmesti",
+    "eventsDropped_one": "{{count}} izmests notikums",
+    "eventsDropped_other": "{{count}} izmesti notikumi"
   },
   "updates": {
     "title": "Atjauninājumi",

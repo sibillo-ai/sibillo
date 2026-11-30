@@ -1191,7 +1191,8 @@
       "credential_missing": "poveži svoj račun s uslugom",
       "unauthorized": "usluga je odbila tvoj račun",
       "unreachable": "usluga nije dostupna",
-      "terminated": "usluga ga je prekinula"
+      "terminated": "usluga ga je prekinula",
+      "device_revoked": "uređaj je opozvan"
     },
     "grantNames": {
       "web_search": "Pretraživanje weba",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Svakih {{count}} sati",
     "times_one": ", jednom",
     "times_few": ", {{count}} puta",
-    "times_other": ", {{count}} puta"
+    "times_other": ", {{count}} puta",
+    "addDeviceEvents": "Dodaj događaje uređaja",
+    "device": "Uređaj",
+    "deviceHint": "Svaki događaj koji njegove skripte šalju pokreće zadatak.",
+    "deviceTrigger": "Događaji uređaja {{device}}",
+    "unknownDevice": "uređaj"
   },
   "ui": {
     "close": "Zatvori",
@@ -1381,7 +1387,24 @@
       "decline": "Odbij",
       "takePhoto": "Snimi fotografiju",
       "chooseFile": "Odaberi datoteku"
-    }
+    },
+    "events": "Događaji",
+    "eventsOf": "Događaji uređaja {{device}}",
+    "eventsHint": "Što su skripte ovog uređaja prijavile pomoću sibillo-device emit u posljednjih 30 dana i zadaci koje su probudile.",
+    "noEvents": "Još nema događaja. Skripta na uređaju šalje događaj pomoću sibillo-device emit.",
+    "eventEmitted": "{{date}} · od {{account}}",
+    "eventNoTask": "Nijedan zadatak ne sluša ovaj uređaj",
+    "eventOutcomes": {
+      "fired": "Pokrenuo zadatak {{task}}",
+      "paused": "Preskočen zbog zadatka {{task}}, koji je pauziran",
+      "over_limit": "Preskočen zbog zadatka {{task}}, koji je dosegao satno ograničenje"
+    },
+    "eventDeletedTask": "obrisan zadatak",
+    "showData": "Prikaži podatke",
+    "hideData": "Sakrij podatke",
+    "eventsDropped_one": "{{count}} događaj odbačen",
+    "eventsDropped_few": "{{count}} događaja odbačena",
+    "eventsDropped_other": "{{count}} događaja odbačeno"
   },
   "updates": {
     "title": "Ažuriranja",
