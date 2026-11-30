@@ -26,6 +26,15 @@ with migration notes.
 
 ### Added
 
+- Signing in through the household's identity provider: the instance
+  administrator sets an OpenID Connect provider, such as Authelia or
+  Keycloak, with `SIBILLO_OIDC_ISSUER`, `SIBILLO_OIDC_CLIENT_ID`,
+  `SIBILLO_OIDC_CLIENT_SECRET` and `SIBILLO_OIDC_NAME`; each person links
+  their account to their identity there in **Settings**, then **Security**,
+  and then signs in with it, without the password (AUTH-003, AUTH-015,
+  UX-050, ADR-0152). No account is created at a sign-in, and a new initial
+  password removes the link. Migration notes: the database must be
+  recreated (migration 0001 changed).
 - Device events: scripts on a device run `sibillo-device emit` with a
   description and optional data; the device queues them while offline,
   the instance records them, fires the tasks with a trigger on that

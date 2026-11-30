@@ -342,6 +342,38 @@ instance administrator's own are removed on the server:
 docker compose run --rm setup sibillo_server remove-passkeys YOUR-USERNAME
 ```
 
+**Your household's identity provider**
+
+A household that runs an identity provider, such as Authelia, Authentik,
+Kanidm or Keycloak, can let each person sign in through it, with the
+factors it asks for (AUTH-003, AUTH-015, ADR-0152). Register Sibillo there
+as an OpenID Connect client with the authorization code flow, the redirect
+address `SIBILLO_PUBLIC_ORIGIN` followed by `/identity-sign-in`, and the
+scopes `openid profile email`; then give its details to the API in
+`deploy/.env` and run `docker compose up --detach --wait` again:
+
+```bash
+SIBILLO_OIDC_ISSUER=https://auth.example.org
+SIBILLO_OIDC_CLIENT_ID=sibillo
+SIBILLO_OIDC_CLIENT_SECRET=the-client-secret
+SIBILLO_OIDC_NAME=Authelia
+```
+
+The issuer is exactly what the provider's ID tokens name, often its own
+address. Without a secret, Sibillo signs in as a public client, protected by
+PKCE. The provider needs `SIBILLO_PUBLIC_ORIGIN` (see **Passkeys**).
+
+Nobody gets an account by signing in: an administrator still adds each
+member. Each person signs in once with their password, then links their
+account at the provider in **Settings**, then **Security**; from then on,
+**Continue with Authelia** signs them in without the password, which keeps
+working, as do their passkeys. A new initial password from an
+administrator removes the link. Whoever controls the provider can sign in
+as every linked member, the instance administrator included, so protect it
+as well as the server; and disabling someone at the provider stops their
+next sign-in, not the sessions they already have, which an administrator
+ends by disabling the account here.
+
 **Notifications**
 
 Each person can be told on their phone or computer when an answer is ready,
