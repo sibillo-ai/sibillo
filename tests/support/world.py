@@ -46,6 +46,7 @@ KEY_COLUMNS: dict[str, tuple[str, ...]] = {
     "task_firings": ("id",),
     "device_connections": ("id",),
     "device_calls": ("id",),
+    "device_events": ("id",),
 }
 
 
@@ -110,7 +111,8 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         delegation_id,
         connection_id,
         device_call_id,
-    ) = (uuid7() for _ in range(22))
+        device_event_id,
+    ) = (uuid7() for _ in range(23))
     username, token_hash = f"user-{user_id}", user_id.bytes * 2
     conn.execute(
         "INSERT INTO users (id, tenant_id, username, display_name, password_hash, role, instance_admin, created_at)"
@@ -266,6 +268,12 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         " 'pending', now())",
         (device_call_id, tenant_id, user_id, conversation_id, run_id, session_id),
     )
+    # An event the device delivered (DEV-016, ADR-0150).
+    conn.execute(
+        "INSERT INTO device_events (id, tenant_id, owner_id, session_id, event_id, description, data, account,"
+        " emitted_at, received_at) VALUES (%s, %s, %s, %s, %s, 'Backup failed', '', 'root', now(), now())",
+        (device_event_id, tenant_id, user_id, session_id, f"{device_event_id}"),
+    )
     # A task with a grant and a schedule, which fired once and started the user's conversation (ADR-0106).
     conn.execute(
         "INSERT INTO tasks (id, tenant_id, owner_id, name, instructions, time_zone, created_at, updated_at)"
@@ -316,6 +324,7 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         "task_firings": (firing_id,),
         "device_connections": (connection_id,),
         "device_calls": (device_call_id,),
+        "device_events": (device_event_id,),
     }
     assert set(rows) == set(PRIVATE_TABLES)
     return User(user_id, tenant_id, username, role, token_hash, conversation_id, run_id, mcp_server_id, rows)

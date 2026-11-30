@@ -43,8 +43,17 @@ GRANTS: dict[str, dict[str, Columns]] = {
         "INSERT": EVERY,
         "DELETE": EVERY,
         # Which side needs an update, after a handshake refused for its protocol version (DEV-014, ADR-0148).
+        # The cursor of the device events recorded (DEV-010, ADR-0150).
         "UPDATE": Columns(
-            only=("revoked_at", "device_name", "device_status", "status_at", "device_tools", "needs_update")
+            only=(
+                "revoked_at",
+                "device_name",
+                "device_status",
+                "status_at",
+                "device_tools",
+                "needs_update",
+                "event_cursor",
+            )
         ),
     },
     # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
@@ -59,6 +68,8 @@ GRANTS: dict[str, dict[str, Columns]] = {
         "INSERT": EVERY,
         "UPDATE": Columns(only=("status", "sent_connection_id", "result", "answered_at")),
     },
+    # The device events a paired device delivered, kept 30 days (DEV-016, ADR-0150).
+    "device_events": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY},
     # A device session's notification subscription (UX-004, ADR-0101).
     "notification_subscriptions": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "login_attempts": {},

@@ -224,6 +224,12 @@ def _new_row(table: str, owner: User) -> tuple[LiteralString, tuple[Any, ...]]:
                 " 'pending', now())",
                 (uuid7(), tenant, user, owner.conversation_id, owner.run_id, owner.rows["device_sessions"][0]),
             )
+        case "device_events":
+            return (
+                "INSERT INTO device_events (id, tenant_id, owner_id, session_id, event_id, description, data, account,"
+                " emitted_at, received_at) VALUES (%s, %s, %s, %s, %s, 'intruder', '', 'root', now(), now())",
+                (uuid7(), tenant, user, owner.rows["device_sessions"][0], f"intruder-{uuid.uuid4()}"),
+            )
         case _:
             raise AssertionError(f"no row builder for {table}")
 

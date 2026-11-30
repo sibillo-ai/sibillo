@@ -58,6 +58,8 @@ PRIVATE_TABLES = (
     # The connections of a user's connected devices, and their device calls (DEV-002, DEV-005, ADR-0147).
     "device_connections",
     "device_calls",
+    # The device events a paired device delivered (DEV-016, ADR-0150).
+    "device_events",
 )
 # Configuration of the instance, without a tenant.
 INSTANCE_TABLES = ("tenants",)
