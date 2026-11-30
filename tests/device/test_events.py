@@ -62,9 +62,14 @@ def device(installed: ServiceContainer, events_instance: FakeInstance) -> Iterat
 
 
 def _queued(box: ServiceContainer) -> list[dict[str, Any]]:
-    """The events in the spool, oldest first, each with its ID."""
-    names = sorted(name for name in box.run(f"ls {SPOOL}").stdout.split() if name.endswith(".json"))
-    return [json.loads(box.read(f"{SPOOL}/{name}")) | {"id": name.removesuffix(".json")} for name in names]
+    """The events in the spool, oldest first, each with its ID, read with one command."""
+    each = "printf '%s\\t' \"$name\"; tr -d '\\n' < \"$name\"; echo"
+    listing = box.run(f"cd {SPOOL} && for name in $(ls | grep '[.]json$' | sort); do {each}; done").stdout
+    events: list[dict[str, Any]] = []
+    for line in listing.splitlines():
+        name, _, content = line.partition("\t")
+        events.append(json.loads(content) | {"id": name.removesuffix(".json")})
+    return events
 
 
 def _emit(box: ServiceContainer, command: str, *, user: str | None = None) -> None:
