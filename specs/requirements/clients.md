@@ -904,3 +904,20 @@ their devices, asking first, and SHOULD say, for a device the instance
 refused for its protocol version, whether the device or the instance needs
 an update (DEV-014). A paired device SHOULD show which account it runs as
 and whether it has `sudo` (DEV-007) (ADR-0148).
+
+## UX-048: The version and its updates in the app
+
+- **Status:** implemented
+- **Priority:** SHOULD
+- **Phase:** 3
+- **Verification:** e2e
+
+Clients SHOULD show an instance administrator, among the settings, the
+version the instance runs, where its releases and their changelog are, and
+the commands that update an installation, and SHOULD say that Sibillo
+never checks for new versions itself, so that it sends nothing out, and
+that checking is up to them (OBS-002, ADR-0149).
+
+Rationale: an instance that never calls home cannot warn of a security
+release; its administrator must know to look.
+

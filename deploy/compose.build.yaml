@@ -1,0 +1,92 @@
+# Builds the project's images from this checkout instead of pulling them
+# (OPS-012, ADR-0149): with COMPOSE_FILE=compose.yaml:compose.build.yaml in
+# .env,
+#
+#   docker compose run --rm --no-deps init
+#   docker compose up --detach --build --wait
+#   docker compose run --rm setup
+#
+# It gives each service of compose.yaml that runs a project image its local
+# image and its build, adds the service that builds the sandbox image for the
+# engine's build, and changes nothing else.
+
+services:
+  migrate:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  api:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  worker:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  backup:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  restore:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  init:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  setup:
+    image: sibillo/server:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/server/Dockerfile
+
+  sandboxd:
+    image: sibillo/sandboxd:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/sandboxd/Dockerfile
+
+  netguard:
+    image: sibillo/netguard:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/netguard/Dockerfile
+
+  engine:
+    image: sibillo/engine:${SIBILLO_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/images/engine/Dockerfile
+      additional_contexts:
+        sandbox-image: service:sandbox
+    # The service that builds the sandbox image has ended, as `up --wait` expects of it.
+    depends_on:
+      sandbox: { condition: service_completed_successfully }
+
+  # Builds the sandbox image for the engine, then exits.
+  sandbox:
+    image: sibillo/sandbox:${SIBILLO_IMAGE_TAG:-local}
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    build:
+      context: ..
+      dockerfile: deploy/images/sandbox/Dockerfile
+    command: ["true"]
+    network_mode: none
+    restart: "no"

@@ -397,7 +397,8 @@ own sandbox engine, so the test no longer has to run before the others.
 Its images are tagged `e2e-<random>` (`SIBILLO_IMAGE_TAG`), and only those
 are removed when it ends, so it may run beside a deployment (ADR-0133).
 
-1. Run the README's commands on `deploy/compose.yaml`, with a Compose project
+1. Run the README's commands for a checkout, on `deploy/compose.yaml` and
+   `deploy/compose.build.yaml`, which builds the images (ADR-0149), with a Compose project
    name chosen by the test suite and an env file in a temporary directory, so
    that an operator's own `deploy/.env` is never used: `init` with
    `SIBILLO_CONFIG_DIR` set to that directory, then `docker compose up` with
@@ -495,3 +496,12 @@ CI does before the tests. They run its binary and install its packages in
 containers of the Debian image the repository pins, never on the host, with
 host networking where the service connects to the test server or to a
 device connection the tests play.
+
+Tests of the repositories (DEV-013) use the repository image of the
+[releases contract](releases.md), built once per test session unless
+`SIBILLO_TEST_REPOSITORY_IMAGE` names it, as CI does. They make a throwaway
+OpenPGP key in it, a primary key that only certifies and a signing subkey,
+sign the built packages and write a site with them, serve the site from the
+host on a free port of `127.0.0.1`, and install the device service from it
+with apt in a Debian container and with dnf in a Fedora container, with
+host networking and no other repository.

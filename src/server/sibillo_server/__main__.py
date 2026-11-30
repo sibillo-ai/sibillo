@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     init = commands.add_parser("init", help="write a deployment's .env with fresh secrets")
     init.add_argument("--output", required=True, type=Path, help="the file to write, or to add missing secrets to")
     commands.add_parser("setup", help="create the first tenant and its administrator, once")
+    commands.add_parser("migrate", help="refuse an older Compose file, then migrate the database")
     remove_passkeys = commands.add_parser("remove-passkeys", help="remove every passkey of a user, such as a lost one")
     remove_passkeys.add_argument("username")
     backup = commands.add_parser("backup", help="write an encrypted archive of the instance")
@@ -73,6 +74,10 @@ def main(argv: list[str] | None = None) -> int:
         return _worker()
     if arguments.command == "init":
         return operator_commands.init(arguments.output)
+    if arguments.command == "migrate":
+        from sibillo_server.releases import migrate
+
+        return migrate(os.environ)
     if arguments.command == "setup":
         return operator_commands.setup(os.environ)
     if arguments.command == "remove-passkeys":

@@ -7,6 +7,10 @@
 !src/netguard/pyproject.toml
 !migrations
 !specs/contracts/openapi.yaml
+# The Compose file and the files it mounts, which `init` writes next to .env (OPS-012, ADR-0149).
+!deploy/compose.yaml
+!deploy/postgres/initdb.sh
+!deploy/search/settings.yml
 !src/web
 src/web/node_modules
 src/web/dist

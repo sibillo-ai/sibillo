@@ -303,7 +303,8 @@
     "members": "Membri",
     "memory": "Memoria",
     "skills": "Competenze",
-    "tasks": "Attività"
+    "tasks": "Attività",
+    "instance": "Istanza"
   },
   "connection": {
     "title": "Aggiungi una connessione",
@@ -1381,5 +1382,18 @@
       "takePhoto": "Scatta foto",
       "chooseFile": "Scegli file"
     }
+  },
+  "updates": {
+    "title": "Aggiornamenti",
+    "hint": "La versione di Sibillo che questo server esegue, e come aggiornarla.",
+    "version": "Versione",
+    "releasesTitle": "Release",
+    "releasesHint": "Cosa porta ogni versione, le sue correzioni e cosa fare prima di aggiornare.",
+    "releases": "Release e changelog",
+    "privacyTitle": "Sibillo non controlla mai gli aggiornamenti",
+    "privacy": "Sibillo non controlla mai da solo se ci sono nuove versioni: non invia nulla al progetto né a nessun altro, per rispettare la privacy della tua casa. Il controllo spetta a te: guarda le release di tanto in tanto, soprattutto per le correzioni di sicurezza.",
+    "howTitle": "Come aggiornare",
+    "how": "Sul server, nella cartella dell'installazione:",
+    "newCompose": "Quando una release richiede un nuovo file Compose, Sibillo si ferma prima di cambiare qualsiasi cosa e lo dice. Questo comando scrive il nuovo file e mantiene le tue impostazioni; poi avvialo di nuovo:"
   }
 }

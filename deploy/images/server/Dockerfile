@@ -35,6 +35,10 @@ RUN uv sync --frozen --no-dev --package sibillo-server --no-editable
 ENV PATH=/opt/venv/bin:$PATH
 # Served at `/` by the API (SIBILLO_WEB_ROOT's default).
 COPY --from=web /build/src/web/dist /opt/sibillo/web
+# The Compose file and the files it mounts, which `init` writes next to .env (OPS-012, ADR-0149).
+COPY deploy/compose.yaml /opt/sibillo/deploy/compose.yaml
+COPY deploy/postgres/initdb.sh /opt/sibillo/deploy/postgres/initdb.sh
+COPY deploy/search/settings.yml /opt/sibillo/deploy/search/settings.yml
 RUN useradd --system --uid 10001 --no-create-home sibillo
 USER sibillo
 ENTRYPOINT ["python", "-m"]

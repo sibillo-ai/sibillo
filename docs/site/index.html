@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibillo — a self-hosted assistant for your household</title>
+<meta name="description" content="Sibillo is a self-hosted AI assistant for a household: your server, your data, your models.">
+<style>
+  :root { color-scheme: light dark; --text: #1f1d1a; --muted: #5c574f; --back: #faf8f4; --code: #efebe3; --line: #ddd6ca; --link: #7a4b12; }
+  @media (prefers-color-scheme: dark) { :root { --text: #ece8e1; --muted: #b5ada1; --back: #1b1a18; --code: #2a2825; --line: #3a3732; --link: #e0b26a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--back); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2.2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+  p.lead { color: var(--muted); font-size: 1.15rem; margin-top: 0; }
+  a { color: var(--link); }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  p code, li code { background: var(--code); padding: .05rem .3rem; border-radius: 4px; font-size: .9em; }
+  .fingerprint { font-family: ui-monospace, Menlo, Consolas, monospace; word-spacing: .2rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Sibillo</h1>
+<p class="lead">A self-hosted AI assistant for a household: it runs on your own server, keeps your family's data there, and uses the models you choose.</p>
+
+<p>Sibillo is in alpha. Its source, its releases and their changelog are on
+<a href="https://github.com/sibillo-ai/sibillo">GitHub</a>.
+Sibillo never calls home: it sends nothing to the project, and never checks for new versions by itself, so look at the
+<a href="https://github.com/sibillo-ai/sibillo/releases">releases</a> now and then.</p>
+
+<h2>Install Sibillo on a server</h2>
+<p>You need a Linux server with Docker Engine and Compose. In an empty directory:</p>
+<pre><code>mkdir sibillo &amp;&amp; cd sibillo
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+docker compose up --detach --wait
+docker compose run --rm setup</code></pre>
+<p>Sibillo then answers at <code>http://127.0.0.1:8080</code>; put a reverse proxy with HTTPS in front of it to use it from other devices.
+Keep a copy of <code>SIBILLO_BACKUP_KEY</code> from <code>.env</code> away from the server: without it, no backup can be restored.</p>
+
+<h3>Update</h3>
+<pre><code>docker compose pull
+docker compose up --detach --wait</code></pre>
+<p>When a release needs a new Compose file, Sibillo stops before it changes anything and says so; then run
+<code>docker compose run --rm init</code>, which writes it and keeps your settings, and start it again.
+Alpha releases promise no upgrade from one to the next: read the release notes first.</p>
+
+<h3>Verify the images</h3>
+<p>Each image is signed by the project's release workflow, with Sigstore:</p>
+<pre><code>cosign verify ghcr.io/sibillo-ai/server:alpha \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</code></pre>
+
+<h2>Connect your own machines</h2>
+<p>The device service, <code>sibillo-device</code>, lets the assistant run commands and read files on your Linux machines,
+each one approved by you. It connects to Sibillo on its own, so it needs no open port.</p>
+
+<h3>Debian and Ubuntu</h3>
+<pre><code>sudo install -d /etc/apt/keyrings
+curl -fsSL https://sibillo.org/apt/sibillo-archive-keyring.gpg | sudo tee /etc/apt/keyrings/sibillo.gpg &gt; /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/sibillo.gpg] https://sibillo.org/apt stable main" | sudo tee /etc/apt/sources.list.d/sibillo.list
+sudo apt update &amp;&amp; sudo apt install sibillo-device</code></pre>
+
+<h3>Fedora and RHEL</h3>
+<pre><code>sudo curl -fsSL -o /etc/yum.repos.d/sibillo.repo https://sibillo.org/rpm/sibillo.repo
+sudo dnf install sibillo-device</code></pre>
+
+<h3>Any other Linux with systemd</h3>
+<p>Download the tarball for your architecture from the <a href="https://github.com/sibillo-ai/sibillo/releases">releases</a>, unpack it and run <code>sudo ./sibillo-device install</code>.</p>
+
+<h3>Pair it</h3>
+<pre><code>sudo sibillo-device pair https://your-sibillo.example</code></pre>
+<p>It shows a code: in Sibillo, open <strong>Settings</strong>, then <strong>Devices</strong>, choose <strong>Pair a device</strong> and type it.</p>
+
+<h2>The project's key</h2>
+<p>The packages and the repositories are signed with the project's OpenPGP key, <a href="/sibillo.asc">sibillo.asc</a>, whose fingerprint is</p>
+<p class="fingerprint">8DA5 B7B0 AD21 B38A C172 7B4F 9F19 1BEA 3E92 AFF6</p>
+
+<footer>Sibillo is free software. <a href="https://github.com/sibillo-ai/sibillo">github.com/sibillo-ai/sibillo</a></footer>
+</main>
+</body>
+</html>

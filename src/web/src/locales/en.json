@@ -300,7 +300,8 @@
     "members": "Members",
     "memory": "Memory",
     "skills": "Skills",
-    "tasks": "Tasks"
+    "tasks": "Tasks",
+    "instance": "Instance"
   },
   "connection": {
     "title": "Add a connection",
@@ -1354,5 +1355,18 @@
       "takePhoto": "Take photo",
       "chooseFile": "Choose file"
     }
+  },
+  "updates": {
+    "title": "Updates",
+    "hint": "The version of Sibillo this server runs, and how to update it.",
+    "version": "Version",
+    "releasesTitle": "Releases",
+    "releasesHint": "What each version brings, its fixes and what to do before updating.",
+    "releases": "Releases and changelog",
+    "privacyTitle": "Sibillo never checks for updates",
+    "privacy": "Sibillo never checks for new versions by itself: it sends nothing to the project or to anyone else, to respect your household's privacy. Checking is up to you: look at the releases now and then, above all for security fixes.",
+    "howTitle": "How to update",
+    "how": "On the server, in the folder of the installation:",
+    "newCompose": "When a release needs a new Compose file, Sibillo stops before it changes anything and says so. This command writes the new file and keeps your settings; then start it again:"
   }
 }

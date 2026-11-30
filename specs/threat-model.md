@@ -134,7 +134,8 @@ beyond keeping them configurable and updatable.
 | T-32 | A dependency or an asset of the web app contacts a third party at run time, telling it who uses the instance and when, or making the instance depend on it | X5 | OBS-001, OBS-006 |
 | T-33 | Injected instructions plant files or programs in a sandbox that steer or attack later runs, and are carried into backups | X1 | SBX-001, SBX-018, SBX-019, OPS-006, AGT-003, AGT-022 |
 | T-34 | A stranger has a user confirm the pairing code of the stranger's machine, which then receives the user's approved calls and answers them, or guesses a code that someone else's machine shows | X4 | DEV-001, UX-047 |
-| T-35 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013 |
+| T-35 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013, REPO-014 |
+| T-55 | A tampered image of the instance, published under the project's name or a moved tag, runs an attacker's code on every installation that pulls it | X5 | OPS-007, OPS-012, REPO-012, REPO-014 |
 
 ## The lethal trifecta in Sibillo
 
@@ -164,6 +165,14 @@ to break the trifecta **within each run**:
 Prompts are never relied upon as a security boundary.
 
 ## Residual risks
+
+- **Images followed by their channel.** An installation pulls the project's
+  images by tag, verified by their signature only when its operator runs
+  `cosign verify`; whoever could publish under the project's name could
+  publish a new digest as well (T-55, ADR-0149). A subkey that leaks signs
+  packages until it is revoked from the offline primary key (T-35).
+- **No warning of a security release.** Sibillo never checks for new
+  versions; its administrator must look (UX-048, ADR-0149).
 
 - **A device that runs as root.** A device whose owner chose `--root` or
   `--sudo` is administered by any command its user approves; the approval

@@ -153,7 +153,9 @@ Docker's restart policy in a deployment, it joins the engine's new one.
 `python -m sibillo_server init --output PATH` writes a deployment's
 `.env` file with fresh random secrets (ADR-0054). When `PATH` exists, it adds
 only the secrets missing from it, such as a backup key, and
-changes nothing else. It reads no configuration.
+changes nothing else in it. Next to it, it writes the Compose file and the
+files it mounts, as the [releases contract](releases.md) says (ADR-0149).
+It reads no configuration.
 
 `python -m sibillo_server setup` creates the first tenant and its first
 user, instance admin and tenant admin, through `bootstrap_instance`
@@ -176,7 +178,9 @@ Both commands read:
 ## Deployment
 
 `deploy/compose.yaml` reads `deploy/.env` (ADR-0054) and gives each service
-only its own variables above. `init` writes the file into the directory named
+only its own variables above. It pulls the project's images, and
+`deploy/compose.build.yaml` builds them from a checkout instead, as the
+[releases contract](releases.md) says (ADR-0149). `init` writes the file into the directory named
 by `SIBILLO_CONFIG_DIR` in the environment of the `docker compose` command,
 `deploy/` by default. The file holds:
 
@@ -190,15 +194,21 @@ by `SIBILLO_CONFIG_DIR` in the environment of the `docker compose` command,
 | `SIBILLO_BACKUP_KEY` | yes | As above. Keep a copy away from the server: without it, no archive can be restored. |
 | `SIBILLO_BACKUP_DIR` | no | The host folder for archives, relative to `deploy/` or absolute; default `./backups`. |
 | `SIBILLO_PUBLISH` | no | Where the API is published, `HOST:PORT`; default `127.0.0.1:8080`. |
-| `SIBILLO_IMAGE_TAG` | no | The tag of the images the Compose file builds; default `local`. Only the end-to-end tests set it, so that their images are never a deployment's (ADR-0133). |
+| `SIBILLO_VERSION` | no | The version of the project's images that `compose.yaml` pulls, such as `0.1.0-alpha.1`; default the channel of `compose.yaml`, such as `alpha` (ADR-0149). |
+| `COMPOSE_FILE` | no | Read by Docker Compose itself: `compose.yaml:compose.build.yaml` in a checkout that builds its images. |
+| `SIBILLO_IMAGE_TAG` | no | The tag of the images `compose.build.yaml` builds; default `local`. Only the end-to-end tests set it, so that their images are never a deployment's (ADR-0133). |
 | `SIBILLO_TRUSTED_PROXIES`, `SIBILLO_RUN_RETENTION_DAYS`, `SIBILLO_RUN_REQUEST_LIMIT`, `SIBILLO_MCP_CALL_SECONDS`, `SIBILLO_TEMPORARY_SWEEP_SECONDS`, `SIBILLO_TASK_SWEEP_SECONDS`, `SIBILLO_SANDBOX_MINIMUM_GVISOR_RELEASE`, `SIBILLO_SANDBOX_RESOLVER`, `SIBILLO_SANDBOX_CPUS`, `SIBILLO_SANDBOX_MEMORY_MB`, `SIBILLO_SANDBOX_PROCESSES`, `SIBILLO_SANDBOX_COMMAND_TIMEOUT_SECONDS`, `SIBILLO_SANDBOX_MAX_OUTPUT_BYTES`, `SIBILLO_SANDBOX_MAX_RUNNING`, `SIBILLO_SANDBOX_MAX_FILE_CONTAINERS`, `SIBILLO_SANDBOX_IDLE_MINUTES`, `SIBILLO_SANDBOX_WORKSPACE_QUOTA_MB`, `SIBILLO_SANDBOX_DISK_MB`, `SIBILLO_BACKUP_TIME`, `SIBILLO_BACKUP_KEEP`, `SIBILLO_UPLOAD_MAX_MB`, `SIBILLO_PUBLIC_ORIGIN` | no | Passed to the services that read them, with the defaults above. |
 
 ## Migrations
 
+`python -m sibillo_server migrate`, which first refuses a Compose file older
+than the image needs (OPS-012, ADR-0149), then runs
 `python -m alembic -c migrations/alembic.ini upgrade head`, from the
-repository root. After the Alembic revisions it runs the DBOS system
+repository root; the latter alone migrates without the check, as the tests
+do. After the Alembic revisions it runs the DBOS system
 migrations in the `dbos` schema, granting `sibillo_app` access (ADR-0052).
 
 | Variable | Required | Default | Meaning |
 |---|---|---|---|
 | `SIBILLO_DATABASE_URL` | yes | — | The same URL form, for `sibillo_owner`. |
+| `SIBILLO_COMPOSE_VERSION` | for `migrate` | — | The version of the Compose file, which `compose.yaml` sets; `migrate` exits `78` when it is missing or lower than the image needs. |
