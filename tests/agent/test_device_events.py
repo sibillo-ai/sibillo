@@ -147,10 +147,12 @@ def test_the_instance_polls_again_while_an_answer_is_full(server: Server, member
 @pytest.mark.spec("DEV-010")
 def test_the_cursor_is_kept_across_connections(server: Server, member: Member) -> None:
     paired = pair(server, member.token)
+    # Event IDs grow in the order of emission, as a device service makes them.
+    first = device_event("First")
     last = device_event("Last of the first connection")
     with _service(server, member, paired) as device:
         wait_until(lambda: bool(device.received_polls()))
-        device.emit(device_event("First"), last)
+        device.emit(first, last)
         _listed(server, member, paired.device_id, 2)
     with _service(server, member, paired) as again:
         wait_until(lambda: bool(again.received_polls()))
