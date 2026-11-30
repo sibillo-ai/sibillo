@@ -937,7 +937,7 @@ events of each of the user's paired devices (DEV-015) (ADR-0150).
 
 ## UX-050: The identity provider in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e

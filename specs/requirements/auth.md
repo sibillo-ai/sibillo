@@ -24,7 +24,7 @@ self-registration MUST be disabled by default.
 
 ## AUTH-003: OpenID Connect login
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration, security
@@ -208,7 +208,7 @@ they had behind, disabled but kept.
 
 ## AUTH-015: Linking an identity of the identity provider
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration, security
