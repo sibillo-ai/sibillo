@@ -5,7 +5,7 @@ changes only through `spec/*` pull requests, and migrations in `migrations/`
 implement it. Background: ADR-0009, ADR-0025, ADR-0031, ADR-0033, ADR-0034,
 ADR-0037, ADR-0042, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0051,
 ADR-0052, ADR-0068, ADR-0069, ADR-0071, ADR-0073, ADR-0094, ADR-0099, ADR-0100,
-ADR-0106.
+ADR-0106, ADR-0152.
 
 ## Roles
 
@@ -93,6 +93,9 @@ minimum needed and nothing else.
 | `abandoned_runs(hours integer)` | `run_id, tenant_id, owner_id` for every run `queued` or `running` created more than `hours` hours ago, or cancelled without `finished_at` that long ago | Failing runs a crash left active, so that backups and the conversation go on (OPS-006, ADR-0130): only identifiers, so the worker fails each under its owner's request context |
 | `retention_expired_runs(days integer)` | `run_id` for every run whose `finished_at` is more than `days` days ago | Retention of durable workflows (TEN-009, ADR-0052): only identifiers, so the worker can delete their workflows across tenants |
 | `auth_take_sign_in(token_hash bytea)` | `user_id, tenant_id, username, role, instance_admin, disabled, challenge, expires_at`, or no row | The passkey step of a sign-in (AUTH-010, ADR-0094): deletes the `sign_in` challenge with that token hash and returns it with its user, so that a token is used once whatever the outcome; also deletes every expired challenge |
+| `auth_start_identity_sign_in(purpose text, state_hash bytea, browser_hash bytea, code_verifier text, nonce text, source inet)` | `allowed boolean, retry_after_seconds integer, expires_at timestamptz` | Starts a sign-in through the identity provider (AUTH-003, AUTH-015, ADR-0152): refused when 20 sign-ins were started from `source` in the 10 minutes before; else records it, valid for 10 minutes. A `link` is recorded for the request context's user, and raises `insufficient_privilege` without one; a `sign_in` for no user. Deletes every expired sign-in |
+| `auth_take_identity_sign_in(state_hash bytea)` | `purpose, tenant_id, user_id, browser_hash, code_verifier, nonce, expires_at`, or no row | Completes one: deletes the sign-in with that state hash and returns it, so that a state is used once whatever the outcome; also deletes every expired sign-in |
+| `auth_find_identity(issuer text, subject text)` | `user_id, tenant_id, username, role, instance_admin, disabled`, or no row | The account a linked identity signs in to (AUTH-003): exact matches of both |
 | `due_task_triggers()` | `trigger_id, task_id, tenant_id, owner_id, work` for every trigger with work due, of a task that is not paused and whose owner's account is not disabled: `fire` for a schedule whose `next_fire_at` has passed, `poll` for an `mcp_event` trigger polled whose `next_poll_at` has passed, `renew` for an `mcp_event` trigger delivered by webhook whose `refresh_before` is less than 10 minutes away | Firing schedules and following event subscriptions (TSK-003, TSK-008, ADR-0106): only identifiers, so the worker does the work under the owner's request context |
 | `waiting_task_firings()` | `firing_id, task_id, tenant_id, owner_id` for the oldest `waiting` firing of every task that has no `running` firing and whose owner's account is not disabled | Starting firings that wait their turn (TSK-009), as a sweep behind the worker's own start of the next firing when one ends |
 | `find_webhook_trigger(token_hash bytea)` | `trigger_id, task_id, tenant_id, owner_id, paused`, or no row | A request to a webhook trigger (TSK-007): the trigger whose `token_hash` it is, of a user whose account is not disabled |
@@ -123,6 +126,13 @@ username, or an empty username when the token is unknown, so that it counts
 only for the source address. Checking the password to register or remove a
 passkey calls it with the user's own username (ADR-0094).
 
+A sign-in through the identity provider calls `auth_check_login_attempt`
+with an empty username before it starts, and `auth_record_login_attempt`
+with an empty username when its completion fails, or finds no account or a
+disabled one, and with the account's username when it succeeds. Checking
+the password to link or unlink an identity calls them with the user's own
+username, as for passkeys (ADR-0152).
+
 These functions run as `sibillo_owner`, which forced row-level security does not
 exempt. They work through **owner policies**, created `TO sibillo_owner`, and
 these are the only policies for that role:
@@ -130,7 +140,7 @@ these are the only policies for that role:
 | Table | Operations for `sibillo_owner` | Used by |
 |---|---|---|
 | `tenants` | `SELECT`, `INSERT` | `bootstrap_instance` |
-| `users` | `SELECT`, `INSERT`, `DELETE` | `auth_find_login`, `auth_find_session`, `auth_take_sign_in`, `bootstrap_instance`, `remove_passkeys`, the task functions, for the account's state, and the administration functions; `DELETE` only by `delete_account` |
+| `users` | `SELECT`, `INSERT`, `DELETE` | `auth_find_login`, `auth_find_session`, `auth_take_sign_in`, `auth_find_identity`, `bootstrap_instance`, `remove_passkeys`, the task functions, for the account's state, and the administration functions; `DELETE` only by `delete_account` |
 | `device_sessions` | `SELECT`, `UPDATE` | `auth_find_session`, `auth_find_device`, `auth_touch_session`, `revoke_sessions_of_user`, `device_pairing_confirm`, `device_pairing_claim` |
 | `device_pairings` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | the `device_pairing_*` functions |
 | `pairing_attempts` | `SELECT`, `INSERT`, `DELETE` | `device_pairing_find`, `device_pairing_confirm`, which also delete rows older than the window |
@@ -139,6 +149,8 @@ these are the only policies for that role:
 | `login_attempts` | `SELECT`, `INSERT`, `DELETE` | `auth_record_login_attempt`, which also deletes rows older than the rate-limit window, and `auth_check_login_attempt`, which only reads |
 | `passkey_challenges` | `SELECT`, `DELETE` | `auth_take_sign_in` |
 | `passkeys` | `SELECT`, `DELETE` | `remove_passkeys` |
+| `identity_sign_ins` | `SELECT`, `INSERT`, `DELETE` | `auth_start_identity_sign_in`, `auth_take_identity_sign_in` |
+| `linked_identities` | `SELECT` | `auth_find_identity` |
 | `runs` | `SELECT` | `retention_expired_runs`, `expired_temporary_conversations`, `expired_approvals`, `account_storage` |
 | `conversations` | `SELECT` | `expired_temporary_conversations`, `expired_approvals`, `account_storage` |
 | `connections` | `SELECT` | `default_model_configured` |
@@ -443,6 +455,51 @@ deleted when used (ADR-0094).
 
 The `sign_in` row is inserted after the password is verified, with the
 request context set from the verified credentials, like a device session.
+
+### `linked_identities` (private)
+
+The identity of the identity provider each user linked to their account
+(AUTH-015, ADR-0152).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `tenant_id`, `user_id` | uuid | not null; (`tenant_id`, `user_id`) references `users` on delete cascade; `user_id` unique: one per account |
+| `issuer` | text | not null; the issuer configured when it was linked |
+| `subject` | text | not null; the ID token's `sub`, 1 to 255 characters; (`issuer`, `subject`) unique across the instance |
+| `label` | text | not null; 1 to 255 characters, shown to the user and never compared |
+| `created_at` | timestamptz | not null |
+| `last_used_at` | timestamptz | null until the first sign-in with it |
+
+Policies:
+- `SELECT`, `DELETE` where `tenant_id = app_tenant_id()` and (`user_id =
+  app_user_id()` or `app_is_tenant_admin()`): a new initial password removes
+  the link of the account it is given to (AUTH-013).
+- `INSERT`, `UPDATE` where `tenant_id = app_tenant_id()` and `user_id =
+  app_user_id()`. A sign-in sets the request context from the account
+  `auth_find_identity` found before updating `last_used_at`.
+
+### `identity_sign_ins`
+
+Sign-ins through the identity provider waiting for the redirect, each valid
+for 10 minutes and deleted when used (AUTH-003, ADR-0152). Not private: a
+sign-in has no user until it is completed.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid | primary key |
+| `purpose` | text | `sign_in` or `link` |
+| `tenant_id`, `user_id` | uuid | (`tenant_id`, `user_id`) references `users` on delete cascade; not null exactly when `purpose` is `link` |
+| `state_hash` | bytea | not null, unique; SHA-256 of the `state` |
+| `browser_hash` | bytea | not null; SHA-256 of the `__Host-sibillo_identity` cookie |
+| `code_verifier` | text | not null; the PKCE code verifier |
+| `nonce` | text | not null |
+| `source` | inet | not null; the address that started it |
+| `created_at` | timestamptz | not null |
+| `expires_at` | timestamptz | not null; 10 minutes after `created_at` |
+
+No policies for `sibillo_app`: accessed only through
+`auth_start_identity_sign_in` and `auth_take_identity_sign_in`.
 
 ### `folders` (private)
 

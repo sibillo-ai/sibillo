@@ -24,13 +24,28 @@ self-registration MUST be disabled by default.
 
 ## AUTH-003: OpenID Connect login
 
-- **Status:** draft
-- **Priority:** SHOULD
+- **Status:** accepted
+- **Priority:** MUST
 - **Phase:** 4
-- **Verification:** integration
+- **Verification:** integration, security
 
-The system SHOULD support signing in through an external OpenID Connect
-provider (e.g. a self-hosted identity provider), mapped to existing accounts.
+When the instance admin configures an identity provider, the system MUST let
+a user whose account has a linked identity (AUTH-015) sign in through it
+with the authorization code flow, PKCE (`S256`), a `nonce` and a `state`
+bound to the browser that started the sign-in, and MUST open a device
+session (AUTH-004) without asking for the user's password or passkeys. The
+system MUST accept the ID token only from the provider's token endpoint,
+with the configured issuer, the client ID among its audiences, the sign-in's
+nonce and an expiry in the future, and MUST choose the account only by the
+issuer and the `sub` of the ID token. An identity linked to no account, or
+to a disabled one, MUST NOT sign in, and the system MUST NOT create
+accounts at a sign-in (AUTH-002). Signing in with the password and passkeys
+MUST keep working. Failed sign-ins MUST count toward the limits of AUTH-006
+(ADR-0020, ADR-0152).
+
+Rationale: a household that runs its own identity provider gives each
+member one account and one second factor, and disables someone in one
+place.
 
 ## AUTH-004: Revocable device sessions
 
@@ -190,3 +205,25 @@ disabled, or that has a run queued or running, MUST NOT be deleted
 
 Rationale: a member who leaves the household otherwise leaves everything
 they had behind, disabled but kept.
+
+## AUTH-015: Linking an identity of the identity provider
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration, security
+
+A user MUST be able to link an identity of the identity provider to their
+own account, by giving their password, which is checked and rate-limited
+like a sign-in, and then signing in to the provider from the same browser
+and the same session. An account MUST have at most one linked identity, and
+an identity MUST be linked to at most one account of the instance. The user
+MUST be able to see which identity is linked, by a label the provider
+gives, and to remove the link by giving their password. No one else MUST be
+able to link an identity to an account. A new initial password from an
+administrator (AUTH-013) MUST remove the account's linked identity in the
+same change, and deleting the account (AUTH-014) MUST delete it (ADR-0152).
+
+Rationale: a provider's `email` or username can be set by whoever runs it,
+or changed by the person; only a link the user made by signing in to both
+says that the two accounts are the same person.

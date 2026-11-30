@@ -934,3 +934,25 @@ emitted, the account that emitted it and what it did, with its data on
 demand, and SHOULD say how many events the device dropped when its queue was
 full (DEV-010). Among a task's triggers (UX-031), clients SHOULD offer the
 events of each of the user's paired devices (DEV-015) (ADR-0150).
+
+## UX-050: The identity provider in the app
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+When the instance has an identity provider (AUTH-003), clients MUST offer,
+on the sign-in page, to sign in through it, by its name, beside the
+password, and MUST say, when a sign-in through it fails, why: an identity
+linked to no account, with how to sign in with the password and link it;
+the provider refused or failed; or a sign-in that expired. Among the user's
+own settings, clients MUST show whether an identity is linked, with its
+label and whether it still signs in, and MUST let the user link one or
+remove it, asking for their
+password (AUTH-015), and after linking MUST bring the user back to those
+settings. Without an identity provider, clients MUST show neither
+(ADR-0152).
+
+Rationale: a sign-in that fails without a reason, on a page the user did
+not choose, reads as a broken instance.

@@ -16,6 +16,8 @@ new entry here first (ADR-0005).
 | User | A person with an account in exactly one tenant. |
 | Device session | An authenticated session of one user on one device, identified by an opaque token and revocable by the user (ADR-0025). |
 | Passkey | A WebAuthn credential kept by a user's device, often unlocked with a fingerprint or a face; a second factor on top of the password (ADR-0065). |
+| Identity provider | The OpenID Connect provider an instance admin configures, such as Authelia or Keycloak, through which users whose accounts have a linked identity sign in (AUTH-003, ADR-0152). |
+| Linked identity | An identity of the identity provider, by its issuer and subject, that a user linked to their own account; at most one per account (AUTH-015, ADR-0152). |
 | Initial password | The password an administrator chose when creating an account, or gave it later; its user replaces it at their next sign-in (ADR-0105, ADR-0144). |
 | Account deletion | A tenant admin's removal, for good, of a disabled account and everything that is its user's (AUTH-014, ADR-0144). |
 | Source address | The network address a request comes from: the address of the connecting peer, or the client address reported by a trusted proxy (ADR-0050). |

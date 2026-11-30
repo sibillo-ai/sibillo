@@ -56,6 +56,7 @@ database procedure (ADR-0050):
    | `SIBILLO_SECRET_KEY` | A random key chosen by the test suite |
    | `SIBILLO_SANDBOXD_URL`, `SIBILLO_SANDBOXD_TOKEN` | Those of the sandbox driver below |
    | `SIBILLO_PUBLIC_ORIGIN` | `http://localhost:PORT`, with the port above (ADR-0094) |
+   | `SIBILLO_OIDC_ISSUER`, `SIBILLO_OIDC_CLIENT_ID`, `SIBILLO_OIDC_CLIENT_SECRET` | Those of an identity provider the test suite serves at `http://127.0.0.1:PORT/...`, started before the API, which tests drive to sign people in, refuse, or return what a sign-in must not accept (ADR-0152) |
 
 2. The server is ready when `GET /v1/me` without a token answers `401`. A
    server that is not ready within 30 seconds, or exits, fails the session,

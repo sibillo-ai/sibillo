@@ -91,7 +91,7 @@ beyond keeping them configurable and updatable.
 | T-11 | Private data is sent to a remote model against the household's wishes | X1, X2 | MOD-003, MOD-005, MOD-010 |
 | T-12 | Personal data leaks through logs, traces or telemetry | X4, X5 | OBS-001, OBS-002, OBS-003, OBS-005 |
 | T-13 | A user cannot see or remove what the assistant retained about them | — | MEM-001, MEM-002, MEM-003, MEM-004 |
-| T-14 | Unauthenticated access or account takeover through the exposed endpoint | X4 | AUTH-001, AUTH-002, AUTH-004, AUTH-005, AUTH-006, AUTH-007, AUTH-010, OPS-003 |
+| T-14 | Unauthenticated access or account takeover through the exposed endpoint | X4 | AUTH-001, AUTH-002, AUTH-003, AUTH-004, AUTH-005, AUTH-006, AUTH-007, AUTH-010, OPS-003 |
 | T-15 | Resource exhaustion: a sandbox, a user or anyone who reaches the instance consumes all CPU, memory, disk or model budget | X2, X3, X4 | SBX-011, SBX-016, MOD-004, API-009, AUTH-006 |
 | T-16 | Malicious pull request or compromised CI action injects code or steals secrets | X5 | REPO-001, REPO-002, REPO-005, REPO-007, REPO-008, REPO-012 |
 | T-17 | Tampered release images | X5 | REPO-012; OPS-007, still a draft: there is no release workflow yet, and images are built from source |
@@ -137,6 +137,9 @@ beyond keeping them configurable and updatable.
 | T-35 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013, REPO-014 |
 | T-55 | A tampered image of the instance, published under the project's name or a moved tag, runs an attacker's code on every installation that pulls it | X5 | OPS-007, OPS-012, REPO-012, REPO-014 |
 | T-56 | Another account or process of a paired device emits events, or a script quotes a log line or a file name an attacker wrote into an event's data, so that the owner's tasks act on injected instructions | X1 | DEV-010, DEV-015, TSK-004, TSK-005, AGT-003 |
+| T-57 | Whoever holds a user's session or password for a while links an identity of their own at the identity provider, and keeps signing in after the session is revoked or the account reset | X2, X4 | AUTH-003, AUTH-013, AUTH-015, UX-050 |
+| T-58 | An attacker makes a victim's browser complete a sign-in through the identity provider that the attacker started, so that the victim works in the attacker's account and leaves their data there | X4 | AUTH-003, AUTH-005 |
+| T-59 | A stolen or injected authorization code, or a forged or replayed ID token, signs an attacker in as a user with a linked identity | X4 | AUTH-003, AUTH-006 |
 
 ## The lethal trifecta in Sibillo
 
@@ -174,6 +177,12 @@ Prompts are never relied upon as a security boundary.
   packages until it is revoked from the offline primary key (T-35).
 - **No warning of a security release.** Sibillo never checks for new
   versions; its administrator must look (UX-048, ADR-0149).
+- **The identity provider vouches for linked users.** Whoever controls the
+  identity provider, or a user's account there, signs in as every user
+  whose identity is linked, the instance admin included, without Sibillo's
+  password or passkeys; and a session opened through it lasts after the
+  provider disables the person, until it expires or is revoked (AUTH-003,
+  ADR-0152).
 
 - **A device that runs as root.** A device whose owner chose `--root` or
   `--sudo` is administered by any command its user approves; the approval
