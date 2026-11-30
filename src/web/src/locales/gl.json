@@ -100,6 +100,58 @@
     "anotherQuote": "Outra cita",
     "placeholder": "En que che podo axudar?"
   },
+  "quotes": [
+    {
+      "text": "A xente é estúpida. Pódese facer que crea calquera mentira, xa sexa porque quere crer que é verdade, ou porque lle asusta que o sexa.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "O maior dano pode resultar das mellores intencións.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "A paixón goberna a razón, para ben ou para mal.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "Hai maxia no perdón sincero: no que ti concedes, pero aínda máis no que ti recibes.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "Fíxate no que fai a xente, non só no que di, porque os actos delatarán unha mentira.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "O único soberano ao que podes permitir que te goberne é a razón.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "A vida é o futuro, non o pasado.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "Merece a vitoria.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "Unha contradición non pode existir na realidade. Nin en parte nin no seu conxunto.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "Afastarse da verdade de forma voluntaria é traizoarse a un mesmo.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "Mensaxe",
     "placeholder": "Responder…",
@@ -148,7 +200,10 @@
     "newText": "Texto novo",
     "reasoning": "Razoamento",
     "startedByTask": "Iniciada pola tarefa {{name}}",
-    "startedByDeletedTask": "Iniciada pola tarefa {{name}}, xa eliminada"
+    "startedByDeletedTask": "Iniciada pola tarefa {{name}}, xa eliminada",
+    "toolName": "Ferramenta",
+    "toolDuration": "Duración",
+    "toolDecision": "Aprobación"
   },
   "activity": {
     "thinking": "Pensando…",
@@ -180,7 +235,13 @@
       "deletedChat": "Nun chat eliminado",
       "untitled": "Chat sen título"
     },
-    "usedOf": "Usou {{name}} de {{server}}"
+    "usedOf": "Usou {{name}} de {{server}}",
+    "browserOpened": "Abriu o navegador",
+    "browserPage": "Abriu unha páxina",
+    "browserRead": "Leu a páxina",
+    "browserClicked": "Premeu",
+    "browserTyped": "Escribiu",
+    "browserUsed": "Usou o navegador"
   },
   "rewind": {
     "title": "Enviar a mensaxe editada?",
@@ -239,7 +300,8 @@
     "members": "Membros",
     "memory": "Memoria",
     "skills": "Habilidades",
-    "tasks": "Tarefas"
+    "tasks": "Tarefas",
+    "instance": "Instancia"
   },
   "connection": {
     "title": "Engadir unha conexión",
@@ -323,7 +385,8 @@
     "model_egress_refused": "O modelo deste chat é remoto e só se permiten modelos locais, así que non se enviou nada. Escolle un modelo local na caixa de mensaxe.",
     "model_tool_misuse": "O modelo insistiu en usar mal unha das súas ferramentas e non puido continuar. Téntao de novo ou escolle outro modelo na caixa de mensaxe.",
     "model_context_exceeded": "Ao modelo quedoulle sen espazo antes de poder responder: a conversa xa non cabe na súa ventá de contexto. Comeza unha conversa nova, escolle outro modelo ou píde lle a un administrador do fogar que lle dea ao servidor do modelo unha ventá de contexto maior (en Ollama, num_ctx).",
-    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou."
+    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou.",
+    "budget_exhausted": "O orzamento que o administrador do teu fogar fixou para ti esgotouse, así que non se enviou nada. Pídelle que o aumente ou agarda ao seguinte período."
   },
   "update": {
     "ready": "Xa está lista unha nova versión de Sibillo",
@@ -335,7 +398,26 @@
     "day": "Últimas 24 horas",
     "month": "Últimos 30 días",
     "context": "Contexto usado",
-    "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%"
+    "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%",
+    "page": "Uso",
+    "hint": "O que consumiron as túas peticións aos modelos e o que queda do orzamento que fixou o administrador do fogar.",
+    "title": "Uso",
+    "noBudget": "Sen orzamento: non hai ningún límite.",
+    "usedOf": "{{used}} de {{limit}}",
+    "since": "Desde {{date}}",
+    "nothing": "Sen uso",
+    "local": "{{tokens}} en modelos locais",
+    "remote": "{{tokens}} en modelos remotos",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} petición",
+    "requests_other": "{{formatted}} peticións",
+    "unpriced_one": "{{formatted}} petición a un modelo remoto sen prezo coñecido, que ningún límite de custo conta",
+    "unpriced_other": "{{formatted}} peticións a modelos remotos sen prezo coñecido, que ningún límite de custo conta",
+    "lastDays": "Últimos 30 días",
+    "byMonth": "Por mes",
+    "byModel": "Por modelo",
+    "zone": "Días e meses en {{zone}}."
   },
   "files": {
     "fullView": "Vista completa",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} de {{total}} activadas",
     "toolGroups": {
       "web": "Web",
+      "browser": "Navegador",
       "commands": "Comandos",
       "files": "Ficheiros",
       "showing": "Amosar ficheiros",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Buscar na web",
       "read_page": "Ler páxinas web",
+      "browser_goto": "Abrir páxinas no navegador",
+      "browser_markdown": "Ler a páxina aberta",
+      "browser_tree": "Resumir a páxina aberta",
+      "browser_links": "Listar as ligazóns da páxina",
+      "browser_interactive_elements": "Listar o que se pode premer ou cubrir",
+      "browser_find_element": "Buscar elementos da páxina",
+      "browser_click": "Premer",
+      "browser_fill": "Escribir en campos",
+      "browser_press": "Premer teclas",
+      "browser_select_option": "Escoller de menús",
+      "browser_set_checked": "Marcar caixas",
+      "browser_hover": "Situar o cursor sobre elementos",
+      "browser_scroll": "Desprazar",
+      "browser_wait_for_selector": "Agardar por un elemento",
+      "browser_wait_for_state": "Agardar a que cargue a páxina",
+      "browser_evaluate": "Executar scripts na páxina",
+      "browser_extract": "Extraer datos da páxina",
+      "browser_run": "Executar un script do navegador en varias páxinas",
+      "browser_download": "Descargar ficheiros co navegador",
+      "browser_get_url": "Ver o enderezo da páxina aberta",
+      "browser_popups": "Cambiar ás xanelas que abriu a páxina",
+      "browser_page_tools": "Ver as ferramentas da páxina para axentes",
+      "browser_call_page_tool": "Usar as ferramentas da páxina para axentes",
       "run_command": "Executar un comando",
       "start_command": "Iniciar un comando en segundo plano",
       "check_command": "Comprobar un comando en segundo plano",
@@ -460,7 +566,17 @@
       "search_conversations": "Buscar nos teus chats",
       "read_conversation": "Ler un dos teus chats",
       "delegate": "Delegar traballo",
-      "request_internet_access": "Pedir acceso a internet"
+      "request_internet_access": "Pedir acceso a internet",
+      "current_location": "Localización dun dispositivo",
+      "take_photo": "Foto dun dispositivo",
+      "pick_file": "Ficheiro dun dispositivo",
+      "device_run_command": "Comandos nun dispositivo",
+      "device_read_file": "Ler ficheiros nun dispositivo",
+      "device_write_file": "Escribir ficheiros nun dispositivo",
+      "device_edit_file": "Cambiar ficheiros nun dispositivo",
+      "device_list_directory": "Listar directorios nun dispositivo",
+      "device_find_files": "Buscar ficheiros nun dispositivo",
+      "device_search_text": "Buscar texto nun dispositivo"
     },
     "cannotReason": "Este modelo non pode razoar.",
     "additional": "Instrución adicional",
@@ -707,7 +823,53 @@
     "remove": "Retirar passkeys",
     "removeLabel": "Retirar as passkeys de {{username}}",
     "removeTitle": "Retirar as passkeys de {{name}}?",
-    "removeBody": "{{username}} iniciará sesión só co seu contrasinal, ata que engada unha passkey de novo. As súas sesións abertas seguen iniciadas."
+    "removeBody": "{{username}} iniciará sesión só co seu contrasinal, ata que engada unha passkey de novo. As súas sesións abertas seguen iniciadas.",
+    "list": "Persoas",
+    "add": "Engadir un membro",
+    "addHint": "Inician sesión con este nome de usuario e contrasinal, e escollen de inmediato un contrasinal propio.",
+    "addButton": "Engadir",
+    "added": "Engadido {{name}}",
+    "taken": "Este nome de usuario xa está en uso.",
+    "invalid": "Revisa os campos: un nome de usuario con letras minúsculas, números, puntos, guións e guións baixos, e un contrasinal de polo menos 12 caracteres.",
+    "username": "Nome de usuario",
+    "usernameHint": "Letras minúsculas, números, puntos, guións e guións baixos.",
+    "name": "Nome",
+    "initialPassword": "Contrasinal inicial",
+    "initialPasswordHint": "Polo menos 12 caracteres. Entrégallo ti mesmo: cambiarao no seu próximo inicio de sesión.",
+    "role": "Función",
+    "roles": {
+      "member": "Membro",
+      "tenant_admin": "Administrador do fogar"
+    },
+    "manage": "Xestionar a {{username}}",
+    "open": "Xestionar",
+    "back": "Todos os membros",
+    "you": "Ti",
+    "disabled": "Desactivada",
+    "account": "Conta",
+    "state": "Inicio de sesión",
+    "stateEnabled": "Pode iniciar sesión.",
+    "stateDisabled": "Desactivada: non pode iniciar sesión, e os seus datos consérvanse.",
+    "disable": "Desactivar a conta",
+    "enable": "Activar a conta",
+    "lastAdmin": "O fogar necesita un administrador activo.",
+    "password": "Contrasinal",
+    "passwordHint": "Se o esqueceu: escolle un novo no seu próximo inicio de sesión, e pecharase a sesión en todos os seus dispositivos.",
+    "reset": "Dar un novo contrasinal inicial",
+    "resetTitle": "Dar a {{name}} un novo contrasinal inicial",
+    "resetHint": "Pecharase a sesión en todos os dispositivos de {{name}}. As súas chaves de acceso consérvanse: seguen necesitando unha para iniciar sesión.",
+    "newPassword": "Novo contrasinal inicial",
+    "setPassword": "Definir contrasinal",
+    "passwordSet": "Definiuse o novo contrasinal inicial",
+    "passkeysRow": "Chaves de acceso",
+    "deleteGroup": "Eliminación da conta",
+    "delete": "Eliminar a conta",
+    "deleteHint": "Elimina todo o seu contido, de xeito definitivo.",
+    "deleteNeedsDisable": "Desactiva a conta para poder eliminala.",
+    "deleteTitle": "Eliminar a {{name}}?",
+    "deleteBody": "Eliminarase de xeito definitivo todo o de {{name}}: as súas conversas e ficheiros, a memoria, as habilidades, as tarefas, os axustes e o uso. Isto non se pode desfacer.",
+    "deleteBusy": "Unha das súas respostas aínda está en curso. Téntao de novo cando remate.",
+    "deleted": "Eliminado {{name}}"
   },
   "memory": {
     "title": "Memoria",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Acceso a Internet",
     "switchHint": "Permite ao asistente buscar na web, ler páxinas e usar Internet"
+  },
+  "steps": {
+    "count_one": "{{count}} paso",
+    "count_other": "{{count}} pasos",
+    "earlier_one": "{{count}} paso anterior",
+    "earlier_other": "{{count}} pasos anteriores"
+  },
+  "budget": {
+    "title": "Orzamento",
+    "hint": "Límites para o que usan as peticións de {{name}}: os modelos remotos cústan diñeiro, e os locais usan o hardware do fogar, contado en tokens. Un período comeza á medianoite na zona horaria deste dispositivo, {{zone}}.",
+    "cost": "Límite de custo ({{currency}})",
+    "costHint": "Nos modelos remotos. Baleiro para non ter límite.",
+    "costPeriod": "Período do límite de custo",
+    "tokens": "Límite de tokens",
+    "tokensHint": "Nos modelos locais: os tokens que len e escriben. Baleiro para non ter límite.",
+    "tokensPeriod": "Período do límite de tokens",
+    "none": "Sen límite",
+    "periods": {
+      "day": "Por día",
+      "week": "Por semana, desde o luns",
+      "month": "Por mes"
+    },
+    "save": "Gardar orzamento",
+    "saved": "Orzamento gardado",
+    "invalid": "Escribe unha cantidade maior que cero, con 4 decimais como máximo, e un número enteiro de tokens.",
+    "failed": "Non se puido gardar o orzamento.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% do límite de custo de hoxe",
+        "week": "{{percent}}% do límite de custo desta semana",
+        "month": "{{percent}}% do límite de custo deste mes"
+      },
+      "tokens": {
+        "day": "{{percent}}% do límite de tokens de hoxe",
+        "week": "{{percent}}% do límite de tokens desta semana",
+        "month": "{{percent}}% do límite de tokens deste mes"
+      }
+    },
+    "until": "Volverá comezar o {{until}}.",
+    "warning": "Usaches {{share}}. Volverá comezar o {{until}}.",
+    "exhausted": "Esgotouse o orzamento que fixo o administrador do fogar: {{share}}. Non se envía nada máis ata o {{until}}."
+  },
+  "devices": {
+    "title": "Dispositivos",
+    "hint": "Cada navegador no que tes a sesión iniciada en Sibillo é un dos teus dispositivos. Mentres está aberto, o asistente pode pedirlle, cada vez coa túa aprobación, a súa localización, unha foto ou un ficheiro.",
+    "none": "Aínda non hai dispositivos",
+    "thisDevice": "Este dispositivo",
+    "online": "Conectado agora",
+    "onlineBadge": "En liña",
+    "offlineBadge": "Sen conexión",
+    "lastSeen": "Visto por última vez o {{date}}",
+    "neverConnected": "Aínda sen conectar",
+    "browserOn": "{{browser}} en {{os}}",
+    "battery": "Batería {{level}}%",
+    "batteryCharging": "Batería {{level}}%, cargando",
+    "rename": "Cambiar o nome",
+    "name": "Nome do dispositivo",
+    "save": "Gardar",
+    "renameFailed": "Non se puido cambiar o nome do dispositivo",
+    "connections": "Conexións",
+    "connectionsOf": "Conexións de {{device}}",
+    "noConnections": "Sen conexións nos últimos 30 días",
+    "connectedFromTo": "Conectado de {{from}} a {{to}}",
+    "connectedSince": "Conectado desde {{from}}",
+    "pair": "Vincular un dispositivo",
+    "pairHint": "Vincula unha das túas propias máquinas Linux: instala nela o servizo de dispositivo de Sibillo, executa sudo sibillo-device pair coa dirección desta instancia, e escribe aquí o código que mostre.",
+    "pairingCode": "Código de vinculación",
+    "lookUp": "Buscar",
+    "lookUpFailed": "Ningún dispositivo espera con este código: compróbao, ou executa de novo sibillo-device pair.",
+    "tooManyAttempts": "Probáronse demasiados códigos: agarda uns minutos e téntao de novo.",
+    "confirmTitle": "Vincular este dispositivo?",
+    "requestFrom": "{{os}}, servizo de dispositivo {{version}}",
+    "requestSource": "Solicitado desde {{address}} o {{date}}",
+    "requestSourceUnknown": "Solicitado o {{date}}",
+    "pairWarning": "Vincúlao só se o código o mostra a túa propia máquina. Un dispositivo vinculado recibe as chamadas que aprobas e respóndeas: nunca confirmes un código que che deu outra persoa.",
+    "pairConfirm": "Vincular",
+    "cancel": "Cancelar",
+    "pairFailed": "Non se puido vincular o dispositivo",
+    "paired": "{{name}} está vinculado",
+    "neverConnectedPaired": "Nunca conectado",
+    "deviceService": "Servizo de dispositivo {{version}} en {{os}}",
+    "runsAs": "Executase como {{account}}",
+    "runsAsSudo": "Executase como {{account}}, con sudo",
+    "needsUpdateInstance": "A instancia necesita unha actualización para comunicarse con este dispositivo.",
+    "needsUpdateDevice": "Este dispositivo necesita unha actualización: actualiza sibillo-device nel.",
+    "revoke": "Revogar",
+    "revokeTitle": "Revogar {{device}}?",
+    "revokeBody": "Desconéctase de inmediato e non pode volver conectarse: un navegador pecha a sesión, e unha máquina ten que vincularse de novo.",
+    "revokeThisBody": "Este navegador pecha a sesión de inmediato.",
+    "revokeFailed": "Non se puido revogar o dispositivo",
+    "takes": {
+      "current_location": "a súa localización",
+      "take_photo": "unha foto",
+      "pick_file": "un ficheiro",
+      "device_run_command": "a saída dun comando",
+      "device_read_file": "as liñas dun ficheiro",
+      "device_write_file": "un ficheiro escrito",
+      "device_edit_file": "un ficheiro cambiado",
+      "device_list_directory": "a lista dun directorio",
+      "device_find_files": "os ficheiros atopados",
+      "device_search_text": "o texto atopado"
+    },
+    "waiting": {
+      "title": "Agardando por un dispositivo",
+      "online": "O asistente agarda {{what}} de {{device}}.",
+      "offline": "O asistente agarda {{what}} de {{device}}, que está sen conexión: a chamada chegará a el en canto Sibillo estea aberto nel.",
+      "hint": "Podes desistir, e o asistente seguirá sen el.",
+      "giveUp": "Desistir"
+    },
+    "asked": {
+      "title": "Pedido a este dispositivo",
+      "photo": "O asistente pide unha foto feita con este dispositivo. Aprobácheo noutro dispositivo.",
+      "file": "O asistente pide un ficheiro deste dispositivo. Aprobácheo noutro dispositivo.",
+      "decline": "Rexeitar",
+      "takePhoto": "Facer foto",
+      "chooseFile": "Escoller ficheiro"
+    }
+  },
+  "updates": {
+    "title": "Actualizacións",
+    "hint": "A versión de Sibillo que executa este servidor e como actualizala.",
+    "version": "Versión",
+    "releasesTitle": "Publicacións",
+    "releasesHint": "Que trae cada versión, as súas correccións e o que hai que facer antes de actualizar.",
+    "releases": "Publicacións e rexistro de cambios",
+    "privacyTitle": "Sibillo nunca comproba as actualizacións",
+    "privacy": "Sibillo nunca comproba por si mesmo se hai novas versións: non envía nada ao proxecto nin a ninguén, para respectar a privacidade do teu fogar. Comprobalo depende de ti: mira as publicacións de cando en vez, sobre todo as correccións de seguridade.",
+    "howTitle": "Como actualizar",
+    "how": "No servidor, na carpeta da instalación:",
+    "newCompose": "Cando unha publicación necesita un novo ficheiro Compose, Sibillo para antes de cambiar nada e di isto. Este comando escribe o ficheiro novo e conserva os teus axustes; despois arrinca de novo:"
   }
 }

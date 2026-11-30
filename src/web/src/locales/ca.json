@@ -100,6 +100,58 @@
     "anotherQuote": "Una altra citació",
     "placeholder": "En què et puc ajudar?"
   },
+  "quotes": [
+    {
+      "text": "La gent és estúpida. Es pot fer que cregui qualsevol mentida, perquè o bé volen creure que és veritat o bé tenen por que ho sigui.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La primera regla del mag"
+    },
+    {
+      "text": "El major dany pot venir de les millors intencions.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La segona regla del mag"
+    },
+    {
+      "text": "La passió governa la raó, per bé o per mal.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La tercera regla del mag"
+    },
+    {
+      "text": "Hi ha màgia en el perdó sincer; en el perdó que dones, però encara més en el perdó que reps.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La quarta regla del mag"
+    },
+    {
+      "text": "Fixa't en el que fa la gent, no només en el que diu, perquè els fets delataran una mentida.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La cinquena regla del mag"
+    },
+    {
+      "text": "L'únic sobirà que pots permetre que et governi és la raó.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La sisena regla del mag"
+    },
+    {
+      "text": "La vida és el futur, no el passat.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La setena regla del mag"
+    },
+    {
+      "text": "Mereix la victòria.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La vuitena regla del mag"
+    },
+    {
+      "text": "Una contradicció no pot existir en la realitat. Ni en part ni en el seu conjunt.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La novena regla del mag"
+    },
+    {
+      "text": "Apartar-se voluntàriament de la veritat és trair-se a un mateix.",
+      "author": "Terry Goodkind",
+      "work": "L'espasa de la veritat, La desena regla del mag"
+    }
+  ],
   "composer": {
     "label": "Missatge",
     "placeholder": "Respon…",
@@ -149,7 +201,10 @@
     "newText": "Text nou",
     "reasoning": "Raonament",
     "startedByTask": "Iniciada per la tasca {{name}}",
-    "startedByDeletedTask": "Iniciada per la tasca {{name}}, eliminada després"
+    "startedByDeletedTask": "Iniciada per la tasca {{name}}, eliminada després",
+    "toolName": "Eina",
+    "toolDuration": "Durada",
+    "toolDecision": "Aprovació"
   },
   "activity": {
     "thinking": "Pensant…",
@@ -181,7 +236,13 @@
       "deletedChat": "En un xat eliminat",
       "untitled": "Xat sense títol"
     },
-    "usedOf": "Ha utilitzat {{name}} de {{server}}"
+    "usedOf": "Ha utilitzat {{name}} de {{server}}",
+    "browserOpened": "Ha obert el navegador",
+    "browserPage": "Ha obert una pàgina",
+    "browserRead": "Ha llegit la pàgina",
+    "browserClicked": "Ha fet clic",
+    "browserTyped": "Ha escrit",
+    "browserUsed": "Ha usat el navegador"
   },
   "rewind": {
     "title": "Vols enviar el missatge editat?",
@@ -242,7 +303,8 @@
     "members": "Membres",
     "memory": "Memòria",
     "skills": "Habilitats",
-    "tasks": "Tasques"
+    "tasks": "Tasques",
+    "instance": "Instància"
   },
   "connection": {
     "title": "Afegeix una connexió",
@@ -328,7 +390,8 @@
     "model_egress_refused": "El model d'aquest xat s'executa de manera remota i només s'admeten models locals, així que no s'ha enviat res. Tria un model local al quadre de missatge.",
     "model_tool_misuse": "El model ha continuat fent servir una de les seves eines de manera incorrecta i no ha pogut continuar. Torna-ho a provar o tria un altre model al quadre de missatge.",
     "model_context_exceeded": "El model s'ha quedat sense espai abans de poder respondre: la conversa ja no cap a la seva finestra de context. Comença una conversa nova, tria un altre model o demana a un administrador de la llar que doni al servidor del model una finestra de context més gran (a Ollama, num_ctx).",
-    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat."
+    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat.",
+    "budget_exhausted": "S'ha esgotat el pressupost que l'administrador de la llar t'ha assignat, així que no s'ha enviat res. Demana-li que l'augmenti o espera el següent període."
   },
   "update": {
     "ready": "Hi ha una versió nova de Sibillo a punt",
@@ -340,7 +403,29 @@
     "day": "Últimes 24 hores",
     "month": "Últims 30 dies",
     "context": "Context utilitzat",
-    "contextValue": "Context {{used}} de {{size}} tokens · {{percent}}%"
+    "contextValue": "Context {{used}} de {{size}} tokens · {{percent}}%",
+    "page": "Ús",
+    "hint": "Què han consumit les teves peticions als models, i què queda del pressupost que un administrador de la llar t'ha assignat.",
+    "title": "Ús",
+    "noBudget": "Sense pressupost: no hi ha cap límit.",
+    "usedOf": "{{used}} de {{limit}}",
+    "since": "Des del {{date}}",
+    "nothing": "Cap ús",
+    "local": "{{tokens}} en models locals",
+    "remote": "{{tokens}} en models remots",
+    "tokens_one": "{{formatted}} token",
+    "tokens_many": "{{formatted}} de tokens",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} petició",
+    "requests_many": "{{formatted}} de peticions",
+    "requests_other": "{{formatted}} peticions",
+    "unpriced_one": "{{formatted}} petició a un model remot sense preu conegut, que cap límit de cost no compta",
+    "unpriced_many": "{{formatted}} de peticions a models remots sense preu conegut, que cap límit de cost no compta",
+    "unpriced_other": "{{formatted}} peticions a models remots sense preu conegut, que cap límit de cost no compta",
+    "lastDays": "Últims 30 dies",
+    "byMonth": "Per mes",
+    "byModel": "Per model",
+    "zone": "Dies i mesos en {{zone}}."
   },
   "files": {
     "fullView": "Vista completa",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} de {{total}} activades",
     "toolGroups": {
       "web": "Web",
+      "browser": "Navegador",
       "commands": "Ordres",
       "files": "Fitxers",
       "showing": "Mostrar fitxers",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "Cercar a la web",
       "read_page": "Llegir pàgines web",
+      "browser_goto": "Obrir pàgines al navegador",
+      "browser_markdown": "Llegir la pàgina oberta",
+      "browser_tree": "Mostrar l'estructura de la pàgina oberta",
+      "browser_links": "Llistar els enllaços de la pàgina",
+      "browser_interactive_elements": "Llistar el que es pot clicar o omplir",
+      "browser_find_element": "Trobar elements de la pàgina",
+      "browser_click": "Fer clic",
+      "browser_fill": "Escriure en camps",
+      "browser_press": "Prémer tecles",
+      "browser_select_option": "Triar de menús",
+      "browser_set_checked": "Marcar caselles",
+      "browser_hover": "Situar-se sobre elements",
+      "browser_scroll": "Desplaçar",
+      "browser_wait_for_selector": "Esperar un element",
+      "browser_wait_for_state": "Esperar que la pàgina es carregui",
+      "browser_evaluate": "Executar scripts a la pàgina",
+      "browser_extract": "Extreure dades de la pàgina",
+      "browser_run": "Executar un script del navegador en diverses pàgines",
+      "browser_download": "Descarregar fitxers amb el navegador",
+      "browser_get_url": "Veure l'adreça de la pàgina oberta",
+      "browser_popups": "Canviar a les finestres que ha obert la pàgina",
+      "browser_page_tools": "Veure les eines de la pàgina per a agents",
+      "browser_call_page_tool": "Usar les eines de la pàgina per a agents",
       "run_command": "Executar una ordre",
       "start_command": "Iniciar una ordre en segon pla",
       "check_command": "Comprovar una ordre en segon pla",
@@ -465,7 +574,17 @@
       "search_conversations": "Cercar als teus xats",
       "read_conversation": "Llegir un dels teus xats",
       "delegate": "Delegar la feina",
-      "request_internet_access": "Demanar accés a internet"
+      "request_internet_access": "Demanar accés a internet",
+      "current_location": "Ubicació d'un dispositiu",
+      "take_photo": "Foto d'un dispositiu",
+      "pick_file": "Fitxer d'un dispositiu",
+      "device_run_command": "Ordres en un dispositiu",
+      "device_read_file": "Llegir fitxers d'un dispositiu",
+      "device_write_file": "Escriure fitxers en un dispositiu",
+      "device_edit_file": "Modificar fitxers d'un dispositiu",
+      "device_list_directory": "Llistar directoris d'un dispositiu",
+      "device_find_files": "Trobar fitxers en un dispositiu",
+      "device_search_text": "Cercar text en un dispositiu"
     },
     "cannotReason": "Aquest model no pot raonar.",
     "additional": "Instruccions addicionals",
@@ -716,7 +835,53 @@
     "remove": "Elimina les claus d'accés",
     "removeLabel": "Elimina les claus d'accés de {{username}}",
     "removeTitle": "Eliminar les claus d'accés de {{name}}?",
-    "removeBody": "A partir d'aleshores, {{username}} iniciarà sessió només amb la contrasenya, fins que torni a afegir una clau d'accés. Les seves sessions obertes es mantindran iniciades."
+    "removeBody": "A partir d'aleshores, {{username}} iniciarà sessió només amb la contrasenya, fins que torni a afegir una clau d'accés. Les seves sessions obertes es mantindran iniciades.",
+    "list": "Persones",
+    "add": "Afegir un membre",
+    "addHint": "Entren amb aquest nom d'usuari i contrasenya, i tot seguit trien una contrasenya pròpia.",
+    "addButton": "Afegir",
+    "added": "{{name}} afegit",
+    "taken": "Aquest nom d'usuari ja està en ús.",
+    "invalid": "Revisa els camps: un nom d'usuari amb lletres minúscules, xifres, punts, guions i guions baixos, i una contrasenya d'almenys 12 caràcters.",
+    "username": "Nom d'usuari",
+    "usernameHint": "Lletres minúscules, xifres, punts, guions i guions baixos.",
+    "name": "Nom",
+    "initialPassword": "Contrasenya inicial",
+    "initialPasswordHint": "Almenys 12 caràcters. Dona-la tu mateix: la canviaran en el seu següent inici de sessió.",
+    "role": "Rol",
+    "roles": {
+      "member": "Membre",
+      "tenant_admin": "Administrador de la llar"
+    },
+    "manage": "Gestiona {{username}}",
+    "open": "Gestiona",
+    "back": "Tots els membres",
+    "you": "Tu",
+    "disabled": "Desactivat",
+    "account": "Compte",
+    "state": "Inici de sessió",
+    "stateEnabled": "Pot iniciar sessió.",
+    "stateDisabled": "Desactivat: no pot iniciar sessió, i les seves dades es conserven.",
+    "disable": "Desactiva el compte",
+    "enable": "Activa el compte",
+    "lastAdmin": "La llar necessita un administrador actiu.",
+    "password": "Contrasenya",
+    "passwordHint": "Si l'ha oblidada: en el seu següent inici de sessió en triarà una de nova, i tots els seus dispositius tancaran la sessió.",
+    "reset": "Dona una nova contrasenya inicial",
+    "resetTitle": "Dona a {{name}} una nova contrasenya inicial",
+    "resetHint": "Tots els dispositius de {{name}} tancaran la sessió. Les seves claus d'accés es mantenen: encara les necessitarà per iniciar sessió.",
+    "newPassword": "Nova contrasenya inicial",
+    "setPassword": "Estableix la contrasenya",
+    "passwordSet": "S'ha establert una nova contrasenya inicial",
+    "passkeysRow": "Claus d'accés",
+    "deleteGroup": "Eliminació del compte",
+    "delete": "Elimina el compte",
+    "deleteHint": "Elimina tot el que és seu, de manera definitiva.",
+    "deleteNeedsDisable": "Desactiva el compte per poder-lo eliminar.",
+    "deleteTitle": "Eliminar {{name}}?",
+    "deleteBody": "Tot el que és de {{name}} s'eliminarà de manera definitiva: les seves converses i fitxers, la memòria, les habilitats, les tasques, la configuració i l'ús. Això no es pot desfer.",
+    "deleteBusy": "Una de les seves respostes encara s'està executant. Torna-ho a provar quan hagi acabat.",
+    "deleted": "{{name}} eliminat"
   },
   "memory": {
     "title": "Memòria",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "Accés a internet",
     "switchHint": "Permet a l'assistent cercar a la web, llegir pàgines i utilitzar internet"
+  },
+  "steps": {
+    "count_one": "{{count}} pas",
+    "count_many": "{{count}} de passos",
+    "count_other": "{{count}} passos",
+    "earlier_one": "{{count}} pas anterior",
+    "earlier_many": "{{count}} de passos anteriors",
+    "earlier_other": "{{count}} passos anteriors"
+  },
+  "budget": {
+    "title": "Pressupost",
+    "hint": "Límits per a l'ús de les peticions de {{name}}: els models remots tenen cost econòmic, els locals usen el maquinari de la llar, i es compten en tokens. Un període comença a mitjanit a l'hora del dispositiu, {{zone}}.",
+    "cost": "Límit de cost ({{currency}})",
+    "costHint": "Per a models remots. Buit per no posar cap límit.",
+    "costPeriod": "Període del límit de cost",
+    "tokens": "Límit de tokens",
+    "tokensHint": "Per a models locals: els tokens que llegeixen i escriuen. Buit per no posar cap límit.",
+    "tokensPeriod": "Període del límit de tokens",
+    "none": "Sense límit",
+    "periods": {
+      "day": "Per dia",
+      "week": "Per setmana, des de dilluns",
+      "month": "Per mes"
+    },
+    "save": "Desa el pressupost",
+    "saved": "Pressupost desat",
+    "invalid": "Introdueix un import superior a zero, amb un màxim de 4 decimals, i un nombre enter de tokens.",
+    "failed": "No s'ha pogut desar el pressupost.",
+    "share": {
+      "cost": {
+        "day": "El {{percent}}% del límit de cost d'avui",
+        "week": "El {{percent}}% del límit de cost d'aquesta setmana",
+        "month": "El {{percent}}% del límit de cost d'aquest mes"
+      },
+      "tokens": {
+        "day": "El {{percent}}% del límit de tokens d'avui",
+        "week": "El {{percent}}% del límit de tokens d'aquesta setmana",
+        "month": "El {{percent}}% del límit de tokens d'aquest mes"
+      }
+    },
+    "until": "Torna a començar el {{until}}.",
+    "warning": "Has usat {{share}}. Torna a començar el {{until}}.",
+    "exhausted": "S'ha esgotat el pressupost que ha establert l'administrador de la llar: {{share}}. No s'enviarà res més fins al {{until}}."
+  },
+  "devices": {
+    "title": "Dispositius",
+    "hint": "Cada navegador on has iniciat sessió a Sibillo és un dels teus dispositius. Mentre és obert, l'assistent li pot demanar, amb la teva aprovació cada vegada, la ubicació, una foto o un fitxer.",
+    "none": "Encara no hi ha dispositius",
+    "thisDevice": "Aquest dispositiu",
+    "online": "Connectat ara",
+    "onlineBadge": "En línia",
+    "offlineBadge": "Fora de línia",
+    "lastSeen": "Vist per última vegada el {{date}}",
+    "neverConnected": "Encara no s'ha connectat",
+    "browserOn": "{{browser}} a {{os}}",
+    "battery": "Bateria {{level}}%",
+    "batteryCharging": "Bateria {{level}}%, carregant",
+    "rename": "Canvia el nom",
+    "name": "Nom del dispositiu",
+    "save": "Desa",
+    "renameFailed": "No s'ha pogut canviar el nom del dispositiu",
+    "connections": "Connexions",
+    "connectionsOf": "Connexions de {{device}}",
+    "noConnections": "Cap connexió en els últims 30 dies",
+    "connectedFromTo": "Connectat del {{from}} al {{to}}",
+    "connectedSince": "Connectat des del {{from}}",
+    "pair": "Vincula un dispositiu",
+    "pairHint": "Vincula una de les teves màquines Linux: instal·la-hi el servei de dispositius de Sibillo, executa sudo sibillo-device pair amb l'adreça d'aquesta instància i escriu aquí el codi que mostri.",
+    "pairingCode": "Codi de vinculació",
+    "lookUp": "Cerca",
+    "lookUpFailed": "Cap dispositiu espera amb aquest codi: revisa'l, o torna a executar sibillo-device pair.",
+    "tooManyAttempts": "S'han provat massa codis: espera uns minuts i torna-ho a provar.",
+    "confirmTitle": "Vincular aquest dispositiu?",
+    "requestFrom": "{{os}}, servei de dispositius {{version}}",
+    "requestSource": "Sol·licitat des de {{address}} el {{date}}",
+    "requestSourceUnknown": "Sol·licitat el {{date}}",
+    "pairWarning": "Vincula'l només si aquest codi el mostra la teva pròpia màquina. Un dispositiu vinculat rep les crides que aproves i les respon: no confirmis mai un codi que t'hagi donat algú altre.",
+    "pairConfirm": "Vincula",
+    "cancel": "Cancel·la",
+    "pairFailed": "No s'ha pogut vincular el dispositiu",
+    "paired": "{{name}} està vinculat",
+    "neverConnectedPaired": "Encara no s'ha connectat mai",
+    "deviceService": "Servei de dispositius {{version}} a {{os}}",
+    "runsAs": "S'executa com a {{account}}",
+    "runsAsSudo": "S'executa com a {{account}}, amb sudo",
+    "needsUpdateInstance": "La instància necessita una actualització per comunicar-se amb aquest dispositiu.",
+    "needsUpdateDevice": "Aquest dispositiu necessita una actualització: actualitza sibillo-device en ell.",
+    "revoke": "Revoca",
+    "revokeTitle": "Revocar {{device}}?",
+    "revokeBody": "Es desconnecta de seguida i no es pot tornar a connectar: un navegador tanca la sessió, i una màquina s'ha de tornar a vincular.",
+    "revokeThisBody": "Aquest navegador tancarà la sessió de seguida.",
+    "revokeFailed": "No s'ha pogut revocar el dispositiu",
+    "takes": {
+      "current_location": "la seva ubicació",
+      "take_photo": "una foto",
+      "pick_file": "un fitxer",
+      "device_run_command": "la sortida d'una ordre",
+      "device_read_file": "les línies d'un fitxer",
+      "device_write_file": "un fitxer escrit",
+      "device_edit_file": "un fitxer modificat",
+      "device_list_directory": "la llista d'un directori",
+      "device_find_files": "els fitxers trobats",
+      "device_search_text": "el text trobat"
+    },
+    "waiting": {
+      "title": "S'espera un dispositiu",
+      "online": "L'assistent espera {{what}} de {{device}}.",
+      "offline": "L'assistent espera {{what}} de {{device}}, que està fora de línia: la crida hi arribarà quan Sibillo estigui obert en ell.",
+      "hint": "Pots desistir, i l'assistent continuarà sense ell.",
+      "giveUp": "Desisteix"
+    },
+    "asked": {
+      "title": "Demanat a aquest dispositiu",
+      "photo": "L'assistent demana una foto feta amb aquest dispositiu. La vas aprovar en un altre dispositiu.",
+      "file": "L'assistent demana un fitxer d'aquest dispositiu. El vas aprovar en un altre dispositiu.",
+      "decline": "Rebutja",
+      "takePhoto": "Fes una foto",
+      "chooseFile": "Tria un fitxer"
+    }
+  },
+  "updates": {
+    "title": "Actualitzacions",
+    "hint": "La versió de Sibillo que executa aquest servidor, i com actualitzar-la.",
+    "version": "Versió",
+    "releasesTitle": "Versions",
+    "releasesHint": "Què porta cada versió, les seves correccions i què cal fer abans d'actualitzar.",
+    "releases": "Versions i registre de canvis",
+    "privacyTitle": "Sibillo no busca actualitzacions mai",
+    "privacy": "Sibillo no busca noves versions per si mateix: no envia res al projecte ni a ningú més, per respectar la privadesa de la llar. Comprovar-ho depèn de tu: mira les versions de tant en tant, sobretot per a les correccions de seguretat.",
+    "howTitle": "Com actualitzar",
+    "how": "Al servidor, a la carpeta de la instal·lació:",
+    "newCompose": "Quan una versió necessita un fitxer Compose nou, Sibillo s'atura abans de canviar res i ho diu. Aquesta ordre escriu el fitxer nou i conserva la teva configuració; després torna a iniciar-lo:"
   }
 }

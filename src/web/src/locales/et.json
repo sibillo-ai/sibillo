@@ -100,6 +100,58 @@
     "anotherQuote": "Veel üks tsitaat",
     "placeholder": "Millega saan aidata?"
   },
+  "quotes": [
+    {
+      "text": "Inimesed on rumalad. Neid võib panna uskuma mis tahes valet, sest kas nad tahavad uskuda, et see on tõsi, või kardavad, et see on tõsi.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri esimene reegel"
+    },
+    {
+      "text": "Suurim kahju võib tuleneda parimatest kavatsustest.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri teine reegel"
+    },
+    {
+      "text": "Kirg valitseb mõistust, kas paremuseks või halvemaks.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri kolmas reegel"
+    },
+    {
+      "text": "Siiras andestamises on võlu: andestamises, mida sina annad, aga veel rohkem andestamises, mida sa saad.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri neljas reegel"
+    },
+    {
+      "text": "Jälgi, mida inimesed teevad, mitte ainult seda, mida nad ütlevad, sest teod reedavad iga valetamise.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri viies reegel"
+    },
+    {
+      "text": "Ainus valitseja, kellel lased end valitseda, on mõistus.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri kuues reegel"
+    },
+    {
+      "text": "Elu on tulevik, mitte minevik.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri seitsmes reegel"
+    },
+    {
+      "text": "Teeni võit.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri kaheksas reegel"
+    },
+    {
+      "text": "Vastuolu ei saa tegelikkuses eksisteerida. Ei osaliselt ega tervikuna.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri üheksas reegel"
+    },
+    {
+      "text": "Tahtlik kõrvalekaldumine tõest on reetmine iseenda vastu.",
+      "author": "Terry Goodkind",
+      "work": "Tõe mõõk, Nõiduri kümnes reegel"
+    }
+  ],
   "composer": {
     "label": "Sõnum",
     "placeholder": "Vasta…",
@@ -148,7 +200,10 @@
     "newText": "Uus tekst",
     "reasoning": "Mõtlemine",
     "startedByTask": "Algatas ülesanne {{name}}",
-    "startedByDeletedTask": "Algatas ülesanne {{name}}, mis on vahepeal kustutatud"
+    "startedByDeletedTask": "Algatas ülesanne {{name}}, mis on vahepeal kustutatud",
+    "toolName": "Tööriist",
+    "toolDuration": "Kestus",
+    "toolDecision": "Kinnitus"
   },
   "activity": {
     "thinking": "Mõtleb…",
@@ -180,7 +235,13 @@
       "deletedChat": "Kustutatud chatis",
       "untitled": "Pealkirjata chat"
     },
-    "usedOf": "Kasutas {{server}} tööriista {{name}}"
+    "usedOf": "Kasutas {{server}} tööriista {{name}}",
+    "browserOpened": "Avas brauseri",
+    "browserPage": "Avas lehe",
+    "browserRead": "Luges lehte",
+    "browserClicked": "Klõpsas",
+    "browserTyped": "Sisestas teksti",
+    "browserUsed": "Kasutas brauserit"
   },
   "rewind": {
     "title": "Saada muudetud sõnum?",
@@ -239,7 +300,8 @@
     "members": "Liikmed",
     "memory": "Mälu",
     "skills": "Oskused",
-    "tasks": "Ülesanded"
+    "tasks": "Ülesanded",
+    "instance": "Eksemplar"
   },
   "connection": {
     "title": "Lisa ühendus",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Selle chati mudel töötab kaugelt ja lubatud on ainult kohalikud mudelid, seega ei saadetud midagi. Vali sõnumikastis kohalik mudel.",
     "model_tool_misuse": "Mudel kasutas ühte oma tööriista korduvalt valesti, mistõttu ei saanud see jätkata. Proovi uuesti või vali sõnumikastis teine mudel.",
     "model_context_exceeded": "Mudelil sai enne vastamist ruum otsa: vestlus ei mahu enam selle kontekstiaknasse. Alusta uut vestlust, vali teine mudel või palu majapidamise adminil anda mudeli serverile suurem kontekstiaken (Ollama puhul num_ctx).",
-    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi."
+    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi.",
+    "budget_exhausted": "Sinu majapidamise admini seatud eelarve on otsas, seega midagi ei saadetud. Palu tal see suurendada või oota järgmist perioodi."
   },
   "update": {
     "ready": "Sibillo uus versioon on valmis",
@@ -335,7 +398,26 @@
     "day": "Viimased 24 tundi",
     "month": "Viimased 30 päeva",
     "context": "Kasutatud kontekst",
-    "contextValue": "Kontekst {{used}} / {{size}} tokenit · {{percent}}%"
+    "contextValue": "Kontekst {{used}} / {{size}} tokenit · {{percent}}%",
+    "page": "Kasutus",
+    "hint": "Mida sinu päringud mudelitele kasutasid ja mis on majapidamise admini sulle seatud eelarvest alles.",
+    "title": "Kasutus",
+    "noBudget": "Eelarvet pole: midagi ei ole piiratud.",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "Alates {{date}}",
+    "nothing": "Kasutust pole",
+    "local": "{{tokens}} kohalikel mudelitel",
+    "remote": "{{tokens}} kaugmudelitel",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokenit",
+    "requests_one": "{{formatted}} päring",
+    "requests_other": "{{formatted}} päringut",
+    "unpriced_one": "{{formatted}} päring kaugmudelile, mille hind pole teada, ja seda ei arvesta ükski kulupiirang",
+    "unpriced_other": "{{formatted}} päringut kaugmudelitele, mille hind pole teada, ja neid ei arvesta ükski kulupiirang",
+    "lastDays": "Viimased 30 päeva",
+    "byMonth": "Kuude kaupa",
+    "byModel": "Mudelite kaupa",
+    "zone": "Päevad ja kuud ajavööndis {{zone}}."
   },
   "files": {
     "fullView": "Täisvaade",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}}/{{total}} sees",
     "toolGroups": {
       "web": "Veeb",
+      "browser": "Brauser",
       "commands": "Käsud",
       "files": "Failid",
       "showing": "Failide näitamine",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Otsi veebist",
       "read_page": "Loe veebilehti",
+      "browser_goto": "Lehtede avamine brauseris",
+      "browser_markdown": "Avatud lehe lugemine",
+      "browser_tree": "Avatud lehe struktuuri vaatamine",
+      "browser_links": "Lehe linkide loetelu",
+      "browser_interactive_elements": "Loetelu sellest, mida saab klõpsata või täita",
+      "browser_find_element": "Lehe elementide otsimine",
+      "browser_click": "Klõpsamine",
+      "browser_fill": "Väljade täitmine",
+      "browser_press": "Klahvide vajutamine",
+      "browser_select_option": "Valikute tegemine menüüdest",
+      "browser_set_checked": "Märkeruutude märkimine",
+      "browser_hover": "Hiire viimine elementide kohale",
+      "browser_scroll": "Kerimine",
+      "browser_wait_for_selector": "Elemendi ootamine",
+      "browser_wait_for_state": "Lehe laadimise ootamine",
+      "browser_evaluate": "Skriptide käivitamine lehel",
+      "browser_extract": "Andmete väljavõtmine lehelt",
+      "browser_run": "Brauseriskripti käivitamine mitmel lehel",
+      "browser_download": "Failide allalaadimine brauseriga",
+      "browser_get_url": "Avatud lehe aadressi vaatamine",
+      "browser_popups": "Lehe avatud akende vahetamine",
+      "browser_page_tools": "Lehe agentidele mõeldud tööriistade vaatamine",
+      "browser_call_page_tool": "Lehe agentidele mõeldud tööriistade kasutamine",
       "run_command": "Käivita käsk",
       "start_command": "Käivita käsk taustal",
       "check_command": "Kontrolli taustal töötavat käsku",
@@ -460,7 +566,17 @@
       "search_conversations": "Otsi sinu chat'idest",
       "read_conversation": "Loe üht sinu chat'i",
       "delegate": "Delegeeri töö",
-      "request_internet_access": "Küsi interneti ligipääsu"
+      "request_internet_access": "Küsi interneti ligipääsu",
+      "current_location": "Seadme asukoht",
+      "take_photo": "Foto seadmest",
+      "pick_file": "Fail seadmest",
+      "device_run_command": "Käsud seadmes",
+      "device_read_file": "Failide lugemine seadmes",
+      "device_write_file": "Failide kirjutamine seadmes",
+      "device_edit_file": "Failide muutmine seadmes",
+      "device_list_directory": "Kaustade loetelu seadmes",
+      "device_find_files": "Failide otsimine seadmes",
+      "device_search_text": "Teksti otsimine seadmes"
     },
     "cannotReason": "See mudel ei oska mõelda.",
     "additional": "Täiendav juhis",
@@ -707,7 +823,53 @@
     "remove": "Eemalda passkeyd",
     "removeLabel": "Eemalda kasutaja {{username}} passkeyd",
     "removeTitle": "Kas eemaldada kasutaja {{name}} passkeyd?",
-    "removeBody": "{{username}} logib siis sisse ainult oma parooliga, kuni lisab uuesti passkey. Tema avatud sessioonid jäävad sisselogituks."
+    "removeBody": "{{username}} logib siis sisse ainult oma parooliga, kuni lisab uuesti passkey. Tema avatud sessioonid jäävad sisselogituks.",
+    "list": "Inimesed",
+    "add": "Lisa liige",
+    "addHint": "Nad logivad sisse selle kasutajanime ja parooliga ning valivad kohe endale uue parooli.",
+    "addButton": "Lisa",
+    "added": "{{name}} lisatud",
+    "taken": "See kasutajanimi on juba võetud.",
+    "invalid": "Kontrolli välju: kasutajanimi väiketähtedest, numbritest, punktidest, kriipsudest ja allkriipsudest ning parool vähemalt 12 märgist.",
+    "username": "Kasutajanimi",
+    "usernameHint": "Väiketähed, numbrid, punktid, kriipsud ja allkriipsud.",
+    "name": "Nimi",
+    "initialPassword": "Algparool",
+    "initialPasswordHint": "Vähemalt 12 märki. Anna see ise edasi: nad vahetavad selle oma järgmisel sisselogimisel.",
+    "role": "Roll",
+    "roles": {
+      "member": "Liige",
+      "tenant_admin": "Majapidamise admin"
+    },
+    "manage": "Halda: {{username}}",
+    "open": "Halda",
+    "back": "Kõik liikmed",
+    "you": "Sina",
+    "disabled": "Keelatud",
+    "account": "Konto",
+    "state": "Sisselogimine",
+    "stateEnabled": "Saab sisse logida.",
+    "stateDisabled": "Keelatud: sisse logida ei saa, kuid nende andmed säilivad.",
+    "disable": "Keela konto",
+    "enable": "Luba konto",
+    "lastAdmin": "Majapidamisel peab olema vähemalt üks lubatud admin.",
+    "password": "Parool",
+    "passwordHint": "Kui nad on parooli unustanud: nad valivad järgmisel sisselogimisel uue ja kõik nende seadmed logitakse välja.",
+    "reset": "Anna uus algparool",
+    "resetTitle": "Anna kasutajale {{name}} uus algparool",
+    "resetHint": "Kõigi kasutaja {{name}} seadmete sisselogimine lõpetatakse. Pääsuvõtmed jäävad alles: sisselogimiseks on neid ikka vaja.",
+    "newPassword": "Uus algparool",
+    "setPassword": "Määra parool",
+    "passwordSet": "Uus algparool on määratud",
+    "passkeysRow": "Pääsuvõtmed",
+    "deleteGroup": "Konto kustutamine",
+    "delete": "Kustuta konto",
+    "deleteHint": "Kustutab kõik tema andmed jäädavalt.",
+    "deleteNeedsDisable": "Konto kustutamiseks keela see kõigepealt.",
+    "deleteTitle": "Kas kustutada {{name}}?",
+    "deleteBody": "Kõik kasutaja {{name}} andmed kustutatakse jäädavalt: vestlused ja failid, mälu, oskused, ülesanded, seaded ja kasutus. Seda ei saa tagasi võtta.",
+    "deleteBusy": "Üks tema vastustest on veel töös. Proovi uuesti, kui see on lõppenud.",
+    "deleted": "{{name}} kustutatud"
   },
   "memory": {
     "title": "Mälu",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internetiühendus",
     "switchHint": "Lubab assistendil veebist otsida, lehti lugeda ja internetti kasutada"
+  },
+  "steps": {
+    "count_one": "{{count}} samm",
+    "count_other": "{{count}} sammu",
+    "earlier_one": "{{count}} varasem samm",
+    "earlier_other": "{{count}} varasemat sammu"
+  },
+  "budget": {
+    "title": "Eelarve",
+    "hint": "Piirangud kasutaja {{name}} päringute kulule: kaugmudelid maksavad raha, kohalikud kasutavad majapidamise riistvara, ja need arvestatakse tokenites. Periood algab keskööl selle seadme ajavööndi järgi: {{zone}}.",
+    "cost": "Kulupiirang ({{currency}})",
+    "costHint": "Kaugmudelite puhul. Tühi tähendab piiranguta.",
+    "costPeriod": "Kulupiirangu periood",
+    "tokens": "Tokenite piirang",
+    "tokensHint": "Kohalike mudelite puhul: tokenid, mida nad loevad ja kirjutavad. Tühi tähendab piiranguta.",
+    "tokensPeriod": "Tokenite piirangu periood",
+    "none": "Piiranguta",
+    "periods": {
+      "day": "Päevas",
+      "week": "Nädalas, esmaspäevast",
+      "month": "Kuus"
+    },
+    "save": "Salvesta eelarve",
+    "saved": "Eelarve salvestatud",
+    "invalid": "Sisesta summa, mis on suurem kui null ja millel on kuni 4 kohta pärast koma, ning tokenite täisarv.",
+    "failed": "Eelarvet ei õnnestunud salvestada.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% tänasest kulupiirangust",
+        "week": "{{percent}}% sellenädalasest kulupiirangust",
+        "month": "{{percent}}% sellekuisest kulupiirangust"
+      },
+      "tokens": {
+        "day": "{{percent}}% tänasest tokenite piirangust",
+        "week": "{{percent}}% sellenädalasest tokenite piirangust",
+        "month": "{{percent}}% sellekuisest tokenite piirangust"
+      }
+    },
+    "until": "See algab uuesti {{until}}.",
+    "warning": "Oled kasutanud {{share}}. See algab uuesti {{until}}.",
+    "exhausted": "Majapidamise admini määratud eelarve on otsas: {{share}}. Rohkem ei saadeta enne {{until}}."
+  },
+  "devices": {
+    "title": "Seadmed",
+    "hint": "Iga brauser, kus oled Sibillosse sisse logitud, on üks sinu seadmetest. Kui see on avatud, võib assistent seda igal korral sinu kinnitusel paluda asukohta, fotot või faili.",
+    "none": "Seadmeid pole veel",
+    "thisDevice": "See seade",
+    "online": "Praegu võrgus",
+    "onlineBadge": "Võrgus",
+    "offlineBadge": "Võrgust väljas",
+    "lastSeen": "Viimati nähtud {{date}}",
+    "neverConnected": "Pole veel ühendatud",
+    "browserOn": "{{browser}}, {{os}}",
+    "battery": "Aku {{level}}%",
+    "batteryCharging": "Aku {{level}}%, laeb",
+    "rename": "Nimeta ümber",
+    "name": "Seadme nimi",
+    "save": "Salvesta",
+    "renameFailed": "Seadme ümbernimetamine ebaõnnestus",
+    "connections": "Ühendused",
+    "connectionsOf": "Ühendused: {{device}}",
+    "noConnections": "Viimase 30 päeva jooksul ühendusi pole",
+    "connectedFromTo": "Ühendatud ajavahemikus {{from}} kuni {{to}}",
+    "connectedSince": "Ühendatud alates {{from}}",
+    "pair": "Seo seade",
+    "pairHint": "Seo üks oma Linuxi arvutitest: installi sellele Sibillo seadmeteenus, käivita sudo sibillo-device pair selle eksemplari aadressiga ja sisesta siia kood, mida see näitab.",
+    "pairingCode": "Sidumiskood",
+    "lookUp": "Otsi",
+    "lookUpFailed": "Selle koodiga ei oota ükski seade: kontrolli seda või käivita sibillo-device pair uuesti.",
+    "tooManyAttempts": "Proovitud on liiga palju koode: oota mõni minut ja proovi uuesti.",
+    "confirmTitle": "Kas siduda see seade?",
+    "requestFrom": "{{os}}, seadmeteenus {{version}}",
+    "requestSource": "Päring aadressilt {{address}} kuupäeval {{date}}",
+    "requestSourceUnknown": "Päring kuupäeval {{date}}",
+    "pairWarning": "Seo see ainult siis, kui koodi näitab sinu enda arvuti. Seotud seade saab sinu kinnitatud kõned ja vastab neile: ära kunagi kinnita koodi, mille on sulle andnud keegi teine.",
+    "pairConfirm": "Seo",
+    "cancel": "Tühista",
+    "pairFailed": "Seadet ei õnnestunud siduda",
+    "paired": "{{name}} on seotud",
+    "neverConnectedPaired": "Pole kunagi ühendatud",
+    "deviceService": "Seadmeteenus {{version}}, {{os}}",
+    "runsAs": "Töötab kasutajana {{account}}",
+    "runsAsSudo": "Töötab kasutajana {{account}}, sudo abil",
+    "needsUpdateInstance": "Eksemplar vajab uuendamist, et sellega seadmega suhelda.",
+    "needsUpdateDevice": "See seade vajab uuendamist: uuenda sellel sibillo-device.",
+    "revoke": "Tühista õigus",
+    "revokeTitle": "Kas tühistada {{device}}?",
+    "revokeBody": "Seade katkestatakse kohe ja uuesti ühenduda ei saa: brauseri sisselogimine lõpetatakse ning arvuti tuleb uuesti siduda.",
+    "revokeThisBody": "Selle brauseri sisselogimine lõpetatakse kohe.",
+    "revokeFailed": "Seadme õiguse tühistamine ebaõnnestus",
+    "takes": {
+      "current_location": "asukohta",
+      "take_photo": "fotot",
+      "pick_file": "faili",
+      "device_run_command": "käsu väljundit",
+      "device_read_file": "faili ridu",
+      "device_write_file": "kirjutatud faili",
+      "device_edit_file": "muudetud faili",
+      "device_list_directory": "kausta loendit",
+      "device_find_files": "leitud faile",
+      "device_search_text": "leitud teksti"
+    },
+    "waiting": {
+      "title": "Ootab seadet",
+      "online": "Assistent ootab seadmelt {{device}} {{what}}.",
+      "offline": "Assistent ootab seadmelt {{device}} {{what}}, mis on võrgust väljas: kõne jõuab sinna, kui Sibillo seal avatakse.",
+      "hint": "Võid loobuda ja assistent jätkab ilma selleta.",
+      "giveUp": "Loobu"
+    },
+    "asked": {
+      "title": "Sellelt seadmelt küsitud",
+      "photo": "Assistent palub foto, mis tehakse selle seadmega. Kinnitasid selle teises seadmes.",
+      "file": "Assistent palub sellelt seadmelt faili. Kinnitasid selle teises seadmes.",
+      "decline": "Keeldu",
+      "takePhoto": "Tee foto",
+      "chooseFile": "Vali fail"
+    }
+  },
+  "updates": {
+    "title": "Uuendused",
+    "hint": "Selle serveri töötav Sibillo versioon ja uuendamise juhised.",
+    "version": "Versioon",
+    "releasesTitle": "Väljaanded",
+    "releasesHint": "Mida iga versioon toob, selle parandused ja mida teha enne uuendamist.",
+    "releases": "Väljaanded ja muudatuste loend",
+    "privacyTitle": "Sibillo ei kontrolli kunagi uuendusi",
+    "privacy": "Sibillo ei kontrolli uusi versioone iseseisvalt: ta ei saada projektile ega kellelegi teisele midagi, et austada sinu majapidamise privaatsust. Kontrollimine on sinu ülesanne: vaata aeg-ajalt väljaandeid, eelkõige turvaparanduste pärast.",
+    "howTitle": "Kuidas uuendada",
+    "how": "Serveris paigalduskausta sees:",
+    "newCompose": "Kui väljaanne vajab uut Compose-faili, peatub Sibillo enne, kui midagi muudab, ja teatab sellest. See käsk kirjutab uue faili ja jätab sinu seaded alles; seejärel käivita see uuesti:"
   }
 }

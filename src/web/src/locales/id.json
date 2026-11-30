@@ -100,6 +100,58 @@
     "anotherQuote": "Kutipan lain",
     "placeholder": "Ada yang bisa saya bantu?"
   },
+  "quotes": [
+    {
+      "text": "Manusia itu bodoh. Mereka bisa dibuat percaya pada kebohongan apa pun, entah karena mereka ingin percaya bahwa itu benar atau karena mereka takut bahwa itu benar.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Pertama Sang Penyihir"
+    },
+    {
+      "text": "Bahaya terbesar bisa datang dari niat yang paling baik.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Kedua Sang Penyihir"
+    },
+    {
+      "text": "Nafsu menguasai akal, untuk yang lebih baik atau yang lebih buruk.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Ketiga Sang Penyihir"
+    },
+    {
+      "text": "Ada keajaiban dalam pengampunan yang tulus; dalam pengampunan yang kamu berikan, dan lebih lagi dalam pengampunan yang kamu terima.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Keempat Sang Penyihir"
+    },
+    {
+      "text": "Perhatikan apa yang dilakukan orang, bukan hanya apa yang mereka katakan, karena perbuatan akan membongkar kebohongan.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Kelima Sang Penyihir"
+    },
+    {
+      "text": "Satu-satunya penguasa yang boleh kamu biarkan memerintahmu adalah akal.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Keenam Sang Penyihir"
+    },
+    {
+      "text": "Hidup adalah masa depan, bukan masa lalu.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Ketujuh Sang Penyihir"
+    },
+    {
+      "text": "Pantaskan dirimu meraih kemenangan.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Kedelapan Sang Penyihir"
+    },
+    {
+      "text": "Kontradiksi tidak mungkin ada dalam kenyataan. Tidak sebagian, dan tidak pula seluruhnya.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Kesembilan Sang Penyihir"
+    },
+    {
+      "text": "Dengan sengaja berpaling dari kebenaran adalah pengkhianatan terhadap diri sendiri.",
+      "author": "Terry Goodkind",
+      "work": "Pedang Kebenaran, Aturan Kesepuluh Sang Penyihir"
+    }
+  ],
   "composer": {
     "label": "Pesan",
     "placeholder": "Balas…",
@@ -147,7 +199,10 @@
     "newText": "Teks baru",
     "reasoning": "Penalaran",
     "startedByTask": "Dimulai oleh tugas {{name}}",
-    "startedByDeletedTask": "Dimulai oleh tugas {{name}}, yang sudah dihapus"
+    "startedByDeletedTask": "Dimulai oleh tugas {{name}}, yang sudah dihapus",
+    "toolName": "Alat",
+    "toolDuration": "Durasi",
+    "toolDecision": "Persetujuan"
   },
   "activity": {
     "thinking": "Sedang berpikir…",
@@ -179,7 +234,13 @@
       "deletedChat": "Di chat yang sudah dihapus",
       "untitled": "Chat tanpa judul"
     },
-    "usedOf": "Menggunakan {{name}} dari {{server}}"
+    "usedOf": "Menggunakan {{name}} dari {{server}}",
+    "browserOpened": "Membuka browser",
+    "browserPage": "Membuka halaman",
+    "browserRead": "Membaca halaman",
+    "browserClicked": "Mengklik",
+    "browserTyped": "Mengetik",
+    "browserUsed": "Menggunakan browser"
   },
   "rewind": {
     "title": "Kirim pesan yang sudah diubah?",
@@ -236,7 +297,8 @@
     "members": "Anggota",
     "memory": "Memori",
     "skills": "Keterampilan",
-    "tasks": "Tugas"
+    "tasks": "Tugas",
+    "instance": "Instans"
   },
   "connection": {
     "title": "Tambah koneksi",
@@ -318,7 +380,8 @@
     "model_egress_refused": "Model di chat ini berjalan jarak jauh, sedangkan hanya model lokal yang diizinkan, jadi tidak ada yang dikirim. Pilih model lokal di kotak pesan.",
     "model_tool_misuse": "Model terus memakai salah satu alatnya dengan cara yang salah, jadi tidak bisa melanjutkan. Coba lagi, atau pilih model lain di kotak pesan.",
     "model_context_exceeded": "Model kehabisan ruang sebelum bisa menjawab: percakapan ini sudah tidak muat di jendela konteksnya. Mulai percakapan baru, pilih model lain, atau minta admin rumah tangga memberi server model itu jendela konteks yang lebih besar (untuk Ollama, num_ctx).",
-    "run_step_limit": "Asisten berhenti setelah banyak langkah, sebelum selesai. Minta ia melanjutkan, dan ia akan meneruskan dari tempat ia berhenti."
+    "run_step_limit": "Asisten berhenti setelah banyak langkah, sebelum selesai. Minta ia melanjutkan, dan ia akan meneruskan dari tempat ia berhenti.",
+    "budget_exhausted": "Anggaran yang ditetapkan admin rumah tanggamu untukmu sudah habis, jadi tidak ada yang dikirim. Minta agar anggarannya dinaikkan, atau tunggu periode berikutnya."
   },
   "update": {
     "ready": "Versi baru Sibillo sudah siap",
@@ -330,7 +393,23 @@
     "day": "24 jam terakhir",
     "month": "30 hari terakhir",
     "context": "Konteks terpakai",
-    "contextValue": "Konteks {{used}} dari {{size}} token · {{percent}}%"
+    "contextValue": "Konteks {{used}} dari {{size}} token · {{percent}}%",
+    "page": "Penggunaan",
+    "hint": "Permintaanmu ke model yang sudah dipakai, dan sisa anggaran yang ditetapkan admin rumah tangga untukmu.",
+    "title": "Penggunaan",
+    "noBudget": "Tanpa anggaran: tidak ada yang dibatasi.",
+    "usedOf": "{{used}} dari {{limit}}",
+    "since": "Sejak {{date}}",
+    "nothing": "Belum ada penggunaan",
+    "local": "{{tokens}} pada model lokal",
+    "remote": "{{tokens}} pada model jarak jauh",
+    "tokens_other": "{{formatted}} token",
+    "requests_other": "{{formatted}} permintaan",
+    "unpriced_other": "{{formatted}} permintaan model jarak jauh tanpa harga yang diketahui, yang tidak dihitung oleh batas biaya mana pun",
+    "lastDays": "30 hari terakhir",
+    "byMonth": "Per bulan",
+    "byModel": "Per model",
+    "zone": "Hari dan bulan dalam zona {{zone}}."
   },
   "files": {
     "fullView": "Tampilan penuh",
@@ -410,6 +489,7 @@
     "toolsOn": "{{on}} dari {{total}} aktif",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Perintah",
       "files": "File",
       "showing": "Menampilkan file",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "Cari di web",
       "read_page": "Baca halaman web",
+      "browser_goto": "Buka halaman di browser",
+      "browser_markdown": "Baca halaman yang terbuka",
+      "browser_tree": "Lihat garis besar halaman yang terbuka",
+      "browser_links": "Daftar tautan di halaman",
+      "browser_interactive_elements": "Daftar yang bisa diklik atau diisi",
+      "browser_find_element": "Cari elemen halaman",
+      "browser_click": "Klik",
+      "browser_fill": "Isi kolom",
+      "browser_press": "Tekan tombol",
+      "browser_select_option": "Pilih dari menu",
+      "browser_set_checked": "Centang kotak",
+      "browser_hover": "Arahkan ke elemen",
+      "browser_scroll": "Gulir",
+      "browser_wait_for_selector": "Tunggu elemen",
+      "browser_wait_for_state": "Tunggu halaman dimuat",
+      "browser_evaluate": "Jalankan skrip di halaman",
+      "browser_extract": "Ambil data dari halaman",
+      "browser_run": "Jalankan skrip browser di beberapa halaman",
+      "browser_download": "Unduh file dengan browser",
+      "browser_get_url": "Lihat alamat halaman yang terbuka",
+      "browser_popups": "Beralih ke jendela yang dibuka halaman",
+      "browser_page_tools": "Lihat alat halaman untuk agen",
+      "browser_call_page_tool": "Gunakan alat halaman untuk agen",
       "run_command": "Jalankan perintah",
       "start_command": "Mulai perintah di latar belakang",
       "check_command": "Periksa perintah di latar belakang",
@@ -455,7 +558,17 @@
       "search_conversations": "Cari di chatmu",
       "read_conversation": "Baca salah satu chatmu",
       "delegate": "Delegasikan pekerjaan",
-      "request_internet_access": "Minta akses internet"
+      "request_internet_access": "Minta akses internet",
+      "current_location": "Lokasi perangkat",
+      "take_photo": "Foto dari perangkat",
+      "pick_file": "File dari perangkat",
+      "device_run_command": "Perintah di perangkat",
+      "device_read_file": "Baca file di perangkat",
+      "device_write_file": "Tulis file di perangkat",
+      "device_edit_file": "Ubah file di perangkat",
+      "device_list_directory": "Daftar direktori di perangkat",
+      "device_find_files": "Cari file di perangkat",
+      "device_search_text": "Cari teks di perangkat"
     },
     "cannotReason": "Model ini tidak bisa bernalar.",
     "additional": "Prompt tambahan",
@@ -698,7 +811,53 @@
     "remove": "Hapus passkey",
     "removeLabel": "Hapus passkey {{username}}",
     "removeTitle": "Hapus passkey {{name}}?",
-    "removeBody": "{{username}} kemudian akan masuk hanya dengan kata sandinya, sampai dia menambahkan passkey lagi. Sesi yang masih terbuka tetap masuk."
+    "removeBody": "{{username}} kemudian akan masuk hanya dengan kata sandinya, sampai dia menambahkan passkey lagi. Sesi yang masih terbuka tetap masuk.",
+    "list": "Orang",
+    "add": "Tambah anggota",
+    "addHint": "Mereka masuk dengan nama pengguna dan kata sandi ini, lalu langsung memilih kata sandi sendiri.",
+    "addButton": "Tambah",
+    "added": "{{name}} ditambahkan",
+    "taken": "Nama pengguna ini sudah dipakai.",
+    "invalid": "Periksa kolomnya: nama pengguna hanya boleh berisi huruf kecil, angka, titik, tanda hubung, dan garis bawah, serta kata sandi minimal 12 karakter.",
+    "username": "Nama pengguna",
+    "usernameHint": "Huruf kecil, angka, titik, tanda hubung, dan garis bawah.",
+    "name": "Nama",
+    "initialPassword": "Kata sandi awal",
+    "initialPasswordHint": "Minimal 12 karakter. Berikan langsung kepada mereka: mereka akan menggantinya saat masuk berikutnya.",
+    "role": "Peran",
+    "roles": {
+      "member": "Anggota",
+      "tenant_admin": "Admin rumah tangga"
+    },
+    "manage": "Kelola {{username}}",
+    "open": "Kelola",
+    "back": "Semua anggota",
+    "you": "Kamu",
+    "disabled": "Dinonaktifkan",
+    "account": "Akun",
+    "state": "Masuk",
+    "stateEnabled": "Dapat masuk.",
+    "stateDisabled": "Dinonaktifkan: tidak dapat masuk, dan datanya tetap disimpan.",
+    "disable": "Nonaktifkan akun",
+    "enable": "Aktifkan akun",
+    "lastAdmin": "Rumah tangga memerlukan admin yang aktif.",
+    "password": "Kata sandi",
+    "passwordHint": "Jika lupa: kata sandi baru dipilih saat masuk berikutnya, dan semua perangkatnya akan keluar.",
+    "reset": "Berikan kata sandi awal baru",
+    "resetTitle": "Berikan kata sandi awal baru untuk {{name}}",
+    "resetHint": "Semua perangkat {{name}} akan keluar. Passkey-nya tetap ada: tetap diperlukan untuk masuk.",
+    "newPassword": "Kata sandi awal baru",
+    "setPassword": "Atur kata sandi",
+    "passwordSet": "Kata sandi awal baru sudah diatur",
+    "passkeysRow": "Passkey",
+    "deleteGroup": "Menghapus akun",
+    "delete": "Hapus akun",
+    "deleteHint": "Menghapus semua data miliknya, secara permanen.",
+    "deleteNeedsDisable": "Nonaktifkan akun untuk menghapusnya.",
+    "deleteTitle": "Hapus {{name}}?",
+    "deleteBody": "Semua data {{name}} akan dihapus secara permanen: percakapan dan file, memori, keterampilan, tugas, pengaturan, dan penggunaannya. Tindakan ini tidak dapat dibatalkan.",
+    "deleteBusy": "Salah satu jawabannya masih berjalan. Coba lagi setelah selesai.",
+    "deleted": "{{name}} dihapus"
   },
   "memory": {
     "title": "Memori",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "Akses internet",
     "switchHint": "Memungkinkan asisten mencari di web, membaca halaman, dan menggunakan internet"
+  },
+  "steps": {
+    "count_other": "{{count}} langkah",
+    "earlier_other": "{{count}} langkah sebelumnya"
+  },
+  "budget": {
+    "title": "Anggaran",
+    "hint": "Batasan untuk permintaan {{name}}: model jarak jauh berbiaya uang, sedangkan model lokal memakai perangkat keras rumah tangga, dihitung dalam token. Periode dimulai pada tengah malam menurut zona waktu perangkat ini, {{zone}}.",
+    "cost": "Batas biaya ({{currency}})",
+    "costHint": "Untuk model jarak jauh. Kosongkan untuk tanpa batas.",
+    "costPeriod": "Periode batas biaya",
+    "tokens": "Batas token",
+    "tokensHint": "Untuk model lokal: token yang dibaca dan ditulis. Kosongkan untuk tanpa batas.",
+    "tokensPeriod": "Periode batas token",
+    "none": "Tanpa batas",
+    "periods": {
+      "day": "Per hari",
+      "week": "Per minggu, mulai Senin",
+      "month": "Per bulan"
+    },
+    "save": "Simpan anggaran",
+    "saved": "Anggaran disimpan",
+    "invalid": "Masukkan jumlah yang lebih besar dari nol, dengan paling banyak 4 desimal, dan jumlah token bulat.",
+    "failed": "Anggaran tidak dapat disimpan.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% dari batas biaya hari ini",
+        "week": "{{percent}}% dari batas biaya minggu ini",
+        "month": "{{percent}}% dari batas biaya bulan ini"
+      },
+      "tokens": {
+        "day": "{{percent}}% dari batas token hari ini",
+        "week": "{{percent}}% dari batas token minggu ini",
+        "month": "{{percent}}% dari batas token bulan ini"
+      }
+    },
+    "until": "Akan mulai lagi pada {{until}}.",
+    "warning": "Kamu sudah memakai {{share}}. Akan mulai lagi pada {{until}}.",
+    "exhausted": "Anggaran yang ditetapkan admin rumah tanggamu sudah habis: {{share}}. Tidak ada lagi yang dikirim sampai {{until}}."
+  },
+  "devices": {
+    "title": "Perangkat",
+    "hint": "Setiap peramban tempat kamu masuk ke Sibillo adalah salah satu perangkatmu. Selama terbuka, asisten dapat memintanya, dengan persetujuanmu setiap kali, untuk lokasi, foto, atau file.",
+    "none": "Belum ada perangkat",
+    "thisDevice": "Perangkat ini",
+    "online": "Sedang daring",
+    "onlineBadge": "Daring",
+    "offlineBadge": "Luring",
+    "lastSeen": "Terakhir terlihat {{date}}",
+    "neverConnected": "Belum pernah terhubung",
+    "browserOn": "{{browser}} di {{os}}",
+    "battery": "Baterai {{level}}%",
+    "batteryCharging": "Baterai {{level}}%, sedang diisi daya",
+    "rename": "Ganti nama",
+    "name": "Nama perangkat",
+    "save": "Simpan",
+    "renameFailed": "Perangkat tidak dapat diganti namanya",
+    "connections": "Koneksi",
+    "connectionsOf": "Koneksi {{device}}",
+    "noConnections": "Tidak ada koneksi dalam 30 hari terakhir",
+    "connectedFromTo": "Terhubung dari {{from}} sampai {{to}}",
+    "connectedSince": "Terhubung sejak {{from}}",
+    "pair": "Pasangkan perangkat",
+    "pairHint": "Pasangkan salah satu mesin Linux milikmu: pasang layanan perangkat Sibillo di sana, jalankan sudo sibillo-device pair dengan alamat instans ini, lalu ketik di sini kode yang ditampilkannya.",
+    "pairingCode": "Kode pemasangan",
+    "lookUp": "Cari",
+    "lookUpFailed": "Tidak ada perangkat yang menunggu dengan kode ini: periksa kembali, atau jalankan sibillo-device pair lagi.",
+    "tooManyAttempts": "Terlalu banyak kode dicoba: tunggu beberapa menit, lalu coba lagi.",
+    "confirmTitle": "Pasangkan perangkat ini?",
+    "requestFrom": "{{os}}, layanan perangkat {{version}}",
+    "requestSource": "Diminta dari {{address}} pada {{date}}",
+    "requestSourceUnknown": "Diminta pada {{date}}",
+    "pairWarning": "Pasangkan hanya jika kode ini ditampilkan oleh mesinmu sendiri. Perangkat yang dipasangkan menerima panggilan yang kamu setujui dan menjawabnya: jangan pernah mengonfirmasi kode yang diberikan orang lain.",
+    "pairConfirm": "Pasangkan",
+    "cancel": "Batal",
+    "pairFailed": "Perangkat tidak dapat dipasangkan",
+    "paired": "{{name}} sudah dipasangkan",
+    "neverConnectedPaired": "Belum pernah terhubung",
+    "deviceService": "Layanan perangkat {{version}} di {{os}}",
+    "runsAs": "Berjalan sebagai {{account}}",
+    "runsAsSudo": "Berjalan sebagai {{account}}, dengan sudo",
+    "needsUpdateInstance": "Instans perlu diperbarui agar dapat berkomunikasi dengan perangkat ini.",
+    "needsUpdateDevice": "Perangkat ini perlu diperbarui: perbarui sibillo-device di dalamnya.",
+    "revoke": "Cabut",
+    "revokeTitle": "Cabut {{device}}?",
+    "revokeBody": "Perangkat langsung diputus dan tidak dapat terhubung lagi: peramban akan keluar, dan mesin harus dipasangkan ulang.",
+    "revokeThisBody": "Peramban ini langsung keluar.",
+    "revokeFailed": "Perangkat tidak dapat dicabut",
+    "takes": {
+      "current_location": "lokasinya",
+      "take_photo": "foto",
+      "pick_file": "file",
+      "device_run_command": "keluaran sebuah perintah",
+      "device_read_file": "baris dari sebuah file",
+      "device_write_file": "file yang ditulis",
+      "device_edit_file": "file yang diubah",
+      "device_list_directory": "daftar direktori",
+      "device_find_files": "file yang ditemukan",
+      "device_search_text": "teks yang ditemukan"
+    },
+    "waiting": {
+      "title": "Menunggu perangkat",
+      "online": "Asisten menunggu {{what}} dari {{device}}.",
+      "offline": "Asisten menunggu {{what}} dari {{device}}, yang sedang luring: panggilan akan sampai begitu Sibillo dibuka di perangkat itu.",
+      "hint": "Kamu bisa menyerah, dan asisten akan lanjut tanpanya.",
+      "giveUp": "Menyerah"
+    },
+    "asked": {
+      "title": "Diminta dari perangkat ini",
+      "photo": "Asisten meminta foto yang diambil dengan perangkat ini. Kamu sudah menyetujuinya di perangkat lain.",
+      "file": "Asisten meminta file dari perangkat ini. Kamu sudah menyetujuinya di perangkat lain.",
+      "decline": "Tolak",
+      "takePhoto": "Ambil foto",
+      "chooseFile": "Pilih file"
+    }
+  },
+  "updates": {
+    "title": "Pembaruan",
+    "hint": "Versi Sibillo yang dijalankan server ini, dan cara memperbaruinya.",
+    "version": "Versi",
+    "releasesTitle": "Rilis",
+    "releasesHint": "Apa yang dibawa setiap versi, perbaikannya, dan apa yang perlu dilakukan sebelum memperbarui.",
+    "releases": "Rilis dan catatan perubahan",
+    "privacyTitle": "Sibillo tidak pernah memeriksa pembaruan",
+    "privacy": "Sibillo tidak pernah memeriksa versi baru dengan sendirinya: tidak ada yang dikirim ke proyek atau pihak lain, demi menjaga privasi rumah tanggamu. Memeriksa adalah tugasmu: lihat rilis sesekali, terutama untuk perbaikan keamanan.",
+    "howTitle": "Cara memperbarui",
+    "how": "Di server, dalam folder instalasi:",
+    "newCompose": "Saat sebuah rilis memerlukan file Compose baru, Sibillo berhenti sebelum mengubah apa pun dan memberitahukannya. Perintah ini menulis file baru dan menyimpan pengaturanmu; lalu jalankan lagi:"
   }
 }

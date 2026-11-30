@@ -100,6 +100,58 @@
     "anotherQuote": "Másik idézet",
     "placeholder": "Miben segíthetek?"
   },
+  "quotes": [
+    {
+      "text": "Az emberek ostobák. Bármilyen hazugságot el lehet hitetni velük, mert vagy el akarják hinni, hogy igaz, vagy attól félnek, hogy az.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló első szabálya"
+    },
+    {
+      "text": "A legnagyobb kárt a legjobb szándékokból fakadó tettek okozhatják.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló második szabálya"
+    },
+    {
+      "text": "A szenvedély uralja az észt, jóra vagy rosszra.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló harmadik szabálya"
+    },
+    {
+      "text": "Az őszinte megbocsátásban varázslat rejlik: a megbocsátásban, amelyet adsz, de még inkább abban, amelyet kapsz.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló negyedik szabálya"
+    },
+    {
+      "text": "Figyeld, mit tesznek az emberek, nem csak azt, amit mondanak, mert a tettek elárulják a hazugságot.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló ötödik szabálya"
+    },
+    {
+      "text": "Az egyetlen uralkodó, akinek megengedheted, hogy uralkodjon feletted, az ész.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló hatodik szabálya"
+    },
+    {
+      "text": "Az élet a jövő, nem a múlt.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló hetedik szabálya"
+    },
+    {
+      "text": "Érdemeld ki a győzelmet.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló nyolcadik szabálya"
+    },
+    {
+      "text": "Ellentmondás nem létezhet a valóságban. Sem részben, sem egészben.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló kilencedik szabálya"
+    },
+    {
+      "text": "Az igazságtól való szándékos elfordulás önmagunk elárulása.",
+      "author": "Terry Goodkind",
+      "work": "Az igazság kardja, a Varázsló tizedik szabálya"
+    }
+  ],
   "composer": {
     "label": "Üzenet",
     "placeholder": "Válasz…",
@@ -148,7 +200,10 @@
     "newText": "Új szöveg",
     "reasoning": "Gondolkodás",
     "startedByTask": "A(z) {{name}} feladat indította",
-    "startedByDeletedTask": "A(z) {{name}} feladat indította, azóta törölve."
+    "startedByDeletedTask": "A(z) {{name}} feladat indította, azóta törölve.",
+    "toolName": "Eszköz",
+    "toolDuration": "Időtartam",
+    "toolDecision": "Jóváhagyás"
   },
   "activity": {
     "thinking": "Gondolkodás…",
@@ -180,7 +235,13 @@
       "deletedChat": "Törölt chatben",
       "untitled": "Cím nélküli chat"
     },
-    "usedOf": "A(z) {{server}} {{name}} eszközét használta"
+    "usedOf": "A(z) {{server}} {{name}} eszközét használta",
+    "browserOpened": "Böngésző megnyitva",
+    "browserPage": "Oldal megnyitva",
+    "browserRead": "Oldal elolvasva",
+    "browserClicked": "Kattintás",
+    "browserTyped": "Gépelés",
+    "browserUsed": "Böngésző használata"
   },
   "rewind": {
     "title": "Elküldöd a szerkesztett üzenetet?",
@@ -239,7 +300,8 @@
     "members": "Tagok",
     "memory": "Emlékezet",
     "skills": "Készségek",
-    "tasks": "Feladatok"
+    "tasks": "Feladatok",
+    "instance": "Példány"
   },
   "connection": {
     "title": "Kapcsolat hozzáadása",
@@ -323,7 +385,8 @@
     "model_egress_refused": "A chat modellje távol fut, és csak helyi modellek engedélyezettek, ezért semmi sem lett elküldve. Válassz helyi modellt az üzenetmezőben.",
     "model_tool_misuse": "A modell többször is helytelenül használt egy eszközt, ezért nem tudta folytatni. Próbáld újra, vagy válassz másik modellt az üzenetmezőben.",
     "model_context_exceeded": "A modellnek nem maradt elég helye, mielőtt válaszolhatott volna: a beszélgetés már nem fér bele a kontextusablakába. Indíts új beszélgetést, válassz másik modellt, vagy kérd meg egy háztartás-admint, hogy nagyobb kontextusablakot adjon a modell szerverének (Ollamánál: num_ctx).",
-    "run_step_limit": "Az asszisztens sok lépés után megállt, mielőtt végzett volna. Kérd meg, hogy folytassa; onnan folytatja, ahol abbahagyta."
+    "run_step_limit": "Az asszisztens sok lépés után megállt, mielőtt végzett volna. Kérd meg, hogy folytassa; onnan folytatja, ahol abbahagyta.",
+    "budget_exhausted": "A háztartás-admin által rád állított keret elfogyott, ezért semmi nem lett elküldve. Kérd a növelését, vagy várd meg a következő időszakot."
   },
   "update": {
     "ready": "Elkészült a Sibillo új verziója",
@@ -335,7 +398,26 @@
     "day": "Elmúlt 24 óra",
     "month": "Elmúlt 30 nap",
     "context": "Felhasznált kontextus",
-    "contextValue": "Kontextus: {{used}} / {{size}} token · {{percent}}%"
+    "contextValue": "Kontextus: {{used}} / {{size}} token · {{percent}}%",
+    "page": "Használat",
+    "hint": "A modelleknek küldött kéréseid, és az a keret, amelyet a háztartás-admin állított be neked, mennyi maradt belőle.",
+    "title": "Használat",
+    "noBudget": "Nincs keret: semmi nincs korlátozva.",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "Kezdve: {{date}}",
+    "nothing": "Nincs felhasználás",
+    "local": "{{tokens}} helyi modelleken",
+    "remote": "{{tokens}} távoli modelleken",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} token",
+    "requests_one": "{{formatted}} kérés",
+    "requests_other": "{{formatted}} kérés",
+    "unpriced_one": "{{formatted}} kérés távoli modellhez ismert ár nélkül, amelyet egyik költséghatár sem számol",
+    "unpriced_other": "{{formatted}} kérés távoli modellhez ismert ár nélkül, amelyeket egyik költséghatár sem számol",
+    "lastDays": "Elmúlt 30 nap",
+    "byMonth": "Havonta",
+    "byModel": "Modellenként",
+    "zone": "A napok és hónapok ideje: {{zone}}."
   },
   "files": {
     "fullView": "Teljes nézet",
@@ -415,6 +497,7 @@
     "toolsOn": "{{total}} eszközből {{on}} bekapcsolva",
     "toolGroups": {
       "web": "Web",
+      "browser": "Böngésző",
       "commands": "Parancsok",
       "files": "Fájlok",
       "showing": "Fájlok megjelenítése",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Keresés a weben",
       "read_page": "Weboldalak olvasása",
+      "browser_goto": "Oldalak megnyitása a böngészőben",
+      "browser_markdown": "A megnyitott oldal olvasása",
+      "browser_tree": "A megnyitott oldal vázlatának megtekintése",
+      "browser_links": "Az oldal linkjeinek listázása",
+      "browser_interactive_elements": "Listázás: mire lehet kattintani vagy mit lehet kitölteni",
+      "browser_find_element": "Oldalelemek keresése",
+      "browser_click": "Kattintás",
+      "browser_fill": "Gépelés mezőkbe",
+      "browser_press": "Billentyűk lenyomása",
+      "browser_select_option": "Választás menükből",
+      "browser_set_checked": "Jelölőnégyzetek bejelölése",
+      "browser_hover": "Az egérmutató elemekre helyezése",
+      "browser_scroll": "Görgetés",
+      "browser_wait_for_selector": "Várakozás egy elemre",
+      "browser_wait_for_state": "Várakozás az oldal betöltésére",
+      "browser_evaluate": "Szkriptek futtatása az oldalon",
+      "browser_extract": "Adatok kinyerése az oldalról",
+      "browser_run": "Böngészőszkript futtatása több oldalon",
+      "browser_download": "Fájlok letöltése a böngészővel",
+      "browser_get_url": "A megnyitott oldal címének megtekintése",
+      "browser_popups": "Váltás az oldal által megnyitott ablakokra",
+      "browser_page_tools": "Az oldal ügynököknek szóló eszközeinek megtekintése",
+      "browser_call_page_tool": "Az oldal ügynököknek szóló eszközeinek használata",
       "run_command": "Parancs futtatása",
       "start_command": "Parancs indítása a háttérben",
       "check_command": "Háttérben futó parancs ellenőrzése",
@@ -460,7 +566,17 @@
       "search_conversations": "Keresés a chatjeidben",
       "read_conversation": "Egy chat elolvasása",
       "delegate": "Munka delegálása",
-      "request_internet_access": "Internethozzáférés kérése"
+      "request_internet_access": "Internethozzáférés kérése",
+      "current_location": "Eszköz helyzete",
+      "take_photo": "Fénykép egy eszközről",
+      "pick_file": "Fájl egy eszközről",
+      "device_run_command": "Parancsok egy eszközön",
+      "device_read_file": "Fájlok olvasása egy eszközön",
+      "device_write_file": "Fájlok írása egy eszközön",
+      "device_edit_file": "Fájlok módosítása egy eszközön",
+      "device_list_directory": "Mappák listázása egy eszközön",
+      "device_find_files": "Fájlok keresése egy eszközön",
+      "device_search_text": "Szöveg keresése egy eszközön"
     },
     "cannotReason": "Ez a modell nem tud gondolkodni.",
     "additional": "Kiegészítő utasítás",
@@ -707,7 +823,53 @@
     "remove": "Passkey-k eltávolítása",
     "removeLabel": "{{username}} passkey-jeinek eltávolítása",
     "removeTitle": "Eltávolítod {{name}} passkey-jeit?",
-    "removeBody": "{{username}} ezután csak a jelszavával jelentkezik be, amíg újra nem ad hozzá passkeyt. A nyitott munkamenetei bejelentkezve maradnak."
+    "removeBody": "{{username}} ezután csak a jelszavával jelentkezik be, amíg újra nem ad hozzá passkeyt. A nyitott munkamenetei bejelentkezve maradnak.",
+    "list": "Emberek",
+    "add": "Tag hozzáadása",
+    "addHint": "Ezzel a felhasználónévvel és jelszóval jelentkeznek be, és azonnal saját jelszót választanak.",
+    "addButton": "Hozzáadás",
+    "added": "{{name}} hozzáadva",
+    "taken": "Ez a felhasználónév foglalt.",
+    "invalid": "Ellenőrizd a mezőket: a felhasználónév kisbetűket, számokat, pontokat, kötőjeleket és aláhúzásokat tartalmazhat, a jelszó pedig legalább 12 karakter legyen.",
+    "username": "Felhasználónév",
+    "usernameHint": "Kisbetűk, számok, pontok, kötőjelek és aláhúzások.",
+    "name": "Név",
+    "initialPassword": "Kezdeti jelszó",
+    "initialPasswordHint": "Legalább 12 karakter. Add át személyesen: a következő bejelentkezéskor kicseréli.",
+    "role": "Szerep",
+    "roles": {
+      "member": "Tag",
+      "tenant_admin": "Háztartás-admin"
+    },
+    "manage": "{{username}} kezelése",
+    "open": "Kezelés",
+    "back": "Összes tag",
+    "you": "Te",
+    "disabled": "Letiltva",
+    "account": "Fiók",
+    "state": "Bejelentkezés",
+    "stateEnabled": "Be tud jelentkezni.",
+    "stateDisabled": "Letiltva: nem tud bejelentkezni, az adatai megmaradnak.",
+    "disable": "Fiók letiltása",
+    "enable": "Fiók engedélyezése",
+    "lastAdmin": "A háztartásnak kell legyen egy engedélyezett adminisztrátora.",
+    "password": "Jelszó",
+    "passwordHint": "Ha valaki elfelejti: a következő bejelentkezéskor új jelszót választ, és minden eszközéről kijelentkezik.",
+    "reset": "Új kezdeti jelszó megadása",
+    "resetTitle": "Új kezdeti jelszó megadása: {{name}}",
+    "resetHint": "{{name}} minden eszköze kijelentkezik. A passkey-k megmaradnak: a bejelentkezéshez továbbra is szükség van rájuk.",
+    "newPassword": "Új kezdeti jelszó",
+    "setPassword": "Jelszó beállítása",
+    "passwordSet": "Az új kezdeti jelszó beállítva",
+    "passkeysRow": "Passkey-k",
+    "deleteGroup": "Fiók törlése",
+    "delete": "Fiók törlése",
+    "deleteHint": "Minden adatát véglegesen törli.",
+    "deleteNeedsDisable": "A törléshez előbb tiltsd le a fiókot.",
+    "deleteTitle": "Törlöd: {{name}}?",
+    "deleteBody": "{{name}} minden adata véglegesen törlődik: a beszélgetései és fájljai, emlékezete, készségei, feladatai, beállításai és használata. Ez nem vonható vissza.",
+    "deleteBusy": "Az egyik válasz még fut. Próbáld újra, ha befejeződött.",
+    "deleted": "{{name}} törölve"
   },
   "memory": {
     "title": "Emlékezet",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internethozzáférés",
     "switchHint": "Lehetővé teszi, hogy az asszisztens a weben keressen, oldalakat olvasson és internetezzen."
+  },
+  "steps": {
+    "count_one": "{{count}} lépés",
+    "count_other": "{{count}} lépés",
+    "earlier_one": "{{count}} korábbi lépés",
+    "earlier_other": "{{count}} korábbi lépés"
+  },
+  "budget": {
+    "title": "Keret",
+    "hint": "A {{name}} kéréseire vonatkozó korlátok: a távoli modellek pénzbe kerülnek, a helyiek a háztartás hardverét használják, tokenekben mérve. Az időszak éjfélkor kezdődik ennek az eszköznek az időzónája szerint: {{zone}}.",
+    "cost": "Költséghatár ({{currency}})",
+    "costHint": "Távoli modellekre. Üresen hagyva nincs korlát.",
+    "costPeriod": "Költséghatár időszaka",
+    "tokens": "Tokenhatár",
+    "tokensHint": "Helyi modellekre: az általuk olvasott és írt tokenek. Üresen hagyva nincs korlát.",
+    "tokensPeriod": "Tokenhatár időszaka",
+    "none": "Nincs korlát",
+    "periods": {
+      "day": "Naponta",
+      "week": "Hetente, hétfőtől",
+      "month": "Havonta"
+    },
+    "save": "Keret mentése",
+    "saved": "Keret mentve",
+    "invalid": "Adj meg nullánál nagyobb összeget, legfeljebb 4 tizedesjegyre, és egész számú tokenhatárt.",
+    "failed": "A keretet nem sikerült menteni.",
+    "share": {
+      "cost": {
+        "day": "A mai költséghatár {{percent}}%-a",
+        "week": "Az e heti költséghatár {{percent}}%-a",
+        "month": "Az e havi költséghatár {{percent}}%-a"
+      },
+      "tokens": {
+        "day": "A mai tokenhatár {{percent}}%-a",
+        "week": "Az e heti tokenhatár {{percent}}%-a",
+        "month": "Az e havi tokenhatár {{percent}}%-a"
+      }
+    },
+    "until": "Újraindul: {{until}}.",
+    "warning": "Felhasználtad: {{share}}. Újraindul: {{until}}.",
+    "exhausted": "A háztartás-admin által beállított keret elfogyott: {{share}}. {{until}}-ig nem küldünk többet."
+  },
+  "devices": {
+    "title": "Eszközök",
+    "hint": "Minden böngésző, ahol be vagy jelentkezve a Sibillo-ba, az egyik eszközöd. Amíg nyitva van, az asszisztens minden alkalommal a te jóváhagyásoddal kérhet tőle helyet, fényképet vagy fájlt.",
+    "none": "Még nincs eszköz",
+    "thisDevice": "Ez az eszköz",
+    "online": "Most online",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Utoljára látva: {{date}}",
+    "neverConnected": "Még nem csatlakozott",
+    "browserOn": "{{browser}}, {{os}} alatt",
+    "battery": "Akkumulátor: {{level}}%",
+    "batteryCharging": "Akkumulátor: {{level}}%, töltés alatt",
+    "rename": "Átnevezés",
+    "name": "Eszköz neve",
+    "save": "Mentés",
+    "renameFailed": "Az eszközt nem sikerült átnevezni",
+    "connections": "Kapcsolatok",
+    "connectionsOf": "{{device}} kapcsolatai",
+    "noConnections": "Az elmúlt 30 napban nincs kapcsolat",
+    "connectedFromTo": "Csatlakozva: {{from}} – {{to}}",
+    "connectedSince": "Csatlakozva: {{from}} óta",
+    "pair": "Eszköz párosítása",
+    "pairHint": "Párosíts egy saját Linux gépet: telepítsd rá a Sibillo eszközszolgáltatást, futtasd a sudo sibillo-device pair parancsot ennek a példánynak a címével, és ide írd be a megjelenített kódot.",
+    "pairingCode": "Párosítókód",
+    "lookUp": "Keresés",
+    "lookUpFailed": "Ezzel a kóddal nem vár eszköz: ellenőrizd, vagy futtasd újra a sibillo-device pair parancsot.",
+    "tooManyAttempts": "Túl sok kódot próbáltak ki: várj pár percet, és próbáld újra.",
+    "confirmTitle": "Párosítod ezt az eszközt?",
+    "requestFrom": "{{os}}, eszközszolgáltatás: {{version}}",
+    "requestSource": "Kérés innen: {{address}}, ekkor: {{date}}",
+    "requestSourceUnknown": "Kérés ekkor: {{date}}",
+    "pairWarning": "Csak akkor párosítsd, ha a kódot a saját géped jeleníti meg. A párosított eszköz megkapja és megválaszolja az általad jóváhagyott hívásokat, ezért soha ne erősíts meg olyan kódot, amelyet valaki más adott.",
+    "pairConfirm": "Párosítás",
+    "cancel": "Mégse",
+    "pairFailed": "Az eszközt nem sikerült párosítani",
+    "paired": "{{name}} párosítva",
+    "neverConnectedPaired": "Még soha nem csatlakozott",
+    "deviceService": "Eszközszolgáltatás: {{version}}, {{os}} alatt",
+    "runsAs": "Ezen fut: {{account}}",
+    "runsAsSudo": "Ezen fut: {{account}}, sudo-val",
+    "needsUpdateInstance": "A példányt frissíteni kell, hogy kommunikálhasson ezzel az eszközzel.",
+    "needsUpdateDevice": "Ezt az eszközt frissíteni kell: frissítsd rajta a sibillo-device szolgáltatást.",
+    "revoke": "Visszavonás",
+    "revokeTitle": "Visszavonod: {{device}}?",
+    "revokeBody": "Azonnal lecsatlakozik, és nem tud újra csatlakozni: a böngészőből kijelentkeznek, a gépet pedig újra párosítani kell.",
+    "revokeThisBody": "Ez a böngésző azonnal kijelentkezik.",
+    "revokeFailed": "Az eszközt nem sikerült visszavonni",
+    "takes": {
+      "current_location": "a helye",
+      "take_photo": "egy fénykép",
+      "pick_file": "egy fájl",
+      "device_run_command": "egy parancs kimenete",
+      "device_read_file": "egy fájl sorai",
+      "device_write_file": "egy kiírt fájl",
+      "device_edit_file": "egy módosított fájl",
+      "device_list_directory": "egy mappa listája",
+      "device_find_files": "a talált fájlok",
+      "device_search_text": "a talált szöveg"
+    },
+    "waiting": {
+      "title": "Várakozás egy eszközre",
+      "online": "Az asszisztens erre vár {{device}} eszköztől: {{what}}.",
+      "offline": "Az asszisztens erre vár {{device}} eszköztől: {{what}}. Az eszköz offline: a hívás akkor érkezik meg, amint a Sibillo nyitva lesz rajta.",
+      "hint": "Feladhatod, és az asszisztens enélkül folytatja.",
+      "giveUp": "Feladás"
+    },
+    "asked": {
+      "title": "Kérés ettől az eszköztől",
+      "photo": "Az asszisztens ezzel az eszközzel készített fényképet kér. Egy másik eszközön már jóváhagytad.",
+      "file": "Az asszisztens fájlt kér ettől az eszköztől. Egy másik eszközön már jóváhagytad.",
+      "decline": "Elutasítás",
+      "takePhoto": "Fénykép készítése",
+      "chooseFile": "Fájl kiválasztása"
+    }
+  },
+  "updates": {
+    "title": "Frissítések",
+    "hint": "A Sibillo verziója, amelyet ez a szerver futtat, és a frissítés módja.",
+    "version": "Verzió",
+    "releasesTitle": "Kiadások",
+    "releasesHint": "Hogy mit hoz minden verzió, a javításaival együtt, és mit kell tenned a frissítés előtt.",
+    "releases": "Kiadások és változásnapló",
+    "privacyTitle": "A Sibillo soha nem keres frissítéseket",
+    "privacy": "A Sibillo magától soha nem keres új verziókat: semmit nem küld a projektnek vagy másnak, a háztartásod adatvédelmét tiszteletben tartva. Az ellenőrzés a te dolgod: időnként nézd meg a kiadásokat, elsősorban a biztonsági javításokért.",
+    "howTitle": "Frissítés módja",
+    "how": "A szerveren, a telepítés mappájában:",
+    "newCompose": "Ha egy kiadáshoz új Compose-fájl kell, a Sibillo még a változtatás előtt megáll, és ezt jelzi. Ez a parancs megírja az új fájlt, és megőrzi a beállításaidat; utána indítsd újra:"
   }
 }

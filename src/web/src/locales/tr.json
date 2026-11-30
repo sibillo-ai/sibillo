@@ -100,6 +100,58 @@
     "anotherQuote": "Başka bir alıntı",
     "placeholder": "Nasıl yardımcı olabilirim?"
   },
+  "quotes": [
+    {
+      "text": "İnsanlar aptaldır. Doğru olmasını istedikleri ya da doğru olmasından korktukları için, her yalana inandırılabilirler.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Birinci Kuralı"
+    },
+    {
+      "text": "En büyük zarar, en iyi niyetlerden doğabilir.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün İkinci Kuralı"
+    },
+    {
+      "text": "Tutku, iyi ya da kötü için, akıl üzerinde hüküm sürer.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Üçüncü Kuralı"
+    },
+    {
+      "text": "Samimi bağışlamada bir sihir vardır; verdiğin bağışlamada, ama daha da çok aldığın bağışlamada.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Dördüncü Kuralı"
+    },
+    {
+      "text": "İnsanların sadece ne söylediğine değil, ne yaptığına da dikkat et; çünkü eylemler bir yalanı ele verir.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Beşinci Kuralı"
+    },
+    {
+      "text": "Üzerinde hükmetmesine izin verebileceğin tek egemen, akıldır.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Altıncı Kuralı"
+    },
+    {
+      "text": "Hayat gelecektir, geçmiş değil.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Yedinci Kuralı"
+    },
+    {
+      "text": "Zafere layık ol.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Sekizinci Kuralı"
+    },
+    {
+      "text": "Gerçeklikte bir çelişki var olamaz. Ne kısmen, ne bütünüyle.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Dokuzuncu Kuralı"
+    },
+    {
+      "text": "Gerçeği bile bile görmezden gelmek, kendine ihanettir.",
+      "author": "Terry Goodkind",
+      "work": "Gerçeğin Kılıcı, Büyücünün Onuncu Kuralı"
+    }
+  ],
   "composer": {
     "label": "Mesaj",
     "placeholder": "Yanıt yaz…",
@@ -148,7 +200,10 @@
     "newText": "Yeni metin",
     "reasoning": "Akıl yürütme",
     "startedByTask": "{{name}} görevi tarafından başlatıldı",
-    "startedByDeletedTask": "{{name}} görevi tarafından başlatıldı, sonradan silindi"
+    "startedByDeletedTask": "{{name}} görevi tarafından başlatıldı, sonradan silindi",
+    "toolName": "Araç",
+    "toolDuration": "Süre",
+    "toolDecision": "Onay"
   },
   "activity": {
     "thinking": "Düşünüyor…",
@@ -180,7 +235,13 @@
       "deletedChat": "Silinmiş bir sohbette",
       "untitled": "Başlıksız sohbet"
     },
-    "usedOf": "{{server}} üzerindeki {{name}} kullandı"
+    "usedOf": "{{server}} üzerindeki {{name}} kullandı",
+    "browserOpened": "Tarayıcı açıldı",
+    "browserPage": "Bir sayfa açıldı",
+    "browserRead": "Sayfa okundu",
+    "browserClicked": "Tıklandı",
+    "browserTyped": "Yazıldı",
+    "browserUsed": "Tarayıcı kullanıldı"
   },
   "rewind": {
     "title": "Düzenlenen mesaj gönderilsin mi?",
@@ -239,7 +300,8 @@
     "members": "Üyeler",
     "memory": "Hafıza",
     "skills": "Yetenekler",
-    "tasks": "Görevler"
+    "tasks": "Görevler",
+    "instance": "Kurulum"
   },
   "connection": {
     "title": "Bağlantı ekle",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Bu sohbetin modeli uzakta çalışıyor ve yalnızca yerel modellere izin veriliyor; bu yüzden hiçbir şey gönderilmedi. Mesaj kutusundan yerel bir model seç.",
     "model_tool_misuse": "Model araçlarından birini sürekli yanlış kullandı ve devam edemedi. Yeniden dene ya da mesaj kutusundan başka bir model seç.",
     "model_context_exceeded": "Model yanıtlamadan önce yeri doldu: konuşma artık bağlam penceresine sığmıyor. Yeni bir konuşma başlat, başka bir model seç ya da bir hane yöneticisinden modelin sunucusuna daha büyük bir bağlam penceresi vermesini iste (Ollama için num_ctx).",
-    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder."
+    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder.",
+    "budget_exhausted": "Hane yöneticinizin sizin için belirlediği bütçe tükendi, bu yüzden hiçbir şey gönderilmedi. Yöneticinizden bütçeyi artırmasını isteyin veya bir sonraki döneme kadar bekleyin."
   },
   "update": {
     "ready": "Sibillo'nun yeni bir sürümü hazır",
@@ -335,7 +398,26 @@
     "day": "Son 24 saat",
     "month": "Son 30 gün",
     "context": "Kullanılan bağlam",
-    "contextValue": "Bağlam: {{used}} / {{size}} token · %{{percent}}"
+    "contextValue": "Bağlam: {{used}} / {{size}} token · %{{percent}}",
+    "page": "Kullanım",
+    "hint": "Modellere yaptığınız isteklerin ve hane yöneticinizin sizin için belirlediği bütçeden ne kaldığının durumu.",
+    "title": "Kullanım",
+    "noBudget": "Bütçe yok: hiçbir şey sınırlandırılmıyor.",
+    "usedOf": "{{limit}} içinden {{used}}",
+    "since": "{{date}} tarihinden beri",
+    "nothing": "Henüz kullanılmadı",
+    "local": "Yerel modellerde {{tokens}}",
+    "remote": "Uzak modellerde {{tokens}}",
+    "tokens_one": "{{formatted}} belirteç",
+    "tokens_other": "{{formatted}} belirteç",
+    "requests_one": "{{formatted}} istek",
+    "requests_other": "{{formatted}} istek",
+    "unpriced_one": "Bilinen bir fiyatı olmayan uzak modele ait {{formatted}} istek; hiçbir maliyet sınırı bunu saymaz",
+    "unpriced_other": "Bilinen bir fiyatı olmayan uzak modellere ait {{formatted}} istek; hiçbir maliyet sınırı bunları saymaz",
+    "lastDays": "Son 30 gün",
+    "byMonth": "Aya göre",
+    "byModel": "Modele göre",
+    "zone": "Günler ve aylar {{zone}} saat diliminde."
   },
   "files": {
     "fullView": "Tam görünüm",
@@ -415,6 +497,7 @@
     "toolsOn": "{{total}} araçtan {{on}} tanesi açık",
     "toolGroups": {
       "web": "Web",
+      "browser": "Tarayıcı",
       "commands": "Komutlar",
       "files": "Dosyalar",
       "showing": "Dosyaları gösterme",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Web'de ara",
       "read_page": "Web sayfalarını oku",
+      "browser_goto": "Tarayıcıda sayfa aç",
+      "browser_markdown": "Açık sayfayı oku",
+      "browser_tree": "Açık sayfanın ana hatlarını çıkar",
+      "browser_links": "Sayfanın bağlantılarını listele",
+      "browser_interactive_elements": "Tıklanabilen veya doldurulabilen öğeleri listele",
+      "browser_find_element": "Sayfadaki öğeleri bul",
+      "browser_click": "Tıkla",
+      "browser_fill": "Alanlara yaz",
+      "browser_press": "Tuşlara bas",
+      "browser_select_option": "Menülerden seç",
+      "browser_set_checked": "Kutuları işaretle",
+      "browser_hover": "Öğelerin üzerine gel",
+      "browser_scroll": "Kaydır",
+      "browser_wait_for_selector": "Bir öğeyi bekle",
+      "browser_wait_for_state": "Sayfanın yüklenmesini bekle",
+      "browser_evaluate": "Sayfada betik çalıştır",
+      "browser_extract": "Sayfadan veri çıkar",
+      "browser_run": "Birkaç sayfada tarayıcı betiği çalıştır",
+      "browser_download": "Tarayıcıyla dosya indir",
+      "browser_get_url": "Açık sayfanın adresini gör",
+      "browser_popups": "Sayfanın açtığı pencerelere geç",
+      "browser_page_tools": "Sayfanın ajanlar için araçlarını gör",
+      "browser_call_page_tool": "Sayfanın ajanlar için araçlarını kullan",
       "run_command": "Komut çalıştır",
       "start_command": "Arka planda komut başlat",
       "check_command": "Arka plandaki komutu kontrol et",
@@ -460,7 +566,17 @@
       "search_conversations": "Sohbetlerinde ara",
       "read_conversation": "Sohbetlerinden birini oku",
       "delegate": "İş devret",
-      "request_internet_access": "İnternet erişimi iste"
+      "request_internet_access": "İnternet erişimi iste",
+      "current_location": "Bir cihazın konumu",
+      "take_photo": "Bir cihazdan fotoğraf",
+      "pick_file": "Bir cihazdan dosya",
+      "device_run_command": "Bir cihazda komutlar",
+      "device_read_file": "Bir cihazdaki dosyaları oku",
+      "device_write_file": "Bir cihaza dosya yaz",
+      "device_edit_file": "Bir cihazdaki dosyaları değiştir",
+      "device_list_directory": "Bir cihazdaki klasörleri listele",
+      "device_find_files": "Bir cihazdaki dosyaları bul",
+      "device_search_text": "Bir cihazda metin ara"
     },
     "cannotReason": "Bu model akıl yürütemiyor.",
     "additional": "Ek yönerge",
@@ -707,7 +823,53 @@
     "remove": "Passkey'leri kaldır",
     "removeLabel": "{{username}} kullanıcısının passkey'lerini kaldır",
     "removeTitle": "{{name}} adlı kişinin passkey'leri kaldırılsın mı?",
-    "removeBody": "{{username}} bundan sonra yeniden passkey ekleyene kadar yalnızca parolasıyla giriş yapar. Açık oturumları giriş yapmış durumda kalır."
+    "removeBody": "{{username}} bundan sonra yeniden passkey ekleyene kadar yalnızca parolasıyla giriş yapar. Açık oturumları giriş yapmış durumda kalır.",
+    "list": "Kişiler",
+    "add": "Üye ekle",
+    "addHint": "Bu kullanıcı adı ve parolayla giriş yaparlar ve hemen kendilerine ait bir parola seçerler.",
+    "addButton": "Ekle",
+    "added": "{{name}} eklendi",
+    "taken": "Bu kullanıcı adı alınmış.",
+    "invalid": "Alanları kontrol edin: küçük harf, rakam, nokta, tire ve alt çizgiden oluşan bir kullanıcı adı ile en az 12 karakterlik bir parola.",
+    "username": "Kullanıcı adı",
+    "usernameHint": "Küçük harfler, rakamlar, noktalar, tireler ve alt çizgiler.",
+    "name": "Ad",
+    "initialPassword": "İlk parola",
+    "initialPasswordHint": "En az 12 karakter. Parolayı kendiniz verin: bir sonraki girişlerinde değiştirirler.",
+    "role": "Rol",
+    "roles": {
+      "member": "Üye",
+      "tenant_admin": "Hane yöneticisi"
+    },
+    "manage": "{{username}} kullanıcısını yönet",
+    "open": "Yönet",
+    "back": "Tüm üyeler",
+    "you": "Siz",
+    "disabled": "Devre dışı",
+    "account": "Hesap",
+    "state": "Giriş",
+    "stateEnabled": "Giriş yapabilir.",
+    "stateDisabled": "Devre dışı: giriş yapamaz ve verileri saklanır.",
+    "disable": "Hesabı devre dışı bırak",
+    "enable": "Hesabı etkinleştir",
+    "lastAdmin": "Hanenin etkin bir yöneticiye ihtiyacı var.",
+    "password": "Parola",
+    "passwordHint": "Unuttuysa: bir sonraki girişte yeni bir parola seçer ve tüm cihazlarındaki oturumları kapatılır.",
+    "reset": "Yeni bir ilk parola ver",
+    "resetTitle": "{{name}} kullanıcısına yeni bir ilk parola ver",
+    "resetHint": "{{name}} kullanıcısının tüm cihazlarındaki oturumları kapatılır. Geçiş anahtarları kalır: giriş yapmak için yine birine ihtiyaçları olacak.",
+    "newPassword": "Yeni ilk parola",
+    "setPassword": "Parola belirle",
+    "passwordSet": "Yeni ilk parola belirlendi",
+    "passkeysRow": "Geçiş anahtarları",
+    "deleteGroup": "Hesabın silinmesi",
+    "delete": "Hesabı sil",
+    "deleteHint": "Ait olan her şeyi kalıcı olarak siler.",
+    "deleteNeedsDisable": "Silmek için önce hesabı devre dışı bırakın.",
+    "deleteTitle": "{{name}} silinsin mi?",
+    "deleteBody": "{{name}} kullanıcısına ait her şey kalıcı olarak silinir: konuşmaları ve dosyaları, hafızası, yetenekleri, görevleri, ayarları ve kullanımı. Bu işlem geri alınamaz.",
+    "deleteBusy": "Yanıtlarından biri hâlâ çalışıyor. Bittikten sonra tekrar deneyin.",
+    "deleted": "{{name}} silindi"
   },
   "memory": {
     "title": "Hafıza",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "İnternet erişimi",
     "switchHint": "Asistanın web'de arama yapmasına, sayfaları okumasına ve interneti kullanmasına izin verir"
+  },
+  "steps": {
+    "count_one": "{{count}} adım",
+    "count_other": "{{count}} adım",
+    "earlier_one": "{{count}} önceki adım",
+    "earlier_other": "{{count}} önceki adım"
+  },
+  "budget": {
+    "title": "Bütçe",
+    "hint": "{{name}} kullanıcısının isteklerinin kullanımına sınırlar: uzak modeller para harcar, yerel modeller ise hanenin donanımını kullanır ve belirteç sayısıyla ölçülür. Bir dönem, bu cihazın saat diliminde ({{zone}}) gece yarısı başlar.",
+    "cost": "Maliyet sınırı ({{currency}})",
+    "costHint": "Uzak modellerde. Sınır yoksa boş bırakın.",
+    "costPeriod": "Maliyet sınırı dönemi",
+    "tokens": "Belirteç sınırı",
+    "tokensHint": "Yerel modellerde okunan ve yazılan belirteçler. Sınır yoksa boş bırakın.",
+    "tokensPeriod": "Belirteç sınırı dönemi",
+    "none": "Sınır yok",
+    "periods": {
+      "day": "Günlük",
+      "week": "Haftalık, Pazartesi'den başlayarak",
+      "month": "Aylık"
+    },
+    "save": "Bütçeyi kaydet",
+    "saved": "Bütçe kaydedildi",
+    "invalid": "Sıfırdan büyük bir tutar girin; en fazla 4 ondalık basamak olsun ve belirteç sayısı tam sayı olsun.",
+    "failed": "Bütçe kaydedilemedi.",
+    "share": {
+      "cost": {
+        "day": "Bugünkü maliyet sınırının %{{percent}}'i",
+        "week": "Bu haftanın maliyet sınırının %{{percent}}'i",
+        "month": "Bu ayın maliyet sınırının %{{percent}}'i"
+      },
+      "tokens": {
+        "day": "Bugünkü belirteç sınırının %{{percent}}'i",
+        "week": "Bu haftanın belirteç sınırının %{{percent}}'i",
+        "month": "Bu ayın belirteç sınırının %{{percent}}'i"
+      }
+    },
+    "until": "{{until}} tarihinde yeniden başlar.",
+    "warning": "{{share}} kullandınız. {{until}} tarihinde yeniden başlar.",
+    "exhausted": "Hane yöneticisinin belirlediği bütçe tükendi: {{share}}. {{until}} tarihine kadar başka bir istek gönderilmez."
+  },
+  "devices": {
+    "title": "Cihazlar",
+    "hint": "Sibillo'da oturum açtığınız her tarayıcı sizin bir cihazınızdır. Açık olduğu sürece asistan, her seferinde sizin onayınızla o cihazdan konum, fotoğraf veya dosya isteyebilir.",
+    "none": "Henüz cihaz yok",
+    "thisDevice": "Bu cihaz",
+    "online": "Şu an çevrimiçi",
+    "onlineBadge": "Çevrimiçi",
+    "offlineBadge": "Çevrimdışı",
+    "lastSeen": "Son görülme: {{date}}",
+    "neverConnected": "Henüz bağlanmadı",
+    "browserOn": "{{os}} üzerinde {{browser}}",
+    "battery": "Pil %{{level}}",
+    "batteryCharging": "Pil %{{level}}, şarj oluyor",
+    "rename": "Yeniden adlandır",
+    "name": "Cihaz adı",
+    "save": "Kaydet",
+    "renameFailed": "Cihazın adı değiştirilemedi",
+    "connections": "Bağlantılar",
+    "connectionsOf": "{{device}} bağlantıları",
+    "noConnections": "Son 30 günde bağlantı yok",
+    "connectedFromTo": "{{from}} tarihinden {{to}} tarihine kadar bağlandı",
+    "connectedSince": "{{from}} tarihinden beri bağlı",
+    "pair": "Bir cihaz eşleştir",
+    "pairHint": "Kendi Linux bilgisayarlarınızdan birini eşleştirin: üzerine Sibillo cihaz servisini kurun, bu kurulumun adresiyle sudo sibillo-device pair komutunu çalıştırın ve gösterilen kodu buraya yazın.",
+    "pairingCode": "Eşleştirme kodu",
+    "lookUp": "Ara",
+    "lookUpFailed": "Bu kodla bekleyen bir cihaz yok: kodu kontrol edin veya sibillo-device pair komutunu yeniden çalıştırın.",
+    "tooManyAttempts": "Çok fazla kod denendi: birkaç dakika bekleyip yeniden deneyin.",
+    "confirmTitle": "Bu cihaz eşleştirilsin mi?",
+    "requestFrom": "{{os}}, cihaz servisi {{version}}",
+    "requestSource": "{{date}} tarihinde {{address}} adresinden istendi",
+    "requestSourceUnknown": "{{date}} tarihinde istendi",
+    "pairWarning": "Yalnızca bu kod kendi bilgisayarınızda gösteriliyorsa eşleştirin. Eşleşmiş bir cihaz, onayladığınız çağrıları alır ve yanıtlar; başkasından aldığınız bir kodu asla onaylamayın.",
+    "pairConfirm": "Eşleştir",
+    "cancel": "İptal",
+    "pairFailed": "Cihaz eşleştirilemedi",
+    "paired": "{{name}} eşleştirildi",
+    "neverConnectedPaired": "Henüz hiç bağlanmadı",
+    "deviceService": "{{os}} üzerinde cihaz servisi {{version}}",
+    "runsAs": "{{account}} olarak çalışır",
+    "runsAsSudo": "{{account}} olarak, sudo ile çalışır",
+    "needsUpdateInstance": "Bu cihazla konuşabilmek için kurulumun güncellenmesi gerekiyor.",
+    "needsUpdateDevice": "Bu cihazın güncellenmesi gerekiyor: üzerindeki sibillo-device'ı güncelleyin.",
+    "revoke": "Erişimi iptal et",
+    "revokeTitle": "{{device}} erişimi iptal edilsin mi?",
+    "revokeBody": "Bağlantısı hemen kesilir ve bir daha bağlanamaz: bir tarayıcının oturumu kapanır, bir makinenin yeniden eşleştirilmesi gerekir.",
+    "revokeThisBody": "Bu tarayıcının oturumu hemen kapanır.",
+    "revokeFailed": "Cihazın erişimi iptal edilemedi",
+    "takes": {
+      "current_location": "konum",
+      "take_photo": "fotoğraf",
+      "pick_file": "dosya",
+      "device_run_command": "komut çıktısı",
+      "device_read_file": "dosyanın satırları",
+      "device_write_file": "yazılan dosya",
+      "device_edit_file": "değiştirilen dosya",
+      "device_list_directory": "klasör listesi",
+      "device_find_files": "bulunan dosyalar",
+      "device_search_text": "bulunan metin"
+    },
+    "waiting": {
+      "title": "Cihaz bekleniyor",
+      "online": "Asistan, {{device}} cihazından {{what}} bekliyor.",
+      "offline": "Asistan, çevrimdışı olan {{device}} cihazından {{what}} bekliyor: Sibillo o cihazda açıldığında istek ona ulaşır.",
+      "hint": "Vazgeçebilirsiniz; asistan onsuz devam eder.",
+      "giveUp": "Vazgeç"
+    },
+    "asked": {
+      "title": "Bu cihazdan istenenler",
+      "photo": "Asistan, bu cihazla çekilmiş bir fotoğraf istiyor. Bunu başka bir cihazda onayladınız.",
+      "file": "Asistan, bu cihazdan bir dosya istiyor. Bunu başka bir cihazda onayladınız.",
+      "decline": "Reddet",
+      "takePhoto": "Fotoğraf çek",
+      "chooseFile": "Dosya seç"
+    }
+  },
+  "updates": {
+    "title": "Güncellemeler",
+    "hint": "Bu sunucunun çalıştırdığı Sibillo sürümü ve nasıl güncelleneceği.",
+    "version": "Sürüm",
+    "releasesTitle": "Sürümler",
+    "releasesHint": "Her sürümün getirdikleri, düzeltmeleri ve güncellemeden önce yapılması gerekenler.",
+    "releases": "Sürümler ve değişiklik günlüğü",
+    "privacyTitle": "Sibillo güncellemeleri hiçbir zaman kendiliğinden kontrol etmez",
+    "privacy": "Sibillo yeni sürümleri kendiliğinden kontrol etmez; proje veya başka kimseye hiçbir şey göndermez, böylece hanenizin gizliliğine saygı gösterilir. Kontrol etmek size kalmıştır: özellikle güvenlik düzeltmeleri için arada sırada sürümlere bakın.",
+    "howTitle": "Nasıl güncellenir",
+    "how": "Sunucuda, kurulumun klasöründe:",
+    "newCompose": "Bir sürüm yeni bir Compose dosyası gerektirdiğinde Sibillo hiçbir şeyi değiştirmeden durur ve bunu bildirir. Bu komut yeni dosyayı yazar ve ayarlarınızı korur; ardından yeniden başlatın:"
   }
 }

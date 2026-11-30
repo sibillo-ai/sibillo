@@ -100,6 +100,58 @@
     "anotherQuote": "Câu trích dẫn khác",
     "placeholder": "Tôi có thể giúp gì?"
   },
+  "quotes": [
+    {
+      "text": "Con người thật ngu ngốc. Người ta có thể bị dẫn dắt để tin bất cứ lời dối trá nào, hoặc vì họ muốn tin đó là sự thật, hoặc vì họ sợ nó là sự thật.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ nhất của pháp sư"
+    },
+    {
+      "text": "Tai họa lớn nhất có thể đến từ những ý định tốt đẹp nhất.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ hai của pháp sư"
+    },
+    {
+      "text": "Đam mê chi phối lý trí, dù theo chiều tốt hay xấu.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ ba của pháp sư"
+    },
+    {
+      "text": "Có phép màu trong sự tha thứ chân thành: trong sự tha thứ bạn trao đi, và còn hơn thế nữa trong sự tha thứ bạn nhận được.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ tư của pháp sư"
+    },
+    {
+      "text": "Hãy nhìn vào những gì người ta làm, chứ không chỉ những gì họ nói, vì hành động sẽ phơi bày lời dối trá.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ năm của pháp sư"
+    },
+    {
+      "text": "Chủ quyền duy nhất mà bạn có thể cho phép cai trị mình là lý trí.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ sáu của pháp sư"
+    },
+    {
+      "text": "Cuộc sống là tương lai, không phải quá khứ.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ bảy của pháp sư"
+    },
+    {
+      "text": "Hãy xứng đáng với chiến thắng.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ tám của pháp sư"
+    },
+    {
+      "text": "Mâu thuẫn không thể tồn tại trong thực tại. Không một phần, cũng không toàn bộ.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ chín của pháp sư"
+    },
+    {
+      "text": "Cố tình quay lưng với sự thật là phản bội chính bản thân mình.",
+      "author": "Terry Goodkind",
+      "work": "Thanh Gươm Chân Lý, Quy tắc thứ mười của pháp sư"
+    }
+  ],
   "composer": {
     "label": "Tin nhắn",
     "placeholder": "Trả lời…",
@@ -147,7 +199,10 @@
     "newText": "Văn bản mới",
     "reasoning": "Suy luận",
     "startedByTask": "Được bắt đầu bởi tác vụ {{name}}",
-    "startedByDeletedTask": "Được bắt đầu bởi tác vụ {{name}}, sau đó đã bị xóa"
+    "startedByDeletedTask": "Được bắt đầu bởi tác vụ {{name}}, sau đó đã bị xóa",
+    "toolName": "Công cụ",
+    "toolDuration": "Thời lượng",
+    "toolDecision": "Phê duyệt"
   },
   "activity": {
     "thinking": "Đang suy nghĩ…",
@@ -179,7 +234,13 @@
       "deletedChat": "Trong một chat đã xóa",
       "untitled": "Chat chưa có tiêu đề"
     },
-    "usedOf": "Đã dùng {{name}} của {{server}}"
+    "usedOf": "Đã dùng {{name}} của {{server}}",
+    "browserOpened": "Đã mở trình duyệt",
+    "browserPage": "Đã mở một trang",
+    "browserRead": "Đã đọc trang",
+    "browserClicked": "Đã nhấp",
+    "browserTyped": "Đã nhập",
+    "browserUsed": "Đã dùng trình duyệt"
   },
   "rewind": {
     "title": "Gửi tin nhắn đã sửa?",
@@ -236,7 +297,8 @@
     "members": "Thành viên",
     "memory": "Bộ nhớ",
     "skills": "Kỹ năng",
-    "tasks": "Tác vụ"
+    "tasks": "Tác vụ",
+    "instance": "Máy chủ"
   },
   "connection": {
     "title": "Thêm kết nối",
@@ -318,7 +380,8 @@
     "model_egress_refused": "Mô hình của chat này chạy từ xa, mà chỉ cho phép dùng mô hình cục bộ, nên không có gì được gửi đi. Hãy chọn một mô hình cục bộ trong ô soạn tin nhắn.",
     "model_tool_misuse": "Mô hình liên tục dùng sai một trong các công cụ của nó nên không thể tiếp tục. Hãy thử lại, hoặc chọn mô hình khác trong ô soạn tin nhắn.",
     "model_context_exceeded": "Mô hình hết chỗ trước khi kịp trả lời: cuộc trò chuyện không còn vừa với cửa sổ ngữ cảnh của nó. Hãy bắt đầu cuộc trò chuyện mới, chọn mô hình khác, hoặc nhờ quản trị viên hộ gia đình tăng cửa sổ ngữ cảnh cho máy chủ của mô hình (với Ollama là num_ctx).",
-    "run_step_limit": "Trợ lý đã dừng sau nhiều bước, khi chưa làm xong. Hãy bảo nó tiếp tục, nó sẽ làm tiếp từ chỗ đã dừng."
+    "run_step_limit": "Trợ lý đã dừng sau nhiều bước, khi chưa làm xong. Hãy bảo nó tiếp tục, nó sẽ làm tiếp từ chỗ đã dừng.",
+    "budget_exhausted": "Ngân sách mà quản trị viên hộ gia đình đặt cho bạn đã hết, nên không có gì được gửi đi. Hãy nhờ họ tăng ngân sách, hoặc đợi đến kỳ tiếp theo."
   },
   "update": {
     "ready": "Đã có phiên bản mới của Sibillo",
@@ -330,7 +393,23 @@
     "day": "24 giờ qua",
     "month": "30 ngày qua",
     "context": "Ngữ cảnh đã dùng",
-    "contextValue": "Ngữ cảnh {{used}} trên {{size}} token · {{percent}}%"
+    "contextValue": "Ngữ cảnh {{used}} trên {{size}} token · {{percent}}%",
+    "page": "Mức sử dụng",
+    "hint": "Các yêu cầu của bạn tới những mô hình đã dùng, và phần ngân sách còn lại do quản trị viên hộ gia đình đặt cho bạn.",
+    "title": "Mức sử dụng",
+    "noBudget": "Không có ngân sách: không có giới hạn nào.",
+    "usedOf": "{{used}} trên {{limit}}",
+    "since": "Từ {{date}}",
+    "nothing": "Chưa dùng gì",
+    "local": "{{tokens}} trên mô hình cục bộ",
+    "remote": "{{tokens}} trên mô hình từ xa",
+    "tokens_other": "{{formatted}} token",
+    "requests_other": "{{formatted}} yêu cầu",
+    "unpriced_other": "{{formatted}} yêu cầu tới mô hình từ xa chưa có giá đã biết, nên không giới hạn chi phí nào tính đến",
+    "lastDays": "30 ngày qua",
+    "byMonth": "Theo tháng",
+    "byModel": "Theo mô hình",
+    "zone": "Ngày và tháng theo múi giờ {{zone}}."
   },
   "files": {
     "fullView": "Xem toàn bộ",
@@ -410,6 +489,7 @@
     "toolsOn": "{{on}}/{{total}} đang bật",
     "toolGroups": {
       "web": "Web",
+      "browser": "Trình duyệt",
       "commands": "Lệnh",
       "files": "Tệp",
       "showing": "Hiển thị tệp",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "Tìm kiếm trên web",
       "read_page": "Đọc trang web",
+      "browser_goto": "Mở trang trong trình duyệt",
+      "browser_markdown": "Đọc trang đang mở",
+      "browser_tree": "Xem cấu trúc trang đang mở",
+      "browser_links": "Liệt kê liên kết của trang",
+      "browser_interactive_elements": "Liệt kê những gì có thể nhấp hoặc điền",
+      "browser_find_element": "Tìm phần tử của trang",
+      "browser_click": "Nhấp",
+      "browser_fill": "Nhập vào ô",
+      "browser_press": "Nhấn phím",
+      "browser_select_option": "Chọn từ menu",
+      "browser_set_checked": "Đánh dấu ô",
+      "browser_hover": "Di chuột tới phần tử",
+      "browser_scroll": "Cuộn",
+      "browser_wait_for_selector": "Chờ một phần tử",
+      "browser_wait_for_state": "Chờ trang tải xong",
+      "browser_evaluate": "Chạy script trên trang",
+      "browser_extract": "Trích xuất dữ liệu từ trang",
+      "browser_run": "Chạy script trình duyệt trên nhiều trang",
+      "browser_download": "Tải tệp bằng trình duyệt",
+      "browser_get_url": "Xem địa chỉ của trang đang mở",
+      "browser_popups": "Chuyển sang cửa sổ do trang mở ra",
+      "browser_page_tools": "Xem công cụ của trang dành cho tác nhân",
+      "browser_call_page_tool": "Dùng công cụ của trang dành cho tác nhân",
       "run_command": "Chạy lệnh",
       "start_command": "Chạy lệnh trong nền",
       "check_command": "Kiểm tra lệnh chạy nền",
@@ -455,7 +558,17 @@
       "search_conversations": "Tìm kiếm trong các chat của bạn",
       "read_conversation": "Đọc một chat của bạn",
       "delegate": "Giao việc",
-      "request_internet_access": "Xin quyền truy cập internet"
+      "request_internet_access": "Xin quyền truy cập internet",
+      "current_location": "Vị trí của thiết bị",
+      "take_photo": "Ảnh từ thiết bị",
+      "pick_file": "Tệp từ thiết bị",
+      "device_run_command": "Lệnh trên thiết bị",
+      "device_read_file": "Đọc tệp trên thiết bị",
+      "device_write_file": "Ghi tệp trên thiết bị",
+      "device_edit_file": "Sửa tệp trên thiết bị",
+      "device_list_directory": "Liệt kê thư mục trên thiết bị",
+      "device_find_files": "Tìm tệp trên thiết bị",
+      "device_search_text": "Tìm văn bản trên thiết bị"
     },
     "cannotReason": "Mô hình này không suy luận được.",
     "additional": "Chỉ dẫn bổ sung",
@@ -698,7 +811,53 @@
     "remove": "Xóa passkey",
     "removeLabel": "Xóa passkey của {{username}}",
     "removeTitle": "Xóa passkey của {{name}}?",
-    "removeBody": "Sau đó, {{username}} sẽ chỉ đăng nhập bằng mật khẩu cho đến khi thêm passkey lại. Những phiên đang mở của họ vẫn giữ trạng thái đăng nhập."
+    "removeBody": "Sau đó, {{username}} sẽ chỉ đăng nhập bằng mật khẩu cho đến khi thêm passkey lại. Những phiên đang mở của họ vẫn giữ trạng thái đăng nhập.",
+    "list": "Thành viên",
+    "add": "Thêm thành viên",
+    "addHint": "Họ đăng nhập bằng tên người dùng và mật khẩu này, rồi ngay lập tức chọn mật khẩu riêng của mình.",
+    "addButton": "Thêm",
+    "added": "Đã thêm {{name}}",
+    "taken": "Tên người dùng này đã có người sử dụng.",
+    "invalid": "Hãy kiểm tra các trường: tên người dùng gồm chữ thường, chữ số, dấu chấm, gạch ngang và gạch dưới; mật khẩu gồm ít nhất 12 ký tự.",
+    "username": "Tên người dùng",
+    "usernameHint": "Chữ thường, chữ số, dấu chấm, gạch ngang và gạch dưới.",
+    "name": "Tên",
+    "initialPassword": "Mật khẩu ban đầu",
+    "initialPasswordHint": "Ít nhất 12 ký tự. Hãy tự đưa cho họ: họ sẽ thay đổi mật khẩu này ở lần đăng nhập tiếp theo.",
+    "role": "Vai trò",
+    "roles": {
+      "member": "Thành viên",
+      "tenant_admin": "Quản trị viên hộ gia đình"
+    },
+    "manage": "Quản lý {{username}}",
+    "open": "Quản lý",
+    "back": "Tất cả thành viên",
+    "you": "Bạn",
+    "disabled": "Đã vô hiệu hóa",
+    "account": "Tài khoản",
+    "state": "Đăng nhập",
+    "stateEnabled": "Có thể đăng nhập.",
+    "stateDisabled": "Đã vô hiệu hóa: không thể đăng nhập, và dữ liệu của họ vẫn được giữ lại.",
+    "disable": "Vô hiệu hóa tài khoản",
+    "enable": "Kích hoạt tài khoản",
+    "lastAdmin": "Hộ gia đình cần ít nhất một quản trị viên đang hoạt động.",
+    "password": "Mật khẩu",
+    "passwordHint": "Nếu họ quên: họ sẽ chọn mật khẩu mới ở lần đăng nhập tiếp theo, và mọi thiết bị của họ sẽ bị đăng xuất.",
+    "reset": "Đặt mật khẩu ban đầu mới",
+    "resetTitle": "Đặt mật khẩu ban đầu mới cho {{name}}",
+    "resetHint": "Mọi thiết bị của {{name}} sẽ bị đăng xuất. Khóa truy cập của họ vẫn được giữ: họ vẫn cần một khóa để đăng nhập.",
+    "newPassword": "Mật khẩu ban đầu mới",
+    "setPassword": "Đặt mật khẩu",
+    "passwordSet": "Đã đặt mật khẩu ban đầu mới",
+    "passkeysRow": "Khóa truy cập",
+    "deleteGroup": "Xóa tài khoản",
+    "delete": "Xóa tài khoản",
+    "deleteHint": "Xóa vĩnh viễn mọi dữ liệu của họ.",
+    "deleteNeedsDisable": "Hãy vô hiệu hóa tài khoản trước khi xóa.",
+    "deleteTitle": "Xóa {{name}}?",
+    "deleteBody": "Mọi dữ liệu của {{name}} sẽ bị xóa vĩnh viễn: các cuộc trò chuyện và tệp, bộ nhớ, kỹ năng, tác vụ, cài đặt và mức sử dụng. Thao tác này không thể hoàn tác.",
+    "deleteBusy": "Một trong các câu trả lời của họ vẫn đang chạy. Hãy thử lại khi câu trả lời đó đã kết thúc.",
+    "deleted": "Đã xóa {{name}}"
   },
   "memory": {
     "title": "Bộ nhớ",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "Truy cập Internet",
     "switchHint": "Cho phép trợ lý tìm kiếm trên web, đọc trang và sử dụng internet"
+  },
+  "steps": {
+    "count_other": "{{count}} bước",
+    "earlier_other": "{{count}} bước trước đó"
+  },
+  "budget": {
+    "title": "Ngân sách",
+    "hint": "Giới hạn cho các yêu cầu của {{name}}: mô hình từ xa tốn tiền, còn mô hình cục bộ dùng phần cứng của hộ gia đình, và được tính bằng token. Kỳ mới bắt đầu lúc nửa đêm theo múi giờ của thiết bị này, {{zone}}.",
+    "cost": "Giới hạn chi phí ({{currency}})",
+    "costHint": "Áp dụng cho mô hình từ xa. Để trống nếu không giới hạn.",
+    "costPeriod": "Kỳ giới hạn chi phí",
+    "tokens": "Giới hạn token",
+    "tokensHint": "Áp dụng cho mô hình cục bộ: số token chúng đọc và ghi. Để trống nếu không giới hạn.",
+    "tokensPeriod": "Kỳ giới hạn token",
+    "none": "Không giới hạn",
+    "periods": {
+      "day": "Mỗi ngày",
+      "week": "Mỗi tuần, từ thứ Hai",
+      "month": "Mỗi tháng"
+    },
+    "save": "Lưu ngân sách",
+    "saved": "Đã lưu ngân sách",
+    "invalid": "Nhập số tiền lớn hơn 0, tối đa 4 chữ số thập phân, và số token phải là số nguyên.",
+    "failed": "Không thể lưu ngân sách.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% giới hạn chi phí hôm nay",
+        "week": "{{percent}}% giới hạn chi phí tuần này",
+        "month": "{{percent}}% giới hạn chi phí tháng này"
+      },
+      "tokens": {
+        "day": "{{percent}}% giới hạn token hôm nay",
+        "week": "{{percent}}% giới hạn token tuần này",
+        "month": "{{percent}}% giới hạn token tháng này"
+      }
+    },
+    "until": "Sẽ bắt đầu lại vào {{until}}.",
+    "warning": "Bạn đã dùng {{share}}. Sẽ bắt đầu lại vào {{until}}.",
+    "exhausted": "Ngân sách do quản trị viên hộ gia đình đặt đã hết: {{share}}. Sẽ không gửi thêm gì cho đến {{until}}."
+  },
+  "devices": {
+    "title": "Thiết bị",
+    "hint": "Mỗi trình duyệt nơi bạn đã đăng nhập Sibillo là một thiết bị của bạn. Khi trình duyệt đang mở, trợ lý có thể yêu cầu vị trí, ảnh hoặc tệp từ thiết bị đó, và mỗi lần đều cần bạn phê duyệt.",
+    "none": "Chưa có thiết bị nào",
+    "thisDevice": "Thiết bị này",
+    "online": "Đang trực tuyến",
+    "onlineBadge": "Trực tuyến",
+    "offlineBadge": "Ngoại tuyến",
+    "lastSeen": "Lần cuối hoạt động {{date}}",
+    "neverConnected": "Chưa kết nối",
+    "browserOn": "{{browser}} trên {{os}}",
+    "battery": "Pin {{level}}%",
+    "batteryCharging": "Pin {{level}}%, đang sạc",
+    "rename": "Đổi tên",
+    "name": "Tên thiết bị",
+    "save": "Lưu",
+    "renameFailed": "Không thể đổi tên thiết bị",
+    "connections": "Kết nối",
+    "connectionsOf": "Kết nối của {{device}}",
+    "noConnections": "Không có kết nối nào trong 30 ngày qua",
+    "connectedFromTo": "Kết nối từ {{from}} đến {{to}}",
+    "connectedSince": "Đã kết nối từ {{from}}",
+    "pair": "Ghép nối thiết bị",
+    "pairHint": "Ghép nối một máy Linux của bạn: cài dịch vụ thiết bị Sibillo lên máy đó, chạy sudo sibillo-device pair với địa chỉ của máy chủ này, rồi nhập tại đây mã mà máy hiển thị.",
+    "pairingCode": "Mã ghép nối",
+    "lookUp": "Tìm",
+    "lookUpFailed": "Không có thiết bị nào đang chờ với mã này: hãy kiểm tra lại, hoặc chạy lại sibillo-device pair.",
+    "tooManyAttempts": "Đã nhập quá nhiều mã: hãy đợi vài phút rồi thử lại.",
+    "confirmTitle": "Ghép nối thiết bị này?",
+    "requestFrom": "{{os}}, dịch vụ thiết bị {{version}}",
+    "requestSource": "Yêu cầu từ {{address}} lúc {{date}}",
+    "requestSourceUnknown": "Yêu cầu lúc {{date}}",
+    "pairWarning": "Chỉ ghép nối nếu mã này do chính máy của bạn hiển thị. Thiết bị đã ghép nối sẽ nhận và trả lời các lệnh bạn phê duyệt: đừng bao giờ xác nhận mã do người khác đưa cho bạn.",
+    "pairConfirm": "Ghép nối",
+    "cancel": "Hủy",
+    "pairFailed": "Không thể ghép nối thiết bị",
+    "paired": "Đã ghép nối {{name}}",
+    "neverConnectedPaired": "Chưa từng kết nối",
+    "deviceService": "Dịch vụ thiết bị {{version}} trên {{os}}",
+    "runsAs": "Chạy với tài khoản {{account}}",
+    "runsAsSudo": "Chạy với tài khoản {{account}}, có sudo",
+    "needsUpdateInstance": "Máy chủ cần được cập nhật để giao tiếp với thiết bị này.",
+    "needsUpdateDevice": "Thiết bị này cần được cập nhật: hãy cập nhật sibillo-device trên đó.",
+    "revoke": "Thu hồi",
+    "revokeTitle": "Thu hồi {{device}}?",
+    "revokeBody": "Thiết bị sẽ bị ngắt kết nối ngay và không thể kết nối lại: nếu là trình duyệt thì sẽ bị đăng xuất, nếu là máy tính thì phải ghép nối lại.",
+    "revokeThisBody": "Trình duyệt này sẽ bị đăng xuất ngay.",
+    "revokeFailed": "Không thể thu hồi thiết bị",
+    "takes": {
+      "current_location": "vị trí",
+      "take_photo": "một ảnh chụp",
+      "pick_file": "một tệp",
+      "device_run_command": "kết quả của một lệnh",
+      "device_read_file": "nội dung của một tệp",
+      "device_write_file": "việc ghi một tệp",
+      "device_edit_file": "việc sửa một tệp",
+      "device_list_directory": "danh sách của một thư mục",
+      "device_find_files": "các tệp tìm được",
+      "device_search_text": "văn bản tìm được"
+    },
+    "waiting": {
+      "title": "Đang chờ thiết bị",
+      "online": "Trợ lý đang chờ {{what}} từ {{device}}.",
+      "offline": "Trợ lý đang chờ {{what}} từ {{device}}, thiết bị này đang ngoại tuyến: yêu cầu sẽ đến được khi Sibillo được mở trên đó.",
+      "hint": "Bạn có thể bỏ qua, và trợ lý sẽ tiếp tục mà không cần nó.",
+      "giveUp": "Bỏ qua"
+    },
+    "asked": {
+      "title": "Yêu cầu gửi tới thiết bị này",
+      "photo": "Trợ lý yêu cầu chụp một ảnh bằng thiết bị này. Bạn đã phê duyệt trên một thiết bị khác.",
+      "file": "Trợ lý yêu cầu một tệp từ thiết bị này. Bạn đã phê duyệt trên một thiết bị khác.",
+      "decline": "Từ chối",
+      "takePhoto": "Chụp ảnh",
+      "chooseFile": "Chọn tệp"
+    }
+  },
+  "updates": {
+    "title": "Cập nhật",
+    "hint": "Phiên bản Sibillo mà máy chủ này đang chạy, và cách cập nhật.",
+    "version": "Phiên bản",
+    "releasesTitle": "Các bản phát hành",
+    "releasesHint": "Mỗi phiên bản mang lại gì, các bản sửa lỗi và những việc cần làm trước khi cập nhật.",
+    "releases": "Bản phát hành và nhật ký thay đổi",
+    "privacyTitle": "Sibillo không bao giờ tự kiểm tra cập nhật",
+    "privacy": "Sibillo không tự kiểm tra phiên bản mới: nó không gửi gì tới dự án hay bất kỳ ai khác, để tôn trọng quyền riêng tư của hộ gia đình bạn. Việc kiểm tra là do bạn: thỉnh thoảng hãy xem các bản phát hành, đặc biệt là các bản sửa lỗi bảo mật.",
+    "howTitle": "Cách cập nhật",
+    "how": "Trên máy chủ, trong thư mục cài đặt:",
+    "newCompose": "Khi một bản phát hành cần tệp Compose mới, Sibillo sẽ dừng lại trước khi thay đổi bất cứ thứ gì và thông báo điều đó. Lệnh này sẽ ghi tệp mới và giữ nguyên cài đặt của bạn; sau đó hãy khởi động lại:"
   }
 }

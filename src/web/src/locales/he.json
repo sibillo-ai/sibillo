@@ -100,6 +100,58 @@
     "anotherQuote": "ציטוט אחר",
     "placeholder": "במה אפשר לעזור?"
   },
+  "quotes": [
+    {
+      "text": "בני אדם טיפשים. אפשר לגרום להם להאמין בכל שקר, בין אם הם רוצים להאמין שהוא אמת ובין אם הם מפחדים שהוא אמת.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "הנזק הגדול ביותר יכול לנבוע מהכוונות הטובות ביותר.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "התשוקה שולטת בהיגיון, לטוב ולרע.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "יש קסם בסליחה כנה: בסליחה שנותנים, ועוד יותר בסליחה שמקבלים.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "שימו לב למה שאנשים עושים, לא רק למה שהם אומרים, כי מעשים יחשפו שקר.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "הריבון היחיד שמותר לתת לו לשלוט בנו הוא ההיגיון.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "החיים הם העתיד, לא העבר.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "זכו בניצחון.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "סתירה לא יכולה להתקיים במציאות. לא בחלקה ולא בשלמותה.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "סטייה מכוונת מהאמת היא בגידה בעצמך.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "הודעה",
     "placeholder": "השיבו…",
@@ -149,7 +201,10 @@
     "newText": "טקסט חדש",
     "reasoning": "חשיבה",
     "startedByTask": "התחילה על ידי המשימה {{name}}",
-    "startedByDeletedTask": "התחילה על ידי המשימה {{name}}, שנמחקה מאז"
+    "startedByDeletedTask": "התחילה על ידי המשימה {{name}}, שנמחקה מאז",
+    "toolName": "כלי",
+    "toolDuration": "משך",
+    "toolDecision": "אישור"
   },
   "activity": {
     "thinking": "חושב…",
@@ -181,7 +236,13 @@
       "deletedChat": "בצ'אט שנמחק",
       "untitled": "צ'אט ללא שם"
     },
-    "usedOf": "השתמש ב־{{name}} של {{server}}"
+    "usedOf": "השתמש ב־{{name}} של {{server}}",
+    "browserOpened": "פתח את הדפדפן",
+    "browserPage": "פתח דף",
+    "browserRead": "קרא את הדף",
+    "browserClicked": "לחץ",
+    "browserTyped": "הקליד",
+    "browserUsed": "השתמש בדפדפן"
   },
   "rewind": {
     "title": "לשלוח את ההודעה שנערכה?",
@@ -242,7 +303,8 @@
     "members": "חברי הבית",
     "memory": "זיכרון",
     "skills": "מיומנויות",
-    "tasks": "משימות"
+    "tasks": "משימות",
+    "instance": "מופע"
   },
   "connection": {
     "title": "הוספת חיבור",
@@ -328,7 +390,8 @@
     "model_egress_refused": "המודל של הצ'אט הזה הוא מודל מרוחק, ורק מודלים מקומיים מותרים, ולכן שום דבר לא נשלח. בחרו מודל מקומי בתיבת ההודעה.",
     "model_tool_misuse": "המודל המשיך להשתמש באחד הכלים שלו בדרך לא נכונה, ולכן לא יכול היה להמשיך. נסו שוב, או בחרו מודל אחר בתיבת ההודעה.",
     "model_context_exceeded": "נגמר למודל המקום לפני שהספיק לענות: השיחה כבר לא נכנסת לחלון ההקשר שלו. פתחו שיחה חדשה, בחרו מודל אחר, או בקשו ממנהל הבית להעניק לשרת של המודל חלון הקשר גדול יותר (ב-Ollama, num_ctx).",
-    "run_step_limit": "העוזר עצר אחרי צעדים רבים, לפני שסיים. בקשו ממנו להמשיך, והוא ימשיך מהמקום שבו עצר."
+    "run_step_limit": "העוזר עצר אחרי צעדים רבים, לפני שסיים. בקשו ממנו להמשיך, והוא ימשיך מהמקום שבו עצר.",
+    "budget_exhausted": "התקציב שמנהל הבית קבע עבורך מוצה, ולכן לא נשלח דבר. אפשר לבקש ממנו להעלות אותו, או לחכות לתקופה הבאה."
   },
   "update": {
     "ready": "גרסה חדשה של Sibillo מוכנה",
@@ -340,7 +403,29 @@
     "day": "24 השעות האחרונות",
     "month": "30 הימים האחרונים",
     "context": "הקשר בשימוש",
-    "contextValue": "הקשר: {{used}} מתוך {{size}} טוקנים · {{percent}}%"
+    "contextValue": "הקשר: {{used}} מתוך {{size}} טוקנים · {{percent}}%",
+    "page": "שימוש",
+    "hint": "מה שלחו הבקשות שלך למודלים, ומה נשאר מהתקציב שמנהל הבית קבע.",
+    "title": "שימוש",
+    "noBudget": "אין תקציב: שום דבר לא מוגבל.",
+    "usedOf": "{{used}} מתוך {{limit}}",
+    "since": "מאז {{date}}",
+    "nothing": "לא נוצל דבר",
+    "local": "{{tokens}} במודלים מקומיים",
+    "remote": "{{tokens}} במודלים מרוחקים",
+    "tokens_one": "{{formatted}} אסימון",
+    "tokens_two": "{{formatted}} אסימונים",
+    "tokens_other": "{{formatted}} אסימונים",
+    "requests_one": "{{formatted}} בקשה",
+    "requests_two": "{{formatted}} בקשות",
+    "requests_other": "{{formatted}} בקשות",
+    "unpriced_one": "{{formatted}} בקשה למודל מרוחק בלי מחיר ידוע, שאף מגבלת עלות לא סופרת",
+    "unpriced_two": "{{formatted}} בקשות למודלים מרוחקים בלי מחיר ידוע, שאף מגבלת עלות לא סופרת",
+    "unpriced_other": "{{formatted}} בקשות למודלים מרוחקים בלי מחיר ידוע, שאף מגבלת עלות לא סופרת",
+    "lastDays": "30 הימים האחרונים",
+    "byMonth": "לפי חודש",
+    "byModel": "לפי מודל",
+    "zone": "ימים וחודשים לפי {{zone}}."
   },
   "files": {
     "fullView": "תצוגה מלאה",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} מתוך {{total}} פעילים",
     "toolGroups": {
       "web": "אינטרנט",
+      "browser": "דפדפן",
       "commands": "פקודות",
       "files": "קבצים",
       "showing": "הצגת קבצים",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "חיפוש באינטרנט",
       "read_page": "קריאת דפי אינטרנט",
+      "browser_goto": "פתיחת דפים בדפדפן",
+      "browser_markdown": "קריאת הדף הפתוח",
+      "browser_tree": "סקירת מבנה הדף הפתוח",
+      "browser_links": "רשימת הקישורים בדף",
+      "browser_interactive_elements": "רשימת מה שאפשר ללחוץ עליו או למלא",
+      "browser_find_element": "מציאת רכיבים בדף",
+      "browser_click": "לחיצה",
+      "browser_fill": "מילוי שדות",
+      "browser_press": "לחיצה על מקשים",
+      "browser_select_option": "בחירה מתפריטים",
+      "browser_set_checked": "סימון תיבות",
+      "browser_hover": "הצבעה על רכיבים",
+      "browser_scroll": "גלילה",
+      "browser_wait_for_selector": "המתנה לרכיב",
+      "browser_wait_for_state": "המתנה לטעינת הדף",
+      "browser_evaluate": "הרצת סקריפטים בדף",
+      "browser_extract": "חילוץ נתונים מהדף",
+      "browser_run": "הרצת סקריפט דפדפן על כמה דפים",
+      "browser_download": "הורדת קבצים בדפדפן",
+      "browser_get_url": "הצגת הכתובת של הדף הפתוח",
+      "browser_popups": "מעבר לחלונות שהדף פתח",
+      "browser_page_tools": "הצגת הכלים של הדף לסוכנים",
+      "browser_call_page_tool": "שימוש בכלים של הדף לסוכנים",
       "run_command": "הרצת פקודה",
       "start_command": "הפעלת פקודה ברקע",
       "check_command": "בדיקת פקודה ברקע",
@@ -465,7 +574,17 @@
       "search_conversations": "חיפוש בצ'אטים שלך",
       "read_conversation": "קריאת אחד מהצ'אטים שלך",
       "delegate": "האצלת עבודה",
-      "request_internet_access": "בקשת גישה לאינטרנט"
+      "request_internet_access": "בקשת גישה לאינטרנט",
+      "current_location": "מיקום של מכשיר",
+      "take_photo": "תמונה ממכשיר",
+      "pick_file": "קובץ ממכשיר",
+      "device_run_command": "פקודות במכשיר",
+      "device_read_file": "קריאת קבצים במכשיר",
+      "device_write_file": "כתיבת קבצים במכשיר",
+      "device_edit_file": "שינוי קבצים במכשיר",
+      "device_list_directory": "הצגת תיקיות במכשיר",
+      "device_find_files": "מציאת קבצים במכשיר",
+      "device_search_text": "חיפוש טקסט במכשיר"
     },
     "cannotReason": "המודל הזה לא תומך בחשיבה.",
     "additional": "הנחיה נוספת",
@@ -716,7 +835,53 @@
     "remove": "הסרת passkeys",
     "removeLabel": "הסרת ה-passkeys של {{username}}",
     "removeTitle": "להסיר את ה-passkeys של {{name}}?",
-    "removeBody": "מעתה {{username}} יתחבר עם סיסמה בלבד, עד להוספת passkey חדש. החיבורים הפתוחים יישארו מחוברים."
+    "removeBody": "מעתה {{username}} יתחבר עם סיסמה בלבד, עד להוספת passkey חדש. החיבורים הפתוחים יישארו מחוברים.",
+    "list": "אנשים",
+    "add": "הוספת חבר",
+    "addHint": "הם נכנסים עם שם המשתמש והסיסמה האלה, ובוחרים מיד סיסמה משלהם.",
+    "addButton": "הוספה",
+    "added": "הוספה בוצעה: {{name}}",
+    "taken": "שם המשתמש הזה כבר תפוס.",
+    "invalid": "בדקו את השדות: שם משתמש של אותיות קטנות באנגלית, ספרות, נקודות, מקפים וקווים תחתונים, וסיסמה של 12 תווים לפחות.",
+    "username": "שם משתמש",
+    "usernameHint": "אותיות קטנות באנגלית, ספרות, נקודות, מקפים וקווים תחתונים.",
+    "name": "שם",
+    "initialPassword": "סיסמה ראשונית",
+    "initialPasswordHint": "12 תווים לפחות. יש לתת אותה בעצמכם: הם מחליפים אותה בכניסה הבאה.",
+    "role": "תפקיד",
+    "roles": {
+      "member": "חבר",
+      "tenant_admin": "מנהל הבית"
+    },
+    "manage": "ניהול של {{username}}",
+    "open": "ניהול",
+    "back": "כל החברים",
+    "you": "את/ה",
+    "disabled": "מושבת",
+    "account": "חשבון",
+    "state": "כניסה",
+    "stateEnabled": "אפשר להיכנס.",
+    "stateDisabled": "מושבת: אי אפשר להיכנס, והנתונים נשמרים.",
+    "disable": "השבתת החשבון",
+    "enable": "הפעלת החשבון",
+    "lastAdmin": "הבית צריך מנהל פעיל אחד לפחות.",
+    "password": "סיסמה",
+    "passwordHint": "אם שכחו אותה: בוחרים סיסמה חדשה בכניסה הבאה, וכל המכשירים מתנתקים.",
+    "reset": "מתן סיסמה ראשונית חדשה",
+    "resetTitle": "מתן סיסמה ראשונית חדשה ל{{name}}",
+    "resetHint": "כל המכשירים של {{name}} מתנתקים. מפתחות הגישה שלו נשארים: עדיין צריך מפתח כדי להיכנס.",
+    "newPassword": "סיסמה ראשונית חדשה",
+    "setPassword": "קביעת סיסמה",
+    "passwordSet": "נקבעה סיסמה ראשונית חדשה",
+    "passkeysRow": "מפתחות גישה",
+    "deleteGroup": "מחיקת החשבון",
+    "delete": "מחיקת חשבון",
+    "deleteHint": "מוחקת את כל מה ששייך לחשבון, לצמיתות.",
+    "deleteNeedsDisable": "כדי למחוק את החשבון, צריך להשבית אותו קודם.",
+    "deleteTitle": "למחוק את {{name}}?",
+    "deleteBody": "כל מה ששייך ל{{name}} יימחק לצמיתות: השיחות והקבצים, הזיכרון, המיומנויות, המשימות, ההגדרות והשימוש. אי אפשר לבטל את זה.",
+    "deleteBusy": "אחת התשובות עדיין רצה. אפשר לנסות שוב לאחר שתסתיים.",
+    "deleted": "החשבון של {{name}} נמחק"
   },
   "memory": {
     "title": "זיכרון",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "גישה לאינטרנט",
     "switchHint": "מאפשר לעוזר לחפש באינטרנט, לקרוא דפים ולהשתמש באינטרנט"
+  },
+  "steps": {
+    "count_one": "{{count}} צעד",
+    "count_two": "{{count}} צעדים",
+    "count_other": "{{count}} צעדים",
+    "earlier_one": "{{count}} צעד קודם",
+    "earlier_two": "{{count}} צעדים קודמים",
+    "earlier_other": "{{count}} צעדים קודמים"
+  },
+  "budget": {
+    "title": "תקציב",
+    "hint": "מגבלות על השימוש של בקשות {{name}}: מודלים מרוחקים עולים כסף, ומודלים מקומיים משתמשים בחומרה של הבית, והשימוש נספר באסימונים. תקופה מתחילה בחצות לפי אזור הזמן של המכשיר הזה, {{zone}}.",
+    "cost": "מגבלת עלות ({{currency}})",
+    "costHint": "במודלים מרוחקים. השאירו ריק לאין מגבלה.",
+    "costPeriod": "תקופת מגבלת העלות",
+    "tokens": "מגבלת אסימונים",
+    "tokensHint": "במודלים מקומיים: האסימונים שהם קוראים וכותבים. השאירו ריק לאין מגבלה.",
+    "tokensPeriod": "תקופת מגבלת האסימונים",
+    "none": "ללא מגבלה",
+    "periods": {
+      "day": "ליום",
+      "week": "לשבוע, מיום שני",
+      "month": "לחודש"
+    },
+    "save": "שמירת התקציב",
+    "saved": "התקציב נשמר",
+    "invalid": "יש להזין סכום גדול מאפס, עם עד 4 ספרות אחרי הנקודה, ומספר שלם של אסימונים.",
+    "failed": "לא ניתן היה לשמור את התקציב.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% ממגבלת העלות של היום",
+        "week": "{{percent}}% ממגבלת העלות של השבוע הזה",
+        "month": "{{percent}}% ממגבלת העלות של החודש הזה"
+      },
+      "tokens": {
+        "day": "{{percent}}% ממגבלת האסימונים של היום",
+        "week": "{{percent}}% ממגבלת האסימונים של השבוע הזה",
+        "month": "{{percent}}% ממגבלת האסימונים של החודש הזה"
+      }
+    },
+    "until": "התקציב יתחדש ב־{{until}}.",
+    "warning": "נוצלו {{share}}. התקציב יתחדש ב־{{until}}.",
+    "exhausted": "התקציב שמנהל הבית קבע מוצה: {{share}}. לא יישלח דבר נוסף עד {{until}}."
+  },
+  "devices": {
+    "title": "מכשירים",
+    "hint": "כל דפדפן שבו יש כניסה ל־Sibillo הוא מכשיר. בזמן שהוא פתוח, העוזר יכול לבקש ממנו, בכל פעם באישור, את המיקום, תמונה או קובץ.",
+    "none": "אין מכשירים עדיין",
+    "thisDevice": "המכשיר הזה",
+    "online": "מחובר עכשיו",
+    "onlineBadge": "מחובר",
+    "offlineBadge": "לא מחובר",
+    "lastSeen": "נראה לאחרונה {{date}}",
+    "neverConnected": "עוד לא התחבר",
+    "browserOn": "{{browser}} ב־{{os}}",
+    "battery": "סוללה {{level}}%",
+    "batteryCharging": "סוללה {{level}}%, בטעינה",
+    "rename": "שינוי שם",
+    "name": "שם המכשיר",
+    "save": "שמירה",
+    "renameFailed": "לא ניתן היה לשנות את שם המכשיר",
+    "connections": "חיבורים",
+    "connectionsOf": "חיבורים של {{device}}",
+    "noConnections": "אין חיבורים ב־30 הימים האחרונים",
+    "connectedFromTo": "מחובר מ־{{from}} עד {{to}}",
+    "connectedSince": "מחובר מאז {{from}}",
+    "pair": "צימוד מכשיר",
+    "pairHint": "צמדו אחד ממחשבי ה־Linux שלכם: התקינו עליו את שירות המכשיר של Sibillo, הריצו sudo sibillo-device pair עם הכתובת של המופע הזה, והקלידו כאן את הקוד שהוא מציג.",
+    "pairingCode": "קוד צימוד",
+    "lookUp": "חיפוש",
+    "lookUpFailed": "אף מכשיר לא ממתין לקוד הזה: בדקו אותו, או הריצו שוב sibillo-device pair.",
+    "tooManyAttempts": "הוזנו יותר מדי קודים: יש להמתין כמה דקות ולנסות שוב.",
+    "confirmTitle": "לצמד את המכשיר הזה?",
+    "requestFrom": "{{os}}, שירות מכשיר {{version}}",
+    "requestSource": "נשאל מ־{{address}} ב־{{date}}",
+    "requestSourceUnknown": "נשאל ב־{{date}}",
+    "pairWarning": "לצמד רק אם הקוד מוצג על ידי מחשב שבבעלותכם. מכשיר מצומד מקבל את הקריאות שאושרו ומשיב להן: אין לאשר קוד שמישהו אחר מסר.",
+    "pairConfirm": "צימוד",
+    "cancel": "ביטול",
+    "pairFailed": "לא ניתן היה לצמד את המכשיר",
+    "paired": "{{name}} מצומד",
+    "neverConnectedPaired": "עוד לא התחבר מעולם",
+    "deviceService": "שירות מכשיר {{version}} ב־{{os}}",
+    "runsAs": "פועל בתור {{account}}",
+    "runsAsSudo": "פועל בתור {{account}}, עם sudo",
+    "needsUpdateInstance": "המופע צריך עדכון כדי לתקשר עם המכשיר הזה.",
+    "needsUpdateDevice": "המכשיר הזה צריך עדכון: יש לעדכן עליו את sibillo-device.",
+    "revoke": "ביטול גישה",
+    "revokeTitle": "לבטל את הגישה של {{device}}?",
+    "revokeBody": "המכשיר מנותק מיד ולא יוכל להתחבר שוב: דפדפן מתנתק, ומכונה צריכה להיצמד מחדש.",
+    "revokeThisBody": "הדפדפן הזה מתנתק מיד.",
+    "revokeFailed": "לא ניתן היה לבטל את הגישה של המכשיר",
+    "takes": {
+      "current_location": "מיקום",
+      "take_photo": "תמונה",
+      "pick_file": "קובץ",
+      "device_run_command": "פלט של פקודה",
+      "device_read_file": "שורות מקובץ",
+      "device_write_file": "קובץ שנכתב",
+      "device_edit_file": "קובץ ששונה",
+      "device_list_directory": "רשימת תיקייה",
+      "device_find_files": "קבצים שנמצאו",
+      "device_search_text": "טקסט שנמצא"
+    },
+    "waiting": {
+      "title": "ממתין למכשיר",
+      "online": "העוזר ממתין ל{{what}} מ־{{device}}.",
+      "offline": "העוזר ממתין ל{{what}} מ־{{device}}, שאינו מחובר: הקריאה תגיע אליו ברגע ש־Sibillo ייפתח עליו.",
+      "hint": "אפשר לוותר, והעוזר ימשיך בלעדיו.",
+      "giveUp": "ויתור"
+    },
+    "asked": {
+      "title": "נשאל במכשיר הזה",
+      "photo": "העוזר מבקש תמונה שצולמה במכשיר הזה. האישור ניתן במכשיר אחר.",
+      "file": "העוזר מבקש קובץ מהמכשיר הזה. האישור ניתן במכשיר אחר.",
+      "decline": "סירוב",
+      "takePhoto": "צילום תמונה",
+      "chooseFile": "בחירת קובץ"
+    }
+  },
+  "updates": {
+    "title": "עדכונים",
+    "hint": "הגרסה של Sibillo שרצה בשרת הזה, ואיך לעדכן אותה.",
+    "version": "גרסה",
+    "releasesTitle": "גרסאות",
+    "releasesHint": "מה כל גרסה מביאה, התיקונים שבה, ומה צריך לעשות לפני העדכון.",
+    "releases": "גרסאות ויומן שינויים",
+    "privacyTitle": "Sibillo לא בודק עדכונים לעולם",
+    "privacy": "Sibillo לא בודק גרסאות חדשות בעצמו: הוא לא שולח דבר לפרויקט או לאף אחד אחר, כדי לכבד את פרטיות הבית. הבדיקה נתונה לשיקול דעתכם: עיינו בגרסאות מדי פעם, בעיקר בתיקוני אבטחה.",
+    "howTitle": "איך מעדכנים",
+    "how": "בשרת, בתיקיית ההתקנה:",
+    "newCompose": "כשגרסה דורשת קובץ Compose חדש, Sibillo עוצר לפני שהוא משנה משהו ומודיע על כך. הפקודה הזו כותבת את הקובץ החדש ושומרת על ההגדרות; אחר כך מפעילים שוב:"
   }
 }

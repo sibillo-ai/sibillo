@@ -100,6 +100,58 @@
     "anotherQuote": "Isa pang quote",
     "placeholder": "Ano ang maitutulong ko?"
   },
+  "quotes": [
+    {
+      "text": "Tanga ang mga tao. Maaari silang paniwalaan ng anumang kasinungalingan, alinman dahil gusto nilang paniwalaang totoo ito, o dahil natatakot silang totoo nga ito.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Unang Tuntunin ng Wizard"
+    },
+    {
+      "text": "Ang pinakamalaking pinsala ay maaaring magmula sa pinakamabubuting hangarin.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikalawang Tuntunin ng Wizard"
+    },
+    {
+      "text": "Nangingibabaw ang damdamin sa katwiran, para sa ikabubuti o ikasasama.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikatlong Tuntunin ng Wizard"
+    },
+    {
+      "text": "May mahika sa taos-pusong pagpapatawad; sa pagpapatawad na iyong ibinibigay, at higit pa sa pagpapatawad na iyong tinatanggap.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikaapat na Tuntunin ng Wizard"
+    },
+    {
+      "text": "Pansinin ang ginagawa ng mga tao, hindi lang ang sinasabi nila, dahil ang mga gawa ang magbubunyag ng kasinungalingan.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikalimang Tuntunin ng Wizard"
+    },
+    {
+      "text": "Ang tanging pinuno na maaari mong payagang mamuno sa iyo ay ang katwiran.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikaanim na Tuntunin ng Wizard"
+    },
+    {
+      "text": "Ang buhay ay ang kinabukasan, hindi ang nakaraan.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikapitong Tuntunin ng Wizard"
+    },
+    {
+      "text": "Karapat-dapat sa tagumpay.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikawalong Tuntunin ng Wizard"
+    },
+    {
+      "text": "Hindi maaaring umiral ang kontradiksyon sa realidad. Hindi sa bahagi, at hindi rin sa kabuuan.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikasiyam na Tuntunin ng Wizard"
+    },
+    {
+      "text": "Ang sadyang pagtalikod sa katotohanan ay pagtataksil sa sarili.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Ikasampung Tuntunin ng Wizard"
+    }
+  ],
   "composer": {
     "label": "Mensahe",
     "placeholder": "Sagot…",
@@ -148,7 +200,10 @@
     "newText": "Bagong teksto",
     "reasoning": "Pangangatwiran",
     "startedByTask": "Sinimulan ng gawain na {{name}}",
-    "startedByDeletedTask": "Sinimulan ng gawain na {{name}}, na nabura na"
+    "startedByDeletedTask": "Sinimulan ng gawain na {{name}}, na nabura na",
+    "toolName": "Kasangkapan",
+    "toolDuration": "Tagal",
+    "toolDecision": "Pahintulot"
   },
   "activity": {
     "thinking": "Nag-iisip…",
@@ -180,7 +235,13 @@
       "deletedChat": "Sa isang naburang chat",
       "untitled": "Chat na walang pamagat"
     },
-    "usedOf": "Ginamit ang {{name}} ng {{server}}"
+    "usedOf": "Ginamit ang {{name}} ng {{server}}",
+    "browserOpened": "Binuksan ang browser",
+    "browserPage": "Nagbukas ng pahina",
+    "browserRead": "Binasa ang pahina",
+    "browserClicked": "Nag-click",
+    "browserTyped": "Nag-type",
+    "browserUsed": "Ginamit ang browser"
   },
   "rewind": {
     "title": "Ipadala ang na-edit na mensahe?",
@@ -239,7 +300,8 @@
     "members": "Mga miyembro",
     "memory": "Alaala",
     "skills": "Mga kasanayan",
-    "tasks": "Mga gawain"
+    "tasks": "Mga gawain",
+    "instance": "Instance"
   },
   "connection": {
     "title": "Magdagdag ng koneksyon",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Remote ang model ng chat na ito, at lokal na model lang ang pinapayagan, kaya walang naipadala. Pumili ng lokal na model sa message box.",
     "model_tool_misuse": "Paulit-ulit na mali ang paggamit ng model sa isa sa mga kasangkapan nito, kaya hindi ito makapagpatuloy. Subukan muli, o pumili ng ibang model sa message box.",
     "model_context_exceeded": "Naubusan ng espasyo ang model bago pa ito makasagot: hindi na kasya ang usapan sa context window nito. Magsimula ng bagong usapan, pumili ng ibang model, o hilingin sa tagapamahala ng sambahayan na bigyan ng mas malaking context window ang server ng model (para sa Ollama, num_ctx).",
-    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito."
+    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito.",
+    "budget_exhausted": "Naubos na ang budget na itinakda ng tagapamahala ng iyong sambahayan para sa iyo, kaya walang naipadala. Hilingin sa kanilang itaas ito, o maghintay para sa susunod na panahon."
   },
   "update": {
     "ready": "Handa na ang bagong bersyon ng Sibillo",
@@ -335,7 +398,26 @@
     "day": "Huling 24 oras",
     "month": "Huling 30 araw",
     "context": "Nagamit na context",
-    "contextValue": "Context {{used}} sa {{size}} token · {{percent}}%"
+    "contextValue": "Context {{used}} sa {{size}} token · {{percent}}%",
+    "page": "Paggamit",
+    "hint": "Ang mga kahilingan mo sa mga model, at kung ano pa ang natitira sa budget na itinakda ng tagapamahala ng sambahayan para sa iyo.",
+    "title": "Paggamit",
+    "noBudget": "Walang budget: walang limitasyon.",
+    "usedOf": "{{used}} sa {{limit}}",
+    "since": "Mula {{date}}",
+    "nothing": "Walang nagamit",
+    "local": "{{tokens}} sa mga lokal na model",
+    "remote": "{{tokens}} sa mga remote na model",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} na token",
+    "requests_one": "{{formatted}} kahilingan",
+    "requests_other": "{{formatted}} na kahilingan",
+    "unpriced_one": "{{formatted}} kahilingan sa isang remote na model na walang kilalang presyo, na hindi binibilang ng anumang limitasyon sa gastos",
+    "unpriced_other": "{{formatted}} na kahilingan sa mga remote na model na walang kilalang presyo, na hindi binibilang ng anumang limitasyon sa gastos",
+    "lastDays": "Nakaraang 30 araw",
+    "byMonth": "Ayon sa buwan",
+    "byModel": "Ayon sa model",
+    "zone": "Mga araw at buwan sa {{zone}}."
   },
   "files": {
     "fullView": "Buong view",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} sa {{total}} ang naka-on",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Mga command",
       "files": "Mga file",
       "showing": "Pagpapakita ng mga file",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Maghanap sa web",
       "read_page": "Bumasa ng mga web page",
+      "browser_goto": "Magbukas ng mga pahina sa browser",
+      "browser_markdown": "Basahin ang bukas na pahina",
+      "browser_tree": "Ilarawan ang balangkas ng bukas na pahina",
+      "browser_links": "Ilista ang mga link ng pahina",
+      "browser_interactive_elements": "Ilista ang maaaring i-click o punan",
+      "browser_find_element": "Hanapin ang mga elemento ng pahina",
+      "browser_click": "Mag-click",
+      "browser_fill": "Mag-type sa mga field",
+      "browser_press": "Pindutin ang mga key",
+      "browser_select_option": "Pumili mula sa mga menu",
+      "browser_set_checked": "Lagyan ng tsek ang mga kahon",
+      "browser_hover": "Ituro ang mga elemento",
+      "browser_scroll": "Mag-scroll",
+      "browser_wait_for_selector": "Maghintay ng elemento",
+      "browser_wait_for_state": "Maghintay na ma-load ang pahina",
+      "browser_evaluate": "Magpatakbo ng script sa pahina",
+      "browser_extract": "Kunin ang datos mula sa pahina",
+      "browser_run": "Magpatakbo ng browser script sa maraming pahina",
+      "browser_download": "Mag-download ng mga file gamit ang browser",
+      "browser_get_url": "Tingnan ang address ng bukas na pahina",
+      "browser_popups": "Lumipat sa mga bintanang binuksan ng pahina",
+      "browser_page_tools": "Tingnan ang mga tool ng pahina para sa mga agent",
+      "browser_call_page_tool": "Gamitin ang mga tool ng pahina para sa mga agent",
       "run_command": "Magpatakbo ng command",
       "start_command": "Magsimula ng command sa background",
       "check_command": "Tingnan ang isang command sa background",
@@ -460,7 +566,17 @@
       "search_conversations": "Maghanap sa mga chat mo",
       "read_conversation": "Basahin ang isa sa mga chat mo",
       "delegate": "Ipagkatiwala ang trabaho",
-      "request_internet_access": "Humingi ng access sa internet"
+      "request_internet_access": "Humingi ng access sa internet",
+      "current_location": "Lokasyon ng isang device",
+      "take_photo": "Larawan mula sa isang device",
+      "pick_file": "File mula sa isang device",
+      "device_run_command": "Mga command sa isang device",
+      "device_read_file": "Magbasa ng mga file sa isang device",
+      "device_write_file": "Magsulat ng mga file sa isang device",
+      "device_edit_file": "Baguhin ang mga file sa isang device",
+      "device_list_directory": "Ilista ang mga folder sa isang device",
+      "device_find_files": "Hanapin ang mga file sa isang device",
+      "device_search_text": "Maghanap ng teksto sa isang device"
     },
     "cannotReason": "Hindi kayang mag-isip ng model na ito.",
     "additional": "Karagdagang tagubilin",
@@ -707,7 +823,53 @@
     "remove": "Alisin ang mga passkey",
     "removeLabel": "Alisin ang mga passkey ni {{username}}",
     "removeTitle": "Alisin ang mga passkey ni {{name}}?",
-    "removeBody": "Makaka-sign in si {{username}} gamit lamang ang password nila, hanggang magdagdag ulit sila ng passkey. Mananatiling naka-sign in ang mga bukas nilang session."
+    "removeBody": "Makaka-sign in si {{username}} gamit lamang ang password nila, hanggang magdagdag ulit sila ng passkey. Mananatiling naka-sign in ang mga bukas nilang session.",
+    "list": "Mga tao",
+    "add": "Magdagdag ng miyembro",
+    "addHint": "Mag-sign in sila gamit ang username at password na ito, at agad silang pipili ng sarili nilang password.",
+    "addButton": "Idagdag",
+    "added": "Naidagdag na si {{name}}",
+    "taken": "Kinuha na ang username na ito.",
+    "invalid": "Suriin ang mga field: ang username ay dapat binubuo ng maliliit na letra, numero, tuldok, gitling at underscore, at ang password ay dapat hindi bababa sa 12 karakter.",
+    "username": "Username",
+    "usernameHint": "Maliliit na letra, numero, tuldok, gitling at underscore.",
+    "name": "Pangalan",
+    "initialPassword": "Paunang password",
+    "initialPasswordHint": "Hindi bababa sa 12 karakter. Ibigay mo ito sa kanila mismo: papalitan nila ito sa susunod nilang pag-sign in.",
+    "role": "Tungkulin",
+    "roles": {
+      "member": "Miyembro",
+      "tenant_admin": "Tagapamahala ng sambahayan"
+    },
+    "manage": "Pamahalaan si {{username}}",
+    "open": "Pamahalaan",
+    "back": "Lahat ng miyembro",
+    "you": "Ikaw",
+    "disabled": "Naka-disable",
+    "account": "Account",
+    "state": "Pag-sign in",
+    "stateEnabled": "Puwedeng mag-sign in.",
+    "stateDisabled": "Naka-disable: hindi makapag-sign in, at nananatili ang kanilang datos.",
+    "disable": "I-disable ang account",
+    "enable": "I-enable ang account",
+    "lastAdmin": "Kailangan ng sambahayan ng isang naka-enable na admin.",
+    "password": "Password",
+    "passwordHint": "Kung nakalimutan nila ito: pipili sila ng bago sa susunod nilang pag-sign in, at mao-sign out ang lahat ng device nila.",
+    "reset": "Magbigay ng bagong paunang password",
+    "resetTitle": "Bigyan si {{name}} ng bagong paunang password",
+    "resetHint": "Mao-sign out ang lahat ng device ni {{name}}. Mananatili ang kanilang passkey: kailangan pa rin nila ng isa para mag-sign in.",
+    "newPassword": "Bagong paunang password",
+    "setPassword": "Itakda ang password",
+    "passwordSet": "Naitakda ang bagong paunang password",
+    "passkeysRow": "Mga passkey",
+    "deleteGroup": "Pagbura ng account",
+    "delete": "Burahin ang account",
+    "deleteHint": "Binubura nang tuluyan ang lahat ng datos nila.",
+    "deleteNeedsDisable": "I-disable muna ang account bago ito burahin.",
+    "deleteTitle": "Burahin si {{name}}?",
+    "deleteBody": "Tuluyang mabubura ang lahat ng kay {{name}}: ang kanilang mga usapan at file, alaala, kasanayan, gawain, setting, at paggamit. Hindi na ito maibabalik.",
+    "deleteBusy": "May sagot pa silang tumatakbo. Subukan ulit kapag tapos na ito.",
+    "deleted": "Nabura na si {{name}}"
   },
   "memory": {
     "title": "Alaala",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Pag-access sa internet",
     "switchHint": "Hinahayaang maghanap sa web, magbasa ng mga pahina at gumamit ng internet ang assistant"
+  },
+  "steps": {
+    "count_one": "{{count}} hakbang",
+    "count_other": "{{count}} na hakbang",
+    "earlier_one": "{{count}} naunang hakbang",
+    "earlier_other": "{{count}} na naunang hakbang"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Mga limitasyon sa ginagamit ng mga kahilingan ni {{name}}: may bayad ang mga remote na model, habang ang mga lokal na model ay gumagamit ng hardware ng sambahayan, at binibilang ito sa mga token. Nagsisimula ang bawat panahon sa hatinggabi ayon sa time zone ng device na ito, {{zone}}.",
+    "cost": "Limitasyon sa gastos ({{currency}})",
+    "costHint": "Para sa mga remote na model. Iwanang walang laman para walang limitasyon.",
+    "costPeriod": "Panahon ng limitasyon sa gastos",
+    "tokens": "Limitasyon sa token",
+    "tokensHint": "Para sa mga lokal na model: ang mga token na binabasa at isinusulat nila. Iwanang walang laman para walang limitasyon.",
+    "tokensPeriod": "Panahon ng limitasyon sa token",
+    "none": "Walang limitasyon",
+    "periods": {
+      "day": "Bawat araw",
+      "week": "Bawat linggo, simula Lunes",
+      "month": "Bawat buwan"
+    },
+    "save": "I-save ang budget",
+    "saved": "Na-save ang budget",
+    "invalid": "Maglagay ng halagang mas malaki sa zero, na may hanggang 4 na decimal, at buong bilang ng token.",
+    "failed": "Hindi na-save ang budget.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% ng limitasyon sa gastos ngayong araw",
+        "week": "{{percent}}% ng limitasyon sa gastos ngayong linggo",
+        "month": "{{percent}}% ng limitasyon sa gastos ngayong buwan"
+      },
+      "tokens": {
+        "day": "{{percent}}% ng limitasyon sa token ngayong araw",
+        "week": "{{percent}}% ng limitasyon sa token ngayong linggo",
+        "month": "{{percent}}% ng limitasyon sa token ngayong buwan"
+      }
+    },
+    "until": "Magsisimula itong muli sa {{until}}.",
+    "warning": "Nagamit mo na ang {{share}}. Magsisimula itong muli sa {{until}}.",
+    "exhausted": "Naubos na ang budget na itinakda ng tagapamahala ng sambahayan: {{share}}. Walang karagdagang ipapadala hanggang {{until}}."
+  },
+  "devices": {
+    "title": "Mga device",
+    "hint": "Ang bawat browser kung saan ka naka-sign in sa Sibillo ay isa sa mga device mo. Habang bukas ito, maaaring humingi ang assistant ng lokasyon, larawan, o file mula rito, at kailangan mo itong aprubahan sa bawat pagkakataon.",
+    "none": "Wala pang device",
+    "thisDevice": "Ang device na ito",
+    "online": "Online ngayon",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Huling nakita {{date}}",
+    "neverConnected": "Hindi pa nakakonekta",
+    "browserOn": "{{browser}} sa {{os}}",
+    "battery": "Baterya {{level}}%",
+    "batteryCharging": "Baterya {{level}}%, nagcha-charge",
+    "rename": "Palitan ang pangalan",
+    "name": "Pangalan ng device",
+    "save": "I-save",
+    "renameFailed": "Hindi napalitan ang pangalan ng device",
+    "connections": "Mga koneksyon",
+    "connectionsOf": "Mga koneksyon ng {{device}}",
+    "noConnections": "Walang koneksyon sa nakaraang 30 araw",
+    "connectedFromTo": "Nakakonekta mula {{from}} hanggang {{to}}",
+    "connectedSince": "Nakakonekta mula {{from}}",
+    "pair": "Ipares ang isang device",
+    "pairHint": "Ipares ang isa sa sarili mong Linux na makina: i-install dito ang Sibillo device service, patakbuhin ang sudo sibillo-device pair kasama ang address ng instance na ito, at i-type dito ang code na ipinapakita nito.",
+    "pairingCode": "Pairing code",
+    "lookUp": "Hanapin",
+    "lookUpFailed": "Walang device na naghihintay sa code na ito: suriin ito, o patakbuhin ulit ang sibillo-device pair.",
+    "tooManyAttempts": "Masyadong maraming code ang sinubukan: maghintay ng ilang minuto at subukan ulit.",
+    "confirmTitle": "Ipares ang device na ito?",
+    "requestFrom": "{{os}}, device service {{version}}",
+    "requestSource": "Hiningi mula sa {{address}} noong {{date}}",
+    "requestSourceUnknown": "Hiningi noong {{date}}",
+    "pairWarning": "Ipares lang ito kung ang sarili mong makina ang nagpapakita ng code na ito. Ang naparesang device ay tumatanggap ng mga tawag na inaaprubahan mo at sumasagot dito: huwag kailanman kumpirmahin ang code na ibinigay sa iyo ng iba.",
+    "pairConfirm": "Ipares",
+    "cancel": "Kanselahin",
+    "pairFailed": "Hindi naipares ang device",
+    "paired": "Naipares na si {{name}}",
+    "neverConnectedPaired": "Hindi pa nakakonekta",
+    "deviceService": "Device service {{version}} sa {{os}}",
+    "runsAs": "Tumatakbo bilang {{account}}",
+    "runsAsSudo": "Tumatakbo bilang {{account}}, gamit ang sudo",
+    "needsUpdateInstance": "Kailangang i-update ang instance para makausap ang device na ito.",
+    "needsUpdateDevice": "Kailangang i-update ang device na ito: i-update ang sibillo-device dito.",
+    "revoke": "Bawiin",
+    "revokeTitle": "Bawiin ang {{device}}?",
+    "revokeBody": "Agad itong made-disconnect at hindi na makakakonekta muli: mao-sign out ang browser, at kailangang ipares muli ang makina.",
+    "revokeThisBody": "Agad na mao-sign out ang browser na ito.",
+    "revokeFailed": "Hindi nabawi ang device",
+    "takes": {
+      "current_location": "ang lokasyon nito",
+      "take_photo": "isang larawan",
+      "pick_file": "isang file",
+      "device_run_command": "ang output ng isang command",
+      "device_read_file": "ang mga linya ng isang file",
+      "device_write_file": "isang file na naisulat",
+      "device_edit_file": "isang file na nabago",
+      "device_list_directory": "ang listahan ng isang folder",
+      "device_find_files": "ang mga file na nahanap",
+      "device_search_text": "ang tekstong nahanap"
+    },
+    "waiting": {
+      "title": "Naghihintay sa isang device",
+      "online": "Naghihintay ang assistant ng {{what}} mula sa {{device}}.",
+      "offline": "Naghihintay ang assistant ng {{what}} mula sa {{device}}, na offline: maaabot ng tawag ito kapag bukas na ang Sibillo dito.",
+      "hint": "Puwede kang sumuko, at magpapatuloy ang assistant nang wala ito.",
+      "giveUp": "Sumuko"
+    },
+    "asked": {
+      "title": "Hiningi mula sa device na ito",
+      "photo": "Humihingi ang assistant ng larawang kinuha gamit ang device na ito. Inaprubahan mo ito sa ibang device.",
+      "file": "Humihingi ang assistant ng file mula sa device na ito. Inaprubahan mo ito sa ibang device.",
+      "decline": "Tanggihan",
+      "takePhoto": "Kumuha ng larawan",
+      "chooseFile": "Pumili ng file"
+    }
+  },
+  "updates": {
+    "title": "Mga update",
+    "hint": "Ang bersyon ng Sibillo na tumatakbo sa server na ito, at kung paano ito i-update.",
+    "version": "Bersyon",
+    "releasesTitle": "Mga release",
+    "releasesHint": "Ang dala ng bawat bersyon, ang mga pag-aayos nito, at ang dapat gawin bago mag-update.",
+    "releases": "Mga release at changelog",
+    "privacyTitle": "Hindi kailanman tumitingin ang Sibillo ng mga update",
+    "privacy": "Hindi kailanman tumitingin ang Sibillo ng mga bagong bersyon nang mag-isa: wala itong ipinapadala sa proyekto o kahit kanino, para mapangalagaan ang privacy ng sambahayan mo. Ikaw ang bahala sa pagtingin: silipin paminsan-minsan ang mga release, lalo na para sa mga pag-aayos sa seguridad.",
+    "howTitle": "Paano mag-update",
+    "how": "Sa server, sa folder ng installation:",
+    "newCompose": "Kapag ang isang release ay nangangailangan ng bagong Compose file, hihinto ang Sibillo bago magbago ng anuman at sasabihin ito. Isinusulat ng command na ito ang bagong file at pinananatili ang iyong mga setting; pagkatapos, simulan ulit ito:"
   }
 }

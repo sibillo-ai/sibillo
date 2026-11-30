@@ -100,6 +100,58 @@
     "anotherQuote": "Kita citata",
     "placeholder": "Kuo galiu padėti?"
   },
+  "quotes": [
+    {
+      "text": "Žmonės kvaili. Juos galima priversti patikėti bet kokiu melu, nes jie arba nori, kad tai būtų tiesa, arba bijo, kad tai tiesa.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Pirmoji burtininko taisyklė"
+    },
+    {
+      "text": "Didžiausia žala gali kilti iš geriausių ketinimų.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Antroji burtininko taisyklė"
+    },
+    {
+      "text": "Aistra valdo protą, nesvarbu, į gera ar į bloga.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Trečioji burtininko taisyklė"
+    },
+    {
+      "text": "Nuoširdžiame atleidime yra magijos: tame, kurį suteiki, bet dar labiau tame, kurį gauni.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Ketvirtoji burtininko taisyklė"
+    },
+    {
+      "text": "Žiūrėk ne tik į tai, ką žmonės sako, bet ir į tai, ką jie daro, nes darbai išduoda melą.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Penktoji burtininko taisyklė"
+    },
+    {
+      "text": "Vienintelis valdovas, kuriam gali leisti tave valdyti, yra protas.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Šeštoji burtininko taisyklė"
+    },
+    {
+      "text": "Gyvenimas – tai ateitis, o ne praeitis.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Septintoji burtininko taisyklė"
+    },
+    {
+      "text": "Nusipelnyk pergalės.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Aštuntoji burtininko taisyklė"
+    },
+    {
+      "text": "Prieštaravimas tikrovėje negali egzistuoti. Nei iš dalies, nei visiškai.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Devintoji burtininko taisyklė"
+    },
+    {
+      "text": "Sąmoningai nusisukti nuo tiesos – tai išdavystė pačiam sau.",
+      "author": "Terry Goodkind",
+      "work": "„Tiesos kardas“. Dešimtoji burtininko taisyklė"
+    }
+  ],
   "composer": {
     "label": "Žinutė",
     "placeholder": "Atsakyk…",
@@ -150,7 +202,10 @@
     "newText": "Naujas tekstas",
     "reasoning": "Mąstymas",
     "startedByTask": "Pradėta pagal užduotį {{name}}",
-    "startedByDeletedTask": "Pradėta pagal užduotį {{name}}, kuri vėliau buvo ištrinta"
+    "startedByDeletedTask": "Pradėta pagal užduotį {{name}}, kuri vėliau buvo ištrinta",
+    "toolName": "Įrankis",
+    "toolDuration": "Trukmė",
+    "toolDecision": "Patvirtinimas"
   },
   "activity": {
     "thinking": "Mąstoma…",
@@ -182,7 +237,13 @@
       "deletedChat": "Ištrintame čate",
       "untitled": "Čatas be pavadinimo"
     },
-    "usedOf": "Naudota {{name}} iš {{server}}"
+    "usedOf": "Naudota {{name}} iš {{server}}",
+    "browserOpened": "Atidarė naršyklę",
+    "browserPage": "Atidarė puslapį",
+    "browserRead": "Perskaitė puslapį",
+    "browserClicked": "Spustelėjo",
+    "browserTyped": "Įvedė tekstą",
+    "browserUsed": "Naudojo naršyklę"
   },
   "rewind": {
     "title": "Siųsti pakeistą žinutę?",
@@ -245,7 +306,8 @@
     "members": "Nariai",
     "memory": "Atmintis",
     "skills": "Įgūdžiai",
-    "tasks": "Užduotys"
+    "tasks": "Užduotys",
+    "instance": "Egzempliorius"
   },
   "connection": {
     "title": "Pridėti ryšį",
@@ -333,7 +395,8 @@
     "model_egress_refused": "Šio čato modelis yra nuotolinis, o leidžiami tik vietiniai modeliai, todėl nieko neišsiųsta. Pasirink vietinį modelį žinučių lauke.",
     "model_tool_misuse": "Modelis nuolat netinkamai naudojo vieną iš įrankių, todėl negalėjo tęsti. Bandyk dar kartą arba pasirink kitą modelį žinučių lauke.",
     "model_context_exceeded": "Modeliui pritrūko vietos, kol jis spėjo atsakyti: pokalbis nebetelpa į jo konteksto langą. Pradėk naują pokalbį, pasirink kitą modelį arba paprašyk namų ūkio administratoriaus padidinti modelio serverio konteksto langą (Ollama atveju – num_ctx).",
-    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo."
+    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo.",
+    "budget_exhausted": "Namų ūkio administratoriaus tau nustatytas biudžetas jau išnaudotas, todėl nieko nebuvo išsiųsta. Paprašyk jo padidinti limitą arba palauk kito laikotarpio."
   },
   "update": {
     "ready": "Paruošta nauja Sibillo versija",
@@ -345,7 +408,32 @@
     "day": "Pastarosios 24 valandos",
     "month": "Pastarosios 30 dienų",
     "context": "Panaudotas kontekstas",
-    "contextValue": "Kontekstas: {{used}} iš {{size}} žetonų · {{percent}}%"
+    "contextValue": "Kontekstas: {{used}} iš {{size}} žetonų · {{percent}}%",
+    "page": "Naudojimas",
+    "hint": "Tavo užklausos modeliams ir tai, kiek liko namų ūkio administratoriaus tau nustatyto biudžeto.",
+    "title": "Naudojimas",
+    "noBudget": "Biudžeto nėra: nieko neribojama.",
+    "usedOf": "{{used}} iš {{limit}}",
+    "since": "Nuo {{date}}",
+    "nothing": "Nieko nenaudota",
+    "local": "{{tokens}} vietiniuose modeliuose",
+    "remote": "{{tokens}} nuotoliniuose modeliuose",
+    "tokens_one": "{{formatted}} žetonas",
+    "tokens_few": "{{formatted}} žetonai",
+    "tokens_many": "{{formatted}} žetono",
+    "tokens_other": "{{formatted}} žetonų",
+    "requests_one": "{{formatted}} užklausa",
+    "requests_few": "{{formatted}} užklausos",
+    "requests_many": "{{formatted}} užklausos",
+    "requests_other": "{{formatted}} užklausų",
+    "unpriced_one": "{{formatted}} užklausa nuotoliniam modeliui, kurio kaina nežinoma; jos neskaičiuoja joks išlaidų limitas",
+    "unpriced_few": "{{formatted}} užklausos nuotoliniams modeliams, kurių kaina nežinoma; jų neskaičiuoja joks išlaidų limitas",
+    "unpriced_many": "{{formatted}} užklausos nuotoliniams modeliams, kurių kaina nežinoma; jų neskaičiuoja joks išlaidų limitas",
+    "unpriced_other": "{{formatted}} užklausų nuotoliniams modeliams, kurių kaina nežinoma; jų neskaičiuoja joks išlaidų limitas",
+    "lastDays": "Paskutinės 30 dienų",
+    "byMonth": "Pagal mėnesį",
+    "byModel": "Pagal modelį",
+    "zone": "Dienos ir mėnesiai skaičiuojami laiko juostai {{zone}}."
   },
   "files": {
     "fullView": "Visas vaizdas",
@@ -425,6 +513,7 @@
     "toolsOn": "Įjungti {{on}} iš {{total}}",
     "toolGroups": {
       "web": "Saitynas",
+      "browser": "Naršyklė",
       "commands": "Komandos",
       "files": "Failai",
       "showing": "Failų rodymas",
@@ -439,6 +528,29 @@
     "toolNames": {
       "web_search": "Ieškoti saityne",
       "read_page": "Skaityti tinklalapius",
+      "browser_goto": "Atidaryti puslapius naršyklėje",
+      "browser_markdown": "Perskaityti atidarytą puslapį",
+      "browser_tree": "Apžvelgti atidarytą puslapį",
+      "browser_links": "Išvardyti puslapio nuorodas",
+      "browser_interactive_elements": "Išvardyti, ką galima spustelėti ar užpildyti",
+      "browser_find_element": "Rasti puslapio elementus",
+      "browser_click": "Spustelėti",
+      "browser_fill": "Įvesti į laukus",
+      "browser_press": "Paspausti klavišus",
+      "browser_select_option": "Pasirinkti iš meniu",
+      "browser_set_checked": "Pažymėti langelius",
+      "browser_hover": "Užvesti pelę ant elementų",
+      "browser_scroll": "Slinkti",
+      "browser_wait_for_selector": "Laukti elemento",
+      "browser_wait_for_state": "Laukti, kol puslapis įsikraus",
+      "browser_evaluate": "Vykdyti scenarijus puslapyje",
+      "browser_extract": "Išgauti duomenis iš puslapio",
+      "browser_run": "Vykdyti naršyklės scenarijų keliuose puslapiuose",
+      "browser_download": "Atsisiųsti failus naršykle",
+      "browser_get_url": "Peržiūrėti atidaryto puslapio adresą",
+      "browser_popups": "Perjungti į puslapio atidarytus langus",
+      "browser_page_tools": "Peržiūrėti puslapio įrankius agentams",
+      "browser_call_page_tool": "Naudoti puslapio įrankius agentams",
       "run_command": "Vykdyti komandą",
       "start_command": "Paleisti komandą fone",
       "check_command": "Tikrinti fone vykdomą komandą",
@@ -470,7 +582,17 @@
       "search_conversations": "Ieškoti savo čatuose",
       "read_conversation": "Skaityti vieną savo čatą",
       "delegate": "Deleguoti darbą",
-      "request_internet_access": "Paprašyti prieigos prie interneto"
+      "request_internet_access": "Paprašyti prieigos prie interneto",
+      "current_location": "Įrenginio vieta",
+      "take_photo": "Nuotrauka iš įrenginio",
+      "pick_file": "Failas iš įrenginio",
+      "device_run_command": "Komandos įrenginyje",
+      "device_read_file": "Skaityti failus įrenginyje",
+      "device_write_file": "Rašyti failus įrenginyje",
+      "device_edit_file": "Keisti failus įrenginyje",
+      "device_list_directory": "Išvardyti katalogus įrenginyje",
+      "device_find_files": "Rasti failus įrenginyje",
+      "device_search_text": "Ieškoti teksto įrenginyje"
     },
     "cannotReason": "Šis modelis nemoka mąstyti.",
     "additional": "Papildoma instrukcija",
@@ -725,7 +847,53 @@
     "remove": "Pašalinti passkey",
     "removeLabel": "Pašalinti {{username}} passkey",
     "removeTitle": "Pašalinti {{name}} passkey?",
-    "removeBody": "{{username}} tada prisijungs vien su savo slaptažodžiu, kol vėl pridės passkey. Atviros sesijos liks prisijungusios."
+    "removeBody": "{{username}} tada prisijungs vien su savo slaptažodžiu, kol vėl pridės passkey. Atviros sesijos liks prisijungusios.",
+    "list": "Nariai",
+    "add": "Pridėti narį",
+    "addHint": "Jie prisijungs su šiuo vartotojo vardu ir slaptažodžiu ir iš karto pasirinks savo slaptažodį.",
+    "addButton": "Pridėti",
+    "added": "{{name}} pridėtas",
+    "taken": "Šis vartotojo vardas jau užimtas.",
+    "invalid": "Patikrink laukus: vartotojo vardą sudaro mažosios raidės, skaitmenys, taškai, brūkšniai ir apatiniai brūkšniai, o slaptažodis turi būti bent 12 simbolių.",
+    "username": "Vartotojo vardas",
+    "usernameHint": "Mažosios raidės, skaitmenys, taškai, brūkšniai ir apatiniai brūkšniai.",
+    "name": "Vardas",
+    "initialPassword": "Pradinis slaptažodis",
+    "initialPasswordHint": "Bent 12 simbolių. Perduok jam pats: jis pakeis slaptažodį kitą kartą prisijungdamas.",
+    "role": "Vaidmuo",
+    "roles": {
+      "member": "Narys",
+      "tenant_admin": "Namų ūkio administratorius"
+    },
+    "manage": "Tvarkyti {{username}}",
+    "open": "Tvarkyti",
+    "back": "Visi nariai",
+    "you": "Tu",
+    "disabled": "Išjungta",
+    "account": "Paskyra",
+    "state": "Prisijungimas",
+    "stateEnabled": "Gali prisijungti.",
+    "stateDisabled": "Išjungta: prisijungti negali, o jų duomenys išsaugomi.",
+    "disable": "Išjungti paskyrą",
+    "enable": "Įjungti paskyrą",
+    "lastAdmin": "Namų ūkiui reikalingas bent vienas įjungtas administratorius.",
+    "password": "Slaptažodis",
+    "passwordHint": "Jei pamiršo: kitą kartą prisijungdamas jis pasirenka naują slaptažodį, o visi jo įrenginiai atjungiami.",
+    "reset": "Suteikti naują pradinį slaptažodį",
+    "resetTitle": "Suteikti {{name}} naują pradinį slaptažodį",
+    "resetHint": "Visi {{name}} įrenginiai atjungiami. Prieigos raktai lieka, todėl prisijungti vis tiek reikės jų.",
+    "newPassword": "Naujas pradinis slaptažodis",
+    "setPassword": "Nustatyti slaptažodį",
+    "passwordSet": "Nustatytas naujas pradinis slaptažodis",
+    "passkeysRow": "Prieigos raktai",
+    "deleteGroup": "Paskyros ištrynimas",
+    "delete": "Ištrinti paskyrą",
+    "deleteHint": "Ištrina visus jo duomenis visam laikui.",
+    "deleteNeedsDisable": "Kad ištrintum paskyrą, pirmiau ją išjunk.",
+    "deleteTitle": "Ištrinti {{name}}?",
+    "deleteBody": "Visi {{name}} duomenys bus ištrinti visam laikui: pokalbiai ir failai, atmintis, įgūdžiai, užduotys, nustatymai ir naudojimo duomenys. Šio veiksmo atšaukti negalima.",
+    "deleteBusy": "Vienas jo atsakymų vis dar vykdomas. Bandykite dar kartą, kai jis baigsis.",
+    "deleted": "{{name}} ištrintas"
   },
   "memory": {
     "title": "Atmintis",
@@ -1120,5 +1288,139 @@
   "internet": {
     "switch": "Prieiga prie interneto",
     "switchHint": "Leidžia asistentui ieškoti internete, skaityti tinklalapius ir naudotis internetu"
+  },
+  "steps": {
+    "count_one": "{{count}} žingsnis",
+    "count_few": "{{count}} žingsniai",
+    "count_many": "{{count}} žingsnio",
+    "count_other": "{{count}} žingsnių",
+    "earlier_one": "{{count}} ankstesnis žingsnis",
+    "earlier_few": "{{count}} ankstesni žingsniai",
+    "earlier_many": "{{count}} ankstesnio žingsnio",
+    "earlier_other": "{{count}} ankstesnių žingsnių"
+  },
+  "budget": {
+    "title": "Biudžetas",
+    "hint": "Ribos, kiek gali naudoti {{name}} užklausos: nuotoliniai modeliai kainuoja pinigus, vietiniai naudoja namų ūkio įrangą, skaičiuojama žetonais. Laikotarpis prasideda vidurnaktį pagal šio įrenginio laiko juostą – {{zone}}.",
+    "cost": "Išlaidų riba ({{currency}})",
+    "costHint": "Taikoma nuotoliniams modeliams. Tuščia – be ribos.",
+    "costPeriod": "Išlaidų ribos laikotarpis",
+    "tokens": "Žetonų riba",
+    "tokensHint": "Taikoma vietiniams modeliams: žetonai, kuriuos jie skaito ir rašo. Tuščia – be ribos.",
+    "tokensPeriod": "Žetonų ribos laikotarpis",
+    "none": "Be ribos",
+    "periods": {
+      "day": "Kiekvieną dieną",
+      "week": "Kiekvieną savaitę nuo pirmadienio",
+      "month": "Kiekvieną mėnesį"
+    },
+    "save": "Išsaugoti biudžetą",
+    "saved": "Biudžetas išsaugotas",
+    "invalid": "Įvesk sumą, didesnę už nulį, ne daugiau kaip su 4 skaitmenimis po kablelio, ir sveiką žetonų skaičių.",
+    "failed": "Biudžeto nepavyko išsaugoti.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% šiandienos išlaidų ribos",
+        "week": "{{percent}}% šios savaitės išlaidų ribos",
+        "month": "{{percent}}% šio mėnesio išlaidų ribos"
+      },
+      "tokens": {
+        "day": "{{percent}}% šiandienos žetonų ribos",
+        "week": "{{percent}}% šios savaitės žetonų ribos",
+        "month": "{{percent}}% šio mėnesio žetonų ribos"
+      }
+    },
+    "until": "Iš naujo prasidės {{until}}.",
+    "warning": "Išnaudojai {{share}}. Iš naujo prasidės {{until}}.",
+    "exhausted": "Namų ūkio administratoriaus nustatytas biudžetas išnaudotas: {{share}}. Daugiau nieko nebus siunčiama iki {{until}}."
+  },
+  "devices": {
+    "title": "Įrenginiai",
+    "hint": "Kiekviena naršyklė, kurioje esi prisijungęs prie Sibillo, yra vienas tavo įrenginių. Kol ji atidaryta, asistentas gali kiekvieną kartą, tik gavęs tavo patvirtinimą, paprašyti jos vietos, nuotraukos ar failo.",
+    "none": "Įrenginių dar nėra",
+    "thisDevice": "Šis įrenginys",
+    "online": "Dabar prisijungęs",
+    "onlineBadge": "Prisijungęs",
+    "offlineBadge": "Atsijungęs",
+    "lastSeen": "Paskutinį kartą matytas {{date}}",
+    "neverConnected": "Dar nebuvo prijungtas",
+    "browserOn": "{{browser}} ({{os}})",
+    "battery": "Baterija {{level}}%",
+    "batteryCharging": "Baterija {{level}}%, kraunama",
+    "rename": "Pervadinti",
+    "name": "Įrenginio pavadinimas",
+    "save": "Išsaugoti",
+    "renameFailed": "Įrenginio pervadinti nepavyko",
+    "connections": "Prisijungimai",
+    "connectionsOf": "{{device}} prisijungimai",
+    "noConnections": "Per paskutines 30 dienų prisijungimų nebuvo",
+    "connectedFromTo": "Prisijungta nuo {{from}} iki {{to}}",
+    "connectedSince": "Prisijungta nuo {{from}}",
+    "pair": "Susieti įrenginį",
+    "pairHint": "Susiek vieną iš savo Linux kompiuterių: įdiek jame Sibillo įrenginio tarnybą, paleisk sudo sibillo-device pair su šio egzemplioriaus adresu ir čia įrašyk jo rodomą kodą.",
+    "pairingCode": "Susiejimo kodas",
+    "lookUp": "Ieškoti",
+    "lookUpFailed": "Su šiuo kodu nelaukia joks įrenginys: patikrink kodą arba paleisk sibillo-device pair dar kartą.",
+    "tooManyAttempts": "Bandyta per daug kodų: palauk kelias minutes ir bandyk dar kartą.",
+    "confirmTitle": "Susieti šį įrenginį?",
+    "requestFrom": "{{os}}, įrenginio tarnyba {{version}}",
+    "requestSource": "Paprašyta iš {{address}} {{date}}",
+    "requestSourceUnknown": "Paprašyta {{date}}",
+    "pairWarning": "Susiek tik tada, jei šį kodą rodo tavo pačio kompiuteris. Susietas įrenginys gauna tavo patvirtintus prašymus ir į juos atsako: niekada nepatvirtink kodo, kurį tau davė kas nors kitas.",
+    "pairConfirm": "Susieti",
+    "cancel": "Atšaukti",
+    "pairFailed": "Įrenginio susieti nepavyko",
+    "paired": "{{name}} susietas",
+    "neverConnectedPaired": "Dar nebuvo prijungtas",
+    "deviceService": "Įrenginio tarnyba {{version}} ({{os}})",
+    "runsAs": "Veikia kaip {{account}}",
+    "runsAsSudo": "Veikia kaip {{account}}, su sudo",
+    "needsUpdateInstance": "Kad galėtų bendrauti su šiuo įrenginiu, egzemplioriui reikia atnaujinimo.",
+    "needsUpdateDevice": "Šiam įrenginiui reikia atnaujinimo: atnaujink jame sibillo-device.",
+    "revoke": "Panaikinti",
+    "revokeTitle": "Panaikinti {{device}}?",
+    "revokeBody": "Ryšys iškart nutraukiamas ir daugiau nebus galima prisijungti: naršyklė atsijungia, o kompiuterį reikia susieti iš naujo.",
+    "revokeThisBody": "Ši naršyklė iškart atsijungs.",
+    "revokeFailed": "Įrenginio panaikinti nepavyko",
+    "takes": {
+      "current_location": "jo vietos",
+      "take_photo": "nuotraukos",
+      "pick_file": "failo",
+      "device_run_command": "komandos išvesties",
+      "device_read_file": "failo eilučių",
+      "device_write_file": "įrašyto failo",
+      "device_edit_file": "pakeisto failo",
+      "device_list_directory": "katalogo sąrašo",
+      "device_find_files": "rastų failų",
+      "device_search_text": "rasto teksto"
+    },
+    "waiting": {
+      "title": "Laukiama įrenginio",
+      "online": "Asistentas laukia {{device}} {{what}}.",
+      "offline": "Asistentas laukia {{device}} {{what}}, bet įrenginys atsijungęs: prašymas pasieks jį, kai Sibillo bus atidarytas.",
+      "hint": "Gali nebelaukti, ir asistentas tęs be jo.",
+      "giveUp": "Nebelaukti"
+    },
+    "asked": {
+      "title": "Prašoma iš šio įrenginio",
+      "photo": "Asistentas prašo nuotraukos, padarytos šiuo įrenginiu. Tu tai patvirtinai kitame įrenginyje.",
+      "file": "Asistentas prašo failo iš šio įrenginio. Tu tai patvirtinai kitame įrenginyje.",
+      "decline": "Atmesti",
+      "takePhoto": "Padaryti nuotrauką",
+      "chooseFile": "Pasirinkti failą"
+    }
+  },
+  "updates": {
+    "title": "Atnaujinimai",
+    "hint": "Šiame serveryje veikiančios Sibillo versija ir kaip ją atnaujinti.",
+    "version": "Versija",
+    "releasesTitle": "Leidimai",
+    "releasesHint": "Ką atneša kiekviena versija, jos pataisymai ir ką reikia padaryti prieš atnaujinant.",
+    "releases": "Leidimai ir pakeitimų žurnalas",
+    "privacyTitle": "Sibillo niekada nebetikrina atnaujinimų",
+    "privacy": "Sibillo pati niekada netikrina naujų versijų: nieko nesiunčia projektui ar kam nors kitam, kad būtų gerbiama tavo namų ūkio privatumas. Tikrinimas priklauso nuo tavęs: retkarčiais pažiūrėk leidimus, ypač dėl saugumo pataisymų.",
+    "howTitle": "Kaip atnaujinti",
+    "how": "Serveryje, diegimo kataloge:",
+    "newCompose": "Kai leidimui reikia naujo Compose failo, Sibillo prieš ką nors keisdama sustoja ir apie tai praneša. Ši komanda įrašo naują failą ir išlaiko tavo nustatymus; tada paleisk iš naujo:"
   }
 }

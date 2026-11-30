@@ -100,6 +100,58 @@
     "anotherQuote": "다른 명언",
     "placeholder": "무엇을 도와드릴까요?"
   },
+  "quotes": [
+    {
+      "text": "사람들은 어리석어요. 그것이 참이기를 바라거나 참일까 봐 두려워하기 때문에, 어떤 거짓말이라도 믿게 만들 수 있어요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제1법칙"
+    },
+    {
+      "text": "가장 큰 해악은 가장 선한 의도에서 비롯될 수 있어요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제2법칙"
+    },
+    {
+      "text": "열정은 이성을 지배해요. 그것이 좋은 방향이든 나쁜 방향이든.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제3법칙"
+    },
+    {
+      "text": "진심 어린 용서에는 마법이 있어요. 베푸는 용서에도, 그보다 더 크게는 받는 용서에도요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제4법칙"
+    },
+    {
+      "text": "사람들이 하는 말뿐 아니라 행동도 살펴보세요. 행동은 거짓말을 드러내니까요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제5법칙"
+    },
+    {
+      "text": "당신이 지배받는 것을 허락할 수 있는 유일한 군주는 이성이에요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제6법칙"
+    },
+    {
+      "text": "삶은 과거가 아니라 미래예요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제7법칙"
+    },
+    {
+      "text": "승리할 자격을 갖추세요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제8법칙"
+    },
+    {
+      "text": "모순은 현실에 존재할 수 없어요. 부분으로도, 전체로도요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제9법칙"
+    },
+    {
+      "text": "고의로 진실에서 등을 돌리는 것은 자기 자신에 대한 반역이에요.",
+      "author": "테리 굿카인드",
+      "work": "『진실의 검』 마법사의 제10법칙"
+    }
+  ],
   "composer": {
     "label": "메시지",
     "placeholder": "답장…",
@@ -147,7 +199,10 @@
     "newText": "새 텍스트",
     "reasoning": "추론",
     "startedByTask": "{{name}} 작업에서 시작됨",
-    "startedByDeletedTask": "{{name}} 작업에서 시작됨(삭제된 작업)"
+    "startedByDeletedTask": "{{name}} 작업에서 시작됨(삭제된 작업)",
+    "toolName": "도구",
+    "toolDuration": "소요 시간",
+    "toolDecision": "승인"
   },
   "activity": {
     "thinking": "생각하는 중…",
@@ -179,7 +234,13 @@
       "deletedChat": "삭제된 채팅에서",
       "untitled": "제목 없는 채팅"
     },
-    "usedOf": "{{server}}의 {{name}} 사용함"
+    "usedOf": "{{server}}의 {{name}} 사용함",
+    "browserOpened": "브라우저를 열었어요",
+    "browserPage": "페이지를 열었어요",
+    "browserRead": "페이지를 읽었어요",
+    "browserClicked": "클릭했어요",
+    "browserTyped": "입력했어요",
+    "browserUsed": "브라우저를 사용했어요"
   },
   "rewind": {
     "title": "수정한 메시지를 보낼까요?",
@@ -236,7 +297,8 @@
     "members": "구성원",
     "memory": "기억",
     "skills": "스킬",
-    "tasks": "작업"
+    "tasks": "작업",
+    "instance": "인스턴스"
   },
   "connection": {
     "title": "연결 추가",
@@ -318,7 +380,8 @@
     "model_egress_refused": "이 채팅의 모델은 원격으로 실행되고, 로컬 모델만 허용되어 아무것도 전송되지 않았어요. 메시지 입력창에서 로컬 모델을 선택하세요.",
     "model_tool_misuse": "모델이 도구 중 하나를 계속 잘못 사용해서 더 진행할 수 없었어요. 다시 시도하거나 메시지 입력창에서 다른 모델을 선택하세요.",
     "model_context_exceeded": "모델이 답변하기 전에 공간이 부족해졌어요. 이 대화가 더 이상 모델의 컨텍스트 창에 들어가지 않아요. 새 대화를 시작하거나, 다른 모델을 선택하거나, 가정 관리자에게 모델 서버의 컨텍스트 창을 더 크게 설정해 달라고 하세요(Ollama의 경우 num_ctx).",
-    "run_step_limit": "어시스턴트가 작업을 끝내기 전에 많은 단계를 거친 뒤 멈췄어요. 계속해 달라고 하면 멈춘 곳에서 이어서 진행해요."
+    "run_step_limit": "어시스턴트가 작업을 끝내기 전에 많은 단계를 거친 뒤 멈췄어요. 계속해 달라고 하면 멈춘 곳에서 이어서 진행해요.",
+    "budget_exhausted": "가정 관리자가 설정한 예산을 모두 사용해서 아무것도 전송되지 않았어요. 관리자에게 한도를 올려 달라고 요청하거나 다음 기간까지 기다려 주세요."
   },
   "update": {
     "ready": "Sibillo의 새 버전이 준비됐어요",
@@ -330,7 +393,23 @@
     "day": "최근 24시간",
     "month": "최근 30일",
     "context": "사용한 컨텍스트",
-    "contextValue": "컨텍스트 {{used}}/{{size}} 토큰 · {{percent}}%"
+    "contextValue": "컨텍스트 {{used}}/{{size}} 토큰 · {{percent}}%",
+    "page": "사용량",
+    "hint": "사용한 모델에 보낸 요청과, 가정 관리자가 설정한 예산에서 남은 금액이에요.",
+    "title": "사용량",
+    "noBudget": "예산 없음: 제한이 없어요.",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "{{date}}부터",
+    "nothing": "사용 내역 없음",
+    "local": "로컬 모델에서 {{tokens}}",
+    "remote": "원격 모델에서 {{tokens}}",
+    "tokens_other": "토큰 {{formatted}}개",
+    "requests_other": "요청 {{formatted}}건",
+    "unpriced_other": "가격을 알 수 없는 원격 모델에 대한 요청 {{formatted}}건으로, 비용 한도에 포함되지 않아요",
+    "lastDays": "최근 30일",
+    "byMonth": "월별",
+    "byModel": "모델별",
+    "zone": "날짜와 월은 {{zone}} 기준이에요."
   },
   "files": {
     "fullView": "전체 보기",
@@ -410,6 +489,7 @@
     "toolsOn": "{{total}}개 중 {{on}}개 켜짐",
     "toolGroups": {
       "web": "웹",
+      "browser": "브라우저",
       "commands": "명령",
       "files": "파일",
       "showing": "파일 표시",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "웹 검색",
       "read_page": "웹 페이지 읽기",
+      "browser_goto": "브라우저에서 페이지 열기",
+      "browser_markdown": "열린 페이지 읽기",
+      "browser_tree": "열린 페이지의 구조 보기",
+      "browser_links": "페이지의 링크 목록 보기",
+      "browser_interactive_elements": "클릭하거나 입력할 수 있는 항목 보기",
+      "browser_find_element": "페이지의 요소 찾기",
+      "browser_click": "클릭",
+      "browser_fill": "입력란에 입력",
+      "browser_press": "키 누르기",
+      "browser_select_option": "메뉴에서 선택",
+      "browser_set_checked": "체크박스 선택",
+      "browser_hover": "요소에 마우스 올리기",
+      "browser_scroll": "스크롤",
+      "browser_wait_for_selector": "요소가 나타날 때까지 기다리기",
+      "browser_wait_for_state": "페이지가 로드될 때까지 기다리기",
+      "browser_evaluate": "페이지에서 스크립트 실행",
+      "browser_extract": "페이지에서 데이터 추출",
+      "browser_run": "여러 페이지에서 브라우저 스크립트 실행",
+      "browser_download": "브라우저로 파일 다운로드",
+      "browser_get_url": "열린 페이지의 주소 보기",
+      "browser_popups": "페이지가 연 창으로 전환",
+      "browser_page_tools": "페이지의 에이전트용 도구 보기",
+      "browser_call_page_tool": "페이지의 에이전트용 도구 사용",
       "run_command": "명령 실행",
       "start_command": "백그라운드에서 명령 시작",
       "check_command": "백그라운드 명령 확인",
@@ -455,7 +558,17 @@
       "search_conversations": "내 채팅 검색",
       "read_conversation": "내 채팅 하나 읽기",
       "delegate": "작업 위임",
-      "request_internet_access": "인터넷 접근 요청"
+      "request_internet_access": "인터넷 접근 요청",
+      "current_location": "기기의 위치",
+      "take_photo": "기기의 사진",
+      "pick_file": "기기의 파일",
+      "device_run_command": "기기에서 명령 실행",
+      "device_read_file": "기기의 파일 읽기",
+      "device_write_file": "기기에 파일 쓰기",
+      "device_edit_file": "기기의 파일 변경",
+      "device_list_directory": "기기의 폴더 목록 보기",
+      "device_find_files": "기기에서 파일 찾기",
+      "device_search_text": "기기에서 텍스트 검색"
     },
     "cannotReason": "이 모델은 추론할 수 없어요.",
     "additional": "추가 프롬프트",
@@ -698,7 +811,53 @@
     "remove": "패스키 삭제",
     "removeLabel": "{{username}}님의 패스키 삭제",
     "removeTitle": "{{name}}님의 패스키를 삭제할까요?",
-    "removeBody": "{{username}}님은 패스키를 다시 추가할 때까지 비밀번호만으로 로그인하게 돼요. 이미 로그인한 세션은 그대로 유지돼요."
+    "removeBody": "{{username}}님은 패스키를 다시 추가할 때까지 비밀번호만으로 로그인하게 돼요. 이미 로그인한 세션은 그대로 유지돼요.",
+    "list": "구성원",
+    "add": "구성원 추가",
+    "addHint": "이 사용자 이름과 비밀번호로 로그인하고, 바로 본인만의 비밀번호를 설정해요.",
+    "addButton": "추가",
+    "added": "{{name}} 추가됨",
+    "taken": "이미 사용 중인 사용자 이름이에요.",
+    "invalid": "입력 내용을 확인해 주세요. 사용자 이름은 소문자 영문, 숫자, 점, 하이픈, 밑줄만 쓸 수 있고, 비밀번호는 12자 이상이어야 해요.",
+    "username": "사용자 이름",
+    "usernameHint": "소문자 영문, 숫자, 점, 하이픈, 밑줄.",
+    "name": "이름",
+    "initialPassword": "초기 비밀번호",
+    "initialPasswordHint": "12자 이상이에요. 직접 전달해 주세요. 본인이 다음 로그인 때 바꿔요.",
+    "role": "역할",
+    "roles": {
+      "member": "구성원",
+      "tenant_admin": "가정 관리자"
+    },
+    "manage": "{{username}} 관리",
+    "open": "관리",
+    "back": "모든 구성원",
+    "you": "나",
+    "disabled": "사용 중지됨",
+    "account": "계정",
+    "state": "로그인",
+    "stateEnabled": "로그인할 수 있어요.",
+    "stateDisabled": "사용 중지됨: 로그인할 수 없고, 데이터는 보관돼요.",
+    "disable": "계정 사용 중지",
+    "enable": "계정 사용 설정",
+    "lastAdmin": "가정에는 사용 가능한 가정 관리자가 있어야 해요.",
+    "password": "비밀번호",
+    "passwordHint": "잊어버린 경우 다음 로그인 때 새 비밀번호를 설정하고, 본인의 모든 기기에서 로그아웃돼요.",
+    "reset": "새 초기 비밀번호 발급",
+    "resetTitle": "{{name}}에게 새 초기 비밀번호 발급",
+    "resetHint": "{{name}}의 모든 기기에서 로그아웃돼요. 패스키는 그대로 남아 있어서 로그인할 때 여전히 필요해요.",
+    "newPassword": "새 초기 비밀번호",
+    "setPassword": "비밀번호 설정",
+    "passwordSet": "새 초기 비밀번호가 설정됨",
+    "passkeysRow": "패스키",
+    "deleteGroup": "계정 삭제",
+    "delete": "계정 삭제",
+    "deleteHint": "본인의 모든 데이터를 영구적으로 삭제해요.",
+    "deleteNeedsDisable": "삭제하려면 먼저 계정을 사용 중지해 주세요.",
+    "deleteTitle": "{{name}} 계정을 삭제할까요?",
+    "deleteBody": "{{name}}의 모든 데이터가 영구적으로 삭제돼요. 대화와 파일, 기억, 스킬, 작업, 설정, 사용량이 모두 포함돼요. 이 작업은 되돌릴 수 없어요.",
+    "deleteBusy": "본인의 답변 하나가 아직 실행 중이에요. 끝난 뒤에 다시 시도해 주세요.",
+    "deleted": "{{name}} 삭제됨"
   },
   "memory": {
     "title": "기억",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "인터넷 접근",
     "switchHint": "어시스턴트가 웹을 검색하고 페이지를 읽고 인터넷을 사용할 수 있게 해요"
+  },
+  "steps": {
+    "count_other": "{{count}}단계",
+    "earlier_other": "이전 단계 {{count}}개"
+  },
+  "budget": {
+    "title": "예산",
+    "hint": "{{name}}의 요청이 사용할 수 있는 양의 한도예요. 원격 모델은 비용이 들고, 로컬 모델은 가정의 하드웨어를 사용하며 토큰으로 계산돼요. 기간은 이 기기의 시간대인 {{zone}} 기준으로 자정에 시작해요.",
+    "cost": "비용 한도({{currency}})",
+    "costHint": "원격 모델에 적용돼요. 비워 두면 한도가 없어요.",
+    "costPeriod": "비용 한도 기간",
+    "tokens": "토큰 한도",
+    "tokensHint": "로컬 모델에서 읽고 쓰는 토큰이에요. 비워 두면 한도가 없어요.",
+    "tokensPeriod": "토큰 한도 기간",
+    "none": "한도 없음",
+    "periods": {
+      "day": "하루마다",
+      "week": "월요일부터 매주",
+      "month": "매월"
+    },
+    "save": "예산 저장",
+    "saved": "예산이 저장됨",
+    "invalid": "0보다 큰 금액을 소수점 넷째 자리까지 입력하고, 토큰은 정수로 입력해 주세요.",
+    "failed": "예산을 저장할 수 없었어요.",
+    "share": {
+      "cost": {
+        "day": "오늘 비용 한도의 {{percent}}%",
+        "week": "이번 주 비용 한도의 {{percent}}%",
+        "month": "이번 달 비용 한도의 {{percent}}%"
+      },
+      "tokens": {
+        "day": "오늘 토큰 한도의 {{percent}}%",
+        "week": "이번 주 토큰 한도의 {{percent}}%",
+        "month": "이번 달 토큰 한도의 {{percent}}%"
+      }
+    },
+    "until": "{{until}}에 다시 시작돼요.",
+    "warning": "{{share}}를 사용했어요. {{until}}에 다시 시작돼요.",
+    "exhausted": "가정 관리자가 설정한 예산을 모두 사용했어요: {{share}}. {{until}}까지 더는 전송되지 않아요."
+  },
+  "devices": {
+    "title": "기기",
+    "hint": "Sibillo에 로그인한 브라우저는 각각 본인의 기기 하나가 돼요. 열려 있는 동안 어시스턴트는 매번 본인의 승인을 받아 위치, 사진 또는 파일을 요청할 수 있어요.",
+    "none": "아직 기기가 없어요",
+    "thisDevice": "이 기기",
+    "online": "현재 온라인",
+    "onlineBadge": "온라인",
+    "offlineBadge": "오프라인",
+    "lastSeen": "마지막 접속 {{date}}",
+    "neverConnected": "아직 연결되지 않음",
+    "browserOn": "{{os}}의 {{browser}}",
+    "battery": "배터리 {{level}}%",
+    "batteryCharging": "배터리 {{level}}%, 충전 중",
+    "rename": "이름 바꾸기",
+    "name": "기기 이름",
+    "save": "저장",
+    "renameFailed": "기기 이름을 바꿀 수 없었어요",
+    "connections": "연결",
+    "connectionsOf": "{{device}}의 연결",
+    "noConnections": "최근 30일 동안 연결 내역이 없어요",
+    "connectedFromTo": "{{from}}에서 {{to}}로 연결됨",
+    "connectedSince": "{{from}}부터 연결됨",
+    "pair": "기기 페어링",
+    "pairHint": "본인의 Linux 컴퓨터를 페어링하세요. 그 컴퓨터에 Sibillo 기기 서비스를 설치하고, 이 인스턴스의 주소와 함께 sudo sibillo-device pair를 실행한 다음, 화면에 표시된 코드를 여기에 입력하세요.",
+    "pairingCode": "페어링 코드",
+    "lookUp": "조회",
+    "lookUpFailed": "이 코드로 대기 중인 기기가 없어요. 코드를 확인하거나 sibillo-device pair를 다시 실행해 주세요.",
+    "tooManyAttempts": "코드를 너무 많이 입력했어요. 몇 분 기다렸다가 다시 시도해 주세요.",
+    "confirmTitle": "이 기기를 페어링할까요?",
+    "requestFrom": "{{os}}, 기기 서비스 {{version}}",
+    "requestSource": "{{date}}에 {{address}}에서 요청됨",
+    "requestSourceUnknown": "{{date}}에 요청됨",
+    "pairWarning": "이 코드가 본인의 컴퓨터에 표시된 경우에만 페어링하세요. 페어링된 기기는 본인이 승인한 호출을 받아 응답해요. 다른 사람이 알려준 코드는 절대 확인하지 마세요.",
+    "pairConfirm": "페어링",
+    "cancel": "취소",
+    "pairFailed": "기기를 페어링할 수 없었어요",
+    "paired": "{{name}} 페어링됨",
+    "neverConnectedPaired": "아직 연결되지 않음",
+    "deviceService": "{{os}}의 기기 서비스 {{version}}",
+    "runsAs": "{{account}} 계정으로 실행",
+    "runsAsSudo": "{{account}} 계정으로 sudo를 사용해 실행",
+    "needsUpdateInstance": "이 기기와 통신하려면 인스턴스를 업데이트해야 해요.",
+    "needsUpdateDevice": "이 기기를 업데이트해야 해요. 기기에서 sibillo-device를 업데이트해 주세요.",
+    "revoke": "해지",
+    "revokeTitle": "{{device}} 연결을 해지할까요?",
+    "revokeBody": "즉시 연결이 끊기고 다시 연결할 수 없어요. 브라우저는 로그아웃되고, 컴퓨터는 다시 페어링해야 해요.",
+    "revokeThisBody": "이 브라우저는 즉시 로그아웃돼요.",
+    "revokeFailed": "기기를 해지할 수 없었어요",
+    "takes": {
+      "current_location": "위치",
+      "take_photo": "사진",
+      "pick_file": "파일",
+      "device_run_command": "명령의 출력",
+      "device_read_file": "파일의 내용",
+      "device_write_file": "작성된 파일",
+      "device_edit_file": "변경된 파일",
+      "device_list_directory": "폴더 목록",
+      "device_find_files": "찾은 파일",
+      "device_search_text": "찾은 텍스트"
+    },
+    "waiting": {
+      "title": "기기를 기다리는 중",
+      "online": "어시스턴트가 {{device}}에서 {{what}}을(를) 기다리고 있어요.",
+      "offline": "어시스턴트가 {{device}}에서 {{what}}을(를) 기다리고 있어요. 이 기기는 오프라인이에요. Sibillo가 기기에서 열리면 요청이 전달돼요.",
+      "hint": "기다리기를 멈추면 어시스턴트는 그 기기 없이 계속 진행해요.",
+      "giveUp": "기다리지 않기"
+    },
+    "asked": {
+      "title": "이 기기에 대한 요청",
+      "photo": "어시스턴트가 이 기기로 찍은 사진을 요청하고 있어요. 다른 기기에서 승인하셨어요.",
+      "file": "어시스턴트가 이 기기의 파일을 요청하고 있어요. 다른 기기에서 승인하셨어요.",
+      "decline": "거절",
+      "takePhoto": "사진 찍기",
+      "chooseFile": "파일 선택"
+    }
+  },
+  "updates": {
+    "title": "업데이트",
+    "hint": "이 서버가 실행 중인 Sibillo의 버전과 업데이트 방법이에요.",
+    "version": "버전",
+    "releasesTitle": "릴리스",
+    "releasesHint": "각 버전의 새로운 기능과 수정 사항, 업데이트 전에 해야 할 일이에요.",
+    "releases": "릴리스 및 변경 기록",
+    "privacyTitle": "Sibillo는 업데이트를 자동으로 확인하지 않아요",
+    "privacy": "Sibillo는 새 버전을 스스로 확인하지 않으며, 가정의 개인정보를 지키기 위해 프로젝트나 그 밖의 누구에게도 아무것도 보내지 않아요. 확인은 본인이 직접 해 주세요. 특히 보안 수정 사항이 있는지 가끔 릴리스를 살펴보세요.",
+    "howTitle": "업데이트 방법",
+    "how": "서버에서 설치 폴더로 이동한 뒤 실행하세요:",
+    "newCompose": "릴리스에 새 Compose 파일이 필요하면 Sibillo는 아무것도 바꾸기 전에 멈추고 그 사실을 알려 줘요. 이 명령은 새 파일을 쓰고 설정은 그대로 유지해요. 그다음 다시 시작하세요:"
   }
 }

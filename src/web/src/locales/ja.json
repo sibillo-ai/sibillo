@@ -100,6 +100,58 @@
     "anotherQuote": "別の言葉",
     "placeholder": "何をお手伝いしましょうか？"
   },
+  "quotes": [
+    {
+      "text": "人は愚かだ。真実だと信じたいから、あるいは真実だと恐れるから、どんな嘘でも信じ込まされてしまう。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第一則"
+    },
+    {
+      "text": "最大の害は、最善の意図から生まれることがある。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第二則"
+    },
+    {
+      "text": "情熱は理性を支配する。それが良い結果であれ、悪い結果であれ。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第三則"
+    },
+    {
+      "text": "心からの赦しには魔法がある。与える赦しにも、それ以上に受け取る赦しにも。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第四則"
+    },
+    {
+      "text": "人の言葉だけでなく行動も見よ。行動は嘘を暴くものだから。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第五則"
+    },
+    {
+      "text": "お前が支配されることを許す唯一の君主は理性だ。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第六則"
+    },
+    {
+      "text": "人生は過去ではなく未来にある。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第七則"
+    },
+    {
+      "text": "勝利に値する者であれ。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第八則"
+    },
+    {
+      "text": "矛盾は現実には存在しない。部分としても、全体としても。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第九則"
+    },
+    {
+      "text": "真実から故意に目をそらすことは、自分自身への裏切りだ。",
+      "author": "テリー・グッドカインド",
+      "work": "『真実の剣』ウィザードの第十則"
+    }
+  ],
   "composer": {
     "label": "メッセージ",
     "placeholder": "返信…",
@@ -147,7 +199,10 @@
     "newText": "新しいテキスト",
     "reasoning": "推論",
     "startedByTask": "タスク {{name}} によって開始されました",
-    "startedByDeletedTask": "タスク {{name}} によって開始されました（タスクはその後削除されました）"
+    "startedByDeletedTask": "タスク {{name}} によって開始されました（タスクはその後削除されました）",
+    "toolName": "ツール",
+    "toolDuration": "所要時間",
+    "toolDecision": "承認"
   },
   "activity": {
     "thinking": "考えています…",
@@ -179,7 +234,13 @@
       "deletedChat": "削除されたチャット内",
       "untitled": "無題のチャット"
     },
-    "usedOf": "{{server}} の {{name}} を使用"
+    "usedOf": "{{server}} の {{name}} を使用",
+    "browserOpened": "ブラウザを開いた",
+    "browserPage": "ページを開いた",
+    "browserRead": "ページを読んだ",
+    "browserClicked": "クリックした",
+    "browserTyped": "入力した",
+    "browserUsed": "ブラウザを使った"
   },
   "rewind": {
     "title": "編集したメッセージを送信しますか？",
@@ -236,7 +297,8 @@
     "members": "メンバー",
     "memory": "記憶",
     "skills": "スキル",
-    "tasks": "タスク"
+    "tasks": "タスク",
+    "instance": "インスタンス"
   },
   "connection": {
     "title": "接続を追加",
@@ -318,7 +380,8 @@
     "model_egress_refused": "このチャットのモデルはリモートで動作しますが、許可されているのはローカルモデルのみのため、何も送信されませんでした。メッセージ入力欄でローカルモデルを選んでください。",
     "model_tool_misuse": "モデルがツールを誤った方法で繰り返し使用したため、続行できませんでした。もう一度試すか、メッセージ入力欄で別のモデルを選んでください。",
     "model_context_exceeded": "モデルが回答する前に空きがなくなりました。会話がコンテキストウィンドウに収まらなくなっています。新しい会話を始めるか、別のモデルを選ぶか、世帯管理者にモデルのサーバーのコンテキストウィンドウを広げてもらってください（Ollamaではnum_ctx）。",
-    "run_step_limit": "アシスタントは多くのステップを実行した後、完了する前に停止しました。続けるよう頼むと、止まったところから再開します。"
+    "run_step_limit": "アシスタントは多くのステップを実行した後、完了する前に停止しました。続けるよう頼むと、止まったところから再開します。",
+    "budget_exhausted": "世帯管理者が設定した予算を使い切ったため、何も送信されませんでした。管理者に上限の引き上げを依頼するか、次の期間まで待ってください。"
   },
   "update": {
     "ready": "Sibilloの新しいバージョンの準備ができました",
@@ -330,7 +393,23 @@
     "day": "過去24時間",
     "month": "過去30日間",
     "context": "使用中のコンテキスト",
-    "contextValue": "コンテキスト {{used}} / {{size}} トークン · {{percent}}%"
+    "contextValue": "コンテキスト {{used}} / {{size}} トークン · {{percent}}%",
+    "page": "使用量",
+    "hint": "利用したモデルへのリクエストと、世帯管理者が設定したあなたの予算の残りです。",
+    "title": "使用量",
+    "noBudget": "予算なし：上限はありません。",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "{{date}}から",
+    "nothing": "使用なし",
+    "local": "ローカルモデルで{{tokens}}",
+    "remote": "リモートモデルで{{tokens}}",
+    "tokens_other": "{{formatted}}トークン",
+    "requests_other": "{{formatted}}件のリクエスト",
+    "unpriced_other": "価格が不明なリモートモデルへの{{formatted}}件のリクエスト。費用の上限には含まれません",
+    "lastDays": "過去30日間",
+    "byMonth": "月別",
+    "byModel": "モデル別",
+    "zone": "日と月は{{zone}}の時刻で数えます。"
   },
   "files": {
     "fullView": "全体表示",
@@ -410,6 +489,7 @@
     "toolsOn": "{{total}} 個中 {{on}} 個オン",
     "toolGroups": {
       "web": "ウェブ",
+      "browser": "ブラウザ",
       "commands": "コマンド",
       "files": "ファイル",
       "showing": "ファイルの表示",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "ウェブを検索する",
       "read_page": "ウェブページを読む",
+      "browser_goto": "ブラウザでページを開く",
+      "browser_markdown": "開いているページを読む",
+      "browser_tree": "開いているページの構成を見る",
+      "browser_links": "ページのリンクを一覧表示",
+      "browser_interactive_elements": "クリックや入力ができる要素を一覧表示",
+      "browser_find_element": "ページの要素を探す",
+      "browser_click": "クリック",
+      "browser_fill": "入力欄に入力",
+      "browser_press": "キーを押す",
+      "browser_select_option": "メニューから選ぶ",
+      "browser_set_checked": "チェックボックスをオンにする",
+      "browser_hover": "要素にポインターを合わせる",
+      "browser_scroll": "スクロール",
+      "browser_wait_for_selector": "要素が表示されるまで待つ",
+      "browser_wait_for_state": "ページの読み込みを待つ",
+      "browser_evaluate": "ページでスクリプトを実行",
+      "browser_extract": "ページからデータを抽出",
+      "browser_run": "複数のページでブラウザスクリプトを実行",
+      "browser_download": "ブラウザでファイルをダウンロード",
+      "browser_get_url": "開いているページのアドレスを見る",
+      "browser_popups": "ページが開いたウィンドウに切り替える",
+      "browser_page_tools": "ページのエージェント用ツールを見る",
+      "browser_call_page_tool": "ページのエージェント用ツールを使う",
       "run_command": "コマンドを実行する",
       "start_command": "コマンドをバックグラウンドで開始する",
       "check_command": "バックグラウンドのコマンドを確認する",
@@ -455,7 +558,17 @@
       "search_conversations": "チャットを検索する",
       "read_conversation": "チャットを一つ読む",
       "delegate": "作業を委任",
-      "request_internet_access": "インターネットへのアクセスを求める"
+      "request_internet_access": "インターネットへのアクセスを求める",
+      "current_location": "デバイスの位置情報",
+      "take_photo": "デバイスの写真",
+      "pick_file": "デバイスのファイル",
+      "device_run_command": "デバイスでのコマンド",
+      "device_read_file": "デバイスのファイルを読む",
+      "device_write_file": "デバイスにファイルを書き込む",
+      "device_edit_file": "デバイスのファイルを変更する",
+      "device_list_directory": "デバイスのフォルダーを一覧表示",
+      "device_find_files": "デバイスでファイルを探す",
+      "device_search_text": "デバイスでテキストを検索"
     },
     "cannotReason": "このモデルは推論できません。",
     "additional": "追加のプロンプト",
@@ -698,7 +811,53 @@
     "remove": "パスキーを削除",
     "removeLabel": "{{username}} のパスキーを削除",
     "removeTitle": "{{name}} のパスキーを削除しますか？",
-    "removeBody": "{{username}} は、再びパスキーを追加するまで、パスワードだけでサインインします。開いているセッションはサインインしたままです。"
+    "removeBody": "{{username}} は、再びパスキーを追加するまで、パスワードだけでサインインします。開いているセッションはサインインしたままです。",
+    "list": "メンバー",
+    "add": "メンバーを追加",
+    "addHint": "このユーザー名とパスワードでサインインし、すぐに自分専用のパスワードを設定します。",
+    "addButton": "追加",
+    "added": "{{name}}を追加しました",
+    "taken": "このユーザー名はすでに使われています。",
+    "invalid": "入力内容を確認してください。ユーザー名は小文字の英字、数字、ドット、ハイフン、アンダースコアのみで、パスワードは12文字以上が必要です。",
+    "username": "ユーザー名",
+    "usernameHint": "小文字の英字、数字、ドット、ハイフン、アンダースコア。",
+    "name": "名前",
+    "initialPassword": "初期パスワード",
+    "initialPasswordHint": "12文字以上。本人に直接伝えてください。本人は次回のサインイン時に変更します。",
+    "role": "役割",
+    "roles": {
+      "member": "メンバー",
+      "tenant_admin": "世帯管理者"
+    },
+    "manage": "{{username}}を管理",
+    "open": "管理",
+    "back": "すべてのメンバー",
+    "you": "自分",
+    "disabled": "無効",
+    "account": "アカウント",
+    "state": "サインイン",
+    "stateEnabled": "サインインできます。",
+    "stateDisabled": "無効：サインインできません。データは保持されます。",
+    "disable": "アカウントを無効にする",
+    "enable": "アカウントを有効にする",
+    "lastAdmin": "世帯には有効な世帯管理者が必要です。",
+    "password": "パスワード",
+    "passwordHint": "忘れた場合は、次回のサインイン時に新しいパスワードを設定してもらいます。本人のすべての端末はサインアウトされます。",
+    "reset": "新しい初期パスワードを発行",
+    "resetTitle": "{{name}}に新しい初期パスワードを発行",
+    "resetHint": "{{name}}のすべての端末がサインアウトされます。パスキーは残るため、サインインには引き続き必要です。",
+    "newPassword": "新しい初期パスワード",
+    "setPassword": "パスワードを設定",
+    "passwordSet": "新しい初期パスワードを設定しました",
+    "passkeysRow": "パスキー",
+    "deleteGroup": "アカウントの削除",
+    "delete": "アカウントを削除",
+    "deleteHint": "本人のデータはすべて完全に削除されます。",
+    "deleteNeedsDisable": "削除するには、先にアカウントを無効にしてください。",
+    "deleteTitle": "{{name}}を削除しますか？",
+    "deleteBody": "{{name}}のデータはすべて完全に削除されます。会話とファイル、記憶、スキル、タスク、設定、使用量が対象です。この操作は取り消せません。",
+    "deleteBusy": "本人の回答の一つがまだ実行中です。終了してから再度お試しください。",
+    "deleted": "{{name}}を削除しました"
   },
   "memory": {
     "title": "記憶",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "インターネットアクセス",
     "switchHint": "アシスタントがウェブを検索し、ページを読んだりインターネットを使ったりできるようにします"
+  },
+  "steps": {
+    "count_other": "{{count}}ステップ",
+    "earlier_other": "それ以前の{{count}}ステップ"
+  },
+  "budget": {
+    "title": "予算",
+    "hint": "{{name}}のリクエストが使う量の上限です。リモートモデルは費用がかかり、ローカルモデルは世帯のハードウェアを使い、トークン数で数えます。期間は毎日0時に始まります（このデバイスの時刻：{{zone}}）。",
+    "cost": "費用の上限（{{currency}}）",
+    "costHint": "リモートモデルに対する上限です。空欄の場合は上限なし。",
+    "costPeriod": "費用上限の期間",
+    "tokens": "トークンの上限",
+    "tokensHint": "ローカルモデルで読み書きするトークン数の上限です。空欄の場合は上限なし。",
+    "tokensPeriod": "トークン上限の期間",
+    "none": "上限なし",
+    "periods": {
+      "day": "1日ごと",
+      "week": "月曜始まりの週ごと",
+      "month": "1か月ごと"
+    },
+    "save": "予算を保存",
+    "saved": "予算を保存しました",
+    "invalid": "0より大きい金額を、小数点以下4桁までで入力し、トークン数は整数で入力してください。",
+    "failed": "予算を保存できませんでした。",
+    "share": {
+      "cost": {
+        "day": "今日の費用上限の{{percent}}%",
+        "week": "今週の費用上限の{{percent}}%",
+        "month": "今月の費用上限の{{percent}}%"
+      },
+      "tokens": {
+        "day": "今日のトークン上限の{{percent}}%",
+        "week": "今週のトークン上限の{{percent}}%",
+        "month": "今月のトークン上限の{{percent}}%"
+      }
+    },
+    "until": "{{until}}にリセットされます。",
+    "warning": "{{share}}を使いました。{{until}}にリセットされます。",
+    "exhausted": "世帯管理者が設定した予算を使い切りました：{{share}}。{{until}}まで、これ以上送信されません。"
+  },
+  "devices": {
+    "title": "デバイス",
+    "hint": "Sibilloにサインインしているブラウザはそれぞれ、あなたのデバイスの一つになります。開いている間、アシスタントは毎回あなたの承認を得て、位置情報や写真、ファイルを求めることがあります。",
+    "none": "デバイスはまだありません",
+    "thisDevice": "このデバイス",
+    "online": "現在オンライン",
+    "onlineBadge": "オンライン",
+    "offlineBadge": "オフライン",
+    "lastSeen": "最終確認：{{date}}",
+    "neverConnected": "まだ接続されていません",
+    "browserOn": "{{os}}の{{browser}}",
+    "battery": "バッテリー {{level}}%",
+    "batteryCharging": "バッテリー {{level}}%、充電中",
+    "rename": "名前を変更",
+    "name": "デバイス名",
+    "save": "保存",
+    "renameFailed": "デバイス名を変更できませんでした",
+    "connections": "接続",
+    "connectionsOf": "{{device}}の接続",
+    "noConnections": "過去30日間の接続はありません",
+    "connectedFromTo": "{{from}}から{{to}}へ接続",
+    "connectedSince": "{{from}}から接続中",
+    "pair": "デバイスをペアリング",
+    "pairHint": "お使いのLinuxマシンをペアリングします。そのマシンにSibilloデバイスサービスをインストールし、このインスタンスのアドレスを指定して sudo sibillo-device pair を実行してから、表示されたコードをここに入力してください。",
+    "pairingCode": "ペアリングコード",
+    "lookUp": "確認",
+    "lookUpFailed": "このコードで待機しているデバイスはありません。コードを確認するか、sibillo-device pair をもう一度実行してください。",
+    "tooManyAttempts": "コードの入力回数が多すぎます。数分待ってから再度お試しください。",
+    "confirmTitle": "このデバイスをペアリングしますか？",
+    "requestFrom": "{{os}}、デバイスサービス {{version}}",
+    "requestSource": "{{date}}に{{address}}から要求",
+    "requestSourceUnknown": "{{date}}に要求",
+    "pairWarning": "このコードがお使いのマシンに表示されている場合のみペアリングしてください。ペアリングされたデバイスは、あなたが承認した命令を受け取って応答します。他人から渡されたコードは決して確定しないでください。",
+    "pairConfirm": "ペアリング",
+    "cancel": "キャンセル",
+    "pairFailed": "デバイスをペアリングできませんでした",
+    "paired": "{{name}}をペアリングしました",
+    "neverConnectedPaired": "まだ接続されていません",
+    "deviceService": "デバイスサービス {{version}}（{{os}}）",
+    "runsAs": "{{account}}として実行",
+    "runsAsSudo": "{{account}}として実行（sudo使用）",
+    "needsUpdateInstance": "このデバイスと通信するには、インスタンスの更新が必要です。",
+    "needsUpdateDevice": "このデバイスの更新が必要です：デバイス上で sibillo-device を更新してください。",
+    "revoke": "取り消す",
+    "revokeTitle": "{{device}}を取り消しますか？",
+    "revokeBody": "すぐに切断され、再接続はできなくなります。ブラウザはサインアウトされ、マシンは再度ペアリングが必要です。",
+    "revokeThisBody": "このブラウザはすぐにサインアウトされます。",
+    "revokeFailed": "デバイスを取り消せませんでした",
+    "takes": {
+      "current_location": "位置情報",
+      "take_photo": "写真",
+      "pick_file": "ファイル",
+      "device_run_command": "コマンドの出力",
+      "device_read_file": "ファイルの内容",
+      "device_write_file": "書き込まれたファイル",
+      "device_edit_file": "変更されたファイル",
+      "device_list_directory": "フォルダーの一覧",
+      "device_find_files": "見つかったファイル",
+      "device_search_text": "見つかったテキスト"
+    },
+    "waiting": {
+      "title": "デバイスの応答を待っています",
+      "online": "アシスタントは{{device}}から{{what}}を待っています。",
+      "offline": "アシスタントは{{device}}から{{what}}を待っていますが、そのデバイスはオフラインです。Sibilloが開かれると、命令が届きます。",
+      "hint": "待つのをやめると、アシスタントはそのデバイスなしで続けます。",
+      "giveUp": "待つのをやめる"
+    },
+    "asked": {
+      "title": "このデバイスへの依頼",
+      "photo": "アシスタントがこのデバイスで撮影した写真を求めています。別のデバイスで承認済みです。",
+      "file": "アシスタントがこのデバイスのファイルを求めています。別のデバイスで承認済みです。",
+      "decline": "断る",
+      "takePhoto": "写真を撮る",
+      "chooseFile": "ファイルを選ぶ"
+    }
+  },
+  "updates": {
+    "title": "アップデート",
+    "hint": "このサーバーで動作しているSibilloのバージョンと、アップデート方法です。",
+    "version": "バージョン",
+    "releasesTitle": "リリース",
+    "releasesHint": "各バージョンの新機能、修正内容、アップデート前にすべきことです。",
+    "releases": "リリースと変更履歴",
+    "privacyTitle": "Sibilloは自動でアップデートを確認しません",
+    "privacy": "Sibilloは新しいバージョンを自分で確認することはなく、プロジェクトなどどこにも情報を送信しません。世帯のプライバシーを守るためです。確認はご自身で行ってください。特にセキュリティ修正については、時々リリースを見ておくことをおすすめします。",
+    "howTitle": "アップデートの方法",
+    "how": "サーバー上で、インストールのフォルダーに移動して実行します：",
+    "newCompose": "リリースで新しいComposeファイルが必要な場合、Sibilloは何も変更せずに停止し、その旨をお知らせします。次のコマンドで新しいファイルが書き込まれ、設定は引き継がれます。その後、もう一度起動してください："
   }
 }

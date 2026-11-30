@@ -100,6 +100,58 @@
     "anotherQuote": "Otra cita",
     "placeholder": "¿En qué te puedo ayudar?"
   },
+  "quotes": [
+    {
+      "text": "La gente es estúpida. Se le puede hacer creer cualquier mentira, ya sea porque quiere creer que es verdad o porque teme que lo sea.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La primera regla del mago"
+    },
+    {
+      "text": "El mayor daño puede provenir de las mejores intenciones.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La segunda regla del mago"
+    },
+    {
+      "text": "La pasión gobierna la razón, para bien o para mal.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La tercera regla del mago"
+    },
+    {
+      "text": "Hay magia en el perdón sincero: en el que das, pero aún más en el que recibes.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La cuarta regla del mago"
+    },
+    {
+      "text": "Fíjate en lo que hace la gente, no solo en lo que dice, porque los hechos delatarán toda mentira.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La quinta regla del mago"
+    },
+    {
+      "text": "El único soberano al que puedes permitir que te gobierne es la razón.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La sexta regla del mago"
+    },
+    {
+      "text": "La vida es el futuro, no el pasado.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La séptima regla del mago"
+    },
+    {
+      "text": "Merece la victoria.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La octava regla del mago"
+    },
+    {
+      "text": "Una contradicción no puede existir en la realidad. Ni en parte ni en su totalidad.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La novena regla del mago"
+    },
+    {
+      "text": "Apartarse a propósito de la verdad es traicionarse a uno mismo.",
+      "author": "Terry Goodkind",
+      "work": "La espada de la verdad, La décima regla del mago"
+    }
+  ],
   "composer": {
     "label": "Mensaje",
     "placeholder": "Responde…",
@@ -149,7 +201,10 @@
     "newText": "Texto nuevo",
     "reasoning": "Razonamiento",
     "startedByTask": "Iniciada por la tarea {{name}}",
-    "startedByDeletedTask": "Iniciada por la tarea {{name}}, ya eliminada"
+    "startedByDeletedTask": "Iniciada por la tarea {{name}}, ya eliminada",
+    "toolName": "Herramienta",
+    "toolDuration": "Duración",
+    "toolDecision": "Aprobación"
   },
   "activity": {
     "thinking": "Pensando…",
@@ -181,7 +236,13 @@
       "deletedChat": "En un chat eliminado",
       "untitled": "Chat sin título"
     },
-    "usedOf": "Usó {{name}} de {{server}}"
+    "usedOf": "Usó {{name}} de {{server}}",
+    "browserOpened": "Abrió el navegador",
+    "browserPage": "Abrió una página",
+    "browserRead": "Leyó la página",
+    "browserClicked": "Hizo clic",
+    "browserTyped": "Escribió",
+    "browserUsed": "Usó el navegador"
   },
   "rewind": {
     "title": "¿Enviar el mensaje editado?",
@@ -242,7 +303,8 @@
     "members": "Miembros",
     "memory": "Memoria",
     "skills": "Habilidades",
-    "tasks": "Tareas"
+    "tasks": "Tareas",
+    "instance": "Instancia"
   },
   "connection": {
     "title": "Añadir una conexión",
@@ -328,7 +390,8 @@
     "model_egress_refused": "El modelo de este chat es remoto y solo se permiten modelos locales, así que no se envió nada. Elige un modelo local en el cuadro de mensaje.",
     "model_tool_misuse": "El modelo insistía en usar mal una de sus herramientas, así que no pudo continuar. Inténtalo de nuevo, o elige otro modelo en el cuadro de mensaje.",
     "model_context_exceeded": "El modelo se quedó sin espacio antes de poder responder: la conversación ya no cabe en su ventana de contexto. Empieza una conversación nueva, elige otro modelo, o pide a un administrador del hogar que le dé al servidor del modelo una ventana de contexto mayor (en Ollama, num_ctx).",
-    "run_step_limit": "El asistente se detuvo tras muchos pasos, antes de terminar. Pídele que continúe y sigue desde donde lo dejó."
+    "run_step_limit": "El asistente se detuvo tras muchos pasos, antes de terminar. Pídele que continúe y sigue desde donde lo dejó.",
+    "budget_exhausted": "Se ha agotado el presupuesto que el administrador del hogar te asignó, así que no se envió nada. Pídele que lo aumente o espera al siguiente periodo."
   },
   "update": {
     "ready": "Ya está lista una nueva versión de Sibillo",
@@ -340,7 +403,29 @@
     "day": "Últimas 24 horas",
     "month": "Últimos 30 días",
     "context": "Contexto usado",
-    "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%"
+    "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%",
+    "page": "Uso",
+    "hint": "Lo que han consumido tus solicitudes a los modelos y lo que queda del presupuesto que el administrador del hogar te asignó.",
+    "title": "Uso",
+    "noBudget": "Sin presupuesto: nada está limitado.",
+    "usedOf": "{{used}} de {{limit}}",
+    "since": "Desde el {{date}}",
+    "nothing": "Nada consumido",
+    "local": "{{tokens}} en modelos locales",
+    "remote": "{{tokens}} en modelos remotos",
+    "tokens_one": "{{formatted}} token",
+    "tokens_many": "{{formatted}} de tokens",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} solicitud",
+    "requests_many": "{{formatted}} de solicitudes",
+    "requests_other": "{{formatted}} solicitudes",
+    "unpriced_one": "{{formatted}} solicitud a un modelo remoto sin precio conocido, que ningún límite de coste cuenta",
+    "unpriced_many": "{{formatted}} de solicitudes a modelos remotos sin precio conocido, que ningún límite de coste cuenta",
+    "unpriced_other": "{{formatted}} solicitudes a modelos remotos sin precio conocido, que ningún límite de coste cuenta",
+    "lastDays": "Últimos 30 días",
+    "byMonth": "Por mes",
+    "byModel": "Por modelo",
+    "zone": "Días y meses en la zona {{zone}}."
   },
   "files": {
     "fullView": "Vista completa",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} de {{total}} activadas",
     "toolGroups": {
       "web": "Web",
+      "browser": "Navegador",
       "commands": "Comandos",
       "files": "Archivos",
       "showing": "Mostrar archivos",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "Buscar en la web",
       "read_page": "Leer páginas web",
+      "browser_goto": "Abrir páginas en el navegador",
+      "browser_markdown": "Leer la página abierta",
+      "browser_tree": "Esquematizar la página abierta",
+      "browser_links": "Listar los enlaces de la página",
+      "browser_interactive_elements": "Listar lo que se puede pulsar o rellenar",
+      "browser_find_element": "Buscar elementos de la página",
+      "browser_click": "Hacer clic",
+      "browser_fill": "Escribir en campos",
+      "browser_press": "Pulsar teclas",
+      "browser_select_option": "Elegir en menús",
+      "browser_set_checked": "Marcar casillas",
+      "browser_hover": "Situar el cursor sobre elementos",
+      "browser_scroll": "Desplazarse",
+      "browser_wait_for_selector": "Esperar a un elemento",
+      "browser_wait_for_state": "Esperar a que cargue la página",
+      "browser_evaluate": "Ejecutar scripts en la página",
+      "browser_extract": "Extraer datos de la página",
+      "browser_run": "Ejecutar un script del navegador en varias páginas",
+      "browser_download": "Descargar archivos con el navegador",
+      "browser_get_url": "Ver la dirección de la página abierta",
+      "browser_popups": "Cambiar a las ventanas que abrió la página",
+      "browser_page_tools": "Ver las herramientas de la página para agentes",
+      "browser_call_page_tool": "Usar las herramientas de la página para agentes",
       "run_command": "Ejecutar un comando",
       "start_command": "Iniciar un comando en segundo plano",
       "check_command": "Consultar un comando en segundo plano",
@@ -465,7 +574,17 @@
       "search_conversations": "Buscar en tus chats",
       "read_conversation": "Leer uno de tus chats",
       "delegate": "Delegar trabajo",
-      "request_internet_access": "Pedir acceso a internet"
+      "request_internet_access": "Pedir acceso a internet",
+      "current_location": "Ubicación de un dispositivo",
+      "take_photo": "Foto desde un dispositivo",
+      "pick_file": "Archivo desde un dispositivo",
+      "device_run_command": "Comandos en un dispositivo",
+      "device_read_file": "Leer archivos en un dispositivo",
+      "device_write_file": "Escribir archivos en un dispositivo",
+      "device_edit_file": "Modificar archivos en un dispositivo",
+      "device_list_directory": "Listar carpetas en un dispositivo",
+      "device_find_files": "Buscar archivos en un dispositivo",
+      "device_search_text": "Buscar texto en un dispositivo"
     },
     "cannotReason": "Este modelo no puede razonar.",
     "additional": "Instrucciones adicionales",
@@ -716,7 +835,53 @@
     "remove": "Eliminar passkeys",
     "removeLabel": "Eliminar las passkeys de {{username}}",
     "removeTitle": "¿Eliminar las passkeys de {{name}}?",
-    "removeBody": "{{username}} podrá iniciar sesión solo con su contraseña hasta que vuelva a añadir una passkey. Sus sesiones abiertas seguirán iniciadas."
+    "removeBody": "{{username}} podrá iniciar sesión solo con su contraseña hasta que vuelva a añadir una passkey. Sus sesiones abiertas seguirán iniciadas.",
+    "list": "Personas",
+    "add": "Añadir un miembro",
+    "addHint": "Inician sesión con este usuario y contraseña, y eligen de inmediato una contraseña propia.",
+    "addButton": "Añadir",
+    "added": "{{name}} añadido",
+    "taken": "Este nombre de usuario ya está en uso.",
+    "invalid": "Revisa los campos: un nombre de usuario con letras minúsculas, números, puntos, guiones y guiones bajos, y una contraseña de al menos 12 caracteres.",
+    "username": "Nombre de usuario",
+    "usernameHint": "Letras minúsculas, números, puntos, guiones y guiones bajos.",
+    "name": "Nombre",
+    "initialPassword": "Contraseña inicial",
+    "initialPasswordHint": "Al menos 12 caracteres. Entrégala tú mismo: la cambiarán en su próximo inicio de sesión.",
+    "role": "Rol",
+    "roles": {
+      "member": "Miembro",
+      "tenant_admin": "Administrador del hogar"
+    },
+    "manage": "Gestionar a {{username}}",
+    "open": "Gestionar",
+    "back": "Todos los miembros",
+    "you": "Tú",
+    "disabled": "Desactivado",
+    "account": "Cuenta",
+    "state": "Inicio de sesión",
+    "stateEnabled": "Puede iniciar sesión.",
+    "stateDisabled": "Desactivada: no puede iniciar sesión, pero sus datos se conservan.",
+    "disable": "Desactivar cuenta",
+    "enable": "Activar cuenta",
+    "lastAdmin": "El hogar necesita un administrador activo.",
+    "password": "Contraseña",
+    "passwordHint": "Si la ha olvidado: elegirá una nueva en su próximo inicio de sesión, y se cerrarán todas sus sesiones en los dispositivos.",
+    "reset": "Asignar una nueva contraseña inicial",
+    "resetTitle": "Asignar a {{name}} una nueva contraseña inicial",
+    "resetHint": "Se cierra la sesión en todos los dispositivos de {{name}}. Sus claves de acceso se conservan: aún necesita una para iniciar sesión.",
+    "newPassword": "Nueva contraseña inicial",
+    "setPassword": "Establecer contraseña",
+    "passwordSet": "Nueva contraseña inicial establecida",
+    "passkeysRow": "Claves de acceso",
+    "deleteGroup": "Eliminar la cuenta",
+    "delete": "Eliminar cuenta",
+    "deleteHint": "Borra para siempre todo lo suyo.",
+    "deleteNeedsDisable": "Desactiva la cuenta para poder eliminarla.",
+    "deleteTitle": "¿Eliminar a {{name}}?",
+    "deleteBody": "Se elimina para siempre todo lo de {{name}}: sus conversaciones y archivos, su memoria, sus habilidades, tareas, ajustes y uso. Esta acción no se puede deshacer.",
+    "deleteBusy": "Una de sus respuestas sigue en curso. Inténtalo de nuevo cuando termine.",
+    "deleted": "{{name}} eliminado"
   },
   "memory": {
     "title": "Memoria",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "Acceso a internet",
     "switchHint": "Permite al asistente buscar en la web, leer páginas y usar internet"
+  },
+  "steps": {
+    "count_one": "{{count}} paso",
+    "count_many": "{{count}} de pasos",
+    "count_other": "{{count}} pasos",
+    "earlier_one": "{{count}} paso anterior",
+    "earlier_many": "{{count}} de pasos anteriores",
+    "earlier_other": "{{count}} pasos anteriores"
+  },
+  "budget": {
+    "title": "Presupuesto",
+    "hint": "Límites para lo que consumen las solicitudes de {{name}}: los modelos remotos cuestan dinero y los locales usan el equipo del hogar, y todo se cuenta en tokens. Un periodo empieza a medianoche, según la zona horaria de este dispositivo, {{zone}}.",
+    "cost": "Límite de coste ({{currency}})",
+    "costHint": "Para modelos remotos. Vacío para no limitar.",
+    "costPeriod": "Periodo del límite de coste",
+    "tokens": "Límite de tokens",
+    "tokensHint": "Para modelos locales: los tokens que leen y escriben. Vacío para no limitar.",
+    "tokensPeriod": "Periodo del límite de tokens",
+    "none": "Sin límite",
+    "periods": {
+      "day": "Por día",
+      "week": "Por semana, desde el lunes",
+      "month": "Por mes"
+    },
+    "save": "Guardar presupuesto",
+    "saved": "Presupuesto guardado",
+    "invalid": "Introduce un importe mayor que cero, con cuatro decimales como máximo, y un número entero de tokens.",
+    "failed": "No se pudo guardar el presupuesto.",
+    "share": {
+      "cost": {
+        "day": "El {{percent}}% del límite de coste de hoy",
+        "week": "El {{percent}}% del límite de coste de esta semana",
+        "month": "El {{percent}}% del límite de coste de este mes"
+      },
+      "tokens": {
+        "day": "El {{percent}}% del límite de tokens de hoy",
+        "week": "El {{percent}}% del límite de tokens de esta semana",
+        "month": "El {{percent}}% del límite de tokens de este mes"
+      }
+    },
+    "until": "Vuelve a empezar el {{until}}.",
+    "warning": "Has usado {{share}}. Vuelve a empezar el {{until}}.",
+    "exhausted": "Se ha agotado el presupuesto que fijó el administrador del hogar: {{share}}. No se envía nada más hasta el {{until}}."
+  },
+  "devices": {
+    "title": "Dispositivos",
+    "hint": "Cada navegador en el que has iniciado sesión en Sibillo es uno de tus dispositivos. Mientras esté abierto, el asistente puede pedirle, cada vez con tu aprobación, su ubicación, una foto o un archivo.",
+    "none": "Aún no hay dispositivos",
+    "thisDevice": "Este dispositivo",
+    "online": "Conectado ahora",
+    "onlineBadge": "En línea",
+    "offlineBadge": "Sin conexión",
+    "lastSeen": "Visto por última vez el {{date}}",
+    "neverConnected": "Aún no se ha conectado",
+    "browserOn": "{{browser}} en {{os}}",
+    "battery": "Batería {{level}}%",
+    "batteryCharging": "Batería {{level}}%, cargando",
+    "rename": "Renombrar",
+    "name": "Nombre del dispositivo",
+    "save": "Guardar",
+    "renameFailed": "No se pudo renombrar el dispositivo",
+    "connections": "Conexiones",
+    "connectionsOf": "Conexiones de {{device}}",
+    "noConnections": "Sin conexiones en los últimos 30 días",
+    "connectedFromTo": "Conectado del {{from}} al {{to}}",
+    "connectedSince": "Conectado desde el {{from}}",
+    "pair": "Vincular un dispositivo",
+    "pairHint": "Vincula una de tus propias máquinas Linux: instala en ella el servicio de dispositivo de Sibillo, ejecuta sudo sibillo-device pair con la dirección de esta instancia y escribe aquí el código que muestra.",
+    "pairingCode": "Código de vinculación",
+    "lookUp": "Buscar",
+    "lookUpFailed": "Ningún dispositivo espera con este código: revísalo o ejecuta sibillo-device pair de nuevo.",
+    "tooManyAttempts": "Se han probado demasiados códigos: espera unos minutos y vuelve a intentarlo.",
+    "confirmTitle": "¿Vincular este dispositivo?",
+    "requestFrom": "{{os}}, servicio de dispositivo {{version}}",
+    "requestSource": "Solicitado desde {{address}} el {{date}}",
+    "requestSourceUnknown": "Solicitado el {{date}}",
+    "pairWarning": "Vincúlalo solo si este código lo muestra tu propia máquina. Un dispositivo vinculado recibe las llamadas que apruebas y las responde: nunca confirmes un código que te haya dado otra persona.",
+    "pairConfirm": "Vincular",
+    "cancel": "Cancelar",
+    "pairFailed": "No se pudo vincular el dispositivo",
+    "paired": "{{name}} vinculado",
+    "neverConnectedPaired": "Nunca se ha conectado",
+    "deviceService": "Servicio de dispositivo {{version}} en {{os}}",
+    "runsAs": "Se ejecuta como {{account}}",
+    "runsAsSudo": "Se ejecuta como {{account}}, con sudo",
+    "needsUpdateInstance": "La instancia necesita una actualización para comunicarse con este dispositivo.",
+    "needsUpdateDevice": "Este dispositivo necesita una actualización: actualiza sibillo-device en él.",
+    "revoke": "Revocar",
+    "revokeTitle": "¿Revocar {{device}}?",
+    "revokeBody": "Se desconecta al instante y no puede volver a conectarse: un navegador cierra sesión y una máquina debe volver a vincularse.",
+    "revokeThisBody": "Este navegador cierra sesión al instante.",
+    "revokeFailed": "No se pudo revocar el dispositivo",
+    "takes": {
+      "current_location": "su ubicación",
+      "take_photo": "una foto",
+      "pick_file": "un archivo",
+      "device_run_command": "la salida de un comando",
+      "device_read_file": "las líneas de un archivo",
+      "device_write_file": "un archivo escrito",
+      "device_edit_file": "un archivo modificado",
+      "device_list_directory": "la lista de una carpeta",
+      "device_find_files": "los archivos encontrados",
+      "device_search_text": "el texto encontrado"
+    },
+    "waiting": {
+      "title": "Esperando a un dispositivo",
+      "online": "El asistente espera {{what}} de {{device}}.",
+      "offline": "El asistente espera {{what}} de {{device}}, que está sin conexión: la llamada le llegará cuando Sibillo esté abierto en él.",
+      "hint": "Puedes renunciar, y el asistente seguirá sin ello.",
+      "giveUp": "Renunciar"
+    },
+    "asked": {
+      "title": "Solicitado a este dispositivo",
+      "photo": "El asistente pide una foto tomada con este dispositivo. La aprobaste desde otro dispositivo.",
+      "file": "El asistente pide un archivo de este dispositivo. Lo aprobaste desde otro dispositivo.",
+      "decline": "Rechazar",
+      "takePhoto": "Tomar foto",
+      "chooseFile": "Elegir archivo"
+    }
+  },
+  "updates": {
+    "title": "Actualizaciones",
+    "hint": "La versión de Sibillo que ejecuta este servidor y cómo actualizarla.",
+    "version": "Versión",
+    "releasesTitle": "Versiones",
+    "releasesHint": "Qué trae cada versión, sus correcciones y qué hacer antes de actualizar.",
+    "releases": "Versiones y registro de cambios",
+    "privacyTitle": "Sibillo nunca busca actualizaciones",
+    "privacy": "Sibillo nunca busca nuevas versiones por sí mismo: no envía nada al proyecto ni a nadie más, para respetar la privacidad de tu hogar. Comprobarlo depende de ti: revisa las versiones de vez en cuando, sobre todo por las correcciones de seguridad.",
+    "howTitle": "Cómo actualizar",
+    "how": "En el servidor, dentro de la carpeta de la instalación:",
+    "newCompose": "Cuando una versión necesite un nuevo archivo Compose, Sibillo se detiene antes de cambiar nada y te lo indica. Este comando escribe el nuevo archivo y conserva tus ajustes; después, vuelve a iniciarlo:"
   }
 }

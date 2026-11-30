@@ -100,6 +100,58 @@
     "anotherQuote": "Et annet sitat",
     "placeholder": "Hva kan jeg hjelpe deg med?"
   },
+  "quotes": [
+    {
+      "text": "Mennesker er dumme. De kan lures til å tro hva som helst, enten fordi de vil tro at det er sant, eller fordi de er redde for at det er sant.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "Den største skaden kan komme av de beste intensjoner.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "Lidenskapen styrer fornuften, til det bedre eller det verre.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "Det finnes magi i ekte tilgivelse; i tilgivelsen du gir, men enda mer i tilgivelsen du mottar.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "Legg merke til hva folk gjør, ikke bare hva de sier, for handlinger vil avsløre en løgn.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "Den eneste herskeren du kan la styre deg, er fornuften.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "Livet er fremtiden, ikke fortiden.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "Fortjen seieren.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "En motsigelse kan ikke eksistere i virkeligheten. Verken delvis eller helt.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "Å med vilje vende seg bort fra sannheten er forræderi mot seg selv.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "Melding",
     "placeholder": "Svar…",
@@ -148,7 +200,10 @@
     "newText": "Ny tekst",
     "reasoning": "Resonnering",
     "startedByTask": "Startet av oppgaven {{name}}",
-    "startedByDeletedTask": "Startet av oppgaven {{name}}, som siden er slettet"
+    "startedByDeletedTask": "Startet av oppgaven {{name}}, som siden er slettet",
+    "toolName": "Verktøy",
+    "toolDuration": "Varighet",
+    "toolDecision": "Godkjenning"
   },
   "activity": {
     "thinking": "Tenker …",
@@ -180,7 +235,13 @@
       "deletedChat": "I en slettet chat",
       "untitled": "Chat uten navn"
     },
-    "usedOf": "Brukte {{name}} fra {{server}}"
+    "usedOf": "Brukte {{name}} fra {{server}}",
+    "browserOpened": "Åpnet nettleseren",
+    "browserPage": "Åpnet en side",
+    "browserRead": "Leste siden",
+    "browserClicked": "Klikket",
+    "browserTyped": "Skrev",
+    "browserUsed": "Brukte nettleseren"
   },
   "rewind": {
     "title": "Sende den endrede meldingen?",
@@ -239,7 +300,8 @@
     "members": "Medlemmer",
     "memory": "Minne",
     "skills": "Ferdigheter",
-    "tasks": "Oppgaver"
+    "tasks": "Oppgaver",
+    "instance": "Instans"
   },
   "connection": {
     "title": "Legg til en tilkobling",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Modellen i denne chatten kjører eksternt, og bare lokale modeller er tillatt, så ingenting ble sendt. Velg en lokal modell i meldingsfeltet.",
     "model_tool_misuse": "Modellen fortsatte å bruke ett av verktøyene sine på feil måte, og kom ikke videre. Prøv igjen, eller velg en annen modell i meldingsfeltet.",
     "model_context_exceeded": "Modellen gikk tom for plass før den kunne svare: samtalen passer ikke lenger i kontekstvinduet. Start en ny samtale, velg en annen modell, eller be en husstandsadministrator gi modellserveren et større kontekstvindu (for Ollama: num_ctx).",
-    "run_step_limit": "Assistenten stoppet etter mange steg, før den var ferdig. Be den fortsette, så går den videre der den slapp."
+    "run_step_limit": "Assistenten stoppet etter mange steg, før den var ferdig. Be den fortsette, så går den videre der den slapp.",
+    "budget_exhausted": "Budsjettet husstandsadministratoren har satt for deg er brukt opp, så ingenting ble sendt. Be om å få det økt, eller vent til neste periode."
   },
   "update": {
     "ready": "En ny versjon av Sibillo er klar",
@@ -335,7 +398,26 @@
     "day": "Siste 24 timer",
     "month": "Siste 30 dager",
     "context": "Kontekst brukt",
-    "contextValue": "Kontekst {{used}} av {{size}} tokens · {{percent}} %"
+    "contextValue": "Kontekst {{used}} av {{size}} tokens · {{percent}} %",
+    "page": "Bruk",
+    "hint": "Hva forespørslene dine til modellene har brukt, og hva som er igjen av budsjettet husstandsadministratoren har satt for deg.",
+    "title": "Bruk",
+    "noBudget": "Ingen budsjett: ingenting er begrenset.",
+    "usedOf": "{{used}} av {{limit}}",
+    "since": "Siden {{date}}",
+    "nothing": "Ingenting brukt",
+    "local": "{{tokens}} på lokale modeller",
+    "remote": "{{tokens}} på eksterne modeller",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} forespørsel",
+    "requests_other": "{{formatted}} forespørsler",
+    "unpriced_one": "{{formatted}} forespørsel til en ekstern modell uten kjent pris, som ingen kostnadsgrense teller",
+    "unpriced_other": "{{formatted}} forespørsler til eksterne modeller uten kjent pris, som ingen kostnadsgrense teller",
+    "lastDays": "Siste 30 dager",
+    "byMonth": "Per måned",
+    "byModel": "Per modell",
+    "zone": "Dager og måneder i {{zone}}."
   },
   "files": {
     "fullView": "Full visning",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} av {{total}} på",
     "toolGroups": {
       "web": "Nett",
+      "browser": "Nettleser",
       "commands": "Kommandoer",
       "files": "Filer",
       "showing": "Vise filer",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Søk på nettet",
       "read_page": "Les nettsider",
+      "browser_goto": "Åpne sider i nettleseren",
+      "browser_markdown": "Les den åpne siden",
+      "browser_tree": "Vis oversikten over den åpne siden",
+      "browser_links": "Vis lenkene på siden",
+      "browser_interactive_elements": "Vis hva som kan klikkes på eller fylles ut",
+      "browser_find_element": "Finn elementer på siden",
+      "browser_click": "Klikk",
+      "browser_fill": "Skriv i felt",
+      "browser_press": "Trykk på taster",
+      "browser_select_option": "Velg fra menyer",
+      "browser_set_checked": "Kryss av bokser",
+      "browser_hover": "Pek på elementer",
+      "browser_scroll": "Bla",
+      "browser_wait_for_selector": "Vent på et element",
+      "browser_wait_for_state": "Vent til siden er lastet",
+      "browser_evaluate": "Kjør skript på siden",
+      "browser_extract": "Hent data fra siden",
+      "browser_run": "Kjør et nettleserskript på flere sider",
+      "browser_download": "Last ned filer med nettleseren",
+      "browser_get_url": "Se adressen til den åpne siden",
+      "browser_popups": "Bytt til vinduene siden åpnet",
+      "browser_page_tools": "Se sidens verktøy for agenter",
+      "browser_call_page_tool": "Bruk sidens verktøy for agenter",
       "run_command": "Kjør en kommando",
       "start_command": "Start en kommando i bakgrunnen",
       "check_command": "Sjekk en kommando i bakgrunnen",
@@ -460,7 +566,17 @@
       "search_conversations": "Søk i chattene dine",
       "read_conversation": "Les en av chattene dine",
       "delegate": "Deleger arbeid",
-      "request_internet_access": "Be om tilgang til internett"
+      "request_internet_access": "Be om tilgang til internett",
+      "current_location": "Plassering på en enhet",
+      "take_photo": "Bilde fra en enhet",
+      "pick_file": "Fil fra en enhet",
+      "device_run_command": "Kommandoer på en enhet",
+      "device_read_file": "Les filer på en enhet",
+      "device_write_file": "Skriv filer på en enhet",
+      "device_edit_file": "Endre filer på en enhet",
+      "device_list_directory": "List mapper på en enhet",
+      "device_find_files": "Finn filer på en enhet",
+      "device_search_text": "Søk etter tekst på en enhet"
     },
     "cannotReason": "Denne modellen kan ikke resonnere.",
     "additional": "Tilleggsinstruks",
@@ -707,7 +823,53 @@
     "remove": "Fjern passnøkler",
     "removeLabel": "Fjern passnøklene til {{username}}",
     "removeTitle": "Fjerne passnøklene til {{name}}?",
-    "removeBody": "{{username}} logger da inn med bare passordet sitt, til de legger til en passnøkkel igjen. Åpne økter forblir innlogget."
+    "removeBody": "{{username}} logger da inn med bare passordet sitt, til de legger til en passnøkkel igjen. Åpne økter forblir innlogget.",
+    "list": "Personer",
+    "add": "Legg til et medlem",
+    "addHint": "De logger inn med dette brukernavnet og passordet, og velger straks et eget passord.",
+    "addButton": "Legg til",
+    "added": "{{name}} er lagt til",
+    "taken": "Dette brukernavnet er allerede i bruk.",
+    "invalid": "Sjekk feltene: et brukernavn med små bokstaver, tall, punktum, bindestrek og understrek, og et passord på minst 12 tegn.",
+    "username": "Brukernavn",
+    "usernameHint": "Små bokstaver, tall, punktum, bindestrek og understrek.",
+    "name": "Navn",
+    "initialPassword": "Startpassord",
+    "initialPasswordHint": "Minst 12 tegn. Gi det selv til dem: de erstatter det ved neste innlogging.",
+    "role": "Rolle",
+    "roles": {
+      "member": "Medlem",
+      "tenant_admin": "Husstandsadministrator"
+    },
+    "manage": "Administrer {{username}}",
+    "open": "Administrer",
+    "back": "Alle medlemmer",
+    "you": "Du",
+    "disabled": "Deaktivert",
+    "account": "Konto",
+    "state": "Innlogging",
+    "stateEnabled": "Kan logge inn.",
+    "stateDisabled": "Deaktivert: kan ikke logge inn, og dataene deres beholdes.",
+    "disable": "Deaktiver konto",
+    "enable": "Aktiver konto",
+    "lastAdmin": "Husstanden trenger en aktivert administrator.",
+    "password": "Passord",
+    "passwordHint": "Hvis de har glemt det: de velger et nytt ved neste innlogging, og alle enhetene deres logges ut.",
+    "reset": "Gi et nytt startpassord",
+    "resetTitle": "Gi {{name}} et nytt startpassord",
+    "resetHint": "Alle enheter til {{name}} logges ut. Passkeyene deres består: de trenger fortsatt en for å logge inn.",
+    "newPassword": "Nytt startpassord",
+    "setPassword": "Angi passord",
+    "passwordSet": "Nytt startpassord er angitt",
+    "passkeysRow": "Passkeys",
+    "deleteGroup": "Sletting av kontoen",
+    "delete": "Slett konto",
+    "deleteHint": "Sletter alt som tilhører dem, for godt.",
+    "deleteNeedsDisable": "Deaktiver kontoen for å slette den.",
+    "deleteTitle": "Slette {{name}}?",
+    "deleteBody": "Alt som tilhører {{name}} slettes for godt: samtalene og filene, minnet, ferdighetene, oppgavene, innstillingene og bruken. Dette kan ikke angres.",
+    "deleteBusy": "Ett av svarene deres kjører fortsatt. Prøv igjen når det er avsluttet.",
+    "deleted": "{{name}} er slettet"
   },
   "memory": {
     "title": "Minne",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internettilgang",
     "switchHint": "Lar assistenten søke på nettet, lese nettsider og bruke internett"
+  },
+  "steps": {
+    "count_one": "{{count}} steg",
+    "count_other": "{{count}} steg",
+    "earlier_one": "{{count}} tidligere steg",
+    "earlier_other": "{{count}} tidligere steg"
+  },
+  "budget": {
+    "title": "Budsjett",
+    "hint": "Grenser for hva forespørslene til {{name}} bruker: eksterne modeller koster penger, lokale bruker husstandens maskinvare, målt i tokens. En periode starter ved midnatt i denne enhetens tidssone, {{zone}}.",
+    "cost": "Kostnadsgrense ({{currency}})",
+    "costHint": "For eksterne modeller. Tomt for ingen grense.",
+    "costPeriod": "Periode for kostnadsgrensen",
+    "tokens": "Tokengrense",
+    "tokensHint": "For lokale modeller: tokenene de leser og skriver. Tomt for ingen grense.",
+    "tokensPeriod": "Periode for tokengrensen",
+    "none": "Ingen grense",
+    "periods": {
+      "day": "Per dag",
+      "week": "Per uke, fra mandag",
+      "month": "Per måned"
+    },
+    "save": "Lagre budsjett",
+    "saved": "Budsjett lagret",
+    "invalid": "Skriv inn et beløp større enn null, med høyst 4 desimaler, og et heltall med tokens.",
+    "failed": "Budsjettet kunne ikke lagres.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % av dagens kostnadsgrense",
+        "week": "{{percent}} % av denne ukens kostnadsgrense",
+        "month": "{{percent}} % av denne månedens kostnadsgrense"
+      },
+      "tokens": {
+        "day": "{{percent}} % av dagens tokengrense",
+        "week": "{{percent}} % av denne ukens tokengrense",
+        "month": "{{percent}} % av denne månedens tokengrense"
+      }
+    },
+    "until": "Den starter på nytt {{until}}.",
+    "warning": "Du har brukt {{share}}. Den starter på nytt {{until}}.",
+    "exhausted": "Budsjettet husstandsadministratoren satte er brukt opp: {{share}}. Ingenting mer sendes før {{until}}."
+  },
+  "devices": {
+    "title": "Enheter",
+    "hint": "Hver nettleser der du er logget inn på Sibillo er en av enhetene dine. Mens den er åpen, kan assistenten be den om stedet, et bilde eller en fil, med din godkjenning hver gang.",
+    "none": "Ingen enheter ennå",
+    "thisDevice": "Denne enheten",
+    "online": "Tilkoblet nå",
+    "onlineBadge": "Tilkoblet",
+    "offlineBadge": "Frakoblet",
+    "lastSeen": "Sist sett {{date}}",
+    "neverConnected": "Ikke tilkoblet ennå",
+    "browserOn": "{{browser}} på {{os}}",
+    "battery": "Batteri {{level}} %",
+    "batteryCharging": "Batteri {{level}} %, lader",
+    "rename": "Gi nytt navn",
+    "name": "Enhetsnavn",
+    "save": "Lagre",
+    "renameFailed": "Enheten kunne ikke få nytt navn",
+    "connections": "Tilkoblinger",
+    "connectionsOf": "Tilkoblinger for {{device}}",
+    "noConnections": "Ingen tilkoblinger de siste 30 dagene",
+    "connectedFromTo": "Tilkoblet fra {{from}} til {{to}}",
+    "connectedSince": "Tilkoblet siden {{from}}",
+    "pair": "Par en enhet",
+    "pairHint": "Par en av dine egne Linux-maskiner: installer Sibillo-enhetstjenesten på den, kjør sudo sibillo-device pair med adressen til denne instansen, og skriv inn koden den viser her.",
+    "pairingCode": "Paringskode",
+    "lookUp": "Slå opp",
+    "lookUpFailed": "Ingen enhet venter på denne koden: sjekk den, eller kjør sibillo-device pair på nytt.",
+    "tooManyAttempts": "For mange koder er prøvd: vent noen minutter og prøv igjen.",
+    "confirmTitle": "Pare denne enheten?",
+    "requestFrom": "{{os}}, enhetstjeneste {{version}}",
+    "requestSource": "Spurt fra {{address}} {{date}}",
+    "requestSourceUnknown": "Spurt {{date}}",
+    "pairWarning": "Par bare hvis denne koden vises av din egen maskin. En paret enhet mottar kallene du godkjenner og svarer på dem: bekreft aldri en kode som noen andre ga deg.",
+    "pairConfirm": "Par",
+    "cancel": "Avbryt",
+    "pairFailed": "Enheten kunne ikke pares",
+    "paired": "{{name}} er paret",
+    "neverConnectedPaired": "Aldri tilkoblet ennå",
+    "deviceService": "Enhetstjeneste {{version}} på {{os}}",
+    "runsAs": "Kjører som {{account}}",
+    "runsAsSudo": "Kjører som {{account}}, med sudo",
+    "needsUpdateInstance": "Instansen må oppdateres for å kommunisere med denne enheten.",
+    "needsUpdateDevice": "Denne enheten må oppdateres: oppdater sibillo-device på den.",
+    "revoke": "Trekk tilbake",
+    "revokeTitle": "Trekke tilbake {{device}}?",
+    "revokeBody": "Den kobles fra med en gang og kan ikke koble til igjen: en nettleser logges ut, og en maskin må pares på nytt.",
+    "revokeThisBody": "Denne nettleseren logges ut med en gang.",
+    "revokeFailed": "Enheten kunne ikke trekkes tilbake",
+    "takes": {
+      "current_location": "stedet",
+      "take_photo": "et bilde",
+      "pick_file": "en fil",
+      "device_run_command": "resultatet av en kommando",
+      "device_read_file": "linjene i en fil",
+      "device_write_file": "en fil skrevet",
+      "device_edit_file": "en fil endret",
+      "device_list_directory": "listen over en mappe",
+      "device_find_files": "filene som ble funnet",
+      "device_search_text": "teksten som ble funnet"
+    },
+    "waiting": {
+      "title": "Venter på en enhet",
+      "online": "Assistenten venter på {{what}} fra {{device}}.",
+      "offline": "Assistenten venter på {{what}} fra {{device}}, som er frakoblet: kallet når den så snart Sibillo er åpen på den.",
+      "hint": "Du kan gi opp, og assistenten fortsetter uten den.",
+      "giveUp": "Gi opp"
+    },
+    "asked": {
+      "title": "Spurt om denne enheten",
+      "photo": "Assistenten ber om et bilde tatt med denne enheten. Du godkjente det på en annen enhet.",
+      "file": "Assistenten ber om en fil fra denne enheten. Du godkjente det på en annen enhet.",
+      "decline": "Avslå",
+      "takePhoto": "Ta bilde",
+      "chooseFile": "Velg fil"
+    }
+  },
+  "updates": {
+    "title": "Oppdateringer",
+    "hint": "Versjonen av Sibillo denne serveren kjører, og hvordan du oppdaterer den.",
+    "version": "Versjon",
+    "releasesTitle": "Utgivelser",
+    "releasesHint": "Hva hver versjon tilfører, rettelsene og hva du bør gjøre før du oppdaterer.",
+    "releases": "Utgivelser og endringslogg",
+    "privacyTitle": "Sibillo sjekker aldri etter oppdateringer",
+    "privacy": "Sibillo sjekker aldri selv etter nye versjoner: den sender ingenting til prosjektet eller noen andre, for å respektere husstandens personvern. Å sjekke er opp til deg: se på utgivelsene av og til, og særlig for sikkerhetsrettelser.",
+    "howTitle": "Slik oppdaterer du",
+    "how": "På serveren, i mappen for installasjonen:",
+    "newCompose": "Når en utgivelse trenger en ny Compose-fil, stopper Sibillo før den endrer noe, og sier fra om det. Denne kommandoen skriver den nye filen og beholder innstillingene dine; start den deretter på nytt:"
   }
 }

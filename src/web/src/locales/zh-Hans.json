@@ -100,6 +100,58 @@
     "anotherQuote": "换一句名言",
     "placeholder": "有什么可以帮你的？"
   },
+  "quotes": [
+    {
+      "text": "人是愚蠢的。只要他们想相信那是真的，或者害怕那是真的，就能让他们相信任何谎言。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第一法则"
+    },
+    {
+      "text": "最大的伤害可能来自最善良的意图。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第二法则"
+    },
+    {
+      "text": "激情主宰理性，无论好坏。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第三法则"
+    },
+    {
+      "text": "真诚的宽恕中蕴含着魔力：在于你给予的宽恕，更在于你接受的宽恕。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第四法则"
+    },
+    {
+      "text": "留意人们的所作所为，而不只是他们的所说，因为行动会揭穿谎言。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第五法则"
+    },
+    {
+      "text": "你唯一允许其统治你的君主，就是理性。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第六法则"
+    },
+    {
+      "text": "生命属于未来，而非过去。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第七法则"
+    },
+    {
+      "text": "配得上胜利。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第八法则"
+    },
+    {
+      "text": "矛盾不可能存在于现实之中，无论局部还是整体。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第九法则"
+    },
+    {
+      "text": "蓄意背离真相，就是背叛自己。",
+      "author": "特里·古德金德",
+      "work": "《真理之剑》巫师第十法则"
+    }
+  ],
   "composer": {
     "label": "消息",
     "placeholder": "回复…",
@@ -147,7 +199,10 @@
     "newText": "新文本",
     "reasoning": "推理",
     "startedByTask": "由任务 {{name}} 启动",
-    "startedByDeletedTask": "由任务 {{name}} 启动，该任务已被删除"
+    "startedByDeletedTask": "由任务 {{name}} 启动，该任务已被删除",
+    "toolName": "工具",
+    "toolDuration": "时长",
+    "toolDecision": "批准"
   },
   "activity": {
     "thinking": "思考中…",
@@ -179,7 +234,13 @@
       "deletedChat": "在已删除的聊天中",
       "untitled": "无标题聊天"
     },
-    "usedOf": "使用了 {{server}} 的 {{name}}"
+    "usedOf": "使用了 {{server}} 的 {{name}}",
+    "browserOpened": "已打开浏览器",
+    "browserPage": "已打开一个页面",
+    "browserRead": "已读取页面",
+    "browserClicked": "已点击",
+    "browserTyped": "已输入",
+    "browserUsed": "已使用浏览器"
   },
   "rewind": {
     "title": "发送编辑后的消息？",
@@ -236,7 +297,8 @@
     "members": "成员",
     "memory": "记忆",
     "skills": "技能",
-    "tasks": "任务"
+    "tasks": "任务",
+    "instance": "实例"
   },
   "connection": {
     "title": "添加连接",
@@ -318,7 +380,8 @@
     "model_egress_refused": "此聊天的模型在云端运行，而这里只允许使用本地模型，因此没有发送任何内容。请在消息框中选一个本地模型。",
     "model_tool_misuse": "模型反复以错误的方式使用某个工具，无法继续。请重试，或在消息框中另选一个模型。",
     "model_context_exceeded": "模型还没作答就用完了空间：这段对话已经放不进它的上下文窗口。请新建一个对话、另选一个模型，或请家庭管理员为模型所在的服务器设置更大的上下文窗口（Ollama 为 num_ctx）。",
-    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。"
+    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。",
+    "budget_exhausted": "家庭管理员为你设置的预算已用完，因此没有发送任何内容。请让他们提高预算，或等待下一个周期。"
   },
   "update": {
     "ready": "Sibillo 的新版本已就绪",
@@ -330,7 +393,23 @@
     "day": "最近 24 小时",
     "month": "最近 30 天",
     "context": "已用上下文",
-    "contextValue": "上下文已用 {{used}} / {{size}} tokens · {{percent}}%"
+    "contextValue": "上下文已用 {{used}} / {{size}} tokens · {{percent}}%",
+    "page": "用量",
+    "hint": "你的请求使用了哪些模型，以及家庭管理员为你设置的预算还剩多少。",
+    "title": "用量",
+    "noBudget": "没有预算：没有任何限制。",
+    "usedOf": "已用 {{used}}，共 {{limit}}",
+    "since": "自 {{date}} 起",
+    "nothing": "尚未使用",
+    "local": "本地模型上 {{tokens}}",
+    "remote": "云端模型上 {{tokens}}",
+    "tokens_other": "{{formatted}} 个 token",
+    "requests_other": "{{formatted}} 次请求",
+    "unpriced_other": "{{formatted}} 次云端模型请求没有已知价格，因此不计入任何费用上限",
+    "lastDays": "过去 30 天",
+    "byMonth": "按月",
+    "byModel": "按模型",
+    "zone": "日期和月份以 {{zone}} 时区为准。"
   },
   "files": {
     "fullView": "完整视图",
@@ -410,6 +489,7 @@
     "toolsOn": "已开启 {{on}}/{{total}}",
     "toolGroups": {
       "web": "网页",
+      "browser": "浏览器",
       "commands": "命令",
       "files": "文件",
       "showing": "展示文件",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "搜索网页",
       "read_page": "阅读网页",
+      "browser_goto": "在浏览器中打开页面",
+      "browser_markdown": "读取当前页面",
+      "browser_tree": "查看当前页面的结构",
+      "browser_links": "列出页面的链接",
+      "browser_interactive_elements": "列出可点击或可填写的内容",
+      "browser_find_element": "查找页面元素",
+      "browser_click": "点击",
+      "browser_fill": "在输入框中填写",
+      "browser_press": "按键",
+      "browser_select_option": "从菜单中选择",
+      "browser_set_checked": "勾选复选框",
+      "browser_hover": "将光标悬停在元素上",
+      "browser_scroll": "滚动",
+      "browser_wait_for_selector": "等待元素出现",
+      "browser_wait_for_state": "等待页面加载完成",
+      "browser_evaluate": "在页面中运行脚本",
+      "browser_extract": "从页面提取数据",
+      "browser_run": "在多个页面上运行浏览器脚本",
+      "browser_download": "用浏览器下载文件",
+      "browser_get_url": "查看当前页面的地址",
+      "browser_popups": "切换到页面打开的窗口",
+      "browser_page_tools": "查看页面供 AI 代理使用的工具",
+      "browser_call_page_tool": "使用页面供 AI 代理使用的工具",
       "run_command": "运行命令",
       "start_command": "在后台启动命令",
       "check_command": "查看后台命令",
@@ -455,7 +558,17 @@
       "search_conversations": "搜索你的聊天",
       "read_conversation": "读取你的某个聊天",
       "delegate": "委派工作",
-      "request_internet_access": "请求访问互联网"
+      "request_internet_access": "请求访问互联网",
+      "current_location": "设备的位置",
+      "take_photo": "来自设备的照片",
+      "pick_file": "来自设备的文件",
+      "device_run_command": "设备上的命令",
+      "device_read_file": "读取设备上的文件",
+      "device_write_file": "在设备上写入文件",
+      "device_edit_file": "修改设备上的文件",
+      "device_list_directory": "列出设备上的目录",
+      "device_find_files": "查找设备上的文件",
+      "device_search_text": "搜索设备上的文本"
     },
     "cannotReason": "此模型无法推理。",
     "additional": "附加提示词",
@@ -698,7 +811,53 @@
     "remove": "移除通行密钥",
     "removeLabel": "移除 {{username}} 的通行密钥",
     "removeTitle": "移除 {{name}} 的通行密钥？",
-    "removeBody": "之后，{{username}} 将只能使用密码登录，直到他们再次添加通行密钥。他们已打开的会话会保持登录状态。"
+    "removeBody": "之后，{{username}} 将只能使用密码登录，直到他们再次添加通行密钥。他们已打开的会话会保持登录状态。",
+    "list": "成员",
+    "add": "添加成员",
+    "addHint": "他们将使用此用户名和密码登录，并可立即设置自己的密码。",
+    "addButton": "添加",
+    "added": "已添加 {{name}}",
+    "taken": "该用户名已被占用。",
+    "invalid": "请检查各项内容：用户名只能包含小写字母、数字、点、短横线和下划线，密码至少 12 个字符。",
+    "username": "用户名",
+    "usernameHint": "小写字母、数字、点、短横线和下划线。",
+    "name": "姓名",
+    "initialPassword": "初始密码",
+    "initialPasswordHint": "至少 12 个字符。请亲自告知对方：他们会在下次登录时更换密码。",
+    "role": "角色",
+    "roles": {
+      "member": "成员",
+      "tenant_admin": "家庭管理员"
+    },
+    "manage": "管理 {{username}}",
+    "open": "管理",
+    "back": "所有成员",
+    "you": "你",
+    "disabled": "已停用",
+    "account": "账户",
+    "state": "登录",
+    "stateEnabled": "可以登录。",
+    "stateDisabled": "已停用：无法登录，但其数据会被保留。",
+    "disable": "停用账户",
+    "enable": "启用账户",
+    "lastAdmin": "家庭中至少需要一名已启用的管理员。",
+    "password": "密码",
+    "passwordHint": "如果对方忘记了密码：其下次登录时需设置新密码，并且其所有设备都将被登出。",
+    "reset": "设置新的初始密码",
+    "resetTitle": "为 {{name}} 设置新的初始密码",
+    "resetHint": "{{name}} 的所有设备都将被登出。其通行密钥保持不变：登录时仍需使用。",
+    "newPassword": "新的初始密码",
+    "setPassword": "设置密码",
+    "passwordSet": "已设置新的初始密码",
+    "passkeysRow": "通行密钥",
+    "deleteGroup": "删除账户",
+    "delete": "删除账户",
+    "deleteHint": "永久删除其所有数据。",
+    "deleteNeedsDisable": "请先停用账户，然后才能删除。",
+    "deleteTitle": "删除 {{name}}？",
+    "deleteBody": "{{name}} 的所有数据将被永久删除：包括其对话和文件、记忆、技能、任务、设置和用量。此操作无法撤销。",
+    "deleteBusy": "其中一个回答仍在运行。请等它结束后再试。",
+    "deleted": "已删除 {{name}}"
   },
   "memory": {
     "title": "记忆",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "互联网访问",
     "switchHint": "让助手可以搜索网页、读取页面并使用互联网"
+  },
+  "steps": {
+    "count_other": "{{count}} 个步骤",
+    "earlier_other": "之前的 {{count}} 个步骤"
+  },
+  "budget": {
+    "title": "预算",
+    "hint": "限制 {{name}} 的请求所使用的资源：云端模型需要付费，本地模型则使用家庭的硬件，以 token 计量。周期从本设备时区 {{zone}} 的午夜开始。",
+    "cost": "费用上限（{{currency}}）",
+    "costHint": "适用于云端模型。留空表示不限制。",
+    "costPeriod": "费用上限周期",
+    "tokens": "Token 上限",
+    "tokensHint": "适用于本地模型：它们读写的 token 数量。留空表示不限制。",
+    "tokensPeriod": "Token 上限周期",
+    "none": "不限制",
+    "periods": {
+      "day": "每天",
+      "week": "每周（从周一开始）",
+      "month": "每月"
+    },
+    "save": "保存预算",
+    "saved": "预算已保存",
+    "invalid": "请输入大于零、最多 4 位小数的金额，以及整数的 token 数。",
+    "failed": "无法保存预算。",
+    "share": {
+      "cost": {
+        "day": "今日费用上限的 {{percent}}%",
+        "week": "本周费用上限的 {{percent}}%",
+        "month": "本月费用上限的 {{percent}}%"
+      },
+      "tokens": {
+        "day": "今日 token 上限的 {{percent}}%",
+        "week": "本周 token 上限的 {{percent}}%",
+        "month": "本月 token 上限的 {{percent}}%"
+      }
+    },
+    "until": "将于 {{until}} 重新开始。",
+    "warning": "你已使用 {{share}}。将于 {{until}} 重新开始。",
+    "exhausted": "家庭管理员设置的预算已用完：{{share}}。在 {{until}} 之前不会再发送任何内容。"
+  },
+  "devices": {
+    "title": "设备",
+    "hint": "你登录 Sibillo 的每个浏览器都是你的一台设备。浏览器打开期间，助手可以向它请求位置、照片或文件，每次都需要你批准。",
+    "none": "暂无设备",
+    "thisDevice": "当前设备",
+    "online": "当前在线",
+    "onlineBadge": "在线",
+    "offlineBadge": "离线",
+    "lastSeen": "上次在线：{{date}}",
+    "neverConnected": "尚未连接",
+    "browserOn": "{{os}} 上的 {{browser}}",
+    "battery": "电量 {{level}}%",
+    "batteryCharging": "电量 {{level}}%，正在充电",
+    "rename": "重命名",
+    "name": "设备名称",
+    "save": "保存",
+    "renameFailed": "无法重命名设备",
+    "connections": "连接记录",
+    "connectionsOf": "{{device}} 的连接记录",
+    "noConnections": "过去 30 天没有连接记录",
+    "connectedFromTo": "连接时间：从 {{from}} 到 {{to}}",
+    "connectedSince": "自 {{from}} 起连接",
+    "pair": "配对设备",
+    "pairHint": "配对你自己的一台 Linux 电脑：在其上安装 Sibillo 设备服务，使用此实例的地址运行 sudo sibillo-device pair，然后在此输入它显示的配对码。",
+    "pairingCode": "配对码",
+    "lookUp": "查找",
+    "lookUpFailed": "没有设备在等待此配对码：请检查，或重新运行 sibillo-device pair。",
+    "tooManyAttempts": "尝试的配对码过多：请等待几分钟后再试。",
+    "confirmTitle": "配对此设备？",
+    "requestFrom": "{{os}}，设备服务 {{version}}",
+    "requestSource": "请求来源：{{address}}，时间 {{date}}",
+    "requestSourceUnknown": "请求时间：{{date}}",
+    "pairWarning": "仅当此配对码由你自己的电脑显示时才进行配对。已配对的设备会接收并响应你批准的调用：切勿确认他人提供给你的配对码。",
+    "pairConfirm": "配对",
+    "cancel": "取消",
+    "pairFailed": "无法配对设备",
+    "paired": "{{name}} 已配对",
+    "neverConnectedPaired": "从未连接",
+    "deviceService": "{{os}} 上的设备服务 {{version}}",
+    "runsAs": "以 {{account}} 身份运行",
+    "runsAsSudo": "以 {{account}} 身份运行，具有 sudo 权限",
+    "needsUpdateInstance": "实例需要更新才能与此设备通信。",
+    "needsUpdateDevice": "此设备需要更新：请在其上更新 sibillo-device。",
+    "revoke": "撤销",
+    "revokeTitle": "撤销 {{device}}？",
+    "revokeBody": "设备将立即断开连接，且无法再次连接：浏览器会被登出，电脑则必须重新配对。",
+    "revokeThisBody": "此浏览器将立即被登出。",
+    "revokeFailed": "无法撤销设备",
+    "takes": {
+      "current_location": "位置",
+      "take_photo": "一张照片",
+      "pick_file": "一个文件",
+      "device_run_command": "命令的输出",
+      "device_read_file": "文件的内容行",
+      "device_write_file": "写入的文件",
+      "device_edit_file": "修改的文件",
+      "device_list_directory": "目录列表",
+      "device_find_files": "找到的文件",
+      "device_search_text": "找到的文本"
+    },
+    "waiting": {
+      "title": "等待设备",
+      "online": "助手正在等待 {{device}} 提供{{what}}。",
+      "offline": "助手正在等待 {{device}} 提供{{what}}，但该设备当前离线：在该设备上打开 Sibillo 后，请求才会送达。",
+      "hint": "你可以放弃等待，助手将在没有它的情况下继续。",
+      "giveUp": "放弃"
+    },
+    "asked": {
+      "title": "向此设备发出的请求",
+      "photo": "助手请求使用此设备拍摄照片。你已在其他设备上批准。",
+      "file": "助手请求此设备提供一个文件。你已在其他设备上批准。",
+      "decline": "拒绝",
+      "takePhoto": "拍照",
+      "chooseFile": "选择文件"
+    }
+  },
+  "updates": {
+    "title": "更新",
+    "hint": "本服务器运行的 Sibillo 版本，以及如何更新。",
+    "version": "版本",
+    "releasesTitle": "版本发布",
+    "releasesHint": "每个版本带来的内容、修复项，以及更新前需要做的事。",
+    "releases": "版本发布与更新日志",
+    "privacyTitle": "Sibillo 从不自动检查更新",
+    "privacy": "Sibillo 不会自行检查新版本：为了保护你家庭的隐私，它不会向项目方或任何其他人发送任何内容。检查更新由你决定：请不时查看版本发布，尤其是安全修复。",
+    "howTitle": "如何更新",
+    "how": "在服务器上，进入安装目录后运行：",
+    "newCompose": "当某个版本需要新的 Compose 文件时，Sibillo 会在更改任何内容之前停止并告知你。此命令会写入新文件并保留你的设置；然后请再次启动："
   }
 }

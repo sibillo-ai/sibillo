@@ -100,6 +100,58 @@
     "anotherQuote": "Kwotazzjoni oħra",
     "placeholder": "B'xiex nista' ngħinek?"
   },
+  "quotes": [
+    {
+      "text": "In-nies huma iblah. Jistgħu jitgħallmu jemmnu kull gidba, jew għax iridu jemmnu li hija vera jew għax jibżgħu li hija vera.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "L-akbar ħsara tista' tirriżulta mill-aqwa intenzjonijiet.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "Il-passjoni tirregola r-raġuni, għall-aħjar jew għall-agħar.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "Hemm qawwa magika fil-maħfra sinċiera; fil-maħfra li tagħti, iżda aktar minn hekk fil-maħfra li tirċievi.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "Oqgħod attent għal dak li n-nies jagħmlu, mhux biss għal dak li jgħidu, għax l-atti jiżvelaw il-gidba.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "L-uniku sovran li tista' tħalli jmexxik huwa r-raġuni.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "Il-ħajja hija l-futur, mhux il-passat.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "Istħoqqlu r-rebħa.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "Kontradizzjoni ma tistax teżisti fir-realtà. La f'parti, u lanqas fis-sħiħ.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "Li tiddevja b'intenzjoni mill-verità huwa tradiment lejn lilek innifsek.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "Messaġġ",
     "placeholder": "Ikteb tweġiba…",
@@ -151,7 +203,10 @@
     "newText": "Test ġdid",
     "reasoning": "Raġunament",
     "startedByTask": "Mibdija mill-kompitu {{name}}",
-    "startedByDeletedTask": "Mibdija mill-kompitu {{name}}, li minn dakinhar tħassar"
+    "startedByDeletedTask": "Mibdija mill-kompitu {{name}}, li minn dakinhar tħassar",
+    "toolName": "Għodda",
+    "toolDuration": "Durata",
+    "toolDecision": "Approvazzjoni"
   },
   "activity": {
     "thinking": "Qed jaħseb…",
@@ -183,7 +238,13 @@
       "deletedChat": "F'chat imħassar",
       "untitled": "Chat mingħajr titlu"
     },
-    "usedOf": "Uża {{name}} ta' {{server}}"
+    "usedOf": "Uża {{name}} ta' {{server}}",
+    "browserOpened": "Fetaħ il-browser",
+    "browserPage": "Fetaħ paġna",
+    "browserRead": "Qara l-paġna",
+    "browserClicked": "Ikklikkja",
+    "browserTyped": "Ikteb",
+    "browserUsed": "Uża l-browser"
   },
   "rewind": {
     "title": "Tibgħat il-messaġġ editjat?",
@@ -248,7 +309,8 @@
     "members": "Membri",
     "memory": "Memorja",
     "skills": "Ħiliet",
-    "tasks": "Kompiti"
+    "tasks": "Kompiti",
+    "instance": "Istanza"
   },
   "connection": {
     "title": "Żid konnessjoni",
@@ -338,7 +400,8 @@
     "model_egress_refused": "Il-mudell ta' dan iċ-chat jaħdem remot, u jitħallew biss mudelli lokali, għalhekk ma ntbagħat xejn. Agħżel mudell lokali fil-kaxxa tal-messaġġ.",
     "model_tool_misuse": "Il-mudell baqa' juża waħda mill-għodod tiegħu b'mod żbaljat, u għalhekk ma setax ikompli. Erġa' pprova, jew agħżel mudell ieħor fil-kaxxa tal-messaġġ.",
     "model_context_exceeded": "Il-mudell spiċċa l-post qabel ma seta' jwieġeb: il-konversazzjoni ma baqgħetx tidħol fit-tieqa tal-kuntest tiegħu. Ibda konversazzjoni ġdida, agħżel mudell ieħor, jew staqsi lill-admin tad-dar biex jagħti lis-server tal-mudell tieqa tal-kuntest akbar (għal Ollama, num_ctx).",
-    "run_step_limit": "L-assistent waqaf wara ħafna passi, qabel ma temm. Itolbu jkompli, u jkompli minn fejn waqaf."
+    "run_step_limit": "L-assistent waqaf wara ħafna passi, qabel ma temm. Itolbu jkompli, u jkompli minn fejn waqaf.",
+    "budget_exhausted": "Il-budget li l-admin tad-dar tiegħek issettja għalik intuża kollu, allura xejn ma nbagħat. Itlobhom biex jgħolluh, jew stenna l-perjodu li jmiss."
   },
   "update": {
     "ready": "Verżjoni ġdida ta' Sibillo hija lesta",
@@ -350,7 +413,35 @@
     "day": "L-aħħar 24 siegħa",
     "month": "L-aħħar 30 jum",
     "context": "Kuntest użat",
-    "contextValue": "Kuntest {{used}} minn {{size}} tokens · {{percent}}%"
+    "contextValue": "Kuntest {{used}} minn {{size}} tokens · {{percent}}%",
+    "page": "Użu",
+    "hint": "Dak li t-talbiet tiegħek lill-mudelli użaw, u dak li fadal mill-budget li l-admin tad-dar issettja għalik.",
+    "title": "Użu",
+    "noBudget": "Ebda budget: xejn ma huwa limitat.",
+    "usedOf": "{{used}} minn {{limit}}",
+    "since": "Mill-{{date}}",
+    "nothing": "Xejn ma ntuża",
+    "local": "{{tokens}} fuq mudelli lokali",
+    "remote": "{{tokens}} fuq mudelli remoti",
+    "tokens_one": "{{formatted}} token",
+    "tokens_two": "{{formatted}} tokens",
+    "tokens_few": "{{formatted}} tokens",
+    "tokens_many": "{{formatted}} tokens",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} talba",
+    "requests_two": "{{formatted}} talbiet",
+    "requests_few": "{{formatted}} talbiet",
+    "requests_many": "{{formatted}} talbiet",
+    "requests_other": "{{formatted}} talbiet",
+    "unpriced_one": "{{formatted}} talba lil mudell remot bla prezz magħruf, li ebda limitu tal-ispiża ma jgħodd",
+    "unpriced_two": "{{formatted}} talbiet lil mudelli remoti bla prezz magħruf, li ebda limitu tal-ispiża ma jgħodd",
+    "unpriced_few": "{{formatted}} talbiet lil mudelli remoti bla prezz magħruf, li ebda limitu tal-ispiża ma jgħodd",
+    "unpriced_many": "{{formatted}} talbiet lil mudelli remoti bla prezz magħruf, li ebda limitu tal-ispiża ma jgħodd",
+    "unpriced_other": "{{formatted}} talbiet lil mudelli remoti bla prezz magħruf, li ebda limitu tal-ispiża ma jgħodd",
+    "lastDays": "L-aħħar 30 ġurnata",
+    "byMonth": "Skont ix-xahar",
+    "byModel": "Skont il-mudell",
+    "zone": "Ġranet u xhur f'{{zone}}."
   },
   "files": {
     "fullView": "Dehra sħiħa",
@@ -430,6 +521,7 @@
     "toolsOn": "{{on}} minn {{total}} mixgħula",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Kmandi",
       "files": "Fajls",
       "showing": "Qed jintwerew fajls",
@@ -444,6 +536,29 @@
     "toolNames": {
       "web_search": "Fittex il-web",
       "read_page": "Aqra paġni tal-web",
+      "browser_goto": "Iftaħ paġni fil-browser",
+      "browser_markdown": "Aqra l-paġna miftuħa",
+      "browser_tree": "Ara l-istruttura tal-paġna miftuħa",
+      "browser_links": "Elenka l-links tal-paġna",
+      "browser_interactive_elements": "Elenka dak li jista' jiġi kklikkjat jew mimli",
+      "browser_find_element": "Sib elementi tal-paġna",
+      "browser_click": "Ikklikkja",
+      "browser_fill": "Ikteb fil-kaxex",
+      "browser_press": "Ipprema tasti",
+      "browser_select_option": "Agħżel minn menus",
+      "browser_set_checked": "Immarka l-kaxex",
+      "browser_hover": "Poġġi l-kursur fuq elementi",
+      "browser_scroll": "Iskrollja",
+      "browser_wait_for_selector": "Stenna element",
+      "browser_wait_for_state": "Stenna l-paġna biex titgħabba",
+      "browser_evaluate": "Ħaddem skripts fil-paġna",
+      "browser_extract": "Estratti data mill-paġna",
+      "browser_run": "Ħaddem skript tal-browser fuq diversi paġni",
+      "browser_download": "Niżżel fajls bil-browser",
+      "browser_get_url": "Ara l-indirizz tal-paġna miftuħa",
+      "browser_popups": "Aqleb għat-tieqa li l-paġna fetħet",
+      "browser_page_tools": "Ara l-għodod tal-paġna għall-aġenti",
+      "browser_call_page_tool": "Uża l-għodda tal-paġna għall-aġenti",
       "run_command": "Ħaddem kmand",
       "start_command": "Ibda kmand fl-isfond",
       "check_command": "Iċċekkja kmand fl-isfond",
@@ -475,7 +590,17 @@
       "search_conversations": "Fittex il-chats tiegħek",
       "read_conversation": "Aqra wieħed mill-chats tiegħek",
       "delegate": "Iddelega xogħol",
-      "request_internet_access": "Titlob aċċess għall-internet"
+      "request_internet_access": "Titlob aċċess għall-internet",
+      "current_location": "Il-post ta' apparat",
+      "take_photo": "Ritratt minn apparat",
+      "pick_file": "Fajl minn apparat",
+      "device_run_command": "Kmandi fuq apparat",
+      "device_read_file": "Aqra fajls fuq apparat",
+      "device_write_file": "Ikteb fajls fuq apparat",
+      "device_edit_file": "Ibdel fajls fuq apparat",
+      "device_list_directory": "Elenka direttorji fuq apparat",
+      "device_find_files": "Sib fajls fuq apparat",
+      "device_search_text": "Fittex fit-test fuq apparat"
     },
     "cannotReason": "Dan il-mudell ma jistax jirraġuna.",
     "additional": "Prompt addizzjonali",
@@ -734,7 +859,53 @@
     "remove": "Neħħi l-passkeys",
     "removeLabel": "Neħħi l-passkeys ta' {{username}}",
     "removeTitle": "Neħħi l-passkeys ta' {{name}}?",
-    "removeBody": "{{username}} mbagħad jidħol bil-password biss, sakemm iżid passkey mill-ġdid. Is-sessjonijiet miftuħa tagħhom jibqgħu konnessi."
+    "removeBody": "{{username}} mbagħad jidħol bil-password biss, sakemm iżid passkey mill-ġdid. Is-sessjonijiet miftuħa tagħhom jibqgħu konnessi.",
+    "list": "Nies",
+    "add": "Żid membru",
+    "addHint": "Jidħlu bl-username u l-password ta' dan, u minnufih jagħżlu password tagħhom stess.",
+    "addButton": "Żid",
+    "added": "{{name}} inżied",
+    "taken": "Dan l-username diġà qed jintuża.",
+    "invalid": "Iċċekkja l-oqsma: username b'ittri żgħar, numri, punti, trattini u underscores, u password ta' mill-inqas 12-il karattru.",
+    "username": "Username",
+    "usernameHint": "Ittri żgħar, numri, punti, trattini u underscores.",
+    "name": "Isem",
+    "initialPassword": "Password inizjali",
+    "initialPasswordHint": "Mill-inqas 12-il karattru. Agħtihom int stess: huma jibdluha meta jidħlu l-ewwel darba.",
+    "role": "Rwol",
+    "roles": {
+      "member": "Membru",
+      "tenant_admin": "Admin tad-dar"
+    },
+    "manage": "Immaniġġja {{username}}",
+    "open": "Immaniġġja",
+    "back": "Il-membri kollha",
+    "you": "Int",
+    "disabled": "Mdisattiv",
+    "account": "Kont",
+    "state": "Dħul",
+    "stateEnabled": "Jista' jidħol.",
+    "stateDisabled": "Mdisattiv: ma jistax jidħol, u d-dejta tiegħu tinżamm.",
+    "disable": "Iddisattiva l-kont",
+    "enable": "Attiva l-kont",
+    "lastAdmin": "Id-dar teħtieġ admin attiv.",
+    "password": "Password",
+    "passwordHint": "Jekk ma jiftakarhiex: jagħżel waħda ġdida meta jidħol l-ewwel darba, u kull apparat tiegħu jiġi diżconnettjat.",
+    "reset": "Agħti password inizjali ġdida",
+    "resetTitle": "Agħti lil {{name}} password inizjali ġdida",
+    "resetHint": "Kull apparat ta' {{name}} jiġi diżconnettjat. Il-passkeys tiegħu jibqgħu: għadu jeħtieġhom biex jidħol.",
+    "newPassword": "Password inizjali ġdida",
+    "setPassword": "Issettja password",
+    "passwordSet": "Ġiet issettjata password inizjali ġdida",
+    "passkeysRow": "Passkeys",
+    "deleteGroup": "Tħassir tal-kont",
+    "delete": "Ħassar il-kont",
+    "deleteHint": "Jitħassar kollox tiegħu, għal dejjem.",
+    "deleteNeedsDisable": "Iddisattiva l-kont biex titħassru.",
+    "deleteTitle": "Titħassar {{name}}?",
+    "deleteBody": "Kollox ta' {{name}} jitħassar għal dejjem: il-konversazzjonijiet u l-fajls tiegħu, il-memorja, il-ħiliet, il-kompiti, is-settings u l-użu. Dan ma jistax jitneħħa.",
+    "deleteBusy": "Waħda mit-tweġibiet tiegħu għadha qed taħdem. Erġa' pprova wara li tispiċċa.",
+    "deleted": "{{name}} ġie mħassar"
   },
   "memory": {
     "title": "Memorja",
@@ -1142,5 +1313,141 @@
   "internet": {
     "switch": "Aċċess għall-internet",
     "switchHint": "Iħalli lill-assistent ifittex il-web, jaqra paġni u juża l-internet"
+  },
+  "steps": {
+    "count_one": "{{count}} pass",
+    "count_two": "{{count}} passi",
+    "count_few": "{{count}} passi",
+    "count_many": "{{count}} passi",
+    "count_other": "{{count}} passi",
+    "earlier_one": "{{count}} pass ta' qabel",
+    "earlier_two": "{{count}} passi ta' qabel",
+    "earlier_few": "{{count}} passi ta' qabel",
+    "earlier_many": "{{count}} passi ta' qabel",
+    "earlier_other": "{{count}} passi ta' qabel"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Limiti fuq dak li jużaw it-talbiet ta' {{name}}: mudelli remoti jiswew flus, dawk lokali jużaw il-hardware tad-dar, imkejjel f'token. Perjodu jibda f'nofsillejl fiż-żona tal-ħin ta' dan l-apparat, {{zone}}.",
+    "cost": "Limitu tal-ispiża ({{currency}})",
+    "costHint": "Għal mudelli remoti. Ħalli vojt għal ebda limitu.",
+    "costPeriod": "Perjodu tal-limitu tal-ispiża",
+    "tokens": "Limitu ta' token",
+    "tokensHint": "Għal mudelli lokali: it-token li jaqraw u jikitbu. Ħalli vojt għal ebda limitu.",
+    "tokensPeriod": "Perjodu tal-limitu ta' token",
+    "none": "Ebda limitu",
+    "periods": {
+      "day": "Kuljum",
+      "week": "Kull ġimgħa, mit-Tnejn",
+      "month": "Kull xahar"
+    },
+    "save": "Ħażen il-budget",
+    "saved": "Il-budget inħażen",
+    "invalid": "Daħħal ammont akbar minn zero, b'mill-aktar 4 postijiet deċimali, u numru sħiħ ta' token.",
+    "failed": "Il-budget ma setax jinħażen.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% tal-limitu tal-ispiża tal-lum",
+        "week": "{{percent}}% tal-limitu tal-ispiża ta' din il-ġimgħa",
+        "month": "{{percent}}% tal-limitu tal-ispiża ta' dan ix-xahar"
+      },
+      "tokens": {
+        "day": "{{percent}}% tal-limitu ta' token tal-lum",
+        "week": "{{percent}}% tal-limitu ta' token ta' din il-ġimgħa",
+        "month": "{{percent}}% tal-limitu ta' token ta' dan ix-xahar"
+      }
+    },
+    "until": "Jerġa' jibda fis-{{until}}.",
+    "warning": "Int użajt {{share}}. Jerġa' jibda fis-{{until}}.",
+    "exhausted": "Il-budget li l-admin tad-dar tiegħek issettja intuża kollu: {{share}}. Ma jintbagħat aktar xejn sa {{until}}."
+  },
+  "devices": {
+    "title": "Apparati",
+    "hint": "Kull browser fejn int idħol f'Sibillo huwa wieħed mill-apparati tiegħek. Waqt li jkun miftuħ, l-assistent jista' jitolbu, b'approvazzjoni tiegħek kull darba, il-post tiegħu, ritratt jew fajl.",
+    "none": "Għadu m'hemm l-ebda apparat",
+    "thisDevice": "Dan l-apparat",
+    "online": "Online issa",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "L-aħħar darba rat {{date}}",
+    "neverConnected": "Għadu m'hux konness",
+    "browserOn": "{{browser}} fuq {{os}}",
+    "battery": "Batterija {{level}}%",
+    "batteryCharging": "Batterija {{level}}%, qed tiġi kkargjata",
+    "rename": "Ibdel l-isem",
+    "name": "Isem tal-apparat",
+    "save": "Ħażen",
+    "renameFailed": "L-apparat ma setax jinbidel l-isem tiegħu",
+    "connections": "Konnessjonijiet",
+    "connectionsOf": "Konnessjonijiet ta' {{device}}",
+    "noConnections": "L-ebda konnessjoni fl-aħħar 30 ġurnata",
+    "connectedFromTo": "Konness minn {{from}} sa {{to}}",
+    "connectedSince": "Konness mill-{{from}}",
+    "pair": "Ipparja apparat",
+    "pairHint": "Ipparja waħda mill-magni Linux tiegħek: installa fuqha s-servizz tal-apparat ta' Sibillo, ħaddem sudo sibillo-device pair bl-indirizz ta' din l-istanza, u ikteb hawn il-kodiċi li turi.",
+    "pairingCode": "Kodiċi tal-ipparjar",
+    "lookUp": "Fittex",
+    "lookUpFailed": "Ebda apparat ma qed jistenna b'dan il-kodiċi: iċċekkjah, jew ħaddem mill-ġdid sibillo-device pair.",
+    "tooManyAttempts": "Ġew ipprovati ħafna kodiċi: stenna ftit minuti u erġa' pprova.",
+    "confirmTitle": "Tipparja dan l-apparat?",
+    "requestFrom": "{{os}}, servizz tal-apparat {{version}}",
+    "requestSource": "Intalab minn {{address}} fil-{{date}}",
+    "requestSourceUnknown": "Intalab fil-{{date}}",
+    "pairWarning": "Ipparjah biss jekk dan il-kodiċi jidher mill-magna tiegħek stess. Apparat ipparjat jirċievi s-sejħiet li tapprova u jwieġibhom: qatt tikkonferma kodiċi li tatek xi ħadd ieħor.",
+    "pairConfirm": "Ipparja",
+    "cancel": "Ikkanċella",
+    "pairFailed": "L-apparat ma setax jiġi ppajrjat",
+    "paired": "{{name}} ġie ppajrjat",
+    "neverConnectedPaired": "Qatt ma kien konness",
+    "deviceService": "Servizz tal-apparat {{version}} fuq {{os}}",
+    "runsAs": "Jaħdem bħala {{account}}",
+    "runsAsSudo": "Jaħdem bħala {{account}}, bis-sudo",
+    "needsUpdateInstance": "L-istanza teħtieġ aġġornament biex tikkomunika ma' dan l-apparat.",
+    "needsUpdateDevice": "Dan l-apparat jeħtieġ aġġornament: aġġorna sibillo-device fuqu.",
+    "revoke": "Irtira",
+    "revokeTitle": "Tirtira {{device}}?",
+    "revokeBody": "Jiġi diskonness minnufih u ma jistax jerġa' jikkonnetja: browser jiġi diżconnettjat, u magna trid tiġi ppajrjata mill-ġdid.",
+    "revokeThisBody": "Dan il-browser jiġi diżconnettjat minnufih.",
+    "revokeFailed": "L-apparat ma setax jiġi rtirat",
+    "takes": {
+      "current_location": "il-post tiegħu",
+      "take_photo": "ritratt",
+      "pick_file": "fajl",
+      "device_run_command": "l-output ta' kmand",
+      "device_read_file": "il-linji ta' fajl",
+      "device_write_file": "fajl miktub",
+      "device_edit_file": "fajl mibdul",
+      "device_list_directory": "lista ta' direttorju",
+      "device_find_files": "il-fajls misjuba",
+      "device_search_text": "it-test misjub"
+    },
+    "waiting": {
+      "title": "Qed nistennew apparat",
+      "online": "L-assistent qed jistenna {{what}} minn {{device}}.",
+      "offline": "L-assistent qed jistenna {{what}} minn {{device}}, li huwa offline: is-sejħa tasal għandu hekk kif Sibillo jinfetaħ fuqu.",
+      "hint": "Tista' tieqaf tistenna, u l-assistent ikompli mingħajru.",
+      "giveUp": "Ieqaf tistenna"
+    },
+    "asked": {
+      "title": "Mitlub minn dan l-apparat",
+      "photo": "L-assistent qed jitlob ritratt meħud b'dan l-apparat. Int approvajtu fuq apparat ieħor.",
+      "file": "L-assistent qed jitlob fajl minn dan l-apparat. Int approvajtu fuq apparat ieħor.",
+      "decline": "Iċħad",
+      "takePhoto": "Ħu ritratt",
+      "chooseFile": "Agħżel fajl"
+    }
+  },
+  "updates": {
+    "title": "Aġġornamenti",
+    "hint": "Il-verżjoni ta' Sibillo li dan is-server iħaddem, u kif taġġornaha.",
+    "version": "Verżjoni",
+    "releasesTitle": "Rilaxxi",
+    "releasesHint": "X'iġib kull verżjoni, il-korrezzjonijiet tagħha u x'għandek tagħmel qabel taġġorna.",
+    "releases": "Rilaxxi u changelog",
+    "privacyTitle": "Sibillo qatt ma jiċċekkja għall-aġġornamenti",
+    "privacy": "Sibillo qatt ma jiċċekkja waħdu għal verżjonijiet ġodda: ma jibgħat xejn lill-proġett jew lil ħadd ieħor, biex jirrispetta l-privatezza tad-dar tiegħek. Iċċekkjar huwa responsabbiltà tiegħek: ara r-rilaxxi minn żmien għal żmien, b'mod partikolari għall-korrezzjonijiet tas-sigurtà.",
+    "howTitle": "Kif taġġorna",
+    "how": "Fuq is-server, fil-folder tal-installazzjoni:",
+    "newCompose": "Meta rilaxx ikun jeħtieġ fajl Compose ġdid, Sibillo jieqaf qabel ibiddel xejn u jgħidilek dan. Dan il-kmand jikteb il-fajl il-ġdid u jżomm is-settings tiegħek; imbagħad erġa' ibdih:"
   }
 }

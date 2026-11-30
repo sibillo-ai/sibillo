@@ -100,6 +100,58 @@
     "anotherQuote": "另一則引言",
     "placeholder": "有什麼我可以幫忙的？"
   },
+  "quotes": [
+    {
+      "text": "人是愚蠢的。只要他們想相信那是真的，或是害怕那是真的，就能讓他們相信任何謊言。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第一法則"
+    },
+    {
+      "text": "最大的傷害可能來自最善良的意圖。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第二法則"
+    },
+    {
+      "text": "激情主宰理性，無論好壞。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第三法則"
+    },
+    {
+      "text": "真誠的寬恕中蘊含著魔力：在於你給出的寬恕，更在於你接受的寬恕。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第四法則"
+    },
+    {
+      "text": "留意人們的所作所為，而不只是他們的所言，因為行動會揭穿謊言。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第五法則"
+    },
+    {
+      "text": "你唯一允許其統治你的君主，就是理性。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第六法則"
+    },
+    {
+      "text": "生命屬於未來，而非過去。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第七法則"
+    },
+    {
+      "text": "配得上勝利。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第八法則"
+    },
+    {
+      "text": "矛盾不可能存在於現實之中，無論是局部還是整體。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第九法則"
+    },
+    {
+      "text": "蓄意背離真相，就是背叛自己。",
+      "author": "特里·古德金德",
+      "work": "《真理之劍》巫師第十法則"
+    }
+  ],
   "composer": {
     "label": "訊息",
     "placeholder": "回覆…",
@@ -147,7 +199,10 @@
     "newText": "新文字",
     "reasoning": "推理",
     "startedByTask": "由任務 {{name}} 開始",
-    "startedByDeletedTask": "由任務 {{name}} 開始，該任務已刪除"
+    "startedByDeletedTask": "由任務 {{name}} 開始，該任務已刪除",
+    "toolName": "工具",
+    "toolDuration": "時長",
+    "toolDecision": "核准"
   },
   "activity": {
     "thinking": "思考中…",
@@ -179,7 +234,13 @@
       "deletedChat": "在已刪除的聊天中",
       "untitled": "未命名聊天"
     },
-    "usedOf": "使用了 {{server}} 的 {{name}}"
+    "usedOf": "使用了 {{server}} 的 {{name}}",
+    "browserOpened": "已開啟瀏覽器",
+    "browserPage": "已開啟一個頁面",
+    "browserRead": "已讀取頁面",
+    "browserClicked": "已點擊",
+    "browserTyped": "已輸入",
+    "browserUsed": "已使用瀏覽器"
   },
   "rewind": {
     "title": "要傳送編輯後的訊息嗎？",
@@ -236,7 +297,8 @@
     "members": "成員",
     "memory": "記憶",
     "skills": "技能",
-    "tasks": "任務"
+    "tasks": "任務",
+    "instance": "執行個體"
   },
   "connection": {
     "title": "新增連線",
@@ -318,7 +380,8 @@
     "model_egress_refused": "這個聊天的模型是遠端執行，而這裡只允許本機模型，因此沒有送出任何內容。請在訊息框中選擇本機模型。",
     "model_tool_misuse": "模型一直以錯誤的方式使用某個工具，因此無法繼續。請再試一次，或在訊息框中選擇其他模型。",
     "model_context_exceeded": "模型在回答前就用完了空間：這個對話已經超出它的上下文視窗。請開始新的對話、選擇其他模型，或請家庭管理員為該模型的伺服器加大上下文視窗（Ollama 為 num_ctx）。",
-    "run_step_limit": "助理在完成前執行了許多步驟後停了下來。請它繼續，它就會從停下的地方接著做。"
+    "run_step_limit": "助理在完成前執行了許多步驟後停了下來。請它繼續，它就會從停下的地方接著做。",
+    "budget_exhausted": "家庭管理員為你設定的預算已用完，因此沒有送出任何內容。請他們調高預算，或等待下一個週期。"
   },
   "update": {
     "ready": "Sibillo 有新版本可用",
@@ -330,7 +393,23 @@
     "day": "最近 24 小時",
     "month": "最近 30 天",
     "context": "已用上下文",
-    "contextValue": "上下文已用 {{used}}／{{size}} tokens · {{percent}}%"
+    "contextValue": "上下文已用 {{used}}／{{size}} tokens · {{percent}}%",
+    "page": "用量",
+    "hint": "你的請求使用了哪些模型，以及家庭管理員為你設定的預算還剩多少。",
+    "title": "用量",
+    "noBudget": "沒有預算：沒有任何限制。",
+    "usedOf": "已用 {{used}}，共 {{limit}}",
+    "since": "自 {{date}} 起",
+    "nothing": "尚未使用",
+    "local": "本機模型上 {{tokens}}",
+    "remote": "遠端模型上 {{tokens}}",
+    "tokens_other": "{{formatted}} 個 token",
+    "requests_other": "{{formatted}} 則請求",
+    "unpriced_other": "{{formatted}} 則遠端模型請求沒有已知價格，因此不計入任何費用上限",
+    "lastDays": "過去 30 天",
+    "byMonth": "依月份",
+    "byModel": "依模型",
+    "zone": "日期與月份以 {{zone}} 時區為準。"
   },
   "files": {
     "fullView": "完整檢視",
@@ -410,6 +489,7 @@
     "toolsOn": "{{total}} 個中已開啟 {{on}} 個",
     "toolGroups": {
       "web": "網路",
+      "browser": "瀏覽器",
       "commands": "指令",
       "files": "檔案",
       "showing": "顯示檔案",
@@ -424,6 +504,29 @@
     "toolNames": {
       "web_search": "搜尋網路",
       "read_page": "閱讀網頁",
+      "browser_goto": "在瀏覽器中開啟頁面",
+      "browser_markdown": "讀取目前的頁面",
+      "browser_tree": "檢視目前頁面的結構",
+      "browser_links": "列出頁面的連結",
+      "browser_interactive_elements": "列出可點擊或可填寫的項目",
+      "browser_find_element": "尋找頁面元素",
+      "browser_click": "點擊",
+      "browser_fill": "在欄位中輸入",
+      "browser_press": "按鍵",
+      "browser_select_option": "從選單中選擇",
+      "browser_set_checked": "勾選方框",
+      "browser_hover": "將游標移到元素上",
+      "browser_scroll": "捲動",
+      "browser_wait_for_selector": "等待元素出現",
+      "browser_wait_for_state": "等待頁面載入完成",
+      "browser_evaluate": "在頁面中執行腳本",
+      "browser_extract": "從頁面擷取資料",
+      "browser_run": "在多個頁面上執行瀏覽器腳本",
+      "browser_download": "用瀏覽器下載檔案",
+      "browser_get_url": "查看目前頁面的網址",
+      "browser_popups": "切換到頁面開啟的視窗",
+      "browser_page_tools": "查看頁面供 AI 代理使用的工具",
+      "browser_call_page_tool": "使用頁面供 AI 代理使用的工具",
       "run_command": "執行指令",
       "start_command": "在背景啟動指令",
       "check_command": "查看背景指令",
@@ -455,7 +558,17 @@
       "search_conversations": "搜尋你的聊天",
       "read_conversation": "讀取你的其中一個聊天",
       "delegate": "委派工作",
-      "request_internet_access": "要求網際網路存取"
+      "request_internet_access": "要求網際網路存取",
+      "current_location": "裝置的位置",
+      "take_photo": "來自裝置的照片",
+      "pick_file": "來自裝置的檔案",
+      "device_run_command": "裝置上的指令",
+      "device_read_file": "讀取裝置上的檔案",
+      "device_write_file": "在裝置上寫入檔案",
+      "device_edit_file": "修改裝置上的檔案",
+      "device_list_directory": "列出裝置上的目錄",
+      "device_find_files": "尋找裝置上的檔案",
+      "device_search_text": "搜尋裝置上的文字"
     },
     "cannotReason": "這個模型無法推理。",
     "additional": "附加提示",
@@ -698,7 +811,53 @@
     "remove": "移除 passkey",
     "removeLabel": "移除 {{username}} 的 passkey",
     "removeTitle": "要移除 {{name}} 的 passkey 嗎？",
-    "removeBody": "{{username}} 之後將只能使用密碼登入，直到再次新增 passkey。目前已登入的工作階段會維持登入狀態。"
+    "removeBody": "{{username}} 之後將只能使用密碼登入，直到再次新增 passkey。目前已登入的工作階段會維持登入狀態。",
+    "list": "成員",
+    "add": "新增成員",
+    "addHint": "他們將使用此帳號與密碼登入，並可立即設定自己的密碼。",
+    "addButton": "新增",
+    "added": "已新增 {{name}}",
+    "taken": "此帳號名稱已被使用。",
+    "invalid": "請檢查各欄位：帳號名稱只能包含小寫字母、數字、點、連字號和底線，密碼至少 12 個字元。",
+    "username": "帳號名稱",
+    "usernameHint": "小寫字母、數字、點、連字號和底線。",
+    "name": "姓名",
+    "initialPassword": "初始密碼",
+    "initialPasswordHint": "至少 12 個字元。請親自告知對方：他們會在下次登入時更換。",
+    "role": "角色",
+    "roles": {
+      "member": "成員",
+      "tenant_admin": "家庭管理員"
+    },
+    "manage": "管理 {{username}}",
+    "open": "管理",
+    "back": "所有成員",
+    "you": "你",
+    "disabled": "已停用",
+    "account": "帳號",
+    "state": "登入",
+    "stateEnabled": "可以登入。",
+    "stateDisabled": "已停用：無法登入，但其資料會被保留。",
+    "disable": "停用帳號",
+    "enable": "啟用帳號",
+    "lastAdmin": "家庭需要至少一位已啟用的管理員。",
+    "password": "密碼",
+    "passwordHint": "若對方忘記密碼：他們會在下次登入時設定新密碼，且其所有裝置都會被登出。",
+    "reset": "設定新的初始密碼",
+    "resetTitle": "為 {{name}} 設定新的初始密碼",
+    "resetHint": "{{name}} 的所有裝置都會被登出。其通行密鑰保持不變：登入時仍需要使用。",
+    "newPassword": "新的初始密碼",
+    "setPassword": "設定密碼",
+    "passwordSet": "已設定新的初始密碼",
+    "passkeysRow": "通行密鑰",
+    "deleteGroup": "刪除帳號",
+    "delete": "刪除帳號",
+    "deleteHint": "永久刪除其所有資料。",
+    "deleteNeedsDisable": "請先停用帳號，才能刪除。",
+    "deleteTitle": "要刪除 {{name}} 嗎？",
+    "deleteBody": "{{name}} 的所有內容將永久刪除：包括其對話和檔案、記憶、技能、任務、設定與用量。此操作無法復原。",
+    "deleteBusy": "其中一則回覆仍在執行中。請等它結束後再試一次。",
+    "deleted": "已刪除 {{name}}"
   },
   "memory": {
     "title": "記憶",
@@ -1054,5 +1213,133 @@
   "internet": {
     "switch": "網際網路存取",
     "switchHint": "讓助理搜尋網路、讀取網頁並使用網際網路"
+  },
+  "steps": {
+    "count_other": "{{count}} 個步驟",
+    "earlier_other": "之前的 {{count}} 個步驟"
+  },
+  "budget": {
+    "title": "預算",
+    "hint": "限制 {{name}} 的請求所用的資源：遠端模型需要付費，本機模型則使用家庭的硬體，以 token 計算。每個週期從本裝置時區 {{zone}} 的午夜開始。",
+    "cost": "費用上限（{{currency}}）",
+    "costHint": "適用於遠端模型。留空表示不限制。",
+    "costPeriod": "費用上限週期",
+    "tokens": "Token 上限",
+    "tokensHint": "適用於本機模型：它們讀寫的 token 數。留空表示不限制。",
+    "tokensPeriod": "Token 上限週期",
+    "none": "不限制",
+    "periods": {
+      "day": "每天",
+      "week": "每週，從週一開始",
+      "month": "每月"
+    },
+    "save": "儲存預算",
+    "saved": "預算已儲存",
+    "invalid": "請輸入大於零、最多 4 位小數的金額，以及整數的 token 數。",
+    "failed": "無法儲存預算。",
+    "share": {
+      "cost": {
+        "day": "今日費用上限的 {{percent}}%",
+        "week": "本週費用上限的 {{percent}}%",
+        "month": "本月費用上限的 {{percent}}%"
+      },
+      "tokens": {
+        "day": "今日 token 上限的 {{percent}}%",
+        "week": "本週 token 上限的 {{percent}}%",
+        "month": "本月 token 上限的 {{percent}}%"
+      }
+    },
+    "until": "將於 {{until}} 重新開始。",
+    "warning": "你已使用 {{share}}。將於 {{until}} 重新開始。",
+    "exhausted": "家庭管理員設定的預算已用完：{{share}}。在 {{until}} 之前不會再送出任何內容。"
+  },
+  "devices": {
+    "title": "裝置",
+    "hint": "你登入 Sibillo 的每個瀏覽器都是你的一台裝置。瀏覽器開啟期間，助手可以向它要求位置、照片或檔案，每次都需要你核准。",
+    "none": "尚無裝置",
+    "thisDevice": "本裝置",
+    "online": "目前上線",
+    "onlineBadge": "上線",
+    "offlineBadge": "離線",
+    "lastSeen": "最後上線：{{date}}",
+    "neverConnected": "尚未連線",
+    "browserOn": "{{os}} 上的 {{browser}}",
+    "battery": "電量 {{level}}%",
+    "batteryCharging": "電量 {{level}}%，充電中",
+    "rename": "重新命名",
+    "name": "裝置名稱",
+    "save": "儲存",
+    "renameFailed": "無法重新命名裝置",
+    "connections": "連線紀錄",
+    "connectionsOf": "{{device}} 的連線紀錄",
+    "noConnections": "過去 30 天沒有連線紀錄",
+    "connectedFromTo": "從 {{from}} 到 {{to}} 的連線",
+    "connectedSince": "自 {{from}} 起連線",
+    "pair": "配對裝置",
+    "pairHint": "配對你自己的一台 Linux 電腦：在其上安裝 Sibillo 裝置服務，使用此執行個體的位址執行 sudo sibillo-device pair，然後在此輸入它顯示的配對碼。",
+    "pairingCode": "配對碼",
+    "lookUp": "查詢",
+    "lookUpFailed": "沒有裝置正在等待此配對碼：請檢查，或重新執行 sibillo-device pair。",
+    "tooManyAttempts": "嘗試的配對碼過多：請等幾分鐘後再試。",
+    "confirmTitle": "要配對此裝置嗎？",
+    "requestFrom": "{{os}}，裝置服務 {{version}}",
+    "requestSource": "請求來源：{{address}}，時間 {{date}}",
+    "requestSourceUnknown": "請求時間：{{date}}",
+    "pairWarning": "只有當此配對碼是由你自己的電腦顯示時才進行配對。已配對的裝置會接收並回應你核准的呼叫：切勿確認他人提供給你的配對碼。",
+    "pairConfirm": "配對",
+    "cancel": "取消",
+    "pairFailed": "無法配對裝置",
+    "paired": "{{name}} 已配對",
+    "neverConnectedPaired": "從未連線",
+    "deviceService": "{{os}} 上的裝置服務 {{version}}",
+    "runsAs": "以 {{account}} 身分執行",
+    "runsAsSudo": "以 {{account}} 身分執行，具有 sudo 權限",
+    "needsUpdateInstance": "執行個體需要更新才能與此裝置通訊。",
+    "needsUpdateDevice": "此裝置需要更新：請在其上更新 sibillo-device。",
+    "revoke": "撤銷",
+    "revokeTitle": "要撤銷 {{device}} 嗎？",
+    "revokeBody": "裝置會立即中斷連線，且無法再次連線：瀏覽器會被登出，電腦則必須重新配對。",
+    "revokeThisBody": "此瀏覽器將立即被登出。",
+    "revokeFailed": "無法撤銷裝置",
+    "takes": {
+      "current_location": "位置",
+      "take_photo": "一張照片",
+      "pick_file": "一個檔案",
+      "device_run_command": "指令的輸出",
+      "device_read_file": "檔案的內容行",
+      "device_write_file": "寫入的檔案",
+      "device_edit_file": "修改的檔案",
+      "device_list_directory": "目錄清單",
+      "device_find_files": "找到的檔案",
+      "device_search_text": "找到的文字"
+    },
+    "waiting": {
+      "title": "等待裝置",
+      "online": "助手正在等待 {{device}} 提供{{what}}。",
+      "offline": "助手正在等待 {{device}} 提供{{what}}，但該裝置目前離線：在該裝置上開啟 Sibillo 後，請求才會送達。",
+      "hint": "你可以放棄等待，助手會在沒有它的情況下繼續。",
+      "giveUp": "放棄"
+    },
+    "asked": {
+      "title": "向此裝置發出的請求",
+      "photo": "助手要求使用此裝置拍攝照片。你已在其他裝置上核准。",
+      "file": "助手要求此裝置提供一個檔案。你已在其他裝置上核准。",
+      "decline": "拒絕",
+      "takePhoto": "拍照",
+      "chooseFile": "選擇檔案"
+    }
+  },
+  "updates": {
+    "title": "更新",
+    "hint": "本伺服器執行的 Sibillo 版本，以及如何更新。",
+    "version": "版本",
+    "releasesTitle": "版本發布",
+    "releasesHint": "每個版本帶來的內容、修正項目，以及更新前要做的事。",
+    "releases": "版本發布與更新記錄",
+    "privacyTitle": "Sibillo 從不自動檢查更新",
+    "privacy": "Sibillo 不會自行檢查新版本：為了保護你家庭的隱私，它不會向專案或任何其他人傳送任何內容。檢查更新由你決定：請不時查看版本發布，尤其是安全修正。",
+    "howTitle": "如何更新",
+    "how": "在伺服器上，進入安裝資料夾後執行：",
+    "newCompose": "當某個版本需要新的 Compose 檔案時，Sibillo 會在變更任何內容前停下來並告知你。此指令會寫入新檔案並保留你的設定；然後請再次啟動："
   }
 }
