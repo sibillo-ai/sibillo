@@ -21,11 +21,13 @@ first. Pair it with: sudo sibillo-device pair <instance URL>
 install -D -m 0755 %{device_binary} %{buildroot}/usr/bin/sibillo-device
 install -D -m 0644 %{device_unit} %{buildroot}/usr/lib/systemd/system/sibillo-device.service
 install -D -m 0644 %{device_users} %{buildroot}/usr/lib/sysusers.d/sibillo-device.conf
+install -D -m 0644 %{device_tmpfiles} %{buildroot}/usr/lib/tmpfiles.d/sibillo-device.conf
 
 %files
 /usr/bin/sibillo-device
 /usr/lib/systemd/system/sibillo-device.service
 /usr/lib/sysusers.d/sibillo-device.conf
+/usr/lib/tmpfiles.d/sibillo-device.conf
 
 %post
 if ! getent passwd sibillo-device > /dev/null; then
@@ -36,6 +38,8 @@ if ! getent passwd sibillo-device > /dev/null; then
       --comment "Sibillo device service" sibillo-device
   fi
 fi
+# The group that may emit device events, and their spool (DEV-010).
+/usr/bin/sibillo-device setup-events
 if [ -d /run/systemd/system ]; then
   systemctl daemon-reload || true
   systemctl try-restart sibillo-device.service || true

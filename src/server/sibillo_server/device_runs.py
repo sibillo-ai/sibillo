@@ -321,6 +321,18 @@ class RunDevices:
                 f" device_read_file. A result is at most {RESULT_CHARS} characters: a longer output is kept whole"
                 " on the device for 24 hours, at the path its result gives, where device_read_file reads the rest."
             )
+            # Device events (DEV-010, ADR-0150): what the user asks to watch, the machine watches, and a task wakes.
+            lines.append(
+                "To watch something on a machine, such as a service, a disk, a backup or a log, write a script that"
+                " checks it and runs `sibillo-device emit '<what happened, one line>' --data -` with the evidence"
+                " on stdin, such as the last lines of a log; any cron job, systemd timer or OnFailure= unit can"
+                " run it. Emit only when the state changes, not while it lasts: keep the previous state in a file"
+                " beside the script, so that a service down for an hour gives one event, and another when it is"
+                " back. Install it for the account the service runs as, in its crontab or as a user timer, unless"
+                " the device runs with sudo or as root. Then offer the task that wakes on the device's events with"
+                " propose_task, a trigger of kind device_event on the device, instructions that say what to do with"
+                " each event, and fixed grants of the commands that diagnose it."
+            )
         for device in self.devices:
             state = "online" if device.online else f"offline, last seen {device.last_seen_at:%Y-%m-%d %H:%M} UTC"
             offered = ", ".join(sorted(device.tools))

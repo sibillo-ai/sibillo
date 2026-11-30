@@ -9,6 +9,7 @@ import { Link, useSearchParams } from "react-router";
 
 import { ApiError, api, unwrap, type Schemas } from "../api/client";
 import { useBusy } from "../busy";
+import { useDevices } from "../device";
 import { useMcpServers } from "../mcp";
 import { useNotify } from "../notices";
 import { describeSchedule } from "../schedules";
@@ -115,9 +116,23 @@ function TriggerText({ trigger }: { trigger: TaskTrigger }) {
     );
   }
   if (trigger.kind === "webhook") return <span>{t("taskSettings.webhookTrigger")}</span>;
+  if (trigger.kind === "device_event") return <DeviceTriggerText trigger={trigger} />;
   return (
     <span>
       {t("taskSettings.eventTrigger", { event: trigger.event })}
+      {trigger.problem && ` · ${t(`taskSettings.problems.${trigger.problem}`)}`}
+    </span>
+  );
+}
+
+/** A trigger on a paired device's events, by the device's name (DEV-015, UX-049). */
+function DeviceTriggerText({ trigger }: { trigger: TaskTrigger }) {
+  const { t } = useTranslation();
+  const devices = useDevices();
+  const device = devices.data?.find((item) => item.id === trigger.device_id);
+  return (
+    <span>
+      {t("taskSettings.deviceTrigger", { device: device?.name ?? t("taskSettings.unknownDevice") })}
       {trigger.problem && ` · ${t(`taskSettings.problems.${trigger.problem}`)}`}
     </span>
   );
@@ -302,7 +317,11 @@ function WebhookAddress({ path, onClose }: { path: string; onClose: () => void }
   );
 }
 
-type DraftTrigger = { key: number; kind: "schedule"; start: string; recurrence: string } | { key: number; kind: "webhook" } | { key: number; kind: "mcp_event"; server_id: string; event: string; arguments: string };
+type DraftTrigger =
+  | { key: number; kind: "schedule"; start: string; recurrence: string }
+  | { key: number; kind: "webhook" }
+  | { key: number; kind: "mcp_event"; server_id: string; event: string; arguments: string }
+  | { key: number; kind: "device_event"; device_id: string };
 
 /** Creating a task: its instructions, time zone, triggers and grants (UX-031). */
 function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => void; onWebhook: (path: string) => void }) {
@@ -310,6 +329,9 @@ function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => 
   const grantsHint = useId();
   const queries = useQueryClient();
   const servers = useMcpServers();
+  const devices = useDevices();
+  // The user's paired devices, whose events may fire a task (DEV-015).
+  const paired = (devices.data ?? []).filter((device) => device.kind === "sibillo-device").map((device) => ({ id: device.id, name: device.name }));
   const [name, setName] = useState(task?.name ?? "");
   const [instructions, setInstructions] = useState(task?.instructions ?? "");
   const [zone, setZone] = useState(() => task?.time_zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -358,6 +380,7 @@ function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => 
           return { kind: "schedule", start, recurrence: item.recurrence.split("\n").map((line) => line.trim()).filter((line) => line !== "") };
         }
         if (item.kind === "webhook") return { kind: "webhook" };
+        if (item.kind === "device_event") return { kind: "device_event", device_id: item.device_id };
         return { kind: "mcp_event", server_id: item.server_id, event: item.event, arguments: JSON.parse(item.arguments || "{}") as Record<string, unknown> };
       });
       let shown: string | null = null;
@@ -432,6 +455,7 @@ function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => 
                 key={item.key}
                 item={item}
                 eventTypes={eventTypes.map(({ server, type }) => ({ server_id: server.id, server: server.name, event: type.name }))}
+                devices={paired}
                 onChange={(changed) => setTriggers(triggers.map((other) => (other.key === item.key ? changed : other)))}
                 onRemove={() => setTriggers(triggers.filter((other) => other.key !== item.key))}
               />
@@ -454,6 +478,17 @@ function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => 
               }}
             >
               {t("taskSettings.addEvent")}
+            </Button>
+          )}
+          {paired.length !== 0 && (
+            <Button
+              size="sm"
+              onClick={() => {
+                const first = paired[0];
+                if (first) setTriggers([...triggers, { key: ++next, kind: "device_event", device_id: first.id }]);
+              }}
+            >
+              {t("taskSettings.addDeviceEvents")}
             </Button>
           )}
         </div>
@@ -496,6 +531,7 @@ function TaskDialog({ task, onClose, onWebhook }: { task?: Task; onClose: () => 
 function TriggerEditor(props: {
   item: DraftTrigger;
   eventTypes: { server_id: string; server: string; event: string }[];
+  devices: { id: string; name: string }[];
   onChange: (item: DraftTrigger) => void;
   onRemove: () => void;
 }) {
@@ -507,6 +543,28 @@ function TriggerEditor(props: {
     </Button>
   );
   if (item.kind === "webhook") return <Row title={t("taskSettings.webhookTrigger")}>{remove}</Row>;
+  if (item.kind === "device_event") {
+    return (
+      <div className="flex flex-col gap-3 p-4">
+        <div className="flex items-end gap-2">
+          <div className="min-w-0 flex-1">
+            <FormField label={t("taskSettings.device")} hint={t("taskSettings.deviceHint")}>
+              {(ties) => (
+                <Select {...ties} value={item.device_id} onChange={(event) => props.onChange({ ...item, device_id: event.target.value })}>
+                  {props.devices.map((device) => (
+                    <option key={device.id} value={device.id}>
+                      {device.name}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </FormField>
+          </div>
+          {remove}
+        </div>
+      </div>
+    );
+  }
   if (item.kind === "schedule") {
     const lines = item.recurrence.split("\n");
     const words = item.start ? describeSchedule(t, i18n.language, item.start, lines) : null;

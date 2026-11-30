@@ -1,7 +1,7 @@
 // The user's connected devices (UX-046, UX-047, DEV-001, DEV-002, DEV-006, DEV-008, DEV-014, ADR-0147, ADR-0148):
 // each signed-in web app and each paired device service, with whether it is online, its latest status and its
-// connections of the last 30 days, a name the user may change, and a way to revoke it; and the pairing of a device
-// service with the code it shows.
+// connections of the last 30 days, a name the user may change, and a way to revoke it; the pairing of a device
+// service with the code it shows; and the events a paired device delivered (UX-049, DEV-016, ADR-0150).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Laptop, Server, Smartphone, TriangleAlert } from "lucide-react";
 import { type FormEvent, useId, useState } from "react";
@@ -23,6 +23,7 @@ interface ReportedStatus {
   version?: string;
   account?: string;
   sudo?: boolean;
+  events_dropped?: number;
 }
 
 export function DevicesSection() {
@@ -195,6 +196,7 @@ function DeviceRow({ device }: { device: Device }) {
   const [busy, setBusy] = useState(false);
   const [history, setHistory] = useState(false);
   const [revoking, setRevoking] = useState(false);
+  const [events, setEvents] = useState(false);
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium", timeStyle: "short" });
   const reported = (device.status ?? {}) as ReportedStatus;
   const phone = /Android|iOS/.test(reported.os ?? "");
@@ -233,6 +235,7 @@ function DeviceRow({ device }: { device: Device }) {
     ? [
         reported.os ? t("devices.deviceService", { version: reported.version ?? "", os: reported.os }) : undefined,
         reported.account ? t(reported.sudo ? "devices.runsAsSudo" : "devices.runsAs", { account: reported.account }) : undefined,
+        reported.events_dropped ? t("devices.eventsDropped", { count: reported.events_dropped }) : undefined,
       ].filter(Boolean)
     : [
         reported.browser && reported.os ? t("devices.browserOn", { browser: reported.browser, os: reported.os }) : (reported.browser ?? reported.os),
@@ -288,12 +291,18 @@ function DeviceRow({ device }: { device: Device }) {
                 <Button size="sm" variant="ghost" aria-expanded={history} onClick={() => setHistory(!history)}>
                   {t("devices.connections")}
                 </Button>
+                {service && (
+                  <Button size="sm" variant="ghost" onClick={() => setEvents(true)}>
+                    {t("devices.events")}
+                  </Button>
+                )}
                 <Button size="sm" variant="ghost" busy={busy} onClick={() => setRevoking(true)}>
                   {t("devices.revoke")}
                 </Button>
               </div>
             )}
             {history && <Connections device={device} />}
+            {events && <DeviceEvents device={device} onClose={() => setEvents(false)} />}
             {revoking && (
               <Dialog
                 size="sm"
@@ -340,5 +349,63 @@ function Connections({ device }: { device: Device }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The events a paired device delivered in the last 30 days, newest first, and what each did (DEV-016, UX-049). */
+function DeviceEvents({ device, onClose }: { device: Device; onClose: () => void }) {
+  const { t, i18n } = useTranslation();
+  const events = useQuery({
+    queryKey: [...DEVICES, device.id, "events"],
+    queryFn: async () => unwrap(await api.GET("/me/devices/{device_id}/events", { params: { path: { device_id: device.id } } })).items,
+  });
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium", timeStyle: "short" });
+  const items = events.data ?? [];
+  return (
+    <Dialog onClose={onClose} title={t("devices.eventsOf", { device: device.name })} description={t("devices.eventsHint")}>
+      {events.isPending && <Loading />}
+      {!events.isPending && items.length === 0 && <p className="text-small text-ink-2">{t("devices.noEvents")}</p>}
+      {items.length !== 0 && (
+        <ul aria-label={t("devices.eventsOf", { device: device.name })} className="flex flex-col gap-4">
+          {items.map((item) => (
+            <DeviceEventItem key={item.id} item={item} when={date.format(new Date(item.emitted_at))} />
+          ))}
+        </ul>
+      )}
+    </Dialog>
+  );
+}
+
+function DeviceEventItem({ item, when }: { item: Schemas["DeviceEvent"]; when: string }) {
+  const { t } = useTranslation();
+  const [shown, setShown] = useState(false);
+  const data = useId();
+  return (
+    <li className="flex flex-col gap-1 text-small">
+      {/* What a script of the device wrote: untrusted, shown and never followed (DEV-010). */}
+      <p className="break-words font-semibold text-body">{item.description}</p>
+      <p className="text-ink-2 tabular-nums">{t("devices.eventEmitted", { date: when, account: item.account })}</p>
+      {item.outcomes.length === 0 ? (
+        <p className="text-ink-2">{t("devices.eventNoTask")}</p>
+      ) : (
+        item.outcomes.map((outcome) => (
+          <p key={outcome.task_id} className={outcome.outcome === "fired" ? "text-ink" : "text-warn"}>
+            {t(`devices.eventOutcomes.${outcome.outcome}`, { task: outcome.task_name ?? t("devices.eventDeletedTask") })}
+          </p>
+        ))
+      )}
+      {item.data !== "" && (
+        <div className="flex flex-col items-start gap-1">
+          <Button size="sm" variant="ghost" aria-expanded={shown} aria-controls={data} onClick={() => setShown(!shown)}>
+            {t(shown ? "devices.hideData" : "devices.showData")}
+          </Button>
+          {shown && (
+            <pre id={data} tabIndex={0} className="max-h-64 w-full overflow-auto rounded-sm bg-hover p-3 font-mono text-small whitespace-pre-wrap break-words">
+              {item.data}
+            </pre>
+          )}
+        </div>
+      )}
+    </li>
   );
 }

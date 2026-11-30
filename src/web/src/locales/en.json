@@ -1173,7 +1173,8 @@
       "credential_missing": "connect your account to the service",
       "unauthorized": "the service refused your account",
       "unreachable": "the service can't be reached",
-      "terminated": "the service ended it"
+      "terminated": "the service ended it",
+      "device_revoked": "the device was revoked"
     },
     "grantNames": {
       "web_search": "Search the web",
@@ -1229,7 +1230,12 @@
     "everyHours_one": "Every hour",
     "everyHours_other": "Every {{count}} hours",
     "times_one": ", once",
-    "times_other": ", {{count}} times"
+    "times_other": ", {{count}} times",
+    "addDeviceEvents": "Add device events",
+    "device": "Device",
+    "deviceHint": "Every event its scripts emit fires the task.",
+    "deviceTrigger": "Events of {{device}}",
+    "unknownDevice": "a device"
   },
   "ui": {
     "close": "Close",
@@ -1354,7 +1360,23 @@
       "decline": "Decline",
       "takePhoto": "Take photo",
       "chooseFile": "Choose file"
-    }
+    },
+    "events": "Events",
+    "eventsOf": "Events of {{device}}",
+    "eventsHint": "What the scripts of this device reported with sibillo-device emit in the last 30 days, and the tasks it woke.",
+    "noEvents": "No events yet. A script on the device sends one with sibillo-device emit.",
+    "eventEmitted": "{{date}} · by {{account}}",
+    "eventNoTask": "No task listens to this device",
+    "eventOutcomes": {
+      "fired": "Fired {{task}}",
+      "paused": "Skipped by {{task}}, which is paused",
+      "over_limit": "Skipped by {{task}}, which reached its hourly limit"
+    },
+    "eventDeletedTask": "a deleted task",
+    "showData": "Show data",
+    "hideData": "Hide data",
+    "eventsDropped_one": "{{count}} event dropped",
+    "eventsDropped_other": "{{count}} events dropped"
   },
   "updates": {
     "title": "Updates",

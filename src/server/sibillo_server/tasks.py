@@ -74,7 +74,9 @@ TASK_COLUMNS = (
 )
 TRIGGER_COLUMNS = (
     "id, task_id, kind, schedule_start, recurrence, next_fire_at, token_hash, server_id, server_generation, event_name,"
-    " event_arguments, delivery, cursor, next_poll_at, secret_ciphertext, refresh_before, problem, created_at"
+    " event_arguments, delivery, cursor, next_poll_at, secret_ciphertext, refresh_before, problem, created_at,"
+    " device_id, (SELECT d.revoked_at IS NOT NULL FROM device_sessions d WHERE d.id = task_triggers.device_id)"
+    " AS device_revoked"
 )
 
 
@@ -184,7 +186,8 @@ async def find_task(connection: AsyncConnection, task_id: uuid.UUID, *, lock: bo
 
 
 def has_event_trigger(kinds: Sequence[str]) -> bool:
-    return any(kind in ("webhook", "mcp_event") for kind in kinds)
+    """Whether a trigger brings an event, which may carry private data and untrusted content (TSK-005, DEV-015)."""
+    return any(kind in ("webhook", "mcp_event", "device_event") for kind in kinds)
 
 
 async def grant_check(connection: AsyncConnection, state: TaskState) -> Check:
@@ -219,7 +222,9 @@ def _trigger(row: Any, webhook_paths: dict[uuid.UUID, str]) -> schemas.TaskTrigg
         event=row.event_name,
         arguments=row.event_arguments,
         delivery=row.delivery,
-        problem=row.problem,
+        device_id=row.device_id,
+        # A revoked device fires nothing, and its trigger says so (DEV-015).
+        problem="device_revoked" if row.device_revoked else row.problem,
         created_at=row.created_at,
     )
 
@@ -337,12 +342,16 @@ class NewTrigger:
     event: str | None = None
     arguments: dict[str, Any] | None = None
     delivery: str | None = None
+    device_id: uuid.UUID | None = None
 
 
 async def _check_trigger(
     connection: AsyncConnection,
     identity: Identity,
-    item: schemas.ScheduleTriggerInput | schemas.WebhookTriggerInput | schemas.EventTriggerInput,
+    item: schemas.ScheduleTriggerInput
+    | schemas.WebhookTriggerInput
+    | schemas.EventTriggerInput
+    | schemas.DeviceEventTriggerInput,
     location: str,
     public_origin: str | None,
     zone: str,
@@ -352,6 +361,17 @@ async def _check_trigger(
         return NewTrigger("schedule", schedule_start=start, recurrence=list(item.recurrence))
     if isinstance(item, schemas.WebhookTriggerInput):
         return NewTrigger("webhook")
+    if isinstance(item, schemas.DeviceEventTriggerInput):
+        # One of the user's own paired devices, not revoked: row-level security hides everyone else's (DEV-015).
+        paired = (
+            await connection.execute(
+                text("SELECT 1 FROM device_sessions WHERE id = :id AND kind = 'sibillo-device' AND revoked_at IS NULL"),
+                {"id": item.device_id},
+            )
+        ).one_or_none()
+        if paired is None:
+            raise errors.invalid(f"{location}/device_id", "not_a_paired_device")
+        return NewTrigger("device_event", device_id=item.device_id)
     server = next((s for s in await servers_of(connection, enabled_only=True) if s.id == item.server_id), None)
     permissions = await permissions_of(connection, identity.user_id)
     if server is None or permissions.denies_server(str(server.id)):
@@ -409,9 +429,9 @@ async def _insert_trigger(
         text(
             "INSERT INTO task_triggers (id, tenant_id, owner_id, task_id, kind, schedule_start, recurrence,"
             " next_fire_at, token_hash,"
-            " server_id, server_generation, event_name, event_arguments, delivery, next_poll_at, created_at)"
+            " server_id, server_generation, event_name, event_arguments, delivery, next_poll_at, device_id, created_at)"
             " VALUES (:id, :tenant, :owner, :task, :kind, :schedule_start, :recurrence, :next_fire_at, :token_hash,"
-            " :server, :generation, :event, CAST(:arguments AS jsonb), :delivery, :next_poll_at, now())"
+            " :server, :generation, :event, CAST(:arguments AS jsonb), :delivery, :next_poll_at, :device, now())"
         ),
         {
             "id": trigger_id,
@@ -430,6 +450,7 @@ async def _insert_trigger(
             "delivery": trigger.delivery,
             # The first poll starts the subscription from now (ADR-0106).
             "next_poll_at": now if trigger.delivery == "poll" else None,
+            "device": trigger.device_id,
         },
     )
     return trigger_id, path
@@ -757,7 +778,10 @@ async def fire_task(task_id: uuid.UUID, identity: Authenticated, engine: Engine)
 # --- Triggers ---
 
 type TriggerBody = Annotated[
-    schemas.ScheduleTriggerInput | schemas.WebhookTriggerInput | schemas.EventTriggerInput,
+    schemas.ScheduleTriggerInput
+    | schemas.WebhookTriggerInput
+    | schemas.EventTriggerInput
+    | schemas.DeviceEventTriggerInput,
     Body(discriminator="kind"),
 ]
 
@@ -862,11 +886,37 @@ async def record_firing(
     A paused task, unless its user fires it at once, or one that started 10 conversations in the last hour,
     only counts it (TSK-009, TSK-011).
     """
+    outcome = await firing_outcome(
+        connection,
+        identity,
+        task_id=task_id,
+        trigger_id=trigger_id,
+        kind=kind,
+        fire_key=fire_key,
+        event=event,
+        manual=manual,
+    )
+    return outcome == "fired"
+
+
+async def firing_outcome(
+    connection: AsyncConnection,
+    identity: Identity,
+    *,
+    task_id: uuid.UUID,
+    trigger_id: uuid.UUID | None,
+    kind: str,
+    fire_key: str,
+    event: dict[str, Any] | None,
+    manual: bool = False,
+) -> str:
+    """Record that the trigger fired, as `record_firing` does, and say what came of it: `fired`, `paused` or
+    `over_limit` (TSK-009), `known` when it fired already for the same key, or `gone` when the task is no more."""
     task = (
         await connection.execute(text("SELECT paused_at FROM tasks WHERE id = :id FOR UPDATE"), {"id": task_id})
     ).one_or_none()
     if task is None:
-        return False
+        return "gone"
     known = (
         await connection.execute(
             text("SELECT 1 FROM task_firings WHERE task_id = :task AND fire_key = :key"),
@@ -874,19 +924,20 @@ async def record_firing(
         )
     ).one_or_none()
     if known is not None:
-        return False
+        return "known"
     recent = (
         await connection.execute(
             text("SELECT count(*) FROM task_firings WHERE task_id = :task AND created_at > now() - interval '1 hour'"),
             {"task": task_id},
         )
     ).scalar_one()
-    if (task.paused_at is not None and not manual) or recent >= FIRINGS_PER_HOUR:
+    paused = task.paused_at is not None and not manual
+    if paused or recent >= FIRINGS_PER_HOUR:
         await connection.execute(
             text("UPDATE tasks SET skipped_count = skipped_count + 1, last_skipped_at = now() WHERE id = :id"),
             {"id": task_id},
         )
-        return False
+        return "paused" if paused else "over_limit"
     result = await connection.execute(
         text(
             "INSERT INTO task_firings (id, tenant_id, owner_id, task_id, trigger_id, trigger_kind, fire_key, event,"
@@ -904,10 +955,11 @@ async def record_firing(
             "event": None if event is None else json.dumps(bounded_event(event)),
         },
     )
-    if result.rowcount == 1:
-        # The user's clients learn at once that the task fired (API-008, ADR-0108).
-        await announce(connection, identity, change_event("task_fired", task_id=task_id))
-    return result.rowcount == 1
+    if result.rowcount != 1:
+        return "known"
+    # The user's clients learn at once that the task fired (API-008, ADR-0108).
+    await announce(connection, identity, change_event("task_fired", task_id=task_id))
+    return "fired"
 
 
 def owner(tenant_id: uuid.UUID, owner_id: uuid.UUID) -> Identity:

@@ -10,6 +10,8 @@ if [ "$1" = configure ]; then
         --comment "Sibillo device service" sibillo-device
     fi
   fi
+  # The group that may emit device events, and their spool (DEV-010).
+  /usr/bin/sibillo-device setup-events
   if [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true
     # An update restarts a service that runs; a new installation starts nothing.

@@ -16,6 +16,7 @@ from sibillo_server import (
     connections,
     conversations,
     costs,
+    device_events,
     devices,
     egress,
     folders,
@@ -97,6 +98,7 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
     app.include_router(tasks.router, prefix=API_PREFIX)
     app.include_router(changes.router, prefix=API_PREFIX)
     app.include_router(devices.router, prefix=API_PREFIX)
+    app.include_router(device_events.router, prefix=API_PREFIX)
     app.include_router(pairing.router, prefix=API_PREFIX)
     app.include_router(workspace.router, prefix=API_PREFIX)
     app.include_router(health.router, prefix=API_PREFIX)

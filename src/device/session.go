@@ -152,6 +152,9 @@ type session struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 	once   sync.Once
+	// Whether the instance declared the MCP Events extension, to receive device events (DEV-010).
+	events bool
+	polls  sync.Mutex
 }
 
 func connectOnce(parent context.Context, address string, credential string) error {
@@ -212,19 +215,44 @@ func (s *session) handle(message rpcMessage) {
 	case "initialize":
 		var params struct {
 			ProtocolVersion string `json:"protocolVersion"`
+			Capabilities    struct {
+				Extensions map[string]json.RawMessage `json:"extensions"`
+			} `json:"capabilities"`
 		}
 		_ = json.Unmarshal(message.Params, &params)
 		version := mcpVersion
 		if params.ProtocolVersion != "" {
 			version = params.ProtocolVersion
 		}
+		_, s.events = params.Capabilities.Extensions[eventsExtension]
 		s.send(rpcMessage{ID: message.ID, Result: map[string]any{
 			"protocolVersion": version,
-			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "sibillo-device", "version": Version},
+			"capabilities": map[string]any{
+				"tools":      map[string]any{},
+				"extensions": map[string]any{eventsExtension: map[string]any{}},
+			},
+			"serverInfo": map[string]any{"name": "sibillo-device", "version": Version},
 		}})
 	case "notifications/initialized":
 		go s.report()
+		if s.events {
+			go s.announce()
+		}
+	case "events/poll":
+		if !s.events {
+			s.send(rpcMessage{ID: message.ID, Error: &rpcError{Code: -32601, Message: "method not found"}})
+			return
+		}
+		go func() {
+			s.polls.Lock()
+			defer s.polls.Unlock()
+			answer, failed := pollAnswer(message.Params)
+			if failed != nil {
+				s.send(rpcMessage{ID: message.ID, Error: failed})
+				return
+			}
+			s.send(rpcMessage{ID: message.ID, Result: answer})
+		}()
 	case "tools/list":
 		listed := make([]map[string]any, 0, len(tools))
 		for _, offered := range tools {
@@ -278,6 +306,22 @@ func (s *session) report() {
 		case <-s.ctx.Done():
 			return
 		case <-time.After(statusEvery):
+		}
+	}
+}
+
+// announce tells the instance when the spool holds an event newer than any it was told of (DEV-010).
+func (s *session) announce() {
+	told := ""
+	for {
+		if newest := newestQueued(); newest != "" && newest > told {
+			s.send(rpcMessage{Method: "notifications/sibillo/events"})
+			told = newest
+		}
+		select {
+		case <-s.ctx.Done():
+			return
+		case <-time.After(spoolCheckEvery):
 		}
 	}
 }

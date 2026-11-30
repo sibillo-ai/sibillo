@@ -197,6 +197,27 @@ class DeviceConnectionList(Response):
     items: list[DeviceConnection]
 
 
+# Device events a paired device delivered (DEV-010, DEV-016, ADR-0150).
+class DeviceEventOutcome(Response):
+    task_id: uuid.UUID
+    task_name: str | None
+    outcome: Literal["fired", "paused", "over_limit"]
+
+
+class DeviceEvent(Response):
+    id: uuid.UUID
+    description: str
+    data: str
+    account: str
+    emitted_at: Timestamp
+    received_at: Timestamp
+    outcomes: list[DeviceEventOutcome]
+
+
+class DeviceEventList(Response):
+    items: list[DeviceEvent]
+
+
 # Passkeys, a second factor (AUTH-010, ADR-0094). WebAuthn's own JSON forms
 # pass through as objects, checked by the WebAuthn library.
 
@@ -1248,7 +1269,7 @@ class CompleteMcpSignInRequest(Request):
 type TaskName = Annotated[str, Field(min_length=1, max_length=100)]
 type TaskInstructions = Annotated[str, Field(min_length=1, max_length=20000, pattern=r"^[^\x00]*$")]
 type TimeZone = Annotated[str, Field(min_length=1, max_length=64)]
-type TriggerKind = Literal["schedule", "webhook", "mcp_event"]
+type TriggerKind = Literal["schedule", "webhook", "mcp_event", "device_event"]
 
 
 class ScheduleTriggerInput(Request):
@@ -1272,8 +1293,16 @@ class EventTriggerInput(Request):
     arguments: dict[str, Any]
 
 
+class DeviceEventTriggerInput(Request):
+    """The device events of one of the user's paired devices (DEV-015, ADR-0150)."""
+
+    kind: Literal["device_event"]
+    device_id: uuid.UUID
+
+
 type TaskTriggerInput = Annotated[
-    ScheduleTriggerInput | WebhookTriggerInput | EventTriggerInput, Field(discriminator="kind")
+    ScheduleTriggerInput | WebhookTriggerInput | EventTriggerInput | DeviceEventTriggerInput,
+    Field(discriminator="kind"),
 ]
 
 
@@ -1288,7 +1317,11 @@ class TaskTrigger(Response):
     event: str | None
     arguments: dict[str, Any] | None
     delivery: Literal["poll", "webhook"] | None
-    problem: Literal["not_accepted", "credential_missing", "unauthorized", "unreachable", "terminated"] | None
+    device_id: uuid.UUID | None
+    problem: (
+        Literal["not_accepted", "credential_missing", "unauthorized", "unreachable", "terminated", "device_revoked"]
+        | None
+    )
     created_at: Timestamp
 
 

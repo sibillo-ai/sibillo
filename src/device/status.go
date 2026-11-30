@@ -48,6 +48,10 @@ func (f facts) status() map[string]any {
 	if temperature, ok := temperatureC(); ok {
 		found["temperature_c"] = temperature
 	}
+	if queued, dropped, ok := spoolFacts(); ok {
+		found["events_queued"] = queued
+		found["events_dropped"] = dropped
+	}
 	return found
 }
 
@@ -159,10 +163,12 @@ func status() int {
 	configuration, _, err := loadConfiguration()
 	if err != nil {
 		fmt.Println("This device is not paired: run sudo sibillo-device pair <instance URL>.")
+		printEvents()
 		return 0
 	}
 	fmt.Printf("Instance: %s\nDevice: %s (%s)\nAccount: %s\n", configuration.Instance, configuration.Name,
 		configuration.DeviceID, configuredAccount())
+	printEvents()
 	raw, err := os.ReadFile(filepath.Join(stateDir(), "state.json"))
 	if err != nil {
 		fmt.Println("Connection: no state yet; is the service running? systemctl status sibillo-device")
@@ -190,4 +196,11 @@ func status() int {
 		}
 	}
 	return 0
+}
+
+// printEvents says how many device events wait in the spool, and how many were dropped (DEV-010).
+func printEvents() {
+	if queued, dropped, ok := spoolFacts(); ok {
+		fmt.Printf("Events: %d queued, %d dropped because the queue was full\n", queued, dropped)
+	}
 }

@@ -12,6 +12,7 @@ version="$("$native" version | sed -n 's/^sibillo-device \([^ ]*\) .*/\1/p')"
 test -n "$version"
 "$native" unit /usr/bin/sibillo-device > "$work/sibillo-device.service"
 "$native" sysusers > "$work/sibillo-device.conf"
+"$native" tmpfiles > "$work/sibillo-device.tmpfiles"
 epoch=0
 export SOURCE_DATE_EPOCH="$epoch"
 
@@ -28,6 +29,7 @@ for arch in amd64 arm64 armv7; do
   install -D -m 0755 "$binary" "$root/usr/bin/sibillo-device"
   install -D -m 0644 "$work/sibillo-device.service" "$root/usr/lib/systemd/system/sibillo-device.service"
   install -D -m 0644 "$work/sibillo-device.conf" "$root/usr/lib/sysusers.d/sibillo-device.conf"
+  install -D -m 0644 "$work/sibillo-device.tmpfiles" "$root/usr/lib/tmpfiles.d/sibillo-device.conf"
   mkdir -p "$root/DEBIAN"
   sed -e "s/@VERSION@/$version/" -e "s/@ARCH@/$deb/" "$here/debian/control" > "$root/DEBIAN/control"
   for script in postinst prerm postrm; do
@@ -43,6 +45,7 @@ for arch in amd64 arm64 armv7; do
     --define "device_binary $binary" \
     --define "device_unit $work/sibillo-device.service" \
     --define "device_users $work/sibillo-device.conf" \
+    --define "device_tmpfiles $work/sibillo-device.tmpfiles" \
     "$here/sibillo-device.spec"
   cp "$work/rpms/$rpm/sibillo-device-$version-1.$rpm.rpm" "$out/"
 

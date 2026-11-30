@@ -62,6 +62,7 @@ CONTRACT_TABLES = (
     "task_firings",
     "device_connections",
     "device_calls",
+    "device_events",
 )
 # Who may write a row of `egress_policies`: an admin what admins set, a user their own choice (MOD-003).
 EGRESS_WRITER = (
@@ -93,6 +94,7 @@ PRIVATE_TABLES = (
     "task_triggers",
     "task_firings",
     "device_calls",
+    "device_events",
 )
 # The tools a user can switch off, every tool by its name (CNV-013, ADR-0081, ADR-0087).
 TOOL_NAMES = (
@@ -244,6 +246,9 @@ TABLES = [
       -- DEV-014, ADR-0148).
       kind text NOT NULL DEFAULT 'sibillo-web' CHECK (kind IN ('sibillo-web', 'sibillo-device')),
       needs_update text CHECK (needs_update IN ('device', 'instance')),
+      -- The cursor of the last answer to `events/poll` recorded, which acknowledged the device events up to it
+      -- (DEV-010, ADR-0150).
+      event_cursor text,
       UNIQUE (tenant_id, user_id, id),
       FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
     )
@@ -549,14 +554,14 @@ TABLES = [
       FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE
     )
     """,
-    # What fires a task (TSK-003, TSK-007, TSK-008, ADR-0106).
+    # What fires a task (TSK-003, TSK-007, TSK-008, DEV-015, ADR-0106, ADR-0150).
     """
     CREATE TABLE task_triggers (
       id uuid PRIMARY KEY,
       tenant_id uuid NOT NULL,
       owner_id uuid NOT NULL,
       task_id uuid NOT NULL,
-      kind text NOT NULL CHECK (kind IN ('schedule', 'webhook', 'mcp_event')),
+      kind text NOT NULL CHECK (kind IN ('schedule', 'webhook', 'mcp_event', 'device_event')),
       -- A start in the task's time zone and lines of iCalendar recurrence (ADR-0109).
       schedule_start timestamp,
       recurrence text[] CHECK (cardinality(recurrence) <= 5),
@@ -568,6 +573,7 @@ TABLES = [
       event_arguments jsonb CHECK (event_arguments IS NULL OR (jsonb_typeof(event_arguments) = 'object'
         AND octet_length(event_arguments::text) <= 4096)),
       delivery text CHECK (delivery IN ('poll', 'webhook')),
+      device_id uuid,
       cursor text,
       next_poll_at timestamptz,
       secret_ciphertext bytea,
@@ -580,14 +586,18 @@ TABLES = [
       CHECK ((kind = 'schedule') = (schedule_start IS NOT NULL AND recurrence IS NOT NULL)),
       CHECK ((kind = 'webhook') = (token_hash IS NOT NULL)),
       CHECK ((kind = 'mcp_event') = (server_id IS NOT NULL AND event_name IS NOT NULL AND delivery IS NOT NULL)),
+      CHECK ((kind = 'device_event') = (device_id IS NOT NULL)),
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
       FOREIGN KEY (tenant_id, owner_id, task_id) REFERENCES tasks (tenant_id, owner_id, id) ON DELETE CASCADE,
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE
+      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, device_id)
+        REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE
     )
     """,
     "CREATE INDEX task_triggers_next_fire_at_idx ON task_triggers (next_fire_at)",
     "CREATE INDEX task_triggers_next_poll_at_idx ON task_triggers (next_poll_at)",
     "CREATE INDEX task_triggers_task_idx ON task_triggers (task_id)",
+    "CREATE INDEX task_triggers_device_idx ON task_triggers (device_id)",
     # A user's memory: the only copy of what the assistant remembers about them (MEM-001 to MEM-008, ADR-0095).
     """
     CREATE TABLE memory_items (
@@ -827,6 +837,27 @@ TABLES = [
     )
     """,
     "CREATE INDEX device_calls_session_idx ON device_calls (session_id, status)",
+    # The device events a paired device delivered, kept 30 days, at most 100 (DEV-010, DEV-016, ADR-0150).
+    """
+    CREATE TABLE device_events (
+      id uuid PRIMARY KEY,
+      tenant_id uuid NOT NULL,
+      owner_id uuid NOT NULL,
+      session_id uuid NOT NULL,
+      event_id text NOT NULL,
+      description text NOT NULL CHECK (char_length(description) <= 200),
+      data text NOT NULL CHECK (octet_length(data) <= 65536),
+      account text NOT NULL CHECK (char_length(account) <= 64),
+      emitted_at timestamptz NOT NULL,
+      received_at timestamptz NOT NULL,
+      outcomes jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(outcomes) = 'array'),
+      UNIQUE (session_id, event_id),
+      FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, session_id)
+        REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE
+    )
+    """,
+    "CREATE INDEX device_events_session_received_idx ON device_events (session_id, received_at)",
     "CREATE INDEX runs_conversation_idx ON runs (conversation_id)",
     # The runs of a conversation form one chain (ADR-0068): one child per run, one first run.
     "CREATE UNIQUE INDEX runs_one_child ON runs (parent_run_id) WHERE parent_run_id IS NOT NULL",
@@ -979,7 +1010,7 @@ TABLES = [
       owner_id uuid NOT NULL,
       task_id uuid NOT NULL,
       trigger_id uuid,
-      trigger_kind text NOT NULL CHECK (trigger_kind IN ('schedule', 'webhook', 'mcp_event', 'manual')),
+      trigger_kind text NOT NULL CHECK (trigger_kind IN ('schedule', 'webhook', 'mcp_event', 'device_event', 'manual')),
       fire_key text NOT NULL,
       event jsonb,
       status text NOT NULL CHECK (status IN ('waiting', 'running', 'done')),
@@ -2049,7 +2080,7 @@ PRIVILEGES = [
     "GRANT SELECT, INSERT, DELETE ON device_sessions TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON notification_subscriptions TO sibillo_app",
     """
-    GRANT UPDATE (revoked_at, device_name, device_status, status_at, device_tools, needs_update)
+    GRANT UPDATE (revoked_at, device_name, device_status, status_at, device_tools, needs_update, event_cursor)
     ON device_sessions TO sibillo_app
     """,
     # The connections of a user's devices, and the calls that wait for them (DEV-002, DEV-005, ADR-0147).
@@ -2057,6 +2088,7 @@ PRIVILEGES = [
     "GRANT UPDATE (seen_at, closed_at) ON device_connections TO sibillo_app",
     "GRANT SELECT, INSERT ON device_calls TO sibillo_app",
     "GRANT UPDATE (status, sent_connection_id, result, answered_at) ON device_calls TO sibillo_app",
+    "GRANT SELECT, INSERT, DELETE ON device_events TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON passkeys TO sibillo_app",
     "GRANT UPDATE (sign_count, last_used_at) ON passkeys TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON passkey_challenges TO sibillo_app",

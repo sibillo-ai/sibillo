@@ -33,6 +33,7 @@ const usage = `Usage:
   sibillo-device pair <instance URL>
   sibillo-device run
   sibillo-device status
+  sibillo-device emit <description> [--data <text> | --data -]
   sibillo-device configure --dedicated | --as-user <name> | --sudo | --root
   sibillo-device install
   sibillo-device uninstall [--purge]
@@ -61,6 +62,14 @@ func dispatch(arguments []string) int {
 		return run()
 	case "status":
 		return status()
+	case "emit":
+		return emit(rest)
+	case "setup-events":
+		// What the packages run as they are installed: the group sibillo-emit and the spool (DEV-010).
+		return setUpEventsCommand()
+	case "tmpfiles":
+		fmt.Print(tmpfilesFile)
+		return 0
 	case "configure":
 		return configure(rest)
 	case "install":

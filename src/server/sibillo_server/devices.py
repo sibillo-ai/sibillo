@@ -46,6 +46,7 @@ from sibillo_server.changes import Listener, announce, event
 from sibillo_server.conversations import find_conversation
 from sibillo_server.credentials import token_hash, uuid7
 from sibillo_server.database import Identity, transaction
+from sibillo_server.device_events import EVENT_TYPE, EXTENSION, MAX_EVENTS, checked_events, record, stored_cursor
 from sibillo_server.device_runs import (
     DEVICE_PREFIX,
     OFFERED_DAYS,
@@ -85,7 +86,7 @@ CLOSE_GOING_AWAY = 1001
 PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 STATUS_STRINGS = ("kind", "version", "os", "browser", "hostname", "account")
 STATUS_FLAGS = ("visible", "sudo")
-STATUS_NUMBERS = ("uptime_s", "disk_free_bytes", "temperature_c")
+STATUS_NUMBERS = ("uptime_s", "disk_free_bytes", "temperature_c", "events_queued", "events_dropped")
 # The device protocol versions this instance supports (DEV-014, ADR-0148).
 PROTOCOLS = (1, 1)
 PROTOCOLS_HEADER = "sibillo-device-protocols"
@@ -290,6 +291,10 @@ class DeviceConnection:
     closed: bool = False
     last_status: float = 0.0
     last_announced: float = 0.0
+    # Whether the device declared the MCP Events extension; whether to ask for its events, and whether asking runs.
+    events: bool = False
+    _events_wanted: bool = False
+    _events_running: bool = False
     _answers: dict[str, asyncio.Future[dict[str, Any]]] = field(default_factory=dict[str, asyncio.Future[Any]])
     _delivering: asyncio.Lock = field(default_factory=asyncio.Lock)
     _results: asyncio.Lock = field(default_factory=asyncio.Lock)
@@ -348,6 +353,10 @@ class DeviceConnection:
     def _received(self, message: dict[str, Any]) -> None:
         if message.get("method") == "notifications/sibillo/status":
             self.spawn(self.report(message.get("params")))
+            return
+        if message.get("method") == "notifications/sibillo/events":
+            if self.ready and self.events:
+                self.want_events()
             return
         request_id = message.get("id")
         if not isinstance(request_id, str):
@@ -414,7 +423,11 @@ class DeviceConnection:
             "initialize",
             {
                 "protocolVersion": MCP_VERSION,
-                "capabilities": {"experimental": {"sibillo/device-protocol": {"version": self.protocol}}},
+                "capabilities": {
+                    "experimental": {"sibillo/device-protocol": {"version": self.protocol}},
+                    # Paired devices deliver device events (DEV-010, ADR-0150).
+                    **({"extensions": {EXTENSION: {}}} if self.kind == SERVICE_KIND else {}),
+                },
                 "clientInfo": {"name": "sibillo", "version": instance_version()},
             },
         )
@@ -424,6 +437,11 @@ class DeviceConnection:
         # A device is of the kind its credential allows, and of no other (DEV-011, ADR-0148).
         if kind != self.kind:
             return False
+        capabilities: Any = cast(dict[str, Any], result).get("capabilities")
+        extensions: Any = (
+            cast(dict[str, Any], capabilities).get("extensions") if isinstance(capabilities, dict) else None
+        )
+        self.events = self.kind == SERVICE_KIND and isinstance(extensions, dict) and EXTENSION in extensions
         await self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         listing = await self.request("tools/list", "tools/list", {})
         listed: Any = cast(dict[str, Any], listing.get("result") or {}).get("tools")
@@ -442,6 +460,40 @@ class DeviceConnection:
             )
             await announce(connection, self.identity, event("device_changed", device_id=self.session_id))
         return True
+
+    # Device events (DEV-010, ADR-0150).
+
+    def want_events(self) -> None:
+        """Ask the device for its events, now or as soon as the asking under way ends."""
+        self._events_wanted = True
+        if not self._events_running:
+            self._events_running = True
+            self.spawn(self._poll_events())
+
+    async def _poll_events(self) -> None:
+        """Ask for the device's events after the stored cursor, one poll at a time, until it has none left."""
+        try:
+            while self._events_wanted and not self.closed:
+                self._events_wanted = False
+                cursor = await stored_cursor(self.engine, self.identity)
+                while not self.closed:
+                    answer_ = await self.request(
+                        f"events-{uuid7()}",
+                        "events/poll",
+                        {"name": EVENT_TYPE, "arguments": {}, "cursor": cursor, "maxEvents": MAX_EVENTS},
+                    )
+                    result: Any = answer_.get("result")
+                    if not isinstance(result, dict):
+                        break
+                    events, next_cursor, count = checked_events(cast(dict[str, Any], result))
+                    await record(self.engine, self.identity, self.name, events, next_cursor)
+                    if count < MAX_EVENTS or next_cursor is None or next_cursor == cursor:
+                        break
+                    cursor = next_cursor
+        except Exception:
+            logger.warning("the device events of a device could not be received", exc_info=True)
+        finally:
+            self._events_running = False
 
     async def report(self, params: Any) -> None:
         """Keep the latest status, and refresh the connection (DEV-006)."""
@@ -712,6 +764,9 @@ class DeviceHub:
             try:
                 device.ready = True
                 device.last_status = asyncio.get_running_loop().time()
+                if device.events:
+                    # What the device queued while it was offline arrives first (DEV-010).
+                    device.want_events()
                 await device.deliver()
                 await reading
             finally:

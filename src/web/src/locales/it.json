@@ -1191,7 +1191,8 @@
       "credential_missing": "collega il tuo account al servizio",
       "unauthorized": "il servizio ha rifiutato il tuo account",
       "unreachable": "il servizio non è raggiungibile",
-      "terminated": "il servizio l'ha interrotta"
+      "terminated": "il servizio l'ha interrotta",
+      "device_revoked": "il dispositivo è stato revocato"
     },
     "grantNames": {
       "web_search": "Cercare sul web",
@@ -1254,7 +1255,12 @@
     "everyHours_other": "Ogni {{count}} ore",
     "times_one": ", una volta",
     "times_many": ", {{count}} volte",
-    "times_other": ", {{count}} volte"
+    "times_other": ", {{count}} volte",
+    "addDeviceEvents": "Aggiungi eventi di un dispositivo",
+    "device": "Dispositivo",
+    "deviceHint": "Ogni evento emesso dai suoi script avvia il task.",
+    "deviceTrigger": "Eventi di {{device}}",
+    "unknownDevice": "un dispositivo"
   },
   "ui": {
     "close": "Chiudi",
@@ -1381,7 +1387,24 @@
       "decline": "Rifiuta",
       "takePhoto": "Scatta foto",
       "chooseFile": "Scegli file"
-    }
+    },
+    "events": "Eventi",
+    "eventsOf": "Eventi di {{device}}",
+    "eventsHint": "Ciò che gli script di questo dispositivo hanno segnalato con sibillo-device emit negli ultimi 30 giorni, e i task che hanno avviato.",
+    "noEvents": "Ancora nessun evento. Uno script sul dispositivo ne invia uno con sibillo-device emit.",
+    "eventEmitted": "{{date}} · da {{account}}",
+    "eventNoTask": "Nessun task ascolta questo dispositivo",
+    "eventOutcomes": {
+      "fired": "Ha avviato {{task}}",
+      "paused": "Saltato da {{task}}, che è in pausa",
+      "over_limit": "Saltato da {{task}}, che ha raggiunto il limite orario"
+    },
+    "eventDeletedTask": "un task eliminato",
+    "showData": "Mostra i dati",
+    "hideData": "Nascondi i dati",
+    "eventsDropped_one": "{{count}} evento scartato",
+    "eventsDropped_many": "{{count}} eventi scartati",
+    "eventsDropped_other": "{{count}} eventi scartati"
   },
   "updates": {
     "title": "Aggiornamenti",

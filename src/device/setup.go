@@ -20,6 +20,7 @@ const (
 	installedBinary  = "/usr/local/bin/sibillo-device"
 	installedUnit    = "/etc/systemd/system/sibillo-device.service"
 	installedUsers   = "/etc/sysusers.d/sibillo-device.conf"
+	installedTmpfile = "/etc/tmpfiles.d/sibillo-device.conf"
 	dropInDir        = "/etc/systemd/system/sibillo-device.service.d"
 	dropInFile       = dropInDir + "/account.conf"
 	sudoersFile      = "/etc/sudoers.d/sibillo-device"
@@ -27,7 +28,8 @@ const (
 	serviceHome      = "/var/lib/sibillo-device"
 	serviceShell     = "/usr/sbin/nologin"
 	serviceComment   = "Sibillo device service"
-	sysusersFile     = "u sibillo-device - \"Sibillo device service\" /var/lib/sibillo-device /usr/sbin/nologin\n"
+	sysusersFile     = "u sibillo-device - \"Sibillo device service\" /var/lib/sibillo-device /usr/sbin/nologin\n" +
+		"g sibillo-emit -\nm sibillo-device sibillo-emit\n"
 	credentialSource = "/etc/sibillo-device/credential"
 )
 
@@ -114,6 +116,12 @@ func install() int {
 	if err := createUser(installedUsers); err != nil {
 		return fail("%v", err)
 	}
+	if err := writeFileAtomically(installedTmpfile, []byte(tmpfilesFile), 0o644); err != nil {
+		return fail("the spool's file cannot be written: %v", err)
+	}
+	if err := setUpEvents(); err != nil {
+		return fail("%v", err)
+	}
 	if err := os.MkdirAll(configDir(), 0o755); err != nil {
 		return fail("%v", err)
 	}
@@ -131,14 +139,14 @@ func uninstall(purge bool) int {
 	if systemdRuns() {
 		_ = systemctl("disable", "--now", serviceName)
 	}
-	for _, path := range []string{installedUnit, installedUsers, dropInFile, sudoersFile, installedBinary} {
+	for _, path := range []string{installedUnit, installedUsers, installedTmpfile, dropInFile, sudoersFile, installedBinary} {
 		if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
 			return fail("%s cannot be removed: %v", path, err)
 		}
 	}
 	_ = os.Remove(dropInDir)
 	if purge {
-		for _, path := range []string{configDir(), stateDir()} {
+		for _, path := range []string{configDir(), stateDir(), spoolRoot()} {
 			if err := os.RemoveAll(path); err != nil {
 				return fail("%s cannot be removed: %v", path, err)
 			}
@@ -164,6 +172,9 @@ func configure(arguments []string) int {
 		if _, err := user.Lookup(account); err != nil {
 			return fail("there is no user %q on this machine", account)
 		}
+	}
+	if err := joinEmitGroup(account); err != nil {
+		return fail("%v", err)
 	}
 	privileged := sudo || account == "root"
 	if account == dedicatedUser && !sudo {
