@@ -11,7 +11,7 @@
 
 # gVisor, one release from its official repository, pinned and verified by
 # checksum (SBX-017). The package holds `runsc` and the programs it runs with.
-FROM debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885 AS gvisor
+FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS gvisor
 ARG TARGETARCH
 ARG GVISOR_RELEASE=20261116.0
 ARG GVISOR_SHA256_AMD64=495796a56d811a43ea218bd0af3d89ea471df1cbd684edcb21c4a00356caeb1e
