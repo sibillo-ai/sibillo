@@ -37,14 +37,19 @@ def check(root: Path, tag: str) -> list[str]:
         wanted = instance.group(1) + (f"a{instance.group(2)}" if instance.group(2) else "")
         found = _found(SERVER_VERSION, root / "src" / "server" / "pyproject.toml")
         if found != wanted:
-            return [f"{tag} does not match the server's version {found!r} in src/server/pyproject.toml: it needs {wanted!r}"]
+            return [
+                f"{tag} does not match the server's version {found!r} in src/server/pyproject.toml: it needs {wanted!r}"
+            ]
         return []
     device = DEVICE.match(tag)
     if device:
         wanted = device.group(1)
         found = _found(DEVICE_VERSION, root / "src" / "device" / "main.go")
         if found != wanted:
-            return [f"{tag} does not match the device service's Version {found!r} in src/device/main.go: it needs {wanted!r}"]
+            return [
+                f"{tag} does not match the device service's Version {found!r} in src/device/main.go:"
+                f" it needs {wanted!r}"
+            ]
         return []
     return [f"{tag} is not a release tag: vX.Y.Z, vX.Y.Z-alpha.N or device/vX.Y.Z (specs/contracts/releases.md)"]
 
