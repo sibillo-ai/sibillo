@@ -74,6 +74,8 @@ TENANT_TABLES = (
     # A tenant admin's limits on a user's model requests (MOD-004, ADR-0145).
     "budgets",
     "passkeys",
+    # The identity each user linked, which a tenant admin's new initial password removes (AUTH-015, ADR-0152).
+    "linked_identities",
     # A household's remote MCP servers and their tools (AGT-019, AGT-028, ADR-0099).
     "mcp_servers",
     "mcp_server_tools",
@@ -81,8 +83,9 @@ TENANT_TABLES = (
     "mcp_server_events",
 )
 # Tables without policies for sibillo_app, reached only through functions; the pairings of device services have
-# no user until confirmed (DEV-001, ADR-0148).
-FUNCTION_TABLES = ("login_attempts", "device_pairings", "pairing_attempts")
+# no user until confirmed (DEV-001, ADR-0148), nor sign-ins through the identity provider until completed
+# (AUTH-003, ADR-0152).
+FUNCTION_TABLES = ("login_attempts", "device_pairings", "pairing_attempts", "identity_sign_ins")
 CONTRACT_TABLES = ("tenants", *FUNCTION_TABLES, *TENANT_TABLES, *PRIVATE_TABLES)
 # Column holding the owning user of each private table.
 OWNER_COLUMN = {
@@ -109,6 +112,10 @@ SECURITY_DEFINER_FUNCTIONS = (
     # Runs a crash left active (ADR-0130).
     "abandoned_runs",
     "auth_take_sign_in",
+    # Sign-ins through the identity provider, before any request context (AUTH-003, ADR-0152).
+    "auth_start_identity_sign_in",
+    "auth_take_identity_sign_in",
+    "auth_find_identity",
     "bootstrap_instance",
     "remove_passkeys",
     # Disabling an account and giving it a new initial password end its sessions (AUTH-009, AUTH-013, ADR-0144).

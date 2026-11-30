@@ -10,6 +10,7 @@ import pytest
 
 from tests.support.accounts import body, create_account, login
 from tests.support.database import Database, start_database
+from tests.support.identity import IdentityProvider, start_identity_provider
 from tests.support.mcp import McpService, start_mcp_service
 from tests.support.model import ModelServer, start_model_server
 from tests.support.push import PushService, start_push_service
@@ -49,6 +50,12 @@ def search_service(request: pytest.FixtureRequest) -> SearchServer:
         request.config.add_cleanup(http.shutdown)
         request.config.stash[_SEARCH_SERVICE] = service
     return service
+
+
+@pytest.fixture(scope="session")
+def identity_provider(request: pytest.FixtureRequest) -> IdentityProvider:
+    """The identity provider the tests serve, whose issuer `household` the API is given (ADR-0152)."""
+    return start_identity_provider(request.config)
 
 
 @pytest.fixture(scope="session")

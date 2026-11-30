@@ -26,6 +26,7 @@ import pytest
 
 from tests.support.contract import response_hook
 from tests.support.database import ROOT, Database, uuid7
+from tests.support.identity import start_identity_provider
 
 READY_TIMEOUT_SECONDS = 30
 STOP_TIMEOUT_SECONDS = 10
@@ -122,10 +123,14 @@ class Server:
         """Another API process on the same database, driver and secret key, with `overrides`.
 
         It listens on `port`, or on a free port; the variables named in
-        `without` are left out of its environment. Returns the process,
-        already serving, and its origin; the caller closes it.
+        `without` are left out of its environment. Without
+        `SIBILLO_PUBLIC_ORIGIN` it has no identity provider either, which
+        needs the origin (ADR-0152), unless `overrides` give one. Returns the
+        process, already serving, and its origin; the caller closes it.
         """
         port = port or free_port()
+        if "SIBILLO_PUBLIC_ORIGIN" in without:
+            without = (*without, *(name for name in self.api_environment if name.startswith("SIBILLO_OIDC_")))
         environment = {name: value for name, value in self.api_environment.items() if name not in without}
         api = Process("api-twin", {**environment, "SIBILLO_HTTP_PORT": str(port), **overrides}, command="api")
         origin = f"http://127.0.0.1:{port}"
@@ -242,6 +247,8 @@ def start_server(
                 "SIBILLO_TRUSTED_PROXIES": "127.0.0.1",
                 "SIBILLO_PUBLIC_ORIGIN": f"http://localhost:{port}",
             }
+            # The identity provider the tests serve, started before the API (ADR-0152).
+            | start_identity_provider(config).environment()
         )
         if inprocess:
             from tests.support.inprocess import InProcessApi

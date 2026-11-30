@@ -83,6 +83,14 @@ GRANTS: dict[str, dict[str, Columns]] = {
         "UPDATE": Columns(only=("sign_count", "last_used_at")),
     },
     "passkey_challenges": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY},
+    # The identity each user linked, and the sign-ins through the identity provider (AUTH-003, AUTH-015, ADR-0152).
+    "linked_identities": {
+        "SELECT": EVERY,
+        "INSERT": EVERY,
+        "DELETE": EVERY,
+        "UPDATE": Columns(only=("last_used_at",)),
+    },
+    "identity_sign_ins": {},
     "folders": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "user_settings": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
     "memory_items": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
@@ -140,6 +148,10 @@ EXECUTABLE_FUNCTIONS = {
     # Read-only, before a password is checked (ADR-0118).
     "auth_check_login_attempt(text, inet)",
     "auth_take_sign_in(bytea)",
+    # Sign-ins through the identity provider (AUTH-003, ADR-0152).
+    "auth_start_identity_sign_in(text, bytea, bytea, text, text, inet)",
+    "auth_take_identity_sign_in(bytea)",
+    "auth_find_identity(text, text)",
     "abandoned_runs(integer)",
     "retention_expired_runs(integer)",
     "expired_temporary_conversations(integer)",
@@ -171,6 +183,9 @@ OWNER_POLICIES = {
     "pairing_attempts": {"SELECT", "INSERT", "DELETE"},
     "passkey_challenges": {"SELECT", "DELETE"},
     "passkeys": {"SELECT", "DELETE"},
+    # Sign-ins through the identity provider, and the account a linked identity signs in to (ADR-0152).
+    "identity_sign_ins": {"SELECT", "INSERT", "DELETE"},
+    "linked_identities": {"SELECT"},
     "runs": {"SELECT"},
     "connections": {"SELECT"},
     "conversations": {"SELECT"},

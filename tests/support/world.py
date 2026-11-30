@@ -129,6 +129,12 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         " VALUES (%s, %s, %s, %s, %s, 0, 'Test passkey', now())",
         (passkey_id, tenant_id, user_id, user_id.bytes, b"test key"),
     )
+    # The identity of the identity provider the user linked (AUTH-015, ADR-0152).
+    conn.execute(
+        "INSERT INTO linked_identities (id, tenant_id, user_id, issuer, subject, label, created_at)"
+        " VALUES (%s, %s, %s, 'https://idp.example', %s, 'Test identity', now())",
+        (uuid7(), tenant_id, user_id, f"subject-{user_id}"),
+    )
     conn.execute(
         "INSERT INTO passkey_challenges (id, tenant_id, user_id, purpose, token_hash, challenge, created_at,"
         " expires_at) VALUES (%s, %s, %s, 'sign_in', %s, %s, now(), now() + interval '5 minutes')",
