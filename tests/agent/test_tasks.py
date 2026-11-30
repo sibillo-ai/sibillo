@@ -349,8 +349,13 @@ def test_one_firing_of_a_task_runs_at_a_time(database: Database, server: Server,
     # Never two at once: both may still wait, one runs while the other waits, or the first is done.
     assert statuses in (["waiting", "waiting"], ["running", "waiting"], ["done", "running"], ["done", "waiting"])
     first, second = wait_for_conversations(server, member.token, task["id"], 2, timeout=40)[::-1]
+    # A firing is marked done just after its run ends: wait for both.
+    deadline = time.monotonic() + 10
     done = firings(database, task["id"])
-    assert [firing["status"] for firing in done] == ["done", "done"]
+    while [firing["status"] for firing in done] != ["done", "done"]:
+        assert time.monotonic() < deadline, f"the firings did not end: {done}"
+        time.sleep(0.1)
+        done = firings(database, task["id"])
     # The second started only once the first had ended.
     assert done[1]["started_at"] >= done[0]["finished_at"]
     assert first["conversation_id"] != second["conversation_id"]
