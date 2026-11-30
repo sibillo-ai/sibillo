@@ -1171,6 +1171,8 @@ keys, not by privileges of `sibillo_app`.
 | `pairing_attempts` | none |
 | `passkeys` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `sign_count` and `last_used_at` |
 | `passkey_challenges` | `SELECT`, `INSERT`, `DELETE` |
+| `linked_identities` | `SELECT`, `INSERT`, `DELETE`; `UPDATE` of `last_used_at` |
+| `identity_sign_ins` | none |
 | `folders` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `user_settings` | `SELECT`, `INSERT`, `UPDATE` |
 | `memory_items` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
