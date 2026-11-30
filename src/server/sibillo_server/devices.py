@@ -471,7 +471,7 @@ class DeviceConnection:
             self.spawn(self._poll_events())
 
     async def _poll_events(self) -> None:
-        """Ask for the device's events after the stored cursor, one poll at a time, until it has none left."""
+        """Ask for the device's events after the stored cursor, one poll at a time, until an answer holds none."""
         try:
             while self._events_wanted and not self.closed:
                 self._events_wanted = False
@@ -487,7 +487,8 @@ class DeviceConnection:
                         break
                     events, next_cursor, count = checked_events(cast(dict[str, Any], result))
                     await record(self.engine, self.identity, self.name, events, next_cursor)
-                    if count < MAX_EVENTS or next_cursor is None or next_cursor == cursor:
+                    # Again while there were events: the new cursor tells the device it may remove them.
+                    if count == 0 or next_cursor is None or next_cursor == cursor:
                         break
                     cursor = next_cursor
         except Exception:
