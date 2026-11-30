@@ -157,11 +157,13 @@ by a fixed grant of a task, and none surprising.
 **Goal:** the features that make it an assistant rather than a chat, and the
 release engineering to let others run it.
 
-Includes: multi-step research producing reports, connectors over open
-protocols (calendar, mail, files, home automation through mediated tools),
-OpenID Connect (AUTH-003), compatibility of the public API (API-005), and
-upgrade guarantees (OPS-005). A debug mode, release gating by evals and a
-rule on bundled models were dropped (ADR-0151).
+Includes: connectors over open protocols (calendar, mail, files, home
+automation through mediated tools), OpenID Connect (AUTH-003),
+compatibility of the public API (API-005), and upgrade guarantees
+(OPS-005). A debug mode, release gating by evals and a rule on bundled
+models were dropped (ADR-0151). Multi-step research producing reports was
+dropped too: web search, page reading, the browser in the sandbox,
+delegation and files shown in the conversation already make it.
 
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.
