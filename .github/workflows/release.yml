@@ -213,7 +213,7 @@ jobs:
             cat "$assets/images.txt"
             echo '```'
             echo
-            echo "Each is signed by this workflow with Sigstore:"
+            echo "Each is signed by this workflow with Sigstore; verify it with cosign 3 or later (cosign 2 finds no signature):"
             echo
             echo '```'
             echo "cosign verify ghcr.io/sibillo-ai/server:$VERSION \\"
