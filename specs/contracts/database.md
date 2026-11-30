@@ -494,7 +494,7 @@ sign-in has no user until it is completed.
 | `browser_hash` | bytea | not null; SHA-256 of the `__Host-sibillo_identity` cookie |
 | `code_verifier` | text | not null; the PKCE code verifier |
 | `nonce` | text | not null |
-| `source` | inet | not null; the address that started it |
+| `source` | inet | the address that started it |
 | `created_at` | timestamptz | not null |
 | `expires_at` | timestamptz | not null; 10 minutes after `created_at` |
 
