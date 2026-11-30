@@ -100,6 +100,58 @@
     "anotherQuote": "Önnur tilvitnun",
     "placeholder": "Við hverju get ég hjálpað?"
   },
+  "quotes": [
+    {
+      "text": "Fólk er heimskt. Hægt er að telja því trú um hvaða lygi sem er, því annaðhvort vill það trúa því að hún sé sönn eða það óttast að hún sé sönn.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, fyrsta regla galdramannsins"
+    },
+    {
+      "text": "Mesti skaðinn getur hlotist af bestu fyrirætlunum.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, önnur regla galdramannsins"
+    },
+    {
+      "text": "Ástríðan ræður skynseminni, til batnaðar eða hins verra.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, þriðja regla galdramannsins"
+    },
+    {
+      "text": "Í einlægri fyrirgefningu býr galdur: í fyrirgefningunni sem þú veitir, en enn frekar í þeirri sem þú hlýtur.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, fjórða regla galdramannsins"
+    },
+    {
+      "text": "Gefðu gaum að því sem fólk gerir, ekki bara því sem það segir, því gjörðirnar svíkja lygina.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, fimmta regla galdramannsins"
+    },
+    {
+      "text": "Eini valdhafinn sem þú mátt leyfa að ráði yfir þér er skynsemin.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, sjötta regla galdramannsins"
+    },
+    {
+      "text": "Lífið er framtíðin, ekki fortíðin.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, sjöunda regla galdramannsins"
+    },
+    {
+      "text": "Verðskuldaðu sigur.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, áttunda regla galdramannsins"
+    },
+    {
+      "text": "Mótsögn getur ekki verið til í veruleikanum. Hvorki að hluta né í heild.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, níunda regla galdramannsins"
+    },
+    {
+      "text": "Að víkja viljandi frá sannleikanum er svik við sjálfan sig.",
+      "author": "Terry Goodkind",
+      "work": "Sannleikssverðið, tíunda regla galdramannsins"
+    }
+  ],
   "composer": {
     "label": "Skilaboð",
     "placeholder": "Svara…",
@@ -148,7 +200,10 @@
     "newText": "Nýr texti",
     "reasoning": "Röksemdafærsla",
     "startedByTask": "Byrjað af verkefninu {{name}}",
-    "startedByDeletedTask": "Byrjað af verkefninu {{name}}, sem síðan var eytt"
+    "startedByDeletedTask": "Byrjað af verkefninu {{name}}, sem síðan var eytt",
+    "toolName": "Verkfæri",
+    "toolDuration": "Lengd",
+    "toolDecision": "Samþykki"
   },
   "activity": {
     "thinking": "Hugsar…",
@@ -180,7 +235,13 @@
       "deletedChat": "Í spjalli sem hefur verið eytt",
       "untitled": "Spjall án titils"
     },
-    "usedOf": "Notaði {{name}} frá {{server}}"
+    "usedOf": "Notaði {{name}} frá {{server}}",
+    "browserOpened": "Vafri opnaður",
+    "browserPage": "Síða opnuð",
+    "browserRead": "Síða lesin",
+    "browserClicked": "Smellt",
+    "browserTyped": "Slegið inn",
+    "browserUsed": "Vafri notaður"
   },
   "rewind": {
     "title": "Á að senda breyttu skilaboðin?",
@@ -239,7 +300,8 @@
     "members": "Meðlimir",
     "memory": "Minni",
     "skills": "Færni",
-    "tasks": "Verkefni"
+    "tasks": "Verkefni",
+    "instance": "Tilvik"
   },
   "connection": {
     "title": "Bæta við tengingu",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Líkan þessa spjalls keyrir fjarlægt og aðeins staðbundin líkön eru leyfð, svo ekkert var sent. Veldu staðbundið líkan í skilaboðareitnum.",
     "model_tool_misuse": "Líkanið notaði eitt af verkfærum sínum á rangan hátt aftur og aftur, svo það gat ekki haldið áfram. Reyndu aftur eða veldu annað líkan í skilaboðareitnum.",
     "model_context_exceeded": "Líkanið kláraði plássið áður en það gat svarað: samtalið passar ekki lengur í samhengisglugga þess. Byrjaðu nýtt samtal, veldu annað líkan eða biddu heimilisstjóra að gefa netþjóni líkansins stærri samhengisglugga (fyrir Ollama, num_ctx).",
-    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði."
+    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði.",
+    "budget_exhausted": "Fjárhagsáætlunin sem heimilisstjórinn setti fyrir þig er uppurin, svo ekkert var sent. Biddu um hækkun eða bíddu eftir næsta tímabili."
   },
   "update": {
     "ready": "Ný útgáfa af Sibillo er tilbúin",
@@ -335,7 +398,26 @@
     "day": "Síðustu 24 klukkustundir",
     "month": "Síðustu 30 dagar",
     "context": "Samhengi notað",
-    "contextValue": "Samhengi {{used}} af {{size}} táknum · {{percent}}%"
+    "contextValue": "Samhengi {{used}} af {{size}} táknum · {{percent}}%",
+    "page": "Notkun",
+    "hint": "Hvað beiðnir þínar hafa notað af líkönunum, og hvað er eftir af fjárhagsáætluninni sem heimilisstjóri setti fyrir þig.",
+    "title": "Notkun",
+    "noBudget": "Engin fjárhagsáætlun: ekkert er takmarkað.",
+    "usedOf": "{{used}} af {{limit}}",
+    "since": "Frá {{date}}",
+    "nothing": "Ekkert notað",
+    "local": "{{tokens}} á staðbundnum líkönum",
+    "remote": "{{tokens}} á fjarlægum líkönum",
+    "tokens_one": "{{formatted}} tákn",
+    "tokens_other": "{{formatted}} tákn",
+    "requests_one": "{{formatted}} beiðni",
+    "requests_other": "{{formatted}} beiðnir",
+    "unpriced_one": "{{formatted}} beiðni til fjarlægs líkans án þekkts verðs, sem engin kostnaðarmörk telja",
+    "unpriced_other": "{{formatted}} beiðnir til fjarlægra líkana án þekkts verðs, sem engin kostnaðarmörk telja",
+    "lastDays": "Síðustu 30 daga",
+    "byMonth": "Eftir mánuði",
+    "byModel": "Eftir líkani",
+    "zone": "Dagar og mánuðir í tímabeltinu {{zone}}."
   },
   "files": {
     "fullView": "Full sýn",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} af {{total}} á",
     "toolGroups": {
       "web": "Vefur",
+      "browser": "Vafri",
       "commands": "Skipanir",
       "files": "Skrár",
       "showing": "Sýna skrár",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Leita á vefnum",
       "read_page": "Lesa vefsíður",
+      "browser_goto": "Opna síður í vafranum",
+      "browser_markdown": "Lesa opnu síðuna",
+      "browser_tree": "Sýna uppbyggingu opnu síðunnar",
+      "browser_links": "Lista tengla síðunnar",
+      "browser_interactive_elements": "Lista það sem hægt er að smella á eða fylla út",
+      "browser_find_element": "Finna þætti á síðunni",
+      "browser_click": "Smella",
+      "browser_fill": "Skrifa í reiti",
+      "browser_press": "Ýta á takka",
+      "browser_select_option": "Velja úr valmyndum",
+      "browser_set_checked": "Merkja gátreiti",
+      "browser_hover": "Benda á þætti",
+      "browser_scroll": "Fletta",
+      "browser_wait_for_selector": "Bíða eftir þætti",
+      "browser_wait_for_state": "Bíða eftir að síðan hleðst",
+      "browser_evaluate": "Keyra skriptur á síðunni",
+      "browser_extract": "Draga gögn úr síðunni",
+      "browser_run": "Keyra vafraskript á nokkrum síðum",
+      "browser_download": "Sækja skrár með vafranum",
+      "browser_get_url": "Sjá vistfang opnu síðunnar",
+      "browser_popups": "Skipta yfir í glugga sem síðan opnaði",
+      "browser_page_tools": "Sjá verkfæri síðunnar fyrir aðstoðarmenn",
+      "browser_call_page_tool": "Nota verkfæri síðunnar fyrir aðstoðarmenn",
       "run_command": "Keyra skipun",
       "start_command": "Ræsa skipun í bakgrunni",
       "check_command": "Athuga skipun í bakgrunni",
@@ -460,7 +566,17 @@
       "search_conversations": "Leita í spjöllunum þínum",
       "read_conversation": "Lesa eitt spjallanna þinna",
       "delegate": "Fela verk",
-      "request_internet_access": "Biðja um aðgang að internetinu"
+      "request_internet_access": "Biðja um aðgang að internetinu",
+      "current_location": "Staðsetning tækis",
+      "take_photo": "Mynd úr tæki",
+      "pick_file": "Skrá úr tæki",
+      "device_run_command": "Skipanir á tæki",
+      "device_read_file": "Lesa skrár á tæki",
+      "device_write_file": "Skrifa skrár á tæki",
+      "device_edit_file": "Breyta skrám á tæki",
+      "device_list_directory": "Lista möppur á tæki",
+      "device_find_files": "Finna skrár á tæki",
+      "device_search_text": "Leita að texta á tæki"
     },
     "cannotReason": "Þetta líkan getur ekki hugsað.",
     "additional": "Viðbótarleiðbeiningar",
@@ -707,7 +823,53 @@
     "remove": "Fjarlægja passkeys",
     "removeLabel": "Fjarlægja passkeys {{username}}",
     "removeTitle": "Fjarlægja passkeys {{name}}?",
-    "removeBody": "{{username}} skráir sig þá inn með aðeins lykilorðinu sínu, þar til viðkomandi bætir við passkey aftur. Opnar lotur viðkomandi haldast innskráðar."
+    "removeBody": "{{username}} skráir sig þá inn með aðeins lykilorðinu sínu, þar til viðkomandi bætir við passkey aftur. Opnar lotur viðkomandi haldast innskráðar.",
+    "list": "Fólk",
+    "add": "Bæta við meðlim",
+    "addHint": "Þau skrá sig inn með þessu notandanafni og lykilorði og velja sér strax eigið lykilorð.",
+    "addButton": "Bæta við",
+    "added": "{{name}} bætt við",
+    "taken": "Þetta notandanafn er þegar í notkun.",
+    "invalid": "Athugaðu reitina: notandanafn má aðeins innihalda lágstafi, tölustafi, punkta, bandstrik og undirstrik, og lykilorð þarf að vera að minnsta kosti 12 stafir.",
+    "username": "Notandanafn",
+    "usernameHint": "Lágstafir, tölustafir, punktar, bandstrik og undirstrik.",
+    "name": "Nafn",
+    "initialPassword": "Upphafslykilorð",
+    "initialPasswordHint": "Að minnsta kosti 12 stafir. Gefðu það persónulega: því er skipt út við næstu innskráningu.",
+    "role": "Hlutverk",
+    "roles": {
+      "member": "Meðlimur",
+      "tenant_admin": "Heimilisstjóri"
+    },
+    "manage": "Stjórna {{username}}",
+    "open": "Stjórna",
+    "back": "Allir meðlimir",
+    "you": "Þú",
+    "disabled": "Óvirkt",
+    "account": "Aðgangur",
+    "state": "Innskráning",
+    "stateEnabled": "Getur skráð sig inn.",
+    "stateDisabled": "Óvirkt: getur ekki skráð sig inn, en gögnin eru geymd.",
+    "disable": "Gera aðgang óvirkan",
+    "enable": "Virkja aðgang",
+    "lastAdmin": "Heimilið þarf að hafa virkan stjórnanda.",
+    "password": "Lykilorð",
+    "passwordHint": "Ef lykilorðið gleymist: nýtt er valið við næstu innskráningu og öll tæki eru skráð út.",
+    "reset": "Gefa nýtt upphafslykilorð",
+    "resetTitle": "Gefa {{name}} nýtt upphafslykilorð",
+    "resetHint": "Öll tæki {{name}} eru skráð út. Aðgangslyklarnir haldast: þeir þarf enn til innskráningar.",
+    "newPassword": "Nýtt upphafslykilorð",
+    "setPassword": "Stilla lykilorð",
+    "passwordSet": "Nýtt upphafslykilorð stillt",
+    "passkeysRow": "Aðgangslyklar",
+    "deleteGroup": "Eyðing aðgangs",
+    "delete": "Eyða aðgangi",
+    "deleteHint": "Eyðir öllu sem tilheyrir viðkomandi, fyrir fullt og allt.",
+    "deleteNeedsDisable": "Gerðu aðganginn óvirkan til að geta eytt honum.",
+    "deleteTitle": "Eyða {{name}}?",
+    "deleteBody": "Öllu sem tilheyrir {{name}} er eytt fyrir fullt og allt: samtölum og skrám, minni, færni, verkefnum, stillingum og notkun. Ekki er hægt að afturkalla þetta.",
+    "deleteBusy": "Eitt af svörunum er enn í vinnslu. Reyndu aftur þegar það er lokið.",
+    "deleted": "{{name}} eytt"
   },
   "memory": {
     "title": "Minni",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Aðgangur að internetinu",
     "switchHint": "Leyfir aðstoðarmanninum að leita á vefnum, lesa vefsíður og nota internetið."
+  },
+  "steps": {
+    "count_one": "{{count}} skref",
+    "count_other": "{{count}} skref",
+    "earlier_one": "{{count}} fyrra skref",
+    "earlier_other": "{{count}} fyrri skref"
+  },
+  "budget": {
+    "title": "Fjárhagsáætlun",
+    "hint": "Takmörk á beiðnir {{name}}: fjarlæg líkön kosta peninga, en staðbundin nota vélbúnað heimilisins, talið í táknum. Tímabil byrjar á miðnætti að tíma þessa tækis, {{zone}}.",
+    "cost": "Kostnaðarmörk ({{currency}})",
+    "costHint": "Á fjarlægum líkönum. Autt þýðir engin mörk.",
+    "costPeriod": "Tímabil kostnaðarmarka",
+    "tokens": "Táknmörk",
+    "tokensHint": "Á staðbundnum líkönum: táknin sem þau lesa og skrifa. Autt þýðir engin mörk.",
+    "tokensPeriod": "Tímabil táknmarka",
+    "none": "Engin mörk",
+    "periods": {
+      "day": "Á dag",
+      "week": "Á viku, frá mánudegi",
+      "month": "Á mánuði"
+    },
+    "save": "Vista fjárhagsáætlun",
+    "saved": "Fjárhagsáætlun vistuð",
+    "invalid": "Sláðu inn upphæð sem er hærri en núll, með mest 4 aukastöfum, og heila tölu fyrir tákn.",
+    "failed": "Ekki tókst að vista fjárhagsáætlunina.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% af kostnaðarmörkum dagsins",
+        "week": "{{percent}}% af kostnaðarmörkum vikunnar",
+        "month": "{{percent}}% af kostnaðarmörkum mánaðarins"
+      },
+      "tokens": {
+        "day": "{{percent}}% af táknmörkum dagsins",
+        "week": "{{percent}}% af táknmörkum vikunnar",
+        "month": "{{percent}}% af táknmörkum mánaðarins"
+      }
+    },
+    "until": "Byrjar aftur {{until}}.",
+    "warning": "Þú hefur notað {{share}}. Byrjar aftur {{until}}.",
+    "exhausted": "Fjárhagsáætlunin sem heimilisstjóri setti er uppurin: {{share}}. Ekkert meira er sent fyrr en {{until}}."
+  },
+  "devices": {
+    "title": "Tæki",
+    "hint": "Hver vafri þar sem búið er að skrá inn í Sibillo er eitt af tækjunum þínum. Meðan hann er opinn getur aðstoðarmaðurinn beðið hann, með þínu samþykki í hvert sinn, um staðsetningu, mynd eða skrá.",
+    "none": "Engin tæki enn",
+    "thisDevice": "Þetta tæki",
+    "online": "Tengt núna",
+    "onlineBadge": "Tengt",
+    "offlineBadge": "Ótengt",
+    "lastSeen": "Sást síðast {{date}}",
+    "neverConnected": "Ekki tengt enn",
+    "browserOn": "{{browser}} á {{os}}",
+    "battery": "Rafhlaða {{level}}%",
+    "batteryCharging": "Rafhlaða {{level}}%, í hleðslu",
+    "rename": "Endurnefna",
+    "name": "Heiti tækis",
+    "save": "Vista",
+    "renameFailed": "Ekki tókst að endurnefna tækið",
+    "connections": "Tengingar",
+    "connectionsOf": "Tengingar {{device}}",
+    "noConnections": "Engar tengingar síðustu 30 daga",
+    "connectedFromTo": "Tengt frá {{from}} til {{to}}",
+    "connectedSince": "Tengt frá {{from}}",
+    "pair": "Para tæki",
+    "pairHint": "Paraðu eina af þínum eigin Linux-vélum: settu upp Sibillo-tækjaþjónustuna á hana, keyrðu sudo sibillo-device pair með vistfangi þessa tilviks og sláðu hér inn kóðann sem hún sýnir.",
+    "pairingCode": "Pörunarkóði",
+    "lookUp": "Leita",
+    "lookUpFailed": "Ekkert tæki bíður með þennan kóða: athugaðu hann, eða keyrðu sibillo-device pair aftur.",
+    "tooManyAttempts": "Of margir kóðar hafa verið prófaðir: bíddu í nokkrar mínútur og reyndu aftur.",
+    "confirmTitle": "Para þetta tæki?",
+    "requestFrom": "{{os}}, tækjaþjónusta {{version}}",
+    "requestSource": "Beðið frá {{address}} þann {{date}}",
+    "requestSourceUnknown": "Beðið þann {{date}}",
+    "pairWarning": "Paraðu það aðeins ef kóðinn er birtur af þinni eigin vél. Parað tæki tekur við þeim köllum sem þú samþykkir og svarar þeim: staðfestu aldrei kóða sem einhver annar gaf þér.",
+    "pairConfirm": "Para",
+    "cancel": "Hætta við",
+    "pairFailed": "Ekki tókst að para tækið",
+    "paired": "{{name}} er parað",
+    "neverConnectedPaired": "Ekki tengt enn",
+    "deviceService": "Tækjaþjónusta {{version}} á {{os}}",
+    "runsAs": "Keyrir sem {{account}}",
+    "runsAsSudo": "Keyrir sem {{account}}, með sudo",
+    "needsUpdateInstance": "Tilvikið þarf uppfærslu til að geta talað við þetta tæki.",
+    "needsUpdateDevice": "Þetta tæki þarf uppfærslu: uppfærðu sibillo-device á því.",
+    "revoke": "Afturkalla",
+    "revokeTitle": "Afturkalla {{device}}?",
+    "revokeBody": "Því er aftengt samstundis og það getur ekki tengst aftur: vafri er skráður út og vélin þarf að para aftur.",
+    "revokeThisBody": "Þessi vafri er skráður út samstundis.",
+    "revokeFailed": "Ekki tókst að afturkalla tækið",
+    "takes": {
+      "current_location": "staðsetningu þess",
+      "take_photo": "mynd",
+      "pick_file": "skrá",
+      "device_run_command": "úttak skipunar",
+      "device_read_file": "línur úr skrá",
+      "device_write_file": "skrifaða skrá",
+      "device_edit_file": "breytta skrá",
+      "device_list_directory": "lista yfir möppu",
+      "device_find_files": "fundnar skrár",
+      "device_search_text": "fundinn texta"
+    },
+    "waiting": {
+      "title": "Beðið eftir tæki",
+      "online": "Aðstoðarmaðurinn bíður eftir {{what}} frá {{device}}.",
+      "offline": "Aðstoðarmaðurinn bíður eftir {{what}} frá {{device}}, sem er ótengt: kallið nær til þess um leið og Sibillo er opið á því.",
+      "hint": "Þú getur gefist upp og aðstoðarmaðurinn heldur áfram án þess.",
+      "giveUp": "Gefast upp"
+    },
+    "asked": {
+      "title": "Beðið um þetta tæki",
+      "photo": "Aðstoðarmaðurinn biður um mynd sem tekin er með þessu tæki. Þú samþykktir það í öðru tæki.",
+      "file": "Aðstoðarmaðurinn biður um skrá frá þessu tæki. Þú samþykktir það í öðru tæki.",
+      "decline": "Hafna",
+      "takePhoto": "Taka mynd",
+      "chooseFile": "Velja skrá"
+    }
+  },
+  "updates": {
+    "title": "Uppfærslur",
+    "hint": "Útgáfan af Sibillo sem þessi netþjónn keyrir, og hvernig á að uppfæra hana.",
+    "version": "Útgáfa",
+    "releasesTitle": "Útgáfur",
+    "releasesHint": "Hvað hver útgáfa færir, lagfæringar hennar og hvað þarf að gera áður en uppfært er.",
+    "releases": "Útgáfur og breytingaskrá",
+    "privacyTitle": "Sibillo athugar aldrei með uppfærslur",
+    "privacy": "Sibillo athugar aldrei sjálfkrafa hvort nýjar útgáfur séu til: það sendir ekkert til verkefnisins né til annarra, til að virða friðhelgi heimilisins. Athugunin er í þínum höndum: kíktu reglulega á útgáfurnar, sérstaklega vegna öryggisbóta.",
+    "howTitle": "Hvernig uppfært er",
+    "how": "Á netþjóninum, í möppu uppsetningarinnar:",
+    "newCompose": "Þegar útgáfa þarf nýja Compose-skrá stöðvar Sibillo sig áður en nokkru er breytt og segir frá því. Þessi skipun skrifar nýju skrána og heldur stillingunum þínum; ræstu svo aftur:"
   }
 }

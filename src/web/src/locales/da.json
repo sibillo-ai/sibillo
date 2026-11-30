@@ -100,6 +100,58 @@
     "anotherQuote": "Et andet citat",
     "placeholder": "Hvad kan jeg hjælpe med?"
   },
+  "quotes": [
+    {
+      "text": "Mennesker er dumme. De kan få til at tro på enhver løgn, enten fordi de gerne vil tro, at den er sand, eller fordi de er bange for, at den er sand.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens første regel"
+    },
+    {
+      "text": "Den største skade kan komme af de bedste intentioner.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens anden regel"
+    },
+    {
+      "text": "Lidenskaben styrer fornuften, til gode eller ondt.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens tredje regel"
+    },
+    {
+      "text": "Der er magi i oprigtig tilgivelse; i den tilgivelse, du giver, men endnu mere i den, du modtager.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens fjerde regel"
+    },
+    {
+      "text": "Læg mærke til, hvad folk gør, ikke kun hvad de siger, for handlinger vil afsløre en løgn.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens femte regel"
+    },
+    {
+      "text": "Den eneste hersker, du kan tillade at styre dig, er fornuften.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens sjette regel"
+    },
+    {
+      "text": "Livet er fremtiden, ikke fortiden.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens syvende regel"
+    },
+    {
+      "text": "Fortjen sejren.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens ottende regel"
+    },
+    {
+      "text": "En modsigelse kan ikke eksistere i virkeligheden. Hverken delvist eller helt.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens niende regel"
+    },
+    {
+      "text": "At vende sig bevidst bort fra sandheden er forræderi mod en selv.",
+      "author": "Terry Goodkind",
+      "work": "Sandhedens sværd, Troldmandens tiende regel"
+    }
+  ],
   "composer": {
     "label": "Besked",
     "placeholder": "Svar…",
@@ -148,7 +200,10 @@
     "newText": "Ny tekst",
     "reasoning": "Tankegang",
     "startedByTask": "Startet af opgaven {{name}}",
-    "startedByDeletedTask": "Startet af opgaven {{name}}, som siden er slettet"
+    "startedByDeletedTask": "Startet af opgaven {{name}}, som siden er slettet",
+    "toolName": "Værktøj",
+    "toolDuration": "Varighed",
+    "toolDecision": "Godkendelse"
   },
   "activity": {
     "thinking": "Tænker…",
@@ -180,7 +235,13 @@
       "deletedChat": "I en slettet chat",
       "untitled": "Chat uden titel"
     },
-    "usedOf": "Brugte {{name}} fra {{server}}"
+    "usedOf": "Brugte {{name}} fra {{server}}",
+    "browserOpened": "Browseren blev åbnet",
+    "browserPage": "Åbnede en side",
+    "browserRead": "Læste siden",
+    "browserClicked": "Klikkede",
+    "browserTyped": "Skrev",
+    "browserUsed": "Brugte browseren"
   },
   "rewind": {
     "title": "Send den redigerede besked?",
@@ -239,7 +300,8 @@
     "members": "Medlemmer",
     "memory": "Hukommelse",
     "skills": "Færdigheder",
-    "tasks": "Opgaver"
+    "tasks": "Opgaver",
+    "instance": "Instans"
   },
   "connection": {
     "title": "Tilføj en forbindelse",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Modellen i denne chat kører eksternt, og kun lokale modeller er tilladt, så der blev ikke sendt noget. Vælg en lokal model i beskedfeltet.",
     "model_tool_misuse": "Modellen blev ved med at bruge et af sine værktøjer forkert, så den kunne ikke fortsætte. Prøv igen, eller vælg en anden model i beskedfeltet.",
     "model_context_exceeded": "Modellen løb tør for plads, før den kunne svare: samtalen passer ikke længere i dens kontekstvindue. Start en ny samtale, vælg en anden model, eller bed en husstandsadministrator om at give modellens server et større kontekstvindue (for Ollama: num_ctx).",
-    "run_step_limit": "Assistenten stoppede efter mange trin, før den var færdig. Bed den fortsætte, så tager den fat, hvor den slap."
+    "run_step_limit": "Assistenten stoppede efter mange trin, før den var færdig. Bed den fortsætte, så tager den fat, hvor den slap.",
+    "budget_exhausted": "Det budget, husstandsadministratoren har sat for dig, er brugt op, så intet blev sendt. Bed dem om at hæve det, eller vent til næste periode."
   },
   "update": {
     "ready": "En ny version af Sibillo er klar",
@@ -335,7 +398,26 @@
     "day": "Seneste 24 timer",
     "month": "Seneste 30 dage",
     "context": "Brugt kontekst",
-    "contextValue": "Kontekst: {{used}} af {{size}} tokens · {{percent}}%"
+    "contextValue": "Kontekst: {{used}} af {{size}} tokens · {{percent}}%",
+    "page": "Forbrug",
+    "hint": "Hvad dine forespørgsler til modellerne har brugt, og hvad der er tilbage af det budget, en husstandsadministrator har sat for dig.",
+    "title": "Forbrug",
+    "noBudget": "Intet budget: ingenting er begrænset.",
+    "usedOf": "{{used}} af {{limit}}",
+    "since": "Siden {{date}}",
+    "nothing": "Intet brugt",
+    "local": "{{tokens}} på lokale modeller",
+    "remote": "{{tokens}} på eksterne modeller",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} forespørgsel",
+    "requests_other": "{{formatted}} forespørgsler",
+    "unpriced_one": "{{formatted}} forespørgsel til en ekstern model uden kendt pris, som ingen omkostningsgrænse tæller",
+    "unpriced_other": "{{formatted}} forespørgsler til eksterne modeller uden kendt pris, som ingen omkostningsgrænse tæller",
+    "lastDays": "Seneste 30 dage",
+    "byMonth": "Pr. måned",
+    "byModel": "Pr. model",
+    "zone": "Dage og måneder i {{zone}}."
   },
   "files": {
     "fullView": "Fuld visning",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} af {{total}} slået til",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Kommandoer",
       "files": "Filer",
       "showing": "Viser filer",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Søg på nettet",
       "read_page": "Læs websider",
+      "browser_goto": "Åbn sider i browseren",
+      "browser_markdown": "Læs den åbne side",
+      "browser_tree": "Vis opbygningen af den åbne side",
+      "browser_links": "List sidens links",
+      "browser_interactive_elements": "List det, der kan klikkes på eller udfyldes",
+      "browser_find_element": "Find elementer på siden",
+      "browser_click": "Klik",
+      "browser_fill": "Skriv i felter",
+      "browser_press": "Tryk på taster",
+      "browser_select_option": "Vælg fra menuer",
+      "browser_set_checked": "Sæt flueben i felter",
+      "browser_hover": "Peg på elementer",
+      "browser_scroll": "Rul",
+      "browser_wait_for_selector": "Vent på et element",
+      "browser_wait_for_state": "Vent på, at siden indlæses",
+      "browser_evaluate": "Kør scripts på siden",
+      "browser_extract": "Udtræk data fra siden",
+      "browser_run": "Kør et browserscript på flere sider",
+      "browser_download": "Download filer med browseren",
+      "browser_get_url": "Se adressen på den åbne side",
+      "browser_popups": "Skift til vinduer, siden har åbnet",
+      "browser_page_tools": "Se sidens værktøjer til agenter",
+      "browser_call_page_tool": "Brug sidens værktøjer til agenter",
       "run_command": "Kør en kommando",
       "start_command": "Start en kommando i baggrunden",
       "check_command": "Tjek en kommando i baggrunden",
@@ -460,7 +566,17 @@
       "search_conversations": "Søg i dine chats",
       "read_conversation": "Læs en af dine chats",
       "delegate": "Delegér arbejde",
-      "request_internet_access": "Bed om adgang til internettet"
+      "request_internet_access": "Bed om adgang til internettet",
+      "current_location": "Placering af en enhed",
+      "take_photo": "Foto fra en enhed",
+      "pick_file": "Fil fra en enhed",
+      "device_run_command": "Kommandoer på en enhed",
+      "device_read_file": "Læs filer på en enhed",
+      "device_write_file": "Skriv filer på en enhed",
+      "device_edit_file": "Ændr filer på en enhed",
+      "device_list_directory": "List mapper på en enhed",
+      "device_find_files": "Find filer på en enhed",
+      "device_search_text": "Søg tekst på en enhed"
     },
     "cannotReason": "Denne model kan ikke tænke.",
     "additional": "Ekstra prompt",
@@ -707,7 +823,53 @@
     "remove": "Fjern passkeys",
     "removeLabel": "Fjern passkeys for {{username}}",
     "removeTitle": "Fjern passkeys for {{name}}?",
-    "removeBody": "{{username}} logger derefter ind med kun adgangskoden, indtil der tilføjes en passkey igen. Åbne sessioner forbliver logget ind."
+    "removeBody": "{{username}} logger derefter ind med kun adgangskoden, indtil der tilføjes en passkey igen. Åbne sessioner forbliver logget ind.",
+    "list": "Personer",
+    "add": "Tilføj et medlem",
+    "addHint": "De logger ind med dette brugernavn og denne adgangskode og vælger straks en adgangskode til sig selv.",
+    "addButton": "Tilføj",
+    "added": "{{name}} er tilføjet",
+    "taken": "Dette brugernavn er optaget.",
+    "invalid": "Tjek felterne: et brugernavn med små bogstaver, tal, punktummer, bindestreger og understregninger, og en adgangskode på mindst 12 tegn.",
+    "username": "Brugernavn",
+    "usernameHint": "Små bogstaver, tal, punktummer, bindestreger og understregninger.",
+    "name": "Navn",
+    "initialPassword": "Startadgangskode",
+    "initialPasswordHint": "Mindst 12 tegn. Giv den selv til dem: de skifter den ved deres næste login.",
+    "role": "Rolle",
+    "roles": {
+      "member": "Medlem",
+      "tenant_admin": "Husstandsadministrator"
+    },
+    "manage": "Administrer {{username}}",
+    "open": "Administrer",
+    "back": "Alle medlemmer",
+    "you": "Dig",
+    "disabled": "Deaktiveret",
+    "account": "Konto",
+    "state": "Login",
+    "stateEnabled": "Kan logge ind.",
+    "stateDisabled": "Deaktiveret: kan ikke logge ind, og deres data gemmes.",
+    "disable": "Deaktiver konto",
+    "enable": "Aktiver konto",
+    "lastAdmin": "Husstanden skal have en aktiv administrator.",
+    "password": "Adgangskode",
+    "passwordHint": "Hvis de har glemt den: de vælger en ny ved deres næste login, og alle deres enheder logges ud.",
+    "reset": "Giv en ny startadgangskode",
+    "resetTitle": "Giv {{name}} en ny startadgangskode",
+    "resetHint": "Alle enheder for {{name}} logges ud. Deres adgangsnøgler bliver: de skal stadig bruge en for at logge ind.",
+    "newPassword": "Ny startadgangskode",
+    "setPassword": "Angiv adgangskode",
+    "passwordSet": "Ny startadgangskode angivet",
+    "passkeysRow": "Adgangsnøgler",
+    "deleteGroup": "Sletning af konto",
+    "delete": "Slet konto",
+    "deleteHint": "Sletter alt tilhørende dem, for altid.",
+    "deleteNeedsDisable": "Deaktiver kontoen for at slette den.",
+    "deleteTitle": "Slet {{name}}?",
+    "deleteBody": "Alt tilhørende {{name}} slettes for altid: samtaler og filer, hukommelse, færdigheder, opgaver, indstillinger og forbrug. Det kan ikke fortrydes.",
+    "deleteBusy": "Et af deres svar kører stadig. Prøv igen, når det er færdigt.",
+    "deleted": "{{name}} er slettet"
   },
   "memory": {
     "title": "Hukommelse",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internetadgang",
     "switchHint": "Lader assistenten søge på nettet, læse sider og bruge internettet"
+  },
+  "steps": {
+    "count_one": "{{count}} trin",
+    "count_other": "{{count}} trin",
+    "earlier_one": "{{count}} tidligere trin",
+    "earlier_other": "{{count}} tidligere trin"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Grænser for, hvad {{name}}s forespørgsler bruger: eksterne modeller koster penge, og lokale modeller bruger husstandens hardware, og det tælles i tokens. En periode starter ved midnat i denne enheds tidszone, {{zone}}.",
+    "cost": "Omkostningsgrænse ({{currency}})",
+    "costHint": "For eksterne modeller. Tomt for ingen grænse.",
+    "costPeriod": "Periode for omkostningsgrænse",
+    "tokens": "Tokengrænse",
+    "tokensHint": "For lokale modeller: de tokens, de læser og skriver. Tomt for ingen grænse.",
+    "tokensPeriod": "Periode for tokengrænse",
+    "none": "Ingen grænse",
+    "periods": {
+      "day": "Pr. dag",
+      "week": "Pr. uge, fra mandag",
+      "month": "Pr. måned"
+    },
+    "save": "Gem budget",
+    "saved": "Budget gemt",
+    "invalid": "Angiv et beløb større end nul med højst 4 decimaler, og et helt antal tokens.",
+    "failed": "Budgettet kunne ikke gemmes.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % af dagens omkostningsgrænse",
+        "week": "{{percent}} % af ugens omkostningsgrænse",
+        "month": "{{percent}} % af månedens omkostningsgrænse"
+      },
+      "tokens": {
+        "day": "{{percent}} % af dagens tokengrænse",
+        "week": "{{percent}} % af ugens tokengrænse",
+        "month": "{{percent}} % af månedens tokengrænse"
+      }
+    },
+    "until": "Den starter igen {{until}}.",
+    "warning": "Du har brugt {{share}}. Den starter igen {{until}}.",
+    "exhausted": "Budgettet, husstandsadministratoren har sat, er brugt op: {{share}}. Intet mere sendes før {{until}}."
+  },
+  "devices": {
+    "title": "Enheder",
+    "hint": "Hver browser, hvor du er logget ind i Sibillo, er en af dine enheder. Mens den er åben, kan assistenten bede om dens placering, et foto eller en fil, med din godkendelse hver gang.",
+    "none": "Ingen enheder endnu",
+    "thisDevice": "Denne enhed",
+    "online": "Online nu",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Sidst set {{date}}",
+    "neverConnected": "Ikke forbundet endnu",
+    "browserOn": "{{browser}} på {{os}}",
+    "battery": "Batteri {{level}} %",
+    "batteryCharging": "Batteri {{level}} %, oplades",
+    "rename": "Omdøb",
+    "name": "Enhedens navn",
+    "save": "Gem",
+    "renameFailed": "Enheden kunne ikke omdøbes",
+    "connections": "Forbindelser",
+    "connectionsOf": "Forbindelser for {{device}}",
+    "noConnections": "Ingen forbindelser de seneste 30 dage",
+    "connectedFromTo": "Forbundet fra {{from}} til {{to}}",
+    "connectedSince": "Forbundet siden {{from}}",
+    "pair": "Par en enhed",
+    "pairHint": "Par en af dine egne Linux-maskiner: installér Sibillo-enhedstjenesten på den, kør sudo sibillo-device pair med adressen på denne instans, og skriv den kode, den viser, her.",
+    "pairingCode": "Parringskode",
+    "lookUp": "Slå op",
+    "lookUpFailed": "Ingen enhed venter med denne kode: tjek den, eller kør sibillo-device pair igen.",
+    "tooManyAttempts": "For mange koder er blevet forsøgt: vent et par minutter, og prøv igen.",
+    "confirmTitle": "Par denne enhed?",
+    "requestFrom": "{{os}}, enhedstjeneste {{version}}",
+    "requestSource": "Spurgt fra {{address}} den {{date}}",
+    "requestSourceUnknown": "Spurgt den {{date}}",
+    "pairWarning": "Par kun, hvis det er din egen maskine, der viser denne kode. En parret enhed modtager de kald, du godkender, og svarer på dem: bekræft aldrig en kode, som en anden har givet dig.",
+    "pairConfirm": "Par",
+    "cancel": "Annuller",
+    "pairFailed": "Enheden kunne ikke parres",
+    "paired": "{{name}} er parret",
+    "neverConnectedPaired": "Ikke forbundet endnu",
+    "deviceService": "Enhedstjeneste {{version}} på {{os}}",
+    "runsAs": "Kører som {{account}}",
+    "runsAsSudo": "Kører som {{account}}, med sudo",
+    "needsUpdateInstance": "Instansen skal opdateres for at kunne tale med denne enhed.",
+    "needsUpdateDevice": "Denne enhed skal opdateres: opdater sibillo-device på den.",
+    "revoke": "Tilbagekald",
+    "revokeTitle": "Tilbagekald {{device}}?",
+    "revokeBody": "Den afbrydes med det samme og kan ikke forbinde igen: en browser logges ud, og en maskine skal parres igen.",
+    "revokeThisBody": "Denne browser logges ud med det samme.",
+    "revokeFailed": "Enheden kunne ikke tilbagekaldes",
+    "takes": {
+      "current_location": "dens placering",
+      "take_photo": "et foto",
+      "pick_file": "en fil",
+      "device_run_command": "resultatet af en kommando",
+      "device_read_file": "linjerne i en fil",
+      "device_write_file": "en skrevet fil",
+      "device_edit_file": "en ændret fil",
+      "device_list_directory": "en mappeliste",
+      "device_find_files": "de fundne filer",
+      "device_search_text": "den fundne tekst"
+    },
+    "waiting": {
+      "title": "Venter på en enhed",
+      "online": "Assistenten venter på {{what}} fra {{device}}.",
+      "offline": "Assistenten venter på {{what}} fra {{device}}, som er offline: kaldet når enheden, når Sibillo er åbnet på den.",
+      "hint": "Du kan give op, og assistenten fortsætter uden den.",
+      "giveUp": "Giv op"
+    },
+    "asked": {
+      "title": "Spurgt på denne enhed",
+      "photo": "Assistenten beder om et foto taget med denne enhed. Du godkendte det på en anden enhed.",
+      "file": "Assistenten beder om en fil fra denne enhed. Du godkendte det på en anden enhed.",
+      "decline": "Afvis",
+      "takePhoto": "Tag foto",
+      "chooseFile": "Vælg fil"
+    }
+  },
+  "updates": {
+    "title": "Opdateringer",
+    "hint": "Den version af Sibillo, denne server kører, og hvordan den opdateres.",
+    "version": "Version",
+    "releasesTitle": "Udgivelser",
+    "releasesHint": "Hvad hver version bringer, dens rettelser, og hvad du skal gøre før opdatering.",
+    "releases": "Udgivelser og ændringslog",
+    "privacyTitle": "Sibillo søger aldrig efter opdateringer",
+    "privacy": "Sibillo søger aldrig selv efter nye versioner: den sender intet til projektet eller til nogen anden, for at respektere din husstands privatliv. Det er op til dig at tjekke: kig på udgivelserne nu og da, især for sikkerhedsrettelser.",
+    "howTitle": "Sådan opdaterer du",
+    "how": "På serveren, i installationens mappe:",
+    "newCompose": "Når en udgivelse kræver en ny Compose-fil, stopper Sibillo, før den ændrer noget, og siger det. Denne kommando skriver den nye fil og beholder dine indstillinger; start den derefter igen:"
   }
 }

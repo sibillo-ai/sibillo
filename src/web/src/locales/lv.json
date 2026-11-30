@@ -100,6 +100,58 @@
     "anotherQuote": "Vēl viens citāts",
     "placeholder": "Ar ko varu palīdzēt?"
   },
+  "quotes": [
+    {
+      "text": "Cilvēki ir muļķi. Viņiem var ieaudzināt jebkuru melu, jo viņi vai nu vēlas, lai tas būtu patiesība, vai baidās, ka tā ir patiesība.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja pirmais likums"
+    },
+    {
+      "text": "Vislielākais kaitējums var rasties no vislabākajiem nodomiem.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja otrais likums"
+    },
+    {
+      "text": "Kaislība valda pār prātu, lai par labu vai par ļaunu.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja trešais likums"
+    },
+    {
+      "text": "Patiesā piedošanā slēpjas burvība: tajā, ko tu piedod, bet vēl jo vairāk tajā, ko tu saņem.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja ceturtais likums"
+    },
+    {
+      "text": "Vēro, ko cilvēki dara, nevis tikai ko viņi saka, jo darbi atklās melu.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja piektais likums"
+    },
+    {
+      "text": "Vienīgais valdnieks, kuram vari ļaut tevi valdīt, ir prāts.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja sestais likums"
+    },
+    {
+      "text": "Dzīve ir nākotne, nevis pagātne.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja septītais likums"
+    },
+    {
+      "text": "Esi pelnījis uzvaru.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja astotais likums"
+    },
+    {
+      "text": "Pretruna realitātē nevar pastāvēt. Ne daļēji, ne pilnībā.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja devītais likums"
+    },
+    {
+      "text": "Apzināti novērsties no patiesības ir nodevība pret sevi.",
+      "author": "Terijs Gudkainds",
+      "work": "„Patiesības zobens“. Burvja desmitais likums"
+    }
+  ],
   "composer": {
     "label": "Ziņojums",
     "placeholder": "Atbildi…",
@@ -149,7 +201,10 @@
     "newText": "Jauns teksts",
     "reasoning": "Spriešana",
     "startedByTask": "Sākts ar uzdevumu {{name}}",
-    "startedByDeletedTask": "Sākts ar uzdevumu {{name}}, kas vēlāk dzēsts"
+    "startedByDeletedTask": "Sākts ar uzdevumu {{name}}, kas vēlāk dzēsts",
+    "toolName": "Rīks",
+    "toolDuration": "Ilgums",
+    "toolDecision": "Apstiprinājums"
   },
   "activity": {
     "thinking": "Domā…",
@@ -181,7 +236,13 @@
       "deletedChat": "Dzēstā čatā",
       "untitled": "Čats bez nosaukuma"
     },
-    "usedOf": "Izmantoja {{name}} no {{server}}"
+    "usedOf": "Izmantoja {{name}} no {{server}}",
+    "browserOpened": "Atvēra pārlūkprogrammu",
+    "browserPage": "Atvēra lapu",
+    "browserRead": "Izlasīja lapu",
+    "browserClicked": "Noklikšķināja",
+    "browserTyped": "Ierakstīja",
+    "browserUsed": "Izmantoja pārlūkprogrammu"
   },
   "rewind": {
     "title": "Nosūtīt laboto ziņojumu?",
@@ -242,7 +303,8 @@
     "members": "Dalībnieki",
     "memory": "Atmiņa",
     "skills": "Prasmes",
-    "tasks": "Uzdevumi"
+    "tasks": "Uzdevumi",
+    "instance": "Instance"
   },
   "connection": {
     "title": "Pievienot savienojumu",
@@ -328,7 +390,8 @@
     "model_egress_refused": "Šī čata modelis darbojas attālināti, un ir atļauti tikai vietējie modeļi, tāpēc nekas netika nosūtīts. Izvēlies vietējo modeli ziņojuma lodziņā.",
     "model_tool_misuse": "Modelis turpināja nepareizi izmantot kādu no saviem rīkiem, tāpēc nevarēja turpināt. Mēģini vēlreiz vai izvēlies citu modeli ziņojuma lodziņā.",
     "model_context_exceeded": "Modelim pietrūka vietas, pirms tas varēja atbildēt: saruna vairs neietilpst tā konteksta logā. Sāc jaunu sarunu, izvēlies citu modeli vai lūdz mājsaimniecības administratoru piešķirt modeļa serverim lielāku konteksta logu (Ollama: num_ctx).",
-    "run_step_limit": "Asistents apstājās pēc daudziem soļiem, pirms bija pabeidzis. Lūdz tam turpināt, un tas turpinās no vietas, kur apstājās."
+    "run_step_limit": "Asistents apstājās pēc daudziem soļiem, pirms bija pabeidzis. Lūdz tam turpināt, un tas turpinās no vietas, kur apstājās.",
+    "budget_exhausted": "Mājsaimniecības administratora tev iestatītais budžets ir iztērēts, tāpēc nekas nav nosūtīts. Lūdz viņam paaugstināt limitu vai pagaidi nākamo periodu."
   },
   "update": {
     "ready": "Ir gatava jauna Sibillo versija",
@@ -340,7 +403,29 @@
     "day": "Pēdējās 24 stundas",
     "month": "Pēdējās 30 dienas",
     "context": "Izmantotais konteksts",
-    "contextValue": "Konteksts: {{used}} no {{size}} tokeniem · {{percent}}%"
+    "contextValue": "Konteksts: {{used}} no {{size}} tokeniem · {{percent}}%",
+    "page": "Lietojums",
+    "hint": "Tavas pieprasījumu izmaksas modeļiem un tas, cik vēl atlicis no mājsaimniecības administratora tev iestatītā budžeta.",
+    "title": "Lietojums",
+    "noBudget": "Budžeta nav: nekas nav ierobežots.",
+    "usedOf": "{{used}} no {{limit}}",
+    "since": "Kopš {{date}}",
+    "nothing": "Nekas nav izmantots",
+    "local": "{{tokens}} vietējos modeļos",
+    "remote": "{{tokens}} attālinātos modeļos",
+    "tokens_zero": "{{formatted}} žetonu",
+    "tokens_one": "{{formatted}} žetons",
+    "tokens_other": "{{formatted}} žetoni",
+    "requests_zero": "{{formatted}} pieprasījumu",
+    "requests_one": "{{formatted}} pieprasījums",
+    "requests_other": "{{formatted}} pieprasījumi",
+    "unpriced_zero": "{{formatted}} pieprasījumu attālinātiem modeļiem bez zināmas cenas, ko neviens izmaksu limits neskaita",
+    "unpriced_one": "{{formatted}} pieprasījums attālinātam modelim bez zināmas cenas, ko neviens izmaksu limits neskaita",
+    "unpriced_other": "{{formatted}} pieprasījumi attālinātiem modeļiem bez zināmas cenas, ko neviens izmaksu limits neskaita",
+    "lastDays": "Pēdējās 30 dienas",
+    "byMonth": "Pa mēnešiem",
+    "byModel": "Pa modeļiem",
+    "zone": "Dienas un mēneši ir laika joslā {{zone}}."
   },
   "files": {
     "fullView": "Pilnskats",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} no {{total}} ieslēgti",
     "toolGroups": {
       "web": "Tīmeklis",
+      "browser": "Pārlūkprogramma",
       "commands": "Komandas",
       "files": "Faili",
       "showing": "Failu rādīšana",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "Meklēt tīmeklī",
       "read_page": "Lasīt tīmekļa lapas",
+      "browser_goto": "Atvērt lapas pārlūkprogrammā",
+      "browser_markdown": "Izlasīt atvērto lapu",
+      "browser_tree": "Apskatīt atvērtās lapas struktūru",
+      "browser_links": "Parādīt lapas saites",
+      "browser_interactive_elements": "Parādīt, ko var noklikšķināt vai aizpildīt",
+      "browser_find_element": "Atrast lapas elementus",
+      "browser_click": "Noklikšķināt",
+      "browser_fill": "Ierakstīt laukos",
+      "browser_press": "Nospiest taustiņus",
+      "browser_select_option": "Izvēlēties no izvēlnēm",
+      "browser_set_checked": "Atzīmēt izvēles rūtiņas",
+      "browser_hover": "Novietot kursoru virs elementiem",
+      "browser_scroll": "Ritināt",
+      "browser_wait_for_selector": "Gaidīt elementu",
+      "browser_wait_for_state": "Gaidīt, kamēr lapa ielādējas",
+      "browser_evaluate": "Palaist skriptus lapā",
+      "browser_extract": "Iegūt datus no lapas",
+      "browser_run": "Palaist pārlūkprogrammas skriptu vairākās lapās",
+      "browser_download": "Lejupielādēt failus ar pārlūkprogrammu",
+      "browser_get_url": "Apskatīt atvērtās lapas adresi",
+      "browser_popups": "Pārslēgties uz logiem, ko lapa atvērusi",
+      "browser_page_tools": "Apskatīt lapas rīkus aģentiem",
+      "browser_call_page_tool": "Izmantot lapas rīkus aģentiem",
       "run_command": "Izpildīt komandu",
       "start_command": "Palaist komandu fonā",
       "check_command": "Pārbaudīt fona komandu",
@@ -465,7 +574,17 @@
       "search_conversations": "Meklēt tavos čatos",
       "read_conversation": "Nolasīt vienu no taviem čatiem",
       "delegate": "Deleģēt darbu",
-      "request_internet_access": "Lūgt piekļuvi internetam"
+      "request_internet_access": "Lūgt piekļuvi internetam",
+      "current_location": "Ierīces atrašanās vieta",
+      "take_photo": "Fotoattēls no ierīces",
+      "pick_file": "Fails no ierīces",
+      "device_run_command": "Komandas ierīcē",
+      "device_read_file": "Lasīt failus ierīcē",
+      "device_write_file": "Rakstīt failus ierīcē",
+      "device_edit_file": "Mainīt failus ierīcē",
+      "device_list_directory": "Parādīt mapes ierīcē",
+      "device_find_files": "Atrast failus ierīcē",
+      "device_search_text": "Meklēt tekstu ierīcē"
     },
     "cannotReason": "Šis modelis nespēj spriest.",
     "additional": "Papildu instrukcija",
@@ -716,7 +835,53 @@
     "remove": "Noņemt passkey",
     "removeLabel": "Noņemt {{username}} passkey",
     "removeTitle": "Noņemt {{name}} passkey?",
-    "removeBody": "{{username}} tad pierakstīsies tikai ar savu paroli, līdz atkal pievienos passkey. Atvērtās sesijas paliek pierakstītas."
+    "removeBody": "{{username}} tad pierakstīsies tikai ar savu paroli, līdz atkal pievienos passkey. Atvērtās sesijas paliek pierakstītas.",
+    "list": "Dalībnieki",
+    "add": "Pievienot dalībnieku",
+    "addHint": "Viņi pierakstīsies ar šo lietotājvārdu un paroli un uzreiz izvēlēsies savu paroli.",
+    "addButton": "Pievienot",
+    "added": "{{name}} pievienots",
+    "taken": "Šis lietotājvārds jau ir aizņemts.",
+    "invalid": "Pārbaudi laukus: lietotājvārds drīkst saturēt mazos burtus, ciparus, punktus, defises un pasvītrojumus, un parolei jābūt vismaz 12 rakstzīmju garai.",
+    "username": "Lietotājvārds",
+    "usernameHint": "Mazie burti, cipari, punkti, defises un pasvītrojumi.",
+    "name": "Vārds",
+    "initialPassword": "Sākotnējā parole",
+    "initialPasswordHint": "Vismaz 12 rakstzīmes. Nodod to pats: nākamajā pierakstīšanās reizē viņi to nomainīs.",
+    "role": "Loma",
+    "roles": {
+      "member": "Dalībnieks",
+      "tenant_admin": "Mājsaimniecības administrators"
+    },
+    "manage": "Pārvaldīt {{username}}",
+    "open": "Pārvaldīt",
+    "back": "Visi dalībnieki",
+    "you": "Tu",
+    "disabled": "Atspējots",
+    "account": "Konts",
+    "state": "Pierakstīšanās",
+    "stateEnabled": "Var pierakstīties.",
+    "stateDisabled": "Atspējots: nevar pierakstīties, un viņu dati tiek saglabāti.",
+    "disable": "Atspējot kontu",
+    "enable": "Iespējot kontu",
+    "lastAdmin": "Mājsaimniecībai nepieciešams vismaz viens iespējots administrators.",
+    "password": "Parole",
+    "passwordHint": "Ja viņi to aizmirsa: nākamajā pierakstīšanās reizē viņi izvēlas jaunu, un visas viņu ierīces tiek izrakstītas.",
+    "reset": "Iestatīt jaunu sākotnējo paroli",
+    "resetTitle": "Iestatīt {{name}} jaunu sākotnējo paroli",
+    "resetHint": "Visas {{name}} ierīces tiek izrakstītas. Viņu piekļuves atslēgas paliek spēkā, tāpēc tās joprojām ir vajadzīgas pierakstīšanās.",
+    "newPassword": "Jaunā sākotnējā parole",
+    "setPassword": "Iestatīt paroli",
+    "passwordSet": "Jaunā sākotnējā parole iestatīta",
+    "passkeysRow": "Piekļuves atslēgas",
+    "deleteGroup": "Konta dzēšana",
+    "delete": "Dzēst kontu",
+    "deleteHint": "Neatgriezeniski dzēš visus viņa datus.",
+    "deleteNeedsDisable": "Lai dzēstu kontu, vispirms to atspējo.",
+    "deleteTitle": "Dzēst {{name}}?",
+    "deleteBody": "Visi {{name}} dati tiks neatgriezeniski dzēsti: sarunas un faili, atmiņa, prasmes, uzdevumi, iestatījumi un lietojums. To nevar atsaukt.",
+    "deleteBusy": "Viena no viņa atbildēm joprojām tiek izpildīta. Mēģini vēlreiz, kad tā būs beigusies.",
+    "deleted": "{{name}} dzēsts"
   },
   "memory": {
     "title": "Atmiņa",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "Piekļuve internetam",
     "switchHint": "Ļauj asistentam meklēt tīmeklī, lasīt lapas un izmantot internetu"
+  },
+  "steps": {
+    "count_zero": "{{count}} soļu",
+    "count_one": "{{count}} solis",
+    "count_other": "{{count}} soļi",
+    "earlier_zero": "{{count}} iepriekšēju soļu",
+    "earlier_one": "{{count}} iepriekšējais solis",
+    "earlier_other": "{{count}} iepriekšēji soļi"
+  },
+  "budget": {
+    "title": "Budžets",
+    "hint": "Ierobežojumi tam, ko izmanto {{name}} pieprasījumi: attālinātie modeļi maksā naudu, vietējie izmanto mājsaimniecības aparatūru un tiek skaitīti žetonos. Periods sākas pusnaktī šīs ierīces laika joslā {{zone}}.",
+    "cost": "Izmaksu limits ({{currency}})",
+    "costHint": "Attālinātajiem modeļiem. Tukšs – nav limita.",
+    "costPeriod": "Izmaksu limita periods",
+    "tokens": "Žetonu limits",
+    "tokensHint": "Vietējiem modeļiem: žetoni, ko tie nolasa un raksta. Tukšs – nav limita.",
+    "tokensPeriod": "Žetonu limita periods",
+    "none": "Nav limita",
+    "periods": {
+      "day": "Katru dienu",
+      "week": "Katru nedēļu, sākot ar pirmdienu",
+      "month": "Katru mēnesi"
+    },
+    "save": "Saglabāt budžetu",
+    "saved": "Budžets saglabāts",
+    "invalid": "Ievadi summu, kas lielāka par nulli, ar ne vairāk kā 4 decimālzīmēm, un veselu žetonu skaitu.",
+    "failed": "Budžetu nevarēja saglabāt.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% no šodienas izmaksu limita",
+        "week": "{{percent}}% no šīs nedēļas izmaksu limita",
+        "month": "{{percent}}% no šī mēneša izmaksu limita"
+      },
+      "tokens": {
+        "day": "{{percent}}% no šodienas žetonu limita",
+        "week": "{{percent}}% no šīs nedēļas žetonu limita",
+        "month": "{{percent}}% no šī mēneša žetonu limita"
+      }
+    },
+    "until": "Tas atsāksies {{until}}.",
+    "warning": "Tu esi izmantojis {{share}}. Tas atsāksies {{until}}.",
+    "exhausted": "Mājsaimniecības administratora iestatītais budžets ir iztērēts: {{share}}. Līdz {{until}} nekas vairs netiks nosūtīts."
+  },
+  "devices": {
+    "title": "Ierīces",
+    "hint": "Katra pārlūkprogramma, kurā esi pierakstījies Sibillo, ir viena no tavām ierīcēm. Kamēr tā ir atvērta, asistents var katru reizi, ar tavu apstiprinājumu, pieprasīt tās atrašanās vietu, fotoattēlu vai failu.",
+    "none": "Ierīču vēl nav",
+    "thisDevice": "Šī ierīce",
+    "online": "Tiešsaistē tagad",
+    "onlineBadge": "Tiešsaistē",
+    "offlineBadge": "Bezsaistē",
+    "lastSeen": "Pēdējo reizi redzēta {{date}}",
+    "neverConnected": "Vēl nav savienota",
+    "browserOn": "{{browser}} ({{os}})",
+    "battery": "Akumulators {{level}}%",
+    "batteryCharging": "Akumulators {{level}}%, notiek uzlāde",
+    "rename": "Pārdēvēt",
+    "name": "Ierīces nosaukums",
+    "save": "Saglabāt",
+    "renameFailed": "Ierīci nevarēja pārdēvēt",
+    "connections": "Savienojumi",
+    "connectionsOf": "{{device}} savienojumi",
+    "noConnections": "Pēdējo 30 dienu laikā savienojumu nav",
+    "connectedFromTo": "Savienots no {{from}} līdz {{to}}",
+    "connectedSince": "Savienots kopš {{from}}",
+    "pair": "Savienot ierīci",
+    "pairHint": "Savienojiet vienu no saviem Linux datoriem: instalējiet tajā Sibillo ierīces pakalpojumu, palaidiet sudo sibillo-device pair ar šīs instances adresi un šeit ierakstiet tā parādīto kodu.",
+    "pairingCode": "Savienošanas kods",
+    "lookUp": "Meklēt",
+    "lookUpFailed": "Ar šo kodu nogaida neviena ierīce: pārbaudi kodu vai vēlreiz palaid sibillo-device pair.",
+    "tooManyAttempts": "Ievadīts pārāk daudz kodu: pagaidi dažas minūtes un mēģini vēlreiz.",
+    "confirmTitle": "Savienot šo ierīci?",
+    "requestFrom": "{{os}}, ierīces pakalpojums {{version}}",
+    "requestSource": "Pieprasīts no {{address}} {{date}}",
+    "requestSourceUnknown": "Pieprasīts {{date}}",
+    "pairWarning": "Savienojiet to tikai tad, ja šo kodu rāda jūsu pašu dators. Savienota ierīce saņem un atbild uz jūsu apstiprinātajiem pieprasījumiem: nekad neapstiprini kodu, ko tev iedevis kāds cits.",
+    "pairConfirm": "Savienot",
+    "cancel": "Atcelt",
+    "pairFailed": "Ierīci nevarēja savienot",
+    "paired": "{{name}} ir savienota",
+    "neverConnectedPaired": "Nekad vēl nav savienota",
+    "deviceService": "Ierīces pakalpojums {{version}} ({{os}})",
+    "runsAs": "Darbojas kā {{account}}",
+    "runsAsSudo": "Darbojas kā {{account}}, ar sudo",
+    "needsUpdateInstance": "Lai sazinātos ar šo ierīci, instancei nepieciešams atjauninājums.",
+    "needsUpdateDevice": "Šai ierīcei nepieciešams atjauninājums: atjaunini tajā sibillo-device.",
+    "revoke": "Atsaukt",
+    "revokeTitle": "Atsaukt {{device}}?",
+    "revokeBody": "Savienojums tiek nekavējoties pārtraukts, un atkārtoti savienoties nevar: pārlūkprogramma tiek izrakstīta, bet dators ir jāsavieno no jauna.",
+    "revokeThisBody": "Šī pārlūkprogramma tiek nekavējoties izrakstīta.",
+    "revokeFailed": "Ierīci nevarēja atsaukt",
+    "takes": {
+      "current_location": "tās atrašanās vieta",
+      "take_photo": "fotoattēls",
+      "pick_file": "fails",
+      "device_run_command": "komandas izvade",
+      "device_read_file": "faila rindas",
+      "device_write_file": "ierakstītais fails",
+      "device_edit_file": "mainītais fails",
+      "device_list_directory": "mapes saraksts",
+      "device_find_files": "atrastie faili",
+      "device_search_text": "atrastais teksts"
+    },
+    "waiting": {
+      "title": "Gaida ierīci",
+      "online": "Asistents gaida {{what}} no ierīces {{device}}.",
+      "offline": "Asistents gaida {{what}} no ierīces {{device}}, kas ir bezsaistē: pieprasījums tai nonāks, kad Sibillo tajā būs atvērts.",
+      "hint": "Vari pārtraukt gaidīt, un asistents turpinās bez tās.",
+      "giveUp": "Pārtraukt gaidīšanu"
+    },
+    "asked": {
+      "title": "Pieprasīts no šīs ierīces",
+      "photo": "Asistents pieprasa fotoattēlu, kas uzņemts ar šo ierīci. Tu to apstiprināji citā ierīcē.",
+      "file": "Asistents pieprasa failu no šīs ierīces. Tu to apstiprināji citā ierīcē.",
+      "decline": "Noraidīt",
+      "takePhoto": "Uzņemt fotoattēlu",
+      "chooseFile": "Izvēlēties failu"
+    }
+  },
+  "updates": {
+    "title": "Atjauninājumi",
+    "hint": "Šajā serverī darbojošās Sibillo versija un tas, kā to atjaunināt.",
+    "version": "Versija",
+    "releasesTitle": "Laidieni",
+    "releasesHint": "Ko katra versija piedāvā, tās labojumi un ko darīt pirms atjaunināšanas.",
+    "releases": "Laidieni un izmaiņu žurnāls",
+    "privacyTitle": "Sibillo nekad nepārbauda atjauninājumus",
+    "privacy": "Sibillo pati nekad nepārbauda jaunas versijas: lai saglabātu jūsu mājsaimniecības privātumu, tā nevienam nenosūta nekādus datus, arī projektam. Pārbaude ir jūsu ziņā: skatiet laidienus laiku pa laikam, it īpaši drošības labojumus.",
+    "howTitle": "Kā atjaunināt",
+    "how": "Serverī, instalācijas mapē:",
+    "newCompose": "Ja laidienam nepieciešama jauna Compose datne, Sibillo pirms jebkādu izmaiņu veikšanas apstājas un par to paziņo. Šī komanda ieraksta jauno datni un saglabā tavus iestatījumus; pēc tam palaid to vēlreiz:"
   }
 }

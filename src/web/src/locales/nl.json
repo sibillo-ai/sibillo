@@ -100,6 +100,58 @@
     "anotherQuote": "Nog een citaat",
     "placeholder": "Waarmee kan ik helpen?"
   },
+  "quotes": [
+    {
+      "text": "Mensen zijn dom. Ze kunnen worden overgehaald om elke leugen te geloven, hetzij omdat ze willen dat die waar is, hetzij omdat ze bang zijn dat hij waar is.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "De grootste schade kan voortkomen uit de beste bedoelingen.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "Hartstocht beheerst het verstand, ten goede of ten kwade.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "Er zit magie in oprechte vergiffenis; in de vergiffenis die je geeft, maar nog meer in de vergiffenis die je ontvangt.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "Let op wat mensen doen, niet alleen op wat ze zeggen, want daden verraden een leugen.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "De enige heerser die je toestaat over je te regeren, is het verstand.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "Het leven is de toekomst, niet het verleden.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "Verdien de overwinning.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "Een tegenspraak kan niet bestaan in de werkelijkheid. Niet ten dele, en ook niet in zijn geheel.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "Je opzettelijk van de waarheid afwenden is verraad aan jezelf.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "Bericht",
     "placeholder": "Antwoord…",
@@ -148,7 +200,10 @@
     "newText": "Nieuwe tekst",
     "reasoning": "Redenering",
     "startedByTask": "Gestart door de taak {{name}}",
-    "startedByDeletedTask": "Gestart door de taak {{name}}, die inmiddels is verwijderd"
+    "startedByDeletedTask": "Gestart door de taak {{name}}, die inmiddels is verwijderd",
+    "toolName": "Hulpmiddel",
+    "toolDuration": "Duur",
+    "toolDecision": "Goedkeuring"
   },
   "activity": {
     "thinking": "Denkt na…",
@@ -180,7 +235,13 @@
       "deletedChat": "In een verwijderde chat",
       "untitled": "Naamloze chat"
     },
-    "usedOf": "Gebruikte {{name}} van {{server}}"
+    "usedOf": "Gebruikte {{name}} van {{server}}",
+    "browserOpened": "Browser geopend",
+    "browserPage": "Pagina geopend",
+    "browserRead": "Pagina gelezen",
+    "browserClicked": "Geklikt",
+    "browserTyped": "Getypt",
+    "browserUsed": "Browser gebruikt"
   },
   "rewind": {
     "title": "Het bewerkte bericht verzenden?",
@@ -239,7 +300,8 @@
     "members": "Leden",
     "memory": "Geheugen",
     "skills": "Vaardigheden",
-    "tasks": "Taken"
+    "tasks": "Taken",
+    "instance": "Instantie"
   },
   "connection": {
     "title": "Een verbinding toevoegen",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Het model van deze chat draait extern, en alleen lokale modellen zijn toegestaan, dus er is niets verstuurd. Kies een lokaal model in het berichtvak.",
     "model_tool_misuse": "Het model gebruikte een van zijn hulpmiddelen steeds verkeerd, waardoor het niet verder kon. Probeer het opnieuw, of kies een ander model in het berichtvak.",
     "model_context_exceeded": "Het model had geen ruimte meer voordat het kon antwoorden: het gesprek past niet meer in zijn contextvenster. Begin een nieuw gesprek, kies een ander model, of vraag een huishoudbeheerder om de server van het model een groter contextvenster te geven (bij Ollama: num_ctx).",
-    "run_step_limit": "De assistent stopte na veel stappen, voordat het klaar was. Vraag het om verder te gaan, en het gaat verder waar het gebleven was."
+    "run_step_limit": "De assistent stopte na veel stappen, voordat het klaar was. Vraag het om verder te gaan, en het gaat verder waar het gebleven was.",
+    "budget_exhausted": "Het budget dat de huishoudbeheerder voor je heeft ingesteld, is op, dus er is niets verstuurd. Vraag hen het te verhogen, of wacht tot de volgende periode."
   },
   "update": {
     "ready": "Er staat een nieuwe versie van Sibillo klaar",
@@ -335,7 +398,26 @@
     "day": "Afgelopen 24 uur",
     "month": "Afgelopen 30 dagen",
     "context": "Gebruikte context",
-    "contextValue": "Context {{used}} van {{size}} tokens · {{percent}}%"
+    "contextValue": "Context {{used}} van {{size}} tokens · {{percent}}%",
+    "page": "Gebruik",
+    "hint": "Wat je verzoeken aan de modellen hebben gebruikt, en wat er over is van het budget dat een huishoudbeheerder voor je heeft ingesteld.",
+    "title": "Gebruik",
+    "noBudget": "Geen budget: niets is beperkt.",
+    "usedOf": "{{used}} van {{limit}}",
+    "since": "Sinds {{date}}",
+    "nothing": "Niets gebruikt",
+    "local": "{{tokens}} op lokale modellen",
+    "remote": "{{tokens}} op externe modellen",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} verzoek",
+    "requests_other": "{{formatted}} verzoeken",
+    "unpriced_one": "{{formatted}} verzoek aan een extern model zonder bekende prijs, dat door geen kostenlimiet wordt geteld",
+    "unpriced_other": "{{formatted}} verzoeken aan externe modellen zonder bekende prijs, die door geen kostenlimiet worden geteld",
+    "lastDays": "Afgelopen 30 dagen",
+    "byMonth": "Per maand",
+    "byModel": "Per model",
+    "zone": "Dagen en maanden in {{zone}}."
   },
   "files": {
     "fullView": "Volledige weergave",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} van {{total}} aan",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Opdrachten",
       "files": "Bestanden",
       "showing": "Bestanden tonen",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Het web doorzoeken",
       "read_page": "Webpagina's lezen",
+      "browser_goto": "Pagina's openen in de browser",
+      "browser_markdown": "De geopende pagina lezen",
+      "browser_tree": "Een overzicht van de geopende pagina maken",
+      "browser_links": "De links van de pagina tonen",
+      "browser_interactive_elements": "Tonen wat er aangeklikt of ingevuld kan worden",
+      "browser_find_element": "Elementen van de pagina zoeken",
+      "browser_click": "Klikken",
+      "browser_fill": "Velden invullen",
+      "browser_press": "Toetsen indrukken",
+      "browser_select_option": "Kiezen uit menu's",
+      "browser_set_checked": "Vinkjes zetten",
+      "browser_hover": "Met de muis wijzen naar elementen",
+      "browser_scroll": "Scrollen",
+      "browser_wait_for_selector": "Wachten op een element",
+      "browser_wait_for_state": "Wachten tot de pagina geladen is",
+      "browser_evaluate": "Scripts uitvoeren op de pagina",
+      "browser_extract": "Gegevens uit de pagina halen",
+      "browser_run": "Een browserscript op meerdere pagina's uitvoeren",
+      "browser_download": "Bestanden downloaden met de browser",
+      "browser_get_url": "Het adres van de geopende pagina bekijken",
+      "browser_popups": "Overschakelen naar vensters die de pagina opende",
+      "browser_page_tools": "De hulpmiddelen van de pagina voor agents bekijken",
+      "browser_call_page_tool": "De hulpmiddelen van de pagina voor agents gebruiken",
       "run_command": "Een opdracht uitvoeren",
       "start_command": "Een opdracht op de achtergrond starten",
       "check_command": "Een opdracht op de achtergrond controleren",
@@ -460,7 +566,17 @@
       "search_conversations": "Je chats doorzoeken",
       "read_conversation": "Een van je chats lezen",
       "delegate": "Werk delegeren",
-      "request_internet_access": "Om internettoegang vragen"
+      "request_internet_access": "Om internettoegang vragen",
+      "current_location": "Locatie van een apparaat",
+      "take_photo": "Foto van een apparaat",
+      "pick_file": "Bestand van een apparaat",
+      "device_run_command": "Opdrachten op een apparaat",
+      "device_read_file": "Bestanden lezen op een apparaat",
+      "device_write_file": "Bestanden schrijven op een apparaat",
+      "device_edit_file": "Bestanden wijzigen op een apparaat",
+      "device_list_directory": "Mappen tonen op een apparaat",
+      "device_find_files": "Bestanden zoeken op een apparaat",
+      "device_search_text": "Tekst zoeken op een apparaat"
     },
     "cannotReason": "Dit model kan niet redeneren.",
     "additional": "Aanvullende prompt",
@@ -707,7 +823,53 @@
     "remove": "Passkeys verwijderen",
     "removeLabel": "Passkeys van {{username}} verwijderen",
     "removeTitle": "Passkeys van {{name}} verwijderen?",
-    "removeBody": "{{username}} logt dan alleen met hun wachtwoord in, totdat die persoon weer een passkey toevoegt. Openstaande sessies blijven ingelogd."
+    "removeBody": "{{username}} logt dan alleen met hun wachtwoord in, totdat die persoon weer een passkey toevoegt. Openstaande sessies blijven ingelogd.",
+    "list": "Personen",
+    "add": "Lid toevoegen",
+    "addHint": "Ze loggen in met deze gebruikersnaam en dit wachtwoord, en kiezen meteen een eigen wachtwoord.",
+    "addButton": "Toevoegen",
+    "added": "{{name}} toegevoegd",
+    "taken": "Deze gebruikersnaam is al in gebruik.",
+    "invalid": "Controleer de velden: een gebruikersnaam met kleine letters, cijfers, punten, streepjes en underscores, en een wachtwoord van minstens 12 tekens.",
+    "username": "Gebruikersnaam",
+    "usernameHint": "Kleine letters, cijfers, punten, streepjes en underscores.",
+    "name": "Naam",
+    "initialPassword": "Beginwachtwoord",
+    "initialPasswordHint": "Minstens 12 tekens. Geef het zelf aan hen: ze vervangen het bij hun volgende inloggen.",
+    "role": "Rol",
+    "roles": {
+      "member": "Lid",
+      "tenant_admin": "Huishoudbeheerder"
+    },
+    "manage": "{{username}} beheren",
+    "open": "Beheren",
+    "back": "Alle leden",
+    "you": "Jij",
+    "disabled": "Uitgeschakeld",
+    "account": "Account",
+    "state": "Inloggen",
+    "stateEnabled": "Kan inloggen.",
+    "stateDisabled": "Uitgeschakeld: kan niet inloggen, en hun gegevens blijven bewaard.",
+    "disable": "Account uitschakelen",
+    "enable": "Account inschakelen",
+    "lastAdmin": "Het huishouden heeft een ingeschakelde beheerder nodig.",
+    "password": "Wachtwoord",
+    "passwordHint": "Als ze het zijn vergeten: ze kiezen bij hun volgende inloggen een nieuw wachtwoord, en al hun apparaten worden uitgelogd.",
+    "reset": "Een nieuw beginwachtwoord geven",
+    "resetTitle": "Geef {{name}} een nieuw beginwachtwoord",
+    "resetHint": "Alle apparaten van {{name}} worden uitgelogd. Hun passkeys blijven: ze hebben er nog steeds een nodig om in te loggen.",
+    "newPassword": "Nieuw beginwachtwoord",
+    "setPassword": "Wachtwoord instellen",
+    "passwordSet": "Nieuw beginwachtwoord ingesteld",
+    "passkeysRow": "Passkeys",
+    "deleteGroup": "Account verwijderen",
+    "delete": "Account verwijderen",
+    "deleteHint": "Verwijdert alles van hen, definitief.",
+    "deleteNeedsDisable": "Schakel het account uit om het te verwijderen.",
+    "deleteTitle": "{{name}} verwijderen?",
+    "deleteBody": "Alles van {{name}} wordt definitief verwijderd: hun gesprekken en bestanden, geheugen, vaardigheden, taken, instellingen en gebruik. Dit kan niet ongedaan worden gemaakt.",
+    "deleteBusy": "Een van hun antwoorden loopt nog. Probeer het opnieuw zodra het klaar is.",
+    "deleted": "{{name}} verwijderd"
   },
   "memory": {
     "title": "Geheugen",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internettoegang",
     "switchHint": "Laat de assistent het web doorzoeken, pagina's lezen en internet gebruiken"
+  },
+  "steps": {
+    "count_one": "{{count}} stap",
+    "count_other": "{{count}} stappen",
+    "earlier_one": "{{count}} eerdere stap",
+    "earlier_other": "{{count}} eerdere stappen"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Limieten voor wat de verzoeken van {{name}} gebruiken: externe modellen kosten geld, lokale modellen gebruiken de hardware van het huishouden, geteld in tokens. Een periode begint om middernacht in de tijdzone van dit apparaat, {{zone}}.",
+    "cost": "Kostenlimiet ({{currency}})",
+    "costHint": "Voor externe modellen. Leeg voor geen limiet.",
+    "costPeriod": "Periode kostenlimiet",
+    "tokens": "Tokenlimiet",
+    "tokensHint": "Voor lokale modellen: de tokens die ze lezen en schrijven. Leeg voor geen limiet.",
+    "tokensPeriod": "Periode tokenlimiet",
+    "none": "Geen limiet",
+    "periods": {
+      "day": "Per dag",
+      "week": "Per week, vanaf maandag",
+      "month": "Per maand"
+    },
+    "save": "Budget opslaan",
+    "saved": "Budget opgeslagen",
+    "invalid": "Voer een bedrag groter dan nul in, met maximaal 4 decimalen, en een heel aantal tokens.",
+    "failed": "Het budget kon niet worden opgeslagen.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% van de kostenlimiet van vandaag",
+        "week": "{{percent}}% van de kostenlimiet van deze week",
+        "month": "{{percent}}% van de kostenlimiet van deze maand"
+      },
+      "tokens": {
+        "day": "{{percent}}% van de tokenlimiet van vandaag",
+        "week": "{{percent}}% van de tokenlimiet van deze week",
+        "month": "{{percent}}% van de tokenlimiet van deze maand"
+      }
+    },
+    "until": "Het begint opnieuw op {{until}}.",
+    "warning": "Je hebt {{share}} gebruikt. Het begint opnieuw op {{until}}.",
+    "exhausted": "Het budget dat de huishoudbeheerder heeft ingesteld is op: {{share}}. Er wordt niets meer verstuurd tot {{until}}."
+  },
+  "devices": {
+    "title": "Apparaten",
+    "hint": "Elke browser waarin je bent ingelogd bij Sibillo is een van je apparaten. Terwijl die open is, kan de assistent er telkens met jouw goedkeuring om de locatie, een foto of een bestand vragen.",
+    "none": "Nog geen apparaten",
+    "thisDevice": "Dit apparaat",
+    "online": "Nu online",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Laatst gezien {{date}}",
+    "neverConnected": "Nog niet verbonden",
+    "browserOn": "{{browser}} op {{os}}",
+    "battery": "Batterij {{level}}%",
+    "batteryCharging": "Batterij {{level}}%, wordt opgeladen",
+    "rename": "Hernoemen",
+    "name": "Apparaatnaam",
+    "save": "Opslaan",
+    "renameFailed": "Het apparaat kon niet worden hernoemd",
+    "connections": "Verbindingen",
+    "connectionsOf": "Verbindingen van {{device}}",
+    "noConnections": "Geen verbindingen in de afgelopen 30 dagen",
+    "connectedFromTo": "Verbonden van {{from}} tot {{to}}",
+    "connectedSince": "Verbonden sinds {{from}}",
+    "pair": "Een apparaat koppelen",
+    "pairHint": "Koppel een van je eigen Linux-computers: installeer de Sibillo-apparaatservice erop, voer sudo sibillo-device pair uit met het adres van deze instantie, en typ hier de code die het toont.",
+    "pairingCode": "Koppelcode",
+    "lookUp": "Zoeken",
+    "lookUpFailed": "Er wacht geen apparaat op deze code: controleer hem, of voer sibillo-device pair opnieuw uit.",
+    "tooManyAttempts": "Er zijn te veel codes geprobeerd: wacht een paar minuten en probeer het opnieuw.",
+    "confirmTitle": "Dit apparaat koppelen?",
+    "requestFrom": "{{os}}, apparaatservice {{version}}",
+    "requestSource": "Gevraagd vanaf {{address}} op {{date}}",
+    "requestSourceUnknown": "Gevraagd op {{date}}",
+    "pairWarning": "Koppel alleen als deze code wordt getoond door je eigen computer. Een gekoppeld apparaat ontvangt de oproepen die je goedkeurt en beantwoordt ze: bevestig nooit een code die iemand anders je gaf.",
+    "pairConfirm": "Koppelen",
+    "cancel": "Annuleren",
+    "pairFailed": "Het apparaat kon niet worden gekoppeld",
+    "paired": "{{name}} is gekoppeld",
+    "neverConnectedPaired": "Nooit verbonden",
+    "deviceService": "Apparaatservice {{version}} op {{os}}",
+    "runsAs": "Draait als {{account}}",
+    "runsAsSudo": "Draait als {{account}}, met sudo",
+    "needsUpdateInstance": "De instantie moet worden bijgewerkt om met dit apparaat te communiceren.",
+    "needsUpdateDevice": "Dit apparaat moet worden bijgewerkt: werk sibillo-device erop bij.",
+    "revoke": "Intrekken",
+    "revokeTitle": "{{device}} intrekken?",
+    "revokeBody": "Het wordt meteen losgekoppeld en kan niet opnieuw verbinden: een browser wordt uitgelogd, en een computer moet opnieuw worden gekoppeld.",
+    "revokeThisBody": "Deze browser wordt meteen uitgelogd.",
+    "revokeFailed": "Het apparaat kon niet worden ingetrokken",
+    "takes": {
+      "current_location": "de locatie",
+      "take_photo": "een foto",
+      "pick_file": "een bestand",
+      "device_run_command": "de uitvoer van een opdracht",
+      "device_read_file": "de regels van een bestand",
+      "device_write_file": "een bestand geschreven",
+      "device_edit_file": "een bestand gewijzigd",
+      "device_list_directory": "een lijst van een map",
+      "device_find_files": "de gevonden bestanden",
+      "device_search_text": "de gevonden tekst"
+    },
+    "waiting": {
+      "title": "Wachten op een apparaat",
+      "online": "De assistent wacht op {{what}} van {{device}}.",
+      "offline": "De assistent wacht op {{what}} van {{device}}, dat offline is: de oproep bereikt het zodra Sibillo erop open is.",
+      "hint": "Je kunt stoppen met wachten, dan gaat de assistent zonder verder.",
+      "giveUp": "Stoppen met wachten"
+    },
+    "asked": {
+      "title": "Gevraagd aan dit apparaat",
+      "photo": "De assistent vraagt om een foto die met dit apparaat is gemaakt. Je hebt dat op een ander apparaat goedgekeurd.",
+      "file": "De assistent vraagt om een bestand van dit apparaat. Je hebt dat op een ander apparaat goedgekeurd.",
+      "decline": "Weigeren",
+      "takePhoto": "Foto maken",
+      "chooseFile": "Bestand kiezen"
+    }
+  },
+  "updates": {
+    "title": "Updates",
+    "hint": "De versie van Sibillo die deze server draait, en hoe je die bijwerkt.",
+    "version": "Versie",
+    "releasesTitle": "Releases",
+    "releasesHint": "Wat elke versie brengt, de oplossingen en wat je moet doen voordat je bijwerkt.",
+    "releases": "Releases en changelog",
+    "privacyTitle": "Sibillo controleert nooit op updates",
+    "privacy": "Sibillo controleert zelf nooit op nieuwe versies: het stuurt niets naar het project of naar iemand anders, om de privacy van je huishouden te respecteren. Controleren is aan jou: kijk af en toe naar de releases, vooral voor beveiligingsoplossingen.",
+    "howTitle": "Zo werk je bij",
+    "how": "Op de server, in de map van de installatie:",
+    "newCompose": "Wanneer een release een nieuw Compose-bestand nodig heeft, stopt Sibillo voordat er iets verandert en laat het dat weten. Deze opdracht schrijft het nieuwe bestand en behoudt je instellingen; start het daarna opnieuw:"
   }
 }

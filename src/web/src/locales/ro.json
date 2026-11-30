@@ -100,6 +100,58 @@
     "anotherQuote": "Alt citat",
     "placeholder": "Cu ce te pot ajuta?"
   },
+  "quotes": [
+    {
+      "text": "Oamenii sunt proști. Pot fi făcuți să creadă orice minciună, fie pentru că vor să creadă că e adevărat, fie pentru că se tem că e adevărat.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, Prima regulă a vrăjitorului"
+    },
+    {
+      "text": "Cel mai mare rău poate veni din cele mai bune intenții.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A doua regulă a vrăjitorului"
+    },
+    {
+      "text": "Pasiunea guvernează rațiunea, pentru bine sau pentru rău.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A treia regulă a vrăjitorului"
+    },
+    {
+      "text": "Există magie în iertarea sinceră: în iertarea pe care o oferi, dar și mai mult în cea pe care o primești.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A patra regulă a vrăjitorului"
+    },
+    {
+      "text": "Ia seama la ce fac oamenii, nu doar la ce spun, căci faptele vor trăda o minciună.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A cincea regulă a vrăjitorului"
+    },
+    {
+      "text": "Singurul suveran căruia îi poți permite să te conducă este rațiunea.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A șasea regulă a vrăjitorului"
+    },
+    {
+      "text": "Viața este viitorul, nu trecutul.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A șaptea regulă a vrăjitorului"
+    },
+    {
+      "text": "Merită victoria.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A opta regulă a vrăjitorului"
+    },
+    {
+      "text": "O contradicție nu poate exista în realitate. Nici parțial, nici în întregime.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A noua regulă a vrăjitorului"
+    },
+    {
+      "text": "A te abate de bunăvoie de la adevăr înseamnă a te trăda pe tine însuți.",
+      "author": "Terry Goodkind",
+      "work": "Sabia Adevărului, A zecea regulă a vrăjitorului"
+    }
+  ],
   "composer": {
     "label": "Mesaj",
     "placeholder": "Răspunde…",
@@ -149,7 +201,10 @@
     "newText": "Text nou",
     "reasoning": "Raționament",
     "startedByTask": "Pornită de sarcina {{name}}",
-    "startedByDeletedTask": "Pornită de sarcina {{name}}, între timp ștearsă"
+    "startedByDeletedTask": "Pornită de sarcina {{name}}, între timp ștearsă",
+    "toolName": "Instrument",
+    "toolDuration": "Durată",
+    "toolDecision": "Aprobare"
   },
   "activity": {
     "thinking": "Se gândește…",
@@ -181,7 +236,13 @@
       "deletedChat": "Într-un chat șters",
       "untitled": "Chat fără titlu"
     },
-    "usedOf": "A folosit {{name}} de la {{server}}"
+    "usedOf": "A folosit {{name}} de la {{server}}",
+    "browserOpened": "A deschis browserul",
+    "browserPage": "A deschis o pagină",
+    "browserRead": "A citit pagina",
+    "browserClicked": "A dat clic",
+    "browserTyped": "A scris",
+    "browserUsed": "A folosit browserul"
   },
   "rewind": {
     "title": "Trimiți mesajul editat?",
@@ -242,7 +303,8 @@
     "members": "Membri",
     "memory": "Memorie",
     "skills": "Abilități",
-    "tasks": "Sarcini"
+    "tasks": "Sarcini",
+    "instance": "Instanță"
   },
   "connection": {
     "title": "Adaugă o conexiune",
@@ -328,7 +390,8 @@
     "model_egress_refused": "Modelul acestui chat rulează la distanță și sunt permise doar modele locale, așa că nu s-a trimis nimic. Alege un model local în caseta de mesaj.",
     "model_tool_misuse": "Modelul a folosit în mod greșit unul dintre instrumentele sale, așa că nu a putut continua. Încearcă din nou sau alege alt model în caseta de mesaj.",
     "model_context_exceeded": "Modelul a rămas fără spațiu înainte să poată răspunde: conversația nu mai încape în fereastra sa de context. Începe o conversație nouă, alege alt model sau cere unui administrator gospodărie să mărească fereastra de context a serverului modelului (pentru Ollama, num_ctx).",
-    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit."
+    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit.",
+    "budget_exhausted": "Bugetul stabilit de administratorul gospodăriei tale a fost epuizat, așa că nimic nu a fost trimis. Cere-i să îl mărească sau așteaptă perioada următoare."
   },
   "update": {
     "ready": "O nouă versiune de Sibillo este gata",
@@ -340,7 +403,29 @@
     "day": "Ultimele 24 de ore",
     "month": "Ultimele 30 de zile",
     "context": "Context folosit",
-    "contextValue": "Context {{used}} din {{size}} tokenuri · {{percent}}%"
+    "contextValue": "Context {{used}} din {{size}} tokenuri · {{percent}}%",
+    "page": "Utilizare",
+    "hint": "Ce au consumat cererile tale către modele și cât mai rămâne din bugetul stabilit pentru tine de administratorul gospodăriei.",
+    "title": "Utilizare",
+    "noBudget": "Fără buget: nimic nu este limitat.",
+    "usedOf": "{{used}} din {{limit}}",
+    "since": "Din {{date}}",
+    "nothing": "Nimic consumat",
+    "local": "{{tokens}} pe modele locale",
+    "remote": "{{tokens}} pe modele la distanță",
+    "tokens_one": "{{formatted}} token",
+    "tokens_few": "{{formatted}} tokeni",
+    "tokens_other": "{{formatted}} de tokeni",
+    "requests_one": "{{formatted}} cerere",
+    "requests_few": "{{formatted}} cereri",
+    "requests_other": "{{formatted}} de cereri",
+    "unpriced_one": "{{formatted}} cerere către un model la distanță fără preț cunoscut, pe care nicio limită de cost nu o numără",
+    "unpriced_few": "{{formatted}} cereri către modele la distanță fără preț cunoscut, pe care nicio limită de cost nu le numără",
+    "unpriced_other": "{{formatted}} de cereri către modele la distanță fără preț cunoscut, pe care nicio limită de cost nu le numără",
+    "lastDays": "Ultimele 30 de zile",
+    "byMonth": "Pe lună",
+    "byModel": "Pe model",
+    "zone": "Zilele și lunile în fusul orar {{zone}}."
   },
   "files": {
     "fullView": "Vizualizare completă",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} din {{total}} active",
     "toolGroups": {
       "web": "Web",
+      "browser": "Browser",
       "commands": "Comenzi",
       "files": "Fișiere",
       "showing": "Afișarea fișierelor",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "Caută pe web",
       "read_page": "Citește pagini web",
+      "browser_goto": "Deschiderea paginilor în browser",
+      "browser_markdown": "Citirea paginii deschise",
+      "browser_tree": "Structura paginii deschise",
+      "browser_links": "Lista linkurilor paginii",
+      "browser_interactive_elements": "Lista elementelor care pot fi apăsate sau completate",
+      "browser_find_element": "Căutarea elementelor paginii",
+      "browser_click": "Apăsarea pe elemente",
+      "browser_fill": "Completarea câmpurilor",
+      "browser_press": "Apăsarea tastelor",
+      "browser_select_option": "Alegerea din meniuri",
+      "browser_set_checked": "Bifarea casetelor",
+      "browser_hover": "Indicarea elementelor",
+      "browser_scroll": "Derularea",
+      "browser_wait_for_selector": "Așteptarea unui element",
+      "browser_wait_for_state": "Așteptarea încărcării paginii",
+      "browser_evaluate": "Rularea scripturilor pe pagină",
+      "browser_extract": "Extragerea datelor din pagină",
+      "browser_run": "Rularea unui script de browser pe mai multe pagini",
+      "browser_download": "Descărcarea fișierelor cu browserul",
+      "browser_get_url": "Vederea adresei paginii deschise",
+      "browser_popups": "Trecerea la ferestrele deschise de pagină",
+      "browser_page_tools": "Vederea uneltelor paginii pentru agenți",
+      "browser_call_page_tool": "Folosirea uneltelor paginii pentru agenți",
       "run_command": "Rulează o comandă",
       "start_command": "Pornește o comandă în fundal",
       "check_command": "Verifică o comandă din fundal",
@@ -465,7 +574,17 @@
       "search_conversations": "Caută în chat-urile tale",
       "read_conversation": "Citește unul dintre chat-urile tale",
       "delegate": "Delegă munca",
-      "request_internet_access": "Cere acces la internet"
+      "request_internet_access": "Cere acces la internet",
+      "current_location": "Locația unui dispozitiv",
+      "take_photo": "Fotografie de pe un dispozitiv",
+      "pick_file": "Fișier de pe un dispozitiv",
+      "device_run_command": "Comenzi pe un dispozitiv",
+      "device_read_file": "Citirea fișierelor de pe un dispozitiv",
+      "device_write_file": "Scrierea fișierelor pe un dispozitiv",
+      "device_edit_file": "Modificarea fișierelor de pe un dispozitiv",
+      "device_list_directory": "Listarea directoarelor de pe un dispozitiv",
+      "device_find_files": "Căutarea fișierelor de pe un dispozitiv",
+      "device_search_text": "Căutarea textului pe un dispozitiv"
     },
     "cannotReason": "Acest model nu poate raționa.",
     "additional": "Instrucțiuni suplimentare",
@@ -716,7 +835,53 @@
     "remove": "Elimină passkey-urile",
     "removeLabel": "Elimină passkey-urile pentru {{username}}",
     "removeTitle": "Elimini passkey-urile pentru {{name}}?",
-    "removeBody": "{{username}} se va conecta apoi doar cu parola, până când adaugă din nou un passkey. Sesiunile deschise rămân conectate."
+    "removeBody": "{{username}} se va conecta apoi doar cu parola, până când adaugă din nou un passkey. Sesiunile deschise rămân conectate.",
+    "list": "Persoane",
+    "add": "Adaugă un membru",
+    "addHint": "Se conectează cu acest nume de utilizator și această parolă și își aleg imediat o parolă proprie.",
+    "addButton": "Adaugă",
+    "added": "Adăugat: {{name}}",
+    "taken": "Acest nume de utilizator este deja folosit.",
+    "invalid": "Verifică câmpurile: un nume de utilizator din litere mici, cifre, puncte, liniuțe și underscore, și o parolă de cel puțin 12 caractere.",
+    "username": "Nume de utilizator",
+    "usernameHint": "Litere mici, cifre, puncte, liniuțe și underscore.",
+    "name": "Nume",
+    "initialPassword": "Parolă inițială",
+    "initialPasswordHint": "Cel puțin 12 caractere. Predă-o personal: va fi înlocuită la următoarea conectare.",
+    "role": "Rol",
+    "roles": {
+      "member": "Membru",
+      "tenant_admin": "Administrator gospodărie"
+    },
+    "manage": "Gestionează {{username}}",
+    "open": "Gestionează",
+    "back": "Toți membrii",
+    "you": "Tu",
+    "disabled": "Dezactivat",
+    "account": "Cont",
+    "state": "Conectare",
+    "stateEnabled": "Se poate conecta.",
+    "stateDisabled": "Dezactivat: nu se poate conecta, iar datele sunt păstrate.",
+    "disable": "Dezactivează contul",
+    "enable": "Activează contul",
+    "lastAdmin": "Gospodăria are nevoie de un administrator activ.",
+    "password": "Parolă",
+    "passwordHint": "Dacă parola este uitată: se alege una nouă la următoarea conectare, iar toate dispozitivele persoanei sunt deconectate.",
+    "reset": "Stabilește o nouă parolă inițială",
+    "resetTitle": "Stabilește pentru {{name}} o nouă parolă inițială",
+    "resetHint": "Toate dispozitivele lui {{name}} sunt deconectate. Cheile de acces rămân: tot este nevoie de una pentru conectare.",
+    "newPassword": "Parolă inițială nouă",
+    "setPassword": "Setează parola",
+    "passwordSet": "Parolă inițială nouă setată",
+    "passkeysRow": "Chei de acces",
+    "deleteGroup": "Ștergerea contului",
+    "delete": "Șterge contul",
+    "deleteHint": "Șterge tot ce aparține acestei persoane, definitiv.",
+    "deleteNeedsDisable": "Dezactivează contul ca să îl poți șterge.",
+    "deleteTitle": "Ștergi pe {{name}}?",
+    "deleteBody": "Tot ce aparține lui {{name}} va fi șters definitiv: conversațiile și fișierele, memoria, abilitățile, sarcinile, setările și consumul. Nu poate fi anulat.",
+    "deleteBusy": "Unul dintre răspunsurile sale rulează încă. Încearcă din nou după ce se termină.",
+    "deleted": "{{name}} a fost șters"
   },
   "memory": {
     "title": "Memorie",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "Acces la internet",
     "switchHint": "Permite asistentului să caute pe web, să citească pagini și să folosească internetul"
+  },
+  "steps": {
+    "count_one": "{{count}} pas",
+    "count_few": "{{count}} pași",
+    "count_other": "{{count}} de pași",
+    "earlier_one": "{{count}} pas anterior",
+    "earlier_few": "{{count}} pași anteriori",
+    "earlier_other": "{{count}} de pași anteriori"
+  },
+  "budget": {
+    "title": "Buget",
+    "hint": "Limite pentru ce consumă cererile lui {{name}}: modelele la distanță costă bani, iar cele locale folosesc hardware-ul gospodăriei, numărat în tokeni. O perioadă începe la miezul nopții, după ora acestui dispozitiv, în fusul orar {{zone}}.",
+    "cost": "Limită de cost ({{currency}})",
+    "costHint": "Pentru modelele la distanță. Gol pentru fără limită.",
+    "costPeriod": "Perioada limitei de cost",
+    "tokens": "Limită de tokeni",
+    "tokensHint": "Pentru modelele locale: tokenii pe care îi citesc și îi scriu. Gol pentru fără limită.",
+    "tokensPeriod": "Perioada limitei de tokeni",
+    "none": "Fără limită",
+    "periods": {
+      "day": "Pe zi",
+      "week": "Pe săptămână, de luni",
+      "month": "Pe lună"
+    },
+    "save": "Salvează bugetul",
+    "saved": "Buget salvat",
+    "invalid": "Introdu o sumă mai mare decât zero, cu cel mult 4 zecimale, și un număr întreg de tokeni.",
+    "failed": "Bugetul nu a putut fi salvat.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% din limita de cost de astăzi",
+        "week": "{{percent}}% din limita de cost a acestei săptămâni",
+        "month": "{{percent}}% din limita de cost a acestei luni"
+      },
+      "tokens": {
+        "day": "{{percent}}% din limita de tokeni de astăzi",
+        "week": "{{percent}}% din limita de tokeni a acestei săptămâni",
+        "month": "{{percent}}% din limita de tokeni a acestei luni"
+      }
+    },
+    "until": "Începe din nou pe {{until}}.",
+    "warning": "Ai folosit {{share}}. Începe din nou pe {{until}}.",
+    "exhausted": "Bugetul stabilit de administratorul gospodăriei este epuizat: {{share}}. Nimic nu mai este trimis până pe {{until}}."
+  },
+  "devices": {
+    "title": "Dispozitive",
+    "hint": "Fiecare browser în care ești conectat la Sibillo este unul dintre dispozitivele tale. Cât timp este deschis, asistentul îl poate ruga, de fiecare dată cu aprobarea ta, pentru locație, o fotografie sau un fișier.",
+    "none": "Niciun dispozitiv încă",
+    "thisDevice": "Acest dispozitiv",
+    "online": "Online acum",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Ultima dată văzut: {{date}}",
+    "neverConnected": "Nu s-a conectat încă",
+    "browserOn": "{{browser}} pe {{os}}",
+    "battery": "Baterie {{level}}%",
+    "batteryCharging": "Baterie {{level}}%, se încarcă",
+    "rename": "Redenumește",
+    "name": "Numele dispozitivului",
+    "save": "Salvează",
+    "renameFailed": "Dispozitivul nu a putut fi redenumit",
+    "connections": "Conexiuni",
+    "connectionsOf": "Conexiunile lui {{device}}",
+    "noConnections": "Nicio conexiune în ultimele 30 de zile",
+    "connectedFromTo": "Conectat din {{from}} până în {{to}}",
+    "connectedSince": "Conectat din {{from}}",
+    "pair": "Asociază un dispozitiv",
+    "pairHint": "Asociază una dintre mașinile tale Linux: instalează pe ea serviciul dispozitivului Sibillo, rulează sudo sibillo-device pair cu adresa acestei instanțe și scrie aici codul pe care îl afișează.",
+    "pairingCode": "Cod de asociere",
+    "lookUp": "Caută",
+    "lookUpFailed": "Niciun dispozitiv nu așteaptă cu acest cod: verifică-l sau rulează din nou sibillo-device pair.",
+    "tooManyAttempts": "Au fost încercate prea multe coduri: așteaptă câteva minute și încearcă din nou.",
+    "confirmTitle": "Asociezi acest dispozitiv?",
+    "requestFrom": "{{os}}, serviciul dispozitivului {{version}}",
+    "requestSource": "Cerut de la {{address}} pe {{date}}",
+    "requestSourceUnknown": "Cerut pe {{date}}",
+    "pairWarning": "Asociază-l doar dacă acest cod este afișat de propria ta mașină. Un dispozitiv asociat primește apelurile pe care le aprobi și le răspunde: nu confirma niciodată un cod pe care ți l-a dat altcineva.",
+    "pairConfirm": "Asociază",
+    "cancel": "Anulează",
+    "pairFailed": "Dispozitivul nu a putut fi asociat",
+    "paired": "{{name}} este asociat",
+    "neverConnectedPaired": "Nu s-a conectat încă",
+    "deviceService": "Serviciul dispozitivului {{version}} pe {{os}}",
+    "runsAs": "Rulează ca {{account}}",
+    "runsAsSudo": "Rulează ca {{account}}, cu sudo",
+    "needsUpdateInstance": "Instanța are nevoie de o actualizare ca să comunice cu acest dispozitiv.",
+    "needsUpdateDevice": "Acest dispozitiv are nevoie de o actualizare: actualizează sibillo-device pe el.",
+    "revoke": "Revocă",
+    "revokeTitle": "Revoci {{device}}?",
+    "revokeBody": "Este deconectat imediat și nu se mai poate conecta din nou: un browser este deconectat, iar o mașină trebuie asociată din nou.",
+    "revokeThisBody": "Acest browser este deconectat imediat.",
+    "revokeFailed": "Dispozitivul nu a putut fi revocat",
+    "takes": {
+      "current_location": "locația",
+      "take_photo": "o fotografie",
+      "pick_file": "un fișier",
+      "device_run_command": "rezultatul unei comenzi",
+      "device_read_file": "liniile unui fișier",
+      "device_write_file": "un fișier scris",
+      "device_edit_file": "un fișier modificat",
+      "device_list_directory": "lista unui director",
+      "device_find_files": "fișierele găsite",
+      "device_search_text": "textul găsit"
+    },
+    "waiting": {
+      "title": "Se așteaptă un dispozitiv",
+      "online": "Asistentul așteaptă {{what}} de la {{device}}.",
+      "offline": "Asistentul așteaptă {{what}} de la {{device}}, care este offline: apelul ajunge la el de îndată ce Sibillo este deschis pe el.",
+      "hint": "Poți renunța, iar asistentul continuă fără el.",
+      "giveUp": "Renunță"
+    },
+    "asked": {
+      "title": "Cerut acestui dispozitiv",
+      "photo": "Asistentul cere o fotografie făcută cu acest dispozitiv. Cererea a fost aprobată pe alt dispozitiv.",
+      "file": "Asistentul cere un fișier de pe acest dispozitiv. Cererea a fost aprobată pe alt dispozitiv.",
+      "decline": "Refuză",
+      "takePhoto": "Fă o fotografie",
+      "chooseFile": "Alege fișierul"
+    }
+  },
+  "updates": {
+    "title": "Actualizări",
+    "hint": "Versiunea Sibillo rulată de acest server și cum o actualizezi.",
+    "version": "Versiune",
+    "releasesTitle": "Lansări",
+    "releasesHint": "Ce aduce fiecare versiune, corecturile și ce trebuie făcut înainte de actualizare.",
+    "releases": "Lansări și jurnalul modificărilor",
+    "privacyTitle": "Sibillo nu verifică niciodată actualizările",
+    "privacy": "Sibillo nu verifică de la sine versiunile noi: nu trimite nimic proiectului sau altcuiva, pentru a respecta confidențialitatea gospodăriei. Verificarea ține de tine: uită-te din când în când la lansări, mai ales la corecturile de securitate.",
+    "howTitle": "Cum actualizezi",
+    "how": "Pe server, în directorul instalării:",
+    "newCompose": "Când o lansare cere un fișier Compose nou, Sibillo se oprește înainte să schimbe ceva și anunță. Această comandă scrie fișierul nou și păstrează setările tale; apoi pornește-l din nou:"
   }
 }

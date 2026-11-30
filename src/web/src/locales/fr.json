@@ -100,6 +100,58 @@
     "anotherQuote": "Une autre citation",
     "placeholder": "Que puis-je faire pour vous ?"
   },
+  "quotes": [
+    {
+      "text": "Les gens sont stupides. On peut leur faire croire n'importe quel mensonge, soit parce qu'ils veulent y croire, soit parce qu'ils ont peur que ce soit vrai.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Première Règle du magicien"
+    },
+    {
+      "text": "Le plus grand mal peut naître des meilleures intentions.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Deuxième Règle du magicien"
+    },
+    {
+      "text": "La passion gouverne la raison, pour le meilleur comme pour le pire.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Troisième Règle du magicien"
+    },
+    {
+      "text": "Il y a de la magie dans le pardon sincère : dans celui que tu donnes, mais plus encore dans celui que tu reçois.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Quatrième Règle du magicien"
+    },
+    {
+      "text": "Observe ce que font les gens, pas seulement ce qu'ils disent, car les actes trahiront le mensonge.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Cinquième Règle du magicien"
+    },
+    {
+      "text": "Le seul souverain que tu puisses laisser te gouverner, c'est la raison.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Sixième Règle du magicien"
+    },
+    {
+      "text": "La vie, c'est l'avenir, pas le passé.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Septième Règle du magicien"
+    },
+    {
+      "text": "Mérite la victoire.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Huitième Règle du magicien"
+    },
+    {
+      "text": "Une contradiction ne peut exister dans la réalité, ni en partie ni dans son ensemble.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Neuvième Règle du magicien"
+    },
+    {
+      "text": "Se détourner volontairement de la vérité, c'est trahir son propre être.",
+      "author": "Terry Goodkind",
+      "work": "L'Épée de vérité, Dixième Règle du magicien"
+    }
+  ],
   "composer": {
     "label": "Message",
     "placeholder": "Répondre…",
@@ -149,7 +201,10 @@
     "newText": "Nouveau texte",
     "reasoning": "Raisonnement",
     "startedByTask": "Démarrée par la tâche {{name}}",
-    "startedByDeletedTask": "Démarrée par la tâche {{name}}, depuis supprimée"
+    "startedByDeletedTask": "Démarrée par la tâche {{name}}, depuis supprimée",
+    "toolName": "Outil",
+    "toolDuration": "Durée",
+    "toolDecision": "Approbation"
   },
   "activity": {
     "thinking": "Réflexion…",
@@ -181,7 +236,13 @@
       "deletedChat": "Dans une discussion supprimée",
       "untitled": "Discussion sans titre"
     },
-    "usedOf": "A utilisé {{name}} de {{server}}"
+    "usedOf": "A utilisé {{name}} de {{server}}",
+    "browserOpened": "Navigateur ouvert",
+    "browserPage": "Page ouverte",
+    "browserRead": "Page lue",
+    "browserClicked": "Clic",
+    "browserTyped": "Saisie",
+    "browserUsed": "Navigateur utilisé"
   },
   "rewind": {
     "title": "Envoyer le message modifié ?",
@@ -242,7 +303,8 @@
     "members": "Membres",
     "memory": "Mémoire",
     "skills": "Compétences",
-    "tasks": "Tâches"
+    "tasks": "Tâches",
+    "instance": "Instance"
   },
   "connection": {
     "title": "Ajouter une connexion",
@@ -328,7 +390,8 @@
     "model_egress_refused": "Le modèle de cette discussion est distant, et seuls les modèles locaux sont autorisés : rien n'a été envoyé. Choisis un modèle local dans la zone de message.",
     "model_tool_misuse": "Le modèle a continué d'utiliser l'un de ses outils de manière incorrecte, et n'a pas pu continuer. Réessaie, ou choisis un autre modèle dans la zone de message.",
     "model_context_exceeded": "Le modèle a manqué de place avant de pouvoir répondre : la conversation ne tient plus dans sa fenêtre de contexte. Démarre une nouvelle conversation, choisis un autre modèle, ou demande à un administrateur du foyer d'agrandir la fenêtre de contexte du serveur du modèle (pour Ollama, num_ctx).",
-    "run_step_limit": "L'assistant s'est arrêté après de nombreuses étapes, avant d'avoir terminé. Demande-lui de continuer : il reprendra là où il s'est arrêté."
+    "run_step_limit": "L'assistant s'est arrêté après de nombreuses étapes, avant d'avoir terminé. Demande-lui de continuer : il reprendra là où il s'est arrêté.",
+    "budget_exhausted": "Le budget défini pour toi par l'administrateur de ton foyer est épuisé, donc rien n'a été envoyé. Demande-lui de l'augmenter, ou attends la période suivante."
   },
   "update": {
     "ready": "Une nouvelle version de Sibillo est prête",
@@ -340,7 +403,29 @@
     "day": "Dernières 24 heures",
     "month": "Derniers 30 jours",
     "context": "Contexte utilisé",
-    "contextValue": "Contexte : {{used}} sur {{size}} tokens · {{percent}} %"
+    "contextValue": "Contexte : {{used}} sur {{size}} tokens · {{percent}} %",
+    "page": "Utilisation",
+    "hint": "Ce que tes requêtes ont utilisé des modèles, et ce qu'il reste du budget défini pour toi par un administrateur du foyer.",
+    "title": "Utilisation",
+    "noBudget": "Aucun budget : rien n'est limité.",
+    "usedOf": "{{used}} sur {{limit}}",
+    "since": "Depuis le {{date}}",
+    "nothing": "Rien d'utilisé",
+    "local": "{{tokens}} sur des modèles locaux",
+    "remote": "{{tokens}} sur des modèles distants",
+    "tokens_one": "{{formatted}} jeton",
+    "tokens_many": "{{formatted}} de jetons",
+    "tokens_other": "{{formatted}} jetons",
+    "requests_one": "{{formatted}} requête",
+    "requests_many": "{{formatted}} de requêtes",
+    "requests_other": "{{formatted}} requêtes",
+    "unpriced_one": "{{formatted}} requête vers un modèle distant sans prix connu, qu'aucun plafond de coût ne compte",
+    "unpriced_many": "{{formatted}} de requêtes vers des modèles distants sans prix connu, qu'aucun plafond de coût ne compte",
+    "unpriced_other": "{{formatted}} requêtes vers des modèles distants sans prix connu, qu'aucun plafond de coût ne compte",
+    "lastDays": "30 derniers jours",
+    "byMonth": "Par mois",
+    "byModel": "Par modèle",
+    "zone": "Jours et mois dans le fuseau {{zone}}."
   },
   "files": {
     "fullView": "Vue complète",
@@ -420,6 +505,7 @@
     "toolsOn": "{{on}} sur {{total}} activés",
     "toolGroups": {
       "web": "Web",
+      "browser": "Navigateur",
       "commands": "Commandes",
       "files": "Fichiers",
       "showing": "Affichage de fichiers",
@@ -434,6 +520,29 @@
     "toolNames": {
       "web_search": "Rechercher sur le web",
       "read_page": "Lire des pages web",
+      "browser_goto": "Ouvrir des pages dans le navigateur",
+      "browser_markdown": "Lire la page ouverte",
+      "browser_tree": "Présenter le plan de la page ouverte",
+      "browser_links": "Lister les liens de la page",
+      "browser_interactive_elements": "Lister ce qui peut être cliqué ou rempli",
+      "browser_find_element": "Trouver des éléments de la page",
+      "browser_click": "Cliquer",
+      "browser_fill": "Saisir dans des champs",
+      "browser_press": "Appuyer sur des touches",
+      "browser_select_option": "Choisir dans des menus",
+      "browser_set_checked": "Cocher des cases",
+      "browser_hover": "Survoler des éléments",
+      "browser_scroll": "Faire défiler",
+      "browser_wait_for_selector": "Attendre un élément",
+      "browser_wait_for_state": "Attendre le chargement de la page",
+      "browser_evaluate": "Exécuter des scripts dans la page",
+      "browser_extract": "Extraire des données de la page",
+      "browser_run": "Exécuter un script de navigateur sur plusieurs pages",
+      "browser_download": "Télécharger des fichiers avec le navigateur",
+      "browser_get_url": "Voir l'adresse de la page ouverte",
+      "browser_popups": "Passer aux fenêtres ouvertes par la page",
+      "browser_page_tools": "Voir les outils de la page pour les agents",
+      "browser_call_page_tool": "Utiliser les outils de la page pour les agents",
       "run_command": "Exécuter une commande",
       "start_command": "Lancer une commande en arrière-plan",
       "check_command": "Vérifier une commande en arrière-plan",
@@ -465,7 +574,17 @@
       "search_conversations": "Rechercher dans tes discussions",
       "read_conversation": "Lire une de tes discussions",
       "delegate": "Déléguer du travail",
-      "request_internet_access": "Demander l'accès à internet"
+      "request_internet_access": "Demander l'accès à internet",
+      "current_location": "Position d'un appareil",
+      "take_photo": "Photo d'un appareil",
+      "pick_file": "Fichier d'un appareil",
+      "device_run_command": "Commandes sur un appareil",
+      "device_read_file": "Lire des fichiers sur un appareil",
+      "device_write_file": "Écrire des fichiers sur un appareil",
+      "device_edit_file": "Modifier des fichiers sur un appareil",
+      "device_list_directory": "Lister des dossiers sur un appareil",
+      "device_find_files": "Trouver des fichiers sur un appareil",
+      "device_search_text": "Rechercher du texte sur un appareil"
     },
     "cannotReason": "Ce modèle ne sait pas raisonner.",
     "additional": "Instructions supplémentaires",
@@ -716,7 +835,53 @@
     "remove": "Supprimer les passkeys",
     "removeLabel": "Supprimer les passkeys de {{username}}",
     "removeTitle": "Supprimer les passkeys de {{name}} ?",
-    "removeBody": "{{username}} se connectera alors avec son mot de passe seul, jusqu'à ce qu'une passkey soit à nouveau ajoutée. Ses sessions ouvertes restent connectées."
+    "removeBody": "{{username}} se connectera alors avec son mot de passe seul, jusqu'à ce qu'une passkey soit à nouveau ajoutée. Ses sessions ouvertes restent connectées.",
+    "list": "Personnes",
+    "add": "Ajouter un membre",
+    "addHint": "Ils se connectent avec ce nom d'utilisateur et ce mot de passe, puis choisissent aussitôt leur propre mot de passe.",
+    "addButton": "Ajouter",
+    "added": "{{name}} a été ajouté",
+    "taken": "Ce nom d'utilisateur est déjà pris.",
+    "invalid": "Vérifie les champs : le nom d'utilisateur ne peut contenir que des lettres minuscules, des chiffres, des points, des tirets et des tirets bas, et le mot de passe doit compter au moins 12 caractères.",
+    "username": "Nom d'utilisateur",
+    "usernameHint": "Lettres minuscules, chiffres, points, tirets et tirets bas.",
+    "name": "Nom",
+    "initialPassword": "Mot de passe initial",
+    "initialPasswordHint": "Au moins 12 caractères. Donne-le-leur toi-même : ils le remplaceront à leur prochaine connexion.",
+    "role": "Rôle",
+    "roles": {
+      "member": "Membre",
+      "tenant_admin": "Administrateur du foyer"
+    },
+    "manage": "Gérer {{username}}",
+    "open": "Gérer",
+    "back": "Tous les membres",
+    "you": "Toi",
+    "disabled": "Désactivé",
+    "account": "Compte",
+    "state": "Connexion",
+    "stateEnabled": "Peut se connecter.",
+    "stateDisabled": "Désactivé : ne peut pas se connecter, et ses données sont conservées.",
+    "disable": "Désactiver le compte",
+    "enable": "Activer le compte",
+    "lastAdmin": "Le foyer a besoin d'un administrateur activé.",
+    "password": "Mot de passe",
+    "passwordHint": "S'il l'a oublié : il en choisit un nouveau à sa prochaine connexion, et tous ses appareils sont déconnectés.",
+    "reset": "Donner un nouveau mot de passe initial",
+    "resetTitle": "Donner à {{name}} un nouveau mot de passe initial",
+    "resetHint": "Tous les appareils de {{name}} sont déconnectés. Ses clés d'accès restent : il en a toujours besoin pour se connecter.",
+    "newPassword": "Nouveau mot de passe initial",
+    "setPassword": "Définir le mot de passe",
+    "passwordSet": "Nouveau mot de passe initial défini",
+    "passkeysRow": "Clés d'accès",
+    "deleteGroup": "Suppression du compte",
+    "delete": "Supprimer le compte",
+    "deleteHint": "Supprime définitivement toutes ses données.",
+    "deleteNeedsDisable": "Désactive le compte pour pouvoir le supprimer.",
+    "deleteTitle": "Supprimer {{name}} ?",
+    "deleteBody": "Toutes les données de {{name}} seront supprimées définitivement : ses conversations et fichiers, sa mémoire, ses compétences, ses tâches, ses réglages et son utilisation. Cette action est irréversible.",
+    "deleteBusy": "Une de ses réponses est encore en cours. Réessaie une fois qu'elle sera terminée.",
+    "deleted": "{{name}} supprimé"
   },
   "memory": {
     "title": "Mémoire",
@@ -1098,5 +1263,137 @@
   "internet": {
     "switch": "Accès à Internet",
     "switchHint": "Permet à l'assistant de rechercher sur le web, de lire des pages et d'utiliser Internet"
+  },
+  "steps": {
+    "count_one": "{{count}} étape",
+    "count_many": "{{count}} d'étapes",
+    "count_other": "{{count}} étapes",
+    "earlier_one": "{{count}} étape précédente",
+    "earlier_many": "{{count}} d'étapes précédentes",
+    "earlier_other": "{{count}} étapes précédentes"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Limites sur ce qu'utilisent les requêtes de {{name}} : les modèles distants coûtent de l'argent, tandis que les modèles locaux utilisent le matériel du foyer, et se comptent en jetons. Une période commence à minuit, à l'heure du fuseau horaire de cet appareil, {{zone}}.",
+    "cost": "Plafond de coût ({{currency}})",
+    "costHint": "Pour les modèles distants. Vide pour aucune limite.",
+    "costPeriod": "Période du plafond de coût",
+    "tokens": "Plafond de jetons",
+    "tokensHint": "Pour les modèles locaux : les jetons qu'ils lisent et écrivent. Vide pour aucune limite.",
+    "tokensPeriod": "Période du plafond de jetons",
+    "none": "Aucune limite",
+    "periods": {
+      "day": "Par jour",
+      "week": "Par semaine, à partir du lundi",
+      "month": "Par mois"
+    },
+    "save": "Enregistrer le budget",
+    "saved": "Budget enregistré",
+    "invalid": "Saisis un montant supérieur à zéro, avec 4 décimales au maximum, et un nombre entier de jetons.",
+    "failed": "Le budget n'a pas pu être enregistré.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % du plafond de coût d'aujourd'hui",
+        "week": "{{percent}} % du plafond de coût de cette semaine",
+        "month": "{{percent}} % du plafond de coût de ce mois"
+      },
+      "tokens": {
+        "day": "{{percent}} % du plafond de jetons d'aujourd'hui",
+        "week": "{{percent}} % du plafond de jetons de cette semaine",
+        "month": "{{percent}} % du plafond de jetons de ce mois"
+      }
+    },
+    "until": "Il recommence le {{until}}.",
+    "warning": "Tu as utilisé {{share}}. Il recommence le {{until}}.",
+    "exhausted": "Le budget défini par l'administrateur de ton foyer est épuisé : {{share}}. Rien d'autre n'est envoyé jusqu'au {{until}}."
+  },
+  "devices": {
+    "title": "Appareils",
+    "hint": "Chaque navigateur où tu es connecté à Sibillo est l'un de tes appareils. Tant qu'il est ouvert, l'assistant peut lui demander, à chaque fois avec ton approbation, sa position, une photo ou un fichier.",
+    "none": "Aucun appareil pour l'instant",
+    "thisDevice": "Cet appareil",
+    "online": "En ligne maintenant",
+    "onlineBadge": "En ligne",
+    "offlineBadge": "Hors ligne",
+    "lastSeen": "Vu pour la dernière fois le {{date}}",
+    "neverConnected": "Pas encore connecté",
+    "browserOn": "{{browser}} sur {{os}}",
+    "battery": "Batterie {{level}} %",
+    "batteryCharging": "Batterie {{level}} %, en charge",
+    "rename": "Renommer",
+    "name": "Nom de l'appareil",
+    "save": "Enregistrer",
+    "renameFailed": "L'appareil n'a pas pu être renommé",
+    "connections": "Connexions",
+    "connectionsOf": "Connexions de {{device}}",
+    "noConnections": "Aucune connexion au cours des 30 derniers jours",
+    "connectedFromTo": "Connecté du {{from}} au {{to}}",
+    "connectedSince": "Connecté depuis le {{from}}",
+    "pair": "Associer un appareil",
+    "pairHint": "Associe l'une de tes machines Linux : installe dessus le service d'appareil Sibillo, exécute sudo sibillo-device pair avec l'adresse de cette instance, puis saisis ici le code affiché.",
+    "pairingCode": "Code d'association",
+    "lookUp": "Rechercher",
+    "lookUpFailed": "Aucun appareil n'attend avec ce code : vérifie-le, ou exécute à nouveau sibillo-device pair.",
+    "tooManyAttempts": "Trop de codes ont été essayés : attends quelques minutes et réessaie.",
+    "confirmTitle": "Associer cet appareil ?",
+    "requestFrom": "{{os}}, service d'appareil {{version}}",
+    "requestSource": "Demandé depuis {{address}} le {{date}}",
+    "requestSourceUnknown": "Demandé le {{date}}",
+    "pairWarning": "Associe-le seulement si ce code est affiché par ta propre machine. Un appareil associé reçoit les appels que tu approuves et y répond : ne confirme jamais un code qu'une autre personne t'a donné.",
+    "pairConfirm": "Associer",
+    "cancel": "Annuler",
+    "pairFailed": "L'appareil n'a pas pu être associé",
+    "paired": "{{name}} est associé",
+    "neverConnectedPaired": "Pas encore connecté",
+    "deviceService": "Service d'appareil {{version}} sur {{os}}",
+    "runsAs": "S'exécute en tant que {{account}}",
+    "runsAsSudo": "S'exécute en tant que {{account}}, avec sudo",
+    "needsUpdateInstance": "L'instance doit être mise à jour pour communiquer avec cet appareil.",
+    "needsUpdateDevice": "Cet appareil doit être mis à jour : mets à jour sibillo-device dessus.",
+    "revoke": "Révoquer",
+    "revokeTitle": "Révoquer {{device}} ?",
+    "revokeBody": "Il est déconnecté immédiatement et ne pourra plus se reconnecter : un navigateur est déconnecté, et une machine doit être associée à nouveau.",
+    "revokeThisBody": "Ce navigateur est déconnecté immédiatement.",
+    "revokeFailed": "L'appareil n'a pas pu être révoqué",
+    "takes": {
+      "current_location": "sa position",
+      "take_photo": "une photo",
+      "pick_file": "un fichier",
+      "device_run_command": "la sortie d'une commande",
+      "device_read_file": "les lignes d'un fichier",
+      "device_write_file": "un fichier écrit",
+      "device_edit_file": "un fichier modifié",
+      "device_list_directory": "la liste d'un dossier",
+      "device_find_files": "les fichiers trouvés",
+      "device_search_text": "le texte trouvé"
+    },
+    "waiting": {
+      "title": "En attente d'un appareil",
+      "online": "L'assistant attend {{what}} de {{device}}.",
+      "offline": "L'assistant attend {{what}} de {{device}}, qui est hors ligne : l'appel lui parviendra dès que Sibillo sera ouvert dessus.",
+      "hint": "Tu peux renoncer, et l'assistant continuera sans lui.",
+      "giveUp": "Renoncer"
+    },
+    "asked": {
+      "title": "Demandé à cet appareil",
+      "photo": "L'assistant demande une photo prise avec cet appareil. Tu l'as approuvé sur un autre appareil.",
+      "file": "L'assistant demande un fichier de cet appareil. Tu l'as approuvé sur un autre appareil.",
+      "decline": "Refuser",
+      "takePhoto": "Prendre une photo",
+      "chooseFile": "Choisir un fichier"
+    }
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "hint": "La version de Sibillo exécutée par ce serveur, et la manière de la mettre à jour.",
+    "version": "Version",
+    "releasesTitle": "Versions",
+    "releasesHint": "Ce qu'apporte chaque version, ses corrections, et ce qu'il faut faire avant de mettre à jour.",
+    "releases": "Versions et journal des modifications",
+    "privacyTitle": "Sibillo ne vérifie jamais les mises à jour",
+    "privacy": "Sibillo ne vérifie jamais seul les nouvelles versions : il n'envoie rien au projet ni à personne d'autre, pour respecter la vie privée de ton foyer. La vérification te revient : consulte les versions de temps en temps, surtout pour les correctifs de sécurité.",
+    "howTitle": "Comment mettre à jour",
+    "how": "Sur le serveur, dans le dossier de l'installation :",
+    "newCompose": "Lorsqu'une version nécessite un nouveau fichier Compose, Sibillo s'arrête avant de modifier quoi que ce soit et le signale. Cette commande écrit le nouveau fichier et conserve tes réglages ; relance-le ensuite :"
   }
 }

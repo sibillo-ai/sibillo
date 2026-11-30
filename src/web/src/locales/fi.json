@@ -100,6 +100,58 @@
     "anotherQuote": "Toinen sitaatti",
     "placeholder": "Miten voin auttaa?"
   },
+  "quotes": [
+    {
+      "text": "Ihmiset ovat tyhmiä. Heidät voi saada uskomaan mihin tahansa valheeseen, joko siksi, että he haluavat uskoa sen todeksi, tai siksi, että pelkäävät sen olevan totta.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon ensimmäinen sääntö"
+    },
+    {
+      "text": "Suurinta vahinkoa voi aiheuttaa parhaista aikeista.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon toinen sääntö"
+    },
+    {
+      "text": "Intohimo hallitsee järkeä, parempaan tai pahempaan.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon kolmas sääntö"
+    },
+    {
+      "text": "Vilpittömässä anteeksiannossa on taikaa: siinä anteeksiannossa, jonka annat, mutta vielä enemmän siinä, jonka saat.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon neljäs sääntö"
+    },
+    {
+      "text": "Tarkkaile ihmisten tekoja, etkä vain sitä, mitä he sanovat, sillä teot paljastavat valheen.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon viides sääntö"
+    },
+    {
+      "text": "Ainoa hallitsija, jonka annat hallita itseäsi, on järki.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon kuudes sääntö"
+    },
+    {
+      "text": "Elämä on tulevaisuutta, ei menneisyyttä.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon seitsemäs sääntö"
+    },
+    {
+      "text": "Ansaitse voitto.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon kahdeksas sääntö"
+    },
+    {
+      "text": "Ristiriita ei voi olla todellisuudessa, ei osittain eikä kokonaan.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon yhdeksäs sääntö"
+    },
+    {
+      "text": "Tahallinen kääntyminen pois totuudesta on petos itseäsi kohtaan.",
+      "author": "Terry Goodkind",
+      "work": "Totuuden miekka, velhon kymmenes sääntö"
+    }
+  ],
   "composer": {
     "label": "Viesti",
     "placeholder": "Vastaa…",
@@ -148,7 +200,10 @@
     "newText": "Uusi teksti",
     "reasoning": "Päättely",
     "startedByTask": "Tehtävän {{name}} aloittama",
-    "startedByDeletedTask": "Tehtävän {{name}} aloittama, sittemmin poistettu"
+    "startedByDeletedTask": "Tehtävän {{name}} aloittama, sittemmin poistettu",
+    "toolName": "Työkalu",
+    "toolDuration": "Kesto",
+    "toolDecision": "Hyväksyntä"
   },
   "activity": {
     "thinking": "Ajattelee…",
@@ -180,7 +235,13 @@
       "deletedChat": "Poistetussa chatissa",
       "untitled": "Nimetön chat"
     },
-    "usedOf": "Käytti palvelun {{server}} työkalua {{name}}"
+    "usedOf": "Käytti palvelun {{server}} työkalua {{name}}",
+    "browserOpened": "Avasi selaimen",
+    "browserPage": "Avasi sivun",
+    "browserRead": "Luki sivun",
+    "browserClicked": "Klikkasi",
+    "browserTyped": "Kirjoitti",
+    "browserUsed": "Käytti selainta"
   },
   "rewind": {
     "title": "Lähetetäänkö muokattu viesti?",
@@ -239,7 +300,8 @@
     "members": "Jäsenet",
     "memory": "Muisti",
     "skills": "Taidot",
-    "tasks": "Tehtävät"
+    "tasks": "Tehtävät",
+    "instance": "Instanssi"
   },
   "connection": {
     "title": "Lisää yhteys",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Tämän chatin malli toimii etänä, ja vain paikalliset mallit ovat sallittuja, joten mitään ei lähetetty. Valitse paikallinen malli viestikentästä.",
     "model_tool_misuse": "Malli käytti yhtä työkaluaan jatkuvasti väärin, joten se ei voinut jatkaa. Yritä uudelleen tai valitse toinen malli viestikentästä.",
     "model_context_exceeded": "Mallilta loppui tila ennen kuin se ehti vastata: keskustelu ei enää mahdu sen konteksti-ikkunaan. Aloita uusi keskustelu, valitse toinen malli tai pyydä kotitalouden pääkäyttäjää suurentamaan mallin palvelimen konteksti-ikkunaa (Ollamassa num_ctx).",
-    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi."
+    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi.",
+    "budget_exhausted": "Kotitalouden pääkäyttäjän sinulle asettama budjetti on käytetty loppuun, joten mitään ei lähetetty. Pyydä häntä nostamaan rajaa tai odota seuraavaa jaksoa."
   },
   "update": {
     "ready": "Uusi Sibillo-versio on valmis",
@@ -335,7 +398,26 @@
     "day": "Viimeiset 24 tuntia",
     "month": "Viimeiset 30 päivää",
     "context": "Käytetty konteksti",
-    "contextValue": "Konteksti {{used}} / {{size}} tokenia · {{percent}} %"
+    "contextValue": "Konteksti {{used}} / {{size}} tokenia · {{percent}} %",
+    "page": "Käyttö",
+    "hint": "Mitä pyyntösi malleille ovat käyttäneet ja paljonko on jäljellä kotitalouden pääkäyttäjän asettamasta budjetista.",
+    "title": "Käyttö",
+    "noBudget": "Ei budjettia: mitään ei rajoiteta.",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "Alkaen {{date}}",
+    "nothing": "Ei käyttöä",
+    "local": "{{tokens}} paikallisilla malleilla",
+    "remote": "{{tokens}} etämalleilla",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokenia",
+    "requests_one": "{{formatted}} pyyntö",
+    "requests_other": "{{formatted}} pyyntöä",
+    "unpriced_one": "{{formatted}} pyyntö etämallille ilman tunnettua hintaa, jota mikään kustannusraja ei laske",
+    "unpriced_other": "{{formatted}} pyyntöä etämalleille ilman tunnettua hintaa, joita mikään kustannusraja ei laske",
+    "lastDays": "Viimeiset 30 päivää",
+    "byMonth": "Kuukausittain",
+    "byModel": "Mallin mukaan",
+    "zone": "Päivät ja kuukaudet aikavyöhykkeellä {{zone}}."
   },
   "files": {
     "fullView": "Koko näkymä",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}}/{{total}} päällä",
     "toolGroups": {
       "web": "Verkko",
+      "browser": "Selain",
       "commands": "Komennot",
       "files": "Tiedostot",
       "showing": "Tiedostojen näyttäminen",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Hae verkosta",
       "read_page": "Lue verkkosivuja",
+      "browser_goto": "Avaa sivuja selaimessa",
+      "browser_markdown": "Lue avoin sivu",
+      "browser_tree": "Hahmottele avoin sivu",
+      "browser_links": "Listaa sivun linkit",
+      "browser_interactive_elements": "Listaa, mitä voi klikata tai täyttää",
+      "browser_find_element": "Etsi sivun elementtejä",
+      "browser_click": "Klikkaa",
+      "browser_fill": "Kirjoita kenttiin",
+      "browser_press": "Paina näppäimiä",
+      "browser_select_option": "Valitse valikosta",
+      "browser_set_checked": "Valitse ruutuja",
+      "browser_hover": "Osoita elementtejä",
+      "browser_scroll": "Vieritä",
+      "browser_wait_for_selector": "Odota elementtiä",
+      "browser_wait_for_state": "Odota sivun latautumista",
+      "browser_evaluate": "Suorita skriptejä sivulla",
+      "browser_extract": "Poimi tietoa sivulta",
+      "browser_run": "Suorita selainskripti useilla sivuilla",
+      "browser_download": "Lataa tiedostoja selaimella",
+      "browser_get_url": "Näytä avoimen sivun osoite",
+      "browser_popups": "Siirry sivun avaamiin ikkunoihin",
+      "browser_page_tools": "Näytä sivun työkalut agenteille",
+      "browser_call_page_tool": "Käytä sivun työkaluja agenteille",
       "run_command": "Suorita komento",
       "start_command": "Käynnistä komento taustalla",
       "check_command": "Tarkista taustakomennon tila",
@@ -460,7 +566,17 @@
       "search_conversations": "Etsi chateistasi",
       "read_conversation": "Lue yksi chateistasi",
       "delegate": "Delegoi työ",
-      "request_internet_access": "Pyydä pääsyä internetiin"
+      "request_internet_access": "Pyydä pääsyä internetiin",
+      "current_location": "Laitteen sijainti",
+      "take_photo": "Kuva laitteelta",
+      "pick_file": "Tiedosto laitteelta",
+      "device_run_command": "Komennot laitteella",
+      "device_read_file": "Lue tiedostoja laitteella",
+      "device_write_file": "Kirjoita tiedostoja laitteella",
+      "device_edit_file": "Muokkaa tiedostoja laitteella",
+      "device_list_directory": "Listaa kansioita laitteella",
+      "device_find_files": "Etsi tiedostoja laitteella",
+      "device_search_text": "Hae tekstiä laitteella"
     },
     "cannotReason": "Tämä malli ei osaa päätellä.",
     "additional": "Lisäohje",
@@ -707,7 +823,53 @@
     "remove": "Poista passkeyt",
     "removeLabel": "Poista käyttäjän {{username}} passkeyt",
     "removeTitle": "Poistetaanko käyttäjän {{name}} passkeyt?",
-    "removeBody": "{{username}} kirjautuu sen jälkeen sisään pelkällä salasanalla, kunnes hän lisää passkeyn uudelleen. Hänen avoimet istuntonsa pysyvät kirjautuneina."
+    "removeBody": "{{username}} kirjautuu sen jälkeen sisään pelkällä salasanalla, kunnes hän lisää passkeyn uudelleen. Hänen avoimet istuntonsa pysyvät kirjautuneina.",
+    "list": "Ihmiset",
+    "add": "Lisää jäsen",
+    "addHint": "He kirjautuvat sisään tällä käyttäjätunnuksella ja salasanalla, ja valitsevat heti oman salasanansa.",
+    "addButton": "Lisää",
+    "added": "{{name}} lisätty",
+    "taken": "Tämä käyttäjätunnus on jo käytössä.",
+    "invalid": "Tarkista kentät: käyttäjätunnus saa sisältää pieniä kirjaimia, numeroita, pisteitä, viivoja ja alaviivoja, ja salasanan on oltava vähintään 12 merkkiä.",
+    "username": "Käyttäjätunnus",
+    "usernameHint": "Pieniä kirjaimia, numeroita, pisteitä, viivoja ja alaviivoja.",
+    "name": "Nimi",
+    "initialPassword": "Alkusalasana",
+    "initialPasswordHint": "Vähintään 12 merkkiä. Anna se itse: he vaihtavat sen seuraavalla kirjautumiskerrallaan.",
+    "role": "Rooli",
+    "roles": {
+      "member": "Jäsen",
+      "tenant_admin": "Kotitalouden pääkäyttäjä"
+    },
+    "manage": "Hallitse käyttäjää {{username}}",
+    "open": "Hallitse",
+    "back": "Kaikki jäsenet",
+    "you": "Sinä",
+    "disabled": "Pois käytöstä",
+    "account": "Tili",
+    "state": "Kirjautuminen",
+    "stateEnabled": "Voi kirjautua sisään.",
+    "stateDisabled": "Pois käytöstä: ei voi kirjautua sisään, ja tiedot säilytetään.",
+    "disable": "Poista tili käytöstä",
+    "enable": "Ota tili käyttöön",
+    "lastAdmin": "Kotitaloudella on oltava käytössä oleva pääkäyttäjä.",
+    "password": "Salasana",
+    "passwordHint": "Jos he unohtivat salasanansa: he valitsevat uuden seuraavalla kirjautumiskerrallaan, ja kaikki heidän laitteensa kirjataan ulos.",
+    "reset": "Anna uusi alkusalasana",
+    "resetTitle": "Anna käyttäjälle {{name}} uusi alkusalasana",
+    "resetHint": "Kaikki käyttäjän {{name}} laitteet kirjataan ulos. Hänen pääsyavaimensa säilyvät, joten hän tarvitsee yhä yhden kirjautuakseen sisään.",
+    "newPassword": "Uusi alkusalasana",
+    "setPassword": "Aseta salasana",
+    "passwordSet": "Uusi alkusalasana asetettu",
+    "passkeysRow": "Pääsyavaimet",
+    "deleteGroup": "Tilin poistaminen",
+    "delete": "Poista tili",
+    "deleteHint": "Poistaa kaiken heidän tietonsa pysyvästi.",
+    "deleteNeedsDisable": "Poista tili ensin käytöstä, jotta voit poistaa sen.",
+    "deleteTitle": "Poistetaanko {{name}}?",
+    "deleteBody": "Kaikki käyttäjän {{name}} tiedot poistetaan pysyvästi: keskustelut ja tiedostot, muisti, taidot, tehtävät, asetukset ja käyttö. Tätä ei voi peruuttaa.",
+    "deleteBusy": "Yksi heidän vastauksistaan on vielä käynnissä. Yritä uudelleen, kun se on päättynyt.",
+    "deleted": "{{name}} poistettu"
   },
   "memory": {
     "title": "Muisti",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internetyhteys",
     "switchHint": "Antaa avustajan hakea verkosta, lukea sivuja ja käyttää internetiä"
+  },
+  "steps": {
+    "count_one": "{{count}} vaihe",
+    "count_other": "{{count}} vaihetta",
+    "earlier_one": "{{count}} aiempi vaihe",
+    "earlier_other": "{{count}} aiempaa vaihetta"
+  },
+  "budget": {
+    "title": "Budjetti",
+    "hint": "Rajat sille, mitä käyttäjän {{name}} pyynnöt kuluttavat: etämallit maksavat, paikalliset mallit käyttävät kotitalouden laitteistoa, ja ne lasketaan tokeneina. Jakso alkaa keskiyöllä tämän laitteen aikavyöhykkeen mukaan: {{zone}}.",
+    "cost": "Kustannusraja ({{currency}})",
+    "costHint": "Etämalleille. Jätä tyhjäksi, jos rajaa ei ole.",
+    "costPeriod": "Kustannusrajan jakso",
+    "tokens": "Tokenraja",
+    "tokensHint": "Paikallisille malleille: niiden lukemat ja kirjoittamat tokenit. Jätä tyhjäksi, jos rajaa ei ole.",
+    "tokensPeriod": "Tokenrajan jakso",
+    "none": "Ei rajaa",
+    "periods": {
+      "day": "Päivittäin",
+      "week": "Viikoittain, maanantaista alkaen",
+      "month": "Kuukausittain"
+    },
+    "save": "Tallenna budjetti",
+    "saved": "Budjetti tallennettu",
+    "invalid": "Anna summa, joka on suurempi kuin nolla ja enintään 4 desimaalia, sekä kokonaisluku tokeneita.",
+    "failed": "Budjettia ei voitu tallentaa.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % tämän päivän kustannusrajasta",
+        "week": "{{percent}} % tämän viikon kustannusrajasta",
+        "month": "{{percent}} % tämän kuukauden kustannusrajasta"
+      },
+      "tokens": {
+        "day": "{{percent}} % tämän päivän tokenrajasta",
+        "week": "{{percent}} % tämän viikon tokenrajasta",
+        "month": "{{percent}} % tämän kuukauden tokenrajasta"
+      }
+    },
+    "until": "Se alkaa taas {{until}}.",
+    "warning": "Olet käyttänyt {{share}}. Se alkaa taas {{until}}.",
+    "exhausted": "Kotitalouden pääkäyttäjän asettama budjetti on käytetty: {{share}}. Lisää ei lähetetä ennen kuin {{until}}."
+  },
+  "devices": {
+    "title": "Laitteet",
+    "hint": "Jokainen selain, jossa olet kirjautunut Sibillomiin, on yksi laitteistasi. Kun se on auki, avustaja voi pyytää siltä sijaintia, kuvaa tai tiedostoa, ja joka kerta sinun on hyväksyttävä pyyntö.",
+    "none": "Ei vielä laitteita",
+    "thisDevice": "Tämä laite",
+    "online": "Yhteydessä nyt",
+    "onlineBadge": "Yhteydessä",
+    "offlineBadge": "Ei yhteyttä",
+    "lastSeen": "Viimeksi nähty {{date}}",
+    "neverConnected": "Ei vielä yhdistetty",
+    "browserOn": "{{browser}}, {{os}}",
+    "battery": "Akku {{level}} %",
+    "batteryCharging": "Akku {{level}} %, latautuu",
+    "rename": "Nimeä uudelleen",
+    "name": "Laitteen nimi",
+    "save": "Tallenna",
+    "renameFailed": "Laitteen nimeä ei voitu muuttaa",
+    "connections": "Yhteydet",
+    "connectionsOf": "Laitteen {{device}} yhteydet",
+    "noConnections": "Ei yhteyksiä viimeisen 30 päivän aikana",
+    "connectedFromTo": "Yhdistetty {{from}}–{{to}}",
+    "connectedSince": "Yhdistetty {{from}} lähtien",
+    "pair": "Yhdistä laite",
+    "pairHint": "Yhdistä yksi omista Linux-koneistasi: asenna sille Sibillo-laitepalvelu, aja komento sudo sibillo-device pair tämän instanssin osoitteella ja kirjoita tähän koodi, jonka kone näyttää.",
+    "pairingCode": "Yhdistämiskoodi",
+    "lookUp": "Hae",
+    "lookUpFailed": "Tällä koodilla ei odota mitään laitetta: tarkista koodi tai aja komento sibillo-device pair uudelleen.",
+    "tooManyAttempts": "Liian monta koodia on kokeiltu: odota muutama minuutti ja yritä uudelleen.",
+    "confirmTitle": "Yhdistetäänkö tämä laite?",
+    "requestFrom": "{{os}}, laitepalvelu {{version}}",
+    "requestSource": "Pyydetty osoitteesta {{address}} {{date}}",
+    "requestSourceUnknown": "Pyydetty {{date}}",
+    "pairWarning": "Yhdistä laite vain, jos oma koneesi näyttää tämän koodin. Yhdistetty laite vastaanottaa hyväksymiesi kutsujen ja vastaa niihin, joten älä koskaan vahvista koodia, jonka joku muu antoi sinulle.",
+    "pairConfirm": "Yhdistä",
+    "cancel": "Peruuta",
+    "pairFailed": "Laitetta ei voitu yhdistää",
+    "paired": "{{name}} on yhdistetty",
+    "neverConnectedPaired": "Ei vielä yhdistetty",
+    "deviceService": "Laitepalvelu {{version}}, {{os}}",
+    "runsAs": "Toimii käyttäjänä {{account}}",
+    "runsAsSudo": "Toimii käyttäjänä {{account}}, sudo-oikeuksilla",
+    "needsUpdateInstance": "Instanssi tarvitsee päivityksen, jotta se voi puhua tämän laitteen kanssa.",
+    "needsUpdateDevice": "Tämä laite tarvitsee päivityksen: päivitä sille sibillo-device.",
+    "revoke": "Peru",
+    "revokeTitle": "Perutaanko laite {{device}}?",
+    "revokeBody": "Se katkaistaan heti eikä se voi yhdistää uudelleen: selaimesta kirjataan ulos, ja kone on yhdistettävä uudelleen.",
+    "revokeThisBody": "Tämä selain kirjataan heti ulos.",
+    "revokeFailed": "Laitetta ei voitu perua",
+    "takes": {
+      "current_location": "sen sijainti",
+      "take_photo": "kuva",
+      "pick_file": "tiedosto",
+      "device_run_command": "komennon tuloste",
+      "device_read_file": "tiedoston rivit",
+      "device_write_file": "kirjoitettu tiedosto",
+      "device_edit_file": "muutettu tiedosto",
+      "device_list_directory": "kansion lista",
+      "device_find_files": "löydetyt tiedostot",
+      "device_search_text": "löydetty teksti"
+    },
+    "waiting": {
+      "title": "Odotetaan laitetta",
+      "online": "Avustaja odottaa laitteelta {{device}} seuraavaa: {{what}}.",
+      "offline": "Avustaja odottaa laitteelta {{device}} seuraavaa: {{what}}. Laite ei ole yhteydessä, joten kutsu saavuttaa sen, kun Sibillo on auki sillä.",
+      "hint": "Voit luopua odottamisesta, ja avustaja jatkaa ilman sitä.",
+      "giveUp": "Luovu"
+    },
+    "asked": {
+      "title": "Tältä laitteelta pyydetty",
+      "photo": "Avustaja pyytää kuvaa, joka on otettu tällä laitteella. Hyväksyit pyynnön toisella laitteella.",
+      "file": "Avustaja pyytää tiedostoa tältä laitteelta. Hyväksyit pyynnön toisella laitteella.",
+      "decline": "Hylkää",
+      "takePhoto": "Ota kuva",
+      "chooseFile": "Valitse tiedosto"
+    }
+  },
+  "updates": {
+    "title": "Päivitykset",
+    "hint": "Tämän palvelimen käyttämä Sibillon versio ja ohje päivittämiseen.",
+    "version": "Versio",
+    "releasesTitle": "Julkaisut",
+    "releasesHint": "Mitä kukin versio tuo mukanaan, sen korjaukset ja mitä tehdä ennen päivittämistä.",
+    "releases": "Julkaisut ja muutosloki",
+    "privacyTitle": "Sibillo ei koskaan tarkista päivityksiä",
+    "privacy": "Sibillo ei tarkista uusia versioita itsestään: se ei lähetä mitään projektille eikä kenellekään muulle, jotta kotitaloutesi yksityisyys säilyy. Tarkistaminen on sinun vastuullasi: katso julkaisut silloin tällöin, erityisesti tietoturvakorjausten vuoksi.",
+    "howTitle": "Näin päivität",
+    "how": "Palvelimella asennuskansiossa:",
+    "newCompose": "Kun julkaisu tarvitsee uuden Compose-tiedoston, Sibillo pysähtyy ennen kuin muuttaa mitään ja kertoo tästä. Tämä komento kirjoittaa uuden tiedoston ja säilyttää asetuksesi; käynnistä sen jälkeen uudelleen:"
   }
 }

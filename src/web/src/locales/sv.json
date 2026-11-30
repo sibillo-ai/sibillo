@@ -100,6 +100,58 @@
     "anotherQuote": "Ett annat citat",
     "placeholder": "Vad kan jag hjälpa till med?"
   },
+  "quotes": [
+    {
+      "text": "Människor är dumma. De kan få att tro på vilken lögn som helst, antingen för att de vill att den ska vara sann eller för att de är rädda för att den är sann.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens första regel"
+    },
+    {
+      "text": "Den största skadan kan uppstå ur de bästa avsikter.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens andra regel"
+    },
+    {
+      "text": "Passionen styr förnuftet, på gott eller ont.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens tredje regel"
+    },
+    {
+      "text": "Det finns magi i uppriktig förlåtelse: i förlåtelsen du ger, men ännu mer i förlåtelsen du tar emot.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens fjärde regel"
+    },
+    {
+      "text": "Akta dig för vad människor gör, inte bara för vad de säger, för handlingar förråder en lögn.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens femte regel"
+    },
+    {
+      "text": "Den enda härskare du kan tillåta att styra dig är förnuftet.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens sjätte regel"
+    },
+    {
+      "text": "Livet är framtiden, inte det förflutna.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens sjunde regel"
+    },
+    {
+      "text": "Förtjäna segern.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens åttonde regel"
+    },
+    {
+      "text": "En motsägelse kan inte existera i verkligheten. Varken delvis eller helt.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens nionde regel"
+    },
+    {
+      "text": "Att medvetet vända sig bort från sanningen är förräderi mot sig själv.",
+      "author": "Terry Goodkind",
+      "work": "Sanningens svärd, Trollkarlens tionde regel"
+    }
+  ],
   "composer": {
     "label": "Meddelande",
     "placeholder": "Svara…",
@@ -148,7 +200,10 @@
     "newText": "Ny text",
     "reasoning": "Resonemang",
     "startedByTask": "Startad av uppgiften {{name}}",
-    "startedByDeletedTask": "Startad av uppgiften {{name}}, som sedan raderades"
+    "startedByDeletedTask": "Startad av uppgiften {{name}}, som sedan raderades",
+    "toolName": "Verktyg",
+    "toolDuration": "Varaktighet",
+    "toolDecision": "Godkännande"
   },
   "activity": {
     "thinking": "Tänker…",
@@ -180,7 +235,13 @@
       "deletedChat": "I en raderad chatt",
       "untitled": "Namnlös chatt"
     },
-    "usedOf": "Använde {{name}} från {{server}}"
+    "usedOf": "Använde {{name}} från {{server}}",
+    "browserOpened": "Öppnade webbläsaren",
+    "browserPage": "Öppnade en sida",
+    "browserRead": "Läste sidan",
+    "browserClicked": "Klickade",
+    "browserTyped": "Skrev",
+    "browserUsed": "Använde webbläsaren"
   },
   "rewind": {
     "title": "Skicka det redigerade meddelandet?",
@@ -239,7 +300,8 @@
     "members": "Medlemmar",
     "memory": "Minne",
     "skills": "Färdigheter",
-    "tasks": "Uppgifter"
+    "tasks": "Uppgifter",
+    "instance": "Instans"
   },
   "connection": {
     "title": "Lägg till en anslutning",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Den här chattens modell körs externt, och bara lokala modeller är tillåtna, så inget skickades. Välj en lokal modell i meddelanderutan.",
     "model_tool_misuse": "Modellen fortsatte använda ett av sina verktyg på fel sätt, så den kunde inte fortsätta. Försök igen, eller välj en annan modell i meddelanderutan.",
     "model_context_exceeded": "Modellen fick slut på plats innan den kunde svara: konversationen får inte längre plats i dess kontextfönster. Starta en ny konversation, välj en annan modell, eller be en hushållsadministratör ge modellens server ett större kontextfönster (för Ollama, num_ctx).",
-    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade."
+    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade.",
+    "budget_exhausted": "Budgeten som ditt hushålls administratör har satt för dig är slut, så inget skickades. Be dem höja den eller vänta till nästa period."
   },
   "update": {
     "ready": "En ny version av Sibillo är klar",
@@ -335,7 +398,26 @@
     "day": "Senaste 24 timmarna",
     "month": "Senaste 30 dagarna",
     "context": "Använd kontext",
-    "contextValue": "Kontext {{used}} av {{size}} tokens · {{percent}} %"
+    "contextValue": "Kontext {{used}} av {{size}} tokens · {{percent}} %",
+    "page": "Användning",
+    "hint": "Vad dina förfrågningar till modellerna har använt, och vad som återstår av den budget som en hushållsadministratör har satt för dig.",
+    "title": "Användning",
+    "noBudget": "Ingen budget: inget är begränsat.",
+    "usedOf": "{{used}} av {{limit}}",
+    "since": "Sedan {{date}}",
+    "nothing": "Inget använt",
+    "local": "{{tokens}} på lokala modeller",
+    "remote": "{{tokens}} på externa modeller",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokens",
+    "requests_one": "{{formatted}} förfrågan",
+    "requests_other": "{{formatted}} förfrågningar",
+    "unpriced_one": "{{formatted}} förfrågan till en extern modell utan känt pris, som ingen kostnadsgräns räknar",
+    "unpriced_other": "{{formatted}} förfrågningar till externa modeller utan känt pris, som ingen kostnadsgräns räknar",
+    "lastDays": "Senaste 30 dagarna",
+    "byMonth": "Per månad",
+    "byModel": "Per modell",
+    "zone": "Dagar och månader i {{zone}}."
   },
   "files": {
     "fullView": "Full vy",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} av {{total}} påslagna",
     "toolGroups": {
       "web": "Webb",
+      "browser": "Webbläsare",
       "commands": "Kommandon",
       "files": "Filer",
       "showing": "Visar filer",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Sök på webben",
       "read_page": "Läs webbsidor",
+      "browser_goto": "Öppna sidor i webbläsaren",
+      "browser_markdown": "Läs den öppna sidan",
+      "browser_tree": "Visa översikten över den öppna sidan",
+      "browser_links": "Lista sidans länkar",
+      "browser_interactive_elements": "Lista det som kan klickas på eller fyllas i",
+      "browser_find_element": "Hitta element på sidan",
+      "browser_click": "Klicka",
+      "browser_fill": "Skriv i fält",
+      "browser_press": "Tryck på tangenter",
+      "browser_select_option": "Välj från menyer",
+      "browser_set_checked": "Bocka i rutor",
+      "browser_hover": "Peka på element",
+      "browser_scroll": "Scrolla",
+      "browser_wait_for_selector": "Vänta på ett element",
+      "browser_wait_for_state": "Vänta tills sidan har laddats",
+      "browser_evaluate": "Kör skript på sidan",
+      "browser_extract": "Hämta data från sidan",
+      "browser_run": "Kör ett webbläsarskript på flera sidor",
+      "browser_download": "Ladda ner filer med webbläsaren",
+      "browser_get_url": "Se adressen till den öppna sidan",
+      "browser_popups": "Byt till fönster som sidan öppnade",
+      "browser_page_tools": "Se sidans verktyg för agenter",
+      "browser_call_page_tool": "Använd sidans verktyg för agenter",
       "run_command": "Kör ett kommando",
       "start_command": "Starta ett kommando i bakgrunden",
       "check_command": "Kontrollera ett kommando i bakgrunden",
@@ -460,7 +566,17 @@
       "search_conversations": "Sök i dina chattar",
       "read_conversation": "Läs en av dina chattar",
       "delegate": "Delegera arbete",
-      "request_internet_access": "Be om internetåtkomst"
+      "request_internet_access": "Be om internetåtkomst",
+      "current_location": "Enhetens plats",
+      "take_photo": "Foto från en enhet",
+      "pick_file": "Fil från en enhet",
+      "device_run_command": "Kommandon på en enhet",
+      "device_read_file": "Läs filer på en enhet",
+      "device_write_file": "Skriv filer på en enhet",
+      "device_edit_file": "Ändra filer på en enhet",
+      "device_list_directory": "Lista mappar på en enhet",
+      "device_find_files": "Hitta filer på en enhet",
+      "device_search_text": "Sök text på en enhet"
     },
     "cannotReason": "Den här modellen kan inte resonera.",
     "additional": "Ytterligare instruktion",
@@ -707,7 +823,53 @@
     "remove": "Ta bort passnycklar",
     "removeLabel": "Ta bort passnycklarna för {{username}}",
     "removeTitle": "Ta bort passnycklarna för {{name}}?",
-    "removeBody": "{{username}} loggar då in med bara sitt lösenord, tills personen lägger till en passnyckel igen. Personens öppna sessioner förblir inloggade."
+    "removeBody": "{{username}} loggar då in med bara sitt lösenord, tills personen lägger till en passnyckel igen. Personens öppna sessioner förblir inloggade.",
+    "list": "Personer",
+    "add": "Lägg till en medlem",
+    "addHint": "De loggar in med det här användarnamnet och lösenordet, och väljer genast ett eget lösenord.",
+    "addButton": "Lägg till",
+    "added": "{{name}} har lagts till",
+    "taken": "Användarnamnet är upptaget.",
+    "invalid": "Kontrollera fälten: ett användarnamn med små bokstäver, siffror, punkter, bindestreck och understreck, och ett lösenord på minst 12 tecken.",
+    "username": "Användarnamn",
+    "usernameHint": "Små bokstäver, siffror, punkter, bindestreck och understreck.",
+    "name": "Namn",
+    "initialPassword": "Startlösenord",
+    "initialPasswordHint": "Minst 12 tecken. Ge det till dem personligen: de byter det vid sin nästa inloggning.",
+    "role": "Roll",
+    "roles": {
+      "member": "Medlem",
+      "tenant_admin": "Hushållsadministratör"
+    },
+    "manage": "Hantera {{username}}",
+    "open": "Hantera",
+    "back": "Alla medlemmar",
+    "you": "Du",
+    "disabled": "Inaktiverad",
+    "account": "Konto",
+    "state": "Inloggning",
+    "stateEnabled": "Kan logga in.",
+    "stateDisabled": "Inaktiverad: kan inte logga in, och deras data sparas.",
+    "disable": "Inaktivera konto",
+    "enable": "Aktivera konto",
+    "lastAdmin": "Hushållet behöver en aktiverad administratör.",
+    "password": "Lösenord",
+    "passwordHint": "Om de har glömt det: de väljer ett nytt vid nästa inloggning, och alla deras enheter loggas ut.",
+    "reset": "Ge ett nytt startlösenord",
+    "resetTitle": "Ge {{name}} ett nytt startlösenord",
+    "resetHint": "Alla enheter för {{name}} loggas ut. Deras nycklar (passkeys) finns kvar: de behöver fortfarande en för att logga in.",
+    "newPassword": "Nytt startlösenord",
+    "setPassword": "Ange lösenord",
+    "passwordSet": "Nytt startlösenord angivet",
+    "passkeysRow": "Nycklar (passkeys)",
+    "deleteGroup": "Radera kontot",
+    "delete": "Radera konto",
+    "deleteHint": "Raderar allt som hör till dem, för gott.",
+    "deleteNeedsDisable": "Inaktivera kontot för att kunna radera det.",
+    "deleteTitle": "Radera {{name}}?",
+    "deleteBody": "Allt som hör till {{name}} raderas för gott: konversationer och filer, minne, färdigheter, uppgifter, inställningar och användning. Detta kan inte ångras.",
+    "deleteBusy": "Ett av svaren pågår fortfarande. Försök igen när det har avslutats.",
+    "deleted": "{{name}} har raderats"
   },
   "memory": {
     "title": "Minne",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Internetåtkomst",
     "switchHint": "Låter assistenten söka på webben, läsa sidor och använda internet"
+  },
+  "steps": {
+    "count_one": "{{count}} steg",
+    "count_other": "{{count}} steg",
+    "earlier_one": "{{count}} tidigare steg",
+    "earlier_other": "{{count}} tidigare steg"
+  },
+  "budget": {
+    "title": "Budget",
+    "hint": "Gränser för vad förfrågningar från {{name}} använder: externa modeller kostar pengar, lokala använder hushållets maskinvara, räknat i tokens. En period börjar vid midnatt i enhetens tidszon, {{zone}}.",
+    "cost": "Kostnadsgräns ({{currency}})",
+    "costHint": "För externa modeller. Tomt för ingen gräns.",
+    "costPeriod": "Period för kostnadsgräns",
+    "tokens": "Tokengräns",
+    "tokensHint": "För lokala modeller: tokens de läser och skriver. Tomt för ingen gräns.",
+    "tokensPeriod": "Period för tokengräns",
+    "none": "Ingen gräns",
+    "periods": {
+      "day": "Per dag",
+      "week": "Per vecka, från måndag",
+      "month": "Per månad"
+    },
+    "save": "Spara budget",
+    "saved": "Budget sparad",
+    "invalid": "Ange ett belopp större än noll, med högst 4 decimaler, och ett heltal av tokens.",
+    "failed": "Budgeten kunde inte sparas.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % av dagens kostnadsgräns",
+        "week": "{{percent}} % av veckans kostnadsgräns",
+        "month": "{{percent}} % av månadens kostnadsgräns"
+      },
+      "tokens": {
+        "day": "{{percent}} % av dagens tokengräns",
+        "week": "{{percent}} % av veckans tokengräns",
+        "month": "{{percent}} % av månadens tokengräns"
+      }
+    },
+    "until": "Det börjar om den {{until}}.",
+    "warning": "Du har använt {{share}}. Det börjar om den {{until}}.",
+    "exhausted": "Budgeten som hushållets administratör har satt är slut: {{share}}. Inget mer skickas förrän {{until}}."
+  },
+  "devices": {
+    "title": "Enheter",
+    "hint": "Varje webbläsare där du är inloggad i Sibillo är en av dina enheter. Medan den är öppen kan assistenten be om platsen, ett foto eller en fil från den, med ditt godkännande varje gång.",
+    "none": "Inga enheter än",
+    "thisDevice": "Den här enheten",
+    "online": "Online nu",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Senast sedd {{date}}",
+    "neverConnected": "Inte ansluten än",
+    "browserOn": "{{browser}} på {{os}}",
+    "battery": "Batteri {{level}} %",
+    "batteryCharging": "Batteri {{level}} %, laddas",
+    "rename": "Byt namn",
+    "name": "Enhetens namn",
+    "save": "Spara",
+    "renameFailed": "Enheten kunde inte byta namn",
+    "connections": "Anslutningar",
+    "connectionsOf": "Anslutningar för {{device}}",
+    "noConnections": "Inga anslutningar de senaste 30 dagarna",
+    "connectedFromTo": "Ansluten från {{from}} till {{to}}",
+    "connectedSince": "Ansluten sedan {{from}}",
+    "pair": "Parkoppla en enhet",
+    "pairHint": "Parkoppla en av dina egna Linux-datorer: installera Sibillos enhetstjänst på den, kör sudo sibillo-device pair med adressen till den här instansen och skriv här in koden som den visar.",
+    "pairingCode": "Parkopplingskod",
+    "lookUp": "Sök",
+    "lookUpFailed": "Ingen enhet väntar med den här koden: kontrollera den, eller kör sibillo-device pair igen.",
+    "tooManyAttempts": "För många koder har testats: vänta några minuter och försök igen.",
+    "confirmTitle": "Parkoppla den här enheten?",
+    "requestFrom": "{{os}}, enhetstjänst {{version}}",
+    "requestSource": "Begärd från {{address}} den {{date}}",
+    "requestSourceUnknown": "Begärd den {{date}}",
+    "pairWarning": "Parkoppla bara om koden visas av din egen dator. En parkopplad enhet tar emot de anrop du godkänner och svarar på dem: bekräfta aldrig en kod som någon annan har gett dig.",
+    "pairConfirm": "Parkoppla",
+    "cancel": "Avbryt",
+    "pairFailed": "Enheten kunde inte parkopplas",
+    "paired": "{{name}} är parkopplad",
+    "neverConnectedPaired": "Aldrig ansluten än",
+    "deviceService": "Enhetstjänst {{version}} på {{os}}",
+    "runsAs": "Körs som {{account}}",
+    "runsAsSudo": "Körs som {{account}}, med sudo",
+    "needsUpdateInstance": "Instansen behöver uppdateras för att kunna prata med den här enheten.",
+    "needsUpdateDevice": "Den här enheten behöver uppdateras: uppdatera sibillo-device på den.",
+    "revoke": "Återkalla",
+    "revokeTitle": "Återkalla {{device}}?",
+    "revokeBody": "Den kopplas från direkt och kan inte ansluta igen: en webbläsare loggas ut, och en dator måste parkopplas på nytt.",
+    "revokeThisBody": "Den här webbläsaren loggas ut direkt.",
+    "revokeFailed": "Enheten kunde inte återkallas",
+    "takes": {
+      "current_location": "platsen",
+      "take_photo": "ett foto",
+      "pick_file": "en fil",
+      "device_run_command": "resultatet av ett kommando",
+      "device_read_file": "raderna i en fil",
+      "device_write_file": "en skriven fil",
+      "device_edit_file": "en ändrad fil",
+      "device_list_directory": "innehållet i en mapp",
+      "device_find_files": "de hittade filerna",
+      "device_search_text": "den hittade texten"
+    },
+    "waiting": {
+      "title": "Väntar på en enhet",
+      "online": "Assistenten väntar på {{what}} från {{device}}.",
+      "offline": "Assistenten väntar på {{what}} från {{device}}, som är offline: anropet når den så snart Sibillo är öppet på den.",
+      "hint": "Du kan avbryta, och assistenten fortsätter utan den.",
+      "giveUp": "Ge upp"
+    },
+    "asked": {
+      "title": "Begärt från den här enheten",
+      "photo": "Assistenten begär ett foto taget med den här enheten. Du godkände det på en annan enhet.",
+      "file": "Assistenten begär en fil från den här enheten. Du godkände det på en annan enhet.",
+      "decline": "Neka",
+      "takePhoto": "Ta foto",
+      "chooseFile": "Välj fil"
+    }
+  },
+  "updates": {
+    "title": "Uppdateringar",
+    "hint": "Vilken version av Sibillo den här servern kör, och hur du uppdaterar den.",
+    "version": "Version",
+    "releasesTitle": "Utgåvor",
+    "releasesHint": "Vad varje version innebär, dess rättelser och vad du ska göra innan du uppdaterar.",
+    "releases": "Utgåvor och ändringslogg",
+    "privacyTitle": "Sibillo kontrollerar aldrig efter uppdateringar",
+    "privacy": "Sibillo kontrollerar aldrig av sig själv efter nya versioner: det skickar ingenting till projektet eller till någon annan, för att respektera ditt hushålls integritet. Att kontrollera är upp till dig: titta på utgåvorna då och då, framför allt för säkerhetsrättelser.",
+    "howTitle": "Så uppdaterar du",
+    "how": "På servern, i installationens mapp:",
+    "newCompose": "När en utgåva kräver en ny Compose-fil stoppar Sibillo innan något ändras och säger till om det. Det här kommandot skriver den nya filen och behåller dina inställningar; starta sedan om den:"
   }
 }

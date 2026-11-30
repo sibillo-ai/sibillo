@@ -100,6 +100,58 @@
     "anotherQuote": "Nukuu nyingine",
     "placeholder": "Ninaweza kukusaidia na nini?"
   },
+  "quotes": [
+    {
+      "text": "Watu ni wajinga. Wanaweza kufanywa kuamini uongo wowote, kwa sababu wanataka kuamini kuwa ni kweli au kwa sababu wanaogopa kuwa ni kweli.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Kwanza ya Mchawi"
+    },
+    {
+      "text": "Madhara makubwa zaidi yanaweza kutokana na nia njema kabisa.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Pili ya Mchawi"
+    },
+    {
+      "text": "Shauku hutawala akili, kwa heri au kwa shari.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Tatu ya Mchawi"
+    },
+    {
+      "text": "Kuna uchawi katika msamaha wa dhati; katika msamaha unaotoa, lakini zaidi katika msamaha unaopokea.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Nne ya Mchawi"
+    },
+    {
+      "text": "Zingatia wanachofanya watu, si tu wanachosema, kwa kuwa matendo husaliti uongo.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Tano ya Mchawi"
+    },
+    {
+      "text": "Mtawala pekee unayeweza kumruhusu akutawale ni akili.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Sita ya Mchawi"
+    },
+    {
+      "text": "Maisha ni wakati ujao, si wa zamani.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Saba ya Mchawi"
+    },
+    {
+      "text": "Stahili ushindi.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Nane ya Mchawi"
+    },
+    {
+      "text": "Kinzani haiwezi kuwepo katika uhalisia. Si kwa sehemu, wala kwa ujumla.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Tisa ya Mchawi"
+    },
+    {
+      "text": "Kugeuka kwa makusudi kutoka kwenye ukweli ni usaliti kwa nafsi yako.",
+      "author": "Terry Goodkind",
+      "work": "Upanga wa Ukweli, Kanuni ya Kumi ya Mchawi"
+    }
+  ],
   "composer": {
     "label": "Ujumbe",
     "placeholder": "Jibu…",
@@ -148,7 +200,10 @@
     "newText": "Maandishi mapya",
     "reasoning": "Mawazo",
     "startedByTask": "Ilianzishwa na kazi {{name}}",
-    "startedByDeletedTask": "Ilianzishwa na kazi {{name}}, iliyofutwa baadaye"
+    "startedByDeletedTask": "Ilianzishwa na kazi {{name}}, iliyofutwa baadaye",
+    "toolName": "Zana",
+    "toolDuration": "Muda",
+    "toolDecision": "Idhini"
   },
   "activity": {
     "thinking": "Inafikiri…",
@@ -180,7 +235,13 @@
       "deletedChat": "Katika soga iliyofutwa",
       "untitled": "Soga isiyo na kichwa"
     },
-    "usedOf": "Imetumia {{name}} ya {{server}}"
+    "usedOf": "Imetumia {{name}} ya {{server}}",
+    "browserOpened": "Kivinjari kimefunguliwa",
+    "browserPage": "Ukurasa umefunguliwa",
+    "browserRead": "Ukurasa umesomwa",
+    "browserClicked": "Imebofya",
+    "browserTyped": "Imeandikwa",
+    "browserUsed": "Kivinjari kimetumika"
   },
   "rewind": {
     "title": "Tuma ujumbe uliohaririwa?",
@@ -239,7 +300,8 @@
     "members": "Wanachama",
     "memory": "Kumbukumbu",
     "skills": "Ujuzi",
-    "tasks": "Kazi"
+    "tasks": "Kazi",
+    "instance": "Usakinishaji"
   },
   "connection": {
     "title": "Ongeza muunganisho",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Modeli ya soga hii inaendeshwa mbali, na modeli za ndani tu zinaruhusiwa, kwa hivyo hakuna kilichotumwa. Chagua modeli ya ndani kwenye kisanduku cha ujumbe.",
     "model_tool_misuse": "Modeli iliendelea kutumia moja ya zana zake vibaya, kwa hivyo haikuweza kuendelea. Jaribu tena, au chagua modeli nyingine kwenye kisanduku cha ujumbe.",
     "model_context_exceeded": "Modeli ilikosa nafasi kabla ya kujibu: mazungumzo hayatoshei tena kwenye dirisha lake la muktadha. Anzisha mazungumzo mapya, chagua modeli nyingine, au mwombe msimamizi wa kaya aipe seva ya modeli dirisha kubwa la muktadha (kwa Ollama, num_ctx).",
-    "run_step_limit": "Msaidizi alisimama baada ya hatua nyingi, kabla ya kumaliza. Mwombe aendelee, naye ataendelea kutoka alipoacha."
+    "run_step_limit": "Msaidizi alisimama baada ya hatua nyingi, kabla ya kumaliza. Mwombe aendelee, naye ataendelea kutoka alipoacha.",
+    "budget_exhausted": "Bajeti ambayo msimamizi wa kaya yako amekuwekea imeisha, kwa hiyo hakuna kilichotumwa. Muombe aiongeze, au subiri kipindi kijacho."
   },
   "update": {
     "ready": "Toleo jipya la Sibillo liko tayari",
@@ -335,7 +398,26 @@
     "day": "Saa 24 zilizopita",
     "month": "Siku 30 zilizopita",
     "context": "Muktadha uliotumika",
-    "contextValue": "Muktadha {{used}} kati ya {{size}} tokeni · {{percent}}%"
+    "contextValue": "Muktadha {{used}} kati ya {{size}} tokeni · {{percent}}%",
+    "page": "Matumizi",
+    "hint": "Maombi yako kwa miundo yalitumia nini, na kilichobaki kwenye bajeti ambayo msimamizi wa kaya amekuwekea.",
+    "title": "Matumizi",
+    "noBudget": "Hakuna bajeti: hakuna kitu kilichowekewa kikomo.",
+    "usedOf": "{{used}} kati ya {{limit}}",
+    "since": "Tangu {{date}}",
+    "nothing": "Hakuna kilichotumika",
+    "local": "{{tokens}} kwenye miundo ya ndani",
+    "remote": "{{tokens}} kwenye miundo ya mbali",
+    "tokens_one": "{{formatted}} tokeni",
+    "tokens_other": "{{formatted}} tokeni",
+    "requests_one": "{{formatted}} ombi",
+    "requests_other": "{{formatted}} maombi",
+    "unpriced_one": "{{formatted}} ombi la modeli ya mbali isiyo na bei inayojulikana, ambalo hakuna kikomo cha gharama kinachohesabu",
+    "unpriced_other": "{{formatted}} maombi ya modeli za mbali zisizo na bei inayojulikana, ambayo hakuna kikomo cha gharama kinachohesabu",
+    "lastDays": "Siku 30 zilizopita",
+    "byMonth": "Kwa mwezi",
+    "byModel": "Kwa modeli",
+    "zone": "Siku na miezi katika {{zone}}."
   },
   "files": {
     "fullView": "Mwonekano kamili",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} kati ya {{total}} zimewashwa",
     "toolGroups": {
       "web": "Wavuti",
+      "browser": "Kivinjari",
       "commands": "Amri",
       "files": "Faili",
       "showing": "Kuonyesha faili",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Tafuta kwenye wavuti",
       "read_page": "Soma kurasa za wavuti",
+      "browser_goto": "Fungua kurasa kwenye kivinjari",
+      "browser_markdown": "Soma ukurasa uliofunguliwa",
+      "browser_tree": "Onyesha muundo wa ukurasa uliofunguliwa",
+      "browser_links": "Orodhesha viungo vya ukurasa",
+      "browser_interactive_elements": "Orodhesha vinavyoweza kubofywa au kujazwa",
+      "browser_find_element": "Tafuta vipengele vya ukurasa",
+      "browser_click": "Bofya",
+      "browser_fill": "Andika kwenye sehemu",
+      "browser_press": "Bonyeza vitufe",
+      "browser_select_option": "Chagua kutoka kwenye menyu",
+      "browser_set_checked": "Weka alama kwenye visanduku",
+      "browser_hover": "Elekeza kwenye vipengele",
+      "browser_scroll": "Sogeza",
+      "browser_wait_for_selector": "Subiri kipengele",
+      "browser_wait_for_state": "Subiri ukurasa upakie",
+      "browser_evaluate": "Endesha skripti kwenye ukurasa",
+      "browser_extract": "Toa data kutoka kwenye ukurasa",
+      "browser_run": "Endesha skripti ya kivinjari kwenye kurasa kadhaa",
+      "browser_download": "Pakua faili kwa kutumia kivinjari",
+      "browser_get_url": "Ona anwani ya ukurasa uliofunguliwa",
+      "browser_popups": "Badili hadi madirisha ambayo ukurasa umefungua",
+      "browser_page_tools": "Ona zana za ukurasa kwa mawakala",
+      "browser_call_page_tool": "Tumia zana za ukurasa kwa mawakala",
       "run_command": "Endesha amri",
       "start_command": "Anzisha amri chinichini",
       "check_command": "Angalia amri ya chinichini",
@@ -460,7 +566,17 @@
       "search_conversations": "Tafuta soga zako",
       "read_conversation": "Soma moja ya soga zako",
       "delegate": "Kabidhi majukumu",
-      "request_internet_access": "Omba ufikiaji wa intaneti"
+      "request_internet_access": "Omba ufikiaji wa intaneti",
+      "current_location": "Mahali pa kifaa",
+      "take_photo": "Picha kutoka kwenye kifaa",
+      "pick_file": "Faili kutoka kwenye kifaa",
+      "device_run_command": "Amri kwenye kifaa",
+      "device_read_file": "Soma faili kwenye kifaa",
+      "device_write_file": "Andika faili kwenye kifaa",
+      "device_edit_file": "Badilisha faili kwenye kifaa",
+      "device_list_directory": "Orodhesha saraka kwenye kifaa",
+      "device_find_files": "Tafuta faili kwenye kifaa",
+      "device_search_text": "Tafuta maandishi kwenye kifaa"
     },
     "cannotReason": "Modeli hii haiwezi kufikiri.",
     "additional": "Maelekezo ya ziada",
@@ -707,7 +823,53 @@
     "remove": "Ondoa passkey",
     "removeLabel": "Ondoa passkey za {{username}}",
     "removeTitle": "Ondoa passkey za {{name}}?",
-    "removeBody": "{{username}} ataingia kwa nenosiri lake pekee, hadi ataongeza passkey tena. Vikao vyake vilivyo wazi vitabaki vimeingia."
+    "removeBody": "{{username}} ataingia kwa nenosiri lake pekee, hadi ataongeza passkey tena. Vikao vyake vilivyo wazi vitabaki vimeingia.",
+    "list": "Watu",
+    "add": "Ongeza mwanachama",
+    "addHint": "Wataingia kwa jina hili la mtumiaji na nenosiri hili, kisha mara moja wachague nenosiri lao wenyewe.",
+    "addButton": "Ongeza",
+    "added": "{{name}} ameongezwa",
+    "taken": "Jina hili la mtumiaji tayari linatumika.",
+    "invalid": "Angalia sehemu: jina la mtumiaji lenye herufi ndogo, tarakimu, nukta, mistari na mistari ya chini, na nenosiri la angalau herufi 12.",
+    "username": "Jina la mtumiaji",
+    "usernameHint": "Herufi ndogo, tarakimu, nukta, mistari na mistari ya chini.",
+    "name": "Jina",
+    "initialPassword": "Nenosiri la awali",
+    "initialPasswordHint": "Angalau herufi 12. Wakabidhi mwenyewe: watalibadilisha wakati wa kuingia kwao kwa mara ya kwanza.",
+    "role": "Jukumu",
+    "roles": {
+      "member": "Mwanachama",
+      "tenant_admin": "Msimamizi wa kaya"
+    },
+    "manage": "Simamia {{username}}",
+    "open": "Simamia",
+    "back": "Wanachama wote",
+    "you": "Wewe",
+    "disabled": "Imezimwa",
+    "account": "Akaunti",
+    "state": "Kuingia",
+    "stateEnabled": "Anaweza kuingia.",
+    "stateDisabled": "Imezimwa: haiwezi kuingia, na data yake inahifadhiwa.",
+    "disable": "Zima akaunti",
+    "enable": "Washa akaunti",
+    "lastAdmin": "Kaya inahitaji msimamizi aliyewashwa.",
+    "password": "Nenosiri",
+    "passwordHint": "Akisahau: atachagua jipya wakati wa kuingia kwake ijayo, na vifaa vyake vyote vitatolewa kwenye akaunti.",
+    "reset": "Weka nenosiri jipya la awali",
+    "resetTitle": "Weka nenosiri jipya la awali kwa {{name}}",
+    "resetHint": "Vifaa vyote vya {{name}} vinatolewa kwenye akaunti. Funguo zake za siri (passkeys) zinabaki: bado anahitaji moja ili kuingia.",
+    "newPassword": "Nenosiri jipya la awali",
+    "setPassword": "Weka nenosiri",
+    "passwordSet": "Nenosiri jipya la awali limewekwa",
+    "passkeysRow": "Funguo za siri (passkeys)",
+    "deleteGroup": "Kufuta akaunti",
+    "delete": "Futa akaunti",
+    "deleteHint": "Inafuta kila kitu chake kabisa.",
+    "deleteNeedsDisable": "Zima akaunti ili uweze kuifuta.",
+    "deleteTitle": "Futa {{name}}?",
+    "deleteBody": "Kila kitu cha {{name}} kinafutwa kabisa: mazungumzo na faili zake, kumbukumbu, ujuzi, kazi, mipangilio na matumizi. Hii haiwezi kutenduliwa.",
+    "deleteBusy": "Mmoja wa majibu yake bado unaendelea. Jaribu tena likishamalizika.",
+    "deleted": "{{name}} amefutwa"
   },
   "memory": {
     "title": "Kumbukumbu",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Ufikiaji wa intaneti",
     "switchHint": "Humruhusu msaidizi kutafuta kwenye wavuti, kusoma kurasa na kutumia intaneti"
+  },
+  "steps": {
+    "count_one": "{{count}} hatua",
+    "count_other": "{{count}} hatua",
+    "earlier_one": "{{count}} hatua iliyotangulia",
+    "earlier_other": "{{count}} hatua zilizotangulia"
+  },
+  "budget": {
+    "title": "Bajeti",
+    "hint": "Vikomo vya maombi ya {{name}}: miundo ya mbali inagharimu pesa, ya ndani hutumia vifaa vya kaya, ikihesabiwa kwa tokeni. Kipindi huanza saa sita usiku kwa saa za kifaa hiki, {{zone}}.",
+    "cost": "Kikomo cha gharama ({{currency}})",
+    "costHint": "Kwenye miundo ya mbali. Acha tupu kwa hakuna kikomo.",
+    "costPeriod": "Kipindi cha kikomo cha gharama",
+    "tokens": "Kikomo cha tokeni",
+    "tokensHint": "Kwenye miundo ya ndani: tokeni wanazosoma na kuandika. Acha tupu kwa hakuna kikomo.",
+    "tokensPeriod": "Kipindi cha kikomo cha tokeni",
+    "none": "Hakuna kikomo",
+    "periods": {
+      "day": "Kila siku",
+      "week": "Kila wiki, kuanzia Jumatatu",
+      "month": "Kila mwezi"
+    },
+    "save": "Hifadhi bajeti",
+    "saved": "Bajeti imehifadhiwa",
+    "invalid": "Weka kiasi kinachozidi sifuri, chenye desimali zisizozidi 4, na idadi nzima ya tokeni.",
+    "failed": "Bajeti haikuweza kuhifadhiwa.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% ya kikomo cha gharama cha leo",
+        "week": "{{percent}}% ya kikomo cha gharama cha wiki hii",
+        "month": "{{percent}}% ya kikomo cha gharama cha mwezi huu"
+      },
+      "tokens": {
+        "day": "{{percent}}% ya kikomo cha tokeni cha leo",
+        "week": "{{percent}}% ya kikomo cha tokeni cha wiki hii",
+        "month": "{{percent}}% ya kikomo cha tokeni cha mwezi huu"
+      }
+    },
+    "until": "Itaanza tena tarehe {{until}}.",
+    "warning": "Umetumia {{share}}. Itaanza tena tarehe {{until}}.",
+    "exhausted": "Bajeti ambayo msimamizi wa kaya amekuwekea imeisha: {{share}}. Hakuna kingine kitakachotumwa hadi {{until}}."
+  },
+  "devices": {
+    "title": "Vifaa",
+    "hint": "Kila kivinjari ambacho umeingia kwenye Sibillo ni mojawapo ya vifaa vyako. Kikiwa wazi, msaidizi anaweza kukiomba, kwa idhini yako kila mara, mahali kilipo, picha au faili.",
+    "none": "Hakuna vifaa bado",
+    "thisDevice": "Kifaa hiki",
+    "online": "Mtandaoni sasa",
+    "onlineBadge": "Mtandaoni",
+    "offlineBadge": "Nje ya mtandao",
+    "lastSeen": "Kimeonekana mara ya mwisho {{date}}",
+    "neverConnected": "Hakijaunganishwa bado",
+    "browserOn": "{{browser}} kwenye {{os}}",
+    "battery": "Betri {{level}}%",
+    "batteryCharging": "Betri {{level}}%, inachaji",
+    "rename": "Badilisha jina",
+    "name": "Jina la kifaa",
+    "save": "Hifadhi",
+    "renameFailed": "Kifaa hakikuweza kubadilishwa jina",
+    "connections": "Miunganisho",
+    "connectionsOf": "Miunganisho ya {{device}}",
+    "noConnections": "Hakuna miunganisho siku 30 zilizopita",
+    "connectedFromTo": "Kimeunganishwa kuanzia {{from}} hadi {{to}}",
+    "connectedSince": "Kimeunganishwa tangu {{from}}",
+    "pair": "Oanisha kifaa",
+    "pairHint": "Oanisha mojawapo ya kompyuta zako za Linux: sakinisha huduma ya kifaa cha Sibillo juu yake, endesha sudo sibillo-device pair pamoja na anwani ya usakinishaji huu, kisha uandike hapa msimbo unaoonyesha.",
+    "pairingCode": "Msimbo wa kuoanisha",
+    "lookUp": "Tafuta",
+    "lookUpFailed": "Hakuna kifaa kinachosubiri kwa msimbo huu: kiangalie, au endesha sibillo-device pair tena.",
+    "tooManyAttempts": "Misimbo mingi imejaribiwa: subiri dakika chache kisha ujaribu tena.",
+    "confirmTitle": "Oanisha kifaa hiki?",
+    "requestFrom": "{{os}}, huduma ya kifaa {{version}}",
+    "requestSource": "Kiliombwa kutoka {{address}} tarehe {{date}}",
+    "requestSourceUnknown": "Kiliombwa tarehe {{date}}",
+    "pairWarning": "Oanisha tu ikiwa msimbo huu unaonyeshwa na kompyuta yako mwenyewe. Kifaa kilichooanishwa hupokea maombi unayoidhinisha na kuyajibu: usithibitishe kamwe msimbo ambao mtu mwingine amekupa.",
+    "pairConfirm": "Oanisha",
+    "cancel": "Ghairi",
+    "pairFailed": "Kifaa hakikuweza kuoanishwa",
+    "paired": "{{name}} kimeoanishwa",
+    "neverConnectedPaired": "Hakijawahi kuunganishwa bado",
+    "deviceService": "Huduma ya kifaa {{version}} kwenye {{os}}",
+    "runsAs": "Kinaendeshwa kama {{account}}",
+    "runsAsSudo": "Kinaendeshwa kama {{account}}, kwa sudo",
+    "needsUpdateInstance": "Usakinishaji unahitaji kusasishwa ili kuwasiliana na kifaa hiki.",
+    "needsUpdateDevice": "Kifaa hiki kinahitaji kusasishwa: sasisha sibillo-device juu yake.",
+    "revoke": "Batilisha",
+    "revokeTitle": "Batilisha {{device}}?",
+    "revokeBody": "Kinakatwa mara moja na hakiwezi kuunganishwa tena: kivinjari kinatolewa kwenye akaunti, na kompyuta lazima ioanishwe upya.",
+    "revokeThisBody": "Kivinjari hiki kitatolewa kwenye akaunti mara moja.",
+    "revokeFailed": "Kifaa hakikuweza kubatilishwa",
+    "takes": {
+      "current_location": "mahali pake",
+      "take_photo": "picha",
+      "pick_file": "faili",
+      "device_run_command": "matokeo ya amri",
+      "device_read_file": "mistari ya faili",
+      "device_write_file": "faili lililoandikwa",
+      "device_edit_file": "faili lililobadilishwa",
+      "device_list_directory": "orodha ya saraka",
+      "device_find_files": "mafaili yaliyopatikana",
+      "device_search_text": "maandishi yaliyopatikana"
+    },
+    "waiting": {
+      "title": "Inasubiri kifaa",
+      "online": "Msaidizi anasubiri {{what}} kutoka {{device}}.",
+      "offline": "Msaidizi anasubiri {{what}} kutoka {{device}}, ambacho kiko nje ya mtandao: ombi litafika kikishafunguliwa Sibillo juu yake.",
+      "hint": "Unaweza kuacha, na msaidizi ataendelea bila hicho.",
+      "giveUp": "Acha"
+    },
+    "asked": {
+      "title": "Kimeombwa kifaa hiki",
+      "photo": "Msaidizi anaomba picha iliyopigwa kwa kifaa hiki. Uliidhinisha kwenye kifaa kingine.",
+      "file": "Msaidizi anaomba faili kutoka kwenye kifaa hiki. Uliidhinisha kwenye kifaa kingine.",
+      "decline": "Kataa",
+      "takePhoto": "Piga picha",
+      "chooseFile": "Chagua faili"
+    }
+  },
+  "updates": {
+    "title": "Masasisho",
+    "hint": "Toleo la Sibillo ambalo seva hii inaendesha, na jinsi ya kulisasisha.",
+    "version": "Toleo",
+    "releasesTitle": "Matoleo",
+    "releasesHint": "Kila toleo linaleta nini, marekebisho yake, na cha kufanya kabla ya kusasisha.",
+    "releases": "Matoleo na orodha ya mabadiliko",
+    "privacyTitle": "Sibillo haikagui masasisho kamwe",
+    "privacy": "Sibillo haikagui matoleo mapya yenyewe kamwe: haitumi chochote kwa mradi au kwa mtu mwingine yeyote, ili kuheshimu faragha ya kaya yako. Kukagua ni juu yako: tazama matoleo mara kwa mara, hasa marekebisho ya usalama.",
+    "howTitle": "Jinsi ya kusasisha",
+    "how": "Kwenye seva, kwenye folda ya usakinishaji:",
+    "newCompose": "Toleo likihitaji faili mpya ya Compose, Sibillo husimama kabla ya kubadilisha chochote na kusema hivyo. Amri hii huandika faili mpya na kuhifadhi mipangilio yako; kisha iwashe tena:"
   }
 }

@@ -100,6 +100,58 @@
     "anotherQuote": "Një citim tjetër",
     "placeholder": "Me çfarë mund të ndihmoj?"
   },
+  "quotes": [
+    {
+      "text": "Njerëzit janë budallenj. Mund t’u bindësh për çdo gënjeshtër, sepse ose duan ta besojnë se është e vërtetë, ose kanë frikë se është e vërtetë.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i parë i magjistarit"
+    },
+    {
+      "text": "Dëmi më i madh mund të vijë nga qëllimet më të mira.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i dytë i magjistarit"
+    },
+    {
+      "text": "Pasioni sundon arsyen, për mirë ose për keq.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i tretë i magjistarit"
+    },
+    {
+      "text": "Në faljen e sinqertë ka magji: te falja që jep, por edhe më shumë te ajo që merr.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i katërt i magjistarit"
+    },
+    {
+      "text": "Kujdes për atë që bëjnë njerëzit, jo vetëm për atë që thonë, sepse veprimet do ta tradhtojnë gënjeshtrën.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i pestë i magjistarit"
+    },
+    {
+      "text": "I vetmi sovran të cilit mund t’i lejosh të të sundojë është arsyeja.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i gjashtë i magjistarit"
+    },
+    {
+      "text": "Jeta është e ardhmja, jo e kaluara.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i shtatë i magjistarit"
+    },
+    {
+      "text": "Meriton fitoren.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i tetë i magjistarit"
+    },
+    {
+      "text": "Një kundërshtim nuk mund të ekzistojë në realitet. As pjesërisht, as tërësisht.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i nëntë i magjistarit"
+    },
+    {
+      "text": "Të kthehesh me dashje nga e vërteta është tradhti ndaj vetes.",
+      "author": "Terry Goodkind",
+      "work": "Shpata e së vërtetës: Rregulli i dhjetë i magjistarit"
+    }
+  ],
   "composer": {
     "label": "Mesazh",
     "placeholder": "Përgjigju…",
@@ -148,7 +200,10 @@
     "newText": "Tekst i ri",
     "reasoning": "Arsyetimi",
     "startedByTask": "Nisur nga detyra {{name}}",
-    "startedByDeletedTask": "Nisur nga detyra {{name}}, e fshirë ndërkohë"
+    "startedByDeletedTask": "Nisur nga detyra {{name}}, e fshirë ndërkohë",
+    "toolName": "Mjeti",
+    "toolDuration": "Kohëzgjatja",
+    "toolDecision": "Miratimi"
   },
   "activity": {
     "thinking": "Po mendon…",
@@ -180,7 +235,13 @@
       "deletedChat": "Në një chat të fshirë",
       "untitled": "Chat pa titull"
     },
-    "usedOf": "Përdori {{name}} nga {{server}}"
+    "usedOf": "Përdori {{name}} nga {{server}}",
+    "browserOpened": "Hapi shfletuesin",
+    "browserPage": "Hapi një faqe",
+    "browserRead": "Lexoi faqen",
+    "browserClicked": "Klikoi",
+    "browserTyped": "Shkroi tekst",
+    "browserUsed": "Përdori shfletuesin"
   },
   "rewind": {
     "title": "Të dërgohet mesazhi i ndryshuar?",
@@ -239,7 +300,8 @@
     "members": "Anëtarët",
     "memory": "Kujtesa",
     "skills": "Aftësitë",
-    "tasks": "Detyrat"
+    "tasks": "Detyrat",
+    "instance": "Instalimi"
   },
   "connection": {
     "title": "Shto një lidhje",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Modeli i këtij chat-i është i largët dhe lejohen vetëm modelet lokale, prandaj asgjë nuk u dërgua. Zgjidh një model lokal në kutinë e mesazhit.",
     "model_tool_misuse": "Modeli vazhdoi ta përdorte një nga mjetet e tij në mënyrë të gabuar, prandaj nuk mundi të vazhdonte. Provo përsëri, ose zgjidh një model tjetër në kutinë e mesazhit.",
     "model_context_exceeded": "Modelit i mbaroi hapësira përpara se të përgjigjej: biseda nuk futet më në dritaren e tij të kontekstit. Nis një bisedë të re, zgjidh një model tjetër, ose kërko nga një Admin i shtëpisë t'i japë serverit të modelit një dritare konteksti më të madhe (për Ollama, num_ctx).",
-    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal."
+    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal.",
+    "budget_exhausted": "Buxheti që të ka caktuar administratori i shtëpisë është shfrytëzuar plotësisht, prandaj asgjë nuk u dërgua. Kërko që ta rritë, ose prit periudhën e ardhshme."
   },
   "update": {
     "ready": "Një version i ri i Sibillo është gati",
@@ -335,7 +398,26 @@
     "day": "24 orët e fundit",
     "month": "30 ditët e fundit",
     "context": "Konteksti i përdorur",
-    "contextValue": "Konteksti {{used}} nga {{size}} tokenë · {{percent}}%"
+    "contextValue": "Konteksti {{used}} nga {{size}} tokenë · {{percent}}%",
+    "page": "Përdorimi",
+    "hint": "Çfarë kanë përdorur kërkesat e tua te modelet dhe sa ka mbetur nga buxheti që të ka caktuar administratori i shtëpisë.",
+    "title": "Përdorimi",
+    "noBudget": "Pa buxhet: asgjë nuk është e kufizuar.",
+    "usedOf": "{{used}} nga {{limit}}",
+    "since": "Që nga {{date}}",
+    "nothing": "Asgjë e përdorur",
+    "local": "{{tokens}} në modele lokale",
+    "remote": "{{tokens}} në modele të largëta",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} tokena",
+    "requests_one": "{{formatted}} kërkesë",
+    "requests_other": "{{formatted}} kërkesa",
+    "unpriced_one": "{{formatted}} kërkesë për një model të largët pa çmim të njohur, që asnjë kufi kostoje nuk e llogarit",
+    "unpriced_other": "{{formatted}} kërkesa për modele të largëta pa çmim të njohur, që asnjë kufi kostoje nuk i llogarit",
+    "lastDays": "30 ditët e fundit",
+    "byMonth": "Sipas muajit",
+    "byModel": "Sipas modelit",
+    "zone": "Ditët dhe muajt në zonën {{zone}}."
   },
   "files": {
     "fullView": "Pamje e plotë",
@@ -415,6 +497,7 @@
     "toolsOn": "{{on}} nga {{total}} të ndezur",
     "toolGroups": {
       "web": "Web",
+      "browser": "Shfletuesi",
       "commands": "Komandat",
       "files": "Skedarët",
       "showing": "Shfaqja e skedarëve",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Kërko në web",
       "read_page": "Lexo faqet e web-it",
+      "browser_goto": "Hap faqe në shfletues",
+      "browser_markdown": "Lexo faqen e hapur",
+      "browser_tree": "Shfaq strukturën e faqes së hapur",
+      "browser_links": "Listo lidhjet e faqes",
+      "browser_interactive_elements": "Listo çfarë mund të klikohet ose plotësohet",
+      "browser_find_element": "Gjej elemente të faqes",
+      "browser_click": "Kliko",
+      "browser_fill": "Shkruaj në fusha",
+      "browser_press": "Shtyp tastet",
+      "browser_select_option": "Zgjidh nga menutë",
+      "browser_set_checked": "Shëno kutitë",
+      "browser_hover": "Qëndro mbi elemente",
+      "browser_scroll": "Lëviz",
+      "browser_wait_for_selector": "Prit një element",
+      "browser_wait_for_state": "Prit që faqja të ngarkohet",
+      "browser_evaluate": "Ekzekuto skripte në faqe",
+      "browser_extract": "Nxjerr të dhëna nga faqja",
+      "browser_run": "Ekzekuto një skript shfletuesi në disa faqe",
+      "browser_download": "Shkarko skedarë me shfletuesin",
+      "browser_get_url": "Shiko adresën e faqes së hapur",
+      "browser_popups": "Kalo te dritaret që hapi faqja",
+      "browser_page_tools": "Shiko mjetet e faqes për agjentët",
+      "browser_call_page_tool": "Përdor mjetet e faqes për agjentët",
       "run_command": "Ekzekuto një komandë",
       "start_command": "Nis një komandë në sfond",
       "check_command": "Kontrollo një komandë në sfond",
@@ -460,7 +566,17 @@
       "search_conversations": "Kërko në chatet e tua",
       "read_conversation": "Lexo një nga chatet e tua",
       "delegate": "Delego punë",
-      "request_internet_access": "Kërko akses në internet"
+      "request_internet_access": "Kërko akses në internet",
+      "current_location": "Vendndodhja e një pajisjeje",
+      "take_photo": "Foto nga një pajisje",
+      "pick_file": "Skedar nga një pajisje",
+      "device_run_command": "Komanda në një pajisje",
+      "device_read_file": "Lexo skedarë në një pajisje",
+      "device_write_file": "Shkruaj skedarë në një pajisje",
+      "device_edit_file": "Ndrysho skedarë në një pajisje",
+      "device_list_directory": "Listo dosjet në një pajisje",
+      "device_find_files": "Gjej skedarë në një pajisje",
+      "device_search_text": "Kërko tekst në një pajisje"
     },
     "cannotReason": "Ky model nuk mund të arsyetojë.",
     "additional": "Udhëzim shtesë",
@@ -707,7 +823,53 @@
     "remove": "Hiq passkey-t",
     "removeLabel": "Hiq passkey-t e {{username}}",
     "removeTitle": "Të hiqen passkey-t e {{name}}?",
-    "removeBody": "{{username}} atëherë do të hyjë vetëm me fjalëkalimin e vet, derisa të shtojë përsëri një passkey. Sesionet e hapura mbeten të identifikuara."
+    "removeBody": "{{username}} atëherë do të hyjë vetëm me fjalëkalimin e vet, derisa të shtojë përsëri një passkey. Sesionet e hapura mbeten të identifikuara.",
+    "list": "Njerëzit",
+    "add": "Shto një anëtar",
+    "addHint": "Hyjnë me këtë emër përdoruesi dhe fjalëkalim, dhe zgjedhin menjëherë fjalëkalimin e tyre.",
+    "addButton": "Shto",
+    "added": "{{name}} u shtua",
+    "taken": "Ky emër përdoruesi është i zënë.",
+    "invalid": "Kontrollo fushat: emër përdoruesi me shkronja të vogla, shifra, pika, vija dhe nënvija, dhe fjalëkalim me të paktën 12 karaktere.",
+    "username": "Emri i përdoruesit",
+    "usernameHint": "Shkronja të vogla, shifra, pika, vija dhe nënvija.",
+    "name": "Emri",
+    "initialPassword": "Fjalëkalimi fillestar",
+    "initialPasswordHint": "Të paktën 12 karaktere. Jepja vetë: në hyrjen e ardhshme e ndryshojnë.",
+    "role": "Roli",
+    "roles": {
+      "member": "Anëtar",
+      "tenant_admin": "Admin i shtëpisë"
+    },
+    "manage": "Menaxho {{username}}",
+    "open": "Menaxho",
+    "back": "Të gjithë anëtarët",
+    "you": "Ti",
+    "disabled": "I çaktivizuar",
+    "account": "Llogaria",
+    "state": "Hyrja",
+    "stateEnabled": "Mund të hyjë.",
+    "stateDisabled": "I çaktivizuar: nuk mund të hyjë, por të dhënat ruhen.",
+    "disable": "Çaktivizo llogarinë",
+    "enable": "Aktivizo llogarinë",
+    "lastAdmin": "Shtëpia duhet të ketë të paktën një admin të aktivizuar.",
+    "password": "Fjalëkalimi",
+    "passwordHint": "Nëse e harron: në hyrjen e ardhshme zgjedh një të ri, dhe të gjitha pajisjet e tij dalin nga llogaria.",
+    "reset": "Jep një fjalëkalim të ri fillestar",
+    "resetTitle": "Jep për {{name}} një fjalëkalim të ri fillestar",
+    "resetHint": "Të gjitha pajisjet e {{name}} dalin nga llogaria. Çelësat e kalimit mbeten: ai ende ka nevojë për ta për t’u identifikuar.",
+    "newPassword": "Fjalëkalimi i ri fillestar",
+    "setPassword": "Cakto fjalëkalimin",
+    "passwordSet": "U caktua fjalëkalimi i ri fillestar",
+    "passkeysRow": "Çelësat e kalimit",
+    "deleteGroup": "Fshirja e llogarisë",
+    "delete": "Fshi llogarinë",
+    "deleteHint": "Fshin përgjithmonë gjithçka që i përket.",
+    "deleteNeedsDisable": "Për ta fshirë llogarinë, çaktivizoje më parë.",
+    "deleteTitle": "Të fshihet {{name}}?",
+    "deleteBody": "Gjithçka e {{name}} fshihet përgjithmonë: bisedat dhe skedarët, kujtesa, aftësitë, detyrat, cilësimet dhe përdorimi. Kjo nuk mund të zhbëhet.",
+    "deleteBusy": "Një nga përgjigjet e tij është ende duke u përpunuar. Provo përsëri kur të përfundojë.",
+    "deleted": "{{name}} u fshi"
   },
   "memory": {
     "title": "Kujtesë",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Akses në internet",
     "switchHint": "I lejon asistentit të kërkojë në web, të lexojë faqe dhe të përdorë internetin"
+  },
+  "steps": {
+    "count_one": "{{count}} hap",
+    "count_other": "{{count}} hapa",
+    "earlier_one": "{{count}} hap i mëparshëm",
+    "earlier_other": "{{count}} hapa të mëparshëm"
+  },
+  "budget": {
+    "title": "Buxheti",
+    "hint": "Kufijtë për kërkesat e {{name}}: modelet e largëta kushtojnë para, ndërsa ato lokale përdorin harduerin e shtëpisë, dhe matet në tokenë. Një periudhë fillon në mesnatë sipas orës së kësaj pajisjeje, {{zone}}.",
+    "cost": "Kufiri i kostos ({{currency}})",
+    "costHint": "Për modelet e largëta. Bosh do të thotë pa kufi.",
+    "costPeriod": "Periudha e kufirit të kostos",
+    "tokens": "Kufiri i tokenëve",
+    "tokensHint": "Për modelet lokale: tokenët që lexojnë dhe shkruajnë. Bosh do të thotë pa kufi.",
+    "tokensPeriod": "Periudha e kufirit të tokenëve",
+    "none": "Pa kufi",
+    "periods": {
+      "day": "Në ditë",
+      "week": "Në javë, nga e hëna",
+      "month": "Në muaj"
+    },
+    "save": "Ruaj buxhetin",
+    "saved": "Buxheti u ruajt",
+    "invalid": "Shkruaj një shumë më të madhe se zero, me jo më shumë se 4 decimale, dhe një numër të plotë tokenësh.",
+    "failed": "Buxheti nuk mund të ruhej.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% e kufirit të kostos së sotme",
+        "week": "{{percent}}% e kufirit të kostos për këtë javë",
+        "month": "{{percent}}% e kufirit të kostos për këtë muaj"
+      },
+      "tokens": {
+        "day": "{{percent}}% e kufirit të tokenëve të sotëm",
+        "week": "{{percent}}% e kufirit të tokenëve për këtë javë",
+        "month": "{{percent}}% e kufirit të tokenëve për këtë muaj"
+      }
+    },
+    "until": "Fillon përsëri më {{until}}.",
+    "warning": "Është përdorur {{share}}. Fillon përsëri më {{until}}.",
+    "exhausted": "Buxheti që ka caktuar administratori i shtëpisë është shfrytëzuar: {{share}}. Asgjë tjetër nuk dërgohet deri më {{until}}."
+  },
+  "devices": {
+    "title": "Pajisjet",
+    "hint": "Çdo shfletues ku je i identifikuar në Sibillo është një nga pajisjet e tua. Ndërsa është i hapur, asistenti mund ta kërkojë, me miratimin tënd çdo herë, për vendndodhjen, një foto ose një skedar.",
+    "none": "Ende nuk ka pajisje",
+    "thisDevice": "Kjo pajisje",
+    "online": "Tani në linjë",
+    "onlineBadge": "Në linjë",
+    "offlineBadge": "Jo në linjë",
+    "lastSeen": "Hera e fundit në linjë: {{date}}",
+    "neverConnected": "Ende nuk është lidhur",
+    "browserOn": "{{browser}} në {{os}}",
+    "battery": "Bateria {{level}}%",
+    "batteryCharging": "Bateria {{level}}%, duke u ngarkuar",
+    "rename": "Riemëro",
+    "name": "Emri i pajisjes",
+    "save": "Ruaj",
+    "renameFailed": "Pajisja nuk mund të riemërohej",
+    "connections": "Lidhjet",
+    "connectionsOf": "Lidhjet e {{device}}",
+    "noConnections": "Asnjë lidhje në 30 ditët e fundit",
+    "connectedFromTo": "Lidhur nga {{from}} te {{to}}",
+    "connectedSince": "Lidhur që nga {{from}}",
+    "pair": "Çifto një pajisje",
+    "pairHint": "Çifto një nga kompjuterët e tu me Linux: instalo në të shërbimin e pajisjes Sibillo, ekzekuto sudo sibillo-device pair me adresën e kësaj instalimi dhe shkruaj këtu kodin që shfaq ai.",
+    "pairingCode": "Kodi i çiftimit",
+    "lookUp": "Kërko",
+    "lookUpFailed": "Asnjë pajisje nuk po pret me këtë kod: kontrolloje ose ekzekuto sibillo-device pair përsëri.",
+    "tooManyAttempts": "U provuan shumë kode: prit disa minuta dhe provo përsëri.",
+    "confirmTitle": "Të çiftohet kjo pajisje?",
+    "requestFrom": "{{os}}, shërbimi i pajisjes {{version}}",
+    "requestSource": "Kërkuar nga adresa {{address}} më {{date}}",
+    "requestSourceUnknown": "Kërkuar më {{date}}",
+    "pairWarning": "Çifto vetëm nëse kodin e shfaq kompjuteri yt. Një pajisje e çiftuar merr thirrjet që miraton dhe u përgjigjet atyre: mos konfirmo kurrë një kod që ta ka dhënë dikush tjetër.",
+    "pairConfirm": "Çifto",
+    "cancel": "Anulo",
+    "pairFailed": "Pajisja nuk mund të çiftohej",
+    "paired": "{{name}} u çiftua",
+    "neverConnectedPaired": "Ende nuk është lidhur",
+    "deviceService": "Shërbimi i pajisjes {{version}} në {{os}}",
+    "runsAs": "Ekzekutohet si {{account}}",
+    "runsAsSudo": "Ekzekutohet si {{account}}, me sudo",
+    "needsUpdateInstance": "Instalimi ka nevojë për një përditësim për të komunikuar me këtë pajisje.",
+    "needsUpdateDevice": "Kjo pajisje ka nevojë për një përditësim: përditëso sibillo-device në të.",
+    "revoke": "Revoko",
+    "revokeTitle": "Të revokohet {{device}}?",
+    "revokeBody": "Lidhja shkëputet menjëherë dhe nuk mund të rilidhet: një shfletues del nga llogaria, ndërsa një kompjuter duhet çiftuar përsëri.",
+    "revokeThisBody": "Ky shfletues del nga llogaria menjëherë.",
+    "revokeFailed": "Pajisja nuk mund të revokohej",
+    "takes": {
+      "current_location": "vendndodhjen e saj",
+      "take_photo": "një foto",
+      "pick_file": "një skedar",
+      "device_run_command": "daljen e një komande",
+      "device_read_file": "rreshtat e një skedari",
+      "device_write_file": "një skedar të shkruar",
+      "device_edit_file": "një skedar të ndryshuar",
+      "device_list_directory": "listën e një dosjeje",
+      "device_find_files": "skedarët e gjetur",
+      "device_search_text": "tekstin e gjetur"
+    },
+    "waiting": {
+      "title": "Duke pritur një pajisje",
+      "online": "Asistenti pret {{what}} nga {{device}}.",
+      "offline": "Asistenti pret {{what}} nga {{device}}, që nuk është në linjë: thirrja do t’i arrijë sapo të hapet Sibillo në të.",
+      "hint": "Mund të heqësh dorë dhe asistenti vazhdon pa të.",
+      "giveUp": "Hiq dorë"
+    },
+    "asked": {
+      "title": "Kërkuar nga kjo pajisje",
+      "photo": "Asistenti kërkon një foto të bërë me këtë pajisje. Miratimi u dha në një pajisje tjetër.",
+      "file": "Asistenti kërkon një skedar nga kjo pajisje. Miratimi u dha në një pajisje tjetër.",
+      "decline": "Refuzo",
+      "takePhoto": "Bëj foto",
+      "chooseFile": "Zgjidh skedarin"
+    }
+  },
+  "updates": {
+    "title": "Përditësimet",
+    "hint": "Versioni i Sibillo që ekzekuton ky server dhe si ta përditësosh.",
+    "version": "Versioni",
+    "releasesTitle": "Lëshimet",
+    "releasesHint": "Çfarë sjell çdo version, rregullimet e tij dhe çfarë të bësh para përditësimit.",
+    "releases": "Lëshimet dhe ndryshimet",
+    "privacyTitle": "Sibillo nuk kontrollon kurrë për përditësime",
+    "privacy": "Sibillo vetë nuk kontrollon kurrë për versione të reja dhe nuk dërgon asgjë te projekti apo te askush tjetër, për të respektuar privatësinë e shtëpisë sate. Kontrollimi është në dorën tënde: shiko herë pas here lëshimet, sidomos për rregullimet e sigurisë.",
+    "howTitle": "Si të përditësosh",
+    "how": "Në server, në dosjen e instalimit:",
+    "newCompose": "Kur një lëshim ka nevojë për një skedar të ri Compose, Sibillo ndalet përpara se të ndryshojë ndonjë gjë dhe e thotë këtë. Kjo komandë shkruan skedarin e ri dhe ruan cilësimet e tua; pastaj nise përsëri:"
   }
 }

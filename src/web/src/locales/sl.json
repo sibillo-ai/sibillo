@@ -100,6 +100,58 @@
     "anotherQuote": "Drug citat",
     "placeholder": "S čim lahko pomagam?"
   },
+  "quotes": [
+    {
+      "text": "Ljudje so neumni. Dá se jih prepričati v katero koli laž, ker bodisi želijo verjeti, da je resnična, bodisi se bojijo, da je.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Prvo pravilo čarovnika"
+    },
+    {
+      "text": "Največjo škodo lahko povzročijo najboljše namere.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Drugo pravilo čarovnika"
+    },
+    {
+      "text": "Strast vlada razumu, na bolje ali na slabše.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Tretje pravilo čarovnika"
+    },
+    {
+      "text": "V iskrenem odpuščanju je magija: v odpuščanju, ki ga daš, še bolj pa v tistem, ki ga prejmeš.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Četrto pravilo čarovnika"
+    },
+    {
+      "text": "Pazi na to, kar ljudje počno, ne le na to, kar govorijo, kajti dejanja bodo izdala laž.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Peto pravilo čarovnika"
+    },
+    {
+      "text": "Edini vladar, ki mu smeš dovoliti, da vlada tebi, je razum.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Šesto pravilo čarovnika"
+    },
+    {
+      "text": "Življenje je prihodnost, ne preteklost.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Sedmo pravilo čarovnika"
+    },
+    {
+      "text": "Zasluži zmago.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Osmo pravilo čarovnika"
+    },
+    {
+      "text": "Protislovje ne more obstajati v resničnosti. Niti delno niti v celoti.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Deveto pravilo čarovnika"
+    },
+    {
+      "text": "Namerno se odvrniti od resnice pomeni izdati samega sebe.",
+      "author": "Terry Goodkind",
+      "work": "Meč resnice: Deseto pravilo čarovnika"
+    }
+  ],
   "composer": {
     "label": "Sporočilo",
     "placeholder": "Odgovori …",
@@ -150,7 +202,10 @@
     "newText": "Novo besedilo",
     "reasoning": "Razmišljanje",
     "startedByTask": "Začelo ga je opravilo {{name}}",
-    "startedByDeletedTask": "Začelo ga je opravilo {{name}}, ki je bilo pozneje izbrisano"
+    "startedByDeletedTask": "Začelo ga je opravilo {{name}}, ki je bilo pozneje izbrisano",
+    "toolName": "Orodje",
+    "toolDuration": "Trajanje",
+    "toolDecision": "Odobritev"
   },
   "activity": {
     "thinking": "Razmišljam…",
@@ -182,7 +237,13 @@
       "deletedChat": "V izbrisanem klepetu",
       "untitled": "Klepet brez naslova"
     },
-    "usedOf": "Uporabil {{name}} iz {{server}}"
+    "usedOf": "Uporabil {{name}} iz {{server}}",
+    "browserOpened": "Odprl brskalnik",
+    "browserPage": "Odprl stran",
+    "browserRead": "Prebral stran",
+    "browserClicked": "Kliknil",
+    "browserTyped": "Vnesel besedilo",
+    "browserUsed": "Uporabil brskalnik"
   },
   "rewind": {
     "title": "Poslati urejeno sporočilo?",
@@ -245,7 +306,8 @@
     "members": "Člani",
     "memory": "Spomin",
     "skills": "Veščine",
-    "tasks": "Opravila"
+    "tasks": "Opravila",
+    "instance": "Namestitev"
   },
   "connection": {
     "title": "Dodaj povezavo",
@@ -333,7 +395,8 @@
     "model_egress_refused": "Model tega klepeta je oddaljen, dovoljeni pa so samo lokalni modeli, zato ni bilo nič poslano. V polju za sporočilo izberi lokalni model.",
     "model_tool_misuse": "Model je eno od svojih orodij vedno znova uporabljal napačno, zato ni mogel nadaljevati. Poskusi znova ali v polju za sporočilo izberi drug model.",
     "model_context_exceeded": "Modelu je zmanjkalo prostora, preden je lahko odgovoril: pogovor je zdaj prevelik za njegovo kontekstno okno. Začni nov pogovor, izberi drug model ali prosi skrbnika gospodinjstva, naj strežniku modela poveča kontekstno okno (pri Ollami num_ctx).",
-    "run_step_limit": "Pomočnik se je ustavil po številnih korakih, preden je končal. Prosi ga, naj nadaljuje, in nadaljeval bo od tam, kjer se je ustavil."
+    "run_step_limit": "Pomočnik se je ustavil po številnih korakih, preden je končal. Prosi ga, naj nadaljuje, in nadaljeval bo od tam, kjer se je ustavil.",
+    "budget_exhausted": "Proračun, ki ti ga je nastavil skrbnik gospodinjstva, je porabljen, zato ni bilo nič poslano. Prosi ga, naj ga zviša, ali počakaj na naslednje obdobje."
   },
   "update": {
     "ready": "Nova različica Sibillo je pripravljena",
@@ -345,7 +408,32 @@
     "day": "Zadnjih 24 ur",
     "month": "Zadnjih 30 dni",
     "context": "Zaseden kontekst",
-    "contextValue": "Kontekst {{used}} od {{size}} žetonov · {{percent}} %"
+    "contextValue": "Kontekst {{used}} od {{size}} žetonov · {{percent}} %",
+    "page": "Poraba",
+    "hint": "Kaj so tvoje zahteve modelom porabile in koliko je ostalo od proračuna, ki ti ga je nastavil skrbnik gospodinjstva.",
+    "title": "Poraba",
+    "noBudget": "Ni proračuna: nič ni omejeno.",
+    "usedOf": "{{used}} od {{limit}}",
+    "since": "Od {{date}}",
+    "nothing": "Nič porabljeno",
+    "local": "{{tokens}} na lokalnih modelih",
+    "remote": "{{tokens}} na oddaljenih modelih",
+    "tokens_one": "{{formatted}} žeton",
+    "tokens_two": "{{formatted}} žetona",
+    "tokens_few": "{{formatted}} žetoni",
+    "tokens_other": "{{formatted}} žetonov",
+    "requests_one": "{{formatted}} zahteva",
+    "requests_two": "{{formatted}} zahtevi",
+    "requests_few": "{{formatted}} zahteve",
+    "requests_other": "{{formatted}} zahtev",
+    "unpriced_one": "{{formatted}} zahteva za oddaljeni model brez znane cene, ki je nobena omejitev stroškov ne šteje",
+    "unpriced_two": "{{formatted}} zahtevi za oddaljena modela brez znane cene, ki ju nobena omejitev stroškov ne šteje",
+    "unpriced_few": "{{formatted}} zahteve za oddaljene modele brez znane cene, ki jih nobena omejitev stroškov ne šteje",
+    "unpriced_other": "{{formatted}} zahtev za oddaljene modele brez znane cene, ki jih nobena omejitev stroškov ne šteje",
+    "lastDays": "Zadnjih 30 dni",
+    "byMonth": "Po mesecih",
+    "byModel": "Po modelu",
+    "zone": "Dnevi in meseci v časovnem pasu {{zone}}."
   },
   "files": {
     "fullView": "Celoten pogled",
@@ -425,6 +513,7 @@
     "toolsOn": "{{on}} od {{total}} vklopljenih",
     "toolGroups": {
       "web": "Splet",
+      "browser": "Brskalnik",
       "commands": "Ukazi",
       "files": "Datoteke",
       "showing": "Prikazovanje datotek",
@@ -439,6 +528,29 @@
     "toolNames": {
       "web_search": "Iskanje po spletu",
       "read_page": "Branje spletnih strani",
+      "browser_goto": "Odpiranje strani v brskalniku",
+      "browser_markdown": "Branje odprte strani",
+      "browser_tree": "Pregled zgradbe odprte strani",
+      "browser_links": "Seznam povezav na strani",
+      "browser_interactive_elements": "Seznam elementov, na katere je mogoče klikniti ali jih izpolniti",
+      "browser_find_element": "Iskanje elementov strani",
+      "browser_click": "Klikanje",
+      "browser_fill": "Vpisovanje v polja",
+      "browser_press": "Pritiskanje tipk",
+      "browser_select_option": "Izbira iz menijev",
+      "browser_set_checked": "Označevanje potrditvenih polj",
+      "browser_hover": "Premikanje kazalca na elemente",
+      "browser_scroll": "Pomikanje",
+      "browser_wait_for_selector": "Čakanje na element",
+      "browser_wait_for_state": "Čakanje, da se stran naloži",
+      "browser_evaluate": "Zagon skriptov na strani",
+      "browser_extract": "Izvlečenje podatkov iz strani",
+      "browser_run": "Zagon skripta brskalnika na več straneh",
+      "browser_download": "Prenašanje datotek z brskalnikom",
+      "browser_get_url": "Ogled naslova odprte strani",
+      "browser_popups": "Preklop na okna, ki jih je odprla stran",
+      "browser_page_tools": "Ogled orodij strani za agente",
+      "browser_call_page_tool": "Uporaba orodij strani za agente",
       "run_command": "Izvajanje ukaza",
       "start_command": "Zagon ukaza v ozadju",
       "check_command": "Preverjanje ukaza v ozadju",
@@ -470,7 +582,17 @@
       "search_conversations": "Iskanje po tvojih klepetih",
       "read_conversation": "Branje enega od tvojih klepetov",
       "delegate": "Delegiraj delo",
-      "request_internet_access": "Zahteva za dostop do interneta"
+      "request_internet_access": "Zahteva za dostop do interneta",
+      "current_location": "Lokacija naprave",
+      "take_photo": "Fotografija z naprave",
+      "pick_file": "Datoteka z naprave",
+      "device_run_command": "Ukazi na napravi",
+      "device_read_file": "Branje datotek na napravi",
+      "device_write_file": "Pisanje datotek na napravi",
+      "device_edit_file": "Spreminjanje datotek na napravi",
+      "device_list_directory": "Seznami map na napravi",
+      "device_find_files": "Iskanje datotek na napravi",
+      "device_search_text": "Iskanje besedila na napravi"
     },
     "cannotReason": "Ta model ne zna razmišljati.",
     "additional": "Dodatna navodila",
@@ -725,7 +847,53 @@
     "remove": "Odstrani passkeye",
     "removeLabel": "Odstrani passkeye uporabnika {{username}}",
     "removeTitle": "Odstranim passkeye uporabnika {{name}}?",
-    "removeBody": "{{username}} se nato prijavi samo z geslom, dokler znova ne doda passkeya. Njegove odprte seje ostanejo prijavljene."
+    "removeBody": "{{username}} se nato prijavi samo z geslom, dokler znova ne doda passkeya. Njegove odprte seje ostanejo prijavljene.",
+    "list": "Ljudje",
+    "add": "Dodaj člana",
+    "addHint": "Prijavijo se s tem uporabniškim imenom in geslom ter si takoj izberejo svoje geslo.",
+    "addButton": "Dodaj",
+    "added": "Član {{name}} je dodan",
+    "taken": "To uporabniško ime je zasedeno.",
+    "invalid": "Preveri polja: uporabniško ime iz malih črk, številk, pik, vezajev in podčrtajev ter geslo z vsaj 12 znaki.",
+    "username": "Uporabniško ime",
+    "usernameHint": "Male črke, številke, pike, vezaji in podčrtaji.",
+    "name": "Ime",
+    "initialPassword": "Začetno geslo",
+    "initialPasswordHint": "Vsaj 12 znakov. Daj ga jim osebno: ob naslednji prijavi ga bodo zamenjali.",
+    "role": "Vloga",
+    "roles": {
+      "member": "Član",
+      "tenant_admin": "Skrbnik gospodinjstva"
+    },
+    "manage": "Upravljanje: {{username}}",
+    "open": "Upravljaj",
+    "back": "Vsi člani",
+    "you": "Ti",
+    "disabled": "Onemogočen",
+    "account": "Račun",
+    "state": "Prijava",
+    "stateEnabled": "Lahko se prijavi.",
+    "stateDisabled": "Onemogočen: ne more se prijaviti, podatki pa se ohranijo.",
+    "disable": "Onemogoči račun",
+    "enable": "Omogoči račun",
+    "lastAdmin": "Gospodinjstvo potrebuje vsaj enega omogočenega skrbnika.",
+    "password": "Geslo",
+    "passwordHint": "Če ga pozabi: ob naslednji prijavi si izbere novo, vse njegove naprave pa se odjavijo.",
+    "reset": "Izdaj novo začetno geslo",
+    "resetTitle": "Izdaj novo začetno geslo za {{name}}",
+    "resetHint": "Vse naprave osebe {{name}} se odjavijo. Ključi za dostop ostanejo: za prijavo jih še vedno potrebuje.",
+    "newPassword": "Novo začetno geslo",
+    "setPassword": "Nastavi geslo",
+    "passwordSet": "Novo začetno geslo je nastavljeno",
+    "passkeysRow": "Ključi za dostop",
+    "deleteGroup": "Brisanje računa",
+    "delete": "Izbriši račun",
+    "deleteHint": "Trajno izbriše vse, kar pripada tej osebi.",
+    "deleteNeedsDisable": "Če želiš izbrisati račun, ga najprej onemogoči.",
+    "deleteTitle": "Izbrisati {{name}}?",
+    "deleteBody": "Vse, kar pripada osebi {{name}}, bo trajno izbrisano: pogovori in datoteke, spomin, veščine, opravila, nastavitve in poraba. Tega ni mogoče razveljaviti.",
+    "deleteBusy": "Eden od njenih odgovorov se še izvaja. Poskusi znova, ko se konča.",
+    "deleted": "Račun {{name}} je izbrisan"
   },
   "memory": {
     "title": "Spomin",
@@ -1120,5 +1288,139 @@
   "internet": {
     "switch": "Dostop do interneta",
     "switchHint": "Omogoča asistentu iskanje po spletu, branje strani in uporabo interneta"
+  },
+  "steps": {
+    "count_one": "{{count}} korak",
+    "count_two": "{{count}} koraka",
+    "count_few": "{{count}} koraki",
+    "count_other": "{{count}} korakov",
+    "earlier_one": "{{count}} prejšnji korak",
+    "earlier_two": "{{count}} prejšnja koraka",
+    "earlier_few": "{{count}} prejšnji koraki",
+    "earlier_other": "{{count}} prejšnjih korakov"
+  },
+  "budget": {
+    "title": "Proračun",
+    "hint": "Omejitve zahtev osebe {{name}}: oddaljeni modeli stanejo denar, lokalni pa uporabljajo strojno opremo gospodinjstva, šteje pa se v žetonih. Obdobje se začne ob polnoči po času te naprave, {{zone}}.",
+    "cost": "Omejitev stroškov ({{currency}})",
+    "costHint": "Pri oddaljenih modelih. Prazno pomeni brez omejitve.",
+    "costPeriod": "Obdobje omejitve stroškov",
+    "tokens": "Omejitev žetonov",
+    "tokensHint": "Pri lokalnih modelih: žetoni, ki jih berejo in zapisujejo. Prazno pomeni brez omejitve.",
+    "tokensPeriod": "Obdobje omejitve žetonov",
+    "none": "Brez omejitve",
+    "periods": {
+      "day": "Na dan",
+      "week": "Na teden, od ponedeljka",
+      "month": "Na mesec"
+    },
+    "save": "Shrani proračun",
+    "saved": "Proračun je shranjen",
+    "invalid": "Vnesi znesek, večji od nič, z največ 4 decimalkami, in celo število žetonov.",
+    "failed": "Proračuna ni bilo mogoče shraniti.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % današnje omejitve stroškov",
+        "week": "{{percent}} % omejitve stroškov za ta teden",
+        "month": "{{percent}} % omejitve stroškov za ta mesec"
+      },
+      "tokens": {
+        "day": "{{percent}} % današnje omejitve žetonov",
+        "week": "{{percent}} % omejitve žetonov za ta teden",
+        "month": "{{percent}} % omejitve žetonov za ta mesec"
+      }
+    },
+    "until": "Začne se znova {{until}}.",
+    "warning": "Porabljeno: {{share}}. Začne se znova {{until}}.",
+    "exhausted": "Proračun, ki ga je nastavil skrbnik gospodinjstva, je porabljen: {{share}}. Do {{until}} ne bo poslano nič več."
+  },
+  "devices": {
+    "title": "Naprave",
+    "hint": "Vsak brskalnik, v katerem si prijavljen v Sibillo, je ena od tvojih naprav. Dokler je odprt, lahko asistent zanjo zaprosi – vsakič z tvojo odobritvijo – za lokacijo, fotografijo ali datoteko.",
+    "none": "Še ni naprav",
+    "thisDevice": "Ta naprava",
+    "online": "Zdaj na spletu",
+    "onlineBadge": "Na spletu",
+    "offlineBadge": "Brez povezave",
+    "lastSeen": "Nazadnje na spletu: {{date}}",
+    "neverConnected": "Še ni bila povezana",
+    "browserOn": "{{browser}} v {{os}}",
+    "battery": "Baterija {{level}} %",
+    "batteryCharging": "Baterija {{level}} %, polnjenje",
+    "rename": "Preimenuj",
+    "name": "Ime naprave",
+    "save": "Shrani",
+    "renameFailed": "Naprave ni bilo mogoče preimenovati",
+    "connections": "Povezave",
+    "connectionsOf": "Povezave naprave {{device}}",
+    "noConnections": "V zadnjih 30 dneh ni bilo povezav",
+    "connectedFromTo": "Povezano od {{from}} do {{to}}",
+    "connectedSince": "Povezano od {{from}}",
+    "pair": "Poveži napravo",
+    "pairHint": "Poveži enega od svojih računalnikov z Linuxom: nanj namesti storitev naprave Sibillo, zaženi sudo sibillo-device pair z naslovom te namestitve in tukaj vpiši kodo, ki jo prikaže.",
+    "pairingCode": "Koda za povezavo",
+    "lookUp": "Poišči",
+    "lookUpFailed": "Naprava s to kodo ne čaka: preveri kodo ali znova zaženi sibillo-device pair.",
+    "tooManyAttempts": "Vnesenih je bilo preveč kod: počakaj nekaj minut in poskusi znova.",
+    "confirmTitle": "Povežem to napravo?",
+    "requestFrom": "{{os}}, storitev naprave {{version}}",
+    "requestSource": "Zahteva z naslova {{address}} dne {{date}}",
+    "requestSourceUnknown": "Zahtevano dne {{date}}",
+    "pairWarning": "Poveži jo le, če kodo prikazuje tvoj lasten računalnik. Povezana naprava prejema klice, ki jih odobriš, in nanje odgovarja, zato nikoli ne potrdi kode, ki ti jo je dal nekdo drug.",
+    "pairConfirm": "Poveži",
+    "cancel": "Prekliči",
+    "pairFailed": "Naprave ni bilo mogoče povezati",
+    "paired": "{{name}} je povezana",
+    "neverConnectedPaired": "Še ni bila povezana",
+    "deviceService": "Storitev naprave {{version}} v {{os}}",
+    "runsAs": "Deluje kot {{account}}",
+    "runsAsSudo": "Deluje kot {{account}}, s sudo",
+    "needsUpdateInstance": "Namestitev potrebuje posodobitev, da se lahko poveže s to napravo.",
+    "needsUpdateDevice": "Ta naprava potrebuje posodobitev: na njej posodobi sibillo-device.",
+    "revoke": "Prekliči dostop",
+    "revokeTitle": "Prekličem dostop za {{device}}?",
+    "revokeBody": "Povezava se takoj prekine in ponovno ne more vzpostaviti: brskalnik se odjavi, računalnik pa je treba znova povezati.",
+    "revokeThisBody": "Ta brskalnik se takoj odjavi.",
+    "revokeFailed": "Dostopa do naprave ni bilo mogoče preklicati",
+    "takes": {
+      "current_location": "njeno lokacijo",
+      "take_photo": "fotografijo",
+      "pick_file": "datoteko",
+      "device_run_command": "izpis ukaza",
+      "device_read_file": "vrstice datoteke",
+      "device_write_file": "zapisano datoteko",
+      "device_edit_file": "spremenjeno datoteko",
+      "device_list_directory": "seznam mape",
+      "device_find_files": "najdene datoteke",
+      "device_search_text": "najdeno besedilo"
+    },
+    "waiting": {
+      "title": "Čakanje na napravo",
+      "online": "Asistent čaka na {{what}} z naprave {{device}}.",
+      "offline": "Asistent čaka na {{what}} z naprave {{device}}, ki ni na spletu: klic bo do nje prišel, ko bo na njej odprt Sibillo.",
+      "hint": "Lahko odneha, asistent pa nadaljuje brez nje.",
+      "giveUp": "Odneha"
+    },
+    "asked": {
+      "title": "Zahtevano od te naprave",
+      "photo": "Asistent zahteva fotografijo, posneto s to napravo. Odobritev je bila dana na drugi napravi.",
+      "file": "Asistent zahteva datoteko s te naprave. Odobritev je bila dana na drugi napravi.",
+      "decline": "Zavrni",
+      "takePhoto": "Posnemi fotografijo",
+      "chooseFile": "Izberi datoteko"
+    }
+  },
+  "updates": {
+    "title": "Posodobitve",
+    "hint": "Različica Sibillo, ki jo poganja ta strežnik, in kako jo posodobiti.",
+    "version": "Različica",
+    "releasesTitle": "Izdaje",
+    "releasesHint": "Kaj prinaša vsaka različica, njeni popravki in kaj narediti pred posodobitvijo.",
+    "releases": "Izdaje in dnevnik sprememb",
+    "privacyTitle": "Sibillo nikoli ne preverja posodobitev",
+    "privacy": "Sibillo sam nikoli ne preverja novih različic in ničesar ne pošilja projektu ali komurkoli drugemu, da bi spoštoval zasebnost tvojega gospodinjstva. Preverjanje je na tebi: od časa do časa poglej izdaje, predvsem zaradi varnostnih popravkov.",
+    "howTitle": "Kako posodobiti",
+    "how": "Na strežniku, v mapi namestitve:",
+    "newCompose": "Ko izdaja potrebuje novo datoteko Compose, se Sibillo ustavi, preden karkoli spremeni, in to sporoči. Ta ukaz zapiše novo datoteko in ohrani tvoje nastavitve; nato ga znova zaženi:"
   }
 }

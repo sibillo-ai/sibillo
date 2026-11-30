@@ -100,6 +100,58 @@
     "anotherQuote": "Inny cytat",
     "placeholder": "W czym mogę pomóc?"
   },
+  "quotes": [
+    {
+      "text": "Ludzie są głupi. Można ich przekonać do każdego kłamstwa, bo albo chcą wierzyć, że jest prawdziwe, albo boją się, że jest prawdziwe.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Pierwsza Zasada Czarodzieja"
+    },
+    {
+      "text": "Największa krzywda może wyniknąć z najlepszych intencji.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Druga Zasada Czarodzieja"
+    },
+    {
+      "text": "Namiętność rządzi rozumem, na lepsze lub na gorsze.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Trzecia Zasada Czarodzieja"
+    },
+    {
+      "text": "W szczerym przebaczeniu tkwi magia: w tym, które dajesz, ale jeszcze bardziej w tym, które otrzymujesz.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Czwarta Zasada Czarodzieja"
+    },
+    {
+      "text": "Zwracaj uwagę na to, co ludzie robią, nie tylko na to, co mówią, bo czyny zdradzą kłamstwo.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Piąta Zasada Czarodzieja"
+    },
+    {
+      "text": "Jedynym władcą, któremu możesz pozwolić rządzić sobą, jest rozum.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Szósta Zasada Czarodzieja"
+    },
+    {
+      "text": "Życie to przyszłość, nie przeszłość.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Siódma Zasada Czarodzieja"
+    },
+    {
+      "text": "Zasłuż na zwycięstwo.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Ósma Zasada Czarodzieja"
+    },
+    {
+      "text": "Sprzeczność nie może istnieć w rzeczywistości. Ani w części, ani w całości.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Dziewiąta Zasada Czarodzieja"
+    },
+    {
+      "text": "Świadome odwracanie się od prawdy to zdrada wobec samego siebie.",
+      "author": "Terry Goodkind",
+      "work": "Miecz Prawdy, Dziesiąta Zasada Czarodzieja"
+    }
+  ],
   "composer": {
     "label": "Wiadomość",
     "placeholder": "Odpowiedz…",
@@ -150,7 +202,10 @@
     "newText": "Nowy tekst",
     "reasoning": "Rozumowanie",
     "startedByTask": "Rozpoczęta przez zadanie {{name}}",
-    "startedByDeletedTask": "Rozpoczęta przez zadanie {{name}}, które od tego czasu usunięto"
+    "startedByDeletedTask": "Rozpoczęta przez zadanie {{name}}, które od tego czasu usunięto",
+    "toolName": "Narzędzie",
+    "toolDuration": "Czas trwania",
+    "toolDecision": "Zatwierdzenie"
   },
   "activity": {
     "thinking": "Myśli…",
@@ -182,7 +237,13 @@
       "deletedChat": "W usuniętym czacie",
       "untitled": "Czat bez tytułu"
     },
-    "usedOf": "Użyto {{name}} z {{server}}"
+    "usedOf": "Użyto {{name}} z {{server}}",
+    "browserOpened": "Otwarto przeglądarkę",
+    "browserPage": "Otwarto stronę",
+    "browserRead": "Odczytano stronę",
+    "browserClicked": "Kliknięto",
+    "browserTyped": "Wpisano",
+    "browserUsed": "Użyto przeglądarki"
   },
   "rewind": {
     "title": "Wysłać edytowaną wiadomość?",
@@ -245,7 +306,8 @@
     "members": "Członkowie",
     "memory": "Pamięć",
     "skills": "Umiejętności",
-    "tasks": "Zadania"
+    "tasks": "Zadania",
+    "instance": "Instancja"
   },
   "connection": {
     "title": "Dodaj połączenie",
@@ -333,7 +395,8 @@
     "model_egress_refused": "Model tego czatu działa zdalnie, a dozwolone są tylko modele lokalne, więc nic nie zostało wysłane. Wybierz model lokalny w polu wiadomości.",
     "model_tool_misuse": "Model uparcie używał jednego ze swoich narzędzi w niewłaściwy sposób, więc nie mógł kontynuować. Spróbuj ponownie lub wybierz inny model w polu wiadomości.",
     "model_context_exceeded": "Modelowi zabrakło miejsca, zanim zdążył odpowiedzieć: rozmowa nie mieści się już w jego oknie kontekstu. Zacznij nową rozmowę, wybierz inny model albo poproś administratora domu o zwiększenie okna kontekstu serwera modelu (w Ollama: num_ctx).",
-    "run_step_limit": "Asystent zatrzymał się po wielu krokach, zanim skończył. Poproś go o kontynuację, a pójdzie dalej od miejsca, w którym się zatrzymał."
+    "run_step_limit": "Asystent zatrzymał się po wielu krokach, zanim skończył. Poproś go o kontynuację, a pójdzie dalej od miejsca, w którym się zatrzymał.",
+    "budget_exhausted": "Budżet ustawiony przez administratora gospodarstwa domowego został wyczerpany, więc nic nie wysłano. Poproś go o podwyższenie budżetu albo poczekaj na następny okres."
   },
   "update": {
     "ready": "Nowa wersja Sibillo jest gotowa",
@@ -345,7 +408,32 @@
     "day": "Ostatnie 24 godziny",
     "month": "Ostatnie 30 dni",
     "context": "Użyty kontekst",
-    "contextValue": "Kontekst: {{used}} z {{size}} tokenów · {{percent}}%"
+    "contextValue": "Kontekst: {{used}} z {{size}} tokenów · {{percent}}%",
+    "page": "Zużycie",
+    "hint": "Ile zużyły twoje zapytania do modeli i ile zostało z budżetu ustawionego dla ciebie przez administratora domu.",
+    "title": "Zużycie",
+    "noBudget": "Brak budżetu: nic nie jest ograniczone.",
+    "usedOf": "{{used}} z {{limit}}",
+    "since": "Od {{date}}",
+    "nothing": "Nic nie zużyto",
+    "local": "{{tokens}} w modelach lokalnych",
+    "remote": "{{tokens}} w modelach zdalnych",
+    "tokens_one": "{{formatted}} token",
+    "tokens_few": "{{formatted}} tokeny",
+    "tokens_many": "{{formatted}} tokenów",
+    "tokens_other": "{{formatted}} tokena",
+    "requests_one": "{{formatted}} zapytanie",
+    "requests_few": "{{formatted}} zapytania",
+    "requests_many": "{{formatted}} zapytań",
+    "requests_other": "{{formatted}} zapytania",
+    "unpriced_one": "{{formatted}} zapytanie do modelu zdalnego bez znanej ceny, którego żaden limit kosztów nie liczy",
+    "unpriced_few": "{{formatted}} zapytania do modeli zdalnych bez znanej ceny, których żaden limit kosztów nie liczy",
+    "unpriced_many": "{{formatted}} zapytań do modeli zdalnych bez znanej ceny, których żaden limit kosztów nie liczy",
+    "unpriced_other": "{{formatted}} zapytania do modeli zdalnych bez znanej ceny, których żaden limit kosztów nie liczy",
+    "lastDays": "Ostatnie 30 dni",
+    "byMonth": "Według miesiąca",
+    "byModel": "Według modelu",
+    "zone": "Dni i miesiące w strefie {{zone}}."
   },
   "files": {
     "fullView": "Pełny widok",
@@ -425,6 +513,7 @@
     "toolsOn": "Włączone: {{on}} z {{total}}",
     "toolGroups": {
       "web": "Sieć",
+      "browser": "Przeglądarka",
       "commands": "Polecenia",
       "files": "Pliki",
       "showing": "Pokazywanie plików",
@@ -439,6 +528,29 @@
     "toolNames": {
       "web_search": "Szukanie w sieci",
       "read_page": "Czytanie stron internetowych",
+      "browser_goto": "Otwieranie stron w przeglądarce",
+      "browser_markdown": "Odczytywanie otwartej strony",
+      "browser_tree": "Zarys otwartej strony",
+      "browser_links": "Lista linków na stronie",
+      "browser_interactive_elements": "Lista elementów, które można kliknąć lub wypełnić",
+      "browser_find_element": "Wyszukiwanie elementów na stronie",
+      "browser_click": "Klikanie",
+      "browser_fill": "Wpisywanie w pola",
+      "browser_press": "Naciskanie klawiszy",
+      "browser_select_option": "Wybieranie z menu",
+      "browser_set_checked": "Zaznaczanie pól wyboru",
+      "browser_hover": "Wskazywanie elementów",
+      "browser_scroll": "Przewijanie",
+      "browser_wait_for_selector": "Oczekiwanie na element",
+      "browser_wait_for_state": "Oczekiwanie na załadowanie strony",
+      "browser_evaluate": "Uruchamianie skryptów na stronie",
+      "browser_extract": "Wyodrębnianie danych ze strony",
+      "browser_run": "Uruchamianie skryptu przeglądarki na kilku stronach",
+      "browser_download": "Pobieranie plików przeglądarką",
+      "browser_get_url": "Sprawdzanie adresu otwartej strony",
+      "browser_popups": "Przełączanie na okna otwarte przez stronę",
+      "browser_page_tools": "Sprawdzanie narzędzi strony dla agentów",
+      "browser_call_page_tool": "Używanie narzędzi strony dla agentów",
       "run_command": "Uruchamianie polecenia",
       "start_command": "Uruchamianie polecenia w tle",
       "check_command": "Sprawdzanie polecenia w tle",
@@ -470,7 +582,17 @@
       "search_conversations": "Szukanie w twoich czatach",
       "read_conversation": "Czytanie jednego z twoich czatów",
       "delegate": "Zleć pracę",
-      "request_internet_access": "Proszenie o dostęp do internetu"
+      "request_internet_access": "Proszenie o dostęp do internetu",
+      "current_location": "Lokalizacja urządzenia",
+      "take_photo": "Zdjęcie z urządzenia",
+      "pick_file": "Plik z urządzenia",
+      "device_run_command": "Polecenia na urządzeniu",
+      "device_read_file": "Odczytywanie plików na urządzeniu",
+      "device_write_file": "Zapisywanie plików na urządzeniu",
+      "device_edit_file": "Zmienianie plików na urządzeniu",
+      "device_list_directory": "Wyświetlanie katalogów na urządzeniu",
+      "device_find_files": "Wyszukiwanie plików na urządzeniu",
+      "device_search_text": "Wyszukiwanie tekstu na urządzeniu"
     },
     "cannotReason": "Ten model nie potrafi rozumować.",
     "additional": "Dodatkowy prompt",
@@ -725,7 +847,53 @@
     "remove": "Usuń passkey",
     "removeLabel": "Usuń passkey użytkownika {{username}}",
     "removeTitle": "Usunąć passkey użytkownika {{name}}?",
-    "removeBody": "{{username}} będzie się wtedy logować tylko hasłem, dopóki ponownie nie doda passkey. Otwarte sesje pozostaną zalogowane."
+    "removeBody": "{{username}} będzie się wtedy logować tylko hasłem, dopóki ponownie nie doda passkey. Otwarte sesje pozostaną zalogowane.",
+    "list": "Osoby",
+    "add": "Dodaj członka",
+    "addHint": "Logują się tą nazwą użytkownika i hasłem, a od razu wybierają własne hasło.",
+    "addButton": "Dodaj",
+    "added": "Dodano {{name}}",
+    "taken": "Ta nazwa użytkownika jest zajęta.",
+    "invalid": "Sprawdź pola: nazwa użytkownika z małych liter, cyfr, kropek, myślników i podkreśleń oraz hasło z co najmniej 12 znaków.",
+    "username": "Nazwa użytkownika",
+    "usernameHint": "Małe litery, cyfry, kropki, myślniki i podkreślenia.",
+    "name": "Imię",
+    "initialPassword": "Początkowe hasło",
+    "initialPasswordHint": "Co najmniej 12 znaków. Przekaż je osobiście: zmienią je przy następnym logowaniu.",
+    "role": "Rola",
+    "roles": {
+      "member": "Członek",
+      "tenant_admin": "Administrator domu"
+    },
+    "manage": "Zarządzaj: {{username}}",
+    "open": "Zarządzaj",
+    "back": "Wszyscy członkowie",
+    "you": "Ty",
+    "disabled": "Wyłączone",
+    "account": "Konto",
+    "state": "Logowanie",
+    "stateEnabled": "Może się logować.",
+    "stateDisabled": "Wyłączone: nie może się logować, a dane są zachowane.",
+    "disable": "Wyłącz konto",
+    "enable": "Włącz konto",
+    "lastAdmin": "Gospodarstwo domowe potrzebuje włączonego administratora.",
+    "password": "Hasło",
+    "passwordHint": "Gdy hasło zostanie zapomniane: nowe ustawia się przy następnym logowaniu, a wszystkie urządzenia użytkownika zostają wylogowane.",
+    "reset": "Nadaj nowe początkowe hasło",
+    "resetTitle": "Nadaj {{name}} nowe początkowe hasło",
+    "resetHint": "Wszystkie urządzenia użytkownika {{name}} zostaną wylogowane. Jego klucze dostępu pozostają: nadal będzie ich potrzebować do logowania.",
+    "newPassword": "Nowe początkowe hasło",
+    "setPassword": "Ustaw hasło",
+    "passwordSet": "Ustawiono nowe początkowe hasło",
+    "passkeysRow": "Klucze dostępu",
+    "deleteGroup": "Usuwanie konta",
+    "delete": "Usuń konto",
+    "deleteHint": "Usuwa wszystkie jego dane na zawsze.",
+    "deleteNeedsDisable": "Aby usunąć konto, najpierw je wyłącz.",
+    "deleteTitle": "Usunąć {{name}}?",
+    "deleteBody": "Wszystkie dane użytkownika {{name}} zostaną usunięte na zawsze: jego rozmowy i pliki, pamięć, umiejętności, zadania, ustawienia i zużycie. Tej operacji nie można cofnąć.",
+    "deleteBusy": "Jedna z jego odpowiedzi jest wciąż generowana. Spróbuj ponownie, gdy się zakończy.",
+    "deleted": "Usunięto {{name}}"
   },
   "memory": {
     "title": "Pamięć",
@@ -1120,5 +1288,139 @@
   "internet": {
     "switch": "Dostęp do internetu",
     "switchHint": "Pozwala asystentowi szukać w internecie, czytać strony i korzystać z sieci"
+  },
+  "steps": {
+    "count_one": "{{count}} krok",
+    "count_few": "{{count}} kroki",
+    "count_many": "{{count}} kroków",
+    "count_other": "{{count}} kroku",
+    "earlier_one": "{{count}} wcześniejszy krok",
+    "earlier_few": "{{count}} wcześniejsze kroki",
+    "earlier_many": "{{count}} wcześniejszych kroków",
+    "earlier_other": "{{count}} wcześniejszego kroku"
+  },
+  "budget": {
+    "title": "Budżet",
+    "hint": "Ograniczenia zużycia przez zapytania użytkownika {{name}}: modele zdalne kosztują pieniądze, a lokalne obciążają sprzęt gospodarstwa domowego, mierzony w tokenach. Okres zaczyna się o północy według czasu tego urządzenia, w strefie {{zone}}.",
+    "cost": "Limit kosztów ({{currency}})",
+    "costHint": "Dotyczy modeli zdalnych. Puste pole oznacza brak limitu.",
+    "costPeriod": "Okres limitu kosztów",
+    "tokens": "Limit tokenów",
+    "tokensHint": "Dotyczy modeli lokalnych: tokenów, które odczytują i zapisują. Puste pole oznacza brak limitu.",
+    "tokensPeriod": "Okres limitu tokenów",
+    "none": "Brak limitu",
+    "periods": {
+      "day": "Dziennie",
+      "week": "Tygodniowo, od poniedziałku",
+      "month": "Miesięcznie"
+    },
+    "save": "Zapisz budżet",
+    "saved": "Zapisano budżet",
+    "invalid": "Podaj kwotę większą od zera, z co najwyżej 4 miejscami po przecinku, oraz całkowitą liczbę tokenów.",
+    "failed": "Nie udało się zapisać budżetu.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% dziennego limitu kosztów",
+        "week": "{{percent}}% tygodniowego limitu kosztów",
+        "month": "{{percent}}% miesięcznego limitu kosztów"
+      },
+      "tokens": {
+        "day": "{{percent}}% dziennego limitu tokenów",
+        "week": "{{percent}}% tygodniowego limitu tokenów",
+        "month": "{{percent}}% miesięcznego limitu tokenów"
+      }
+    },
+    "until": "Zacznie się od nowa {{until}}.",
+    "warning": "Wykorzystano {{share}}. Zacznie się od nowa {{until}}.",
+    "exhausted": "Budżet ustawiony przez administratora domu został wyczerpany: {{share}}. Do {{until}} nic więcej nie zostanie wysłane."
+  },
+  "devices": {
+    "title": "Urządzenia",
+    "hint": "Każda przeglądarka, w której jesteś zalogowany do Sibillo, to jedno z twoich urządzeń. Gdy jest otwarta, asystent może ją poprosić, za każdym razem za twoją zgodą, o lokalizację, zdjęcie lub plik.",
+    "none": "Brak urządzeń",
+    "thisDevice": "To urządzenie",
+    "online": "Teraz online",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Ostatnio widziano {{date}}",
+    "neverConnected": "Jeszcze nie połączono",
+    "browserOn": "{{browser}} w systemie {{os}}",
+    "battery": "Bateria {{level}}%",
+    "batteryCharging": "Bateria {{level}}%, ładowanie",
+    "rename": "Zmień nazwę",
+    "name": "Nazwa urządzenia",
+    "save": "Zapisz",
+    "renameFailed": "Nie udało się zmienić nazwy urządzenia",
+    "connections": "Połączenia",
+    "connectionsOf": "Połączenia urządzenia {{device}}",
+    "noConnections": "Brak połączeń w ostatnich 30 dniach",
+    "connectedFromTo": "Połączono z {{from}} do {{to}}",
+    "connectedSince": "Połączono od {{from}}",
+    "pair": "Sparuj urządzenie",
+    "pairHint": "Sparuj jedną ze swoich maszyn z Linuksem: zainstaluj na niej usługę urządzenia Sibillo, uruchom sudo sibillo-device pair z adresem tej instancji i wpisz tutaj kod, który ona pokaże.",
+    "pairingCode": "Kod parowania",
+    "lookUp": "Wyszukaj",
+    "lookUpFailed": "Żadne urządzenie nie czeka z tym kodem: sprawdź go albo uruchom ponownie sibillo-device pair.",
+    "tooManyAttempts": "Wpisano zbyt wiele kodów: poczekaj kilka minut i spróbuj ponownie.",
+    "confirmTitle": "Sparować to urządzenie?",
+    "requestFrom": "{{os}}, usługa urządzenia {{version}}",
+    "requestSource": "Zapytanie z adresu {{address}}, {{date}}",
+    "requestSourceUnknown": "Zapytano {{date}}",
+    "pairWarning": "Paruj tylko wtedy, gdy ten kod pokazuje twoja własna maszyna. Sparowane urządzenie otrzymuje wywołania, które zatwierdzasz, i na nie odpowiada: nigdy nie potwierdzaj kodu, który podał ci ktoś inny.",
+    "pairConfirm": "Sparuj",
+    "cancel": "Anuluj",
+    "pairFailed": "Nie udało się sparować urządzenia",
+    "paired": "{{name}} jest sparowane",
+    "neverConnectedPaired": "Jeszcze nie połączono",
+    "deviceService": "Usługa urządzenia {{version}} w systemie {{os}}",
+    "runsAs": "Działa jako {{account}}",
+    "runsAsSudo": "Działa jako {{account}}, z sudo",
+    "needsUpdateInstance": "Instancja wymaga aktualizacji, aby komunikować się z tym urządzeniem.",
+    "needsUpdateDevice": "To urządzenie wymaga aktualizacji: zaktualizuj na nim sibillo-device.",
+    "revoke": "Odwołaj",
+    "revokeTitle": "Odwołać {{device}}?",
+    "revokeBody": "Urządzenie zostaje odłączone od razu i nie może połączyć się ponownie: przeglądarka zostaje wylogowana, a maszynę trzeba sparować od nowa.",
+    "revokeThisBody": "Ta przeglądarka zostaje wylogowana od razu.",
+    "revokeFailed": "Nie udało się odwołać urządzenia",
+    "takes": {
+      "current_location": "jego lokalizację",
+      "take_photo": "zdjęcie",
+      "pick_file": "plik",
+      "device_run_command": "wynik polecenia",
+      "device_read_file": "wiersze pliku",
+      "device_write_file": "zapisany plik",
+      "device_edit_file": "zmieniony plik",
+      "device_list_directory": "listę katalogu",
+      "device_find_files": "znalezione pliki",
+      "device_search_text": "znaleziony tekst"
+    },
+    "waiting": {
+      "title": "Oczekiwanie na urządzenie",
+      "online": "Asystent czeka na {{what}} z urządzenia {{device}}.",
+      "offline": "Asystent czeka na {{what}} z urządzenia {{device}}, które jest offline: wywołanie dotrze do niego, gdy Sibillo zostanie na nim otwarte.",
+      "hint": "Możesz zrezygnować, a asystent będzie kontynuował bez niego.",
+      "giveUp": "Zrezygnuj"
+    },
+    "asked": {
+      "title": "Zapytanie do tego urządzenia",
+      "photo": "Asystent prosi o zdjęcie zrobione tym urządzeniem. Zatwierdzono to na innym urządzeniu.",
+      "file": "Asystent prosi o plik z tego urządzenia. Zatwierdzono to na innym urządzeniu.",
+      "decline": "Odmów",
+      "takePhoto": "Zrób zdjęcie",
+      "chooseFile": "Wybierz plik"
+    }
+  },
+  "updates": {
+    "title": "Aktualizacje",
+    "hint": "Wersja Sibillo działająca na tym serwerze i sposób jej aktualizacji.",
+    "version": "Wersja",
+    "releasesTitle": "Wydania",
+    "releasesHint": "Co przynosi każda wersja, jakie poprawki zawiera i co zrobić przed aktualizacją.",
+    "releases": "Wydania i lista zmian",
+    "privacyTitle": "Sibillo nigdy nie sprawdza aktualizacji",
+    "privacy": "Sibillo sam z siebie nigdy nie sprawdza nowych wersji: nie wysyła niczego do projektu ani do nikogo innego, aby chronić prywatność gospodarstwa domowego. Sprawdzanie zależy od ciebie: od czasu do czasu zerkaj na wydania, zwłaszcza na poprawki bezpieczeństwa.",
+    "howTitle": "Jak zaktualizować",
+    "how": "Na serwerze, w katalogu instalacji:",
+    "newCompose": "Gdy wydanie wymaga nowego pliku Compose, Sibillo zatrzyma się, zanim cokolwiek zmieni, i poinformuje o tym. To polecenie zapisuje nowy plik i zachowuje twoje ustawienia; następnie uruchom ponownie:"
   }
 }

@@ -100,6 +100,58 @@
     "anotherQuote": "Lua eile",
     "placeholder": "Cad is féidir liom cabhrú leis?"
   },
+  "quotes": [
+    {
+      "text": "Is amadáin iad daoine. Is féidir iad a chur ag creidiúint aon bhréag, mar ba mhaith leo a chreidiúint go bhfuil sí fíor, nó mar go bhfuil eagla orthu go bhfuil sí fíor.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s First Rule"
+    },
+    {
+      "text": "Is féidir an dochar is mó a bheith mar thoradh ar na dea-chuspóirí is fearr.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Second Rule"
+    },
+    {
+      "text": "Riaann an paisean ar an gcúis, go maith nó go dona.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Third Rule"
+    },
+    {
+      "text": "Tá draíocht sa maithiúnas macánta; sa mhaithiúnas a thugann tú, ach níos mó fós sa mhaithiúnas a fhaigheann tú.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fourth Rule"
+    },
+    {
+      "text": "Bí aireach ar cad a dhéanann daoine, ní hamháin ar cad a deir siad, mar nochtfaidh na gníomhartha bréag.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Fifth Rule"
+    },
+    {
+      "text": "Is é an t-aon cheannasaí a cheadóidh tú a rialú ort ná an chúis.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Sixth Rule"
+    },
+    {
+      "text": "Is é an todhchaí a bheatha, ní an t-am atá thart.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Seventh Rule"
+    },
+    {
+      "text": "Tuill an bua.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Eighth Rule"
+    },
+    {
+      "text": "Ní féidir contrárthacht a bheith sa réaltacht. Ní i bpáirt, ná ina hiomláine.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Ninth Rule"
+    },
+    {
+      "text": "Is féinmhilleadh é do chúl a iompú ar an bhfírinne d’aon ghnó.",
+      "author": "Terry Goodkind",
+      "work": "The Sword of Truth, Wizard’s Tenth Rule"
+    }
+  ],
   "composer": {
     "label": "Teachtaireacht",
     "placeholder": "Freagair…",
@@ -151,7 +203,10 @@
     "newText": "Téacs nua",
     "reasoning": "Réasúnaíocht",
     "startedByTask": "Tosaithe ag an tasc {{name}}",
-    "startedByDeletedTask": "Tosaithe ag an tasc {{name}}, a scriosadh ó shin"
+    "startedByDeletedTask": "Tosaithe ag an tasc {{name}}, a scriosadh ó shin",
+    "toolName": "Uirlis",
+    "toolDuration": "Fad",
+    "toolDecision": "Ceadú"
   },
   "activity": {
     "thinking": "Ag smaoineamh…",
@@ -183,7 +238,13 @@
       "deletedChat": "I gcomhrá scriosta",
       "untitled": "Comhrá gan teideal"
     },
-    "usedOf": "Úsáideadh {{name}} de {{server}}"
+    "usedOf": "Úsáideadh {{name}} de {{server}}",
+    "browserOpened": "D’oscail an brabhsálaí",
+    "browserPage": "D’oscail leathanach",
+    "browserRead": "Léigh an leathanach",
+    "browserClicked": "Chliceáil",
+    "browserTyped": "Scríobh",
+    "browserUsed": "D’úsáid an brabhsálaí"
   },
   "rewind": {
     "title": "An bhfuil tú ag iarraidh an teachtaireacht eagraithe a sheoladh?",
@@ -248,7 +309,8 @@
     "members": "Baill",
     "memory": "Cuimhne",
     "skills": "Scileanna",
-    "tasks": "Tascanna"
+    "tasks": "Tascanna",
+    "instance": "Cás"
   },
   "connection": {
     "title": "Cuir nasc leis",
@@ -338,7 +400,8 @@
     "model_egress_refused": "Ritheann múnla an chait seo go cianda, agus ní cheadaítear ach múnlaí áitiúla, mar sin níor seoladh aon rud. Roghnaigh múnla áitiúil sa bhosca teachtaireachta.",
     "model_tool_misuse": "Lean an múnla ag úsáid ceann dá uirlisí ar an mbealach mícheart, mar sin níorbh fhéidir leis leanúint ar aghaidh. Bain triail eile as, nó roghnaigh múnla eile sa bhosca teachtaireachta.",
     "model_context_exceeded": "Rith an múnla as spás sularbh fhéidir leis freagairt: ní luíonn an comhrá ina fhuinneog comhthéacs a thuilleadh. Tosaigh comhrá nua, roghnaigh múnla eile, nó iarr ar riarthóir teaghlaigh fuinneog comhthéacs níos mó a thabhairt d'fhreastalaí an mhúnla (i gcás Ollama, num_ctx).",
-    "run_step_limit": "Stop an cúntóir tar éis a lán céimeanna, sular chríochnaigh sé. Iarr air leanúint ar aghaidh, agus téann sé ar aghaidh ón áit ar stop sé."
+    "run_step_limit": "Stop an cúntóir tar éis a lán céimeanna, sular chríochnaigh sé. Iarr air leanúint ar aghaidh, agus téann sé ar aghaidh ón áit ar stop sé.",
+    "budget_exhausted": "Tá an buiséad a shocraigh riarthóir do theaghlaigh caite, mar sin níor seoladh aon rud. Iarr orthu é a mhéadú, nó fan go dtí an tréimhse eile."
   },
   "update": {
     "ready": "Tá leagan nua de Sibillo réidh",
@@ -350,7 +413,35 @@
     "day": "Na 24 uair an chloig seo caite",
     "month": "Na 30 lá seo caite",
     "context": "Comhthéacs a úsáideadh",
-    "contextValue": "Comhthéacs {{used}} as {{size}} token · {{percent}}%"
+    "contextValue": "Comhthéacs {{used}} as {{size}} token · {{percent}}%",
+    "page": "Úsáid",
+    "hint": "Cad a chuir do iarrataí chuig na múnlaí in úsáid, agus cad atá fágtha den bhuiséad a shocraigh riarthóir teaghlaigh duit.",
+    "title": "Úsáid",
+    "noBudget": "Gan buiséad: níl aon teorainn ann.",
+    "usedOf": "{{used}} as {{limit}}",
+    "since": "Ó {{date}}",
+    "nothing": "Níor úsáideadh aon rud",
+    "local": "{{tokens}} ar mhúnlaí áitiúla",
+    "remote": "{{tokens}} ar mhúnlaí cianda",
+    "tokens_one": "{{formatted}} comhartha",
+    "tokens_two": "{{formatted}} comhartha",
+    "tokens_few": "{{formatted}} comhartha",
+    "tokens_many": "{{formatted}} comhartha",
+    "tokens_other": "{{formatted}} comhartha",
+    "requests_one": "{{formatted}} iarratas",
+    "requests_two": "{{formatted}} iarratas",
+    "requests_few": "{{formatted}} iarratas",
+    "requests_many": "{{formatted}} iarratas",
+    "requests_other": "{{formatted}} iarratas",
+    "unpriced_one": "{{formatted}} iarratas ar mhúnla cianda nach bhfuil praghas eolach aige, agus nach gcomhaireamh aon teorainn costais é",
+    "unpriced_two": "{{formatted}} iarratas ar mhúnla cianda nach bhfuil praghas eolach aige, agus nach gcomhaireamh aon teorainn costais é",
+    "unpriced_few": "{{formatted}} iarratas ar mhúnla cianda nach bhfuil praghas eolach aige, agus nach gcomhaireamh aon teorainn costais é",
+    "unpriced_many": "{{formatted}} iarratas ar mhúnla cianda nach bhfuil praghas eolach aige, agus nach gcomhaireamh aon teorainn costais é",
+    "unpriced_other": "{{formatted}} iarratas ar mhúnla cianda nach bhfuil praghas eolach aige, agus nach gcomhaireamh aon teorainn costais é",
+    "lastDays": "Na 30 lá seo caite",
+    "byMonth": "De réir míosa",
+    "byModel": "De réir múnla",
+    "zone": "Laethanta agus míonna in {{zone}}."
   },
   "files": {
     "fullView": "Amharc iomlán",
@@ -430,6 +521,7 @@
     "toolsOn": "{{on}} as {{total}} cumasaithe",
     "toolGroups": {
       "web": "Gréasán",
+      "browser": "Brabhsálaí",
       "commands": "Orduithe",
       "files": "Comhaid",
       "showing": "Comhaid á dtaispeáint",
@@ -444,6 +536,29 @@
     "toolNames": {
       "web_search": "Cuardaigh an gréasán",
       "read_page": "Léigh leathanaigh ghréasáin",
+      "browser_goto": "Oscail leathanaigh sa bhrabhsálaí",
+      "browser_markdown": "Léigh an leathanach oscailte",
+      "browser_tree": "Achoimre ar an leathanach oscailte",
+      "browser_links": "Liostaigh nasc an leathanaigh",
+      "browser_interactive_elements": "Liostaigh an rud is féidir a chliceáil nó a líonadh",
+      "browser_find_element": "Aimsigh eilimintí den leathanach",
+      "browser_click": "Cliceáil",
+      "browser_fill": "Scríobh i réimsí",
+      "browser_press": "Brúigh eochracha",
+      "browser_select_option": "Roghnaigh ó roghchláir",
+      "browser_set_checked": "Marcáil boscaí",
+      "browser_hover": "Cuir an luch ar eilimintí",
+      "browser_scroll": "Scrollaigh",
+      "browser_wait_for_selector": "Fan le heilimint",
+      "browser_wait_for_state": "Fan go lódálfar an leathanach",
+      "browser_evaluate": "Rith scripteanna sa leathanach",
+      "browser_extract": "Bain sonraí as an leathanach",
+      "browser_run": "Rith script brabhsálaí ar roinnt leathanach",
+      "browser_download": "Íoslódáil comhaid leis an mbrabhsálaí",
+      "browser_get_url": "Féach ar sheoladh an leathanaigh oscailte",
+      "browser_popups": "Téigh go fuinneoga a d’oscail an leathanach",
+      "browser_page_tools": "Féach ar uirlisí an leathanaigh do ghníomhairí",
+      "browser_call_page_tool": "Úsáid uirlisí an leathanaigh do ghníomhairí",
       "run_command": "Rith ordú",
       "start_command": "Tosaigh ordú sa chúlra",
       "check_command": "Seiceáil ordú sa chúlra",
@@ -475,7 +590,17 @@
       "search_conversations": "Cuardaigh do chatanna",
       "read_conversation": "Léigh ceann de do chatanna",
       "delegate": "Tarmlig obair",
-      "request_internet_access": "Iarr rochtain ar an idirlíon"
+      "request_internet_access": "Iarr rochtain ar an idirlíon",
+      "current_location": "Suíomh gléasa",
+      "take_photo": "Grianghraf ó ghléas",
+      "pick_file": "Comhad ó ghléas",
+      "device_run_command": "Orduithe ar ghléas",
+      "device_read_file": "Léigh comhaid ar ghléas",
+      "device_write_file": "Scríobh comhaid ar ghléas",
+      "device_edit_file": "Athraigh comhaid ar ghléas",
+      "device_list_directory": "Liostaigh eolairí ar ghléas",
+      "device_find_files": "Aimsigh comhaid ar ghléas",
+      "device_search_text": "Cuardaigh téacs ar ghléas"
     },
     "cannotReason": "Ní féidir leis an múnla seo réasúnaíocht a dhéanamh.",
     "additional": "Leid bhreise",
@@ -734,7 +859,53 @@
     "remove": "Bain passkey",
     "removeLabel": "Bain passkey de {{username}}",
     "removeTitle": "Bain passkey de {{name}}?",
-    "removeBody": "Logálfaidh {{username}} isteach le pasfhocal amháin ansin, go dtí go gcuireann siad passkey leis arís. Fanfaidh a seisiúin oscailte logáilte isteach."
+    "removeBody": "Logálfaidh {{username}} isteach le pasfhocal amháin ansin, go dtí go gcuireann siad passkey leis arís. Fanfaidh a seisiúin oscailte logáilte isteach.",
+    "list": "Daoine",
+    "add": "Cuir ball leis",
+    "addHint": "Logálann siad isteach leis an ainm úsáideora agus an pasfhocal seo, agus roghnaíonn siad pasfhocal dá gcuid féin láithreach.",
+    "addButton": "Cuir leis",
+    "added": "Cuireadh {{name}} leis",
+    "taken": "Tá an t-ainm úsáideora seo in úsáid cheana.",
+    "invalid": "Seiceáil na réimsí: ainm úsáideora de litreacha beaga, figiúirí, poncanna, lúibíní, dashanna agus íoslínte, agus pasfhocal de 12 charachtar ar a laghad.",
+    "username": "Ainm úsáideora",
+    "usernameHint": "Litreacha beaga, figiúirí, poncanna, dashanna agus íoslínte.",
+    "name": "Ainm",
+    "initialPassword": "Pasfhocal tosaigh",
+    "initialPasswordHint": "12 charachtar ar a laghad. Tabhair dóibh féin é: athraíonn siad é ag a gcéad logáil isteach eile.",
+    "role": "Ról",
+    "roles": {
+      "member": "Ball",
+      "tenant_admin": "Riarthóir teaghlaigh"
+    },
+    "manage": "Bainistigh {{username}}",
+    "open": "Bainistigh",
+    "back": "Gach ball",
+    "you": "Tusa",
+    "disabled": "Díchumasaithe",
+    "account": "Cuntas",
+    "state": "Logáil isteach",
+    "stateEnabled": "Is féidir leo logáil isteach.",
+    "stateDisabled": "Díchumasaithe: ní féidir leo logáil isteach, agus coinnítear a gcuid sonraí.",
+    "disable": "Díchumasaigh an cuntas",
+    "enable": "Cumasaigh an cuntas",
+    "lastAdmin": "Teastaíonn riarthóir cumasaithe ón teaghlach.",
+    "password": "Pasfhocal",
+    "passwordHint": "Mura cuimhin leo é: roghnaíonn siad ceann nua ag a gcéad logáil isteach eile, agus logálfar amach as gach gléas dá gcuid.",
+    "reset": "Tabhair pasfhocal tosaigh nua",
+    "resetTitle": "Tabhair pasfhocal tosaigh nua do {{name}}",
+    "resetHint": "Logálfar amach as gach gléas de {{name}}. Fanann a bpasanna: teastaíonn ceann uathu fós chun logáil isteach.",
+    "newPassword": "Pasfhocal tosaigh nua",
+    "setPassword": "Socraigh pasfhocal",
+    "passwordSet": "Socraíodh pasfhocal tosaigh nua",
+    "passkeysRow": "Passkeys",
+    "deleteGroup": "Ag scriosadh an chuntais",
+    "delete": "Scrios an cuntas",
+    "deleteHint": "Scriosann sé gach rud a bhaineann leo, go deo.",
+    "deleteNeedsDisable": "Díchumasaigh an cuntas chun é a scriosadh.",
+    "deleteTitle": "Scrios {{name}}?",
+    "deleteBody": "Scriosfar gach rud de {{name}} go deo: a gcomhráite agus a gcomhaid, a gcuimhne, a scileanna, a dtascanna, a socruithe agus an úsáid. Ní féidir é seo a chur ar ceal.",
+    "deleteBusy": "Tá ceann dá bhfreagraí fós ag rith. Bain triail eile as nuair a bheidh sé críochnaithe.",
+    "deleted": "Scriosadh {{name}}"
   },
   "memory": {
     "title": "Cuimhne",
@@ -1142,5 +1313,141 @@
   "internet": {
     "switch": "Rochtain ar an Idirlíon",
     "switchHint": "Ligeann sé don chúntóir cuardach a dhéanamh ar an ngréasán, leathanaigh a léamh agus an tIdirlíon a úsáid."
+  },
+  "steps": {
+    "count_one": "{{count}} céim",
+    "count_two": "{{count}} céim",
+    "count_few": "{{count}} céim",
+    "count_many": "{{count}} céim",
+    "count_other": "{{count}} céim",
+    "earlier_one": "{{count}} chéim roimhe seo",
+    "earlier_two": "{{count}} chéim roimhe seo",
+    "earlier_few": "{{count}} chéim roimhe seo",
+    "earlier_many": "{{count}} chéim roimhe seo",
+    "earlier_other": "{{count}} chéim roimhe seo"
+  },
+  "budget": {
+    "title": "Buiséad",
+    "hint": "Teorainneacha ar an méid a úsáideann iarrataí {{name}}: costas airgid ar mhúnlaí cianda, agus ar mhúnlaí áitiúla, crua-earraí an teaghlaigh, arna gcomhaireamh i gcomharthaí. Tosaíonn tréimhse ar mheán oíche in amchrios an ghléis seo, {{zone}}.",
+    "cost": "Teorainn costais ({{currency}})",
+    "costHint": "Ar mhúnlaí cianda. Folamh gan teorainn.",
+    "costPeriod": "Tréimhse theorainn costais",
+    "tokens": "Teorainn comharthaí",
+    "tokensHint": "Ar mhúnlaí áitiúla: na comharthaí a léann agus a scríobhann siad. Folamh gan teorainn.",
+    "tokensPeriod": "Tréimhse theorainn comharthaí",
+    "none": "Gan teorainn",
+    "periods": {
+      "day": "In aghaidh an lae",
+      "week": "In aghaidh na seachtaine, ó Dhomhnach",
+      "month": "In aghaidh na míosa"
+    },
+    "save": "Sábháil an buiséad",
+    "saved": "Sábháladh an buiséad",
+    "invalid": "Cuir isteach méid níos mó ná nialas, le 4 dheachúil ar a mhéad, agus líon slánuimhir de chomharthaí.",
+    "failed": "Níorbh fhéidir an buiséad a shábháil.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% de theorainn chostais an lae inniu",
+        "week": "{{percent}}% de theorainn chostais na seachtaine seo",
+        "month": "{{percent}}% de theorainn chostais na míosa seo"
+      },
+      "tokens": {
+        "day": "{{percent}}% de theorainn comharthaí an lae inniu",
+        "week": "{{percent}}% de theorainn comharthaí na seachtaine seo",
+        "month": "{{percent}}% de theorainn comharthaí na míosa seo"
+      }
+    },
+    "until": "Tosóidh sé arís ar {{until}}.",
+    "warning": "Tá {{share}} caite agat. Tosóidh sé arís ar {{until}}.",
+    "exhausted": "Tá buiséad a shocraigh riarthóir do theaghlaigh caite: {{share}}. Ní sheoltar tuilleadh go dtí {{until}}."
+  },
+  "devices": {
+    "title": "Gléasanna",
+    "hint": "Is ceann de do ghléasanna gach brabhsálaí ina bhfuil tú logáilte isteach i Sibillo. Fad a bhíonn sé oscailte, is féidir leis an gcúntóir iarraidh air, le do cheadú gach uair, a shuíomh, grianghraf nó comhad.",
+    "none": "Níl aon ghléas fós",
+    "thisDevice": "An gléas seo",
+    "online": "Ar líne anois",
+    "onlineBadge": "Ar líne",
+    "offlineBadge": "As líne",
+    "lastSeen": "Feicthe go deireanach {{date}}",
+    "neverConnected": "Níor nasctha fós",
+    "browserOn": "{{browser}} ar {{os}}",
+    "battery": "Ceallraí {{level}}%",
+    "batteryCharging": "Ceallraí {{level}}%, ag luchtú",
+    "rename": "Athainmnigh",
+    "name": "Ainm an ghléis",
+    "save": "Sábháil",
+    "renameFailed": "Níorbh fhéidir an gléas a athainmniú",
+    "connections": "Naisc",
+    "connectionsOf": "Naisc {{device}}",
+    "noConnections": "Gan aon nasc sna 30 lá seo caite",
+    "connectedFromTo": "Nasctha ó {{from}} go {{to}}",
+    "connectedSince": "Nasctha ó {{from}}",
+    "pair": "Péireáil gléas",
+    "pairHint": "Péireáil ceann de do mheaisíní Linux féin: suiteáil seirbhís gléis Sibillo air, rith sudo sibillo-device pair leis an seoladh de chás seo, agus clóscríobh anseo an cód a thaispeánfaidh sé.",
+    "pairingCode": "Cód péireála",
+    "lookUp": "Cuardaigh",
+    "lookUpFailed": "Níl aon ghléas ag fanacht leis an gcód seo: seiceáil é, nó rith sibillo-device pair arís.",
+    "tooManyAttempts": "Triailadh an iomarca códanna: fan cúpla nóiméad agus bain triail eile as.",
+    "confirmTitle": "An péireáil an gléas seo?",
+    "requestFrom": "{{os}}, seirbhís gléis {{version}}",
+    "requestSource": "Iarradh ó {{address}} ar {{date}}",
+    "requestSourceUnknown": "Iarradh ar {{date}}",
+    "pairWarning": "Péireáil é ach amháin má thaispeánann do mheaisín féin an cód seo. Glacann gléas péireáilte leis na glaonna a cheadaíonn tú agus freagraíonn sé iad: ná deimhnigh cód a thug duine eile duit riamh.",
+    "pairConfirm": "Péireáil",
+    "cancel": "Cealaigh",
+    "pairFailed": "Níorbh fhéidir an gléas a phéireáil",
+    "paired": "Péireáladh {{name}}",
+    "neverConnectedPaired": "Níor nasctha riamh fós",
+    "deviceService": "Seirbhís gléis {{version}} ar {{os}}",
+    "runsAs": "Ritheann mar {{account}}",
+    "runsAsSudo": "Ritheann mar {{account}}, le sudo",
+    "needsUpdateInstance": "Teastaíonn nuashonrú ón gcás chun labhairt leis an ngléas seo.",
+    "needsUpdateDevice": "Teastaíonn nuashonrú ón ngléas seo: nuashonraigh sibillo-device air.",
+    "revoke": "Cúlghair",
+    "revokeTitle": "Cúlghair {{device}}?",
+    "revokeBody": "Déantar é a dhícheangal láithreach, agus ní féidir dul i dteagmháil arís: logálfar brabhsálaí amach, agus ní mór meaisín a phéireáil arís.",
+    "revokeThisBody": "Logálfar an brabhsálaí seo amach láithreach.",
+    "revokeFailed": "Níorbh fhéidir an gléas a chúlghairm",
+    "takes": {
+      "current_location": "suíomh",
+      "take_photo": "grianghraf",
+      "pick_file": "comhad",
+      "device_run_command": "aschur ordaithe",
+      "device_read_file": "línte comhaid",
+      "device_write_file": "comhad scríofa",
+      "device_edit_file": "comhad athraithe",
+      "device_list_directory": "liosta eolaire",
+      "device_find_files": "comhaid aimsithe",
+      "device_search_text": "téacs aimsithe"
+    },
+    "waiting": {
+      "title": "Ag fanacht le gléas",
+      "online": "Fanann an cúntóir le {{what}} ó {{device}}.",
+      "offline": "Fanann an cúntóir le {{what}} ó {{device}}, atá as líne: sroichfidh an glao é a luaithe a oscailfear Sibillo air.",
+      "hint": "Is féidir leat éirí as, agus leanfaidh an cúntóir gan é.",
+      "giveUp": "Éirigh as"
+    },
+    "asked": {
+      "title": "Iarrtha ar an ngléas seo",
+      "photo": "Iarrann an cúntóir grianghraf a tógadh leis an ngléas seo. Cheadaigh tú é ar ghléas eile.",
+      "file": "Iarrann an cúntóir comhad ón ngléas seo. Cheadaigh tú é ar ghléas eile.",
+      "decline": "Diúltaigh",
+      "takePhoto": "Tóg grianghraf",
+      "chooseFile": "Roghnaigh comhad"
+    }
+  },
+  "updates": {
+    "title": "Nuashonruithe",
+    "hint": "Leagan Sibillo atá ag rith ar an bhfreastalaí seo, agus conas é a nuashonrú.",
+    "version": "Leagan",
+    "releasesTitle": "Eisiúintí",
+    "releasesHint": "Cad a thugann gach leagan, a leasuithe agus cad is gá a dhéanamh roimh nuashonrú.",
+    "releases": "Eisiúintí agus logchlár athruithe",
+    "privacyTitle": "Ní sheiceálann Sibillo le haghaidh nuashonruithe riamh",
+    "privacy": "Ní sheiceálann Sibillo le haghaidh leaganacha nua leis féin: ní sheolann sé rud ar bith chuig an tionscadal nó chuig duine ar bith eile, chun príobháideacht do theaghlaigh a chaomhnú. Is leatsa an seiceáil: féach ar na heisiúintí ó am go ham, go háirithe le haghaidh leasuithe slándála.",
+    "howTitle": "Conas nuashonrú",
+    "how": "Ar an bhfreastalaí, i bhfillteán na suiteála:",
+    "newCompose": "Nuair a theastaíonn comhad Compose nua ó eisiúint, stopann Sibillo sula ndéanann sé aon athrú agus deir sé é sin. Scríobhann an t-ordú seo an comhad nua agus coinníonn sé do shocruithe; ansin tosaigh arís é:"
   }
 }

@@ -100,6 +100,58 @@
     "anotherQuote": "Další citát",
     "placeholder": "S čím ti můžu pomoct?"
   },
+  "quotes": [
+    {
+      "text": "Lidé jsou hloupí. Dá se jim namluvit jakákoli lež, protože buď chtějí věřit, že je pravdivá, nebo se bojí, že je pravdivá.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, První pravidlo kouzelníka"
+    },
+    {
+      "text": "Největší škodu může způsobit ta nejlepší úmyslnost.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Druhé pravidlo kouzelníka"
+    },
+    {
+      "text": "Vášeň vládne rozumu, k lepšímu i horšímu.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Třetí pravidlo kouzelníka"
+    },
+    {
+      "text": "V upřímném odpuštění je kouzlo; v odpuštění, které dáváš, ale ještě víc v tom, které dostáváš.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Čtvrté pravidlo kouzelníka"
+    },
+    {
+      "text": "Všímej si, co lidé dělají, nejen toho, co říkají, protože činy prozradí lež.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Páté pravidlo kouzelníka"
+    },
+    {
+      "text": "Jediným panovníkem, kterému smíš dovolit, aby tě ovládal, je rozum.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Šesté pravidlo kouzelníka"
+    },
+    {
+      "text": "Život je budoucnost, ne minulost.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Sedmé pravidlo kouzelníka"
+    },
+    {
+      "text": "Zasluž si vítězství.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Osmé pravidlo kouzelníka"
+    },
+    {
+      "text": "Protimluv nemůže existovat ve skutečnosti. Ani zčásti, ani celý.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Deváté pravidlo kouzelníka"
+    },
+    {
+      "text": "Úmyslné odvracení se od pravdy je zradou vůči sobě samému.",
+      "author": "Terry Goodkind",
+      "work": "Meč pravdy, Desáté pravidlo kouzelníka"
+    }
+  ],
   "composer": {
     "label": "Zpráva",
     "placeholder": "Napiš odpověď…",
@@ -150,7 +202,10 @@
     "newText": "Nový text",
     "reasoning": "Uvažování",
     "startedByTask": "Spuštěno úlohou {{name}}",
-    "startedByDeletedTask": "Spuštěno úlohou {{name}}, která byla mezitím smazána"
+    "startedByDeletedTask": "Spuštěno úlohou {{name}}, která byla mezitím smazána",
+    "toolName": "Nástroj",
+    "toolDuration": "Doba trvání",
+    "toolDecision": "Schválení"
   },
   "activity": {
     "thinking": "Přemýšlím…",
@@ -182,7 +237,13 @@
       "deletedChat": "Ve smazaném chatu",
       "untitled": "Chat bez názvu"
     },
-    "usedOf": "Použito: {{name}} z {{server}}"
+    "usedOf": "Použito: {{name}} z {{server}}",
+    "browserOpened": "Prohlížeč byl otevřen",
+    "browserPage": "Stránka byla otevřena",
+    "browserRead": "Stránka byla přečtena",
+    "browserClicked": "Kliknuto",
+    "browserTyped": "Napsáno",
+    "browserUsed": "Prohlížeč byl použit"
   },
   "rewind": {
     "title": "Odeslat upravenou zprávu?",
@@ -245,7 +306,8 @@
     "members": "Členové",
     "memory": "Paměť",
     "skills": "Dovednosti",
-    "tasks": "Úlohy"
+    "tasks": "Úlohy",
+    "instance": "Instance"
   },
   "connection": {
     "title": "Přidat připojení",
@@ -333,7 +395,8 @@
     "model_egress_refused": "Model tohoto chatu běží vzdáleně a povoleny jsou jen lokální modely, takže se nic neodeslalo. V poli pro zprávu vyber lokální model.",
     "model_tool_misuse": "Model stále používal jeden ze svých nástrojů špatně, a tak nemohl pokračovat. Zkus to znovu, nebo v poli pro zprávu vyber jiný model.",
     "model_context_exceeded": "Modelu došlo místo, než mohl odpovědět: konverzace se už nevejde do jeho kontextového okna. Začni novou konverzaci, vyber jiný model, nebo požádej správce domácnosti, aby serveru modelu zvětšil kontextové okno (u Ollamy num_ctx).",
-    "run_step_limit": "Asistent se zastavil po mnoha krocích, ještě než dokončil práci. Požádej ho, aby pokračoval, a on naváže tam, kde přestal."
+    "run_step_limit": "Asistent se zastavil po mnoha krocích, ještě než dokončil práci. Požádej ho, aby pokračoval, a on naváže tam, kde přestal.",
+    "budget_exhausted": "Rozpočet, který pro tebe nastavil správce domácnosti, je vyčerpán, takže nic nebylo odesláno. Požádej ho, ať ho zvýší, nebo počkej na další období."
   },
   "update": {
     "ready": "Je připravena nová verze Sibillo",
@@ -345,7 +408,32 @@
     "day": "Posledních 24 hodin",
     "month": "Posledních 30 dní",
     "context": "Využitý kontext",
-    "contextValue": "Kontext {{used}} z {{size}} tokenů · {{percent}} %"
+    "contextValue": "Kontext {{used}} z {{size}} tokenů · {{percent}} %",
+    "page": "Využití",
+    "hint": "Co tvoje žádosti spotřebovaly z modelů a kolik zbývá z rozpočtu, který pro tebe nastavil správce domácnosti.",
+    "title": "Využití",
+    "noBudget": "Bez rozpočtu: nic není omezeno.",
+    "usedOf": "{{used}} z {{limit}}",
+    "since": "Od {{date}}",
+    "nothing": "Nic nevyužito",
+    "local": "{{tokens}} na lokálních modelech",
+    "remote": "{{tokens}} na vzdálených modelech",
+    "tokens_one": "{{formatted}} token",
+    "tokens_few": "{{formatted}} tokeny",
+    "tokens_many": "{{formatted}} tokenu",
+    "tokens_other": "{{formatted}} tokenů",
+    "requests_one": "{{formatted}} žádost",
+    "requests_few": "{{formatted}} žádosti",
+    "requests_many": "{{formatted}} žádosti",
+    "requests_other": "{{formatted}} žádostí",
+    "unpriced_one": "{{formatted}} žádost vzdáleného modelu bez známé ceny, kterou žádný limit nákladů nepočítá",
+    "unpriced_few": "{{formatted}} žádosti vzdálených modelů bez známé ceny, které žádný limit nákladů nepočítá",
+    "unpriced_many": "{{formatted}} žádosti vzdálených modelů bez známé ceny, které žádný limit nákladů nepočítá",
+    "unpriced_other": "{{formatted}} žádostí vzdálených modelů bez známé ceny, které žádný limit nákladů nepočítá",
+    "lastDays": "Posledních 30 dní",
+    "byMonth": "Po měsících",
+    "byModel": "Podle modelu",
+    "zone": "Dny a měsíce v pásmu {{zone}}."
   },
   "files": {
     "fullView": "Celé zobrazení",
@@ -425,6 +513,7 @@
     "toolsOn": "{{on}} z {{total}} zapnuto",
     "toolGroups": {
       "web": "Web",
+      "browser": "Prohlížeč",
       "commands": "Příkazy",
       "files": "Soubory",
       "showing": "Zobrazování souborů",
@@ -439,6 +528,29 @@
     "toolNames": {
       "web_search": "Hledat na webu",
       "read_page": "Číst webové stránky",
+      "browser_goto": "Otevírání stránek v prohlížeči",
+      "browser_markdown": "Čtení otevřené stránky",
+      "browser_tree": "Přehled otevřené stránky",
+      "browser_links": "Výpis odkazů na stránce",
+      "browser_interactive_elements": "Výpis prvků, na které lze klepnout nebo které lze vyplnit",
+      "browser_find_element": "Hledání prvků na stránce",
+      "browser_click": "Klikání",
+      "browser_fill": "Psaní do polí",
+      "browser_press": "Stisknutí kláves",
+      "browser_select_option": "Výběr z nabídek",
+      "browser_set_checked": "Zaškrtávání políček",
+      "browser_hover": "Najetí na prvky",
+      "browser_scroll": "Posouvání",
+      "browser_wait_for_selector": "Čekání na prvek",
+      "browser_wait_for_state": "Čekání na načtení stránky",
+      "browser_evaluate": "Spouštění skriptů na stránce",
+      "browser_extract": "Získávání dat ze stránky",
+      "browser_run": "Spuštění skriptu prohlížeče na několika stránkách",
+      "browser_download": "Stahování souborů prohlížečem",
+      "browser_get_url": "Zjištění adresy otevřené stránky",
+      "browser_popups": "Přepnutí do oken, která stránka otevřela",
+      "browser_page_tools": "Zobrazení nástrojů stránky pro agenty",
+      "browser_call_page_tool": "Použití nástrojů stránky pro agenty",
       "run_command": "Spustit příkaz",
       "start_command": "Spustit příkaz na pozadí",
       "check_command": "Zkontrolovat příkaz na pozadí",
@@ -470,7 +582,17 @@
       "search_conversations": "Prohledat tvé chaty",
       "read_conversation": "Přečíst jeden z tvých chatů",
       "delegate": "Delegovat práci",
-      "request_internet_access": "Požádat o přístup k internetu"
+      "request_internet_access": "Požádat o přístup k internetu",
+      "current_location": "Poloha zařízení",
+      "take_photo": "Fotka ze zařízení",
+      "pick_file": "Soubor ze zařízení",
+      "device_run_command": "Příkazy na zařízení",
+      "device_read_file": "Čtení souborů na zařízení",
+      "device_write_file": "Zápis souborů na zařízení",
+      "device_edit_file": "Změna souborů na zařízení",
+      "device_list_directory": "Výpis složek na zařízení",
+      "device_find_files": "Hledání souborů na zařízení",
+      "device_search_text": "Hledání textu na zařízení"
     },
     "cannotReason": "Tento model neumí uvažovat.",
     "additional": "Dodatečné instrukce",
@@ -725,7 +847,53 @@
     "remove": "Odstranit passkey",
     "removeLabel": "Odstranit passkey uživatele {{username}}",
     "removeTitle": "Odstranit passkey uživatele {{name}}?",
-    "removeBody": "{{username}} se pak přihlásí jen heslem, dokud si znovu nepřidá passkey. Otevřené relace zůstanou přihlášené."
+    "removeBody": "{{username}} se pak přihlásí jen heslem, dokud si znovu nepřidá passkey. Otevřené relace zůstanou přihlášené.",
+    "list": "Lidé",
+    "add": "Přidat člena",
+    "addHint": "Přihlašují se tímto uživatelským jménem a heslem a hned si zvolí vlastní heslo.",
+    "addButton": "Přidat",
+    "added": "Přidán: {{name}}",
+    "taken": "Toto uživatelské jméno je obsazené.",
+    "invalid": "Zkontroluj údaje: uživatelské jméno z malých písmen, číslic, teček, pomlček a podtržítek a heslo alespoň z 12 znaků.",
+    "username": "Uživatelské jméno",
+    "usernameHint": "Malá písmena, číslice, tečky, pomlčky a podtržítka.",
+    "name": "Jméno",
+    "initialPassword": "Počáteční heslo",
+    "initialPasswordHint": "Alespoň 12 znaků. Předej ho osobně: při příštím přihlášení si ho změní.",
+    "role": "Role",
+    "roles": {
+      "member": "Člen",
+      "tenant_admin": "Správce domácnosti"
+    },
+    "manage": "Spravovat {{username}}",
+    "open": "Spravovat",
+    "back": "Všichni členové",
+    "you": "Ty",
+    "disabled": "Zablokován",
+    "account": "Účet",
+    "state": "Přihlášení",
+    "stateEnabled": "Může se přihlásit.",
+    "stateDisabled": "Zablokován: nemůže se přihlásit, jeho data se uchovávají.",
+    "disable": "Zablokovat účet",
+    "enable": "Odblokovat účet",
+    "lastAdmin": "Domácnost potřebuje aspoň jednoho aktivního správce.",
+    "password": "Heslo",
+    "passwordHint": "Pokud si ho nepamatuje: při příštím přihlášení si zvolí nové a všechna jeho zařízení budou odhlášena.",
+    "reset": "Nastavit nové počáteční heslo",
+    "resetTitle": "Nastavit uživateli {{name}} nové počáteční heslo",
+    "resetHint": "Všechna zařízení uživatele {{name}} budou odhlášena. Jeho přístupové klíče zůstanou: pro přihlášení je stále potřebuje.",
+    "newPassword": "Nové počáteční heslo",
+    "setPassword": "Nastavit heslo",
+    "passwordSet": "Nové počáteční heslo nastaveno",
+    "passkeysRow": "Přístupové klíče",
+    "deleteGroup": "Smazání účtu",
+    "delete": "Smazat účet",
+    "deleteHint": "Trvale smaže všechna jeho data.",
+    "deleteNeedsDisable": "Pro smazání nejprve účet zablokuj.",
+    "deleteTitle": "Smazat uživatele {{name}}?",
+    "deleteBody": "Všechna data uživatele {{name}} budou trvale smazána: jeho konverzace a soubory, paměť, dovednosti, úlohy, nastavení a využití. Nelze to vrátit zpět.",
+    "deleteBusy": "Jedna z jeho odpovědí ještě běží. Zkus to znovu, až skončí.",
+    "deleted": "Účet {{name}} byl smazán."
   },
   "memory": {
     "title": "Paměť",
@@ -1120,5 +1288,139 @@
   "internet": {
     "switch": "Přístup k internetu",
     "switchHint": "Umožní asistentovi hledat na webu, číst stránky a používat internet"
+  },
+  "steps": {
+    "count_one": "{{count}} krok",
+    "count_few": "{{count}} kroky",
+    "count_many": "{{count}} kroku",
+    "count_other": "{{count}} kroků",
+    "earlier_one": "{{count}} předchozí krok",
+    "earlier_few": "{{count}} předchozí kroky",
+    "earlier_many": "{{count}} předchozího kroku",
+    "earlier_other": "{{count}} předchozích kroků"
+  },
+  "budget": {
+    "title": "Rozpočet",
+    "hint": "Omezení toho, co spotřebovávají žádosti uživatele {{name}}: vzdálené modely stojí peníze, lokální využívají hardware domácnosti a počítají se v tokenech. Období začíná o půlnoci v časovém pásmu tohoto zařízení, {{zone}}.",
+    "cost": "Limit nákladů ({{currency}})",
+    "costHint": "Pro vzdálené modely. Prázdné znamená bez limitu.",
+    "costPeriod": "Období limitu nákladů",
+    "tokens": "Limit tokenů",
+    "tokensHint": "Pro lokální modely: tokeny, které čtou a zapisují. Prázdné znamená bez limitu.",
+    "tokensPeriod": "Období limitu tokenů",
+    "none": "Bez limitu",
+    "periods": {
+      "day": "Za den",
+      "week": "Za týden, od pondělí",
+      "month": "Za měsíc"
+    },
+    "save": "Uložit rozpočet",
+    "saved": "Rozpočet uložen",
+    "invalid": "Zadej částku větší než nula s nejvýše čtyřmi desetinnými místy a celý počet tokenů.",
+    "failed": "Rozpočet nelze uložit.",
+    "share": {
+      "cost": {
+        "day": "{{percent}} % dnešního limitu nákladů",
+        "week": "{{percent}} % limitu nákladů za tento týden",
+        "month": "{{percent}} % limitu nákladů za tento měsíc"
+      },
+      "tokens": {
+        "day": "{{percent}} % dnešního limitu tokenů",
+        "week": "{{percent}} % limitu tokenů za tento týden",
+        "month": "{{percent}} % limitu tokenů za tento měsíc"
+      }
+    },
+    "until": "Začne znovu {{until}}.",
+    "warning": "Využil jsi {{share}}. Začne znovu {{until}}.",
+    "exhausted": "Rozpočet, který nastavil správce domácnosti, je vyčerpán: {{share}}. Nic dalšího se neodešle do {{until}}."
+  },
+  "devices": {
+    "title": "Zařízení",
+    "hint": "Každý prohlížeč, ve kterém jsi přihlášen do Sibillo, je tvoje zařízení. Dokud je otevřený, může ho asistent požádat – pokaždé s tvým souhlasem – o polohu, fotku nebo soubor.",
+    "none": "Zatím žádná zařízení",
+    "thisDevice": "Toto zařízení",
+    "online": "Právě online",
+    "onlineBadge": "Online",
+    "offlineBadge": "Offline",
+    "lastSeen": "Naposledy aktivní {{date}}",
+    "neverConnected": "Zatím nepřipojeno",
+    "browserOn": "{{browser}} v systému {{os}}",
+    "battery": "Baterie {{level}} %",
+    "batteryCharging": "Baterie {{level}} %, nabíjí se",
+    "rename": "Přejmenovat",
+    "name": "Název zařízení",
+    "save": "Uložit",
+    "renameFailed": "Zařízení nelze přejmenovat",
+    "connections": "Připojení",
+    "connectionsOf": "Připojení zařízení {{device}}",
+    "noConnections": "Za posledních 30 dní žádná připojení",
+    "connectedFromTo": "Připojeno od {{from}} do {{to}}",
+    "connectedSince": "Připojeno od {{from}}",
+    "pair": "Spárovat zařízení",
+    "pairHint": "Spáruj některý svůj počítač s Linuxem: nainstaluj na něj službu zařízení Sibillo, spusť příkaz sudo sibillo-device pair s adresou této instance a sem napiš kód, který zobrazí.",
+    "pairingCode": "Párovací kód",
+    "lookUp": "Vyhledat",
+    "lookUpFailed": "Se zadaným kódem nečeká žádné zařízení: zkontroluj ho, nebo spusť znovu sibillo-device pair.",
+    "tooManyAttempts": "Bylo zkoušeno příliš mnoho kódů: počkej několik minut a zkus to znovu.",
+    "confirmTitle": "Spárovat toto zařízení?",
+    "requestFrom": "{{os}}, služba zařízení {{version}}",
+    "requestSource": "Dotazováno z adresy {{address}} dne {{date}}",
+    "requestSourceUnknown": "Dotazováno dne {{date}}",
+    "pairWarning": "Páruj jen tehdy, když tento kód zobrazuje tvůj vlastní počítač. Spárované zařízení přijímá volání, která schválíš, a odpovídá na ně: nikdy nepotvrzuj kód, který ti dal někdo jiný.",
+    "pairConfirm": "Spárovat",
+    "cancel": "Zrušit",
+    "pairFailed": "Zařízení se nepodařilo spárovat",
+    "paired": "{{name}} je spárováno",
+    "neverConnectedPaired": "Zatím nepřipojeno",
+    "deviceService": "Služba zařízení {{version}} v systému {{os}}",
+    "runsAs": "Běží jako {{account}}",
+    "runsAsSudo": "Běží jako {{account}}, se sudo",
+    "needsUpdateInstance": "Instance potřebuje aktualizaci, aby mohla komunikovat s tímto zařízením.",
+    "needsUpdateDevice": "Toto zařízení potřebuje aktualizaci: aktualizuj na něm sibillo-device.",
+    "revoke": "Odvolat",
+    "revokeTitle": "Odvolat {{device}}?",
+    "revokeBody": "Zařízení se okamžitě odpojí a znovu se nemůže připojit: prohlížeč se odhlásí a počítač je nutné znovu spárovat.",
+    "revokeThisBody": "Tento prohlížeč se okamžitě odhlásí.",
+    "revokeFailed": "Zařízení nelze odvolat",
+    "takes": {
+      "current_location": "jeho polohu",
+      "take_photo": "fotku",
+      "pick_file": "soubor",
+      "device_run_command": "výstup příkazu",
+      "device_read_file": "řádky souboru",
+      "device_write_file": "zapsaný soubor",
+      "device_edit_file": "změněný soubor",
+      "device_list_directory": "seznam složky",
+      "device_find_files": "nalezené soubory",
+      "device_search_text": "nalezený text"
+    },
+    "waiting": {
+      "title": "Čekání na zařízení",
+      "online": "Asistent čeká na {{what}} ze zařízení {{device}}.",
+      "offline": "Asistent čeká na {{what}} ze zařízení {{device}}, které je offline: volání k němu dorazí, jakmile bude na zařízení otevřené Sibillo.",
+      "hint": "Můžeš to vzdát a asistent bude pokračovat bez něj.",
+      "giveUp": "Vzdát to"
+    },
+    "asked": {
+      "title": "Dotaz na toto zařízení",
+      "photo": "Asistent žádá fotku pořízenou tímto zařízením. Schválil jsi ji na jiném zařízení.",
+      "file": "Asistent žádá soubor z tohoto zařízení. Schválil jsi ho na jiném zařízení.",
+      "decline": "Odmítnout",
+      "takePhoto": "Pořídit fotku",
+      "chooseFile": "Vybrat soubor"
+    }
+  },
+  "updates": {
+    "title": "Aktualizace",
+    "hint": "Verze Sibillo, kterou server běží, a jak ji aktualizovat.",
+    "version": "Verze",
+    "releasesTitle": "Vydání",
+    "releasesHint": "Co přináší každá verze, její opravy a co je třeba udělat před aktualizací.",
+    "releases": "Vydání a seznam změn",
+    "privacyTitle": "Sibillo nikdy nekontroluje aktualizace",
+    "privacy": "Sibillo sám nikdy nekontroluje nové verze: nikam neodesílá nic, ani projektu, ani nikomu jinému, aby bylo chráněno soukromí tvé domácnosti. Kontrola je na tobě: občas se podívej na vydání, hlavně kvůli bezpečnostním opravám.",
+    "howTitle": "Jak aktualizovat",
+    "how": "Na serveru, ve složce instalace:",
+    "newCompose": "Když vydání potřebuje nový soubor Compose, Sibillo se zastaví dřív, než něco změní, a řekne to. Tento příkaz zapíše nový soubor a tvoje nastavení zachová; potom ho spusť znovu:"
   }
 }

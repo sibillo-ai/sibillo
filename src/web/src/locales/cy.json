@@ -100,6 +100,58 @@
     "anotherQuote": "Dyfyniad arall",
     "placeholder": "Gyda beth alla i helpu?"
   },
+  "quotes": [
+    {
+      "text": "Pobl yn ffôl ydyn nhw. Gellir eu perswadio i gredu unrhyw gelwydd, naill ai am eu bod eisiau credu ei fod yn wir neu am eu bod yn ofni ei fod yn wir.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Rheol Gyntaf y Dewin"
+    },
+    {
+      "text": "Gall y niwed mwyaf ddeillio o'r bwriadau gorau.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Ail Reol y Dewin"
+    },
+    {
+      "text": "Mae angerdd yn rheoli rheswm, er gwell neu er gwaeth.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Trydedd Reol y Dewin"
+    },
+    {
+      "text": "Mae hud mewn maddeuant didwyll; yn y maddeuant a roi, ond yn fwy felly yn y maddeuant a dderbyni.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Pedwerydd Rheol y Dewin"
+    },
+    {
+      "text": "Gwylia'r hyn mae pobl yn ei wneud, nid yn unig yr hyn maen nhw'n ei ddweud, oherwydd bydd gweithredoedd yn bradychu celwydd.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Pumed Rheol y Dewin"
+    },
+    {
+      "text": "Yr unig frenin y gelli di adael iddo dy reoli yw rheswm.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Chweched Rheol y Dewin"
+    },
+    {
+      "text": "Y dyfodol yw bywyd, nid y gorffennol.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Seithfed Rheol y Dewin"
+    },
+    {
+      "text": "Haedda fuddugoliaeth.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Wythfed Rheol y Dewin"
+    },
+    {
+      "text": "Ni all gwrthddywediad fodoli mewn gwirionedd. Nid yn rhannol, nac yn llwyr.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Nawfed Rheol y Dewin"
+    },
+    {
+      "text": "Mae troi'n fwriadol oddi wrth y gwir yn fradwriaeth yn erbyn dy hun.",
+      "author": "Terry Goodkind",
+      "work": "Cleddyf y Gwirionedd, Degfed Rheol y Dewin"
+    }
+  ],
   "composer": {
     "label": "Neges",
     "placeholder": "Ateb…",
@@ -152,7 +204,10 @@
     "newText": "Testun newydd",
     "reasoning": "Rhesymu",
     "startedByTask": "Dechreuwyd gan y dasg {{name}}",
-    "startedByDeletedTask": "Dechreuwyd gan y dasg {{name}}, sydd wedi’i dileu ers hynny"
+    "startedByDeletedTask": "Dechreuwyd gan y dasg {{name}}, sydd wedi’i dileu ers hynny",
+    "toolName": "Offeryn",
+    "toolDuration": "Hyd",
+    "toolDecision": "Cymeradwyaeth"
   },
   "activity": {
     "thinking": "Yn meddwl…",
@@ -184,7 +239,13 @@
       "deletedChat": "Mewn sgwrs a ddilëwyd",
       "untitled": "Sgwrs heb deitl"
     },
-    "usedOf": "Defnyddiodd {{name}} o {{server}}"
+    "usedOf": "Defnyddiodd {{name}} o {{server}}",
+    "browserOpened": "Agorwyd y porwr",
+    "browserPage": "Agorwyd tudalen",
+    "browserRead": "Darllenwyd y dudalen",
+    "browserClicked": "Cliciwyd",
+    "browserTyped": "Teipiwyd",
+    "browserUsed": "Defnyddiwyd y porwr"
   },
   "rewind": {
     "title": "Anfon y neges a olygwyd?",
@@ -251,7 +312,8 @@
     "members": "Aelodau",
     "memory": "Cof",
     "skills": "Sgiliau",
-    "tasks": "Tasgau"
+    "tasks": "Tasgau",
+    "instance": "Enghraifft"
   },
   "connection": {
     "title": "Ychwanegu cysylltiad",
@@ -343,7 +405,8 @@
     "model_egress_refused": "Mae model y sgwrs hon yn rhedeg o bell, a dim ond modelau lleol sy'n cael eu caniatáu, felly ni anfonwyd dim. Dewisa fodel lleol yn y blwch neges.",
     "model_tool_misuse": "Parhaodd y model i ddefnyddio un o'i offerynnau yn anghywir, felly ni allai fynd ymlaen. Ceisia eto, neu dewisa fodel arall yn y blwch neges.",
     "model_context_exceeded": "Rhedodd y model allan o le cyn iddo allu ateb: nid yw'r ymddiddan yn ffitio yn ei ffenestr gyd-destun mwyach. Dechraua ymddiddan newydd, dewisa fodel arall, neu gofyn i weinyddwr yr aelwyd roi ffenestr gyd-destun fwy i weinydd y model (ar gyfer Ollama, num_ctx).",
-    "run_step_limit": "Stopiodd y cynorthwyydd ar ôl llawer o gamau, cyn iddo orffen. Gofynna iddo barhau, ac mae'n mynd ymlaen o'r lle y stopiodd."
+    "run_step_limit": "Stopiodd y cynorthwyydd ar ôl llawer o gamau, cyn iddo orffen. Gofynna iddo barhau, ac mae'n mynd ymlaen o'r lle y stopiodd.",
+    "budget_exhausted": "Mae'r gyllideb a osododd gweinyddwr yr aelwyd ar dy gyfer wedi'i defnyddio i gyd, felly ni anfonwyd dim. Gofyn iddyn nhw ei chynyddu, neu aros tan y cyfnod nesaf."
   },
   "update": {
     "ready": "Mae fersiwn newydd o Sibillo yn barod",
@@ -355,7 +418,38 @@
     "day": "24 awr ddiwethaf",
     "month": "30 diwrnod diwethaf",
     "context": "Cyd-destun a ddefnyddiwyd",
-    "contextValue": "Cyd-destun {{used}} o {{size}} tocyn · {{percent}}%"
+    "contextValue": "Cyd-destun {{used}} o {{size}} tocyn · {{percent}}%",
+    "page": "Defnydd",
+    "hint": "Beth mae dy geisiadau i'r modelau wedi'i ddefnyddio, a faint sydd ar ôl o'r gyllideb a osododd gweinyddwr yr aelwyd ar dy gyfer.",
+    "title": "Defnydd",
+    "noBudget": "Dim cyllideb: does dim byd wedi'i gyfyngu.",
+    "usedOf": "{{used}} o {{limit}}",
+    "since": "Ers {{date}}",
+    "nothing": "Dim wedi'i ddefnyddio",
+    "local": "{{tokens}} ar fodelau lleol",
+    "remote": "{{tokens}} ar fodelau pell",
+    "tokens_zero": "{{formatted}} tocyn",
+    "tokens_one": "{{formatted}} tocyn",
+    "tokens_two": "{{formatted}} docyn",
+    "tokens_few": "{{formatted}} tocyn",
+    "tokens_many": "{{formatted}} tocyn",
+    "tokens_other": "{{formatted}} tocyn",
+    "requests_zero": "{{formatted}} cais",
+    "requests_one": "{{formatted}} cais",
+    "requests_two": "{{formatted}} gais",
+    "requests_few": "{{formatted}} cais",
+    "requests_many": "{{formatted}} cais",
+    "requests_other": "{{formatted}} cais",
+    "unpriced_zero": "{{formatted}} cais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "unpriced_one": "{{formatted}} cais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "unpriced_two": "{{formatted}} gais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "unpriced_few": "{{formatted}} cais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "unpriced_many": "{{formatted}} cais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "unpriced_other": "{{formatted}} cais am fodel pell heb bris hysbys, na chyfrifir gan unrhyw derfyn cost",
+    "lastDays": "30 diwrnod diwethaf",
+    "byMonth": "Fesul mis",
+    "byModel": "Fesul model",
+    "zone": "Dyddiau a misoedd yn {{zone}}."
   },
   "files": {
     "fullView": "Golwg lawn",
@@ -435,6 +529,7 @@
     "toolsOn": "{{on}} o {{total}} ymlaen",
     "toolGroups": {
       "web": "Y We",
+      "browser": "Porwr",
       "commands": "Gorchmynion",
       "files": "Ffeiliau",
       "showing": "Dangos ffeiliau",
@@ -449,6 +544,29 @@
     "toolNames": {
       "web_search": "Chwilio'r we",
       "read_page": "Darllen tudalennau gwe",
+      "browser_goto": "Agor tudalennau yn y porwr",
+      "browser_markdown": "Darllen y dudalen agored",
+      "browser_tree": "Amlinellu'r dudalen agored",
+      "browser_links": "Rhestru dolenni'r dudalen",
+      "browser_interactive_elements": "Rhestru'r hyn y gellir clicio arno neu ei lenwi",
+      "browser_find_element": "Dod o hyd i elfennau'r dudalen",
+      "browser_click": "Clicio",
+      "browser_fill": "Teipio i feysydd",
+      "browser_press": "Pwyso bysellau",
+      "browser_select_option": "Dewis o ddewislenni",
+      "browser_set_checked": "Ticio blychau",
+      "browser_hover": "Pwyntio at elfennau",
+      "browser_scroll": "Sgrolio",
+      "browser_wait_for_selector": "Aros am elfen",
+      "browser_wait_for_state": "Aros i'r dudalen lwytho",
+      "browser_evaluate": "Rhedeg sgriptiau ar y dudalen",
+      "browser_extract": "Echdynnu data o'r dudalen",
+      "browser_run": "Rhedeg sgript porwr ar sawl tudalen",
+      "browser_download": "Lawrlwytho ffeiliau gyda'r porwr",
+      "browser_get_url": "Gweld cyfeiriad y dudalen agored",
+      "browser_popups": "Newid i ffenestri a agorodd y dudalen",
+      "browser_page_tools": "Gweld offer y dudalen i asiantau",
+      "browser_call_page_tool": "Defnyddio offer y dudalen i asiantau",
       "run_command": "Rhedeg gorchymyn",
       "start_command": "Dechrau gorchymyn yn y cefndir",
       "check_command": "Gwirio gorchymyn cefndir",
@@ -480,7 +598,17 @@
       "search_conversations": "Chwilio dy sgyrsiau",
       "read_conversation": "Darllen un o dy sgyrsiau",
       "delegate": "Dirprwyo gwaith",
-      "request_internet_access": "Gofyn am fynediad i'r rhyngrwyd"
+      "request_internet_access": "Gofyn am fynediad i'r rhyngrwyd",
+      "current_location": "Lleoliad dyfais",
+      "take_photo": "Llun o ddyfais",
+      "pick_file": "Ffeil o ddyfais",
+      "device_run_command": "Gorchmynion ar ddyfais",
+      "device_read_file": "Darllen ffeiliau ar ddyfais",
+      "device_write_file": "Ysgrifennu ffeiliau ar ddyfais",
+      "device_edit_file": "Newid ffeiliau ar ddyfais",
+      "device_list_directory": "Rhestru cyfeiriaduron ar ddyfais",
+      "device_find_files": "Dod o hyd i ffeiliau ar ddyfais",
+      "device_search_text": "Chwilio testun ar ddyfais"
     },
     "cannotReason": "Ni all y model hwn resymu.",
     "additional": "Anogiad ychwanegol",
@@ -743,7 +871,53 @@
     "remove": "Tynnu passkeys",
     "removeLabel": "Tynnu passkeys {{username}}",
     "removeTitle": "Tynnu passkeys {{name}}?",
-    "removeBody": "Bydd {{username}} wedyn yn mewngofnodi drwy gyfrinair yn unig, nes y bydd yn ychwanegu passkey eto. Bydd eu sesiynau agored yn parhau wedi mewngofnodi."
+    "removeBody": "Bydd {{username}} wedyn yn mewngofnodi drwy gyfrinair yn unig, nes y bydd yn ychwanegu passkey eto. Bydd eu sesiynau agored yn parhau wedi mewngofnodi.",
+    "list": "Pobl",
+    "add": "Ychwanegu aelod",
+    "addHint": "Maen nhw'n mewngofnodi gyda'r enw defnyddiwr a'r cyfrinair hwn, ac yn dewis cyfrinair eu hunain ar unwaith.",
+    "addButton": "Ychwanegu",
+    "added": "Ychwanegwyd {{name}}",
+    "taken": "Mae'r enw defnyddiwr hwn eisoes wedi'i gymryd.",
+    "invalid": "Gwiria'r meysydd: enw defnyddiwr o lythrennau bach, rhifau, dotiau, cysylltnodau a thanlinellau, a chyfrinair o leiaf 12 nod.",
+    "username": "Enw defnyddiwr",
+    "usernameHint": "Llythrennau bach, rhifau, dotiau, cysylltnodau a thanlinellau.",
+    "name": "Enw",
+    "initialPassword": "Cyfrinair cychwynnol",
+    "initialPasswordHint": "O leiaf 12 nod. Rho fe iddyn nhw dy hun: byddan nhw'n ei newid y tro nesaf maen nhw'n mewngofnodi.",
+    "role": "Rôl",
+    "roles": {
+      "member": "Aelod",
+      "tenant_admin": "Gweinyddwr yr aelwyd"
+    },
+    "manage": "Rheoli {{username}}",
+    "open": "Rheoli",
+    "back": "Pob aelod",
+    "you": "Ti",
+    "disabled": "Wedi'i analluogi",
+    "account": "Cyfrif",
+    "state": "Mewngofnodi",
+    "stateEnabled": "Gall fewngofnodi.",
+    "stateDisabled": "Wedi'i analluogi: ni all fewngofnodi, ac mae eu data'n cael ei gadw.",
+    "disable": "Analluogi'r cyfrif",
+    "enable": "Galluogi'r cyfrif",
+    "lastAdmin": "Mae angen gweinyddwr gweithredol ar yr aelwyd.",
+    "password": "Cyfrinair",
+    "passwordHint": "Os ydyn nhw wedi anghofio: maen nhw'n dewis un newydd y tro nesaf maen nhw'n mewngofnodi, ac mae pob dyfais o'u heiddo'n cael ei hallgofnodi.",
+    "reset": "Rhoi cyfrinair cychwynnol newydd",
+    "resetTitle": "Rhoi cyfrinair cychwynnol newydd i {{name}}",
+    "resetHint": "Mae pob dyfais o eiddo {{name}} yn cael ei hallgofnodi. Mae eu hallweddau mynediad yn aros: mae eu hangen o hyd i fewngofnodi.",
+    "newPassword": "Cyfrinair cychwynnol newydd",
+    "setPassword": "Gosod cyfrinair",
+    "passwordSet": "Cyfrinair cychwynnol newydd wedi'i osod",
+    "passkeysRow": "Allweddau mynediad",
+    "deleteGroup": "Dileu'r cyfrif",
+    "delete": "Dileu'r cyfrif",
+    "deleteHint": "Yn dileu popeth sydd ganddyn nhw, am byth.",
+    "deleteNeedsDisable": "Analluoga'r cyfrif i'w ddileu.",
+    "deleteTitle": "Dileu {{name}}?",
+    "deleteBody": "Mae popeth sy'n perthyn i {{name}} yn cael ei ddileu am byth: eu sgyrsiau a'u ffeiliau, cof, sgiliau, tasgau, gosodiadau a defnydd. Ni ellir dadwneud hyn.",
+    "deleteBusy": "Mae un o'u hatebion yn dal i redeg. Ceisia eto unwaith y bydd wedi gorffen.",
+    "deleted": "Dilewyd {{name}}"
   },
   "memory": {
     "title": "Cof",
@@ -1164,5 +1338,143 @@
   "internet": {
     "switch": "Mynediad i'r rhyngrwyd",
     "switchHint": "Yn gadael i'r cynorthwyydd chwilio'r we, darllen tudalennau a defnyddio'r rhyngrwyd"
+  },
+  "steps": {
+    "count_zero": "{{count}} cam",
+    "count_one": "{{count}} cam",
+    "count_two": "{{count}} gam",
+    "count_few": "{{count}} cam",
+    "count_many": "{{count}} cam",
+    "count_other": "{{count}} cam",
+    "earlier_zero": "{{count}} cam blaenorol",
+    "earlier_one": "{{count}} cam blaenorol",
+    "earlier_two": "{{count}} gam blaenorol",
+    "earlier_few": "{{count}} cam blaenorol",
+    "earlier_many": "{{count}} cam blaenorol",
+    "earlier_other": "{{count}} cam blaenorol"
+  },
+  "budget": {
+    "title": "Cyllideb",
+    "hint": "Cyfyngiadau ar yr hyn y mae ceisiadau {{name}} yn ei ddefnyddio: mae modelau pell yn costio arian, a chaledwedd yr aelwyd yn rhedeg y rhai lleol, wedi'i gyfrif mewn tocynnau. Mae cyfnod yn dechrau am hanner nos ym parth amser y ddyfais hon, {{zone}}.",
+    "cost": "Terfyn cost ({{currency}})",
+    "costHint": "Ar fodelau pell. Gwag am ddim terfyn.",
+    "costPeriod": "Cyfnod y terfyn cost",
+    "tokens": "Terfyn tocynnau",
+    "tokensHint": "Ar fodelau lleol: y tocynnau y maen nhw'n eu darllen a'u hysgrifennu. Gwag am ddim terfyn.",
+    "tokensPeriod": "Cyfnod y terfyn tocynnau",
+    "none": "Dim terfyn",
+    "periods": {
+      "day": "Y dydd",
+      "week": "Yr wythnos, o ddydd Llun",
+      "month": "Y mis"
+    },
+    "save": "Cadw'r gyllideb",
+    "saved": "Cadwyd y gyllideb",
+    "invalid": "Rhowch swm sy'n fwy na sero, gydag hyd at 4 degol, a nifer cyfan o docynnau.",
+    "failed": "Methwyd cadw'r gyllideb.",
+    "share": {
+      "cost": {
+        "day": "{{percent}}% o derfyn cost heddiw",
+        "week": "{{percent}}% o derfyn cost yr wythnos hon",
+        "month": "{{percent}}% o derfyn cost y mis hwn"
+      },
+      "tokens": {
+        "day": "{{percent}}% o derfyn tocynnau heddiw",
+        "week": "{{percent}}% o derfyn tocynnau'r wythnos hon",
+        "month": "{{percent}}% o derfyn tocynnau'r mis hwn"
+      }
+    },
+    "until": "Mae'n ailddechrau ar {{until}}.",
+    "warning": "Rwyt ti wedi defnyddio {{share}}. Mae'n ailddechrau ar {{until}}.",
+    "exhausted": "Mae'r gyllideb a osododd gweinyddwr yr aelwyd wedi'i defnyddio i gyd: {{share}}. Ni anfonir rhagor tan {{until}}."
+  },
+  "devices": {
+    "title": "Dyfeisiau",
+    "hint": "Mae pob porwr lle rwyt ti wedi mewngofnodi i Sibillo yn un o dy ddyfeisiau. Tra mae ar agor, gall y cynorthwyydd ofyn iddo, gyda'th gymeradwyaeth bob tro, am ei leoliad, llun neu ffeil.",
+    "none": "Dim dyfeisiau eto",
+    "thisDevice": "Y ddyfais hon",
+    "online": "Ar-lein nawr",
+    "onlineBadge": "Ar-lein",
+    "offlineBadge": "All-lein",
+    "lastSeen": "Y tro diwethaf: {{date}}",
+    "neverConnected": "Heb gysylltu eto",
+    "browserOn": "{{browser}} ar {{os}}",
+    "battery": "Batri {{level}}%",
+    "batteryCharging": "Batri {{level}}%, yn gwefru",
+    "rename": "Ailenwi",
+    "name": "Enw'r ddyfais",
+    "save": "Cadw",
+    "renameFailed": "Methwyd ailenwi'r ddyfais",
+    "connections": "Cysylltiadau",
+    "connectionsOf": "Cysylltiadau {{device}}",
+    "noConnections": "Dim cysylltiadau yn y 30 diwrnod diwethaf",
+    "connectedFromTo": "Cysylltwyd o {{from}} i {{to}}",
+    "connectedSince": "Wedi cysylltu ers {{from}}",
+    "pair": "Paru dyfais",
+    "pairHint": "Para un o dy beiriannau Linux dy hun: gosod gwasanaeth dyfais Sibillo arno, rhedeg sudo sibillo-device pair gyda chyfeiriad yr enghraifft hon, a theipio yma'r cod a ddangosir.",
+    "pairingCode": "Cod paru",
+    "lookUp": "Chwilio",
+    "lookUpFailed": "Does dim dyfais yn aros gyda'r cod hwn: gwiria fe, neu rhedega sibillo-device pair eto.",
+    "tooManyAttempts": "Rhoddwyd gormod o godau: aros ychydig funudau a cheisio eto.",
+    "confirmTitle": "Paru'r ddyfais hon?",
+    "requestFrom": "{{os}}, gwasanaeth dyfais {{version}}",
+    "requestSource": "Gofynnwyd o {{address}} ar {{date}}",
+    "requestSourceUnknown": "Gofynnwyd ar {{date}}",
+    "pairWarning": "Para hi dim ond os yw'r cod hwn yn cael ei ddangos gan dy beiriant dy hun. Mae dyfais wedi'i pharu yn derbyn y galwadau rwyt ti'n eu cymeradwyo ac yn eu hateb: paid byth â chadarnhau cod a roddwyd i ti gan rywun arall.",
+    "pairConfirm": "Para",
+    "cancel": "Canslo",
+    "pairFailed": "Methwyd paru'r ddyfais",
+    "paired": "Mae {{name}} wedi'i baru",
+    "neverConnectedPaired": "Heb gysylltu eto",
+    "deviceService": "Gwasanaeth dyfais {{version}} ar {{os}}",
+    "runsAs": "Yn rhedeg fel {{account}}",
+    "runsAsSudo": "Yn rhedeg fel {{account}}, gyda sudo",
+    "needsUpdateInstance": "Mae angen diweddariad ar yr enghraifft i siarad â'r ddyfais hon.",
+    "needsUpdateDevice": "Mae angen diweddariad ar y ddyfais hon: diweddara sibillo-device arni.",
+    "revoke": "Dirymu",
+    "revokeTitle": "Dirymu {{device}}?",
+    "revokeBody": "Mae'n cael ei datgysylltu ar unwaith ac ni all gysylltu eto: mae porwr yn cael ei allgofnodi, ac mae'n rhaid paru peiriant eto.",
+    "revokeThisBody": "Mae'r porwr hwn yn cael ei allgofnodi ar unwaith.",
+    "revokeFailed": "Methwyd dirymu'r ddyfais",
+    "takes": {
+      "current_location": "ei leoliad",
+      "take_photo": "llun",
+      "pick_file": "ffeil",
+      "device_run_command": "allbwn gorchymyn",
+      "device_read_file": "llinellau ffeil",
+      "device_write_file": "ffeil wedi'i hysgrifennu",
+      "device_edit_file": "ffeil wedi'i newid",
+      "device_list_directory": "rhestr cyfeiriadur",
+      "device_find_files": "y ffeiliau a ganfuwyd",
+      "device_search_text": "y testun a ganfuwyd"
+    },
+    "waiting": {
+      "title": "Aros am ddyfais",
+      "online": "Mae'r cynorthwyydd yn aros am {{what}} gan {{device}}.",
+      "offline": "Mae'r cynorthwyydd yn aros am {{what}} gan {{device}}, sy'n all-lein: bydd yr alwad yn ei chyrraedd unwaith y bydd Sibillo ar agor arno.",
+      "hint": "Gelli di roi'r gorau iddi, ac aiff y cynorthwyydd ymlaen hebddo.",
+      "giveUp": "Rhoi'r gorau iddi"
+    },
+    "asked": {
+      "title": "Gofynnwyd i'r ddyfais hon",
+      "photo": "Mae'r cynorthwyydd yn gofyn am lun a dynnwyd gyda'r ddyfais hon. Fe'i cymeradwyaist ar ddyfais arall.",
+      "file": "Mae'r cynorthwyydd yn gofyn am ffeil o'r ddyfais hon. Fe'i cymeradwyaist ar ddyfais arall.",
+      "decline": "Gwrthod",
+      "takePhoto": "Tynnu llun",
+      "chooseFile": "Dewis ffeil"
+    }
+  },
+  "updates": {
+    "title": "Diweddariadau",
+    "hint": "Fersiwn Sibillo sy'n rhedeg ar y gweinydd hwn, a sut i'w ddiweddaru.",
+    "version": "Fersiwn",
+    "releasesTitle": "Datganiadau",
+    "releasesHint": "Beth mae pob fersiwn yn ei gynnig, ei atgyweiriadau a beth i'w wneud cyn diweddaru.",
+    "releases": "Datganiadau a'r log newidiadau",
+    "privacyTitle": "Dydy Sibillo byth yn chwilio am ddiweddariadau",
+    "privacy": "Dydy Sibillo byth yn chwilio am fersiynau newydd ar ei ben ei hun: nid yw'n anfon dim at y prosiect nac at neb arall, er mwyn parchu preifatrwydd yr aelwyd. Ti sydd i wirio: edrych ar y datganiadau o bryd i'w gilydd, yn enwedig am atgyweiriadau diogelwch.",
+    "howTitle": "Sut i ddiweddaru",
+    "how": "Ar y gweinydd, yn ffolder y gosodiad:",
+    "newCompose": "Pan fydd datganiad angen ffeil Compose newydd, mae Sibillo yn stopio cyn newid dim ac yn dweud hynny. Mae'r gorchymyn hwn yn ysgrifennu'r ffeil newydd ac yn cadw dy osodiadau; yna dechreua eto:"
   }
 }

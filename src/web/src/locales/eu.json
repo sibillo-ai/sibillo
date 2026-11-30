@@ -100,6 +100,58 @@
     "anotherQuote": "Beste aipu bat",
     "placeholder": "Zertan lagun zaitzaket?"
   },
+  "quotes": [
+    {
+      "text": "Jendea ergela da. Edozein gezur sinestarazi diezaiokete, egia dela sinetsi nahi dutelako edo egia dela beldur direlako.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren lehen araua"
+    },
+    {
+      "text": "Kalterik handiena onenetako asmoetatik sor daiteke.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren bigarren araua"
+    },
+    {
+      "text": "Pasioak arrazoia agintzen du, hobeto edo okerrago.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren hirugarren araua"
+    },
+    {
+      "text": "Barkamen zintzoan magia dago: ematen duzun barkamenean, baina are gehiago jasotzen duzun barkamenean.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren laugarren araua"
+    },
+    {
+      "text": "Kontuan izan jendeak egiten duena, ez bakarrik esaten duena, ekintzek gezurra salatuko baitute.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren bosgarren araua"
+    },
+    {
+      "text": "Zu gobernatzen utz dezakezun errege bakarra arrazoia da.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren seigarren araua"
+    },
+    {
+      "text": "Bizitza etorkizuna da, ez iragana.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren zazpigarren araua"
+    },
+    {
+      "text": "Garaipena merezi duzu.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren zortzigarren araua"
+    },
+    {
+      "text": "Kontraesana ezin da errealitatean existitu. Ez zati batean, ezta osotasunean ere.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren bederatzigarren araua"
+    },
+    {
+      "text": "Egiatik nahita aldentzea norberarekiko traizioa da.",
+      "author": "Terry Goodkind",
+      "work": "Egiaren ezpata, Magoaren hamargarren araua"
+    }
+  ],
   "composer": {
     "label": "Mezua",
     "placeholder": "Erantzun…",
@@ -148,7 +200,10 @@
     "newText": "Testu berria",
     "reasoning": "Arrazoiketa",
     "startedByTask": "{{name}} zereginak hasita",
-    "startedByDeletedTask": "{{name}} zereginak hasita, geroztik ezabatua"
+    "startedByDeletedTask": "{{name}} zereginak hasita, geroztik ezabatua",
+    "toolName": "Tresna",
+    "toolDuration": "Iraupena",
+    "toolDecision": "Onespena"
   },
   "activity": {
     "thinking": "Pentsatzen…",
@@ -180,7 +235,13 @@
       "deletedChat": "Ezabatutako txat batean",
       "untitled": "Izenik gabeko txata"
     },
-    "usedOf": "{{server}} zerbitzariko {{name}} erabili du"
+    "usedOf": "{{server}} zerbitzariko {{name}} erabili du",
+    "browserOpened": "Nabigatzailea ireki du",
+    "browserPage": "Orri bat ireki du",
+    "browserRead": "Orria irakurri du",
+    "browserClicked": "Klik egin du",
+    "browserTyped": "Idatzi du",
+    "browserUsed": "Nabigatzailea erabili du"
   },
   "rewind": {
     "title": "Editatu duzun mezua bidali?",
@@ -239,7 +300,8 @@
     "members": "Kideak",
     "memory": "Memoria",
     "skills": "Trebetasunak",
-    "tasks": "Zereginak"
+    "tasks": "Zereginak",
+    "instance": "Instantzia"
   },
   "connection": {
     "title": "Gehitu konexio bat",
@@ -323,7 +385,8 @@
     "model_egress_refused": "Txat honen modeloa urrunekoa da, eta tokiko modeloak soilik onartzen dira, beraz, ez da ezer bidali. Aukeratu tokiko modelo bat mezu-koadroan.",
     "model_tool_misuse": "Modeloak bere tresnetako bat gaizki erabiltzen jarraitu zuen, eta ezin izan zuen jarraitu. Saiatu berriro, edo aukeratu beste modelo bat mezu-koadroan.",
     "model_context_exceeded": "Modeloak ez zuen lekurik izan erantzun aurretik: elkarrizketa ez da bere testuinguru-leihoan sartzen. Hasi elkarrizketa berri bat, aukeratu beste modelo bat, edo eskatu etxeko administratzaileari modeloaren zerbitzariari testuinguru-leiho handiagoa jartzeko (Ollaman, num_ctx).",
-    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du."
+    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du.",
+    "budget_exhausted": "Etxeko administratzaileak zuretzat ezarritako aurrekontua agortu da, beraz ez da ezer bidali. Eskatu igotzeko, edo itxaron hurrengo aldira arte."
   },
   "update": {
     "ready": "Sibilloren bertsio berri bat prest dago",
@@ -335,7 +398,26 @@
     "day": "Azken 24 orduak",
     "month": "Azken 30 egunak",
     "context": "Erabilitako testuingurua",
-    "contextValue": "Testuingurua: {{used}} {{size}} tokenetatik · %{{percent}}"
+    "contextValue": "Testuingurua: {{used}} {{size}} tokenetatik · %{{percent}}",
+    "page": "Erabilera",
+    "hint": "Zure eskaerek ereduetan zer erabili duten, eta etxeko administratzaileak zuretzat ezarritako aurrekontuatik zer geratzen den.",
+    "title": "Erabilera",
+    "noBudget": "Aurrekonturik ez: ezer ez dago mugatuta.",
+    "usedOf": "{{used}} / {{limit}}",
+    "since": "{{date}} geroztik",
+    "nothing": "Ez da ezer erabili",
+    "local": "{{tokens}} tokiko ereduetan",
+    "remote": "{{tokens}} urruneko ereduetan",
+    "tokens_one": "{{formatted}} token",
+    "tokens_other": "{{formatted}} token",
+    "requests_one": "{{formatted}} eskaera",
+    "requests_other": "{{formatted}} eskaera",
+    "unpriced_one": "{{formatted}} eskaera prezio ezagunik gabeko urrutiko eredu batera, eta ez du kostu-mugarik zenbatzen",
+    "unpriced_other": "{{formatted}} eskaera prezio ezagunik gabeko urrutiko ereduetara, eta ez dute kostu-mugarik zenbatzen",
+    "lastDays": "Azken 30 egunak",
+    "byMonth": "Hilabeteka",
+    "byModel": "Ereduaren arabera",
+    "zone": "Egunak eta hilabeteak {{zone}} ordu-eremuan."
   },
   "files": {
     "fullView": "Ikuspegi osoa",
@@ -415,6 +497,7 @@
     "toolsOn": "{{total}}etik {{on}} piztuta",
     "toolGroups": {
       "web": "Weba",
+      "browser": "Nabigatzailea",
       "commands": "Komandoak",
       "files": "Fitxategiak",
       "showing": "Fitxategiak erakustea",
@@ -429,6 +512,29 @@
     "toolNames": {
       "web_search": "Bilatu webean",
       "read_page": "Irakurri web orriak",
+      "browser_goto": "Orriak irekitzea nabigatzailean",
+      "browser_markdown": "Irekita dagoen orria irakurtzea",
+      "browser_tree": "Irekita dagoen orriaren egitura ikustea",
+      "browser_links": "Orriaren estekak zerrendatzea",
+      "browser_interactive_elements": "Klik egin edo bete daitekeena zerrendatzea",
+      "browser_find_element": "Orriko elementuak bilatzea",
+      "browser_click": "Klik egitea",
+      "browser_fill": "Eremuetan idaztea",
+      "browser_press": "Teklak sakatzea",
+      "browser_select_option": "Menuetatik aukeratzea",
+      "browser_set_checked": "Laukiak markatzea",
+      "browser_hover": "Elementuen gainean kokatzea",
+      "browser_scroll": "Korritzea",
+      "browser_wait_for_selector": "Elementu baten zain egotea",
+      "browser_wait_for_state": "Orria kargatu arte itxarotea",
+      "browser_evaluate": "Scriptak orrian exekutatzea",
+      "browser_extract": "Orriko datuak ateratzea",
+      "browser_run": "Nabigatzaileko script bat hainbat orritan exekutatzea",
+      "browser_download": "Fitxategiak nabigatzailearekin deskargatzea",
+      "browser_get_url": "Irekita dagoen orriaren helbidea ikustea",
+      "browser_popups": "Orriak irekitako leihoetara aldatzea",
+      "browser_page_tools": "Orriaren agenteentzako tresnak ikustea",
+      "browser_call_page_tool": "Orriaren agenteentzako tresnak erabiltzea",
       "run_command": "Exekutatu komando bat",
       "start_command": "Hasi komando bat atzeko planean",
       "check_command": "Egiaztatu atzeko planeko komando bat",
@@ -460,7 +566,17 @@
       "search_conversations": "Bilatu zure txatetan",
       "read_conversation": "Irakurri zure txat bat",
       "delegate": "Lana delegatu",
-      "request_internet_access": "Eskatu interneterako sarbidea"
+      "request_internet_access": "Eskatu interneterako sarbidea",
+      "current_location": "Gailu baten kokapena",
+      "take_photo": "Gailu batetik argazkia",
+      "pick_file": "Gailu batetik fitxategia",
+      "device_run_command": "Gailu batean aginduak",
+      "device_read_file": "Gailu batean fitxategiak irakurtzea",
+      "device_write_file": "Gailu batean fitxategiak idaztea",
+      "device_edit_file": "Gailu batean fitxategiak aldatzea",
+      "device_list_directory": "Gailu batean karpetak zerrendatzea",
+      "device_find_files": "Gailu batean fitxategiak bilatzea",
+      "device_search_text": "Gailu batean testua bilatzea"
     },
     "cannotReason": "Modelo honek ezin du arrazonatu.",
     "additional": "Argibide osagarriak",
@@ -707,7 +823,53 @@
     "remove": "Kendu passkeyak",
     "removeLabel": "Kendu {{username}} erabiltzailearen passkeyak",
     "removeTitle": "Kendu {{name}} erabiltzailearen passkeyak?",
-    "removeBody": "Orduan {{username}} erabiltzaileak pasahitzarekin soilik hasiko du saioa, berriro passkey bat gehitu arte. Irekita dituen saioek hasita jarraituko dute."
+    "removeBody": "Orduan {{username}} erabiltzaileak pasahitzarekin soilik hasiko du saioa, berriro passkey bat gehitu arte. Irekita dituen saioek hasita jarraituko dute.",
+    "list": "Pertsonak",
+    "add": "Kide bat gehitu",
+    "addHint": "Erabiltzaile-izen eta pasahitz honekin saioa hasiko dute, eta berehala beren pasahitza aukeratuko dute.",
+    "addButton": "Gehitu",
+    "added": "{{name}} gehitu da",
+    "taken": "Erabiltzaile-izen hau hartuta dago.",
+    "invalid": "Egiaztatu eremuak: letra xehez, zenbakiz, puntuz, marratxoz eta azpimarrez osatutako erabiltzaile-izena, eta gutxienez 12 karaktereko pasahitza.",
+    "username": "Erabiltzaile-izena",
+    "usernameHint": "Letra xehea, zenbakiak, puntuak, marratxoak eta azpimarrak.",
+    "name": "Izena",
+    "initialPassword": "Hasierako pasahitza",
+    "initialPasswordHint": "Gutxienez 12 karaktere. Zuk eman behar diozu: hurrengo saioa hasterakoan aldatuko du.",
+    "role": "Rola",
+    "roles": {
+      "member": "Kidea",
+      "tenant_admin": "Etxeko administratzailea"
+    },
+    "manage": "Kudeatu {{username}}",
+    "open": "Kudeatu",
+    "back": "Kide guztiak",
+    "you": "Zu",
+    "disabled": "Desaktibatuta",
+    "account": "Kontua",
+    "state": "Saioa hasi",
+    "stateEnabled": "Saioa has dezake.",
+    "stateDisabled": "Desaktibatuta: ezin du saioa hasi, baina bere datuak gordeta daude.",
+    "disable": "Desaktibatu kontua",
+    "enable": "Aktibatu kontua",
+    "lastAdmin": "Etxeak administratzaile aktibo bat behar du.",
+    "password": "Pasahitza",
+    "passwordHint": "Ahaztu badu: hurrengo saioan pasahitz berri bat aukeratuko du, eta bere gailu guztietatik irten egingo da.",
+    "reset": "Hasierako pasahitz berri bat eman",
+    "resetTitle": "Hasierako pasahitz berri bat eman: {{name}}",
+    "resetHint": "{{name}}-ren gailu guztietatik irten da. Bere pasa-gakoak mantentzen dira: saioa hasteko oraindik behar ditu.",
+    "newPassword": "Hasierako pasahitz berria",
+    "setPassword": "Ezarri pasahitza",
+    "passwordSet": "Hasierako pasahitz berria ezarri da",
+    "passkeysRow": "Pasa-gakoak",
+    "deleteGroup": "Kontua ezabatzea",
+    "delete": "Ezabatu kontua",
+    "deleteHint": "Bere datu guztiak betiko ezabatzen ditu.",
+    "deleteNeedsDisable": "Desaktibatu kontua ezabatu aurretik.",
+    "deleteTitle": "{{name}} ezabatu?",
+    "deleteBody": "{{name}}-ren datu guztiak betiko ezabatuko dira: elkarrizketak eta fitxategiak, memoria, trebetasunak, zereginak, ezarpenak eta erabilera. Ezin da desegin.",
+    "deleteBusy": "Bere erantzun bat oraindik martxan dago. Saiatu berriro amaitu denean.",
+    "deleted": "{{name}} ezabatu da"
   },
   "memory": {
     "title": "Memoria",
@@ -1076,5 +1238,135 @@
   "internet": {
     "switch": "Interneterako sarbidea",
     "switchHint": "Laguntzaileari webean bilatzea, orriak irakurtzea eta internet erabiltzea ahalbidetzen dio"
+  },
+  "steps": {
+    "count_one": "{{count}} urrats",
+    "count_other": "{{count}} urrats",
+    "earlier_one": "{{count}} aurreko urrats",
+    "earlier_other": "{{count}} aurreko urrats"
+  },
+  "budget": {
+    "title": "Aurrekontua",
+    "hint": "{{name}}-ren eskaerek zer erabiltzen duten mugatzen da: urrutiko ereduek dirua kostatzen dute, tokikoek etxeko ekipoa erabiltzen dute, eta tokenetan zenbatzen dira. Aldi bat gauerdian hasten da, gailu honen ordu-eremuan: {{zone}}.",
+    "cost": "Kostu-muga ({{currency}})",
+    "costHint": "Urrutiko ereduetan. Hutsik mugarik gabe.",
+    "costPeriod": "Kostu-mugaren aldia",
+    "tokens": "Token-muga",
+    "tokensHint": "Tokiko ereduetan: irakurtzen eta idazten dituzten tokenak. Hutsik mugarik gabe.",
+    "tokensPeriod": "Token-mugaren aldia",
+    "none": "Mugarik gabe",
+    "periods": {
+      "day": "Egunero",
+      "week": "Astero, astelehenetik",
+      "month": "Hilero"
+    },
+    "save": "Gorde aurrekontua",
+    "saved": "Aurrekontua gorde da",
+    "invalid": "Idatzi zero baino handiagoa den zenbateko bat, gehienez 4 hamartar-digitu dituena, eta token kopuru osoa.",
+    "failed": "Ezin izan da aurrekontua gorde.",
+    "share": {
+      "cost": {
+        "day": "Gaurko kostu-mugaren {{percent}}%",
+        "week": "Aste honetako kostu-mugaren {{percent}}%",
+        "month": "Hilabete honetako kostu-mugaren {{percent}}%"
+      },
+      "tokens": {
+        "day": "Gaurko token-mugaren {{percent}}%",
+        "week": "Aste honetako token-mugaren {{percent}}%",
+        "month": "Hilabete honetako token-mugaren {{percent}}%"
+      }
+    },
+    "until": "{{until}}-n berriro hasiko da.",
+    "warning": "{{share}} erabili duzu. {{until}}-n berriro hasiko da.",
+    "exhausted": "Etxeko administratzaileak ezarritako aurrekontua agortu da: {{share}}. Ez da gehiago bidaliko {{until}} arte."
+  },
+  "devices": {
+    "title": "Gailuak",
+    "hint": "Sibillon saioa hasi duzun nabigatzaile bakoitza zure gailuetako bat da. Irekita dagoen bitartean, laguntzaileak, bakoitzean zure onespenarekin, kokapena, argazki bat edo fitxategi bat eska diezaioke.",
+    "none": "Oraindik ez dago gailurik",
+    "thisDevice": "Gailu hau",
+    "online": "Orain konektatuta",
+    "onlineBadge": "Konektatuta",
+    "offlineBadge": "Konektatu gabe",
+    "lastSeen": "Azkenekoz ikusia: {{date}}",
+    "neverConnected": "Oraindik ez da konektatu",
+    "browserOn": "{{browser}}, {{os}} sisteman",
+    "battery": "Bateria {{level}}%",
+    "batteryCharging": "Bateria {{level}}%, kargatzen",
+    "rename": "Aldatu izena",
+    "name": "Gailuaren izena",
+    "save": "Gorde",
+    "renameFailed": "Ezin izan da gailuaren izena aldatu",
+    "connections": "Konexioak",
+    "connectionsOf": "Konexioak: {{device}}",
+    "noConnections": "Azken 30 egunetan ez da konexiorik izan",
+    "connectedFromTo": "{{from}}-tik {{to}}-ra konektatuta",
+    "connectedSince": "{{from}}-tik konektatuta",
+    "pair": "Gailu bat parekatu",
+    "pairHint": "Parekatu zure Linux makinetako bat: instalatu bertan Sibillo gailu-zerbitzua, exekutatu sudo sibillo-device pair instantzia honen helbidearekin, eta idatzi hemen erakusten duen kodea.",
+    "pairingCode": "Parekatze-kodea",
+    "lookUp": "Bilatu",
+    "lookUpFailed": "Kode honekin ez dago gailurik zain: egiaztatu, edo exekutatu sibillo-device pair berriro.",
+    "tooManyAttempts": "Kode gehegi probatu dira: itxaron minutu batzuk eta saiatu berriro.",
+    "confirmTitle": "Gailu hau parekatu?",
+    "requestFrom": "{{os}}, gailu-zerbitzua {{version}}",
+    "requestSource": "{{address}} helbidetik galdetu da, {{date}}an",
+    "requestSourceUnknown": "{{date}}an galdetu da",
+    "pairWarning": "Parekatu bakarrik kode hau zure makinak erakusten badu. Parekatutako gailuak onartu dituzun deiak jasotzen ditu eta erantzuten die: inoiz ez berretsi beste norbaitek eman dizun kodea.",
+    "pairConfirm": "Parekatu",
+    "cancel": "Utzi",
+    "pairFailed": "Ezin izan da gailua parekatu",
+    "paired": "{{name}} parekatuta dago",
+    "neverConnectedPaired": "Inoiz ez da konektatu",
+    "deviceService": "Gailu-zerbitzua {{version}}, {{os}} sisteman",
+    "runsAs": "{{account}} gisa exekutatzen da",
+    "runsAsSudo": "{{account}} gisa exekutatzen da, sudo-rekin",
+    "needsUpdateInstance": "Instantziak eguneraketa behar du gailu honekin hitz egiteko.",
+    "needsUpdateDevice": "Gailu honek eguneraketa behar du: eguneratu sibillo-device bertan.",
+    "revoke": "Kendu baimena",
+    "revokeTitle": "{{device}} baliogabetu?",
+    "revokeBody": "Berehala deskonektatzen da eta ezin da berriro konektatu: nabigatzailearen saioa ixten da, eta makina berriro parekatu behar da.",
+    "revokeThisBody": "Nabigatzaile hau berehala irteten da saiotik.",
+    "revokeFailed": "Ezin izan da gailua baliogabetu",
+    "takes": {
+      "current_location": "kokapena",
+      "take_photo": "argazki bat",
+      "pick_file": "fitxategi bat",
+      "device_run_command": "agindu baten irteera",
+      "device_read_file": "fitxategi baten lerroak",
+      "device_write_file": "idatzitako fitxategi bat",
+      "device_edit_file": "aldatutako fitxategi bat",
+      "device_list_directory": "karpeta baten zerrenda",
+      "device_find_files": "aurkitutako fitxategiak",
+      "device_search_text": "aurkitutako testua"
+    },
+    "waiting": {
+      "title": "Gailu baten zain",
+      "online": "Laguntzaileak {{device}}-tik {{what}} itxaroten du.",
+      "offline": "Laguntzaileak {{device}}-tik {{what}} itxaroten du, eta konektatu gabe dago: deia Sibillo haren gailuan irekitzen denean helduko da.",
+      "hint": "Utzi dezakezu, eta laguntzaileak hori gabe jarraituko du.",
+      "giveUp": "Utzi"
+    },
+    "asked": {
+      "title": "Gailu honi eskatua",
+      "photo": "Laguntzaileak gailu honekin egindako argazki bat eskatzen du. Beste gailu batean onartu duzu.",
+      "file": "Laguntzaileak gailu honetako fitxategi bat eskatzen du. Beste gailu batean onartu duzu.",
+      "decline": "Ukatu",
+      "takePhoto": "Atera argazkia",
+      "chooseFile": "Aukeratu fitxategia"
+    }
+  },
+  "updates": {
+    "title": "Eguneraketak",
+    "hint": "Zerbitzari honek exekutatzen duen Sibillo bertsioa, eta nola eguneratu.",
+    "version": "Bertsioa",
+    "releasesTitle": "Argitalpenak",
+    "releasesHint": "Bertsio bakoitzak zer dakarren, bere konponketak eta eguneratu aurretik zer egin behar den.",
+    "releases": "Argitalpenak eta aldaketen zerrenda",
+    "privacyTitle": "Sibillok ez du inoiz eguneraketarik egiaztatzen",
+    "privacy": "Sibillok ez du bere kabuz bertsio berririk egiaztatzen: ez du ezer bidaltzen proiektura ez inori, etxeko pribatutasuna errespetatzeko. Egiaztatzea zure esku dago: begiratu argitalpenei noizean behin, batez ere segurtasun-konponketen bila.",
+    "howTitle": "Nola eguneratu",
+    "how": "Zerbitzarian, instalazioaren karpetan:",
+    "newCompose": "Argitalpen batek Compose fitxategi berria behar duenean, Sibillok ezer aldatu aurretik gelditzen da eta horren berri ematen du. Agindu honek fitxategi berria idazten du eta zure ezarpenak mantentzen ditu; ondoren, berriro abiarazi:"
   }
 }
