@@ -95,12 +95,17 @@ def _check_installed(box: ServiceContainer, binary: str, unit: str, users: str) 
     assert entry[5] == "/var/lib/sibillo-device"
     assert entry[6].endswith(("nologin", "false"))
     assert int(entry[2]) < 1000
+    # The group that may emit device events, with the service's user, and their spool (DEV-010).
+    group = box.run("getent group sibillo-emit").stdout.strip().split(":")
+    assert "sibillo-device" in group[3].split(","), group
+    spool = box.run("stat -c '%a %U %G' /var/spool/sibillo-device/events").stdout.strip()
+    assert spool == "2770 root sibillo-emit"
     # Not paired, and nothing runs.
     assert not box.exists("/etc/sibillo-device/credential")
     assert box.run("pgrep -x sibillo-device", check=False).code != 0
 
 
-@pytest.mark.spec("DEV-012", "DEV-007")
+@pytest.mark.spec("DEV-012", "DEV-007", "DEV-010")
 def test_the_debian_package_installs_the_binary_the_unit_and_the_user(device_build: Path) -> None:
     (deb,) = device_build.glob("sibillo-device_*_amd64.deb")
     with ServiceContainer(DEBIAN_IMAGE) as box:
@@ -120,7 +125,7 @@ def test_the_debian_package_installs_the_binary_the_unit_and_the_user(device_bui
         assert box.read("/etc/sibillo-device/config.json") == "keep\n"
 
 
-@pytest.mark.spec("DEV-012", "DEV-007")
+@pytest.mark.spec("DEV-012", "DEV-007", "DEV-010")
 def test_the_rpm_package_installs_the_binary_the_unit_and_the_user(device_build: Path) -> None:
     (rpm,) = device_build.glob("sibillo-device-*-1.x86_64.rpm")
     with ServiceContainer(FEDORA_IMAGE) as box:
@@ -136,7 +141,7 @@ def test_the_rpm_package_installs_the_binary_the_unit_and_the_user(device_build:
         assert not box.exists("/usr/bin/sibillo-device")
 
 
-@pytest.mark.spec("DEV-012", "DEV-009")
+@pytest.mark.spec("DEV-012", "DEV-009", "DEV-010")
 def test_the_tarballs_binary_sets_itself_up_and_undoes_it(device_build: Path) -> None:
     version = _version(device_build)
     tarball = device_build / f"sibillo-device-{version}-linux-amd64.tar.gz"

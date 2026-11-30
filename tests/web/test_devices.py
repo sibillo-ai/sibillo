@@ -1,5 +1,5 @@
-"""The web app as a connected device, and devices in the app (DEV-005, DEV-008, UX-046, UX-047, ADR-0147,
-ADR-0148).
+"""The web app as a connected device, and devices in the app (DEV-005, DEV-008, UX-046, UX-047, UX-049, ADR-0147,
+ADR-0148, ADR-0150).
 
 The app is opened at `http://localhost:PORT/`, the public origin of the API
 that serves it, as the device connection requires (DEV-011). The model the
@@ -19,10 +19,11 @@ from playwright.sync_api import Browser, BrowserContext, Locator, Page, expect
 
 from tests.support.accounts import Account, body, login
 from tests.support.approvals import approve, asked, interrupts, resumed
-from tests.support.devices import SERVICE_STATUS, SERVICE_TOOLS, FakeDevice, current_device, refusal
-from tests.support.pairing import claim, start
+from tests.support.devices import SERVICE_STATUS, SERVICE_TOOLS, FakeDevice, current_device, device_event, refusal
+from tests.support.pairing import claim, pair, start
 from tests.support.runs import create_conversation, messages
 from tests.support.server import Server, free_port
+from tests.support.tasks import create_task, on_device, wait_for_conversations
 from tests.web.conftest import accessibility_violations, sign_in
 
 LATITUDE = 45.4642
@@ -234,3 +235,58 @@ def test_the_settings_pair_a_device_service_show_its_account_and_revoke_it(
     device_page.get_by_role("dialog").get_by_role("button", name="Revoke").click()
     expect(device_page.get_by_role("region", name="Garage NAS")).to_have_count(0)
     assert accessibility_violations(device_page) == []
+
+
+@pytest.mark.spec("UX-049", "DEV-016", "DEV-015", "DEV-010")
+def test_a_paired_devices_events_are_listed_and_its_events_can_trigger_a_task(
+    device_page: Page, member: Account, server: Server
+) -> None:
+    token = login(server, member)
+    paired = pair(server, token, name="Garage NAS")
+    task = create_task(
+        server, token, "Tell me what went wrong.", name="Watch the NAS", triggers=[on_device(paired.device_id)]
+    )
+    status = dict(SERVICE_STATUS) | {"events_queued": 0, "events_dropped": 12}
+    marker = "tar: /srv: No space left on device"
+    with FakeDevice(
+        server,
+        token,
+        credential=paired.credential,
+        device_id=paired.device_id,
+        kind="sibillo-device",
+        tools=[dict(tool) for tool in SERVICE_TOOLS],
+        status=status,
+        protocols="1-1",
+        events=True,
+    ) as device:
+        device.emit(device_event("Nightly backup failed", marker, account="backup"))
+        wait_for_conversations(server, token, task["id"])
+        sign_in(device_page, member)
+        device_page.goto("/settings?section=devices")
+        region = device_page.get_by_role("region", name="Garage NAS")
+        expect(region).to_contain_text("12 events dropped")
+        region.get_by_role("button", name="Events").click()
+        events = device_page.get_by_role("dialog", name="Events of Garage NAS")
+        expect(events).to_contain_text("Nightly backup failed")
+        expect(events).to_contain_text("backup")
+        expect(events).to_contain_text("Fired Watch the NAS")
+        expect(events).not_to_contain_text(marker)
+        events.get_by_role("button", name="Show data").first.click()
+        expect(events).to_contain_text(marker)
+        assert accessibility_violations(device_page) == []
+        events.get_by_role("button", name="Close").click()
+
+    # Among a task's triggers, the events of each paired device.
+    device_page.goto("/settings?section=tasks")
+    tasks = device_page.get_by_role("region", name="Tasks")
+    tasks.get_by_role("button", name="New task").click()
+    dialog = device_page.get_by_role("dialog", name="New task")
+    dialog.get_by_label("Name").fill("Watch it again")
+    dialog.get_by_label("Instructions").fill("Tell me what happened.")
+    dialog.get_by_role("button", name="Add device events").click()
+    dialog.get_by_label("Device").select_option(label="Garage NAS")
+    assert accessibility_violations(device_page) == []
+    dialog.get_by_role("button", name="Save").click()
+    expect(dialog).to_be_hidden()
+    item = tasks.get_by_role("list", name="Your tasks").get_by_role("listitem").filter(has_text="Watch it again")
+    expect(item).to_contain_text("Events of Garage NAS")

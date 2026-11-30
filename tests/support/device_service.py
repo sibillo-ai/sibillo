@@ -35,6 +35,7 @@ FEDORA_IMAGE = "fedora:43"
 BUILD_SECONDS = 900
 ARRIVAL_SECONDS = 10
 BINARY = "sibillo-device-linux-amd64"
+EVENTS_EXTENSION = "io.modelcontextprotocol/events"
 
 
 def built_device(directory: Path) -> Path:
@@ -292,6 +293,15 @@ class Connection:
         result: dict[str, Any] = answer["result"]
         return result
 
+    def poll(self, cursor: str | None, max_events: int = 20) -> dict[str, Any]:
+        """`events/poll` of the device's events after `cursor`, as the instance asks (device-protocol.md)."""
+        answer = self.request(
+            "events/poll", {"name": "device_event", "arguments": {}, "cursor": cursor, "maxEvents": max_events}
+        )
+        assert "result" in answer, answer
+        result: dict[str, Any] = answer["result"]
+        return result
+
     def notifications(self, method: str) -> list[dict[str, Any]]:
         with self._lock:
             return [m for m in self.messages if m.get("method") == method]
@@ -330,6 +340,8 @@ class FakeInstance:
     port: int = field(default_factory=free_port)
     # The device protocol versions this instance supports, as `<min>-<max>`.
     protocols: str = "1-1"
+    # Whether it declares the MCP Events extension, to receive device events (DEV-010, ADR-0150).
+    events: bool = False
     connections: list[Connection] = field(default_factory=list[Connection])
     refused: int = 0
     _server: Any = None
@@ -392,9 +404,12 @@ class FakeInstance:
         with self._lock:
             self.connections.append(connection)
         try:
+            capabilities: dict[str, Any] = {"experimental": {"sibillo/device-protocol": {"version": 1}}}
+            if self.events:
+                capabilities["extensions"] = {EVENTS_EXTENSION: {}}
             initialize = {
                 "protocolVersion": "2025-11-25",
-                "capabilities": {"experimental": {"sibillo/device-protocol": {"version": 1}}},
+                "capabilities": capabilities,
                 "clientInfo": {"name": "sibillo", "version": "9.9.9"},
             }
             request_id = "initialize"

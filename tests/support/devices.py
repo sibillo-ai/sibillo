@@ -24,6 +24,7 @@ from tests.support.server import Server
 SESSION_COOKIE = "__Host-sibillo_session"
 # How long a test waits for something the instance does over the connection.
 ARRIVAL_SECONDS = 5
+EVENTS_EXTENSION = "io.modelcontextprotocol/events"
 
 # The tools of the web app, as it lists them: Sibillo's own definitions are what the instance offers (DEV-004).
 WEB_TOOLS: list[dict[str, Any]] = [
@@ -160,6 +161,13 @@ class FakeDevice:
     # The headers of the instance's answer to the handshake.
     response_headers: dict[str, str] = field(default_factory=dict[str, str])
     initialize_params: dict[str, Any] = field(default_factory=dict[str, Any])
+    # Device events (DEV-010, ADR-0150): whether the device declares the MCP Events extension, the events it
+    # holds, oldest first, the `params` of every `events/poll` it received, and, when `forget`, answers that
+    # ignore the cursor, as a device that lost the acknowledgment does.
+    events: bool = False
+    queued: list[dict[str, Any]] = field(default_factory=list[dict[str, Any]])
+    polls: list[dict[str, Any]] = field(default_factory=list[dict[str, Any]])
+    forget: bool = False
     _websocket: Any = None
     _lock: threading.Lock = field(default_factory=threading.Lock)
     _closed: threading.Event = field(default_factory=threading.Event)
@@ -211,6 +219,31 @@ class FakeDevice:
     def result(self, call_id: str, result: dict[str, Any]) -> None:
         self.send({"jsonrpc": "2.0", "id": call_id, "result": result})
 
+    def emit(self, *events: dict[str, Any], announce: bool = True) -> None:
+        """Queue device events and, unless told not to, announce them (device-protocol.md)."""
+        with self._lock:
+            self.queued.extend(events)
+        if announce:
+            self.send({"jsonrpc": "2.0", "method": "notifications/sibillo/events"})
+
+    def received_polls(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return list(self.polls)
+
+    def _answer_poll(self, message: dict[str, Any]) -> None:
+        params: dict[str, Any] = message.get("params") or {}
+        with self._lock:
+            self.polls.append(params)
+            cursor = None if self.forget else params.get("cursor")
+            limit = int(params.get("maxEvents") or 20)
+            after = [event for event in self.queued if cursor is None or str(event["eventId"]) > str(cursor)]
+            answered = after[:limit]
+            # The cursor acknowledges every event up to it: the device forgets them.
+            if params.get("cursor") is not None and not self.forget:
+                self.queued = [event for event in self.queued if str(event["eventId"]) > str(params["cursor"])]
+        next_cursor = answered[-1]["eventId"] if answered else params.get("cursor")
+        self.result(message["id"], {"events": answered, "cursor": next_cursor})
+
     def wait_for_call(self, timeout: float = ARRIVAL_SECONDS) -> dict[str, Any]:
         """The first device call received, once it arrives."""
         deadline = time.monotonic() + timeout
@@ -243,7 +276,8 @@ class FakeDevice:
                         {
                             "protocolVersion": message["params"]["protocolVersion"],
                             "serverInfo": {"name": self.kind, "version": "0.0.0-test"},
-                            "capabilities": {"tools": {}},
+                            "capabilities": {"tools": {}}
+                            | ({"extensions": {EVENTS_EXTENSION: {}}} if self.events else {}),
                         },
                     )
                 elif method == "notifications/initialized":
@@ -251,6 +285,8 @@ class FakeDevice:
                 elif method == "tools/list":
                     self.result(message["id"], {"tools": self.tools})
                     self.initialized.set()
+                elif method == "events/poll":
+                    self._answer_poll(message)
                 elif method == "tools/call":
                     with self._lock:
                         self.calls.append(message)
@@ -262,6 +298,37 @@ class FakeDevice:
             close = getattr(self._websocket, "close_code", None)
             self.close_code = close
             self._closed.set()
+
+
+def device_event(
+    description: str,
+    data: str = "",
+    *,
+    account: str = "backup",
+    event_id: str | None = None,
+    timestamp: str = "2026-11-30T03:00:00Z",
+) -> dict[str, Any]:
+    """A device event as a device service delivers it in an answer to `events/poll` (device-protocol.md)."""
+    global _sequence
+    _sequence += 1
+    return {
+        "eventId": event_id or f"{time.time_ns():020d}-{_sequence:08x}",
+        "name": "device_event",
+        "timestamp": timestamp,
+        "data": {"description": description, "data": data, "account": account},
+    }
+
+
+_sequence = 0
+
+
+def device_events(server: Server, token: str, device_id: str) -> list[dict[str, Any]]:
+    """The device events the instance keeps of the device, newest first (DEV-016)."""
+    with server.client(token) as client:
+        response = client.get(f"/me/devices/{device_id}/events")
+    assert response.status_code == 200, response.text
+    items: list[dict[str, Any]] = body(response)["items"]
+    return items
 
 
 def location(latitude: float = 45.4642, longitude: float = 9.19) -> dict[str, Any]:

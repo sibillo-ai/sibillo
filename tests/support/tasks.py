@@ -55,6 +55,11 @@ def on_event(server_id: str, event: str, arguments: dict[str, Any] | None = None
     return {"kind": "mcp_event", "server_id": server_id, "event": event, "arguments": arguments or {}}
 
 
+def on_device(device_id: str) -> dict[str, Any]:
+    """A trigger on the device events of a paired device (DEV-015)."""
+    return {"kind": "device_event", "device_id": device_id}
+
+
 def open_grant(tool: str) -> dict[str, Any]:
     return {"tool": tool, "arguments": None}
 
