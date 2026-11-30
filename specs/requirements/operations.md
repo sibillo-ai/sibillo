@@ -83,7 +83,7 @@ with the backup key, or one with entries its manifest does not list
 
 ## OPS-007: Verifiable release images
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** review
@@ -139,7 +139,7 @@ failed, or when the last successful backup is older than two days
 
 ## OPS-012: Updates by pull
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** integration, design

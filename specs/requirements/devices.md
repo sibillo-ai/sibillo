@@ -210,7 +210,7 @@ Pairing MUST be the command `sibillo-device pair` (ADR-0148).
 
 ## DEV-013: Repositories of the packages
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** integration

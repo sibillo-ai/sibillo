@@ -195,7 +195,7 @@ it.
 
 ## REPO-014: Releases
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** unit, review

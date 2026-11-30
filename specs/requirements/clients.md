@@ -907,7 +907,7 @@ and whether it has `sudo` (DEV-007) (ADR-0148).
 
 ## UX-048: The version and its updates in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** e2e
