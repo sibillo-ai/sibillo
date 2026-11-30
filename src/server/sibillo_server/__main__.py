@@ -8,10 +8,7 @@ import os
 import sys
 from pathlib import Path
 
-import uvicorn
-
 from sibillo_server import operator_commands
-from sibillo_server.app import create_app
 from sibillo_server.config import ConfigurationError, load_api_configuration, load_worker_configuration
 
 
@@ -21,6 +18,11 @@ def _api() -> int:
     except ConfigurationError as error:
         print(f"sibillo: configuration error: {error}", file=sys.stderr)
         return 2
+    # Imported once the configuration holds, so that a wrong one stops the process at once.
+    import uvicorn
+
+    from sibillo_server.app import create_app
+
     uvicorn.run(
         create_app(configuration),
         host=configuration.http_host,

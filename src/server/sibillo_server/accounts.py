@@ -36,7 +36,8 @@ def _in_progress() -> errors.ApiError:
 async def reset_password(
     user_id: uuid.UUID, body: schemas.ResetPasswordRequest, identity: Authenticated, engine: Engine
 ) -> schemas.User:
-    """A new initial password, which ends the account's sessions and keeps its passkeys (AUTH-013, ADR-0144)."""
+    """A new initial password, which ends the account's sessions, removes its linked identity and keeps its passkeys
+    (AUTH-013, AUTH-015, ADR-0144, ADR-0152)."""
     # Their own is changed with the current password (AUTH-011).
     if not identity.tenant_admin or user_id == identity.user_id:
         raise errors.permission_denied()
@@ -58,6 +59,8 @@ async def reset_password(
             )
             if changed.rowcount == 0:
                 raise errors.not_found()
+            # An identity linked by whoever took the account over does not let them back in (T-57).
+            await connection.execute(text("DELETE FROM linked_identities WHERE user_id = :id"), {"id": user_id})
             row = (
                 await connection.execute(text(f"SELECT {USER_COLUMNS} FROM users WHERE id = :id"), {"id": user_id})  # noqa: S608
             ).one()

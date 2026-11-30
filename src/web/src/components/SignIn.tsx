@@ -2,8 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { api, type User } from "../api/client";
+import { api, unwrap, type User } from "../api/client";
 import { hasKeyboard } from "../focus";
+import { identityProblem, openProvider, useIdentityProvider } from "../identity";
 import { getPasskey } from "../passkeys";
 import { ME } from "../session";
 import { Button, FormField, Notice, TextInput } from "../ui";
@@ -28,6 +29,7 @@ export function SignIn() {
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<PasskeyStep | null>(null);
   const [username, setUsername] = useState("");
+  const provider = useIdentityProvider();
 
   function signedIn(user: User) {
     queries.setQueryData(ME, user);
@@ -85,6 +87,18 @@ export function SignIn() {
     setError(result.response.status === 401 ? t("signIn.passkeyRefused") : failure(result.response.status));
   }
 
+  /** Through the household's identity provider, which brings the browser back to sign it in (UX-050). */
+  async function signInWithProvider(name: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      openProvider(unwrap(await api.POST("/auth/identity-provider/sign-in")).authorization_url);
+    } catch (failure) {
+      setBusy(false);
+      setError(identityProblem(t, failure, name));
+    }
+  }
+
   // The error is announced when it appears, and described by the form it is about.
   const problem = error && (
     <div id="sign-in-error">
@@ -121,6 +135,14 @@ export function SignIn() {
         <Button type="submit" variant="primary" block busy={busy}>
           {busy ? t("signIn.submitting") : t("signIn.submit")}
         </Button>
+        {provider && (
+          <>
+            <p className="text-center text-small text-ink-2">{t("identity.or")}</p>
+            <Button block disabled={busy} onClick={() => void signInWithProvider(provider)}>
+              {t("identity.continueWith", { name: provider })}
+            </Button>
+          </>
+        )}
       </form>
     </Frame>
   );

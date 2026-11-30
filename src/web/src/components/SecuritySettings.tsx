@@ -1,10 +1,12 @@
-// The user's passkeys (UX-026, AUTH-010, ADR-0094); the members' are on their pages (MembersSettings).
+// The user's passkeys (UX-026, AUTH-010, ADR-0094), the members' on their pages (MembersSettings); and the
+// identity linked to the user's account (UX-050, AUTH-015, ADR-0152).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { KeyRound, Plus } from "lucide-react";
+import { KeyRound, LogIn, Plus } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ApiError, api, unwrap, type Schemas } from "../api/client";
+import { ApiError, api, ok, unwrap, type Schemas } from "../api/client";
+import { MY_IDENTITY, identityProblem, openProvider } from "../identity";
 import { useNotify } from "../notices";
 import { createPasskey, passkeysSupported } from "../passkeys";
 import { Button, Card, Dialog, EmptyState, FormField, Group, Loading, Notice, Row, TextInput, Tile } from "../ui";
@@ -187,6 +189,152 @@ function RemovePasskeyDialog({ passkey, onClose, onRemoved }: { passkey: Passkey
           <Button onClick={onClose}>{t("connection.cancel")}</Button>
           <Button type="submit" variant="danger-solid" busy={busy}>
             {t("passkeys.remove")}
+          </Button>
+        </>
+      }
+    >
+      <PasswordField />
+      {error && <Notice tone="error">{error}</Notice>}
+    </Dialog>
+  );
+}
+
+// --- The identity provider (UX-050, AUTH-015, ADR-0152) ---
+
+/** The identity linked to the user's account: shown with its label, linked and removed with the password. */
+export function IdentitySection() {
+  const { t, i18n } = useTranslation();
+  const queries = useQueryClient();
+  const status = useQuery({ queryKey: MY_IDENTITY, queryFn: async () => unwrap(await api.GET("/me/identity")) });
+  const [linking, setLinking] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const fallback = t("identity.genericName");
+  if (status.data === undefined) return null;
+  const { provider, identity } = status.data;
+  // Without a provider, only a link of an earlier one is shown, to remove it.
+  if (provider === null && identity === null) return null;
+  const name = provider ?? fallback;
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
+  const refresh = () => queries.invalidateQueries({ queryKey: MY_IDENTITY });
+  const link = provider !== null && (
+    <Button size="sm" onClick={() => setLinking(true)}>
+      {t("identity.link", { name })}
+    </Button>
+  );
+  return (
+    <Group
+      role="region"
+      title={provider === null ? t("identity.titleWithout") : t("identity.title", { name })}
+      description={provider === null ? undefined : t("identity.hint", { name })}
+    >
+      <Card>
+        {identity === null ? (
+          <EmptyState icon={<LogIn />} title={t("identity.notLinked")} action={link || undefined}>
+            {t("identity.notLinkedHint", { name })}
+          </EmptyState>
+        ) : (
+          <Row
+            leading={
+              <Tile>
+                <LogIn />
+              </Tile>
+            }
+            title={<span className="min-w-0 break-words">{identity.label}</span>}
+            description={
+              <>
+                {t("identity.linked", { date: date.format(new Date(identity.created_at)) })}
+                {" · "}
+                {identity.last_used_at === null ? t("identity.neverUsed") : t("identity.lastUsed", { date: date.format(new Date(identity.last_used_at)) })}
+                {!identity.usable && <span className="mt-1 block text-warn">{t("identity.unusable")}</span>}
+              </>
+            }
+          >
+            <Button variant="danger" size="sm" aria-label={t("identity.removeLabel", { name })} onClick={() => setRemoving(true)}>
+              {t("identity.remove")}
+            </Button>
+          </Row>
+        )}
+      </Card>
+      {linking && <LinkIdentityDialog name={name} onClose={() => setLinking(false)} />}
+      {removing && <RemoveIdentityDialog name={name} onClose={() => setRemoving(false)} onRemoved={refresh} />}
+    </Group>
+  );
+}
+
+function LinkIdentityDialog({ name, onClose }: { name: string; onClose: () => void }) {
+  const { t } = useTranslation();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function start(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setError(null);
+    try {
+      // The provider brings the browser back to the app, which completes the link (ADR-0152).
+      openProvider(unwrap(await api.POST("/me/identity/link", { body: { password: String(form.get("password") ?? "") } })).authorization_url);
+    } catch (failure) {
+      setError(identityProblem(t, failure, name));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Dialog
+      onClose={onClose}
+      title={t("identity.link", { name })}
+      description={t("identity.linkHint", { name })}
+      size="sm"
+      onSubmit={(event) => void start(event)}
+      footer={
+        <>
+          <Button onClick={onClose}>{t("connection.cancel")}</Button>
+          <Button type="submit" variant="primary" busy={busy}>
+            {t("identity.continue")}
+          </Button>
+        </>
+      }
+    >
+      <PasswordField />
+      {error && <Notice tone="error">{error}</Notice>}
+    </Dialog>
+  );
+}
+
+function RemoveIdentityDialog({ name, onClose, onRemoved }: { name: string; onClose: () => void; onRemoved: () => Promise<void> }) {
+  const { t } = useTranslation();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function remove(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setError(null);
+    try {
+      ok(await api.POST("/me/identity/remove", { body: { password: String(form.get("password") ?? "") } }));
+      await onRemoved();
+      onClose();
+    } catch (failure) {
+      setError(identityProblem(t, failure, name));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Dialog
+      onClose={onClose}
+      title={t("identity.removeLabel", { name })}
+      description={t("identity.removeHint")}
+      size="sm"
+      onSubmit={(event) => void remove(event)}
+      footer={
+        <>
+          <Button onClick={onClose}>{t("connection.cancel")}</Button>
+          <Button type="submit" variant="danger-solid" busy={busy}>
+            {t("identity.remove")}
           </Button>
         </>
       }

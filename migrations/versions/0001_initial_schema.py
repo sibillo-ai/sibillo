@@ -1,10 +1,10 @@
 """The schema of the database contract (specs/contracts/database.md).
 
 Tables, row-level security, policies, privileges and the pre-authentication
-functions (TEN-001 to TEN-004, TEN-006, AUTH-001, AUTH-004, AUTH-006 to
-AUTH-010, AUTH-013, AUTH-014, MOD-004, MOD-008, MOD-009, MOD-021, TSK-001 to
+functions (TEN-001 to TEN-004, TEN-006, AUTH-001, AUTH-003, AUTH-004, AUTH-006 to
+AUTH-010, AUTH-013 to AUTH-015, MOD-004, MOD-008, MOD-009, MOD-021, TSK-001 to
 TSK-010; ADR-0009, ADR-0046 to ADR-0049, ADR-0052, ADR-0068, ADR-0069,
-ADR-0094, ADR-0106, ADR-0144, ADR-0145). Roles and the database itself are
+ADR-0094, ADR-0106, ADR-0144, ADR-0145, ADR-0152). Roles and the database itself are
 created before any migration, by the initialization of the contract. Until the first release,
 this one migration is rewritten whenever the contract changes (ADR-0071).
 
@@ -31,6 +31,8 @@ CONTRACT_TABLES = (
     "pairing_attempts",
     "passkeys",
     "passkey_challenges",
+    "linked_identities",
+    "identity_sign_ins",
     "connections",
     "connection_models",
     "served_context_windows",
@@ -366,6 +368,44 @@ TABLES = [
     )
     """,
     "CREATE INDEX passkey_challenges_expires_at_idx ON passkey_challenges (expires_at)",
+    # The identity of the identity provider each user linked: one per account, and one account per identity
+    # (AUTH-015, ADR-0152).
+    """
+    CREATE TABLE linked_identities (
+      id uuid PRIMARY KEY,
+      tenant_id uuid NOT NULL,
+      user_id uuid NOT NULL UNIQUE,
+      issuer text NOT NULL,
+      subject text NOT NULL CHECK (char_length(subject) BETWEEN 1 AND 255),
+      label text NOT NULL CHECK (char_length(label) BETWEEN 1 AND 255),
+      created_at timestamptz NOT NULL,
+      last_used_at timestamptz,
+      UNIQUE (issuer, subject),
+      FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
+    )
+    """,
+    # Sign-ins through the identity provider waiting for the redirect, for 10 minutes, with no user until
+    # completed but for a link (AUTH-003, ADR-0152). Reached only through the auth_*_identity_sign_in functions.
+    """
+    CREATE TABLE identity_sign_ins (
+      id uuid PRIMARY KEY,
+      purpose text NOT NULL CHECK (purpose IN ('sign_in', 'link')),
+      tenant_id uuid,
+      user_id uuid,
+      state_hash bytea NOT NULL UNIQUE,
+      browser_hash bytea NOT NULL,
+      code_verifier text NOT NULL,
+      nonce text NOT NULL,
+      source inet,
+      created_at timestamptz NOT NULL,
+      expires_at timestamptz NOT NULL,
+      CHECK ((user_id IS NOT NULL) = (purpose = 'link')),
+      CHECK ((tenant_id IS NULL) = (user_id IS NULL)),
+      FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
+    )
+    """,
+    "CREATE INDEX identity_sign_ins_source_idx ON identity_sign_ins (source, created_at)",
+    "CREATE INDEX identity_sign_ins_expires_idx ON identity_sign_ins (expires_at)",
     # A household's access to one provider (MOD-008, ADR-0069).
     """
     CREATE TABLE connections (
@@ -1723,6 +1763,87 @@ PRE_AUTHENTICATION_FUNCTIONS = [
     END
     $$
     """,
+    # A sign-in through the identity provider starts (AUTH-003, AUTH-015, ADR-0152): twenty from one source address
+    # in ten minutes, each valid for ten minutes; a link is the request context's user's. Expired ones go.
+    """
+    CREATE FUNCTION auth_start_identity_sign_in(purpose text, state_hash bytea, browser_hash bytea, code_verifier text,
+                                                nonce text, source inet)
+    RETURNS TABLE (allowed boolean, retry_after_seconds integer, expires_at timestamptz)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      limit_since timestamptz;
+      ends timestamptz := now() + interval '10 minutes';
+      tenant uuid;
+      member uuid;
+    BEGIN
+      IF $1 = 'link' THEN
+        tenant := public.app_tenant_id();
+        member := public.app_user_id();
+        IF tenant IS NULL OR member IS NULL THEN
+          RAISE EXCEPTION 'a link needs a signed-in user' USING ERRCODE = 'insufficient_privilege';
+        END IF;
+      ELSIF $1 IS DISTINCT FROM 'sign_in' THEN
+        RAISE EXCEPTION 'unknown purpose' USING ERRCODE = 'invalid_parameter_value';
+      END IF;
+      IF $6 IS NOT NULL THEN
+        PERFORM pg_advisory_xact_lock(hashtextextended('sibillo.identity_sign_ins:' || host($6), 0));
+        SELECT s.created_at INTO limit_since FROM public.identity_sign_ins s
+        WHERE s.source = $6 AND s.created_at > now() - interval '10 minutes'
+        ORDER BY s.created_at DESC OFFSET 19 LIMIT 1;
+        IF limit_since IS NOT NULL THEN
+          RETURN QUERY SELECT false,
+            greatest(1, ceil(extract(epoch FROM limit_since + interval '10 minutes' - now())))::integer,
+            NULL::timestamptz;
+          RETURN;
+        END IF;
+      END IF;
+      DELETE FROM public.identity_sign_ins s WHERE s.expires_at <= now();
+      INSERT INTO public.identity_sign_ins (id, purpose, tenant_id, user_id, state_hash, browser_hash, code_verifier,
+                                            nonce, source, created_at, expires_at)
+      VALUES (public.uuid7(), $1, tenant, member, $2, $3, $4, $5, $6, now(), ends);
+      RETURN QUERY SELECT true, 0, ends;
+    END
+    $$
+    """,
+    # A sign-in through the identity provider completes: deleted as it is taken, so that a state is used once
+    # whatever the outcome, with the expired ones of anyone (ADR-0152).
+    """
+    CREATE FUNCTION auth_take_identity_sign_in(state_hash bytea)
+    RETURNS TABLE (purpose text, tenant_id uuid, user_id uuid, browser_hash bytea, code_verifier text, nonce text,
+                   expires_at timestamptz)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    #variable_conflict use_column
+    DECLARE
+      taken public.identity_sign_ins%ROWTYPE;
+    BEGIN
+      DELETE FROM public.identity_sign_ins s WHERE s.state_hash = $1 RETURNING * INTO taken;
+      DELETE FROM public.identity_sign_ins s WHERE s.expires_at <= now();
+      IF taken.id IS NULL THEN
+        RETURN;
+      END IF;
+      RETURN QUERY SELECT taken.purpose, taken.tenant_id, taken.user_id, taken.browser_hash, taken.code_verifier,
+                          taken.nonce, taken.expires_at;
+    END
+    $$
+    """,
+    # The account a linked identity signs in to: its issuer and subject, nothing else (AUTH-003, ADR-0152).
+    """
+    CREATE FUNCTION auth_find_identity(issuer text, subject text)
+    RETURNS TABLE (user_id uuid, tenant_id uuid, username text, role text, instance_admin boolean, disabled boolean)
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+      SELECT u.id, u.tenant_id, u.username, u.role, u.instance_admin, u.disabled_at IS NOT NULL
+      FROM public.linked_identities l
+      JOIN public.users u ON u.tenant_id = l.tenant_id AND u.id = l.user_id
+      WHERE l.issuer = $1 AND l.subject = $2
+    $$
+    """,
     # Every passkey of one user, for the operator's `remove-passkeys` (AUTH-010,
     # ADR-0094). Not executable by sibillo_app.
     """
@@ -1928,6 +2049,22 @@ APPLICATION_POLICIES = [
             ),
         )
     ),
+    # Users reach their own linked identity and alone link one; tenant admins also see and remove a user's, as a new
+    # initial password does (AUTH-013, AUTH-015, ADR-0152).
+    *(
+        f"CREATE POLICY linked_identities_app_{operation.lower()} ON linked_identities FOR {operation} TO sibillo_app"
+        f" {clause}"
+        for operation, clause in (
+            ("SELECT", "USING (tenant_id = app_tenant_id() AND (user_id = app_user_id() OR app_is_tenant_admin()))"),
+            ("DELETE", "USING (tenant_id = app_tenant_id() AND (user_id = app_user_id() OR app_is_tenant_admin()))"),
+            ("INSERT", "WITH CHECK (tenant_id = app_tenant_id() AND user_id = app_user_id())"),
+            (
+                "UPDATE",
+                "USING (tenant_id = app_tenant_id() AND user_id = app_user_id())"
+                " WITH CHECK (tenant_id = app_tenant_id() AND user_id = app_user_id())",
+            ),
+        )
+    ),
     *(
         f"""
         CREATE POLICY {table}_app_own ON {table} TO sibillo_app
@@ -2056,6 +2193,11 @@ OWNER_POLICIES = [
     "CREATE POLICY passkey_challenges_owner_delete ON passkey_challenges FOR DELETE TO sibillo_owner USING (true)",
     "CREATE POLICY passkeys_owner_select ON passkeys FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY passkeys_owner_delete ON passkeys FOR DELETE TO sibillo_owner USING (true)",
+    # Sign-ins through the identity provider, and the account a linked identity signs in to (ADR-0152).
+    "CREATE POLICY identity_sign_ins_owner_select ON identity_sign_ins FOR SELECT TO sibillo_owner USING (true)",
+    "CREATE POLICY identity_sign_ins_owner_insert ON identity_sign_ins FOR INSERT TO sibillo_owner WITH CHECK (true)",
+    "CREATE POLICY identity_sign_ins_owner_delete ON identity_sign_ins FOR DELETE TO sibillo_owner USING (true)",
+    "CREATE POLICY linked_identities_owner_select ON linked_identities FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY runs_owner_select ON runs FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY conversations_owner_select ON conversations FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY connections_owner_select ON connections FOR SELECT TO sibillo_owner USING (true)",
@@ -2092,6 +2234,8 @@ PRIVILEGES = [
     "GRANT SELECT, INSERT, DELETE ON passkeys TO sibillo_app",
     "GRANT UPDATE (sign_count, last_used_at) ON passkeys TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON passkey_challenges TO sibillo_app",
+    "GRANT SELECT, INSERT, DELETE ON linked_identities TO sibillo_app",
+    "GRANT UPDATE (last_used_at) ON linked_identities TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON folders TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE ON user_settings TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON memory_items TO sibillo_app",
@@ -2127,6 +2271,8 @@ PRIVILEGES = [
       auth_find_device(bytea), device_pairing_start(bytea, bytea, text, text, text, inet, integer),
       device_pairing_find(bytea), device_pairing_confirm(bytea, uuid), device_pairing_claim(bytea, bytea),
       auth_record_login_attempt(text, inet, boolean), auth_check_login_attempt(text, inet), auth_take_sign_in(bytea),
+      auth_start_identity_sign_in(text, bytea, bytea, text, text, inet), auth_take_identity_sign_in(bytea),
+      auth_find_identity(text, text),
       retention_expired_runs(integer), abandoned_runs(integer),
       expired_temporary_conversations(integer), expired_approvals(), default_model_configured(),
       due_task_triggers(), waiting_task_firings(), find_webhook_trigger(bytea), find_event_subscription(uuid)
@@ -2182,6 +2328,9 @@ def downgrade() -> None:
             "DROP FUNCTION bootstrap_instance(text, text, text, text)",
             "DROP FUNCTION remove_passkeys(text)",
             "DROP FUNCTION auth_take_sign_in(bytea)",
+            "DROP FUNCTION auth_find_identity(text, text)",
+            "DROP FUNCTION auth_take_identity_sign_in(bytea)",
+            "DROP FUNCTION auth_start_identity_sign_in(text, bytea, bytea, text, text, inet)",
             "DROP FUNCTION abandoned_runs(integer)",
             "DROP FUNCTION auth_check_login_attempt(text, inet)",
             "DROP FUNCTION auth_record_login_attempt(text, inet, boolean)",

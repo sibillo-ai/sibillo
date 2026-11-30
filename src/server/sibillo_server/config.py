@@ -31,6 +31,10 @@ API_VARIABLES = frozenset(
         "SIBILLO_BACKUP_STATUS",
         "SIBILLO_UPLOAD_MAX_MB",
         "SIBILLO_PUBLIC_ORIGIN",
+        "SIBILLO_OIDC_ISSUER",
+        "SIBILLO_OIDC_CLIENT_ID",
+        "SIBILLO_OIDC_CLIENT_SECRET",
+        "SIBILLO_OIDC_NAME",
     }
 )
 BACKUP_VARIABLES = frozenset(
@@ -73,6 +77,18 @@ class ConfigurationError(Exception):
 
 
 @dataclass(frozen=True)
+class IdentityProviderConfiguration:
+    """The household's OpenID Connect provider (AUTH-003, ADR-0152)."""
+
+    issuer: str
+    client_id: str
+    # Without one, Sibillo is a public client, protected by PKCE alone.
+    client_secret: str | None
+    # What the app shows: "Sign in with NAME".
+    name: str
+
+
+@dataclass(frozen=True)
 class ApiConfiguration:
     database_url: str
     http_host: str
@@ -89,6 +105,8 @@ class ApiConfiguration:
     upload_max_mb: int = 1024
     # The origin users open; passkeys are bound to its host, and unavailable without it (ADR-0094).
     public_origin: str | None = None
+    # The identity provider users with a linked identity sign in through (AUTH-003, ADR-0152).
+    identity_provider: IdentityProviderConfiguration | None = None
 
     @property
     def relying_party_id(self) -> str | None:
@@ -239,6 +257,57 @@ def load_api_configuration(environment: Mapping[str, str]) -> ApiConfiguration:
         backup_status=Path(status) if (status := environment.get("SIBILLO_BACKUP_STATUS")) else None,
         upload_max_mb=_upload_max_mb(environment),
         public_origin=_public_origin(environment),
+        identity_provider=_identity_provider(environment),
+    )
+
+
+NAME_CHARACTERS = 40
+
+
+def secure_address(value: str) -> bool:
+    """`https`, or `http` to `localhost` or a loopback address, as an identity provider's addresses must be."""
+    try:
+        parts = urlsplit(value)
+        parts.port  # noqa: B018 - an invalid port raises
+    except ValueError:
+        return False
+    host = parts.hostname or ""
+    if parts.scheme == "https":
+        return bool(host)
+    if parts.scheme != "http":
+        return False
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _identity_provider(environment: Mapping[str, str]) -> IdentityProviderConfiguration | None:
+    """The identity provider, when an issuer is set (ADR-0152, point 1)."""
+    issuer = environment.get("SIBILLO_OIDC_ISSUER", "")
+    if not issuer:
+        return None
+    parts = urlsplit(issuer)
+    if not secure_address(issuer) or parts.query or parts.fragment or "@" in parts.netloc:
+        raise ConfigurationError(
+            "SIBILLO_OIDC_ISSUER must be https://HOST[:PORT][/PATH], or http:// to localhost or a loopback address,"
+            " with no query"
+        )
+    client_id = environment.get("SIBILLO_OIDC_CLIENT_ID", "")
+    if not client_id:
+        raise ConfigurationError("SIBILLO_OIDC_CLIENT_ID is required with SIBILLO_OIDC_ISSUER")
+    if not environment.get("SIBILLO_PUBLIC_ORIGIN"):
+        raise ConfigurationError("SIBILLO_PUBLIC_ORIGIN is required with SIBILLO_OIDC_ISSUER, for the redirect")
+    name = environment.get("SIBILLO_OIDC_NAME", "").strip() or (parts.hostname or issuer)
+    if len(name) > NAME_CHARACTERS:
+        raise ConfigurationError(f"SIBILLO_OIDC_NAME must be 1 to {NAME_CHARACTERS} characters")
+    return IdentityProviderConfiguration(
+        issuer=issuer,
+        client_id=client_id,
+        client_secret=environment.get("SIBILLO_OIDC_CLIENT_SECRET") or None,
+        name=name,
     )
 
 

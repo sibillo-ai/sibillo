@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 
 import { ConversationView } from "./components/ConversationView";
 import { useSettings } from "./components/AssistantSettings";
+import { IdentitySignIn } from "./components/IdentitySignIn";
 import { McpSignIn } from "./components/McpSettings";
 import { ChoosePassword } from "./components/Password";
 import { Settings } from "./components/Settings";
@@ -11,18 +12,23 @@ import { Shell } from "./components/Shell";
 import { SignIn } from "./components/SignIn";
 import { Welcome } from "./components/Welcome";
 import { browserLanguages, interfaceLanguage, showInterfaceIn } from "./i18n";
+import { REDIRECT_PATH } from "./identity";
 import { NoticeProvider, useNotify } from "./notices";
 import { watchForUpdates } from "./update";
 import { useMe } from "./session";
 
 export function App() {
   const me = useMe();
+  // The identity provider redirects here, whether a user is signed in or not (ADR-0152).
+  const completing = useLocation().pathname === REDIRECT_PATH;
   if (me === undefined) return null;
   return (
     <NoticeProvider>
       <NewVersion />
       {me === null ? <InterfaceLanguage preferred={null} /> : <PreferredInterfaceLanguage />}
-      {me === null ? (
+      {completing ? (
+        <IdentitySignIn signedIn={me !== null} />
+      ) : me === null ? (
         <SignIn />
       ) : me.password_change_required ? (
         // Nothing else answers until the initial password is replaced (AUTH-012, ADR-0105).

@@ -19,7 +19,7 @@ import { MemorySection } from "./MemorySettings";
 import { NotificationsSection } from "./NotificationSettings";
 import { PasswordSection } from "./Password";
 import { MembersSection } from "./MembersSettings";
-import { PasskeysSection } from "./SecuritySettings";
+import { IdentitySection, PasskeysSection } from "./SecuritySettings";
 import { SkillsSection } from "./SkillsSettings";
 import { TasksSection } from "./TaskSettings";
 import { ActivitySection, ToolPermissionsSection } from "./ToolSettings";
@@ -142,6 +142,7 @@ export function Settings({ me }: { me: User }) {
                 <>
                   <PasswordSection />
                   <PasskeysSection />
+                  <IdentitySection />
                 </>
               ) : tab === "notifications" ? (
                 <NotificationsSection />

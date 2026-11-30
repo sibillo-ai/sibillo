@@ -57,6 +57,26 @@ def passkeys_unavailable() -> ApiError:
     return ApiError(503, "auth.passkeys_unavailable", "Passkeys unavailable")
 
 
+def identity_provider_unavailable() -> ApiError:
+    """The instance has no identity provider, or its metadata cannot be read or does not match (ADR-0152)."""
+    return ApiError(503, "auth.identity_provider_unavailable", "Identity provider unavailable")
+
+
+def identity_sign_in_expired(headers: Mapping[str, str] | None = None) -> ApiError:
+    """A sign-in through the identity provider that is unknown, expired, used, or of another browser (ADR-0152)."""
+    return ApiError(422, "auth.identity_sign_in_expired", "Sign-in expired", headers)
+
+
+def identity_sign_in_failed(step: str, headers: Mapping[str, str] | None = None) -> ApiError:
+    """The identity provider refused the sign-in, or what it returned does not check (ADR-0152)."""
+    return ApiError(422, "auth.identity_sign_in_failed", "Sign-in failed", headers, detail=step)
+
+
+def identity_taken() -> ApiError:
+    """The identity is linked to another account of the instance (AUTH-015)."""
+    return ApiError(409, "auth.identity_taken", "Identity taken")
+
+
 def notifications_unavailable() -> ApiError:
     """The instance has no public origin, which notifications need (ADR-0101)."""
     return ApiError(503, "notification.unavailable", "Notifications unavailable")

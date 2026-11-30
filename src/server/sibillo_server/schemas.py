@@ -274,6 +274,44 @@ class PasskeyList(Response):
     items: list[Passkey]
 
 
+# --- The identity provider (AUTH-003, AUTH-015, ADR-0152) ---
+
+
+class IdentityProvider(Response):
+    # Null when the instance has no identity provider.
+    name: str | None
+
+
+class IdentitySignInStarted(Response):
+    authorization_url: str
+    expires_at: Timestamp
+
+
+class CompleteIdentitySignInRequest(Request):
+    """What the redirect to `/identity-sign-in` carried, with the device's name and the session's delivery."""
+
+    state: Annotated[str, Field(min_length=1, max_length=200)]
+    code: Annotated[str | None, Field(min_length=1, max_length=4000)] = None
+    error: Annotated[str | None, Field(max_length=200)] = None
+    error_description: Annotated[str | None, Field(max_length=2000)] = None
+    iss: Annotated[str | None, Field(max_length=2000)] = None
+    device_name: Annotated[str, Field(min_length=1, max_length=100)]
+    session_delivery: Literal["token", "cookie"] = "token"
+
+
+class LinkedIdentity(Response):
+    label: str
+    # Whether its issuer is the configured identity provider's, so that it signs in.
+    usable: bool
+    created_at: Timestamp
+    last_used_at: Timestamp | None
+
+
+class LinkedIdentityStatus(Response):
+    provider: str | None
+    identity: LinkedIdentity | None
+
+
 class PasskeyCount(Response):
     count: int
 

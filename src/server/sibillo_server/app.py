@@ -21,6 +21,7 @@ from sibillo_server import (
     egress,
     folders,
     health,
+    identity,
     mcp_servers,
     memory,
     notifications,
@@ -79,6 +80,7 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
     app.include_router(sign_in.router, prefix=API_PREFIX)
     app.include_router(auth.router, prefix=API_PREFIX)
     app.include_router(passkeys.router, prefix=API_PREFIX)
+    app.include_router(identity.router, prefix=API_PREFIX)
     app.include_router(notifications.router, prefix=API_PREFIX)
     app.include_router(settings.router, prefix=API_PREFIX)
     app.include_router(memory.router, prefix=API_PREFIX)
