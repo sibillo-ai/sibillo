@@ -52,7 +52,8 @@ def _fresh_secrets() -> dict[str, str]:
 
 # The files `init` writes next to `.env`, from the image or the checkout, and whether it replaces them: the search
 # settings are the operator's to change (OPS-012, ADR-0149).
-DEPLOYMENT_FILES = (("compose.yaml", True), ("postgres/initdb.sh", True), ("search/settings.yml", False))
+COMPOSE = "./compose.yaml"
+DEPLOYMENT_FILES = ((COMPOSE, True), ("./postgres/initdb.sh", True), ("./search/settings.yml", False))
 PREVIOUS_COMPOSE = "compose.yaml.previous"
 
 
@@ -74,7 +75,7 @@ def _write_deployment_files(directory: Path) -> None:
         if target.exists() and (not replaced or target.read_bytes() == wanted):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        if name == "compose.yaml" and target.exists():
+        if name == COMPOSE and target.exists():
             target.replace(directory / PREVIOUS_COMPOSE)
             _own(directory / PREVIOUS_COMPOSE, directory)
         temporary = target.with_name(f".{target.name}.new")
@@ -85,7 +86,7 @@ def _write_deployment_files(directory: Path) -> None:
         _own(target.parent, directory)
         kept = (
             f", the previous one kept as {PREVIOUS_COMPOSE}"
-            if name == "compose.yaml" and (directory / PREVIOUS_COMPOSE).exists()
+            if name == COMPOSE and (directory / PREVIOUS_COMPOSE).exists()
             else ""
         )
         print(f"sibillo: wrote {target}{kept}")

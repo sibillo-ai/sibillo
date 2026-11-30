@@ -9,7 +9,6 @@ Compose file.
 from __future__ import annotations
 
 import importlib.metadata
-import os
 import re
 import sys
 from collections.abc import Mapping
@@ -60,5 +59,8 @@ def migrate(environment: Mapping[str, str]) -> int:
     if problem is not None:
         print(f"sibillo: {problem}", file=sys.stderr)
         return OUTDATED_COMPOSE
-    arguments = [sys.executable, "-m", "alembic", "-c", "migrations/alembic.ini", "upgrade", "head"]
-    os.execv(sys.executable, arguments)  # noqa: S606 - the migrations of this image
+    # In this process, as `python -m alembic` would run them.
+    from alembic.config import main as alembic
+
+    alembic(argv=["-c", "migrations/alembic.ini", "upgrade", "head"], prog="alembic")
+    return 0
