@@ -31,8 +31,13 @@ export function openProvider(authorizationUrl: string): void {
   window.location.assign(authorizationUrl);
 }
 
-/** What a failed request means to the person, with the provider's name. */
+/** What a failed request means to the person, with the provider's name; a sentence, so it starts with a capital. */
 export function identityProblem(t: TFunction, error: unknown, name: string): string {
+  const text = problemText(t, error, name);
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+function problemText(t: TFunction, error: unknown, name: string): string {
   if (error instanceof ApiError) {
     switch (error.code) {
       case "auth.invalid_credentials":
