@@ -51,7 +51,7 @@ after it has finished (ADR-0032).
 
 ## API-005: Compatibility and deprecation
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** design, unit, review
