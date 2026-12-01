@@ -5,7 +5,7 @@ changes only through `spec/*` pull requests, and migrations in `migrations/`
 implement it. Background: ADR-0009, ADR-0025, ADR-0031, ADR-0033, ADR-0034,
 ADR-0037, ADR-0042, ADR-0046, ADR-0047, ADR-0048, ADR-0049, ADR-0051,
 ADR-0052, ADR-0068, ADR-0069, ADR-0071, ADR-0073, ADR-0094, ADR-0099, ADR-0100,
-ADR-0106, ADR-0152.
+ADR-0106, ADR-0152, ADR-0155, ADR-0156.
 
 ## Roles
 
@@ -33,13 +33,24 @@ CREATE ROLE sibillo_owner LOGIN PASSWORD '...'
   NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
 CREATE ROLE sibillo_app LOGIN PASSWORD '...'
   NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT;
-CREATE DATABASE sibillo OWNER sibillo_owner;
+CREATE DATABASE sibillo OWNER sibillo_owner TEMPLATE template0 ENCODING 'UTF8'
+  LOCALE_PROVIDER builtin BUILTIN_LOCALE 'C.UTF-8' LOCALE 'C.UTF-8';
 REVOKE ALL ON DATABASE sibillo FROM PUBLIC;
 GRANT CONNECT ON DATABASE sibillo TO sibillo_app;
 ```
 
 Migrations, run as `sibillo_owner`, create every schema object and grant
 `sibillo_app` exactly the privileges this contract lists.
+
+The database's collation is the `builtin` provider's `C.UTF-8`, which never
+changes with the image's operating system, so that no index on text needs
+rebuilding after an update (ADR-0156). It compares and orders by code
+point, with Unicode case mapping for `lower()` and patterns. Lists that
+people read in order of name sort at query time with `COLLATE "und-x-icu"`;
+no index or constraint uses a collation other than the database's. The two
+roles and the database's settings are those of the first release: a change
+that needs a superuser after it comes with an ADR that keeps upgrades
+automatic.
 
 ## Request context
 
@@ -91,6 +102,7 @@ minimum needed and nothing else.
 | `expired_temporary_conversations(hours integer)` | `conversation_id, tenant_id, owner_id` for every temporary conversation whose `updated_at` is more than `hours` hours ago and that has no `queued` or `running` run | Deletion of temporary conversations (CNV-011, ADR-0082): only identifiers, so the worker can delete each one under its owner's request context |
 | `expired_approvals()` | `conversation_id, tenant_id, owner_id` for every conversation whose `approvals_expire_at` has passed and that has no `queued` or `running` run | Expiry of approval requests (AGT-007, ADR-0090): only identifiers, so the worker can deny them under the owner's request context |
 | `abandoned_runs(hours integer)` | `run_id, tenant_id, owner_id` for every run `queued` or `running` created more than `hours` hours ago, or cancelled without `finished_at` that long ago | Failing runs a crash left active, so that backups and the conversation go on (OPS-006, ADR-0130): only identifiers, so the worker fails each under its owner's request context |
+| `active_runs(run_ids uuid[])` | `run_id, tenant_id, owner_id` for every run among `run_ids` that is `queued` or `running`, or cancelled without `finished_at` | Ending the runs whose workflows an update interrupted (OPS-005, ADR-0155): only identifiers, so the worker ends each under its owner's request context |
 | `retention_expired_runs(days integer)` | `run_id` for every run whose `finished_at` is more than `days` days ago | Retention of durable workflows (TEN-009, ADR-0052): only identifiers, so the worker can delete their workflows across tenants |
 | `auth_take_sign_in(token_hash bytea)` | `user_id, tenant_id, username, role, instance_admin, disabled, challenge, expires_at`, or no row | The passkey step of a sign-in (AUTH-010, ADR-0094): deletes the `sign_in` challenge with that token hash and returns it with its user, so that a token is used once whatever the outcome; also deletes every expired challenge |
 | `auth_start_identity_sign_in(purpose text, state_hash bytea, browser_hash bytea, code_verifier text, nonce text, source inet)` | `allowed boolean, retry_after_seconds integer, expires_at timestamptz` | Starts a sign-in through the identity provider (AUTH-003, AUTH-015, ADR-0152): refused when 20 sign-ins were started from `source` in the 10 minutes before; else records it, valid for 10 minutes. A `link` is recorded for the request context's user, and raises `insufficient_privilege` without one; a `sign_in` for no user. Deletes every expired sign-in |
@@ -151,7 +163,7 @@ these are the only policies for that role:
 | `passkeys` | `SELECT`, `DELETE` | `remove_passkeys` |
 | `identity_sign_ins` | `SELECT`, `INSERT`, `DELETE` | `auth_start_identity_sign_in`, `auth_take_identity_sign_in` |
 | `linked_identities` | `SELECT` | `auth_find_identity` |
-| `runs` | `SELECT` | `retention_expired_runs`, `expired_temporary_conversations`, `expired_approvals`, `account_storage` |
+| `runs` | `SELECT` | `active_runs`, `retention_expired_runs`, `expired_temporary_conversations`, `expired_approvals`, `account_storage` |
 | `conversations` | `SELECT` | `expired_temporary_conversations`, `expired_approvals`, `account_storage` |
 | `connections` | `SELECT` | `default_model_configured` |
 | `tasks` | `SELECT` | `due_task_triggers`, `waiting_task_firings`, `find_webhook_trigger`, `find_event_subscription` |
@@ -193,6 +205,34 @@ owner column, so that a row can never be attached to another user's data. A
 foreign key that sets null on delete lists the column it sets
 (`ON DELETE SET NULL (column)`), so that the tenant and owner columns keep
 their values.
+
+**Stored secrets** (MOD-002, ADR-0051, ADR-0099, ADR-0156) are the byte
+`0x01`, a 12-byte random nonce, and the AES-256-GCM ciphertext with its
+tag, under the key of `SIBILLO_SECRET_KEY`, with the associated data each
+column names. Decryption refuses another first byte. A new key or algorithm
+takes a new first byte, which the application reads beside the earlier
+ones; migrations never decrypt.
+
+**Stored names** outlive releases (ADR-0156): the names of `ToolName`
+(`conversations.disabled_tools` and `allowed_tools`,
+`user_settings.disabled_tools`, `tasks.disabled_tools`, `task_grants.tool`,
+`tool_permissions.subject`, `audit_events.tool`), the capability classes
+(`tool_permissions.subject`), the error codes (`error_code` columns), the
+values of every column whose notes list them, and the keys of the JSON
+documents Sibillo writes (`conversation_plans.items`, `device_calls`,
+`device_events.outcomes`, `device_sessions.device_status`, `mcp_servers.oauth`,
+the `listed` and `accepted` documents of `mcp_server_tools` and
+`mcp_server_events`, `task_grants.arguments`, `task_triggers.event_arguments`,
+`task_firings.event`). They are added, never renamed nor given another
+meaning: a name that must go keeps being read, or a revision converts every
+column that holds it.
+
+**Pydantic AI's documents** (ADR-0031, ADR-0156):
+`conversation_messages.message`, `compaction_checkpoints.messages`,
+`delegations.messages` and `conversations.pending_interrupts` are written
+by the framework's serialization and read
+by every later release. If their serialization must change, the
+application converts on read, from the document's shape.
 
 ### `tenants`
 
@@ -523,7 +563,6 @@ A user's groups of conversations (CNV-007, ADR-0073).
 | `owner_id` | uuid | not null; (`tenant_id`, `owner_id`) references `users` |
 | `title` | text | not null; empty while untitled (ADR-0052), then named by its user or by its model (CNV-006); searched through a GIN index on its `simple` tsvector (CNV-009) |
 | `active_run_id` | uuid | the last run of the active path (ADR-0037); null before the first run; (`tenant_id`, `owner_id`, `active_run_id`) references `runs` on delete set null (`active_run_id`) |
-| `usage` | jsonb | Pydantic AI conversation usage |
 | `pending_interrupts` | jsonb | serialized `DeferredToolRequests` while an interrupt is pending: questions to the user, and approvals (ADR-0033, ADR-0083), with, for each approval, what the server showed the user: its reason and the scopes it offered (ADR-0090), and, for a request for internet access, the calls that wait for it (AGT-034, ADR-0113); else null |
 | `approvals_expire_at` | timestamptz | 24 hours after the interrupt was stored while approvals are pending (AGT-007, ADR-0090); null when none is, also while questions alone are pending; indexed for the expiry job |
 | `allowed_internet_access` | boolean | not null, default false; the conversation has internet access (AGT-034, ADR-0113): the web tools run and its sandbox has network; set when a resume answers a request for internet access with scope `conversation`, or when its user turns it on, at creation too (ADR-0115); cleared when its user withdraws it; not copied into a fork. Replaces `allowed_web_and_commands`, whose values it takes |
@@ -1224,6 +1263,16 @@ run events) **without row-level security**, which DBOS cannot apply. Rules
   that `account_storage` returns (AUTH-014, ADR-0144).
 - Deleting a conversation deletes the DBOS workflows of its runs; deleting an
   account deletes those of its runs and its task firings.
+- The application version of the workflows is the release version, `+`,
+  and a workflow revision changed by hand when workflows change between
+  releases, such as `0.1.0-alpha.1+2026.10.1` (ADR-0156). When the worker
+  starts, and then with its sweep of expired approvals, it lists the
+  workflows of another application version that are pending or enqueued: it cancels those of runs and delegated runs, deletes
+  those of task firings, so that a `waiting` firing starts again, and,
+  through `active_runs`, ends those runs under their owners' request
+  context as `failed` with `run.worker_lost`, with their `queued` or
+  `running` delegations, and the firings `running` on them as `done`
+  (ADR-0155).
 - Workflows of runs whose `finished_at` is more than `SIBILLO_RUN_RETENTION_DAYS`
   days ago (default 30) are deleted by the worker, when it starts and then
   every hour (ADR-0052).
@@ -1256,8 +1305,25 @@ delete for user content.
 
 Until the first release, `migrations/` holds a single initial migration that
 creates this schema, rewritten whenever the contract changes; existing
-databases are recreated (ADR-0071). From the first release on, migrations
-are only added, and upgrade every released version (OPS-005).
+databases are recreated (ADR-0071). Its revision is `0001` while the
+server's version is a pre-release, and `0001_first_release` from the first
+release on, so that an alpha's database is not taken for a released one
+(ADR-0156).
+
+From the first release on, migrations are only added, and upgrade every
+released version (OPS-005, ADR-0155). A released migration never changes. A
+change of the schema adds a revision, without a downgrade, that converts
+the data it touches. `migrate` applies every pending revision in one
+transaction, so that a failed upgrade leaves the database at the revision
+it had; it refuses a database whose revision is none of its own, changing
+nothing (see [releases.md](releases.md#upgrades)). The durable execution
+engine's migrations follow in transactions of their own.
+
+Row-level security is forced on the owner too, and the owner policies
+open only what the pre-authentication functions need: a revision that
+converts the rows of a table runs `ALTER TABLE … NO FORCE ROW LEVEL
+SECURITY` on it, converts them, and runs `ALTER TABLE … FORCE ROW LEVEL
+SECURITY` again, within the one transaction of the upgrade (ADR-0156).
 
 ## Properties verified by design tests
 

@@ -26,6 +26,42 @@ Tests that need a database use this procedure, once per test session:
    environment reads only this variable and chooses its own driver. A failing
    migration fails the session.
 
+## Upgrades
+
+The upgrade of the database is tested from every released database (OPS-005,
+ADR-0155, ADR-0156), in the agent tier, on the session's PostgreSQL server:
+
+- `tests/upgrades/X.Y.Z.sql` is the released database of the release
+  `vX.Y.Z`. `uv run python -m tests.support.upgrades dump X.Y.Z` writes it:
+  it starts a database as above in a database of its own, adds the world of
+  rows (two tenants, each user with a row in every private table) and the
+  corpus of stored documents, and writes `-- Sibillo X.Y.Z` followed by
+  `pg_dump --format=plain` of the database without the `dbos` schema, run
+  in the PostgreSQL container. The corpus is a conversation whose messages,
+  compaction checkpoint, delegation and pending interrupts hold, as the
+  framework serializes them, one of each message part Sibillo writes: a
+  user prompt with text and an image, a system prompt, text, thinking, a
+  file, a tool call, a tool return, a retried tool return, retry feedback,
+  and questions to the user and approval requests among the deferred
+  calls.
+- For each released database, and for one dumped from the current schema
+  by the same code, the test creates an empty database with the
+  initialization's options, loads the file with `psql` as the image's
+  superuser, counts the rows of every table, and runs
+  `python -m sibillo_server migrate` as `sibillo_owner`. It then checks
+  that every table that was there has its rows, that every stored Pydantic
+  AI document is read by the server's own type adapters, and that
+  `pg_dump --schema-only --exclude-schema=dbos` prints the same schema as
+  for a database migrated from empty, once the comments, `SET` lines and
+  the order of statements are set aside. Each schema is first loaded into
+  an empty database and printed again, since PostgreSQL prints some
+  expressions differently once it reads them back.
+- Revisions written by the tests, in a copy of `migrations/` on top of the
+  latest revision, check that a revision that fails leaves a database
+  migrated from empty without any table, and that a revision converts
+  every row of a private table as `sibillo_owner`, which finds the table's
+  row-level security forced again afterwards (ADR-0156).
+
 ## Connections used by tests
 
 | Role | Used for |
@@ -414,11 +450,23 @@ are removed when it ends, so it may run beside a deployment (ADR-0133).
 3. In a module of its own, so that CI runs it beside the others, a second
    deployment installed as in step 1 holds a conversation that leaves a file
    in the workspace, through a connection with an API key; it is backed up
-   with the README's command, removed as step 4 does except for the archive
+   with the README's command, removed as step 5 does except for the archive
    and the env file's backup key, installed again from scratch, and the
    archive restored with the README's command: the conversation, the
    connection's API key and the file are back (OPS-006).
-4. At the end, `docker compose down` with its volumes and images, which
+4. In a module of its own, so that CI runs it in a part of its own, a
+   third deployment installs the latest release that kept a released
+   database (OPS-005, ADR-0155): its `init`, from the release's server
+   image, with `SIBILLO_VERSION` set to it in `.env`, then `up` and
+   `setup` as in step 1, pulling the release's images. It holds a
+   conversation that leaves a file in the workspace, through a connection
+   with an API key. It is then updated to the images under test: `.env`
+   loses `SIBILLO_VERSION` and gains the checkout's `COMPOSE_FILE` and
+   `SIBILLO_IMAGE_TAG`, `init` runs from the image under test when its
+   Compose file version is greater, and `up` runs as in step 1. The
+   conversation, the file and the key are there, and a new message is
+   answered. Without a released database, the module skips, saying so.
+5. At the end, `docker compose down` with its volumes and images, which
    removes the sandbox engine with everything in it, and remove the
    temporary directory. The test then checks that the host's Docker holds no
    container, volume or network of the deployment, and that the host's

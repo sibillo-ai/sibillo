@@ -54,14 +54,21 @@ agent. All such execution MUST happen in sandboxes.
 
 ## OPS-005: Upgrades across versions
 
-- **Status:** draft
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
 
-Upgrading from any earlier released version to the current one MUST succeed
-without manual data migration. CI MUST test upgrades from every supported
-earlier version.
+From `v0.1.0` on, an installation of any earlier release, not a
+pre-release, MUST upgrade to the current one with the commands of an update
+and without manual data migration, skipping the releases between them; a
+failed upgrade MUST leave the database as the earlier release left it.
+`migrate` MUST refuse a database that a later release migrated, and the
+worker MUST end the runs that an update left without a workflow it can
+recover. A restore MUST accept the backup archive of an earlier release and
+upgrade it. Each instance release MUST keep its released database, and CI
+MUST test the upgrade of the database from every released one, and of a
+whole installation from the latest release (ADR-0155).
 
 ## OPS-006: Backup and restore
 

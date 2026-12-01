@@ -2,8 +2,8 @@
 
 How the instance and the device service are released, what each release
 publishes, how an installation is made and updated, and what the project's
-site at `https://sibillo.org` serves (OPS-007, OPS-012, REPO-012, REPO-014,
-DEV-013, ADR-0149).
+site at `https://sibillo.org` serves (OPS-005, OPS-007, OPS-012, REPO-012,
+REPO-014, DEV-013, ADR-0149, ADR-0155).
 
 ## Tags and versions
 
@@ -19,13 +19,21 @@ An instance release `vX.Y.Z` also keeps its API contract:
 `spec:` change adds the copy before the tag. An alpha pre-release keeps
 none (API-005, ADR-0153).
 
+An instance release `vX.Y.Z` also keeps its released database:
+`tests/upgrades/X.Y.Z.sql` must exist, and its first line must be
+`-- Sibillo X.Y.Z`. A `test:` change adds it before the tag, with
+`uv run python -m tests.support.upgrades dump X.Y.Z` (see
+[test-harness.md](test-harness.md#upgrades)). An alpha pre-release keeps
+none (OPS-005, ADR-0155).
+
 `python3 tools/check_release.py <tag>` exits `0` when the tag is one of
 these and matches its sources, its kept contract included, and `1`
 otherwise, saying why.
 
 A release of the instance has a channel: `alpha` for `vX.Y.Z-alpha.N`,
 `X.Y` for `vX.Y.Z`. Until `v0.1.0`, migration 0001 is still rewritten and
-no release upgrades to another (ADR-0071).
+no release upgrades to another (ADR-0071); from `v0.1.0` on, every release
+upgrades every earlier one (see [Upgrades](#upgrades)).
 
 ## The release workflow
 
@@ -172,9 +180,13 @@ docker compose up --detach --wait
 `SIBILLO_COMPOSE_VERSION` is missing or lower than the version the image
 needs, it writes on stderr that the Compose file is older than this version
 of Sibillo needs and that `docker compose run --rm init` writes the new one,
-then exits `78` without connecting to the database; otherwise it migrates
-the database to the latest revision. `api` and `worker` start only once
-`migrate` has succeeded.
+then exits `78` without connecting to the database. When the database's
+revision is none of its migrations', it writes on stderr that another
+version of Sibillo migrated the database, that `SIBILLO_VERSION` in `.env`
+should name that version or a backup made before be restored, and exits
+`78` without changing anything. Otherwise it applies every pending
+revision in one transaction, then the durable execution engine's
+migrations. `api` and `worker` start only once `migrate` has succeeded.
 
 A checkout builds the images instead: `deploy/compose.build.yaml` gives each
 service of `deploy/compose.yaml` that runs a project image the image
@@ -183,3 +195,37 @@ service that builds the sandbox image for the engine's build, and changes
 nothing else. `COMPOSE_FILE=compose.yaml:compose.build.yaml` in `.env`
 selects both, and `docker compose up --detach --build --wait` builds and
 starts them.
+
+## Upgrades
+
+From `v0.1.0` on (OPS-005, ADR-0155, ADR-0156):
+
+- An installation of any release, not a pre-release, updates to any later
+  release with the update's two commands above, skipping the releases
+  between them. When the Compose file version grew, `migrate` asks for
+  `docker compose run --rm init` first (OPS-012). There is no downgrade:
+  `migrate` refuses the database, and a backup made before the update is
+  the way back.
+- A failed migration leaves the database at the revision it had, and the
+  earlier release's images still run on it.
+- The runs that were answering when the worker stopped end as `failed`
+  with `run.worker_lost`, since every release changes the application
+  version of durable workflows (see [database.md](database.md)).
+- A release never stops reading a variable of `.env` that an earlier
+  release's `init` wrote, and never needs a new one without a default
+  unless its `init` writes it, with a new Compose file version. The secret
+  key is never changed.
+- PostgreSQL stays at major version 17; a new major version comes only
+  with an ADR that keeps upgrades automatic.
+
+A backup archive's `manifest.json` records `version`, the release version
+of the instance that made it (`0.1.0`, or `0.1.0-alpha.1`), and
+`revision`, its database's revision. A restore accepts an archive of its
+own version, or of an earlier release, not a pre-release, whose revision is
+one of its migrations; it refuses any other, saying which version made it.
+Before loading the archive's database, it drops every object that
+`sibillo_owner` owns in the database (`DROP OWNED BY sibillo_owner`), so
+that no object of a newer schema stays beside the archive's; after loading
+it, it migrates it as `migrate` does, as `sibillo_owner` with the password
+of `SIBILLO_OWNER_PASSWORD` in `.env`, before the instance starts again
+(OPS-006).
