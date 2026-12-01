@@ -3,19 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-LTEbgG3iFePp4gOUNpv8jnFyJLXStzKMrOwmc7ShB0M='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-LTEbgG3iFePp4gOUNpv8jnFyJLXStzKMrOwmc7ShB0M='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sibillo · A private AI assistant for your whole household</title>
-<meta name="description" content="Sibillo is a private AI assistant for your whole household, on your own server. It searches the web, writes documents, runs code and works while you sleep, each conversation in a sandbox of its own.">
-<meta property="og:title" content="Sibillo · A private AI assistant for your whole household">
-<meta property="og:description" content="On your own server. Each conversation in a sandbox of its own, and nothing leaves your home unless you say so.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sibillo.org/">
+<meta name="description" content="A private, self-hosted AI assistant for your whole household. It searches the web, writes documents and runs code, each chat in its own sandbox. Open source.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://sibillo.org/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#191715">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImMiPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iNDQiLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjQ0IiBmaWxsPSIjMWYyOTM3Ii8+PGcgY2xpcC1wYXRoPSJ1cmwoI2MpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAgMjAwKSBzY2FsZSgxLjMyKSB0cmFuc2xhdGUoLTEwMyAtMTQxKSIgc3Ryb2tlPSIjM2EyYTIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik05MSwxMjggUTg0LDE0MSA4MiwxNTIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNiIvPjxwYXRoIGQ9Ik05MSwxMjggUTg0LDE0MSA4MiwxNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZDZiMCIgc3Ryb2tlLXdpZHRoPSIzLjYiLz48cGF0aCBkPSJNMTA5LDEyOCBRMTE2LDE0MSAxMTgsMTUyIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNMTA5LDEyOCBRMTE2LDE0MSAxMTgsMTUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmM2Q2YjAiIHN0cm9rZS13aWR0aD0iMy42Ii8+PHBhdGggZD0iTTkxLDEyNCBRMTAwLDExOSAxMDksMTI0IEwxMTYsMTU4IFExMDAsMTY1IDg0LDE1OCBaIiBmaWxsPSIjYjUzMDJhIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik04NywxNDYgUTEwMCwxNTEgMTEzLDE0NiIgc3Ryb2tlPSIjOTkyYTIxIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik04MywxMDAgTDU1LDg2IEw4NCwxMTMgWiIgZmlsbD0iI2YzZDZiMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNODAsMTAyIEw2NCw5MiIgc3Ryb2tlPSIjZWU5NjgyIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMTcsMTAwIEwxNDUsODYgTDExNiwxMTMgWiIgZmlsbD0iI2YzZDZiMCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTIwLDEwMiBMMTM2LDkyIiBzdHJva2U9IiNlZTk2ODIiIHN0cm9rZS13aWR0aD0iMS42Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAzIiByPSIyMSIgZmlsbD0iI2YzZDZiMCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48Y2lyY2xlIGN4PSI4NyIgY3k9IjExMSIgcj0iNCIgZmlsbD0iI2VlOTY4MiIgb3BhY2l0eT0iLjYiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjExMyIgY3k9IjExMSIgcj0iNCIgZmlsbD0iI2VlOTY4MiIgb3BhY2l0eT0iLjYiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik04OCwxMDQgUTkyLDk5IDk2LDEwNCBNMTA0LDEwNCBRMTA4LDk5IDExMiwxMDQiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0xMDAsMTA2IFExMDIuNSwxMDkgMTAwLDExMCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNOTEsMTEzIFExMDAsMTIzIDEwOSwxMTMgUTEwMCwxMTYuNSA5MSwxMTMgWiIgZmlsbD0iIzdhMmEyMiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNODEsOTMgTDczLDEwOCBMODAsMTA0IEw3OCwxMTQgTDg2LDEwMiBMODUsOTUgWiIgZmlsbD0iI2UxYjY0YyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cGF0aCBkPSJNMTE5LDkzIEwxMjcsMTA4IEwxMjAsMTA0IEwxMjIsMTE0IEwxMTQsMTAyIEwxMTUsOTUgWiIgZmlsbD0iI2UxYjY0YyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cGF0aCBkPSJNNzcsOTYgQzczLDcyIDg1LDUwIDEwMSwzNiBDMTEzLDI1IDEyOCwxNyAxNDcsMTcgQzEzOSwyNCAxMzQsMzMgMTMxLDQ1IEMxMjgsNjEgMTI3LDc5IDEyNCw5NiBaIiBmaWxsPSIjYzgzNTJhIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0xMDcsNDIgQzExNyw1MiAxMjEsNzIgMTE5LDk1IiBzdHJva2U9IiM5OTJhMjEiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNNzUsOTcgUTEwMCwxMDUgMTI2LDk3IEwxMjUsOTAgUTEwMCw5NyA3Niw5MCBaIiBmaWxsPSIjOTkyYTIxIiBzdHJva2Utd2lkdGg9IjEuNCIvPjwvZz48L2c+PC9zdmc+">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Link previews: Open Graph for most apps, the Twitter card for X. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sibillo">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sibillo.org/">
+<meta property="og:title" content="Sibillo · A private AI assistant for your whole household">
+<meta property="og:description" content="On your own server, for everyone at home. Each chat runs in a sandbox of its own, and nothing leaves your home unless you say so.">
+<meta property="og:image" content="https://sibillo.org/social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sibillo, a private AI assistant for your whole household: the app on a computer and on a phone, in a chat that charts a year of electricity bills.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sibillo · A private AI assistant for your whole household">
+<meta name="twitter:description" content="On your own server, for everyone at home. Each chat runs in a sandbox of its own, and nothing leaves your home unless you say so.">
+<meta name="twitter:image" content="https://sibillo.org/social.jpg">
+<meta name="twitter:image:alt" content="Sibillo, a private AI assistant for your whole household: the app on a computer and on a phone, in a chat that charts a year of electricity bills.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sibillo.org/#website","url":"https://sibillo.org/","name":"Sibillo","description":"A private, self-hosted AI assistant for your whole household. It searches the web, writes documents and runs code, each chat in its own sandbox. Open source.","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://sibillo.org/#software","name":"Sibillo","url":"https://sibillo.org/","description":"A private, self-hosted AI assistant for your whole household. It searches the web, writes documents and runs code, each chat in its own sandbox. Open source.","image":"https://sibillo.org/social.jpg","screenshot":"https://sibillo.org/social.jpg","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.gnu.org/licenses/agpl-3.0.html","downloadUrl":"https://github.com/sibillo-ai/sibillo#quick-start","sameAs":["https://github.com/sibillo-ai/sibillo"]}]}</script>
 <!--
-  One self-contained page: everything it shows is in this file, and it loads nothing from anywhere.
+  One self-contained page: everything it shows is in this file, and it loads nothing from other sites.
+  The icons and the social preview beside it are for browser tabs and link previews.
   Fonts: Hanken Grotesk and Newsreader, under the SIL Open Font License 1.1
   (Copyright 2020 The Newsreader Project Authors; Copyright 2021 The Hanken Grotesk Project Authors).
   Icons: Lucide, under the ISC License (Copyright (c) 2026 Lucide Icons and Contributors). Permission to use,
