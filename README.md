@@ -235,11 +235,23 @@ new file, keeping `.env`, your search settings and the previous Compose file
 as `compose.yaml.previous`; then run `up` again. A checkout updates with
 `git pull` and `docker compose up --detach --build --wait`.
 
+From `0.1.0` on, any release updates to any later one with these two
+commands, even when you skipped the releases between them, and without any
+step of yours on the data (OPS-005). Make a backup first
+(`docker compose exec backup python -m sibillo_server backup`): a migration
+that fails leaves the database as it was, and the previous version still
+runs on it, but there is no way back to an earlier version but a backup
+made before, since `migrate` refuses a database that a later version
+migrated. An answer the assistant was writing when the update stopped the
+worker ends as interrupted: send the message again. A backup made by an
+earlier release restores into a later one, which migrates it.
+
 Until the first release, `0.1.0`, the database schema is rewritten instead
 of migrated (ADR-0071), and the alpha releases promise no upgrade from one
-to the next. After an update whose release notes say so, set the
-installation up again, which deletes its conversations, accounts and
-settings; `.env` and its secrets stay:
+to the next, nor to `0.1.0`: `migrate` refuses an alpha's database. After
+an update whose release notes say so, set the installation up again, which
+deletes its conversations, accounts and settings; `.env` and its secrets
+stay:
 
 ```bash
 docker compose down --volumes

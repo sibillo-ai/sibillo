@@ -27,6 +27,23 @@ stays compatible within its major version (API-005).
 
 ### Added
 
+- Upgrades from every release, from the first one on: any release updates
+  to any later one with `docker compose pull` and `up`, skipping the
+  releases between them; `migrate` applies every pending revision in one
+  transaction and refuses a database that another version migrated; the
+  answers an update interrupted end as failed instead of answering
+  forever; and a backup of an earlier release restores into a later one.
+  Each release keeps a released database in `tests/upgrades/`, which CI
+  upgrades and compares with a fresh one, and CI upgrades the latest
+  release's installation (OPS-005, ADR-0155).
+- A schema ready to freeze at the first release (ADR-0156): the database
+  uses PostgreSQL's builtin `C.UTF-8` locale, which an update of its image
+  never changes, and lists of names sort as people read them; stored
+  secrets start with the byte of their format; the application version of
+  durable runs follows the release. Migration notes: set the installation
+  up again (`docker compose down --volumes`): the new locale is chosen only
+  when the database is created, and the keys of connections and MCP
+  services stored before lack their format byte.
 - A promise to the API's clients from the first release on: the API
   changes within `/v1` only by additions, what is replaced stays as
   deprecated until a new major version, and each release keeps its

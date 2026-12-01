@@ -47,7 +47,9 @@ Keep a copy of <code>SIBILLO_BACKUP_KEY</code> from <code>.env</code> away from 
 docker compose up --detach --wait</code></pre>
 <p>When a release needs a new Compose file, Sibillo stops before it changes anything and says so; then run
 <code>docker compose run --rm init</code>, which writes it and keeps your settings, and start it again.
-Alpha releases promise no upgrade from one to the next: read the release notes first.</p>
+From 0.1.0 on, any release updates to any later one, even skipping releases between them; back up first, since
+the only way back to an earlier version is a backup made before. Alpha releases promise no upgrade from one to
+the next, nor to 0.1.0: read the release notes first.</p>
 
 <h3>Verify the images</h3>
 <p>Each image is signed by the project's release workflow, with Sigstore. Verify it with cosign 3 or later; cosign 2 reads an older form of signatures and finds none:</p>
