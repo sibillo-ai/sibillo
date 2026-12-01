@@ -54,7 +54,7 @@ agent. All such execution MUST happen in sandboxes.
 
 ## OPS-005: Upgrades across versions
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
