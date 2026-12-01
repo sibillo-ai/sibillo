@@ -527,7 +527,7 @@ Rationale: journey J13.
 
 ## UX-029: Remote MCP servers in the app
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
@@ -541,10 +541,14 @@ to give it the least rights it needs, or sign them in, when the server needs
 a credential, and then show its tools for review, each with its name, title,
 description, input schema and annotations, every usable tool chosen to be
 accepted, so that the user accepts them, or fewer, before leaving it
-(AGT-028). A tool that changed since it was accepted MUST be shown as
-changed, with what changed, and a server with tools changed or gone MUST be
-marked as needing review among the user's settings and in the tool
-switches. The user's tool switches, in a conversation and in their
+(AGT-028). The same review MUST show the event types of a server that
+offers the MCP Events extension, each with its name, description, the
+schema of a subscription's arguments and the schema of its events' data,
+and accept them as tools are accepted, so that a task's trigger can use
+them (TSK-008, UX-031). A tool or event type that changed since it was
+accepted MUST be shown as changed, with what changed, and a server with
+tools or event types changed or gone MUST be marked as needing review among
+the user's settings and in the tool switches. The user's tool switches, in a conversation and in their
 defaults, MUST show each server as a group with one switch and its accepted
 tools. For a server that needs a credential, clients MUST show whether the
 user's account is connected, and let them enter a token again, sign in
