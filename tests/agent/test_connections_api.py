@@ -170,3 +170,15 @@ def test_the_instance_has_no_models_of_its_own(server: Server, admin: Account) -
     for path in ("/instance/models", "/tenant/models"):
         response = httpx.get(f"{server.base_url}{path}", headers=headers, timeout=30)
         assert (response.status_code, response.json()["code"]) == (404, "resource.not_found")
+
+
+@pytest.mark.spec("MOD-008", "OPS-005")
+def test_connections_are_listed_in_the_order_people_read_their_names(
+    server: Server, admin: Account, harness_model: HarnessModel
+) -> None:
+    # The database orders by code point; lists of names sort for people at query time (ADR-0156).
+    with server.client(login(server, admin)) as client:
+        for name in ("zeta", "Alpha", "Éclair"):
+            assert client.post("/tenant/connections", json=_server(harness_model, name=name)).status_code == 201
+        names = [connection["name"] for connection in body(client.get("/tenant/connections"))["items"]]
+    assert names == ["Alpha", "Éclair", "zeta"]

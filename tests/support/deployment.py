@@ -19,6 +19,7 @@ from typing import Any, cast
 
 import httpx
 
+from tests.support.approvals import approve
 from tests.support.database import ROOT, uuid7
 from tests.support.model import ModelServer, start_model_server
 from tests.support.runs import parse_events
@@ -207,3 +208,19 @@ def reachable_model(deployment: Deployment) -> Generator[ModelServer]:
     model, http = start_model_server(host="0.0.0.0", advertised=gateway)  # noqa: S104 - reached from containers
     yield model
     http.shutdown()
+
+
+def approved_answer(client: httpx.Client, conversation_id: str) -> str:
+    """Approve the conversation's pending requests once: the answer of the run that continues."""
+    pending = client.get(f"/conversations/{conversation_id}").json()["interrupts"]
+    assert pending, "the run neither answered nor asked for approval"
+    payload = {
+        "threadId": conversation_id,
+        "runId": str(uuid7()),
+        "messages": [],
+        "resume": [approve(interrupt["id"]) for interrupt in pending],
+    }
+    with client.stream("POST", f"/conversations/{conversation_id}/runs", json=payload) as response:
+        assert response.status_code == 200, response.read().decode()
+        events = parse_events(list(response.iter_lines()))
+    return "".join(str(event.data.get("delta", "")) for event in events if event.type == "TEXT_MESSAGE_CONTENT")

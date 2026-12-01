@@ -416,3 +416,13 @@ def test_a_task_s_runs_are_in_the_cost_ledger_and_the_activity(
     with server.client(member.token) as client:
         events = body(client.get("/me/activity", params={"conversation_id": item["conversation_id"]}))["items"]
     assert [event["tool"] for event in events] == ["web_search"]
+
+
+@pytest.mark.spec("TSK-001", "OPS-005")
+def test_tasks_are_listed_in_the_order_people_read_their_names(server: Server, member: Member) -> None:
+    # The database orders by code point; lists of names sort for people at query time (ADR-0156).
+    for name in ("zeta", "Alpha", "Éclair"):
+        create_task(server, member.token, name=name)
+    with server.client(member.token) as client:
+        names = [task["name"] for task in body(client.get("/tasks"))["items"]]
+    assert names == ["Alpha", "Éclair", "zeta"]

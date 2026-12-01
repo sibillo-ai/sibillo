@@ -163,3 +163,34 @@ def test_the_images_are_built_natively_for_both_architectures_signed_and_describ
     jobs = cast(dict[str, dict[str, Any]], _workflow()["jobs"])
     matrices = [cast(dict[str, Any], job.get("strategy", {}).get("matrix", {})) for job in jobs.values()]
     assert any(sorted(matrix.get("image", [])) == sorted(PUBLISHED) for matrix in matrices)
+
+
+# --- Upgrades (OPS-005, ADR-0155, ADR-0156) ---
+
+INITIAL_MIGRATION = ROOT / "migrations" / "versions" / "0001_initial_schema.py"
+RELEASED_DATABASES = ROOT / "tests" / "upgrades"
+
+
+@pytest.mark.spec("OPS-005")
+def test_the_initial_revision_tells_a_release_from_a_pre_release() -> None:
+    # An alpha's database must not pass for a release's, whose initial migration differs (ADR-0156).
+    found = re.search(r'^revision = "([^"]+)"$', INITIAL_MIGRATION.read_text(), re.MULTILINE)
+    assert found is not None, "the initial migration names no revision"
+    pre_release = re.fullmatch(r"\d+\.\d+\.\d+", _server_version()) is None
+    assert found.group(1) == ("0001" if pre_release else "0001_first_release")
+
+
+@pytest.mark.spec("OPS-005")
+def test_every_released_database_names_its_release() -> None:
+    for path in sorted(RELEASED_DATABASES.glob("*.sql")):
+        assert re.fullmatch(r"\d+\.\d+\.\d+", path.stem), f"{path.name} is not named after a release"
+        assert path.read_text().split("\n", 1)[0] == f"-- Sibillo {path.stem}", f"{path.name} names another release"
+
+
+@pytest.mark.spec("OPS-005")
+def test_the_installation_creates_the_database_with_a_locale_that_never_changes() -> None:
+    initialization = (DEPLOY / "postgres" / "initdb.sh").read_text()
+    created = re.search(r"CREATE DATABASE sibillo [^;]*;", initialization)
+    assert created is not None, "initdb.sh creates no database"
+    for option in ("TEMPLATE template0", "LOCALE_PROVIDER builtin", "BUILTIN_LOCALE 'C.UTF-8'"):
+        assert option in " ".join(created.group(0).split()), f"the database is created without {option}"

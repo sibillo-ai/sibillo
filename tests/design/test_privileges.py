@@ -153,6 +153,7 @@ EXECUTABLE_FUNCTIONS = {
     "auth_take_identity_sign_in(bytea)",
     "auth_find_identity(text, text)",
     "abandoned_runs(integer)",
+    "active_runs(uuid[])",
     "retention_expired_runs(integer)",
     "expired_temporary_conversations(integer)",
     "expired_approvals()",

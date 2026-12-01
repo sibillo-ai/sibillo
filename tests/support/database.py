@@ -13,10 +13,11 @@ import subprocess
 import sys
 import time
 import uuid
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Final
 
 import psycopg
 import pytest
@@ -26,6 +27,10 @@ ROOT = Path(__file__).resolve().parents[2]
 POSTGRES_IMAGE = "postgres:17.6"
 DATABASE_NAME = "sibillo"
 MIGRATION_TIMEOUT_SECONDS = 300
+# The database's options in the initialization of the database contract: a locale that never changes (ADR-0156).
+DATABASE_OPTIONS: Final = (
+    "TEMPLATE template0 ENCODING 'UTF8' LOCALE_PROVIDER builtin BUILTIN_LOCALE 'C.UTF-8' LOCALE 'C.UTF-8'"
+)
 
 # Tables of the database contract, by kind.
 PRIVATE_TABLES = (
@@ -111,6 +116,8 @@ SECURITY_DEFINER_FUNCTIONS = (
     "auth_check_login_attempt",
     # Runs a crash left active (ADR-0130).
     "abandoned_runs",
+    # Runs whose workflows an update interrupted (OPS-005, ADR-0155).
+    "active_runs",
     "auth_take_sign_in",
     # Sign-ins through the identity provider, before any request context (AUTH-003, ADR-0152).
     "auth_start_identity_sign_in",
@@ -144,6 +151,9 @@ class Database:
     app_url: str
     # Only for operator commands that tests run, such as `remove-passkeys` (test-harness.md).
     owner_url: str = ""
+    # The PostgreSQL container and its superuser, for `pg_dump` and `psql` run inside it (OPS-005).
+    container_id: str = ""
+    superuser_name: str = ""
 
     def superuser(self) -> psycopg.Connection:
         """Connection for catalog inspection and arranging data, never for assertions on `sibillo_app`."""
@@ -175,9 +185,32 @@ def _initialize(superuser_url: str, owner_password: str, app_password: str) -> N
                 "CREATE ROLE sibillo_app LOGIN PASSWORD {} NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT"
             ).format(sql.Literal(app_password))
         )
-        conn.execute(f"CREATE DATABASE {DATABASE_NAME} OWNER sibillo_owner")
-        conn.execute(f"REVOKE ALL ON DATABASE {DATABASE_NAME} FROM PUBLIC")
-        conn.execute(f"GRANT CONNECT ON DATABASE {DATABASE_NAME} TO sibillo_app")
+        create_database(conn, DATABASE_NAME)
+
+
+def create_database(conn: psycopg.Connection, name: str) -> None:
+    """Create a database as the initialization of the database contract does, as the image's superuser."""
+    identifier = sql.Identifier(name)
+    conn.execute(sql.SQL("CREATE DATABASE {} OWNER sibillo_owner " + DATABASE_OPTIONS).format(identifier))
+    conn.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(identifier))
+    conn.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO sibillo_app").format(identifier))
+
+
+def in_database(database: Database, name: str) -> Database:
+    """The same server and roles, connected to another of its databases."""
+
+    def url(value: str) -> str:
+        return f"{value.rsplit('/', 1)[0]}/{name}" if value else value
+
+    return Database(
+        host=database.host,
+        port=database.port,
+        superuser_url=url(database.superuser_url),
+        app_url=url(database.app_url),
+        owner_url=url(database.owner_url),
+        container_id=database.container_id,
+        superuser_name=database.superuser_name,
+    )
 
 
 def _migrate(owner_url: str) -> None:
@@ -204,31 +237,46 @@ def start_database(config: pytest.Config) -> Database:
         raise cached
     if cached is not None:
         return cached
+    try:
+        database, stop = start_postgres()
+        config.add_cleanup(stop)
+    except BaseException as exc:
+        config.stash[_DATABASE] = exc
+        raise
+    config.stash[_DATABASE] = database
+    return database
 
+
+def start_postgres() -> tuple[Database, Callable[[], None]]:
+    """Start PostgreSQL, initialize and migrate its database: the database, and what stops the container."""
     from testcontainers.community.postgres import PostgresContainer
 
     container = PostgresContainer(POSTGRES_IMAGE, password=secrets.token_hex(16), driver=None)
+    container.start()
     try:
-        container.start()
-        config.add_cleanup(container.stop)
         host = container.get_container_host_ip()
         port = int(container.get_exposed_port(5432))
         superuser_url = container.get_connection_url()
         owner_password, app_password = secrets.token_hex(16), secrets.token_hex(16)
         _initialize(superuser_url, owner_password, app_password)
         _migrate(f"postgresql://sibillo_owner:{owner_password}@{host}:{port}/{DATABASE_NAME}")
-        database = Database(
-            host=host,
-            port=port,
-            superuser_url=f"postgresql://{container.username}:{container.password}@{host}:{port}/{DATABASE_NAME}",
-            app_url=f"postgresql://sibillo_app:{app_password}@{host}:{port}/{DATABASE_NAME}",
-            owner_url=f"postgresql://sibillo_owner:{owner_password}@{host}:{port}/{DATABASE_NAME}",
-        )
-    except BaseException as exc:
-        config.stash[_DATABASE] = exc
+    except BaseException:
+        container.stop()
         raise
-    config.stash[_DATABASE] = database
-    return database
+    database = Database(
+        host=host,
+        port=port,
+        superuser_url=f"postgresql://{container.username}:{container.password}@{host}:{port}/{DATABASE_NAME}",
+        app_url=f"postgresql://sibillo_app:{app_password}@{host}:{port}/{DATABASE_NAME}",
+        owner_url=f"postgresql://sibillo_owner:{owner_password}@{host}:{port}/{DATABASE_NAME}",
+        container_id=str(container.get_wrapped_container().id),
+        superuser_name=container.username,
+    )
+
+    def stop() -> None:
+        container.stop()
+
+    return database, stop
 
 
 @dataclass(frozen=True)

@@ -234,3 +234,38 @@ def test_every_table_the_application_reaches_has_forced_row_level_security(table
         name for name, table in reachable.items() if not (table.row_security and table.forced_row_security)
     )
     assert not offenders, f"tables reachable by sibillo_app without enabled and forced row-level security: {offenders}"
+
+
+# --- A schema ready to freeze (OPS-005, ADR-0156) ---
+
+
+@pytest.mark.spec("OPS-005")
+def test_the_database_orders_text_with_a_locale_that_never_changes(database: Database) -> None:
+    with database.superuser() as conn:
+        row = conn.execute(
+            "SELECT datlocprovider, datlocale FROM pg_database WHERE datname = current_database()"
+        ).fetchone()
+    assert row == ("b", "C.UTF-8"), f"the database's locale is {row}, not the builtin provider's C.UTF-8"
+
+
+@pytest.mark.spec("OPS-005")
+def test_no_index_orders_text_with_a_collation_of_its_own(database: Database) -> None:
+    # Only the database's collation, which never changes, orders an index (ADR-0156).
+    with database.superuser() as conn:
+        offenders = conn.execute(
+            "SELECT DISTINCT i.indexrelid::regclass::text FROM pg_index i"
+            " JOIN pg_class c ON c.oid = i.indrelid JOIN pg_namespace n ON n.oid = c.relnamespace,"
+            " unnest(i.indcollation) AS ordered (collation_oid)"
+            " WHERE n.nspname = 'public' AND ordered.collation_oid NOT IN (0, 100)"
+        ).fetchall()
+    assert not offenders, f"indexes with a collation other than the database's: {offenders}"
+
+
+@pytest.mark.spec("OPS-005")
+def test_conversations_keep_no_usage_of_their_own(database: Database) -> None:
+    # Never written nor read, dropped before the schema froze (ADR-0156).
+    with database.superuser() as conn:
+        found = conn.execute(
+            "SELECT 1 FROM information_schema.columns WHERE table_name = 'conversations' AND column_name = 'usage'"
+        ).fetchone()
+    assert found is None

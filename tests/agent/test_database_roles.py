@@ -15,6 +15,8 @@ PRE_AUTHENTICATION_FUNCTIONS = (
     "retention_expired_runs",
     # Runs a crash left active (ADR-0130).
     "abandoned_runs",
+    # Runs whose workflows an update interrupted (OPS-005, ADR-0155).
+    "active_runs",
     "expired_temporary_conversations",
     "expired_approvals",
     "default_model_configured",

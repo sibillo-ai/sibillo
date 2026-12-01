@@ -11,6 +11,7 @@ import asyncio
 import hashlib
 import io
 import json
+import re
 import secrets
 import tarfile
 import time
@@ -38,9 +39,9 @@ from sibillo_server.backup import (
     staging_parent,
 )
 from sibillo_server.database import create_engine
-from sibillo_server.durable import APPLICATION_VERSION
+from sibillo_server.releases import head_revision, release_version
 from tests.support.accounts import Account, create_account, create_tenant, login
-from tests.support.database import Database
+from tests.support.database import Database, create_database
 from tests.support.fixtures import HarnessModel
 from tests.support.runs import create_conversation, get_run, start_run, wait_for_run
 from tests.support.server import Server, fresh_source
@@ -144,11 +145,18 @@ KEY = new_backup_key()
 
 
 def _plain_archive(
-    folder: Path, files: dict[str, bytes], *, listed: dict[str, bytes] | None = None, key: str = KEY
+    folder: Path,
+    files: dict[str, bytes],
+    *,
+    listed: dict[str, bytes] | None = None,
+    key: str = KEY,
+    version: str | None = None,
+    revision: str | None = None,
 ) -> Path:
     """A decrypted archive as a backup makes one: its files, a manifest of `listed`, and the manifest's MAC."""
     manifest = {
-        "version": APPLICATION_VERSION,
+        "version": release_version() if version is None else version,
+        "revision": head_revision() if revision is None else revision,
         "entries": {
             name: {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
             for name, data in (files if listed is None else listed).items()
@@ -198,6 +206,23 @@ def test_an_archive_with_entries_it_should_not_hold_is_refused(tmp_path: Path, e
     plain = _plain_archive(tmp_path, files, listed=listed)
     with pytest.raises(BackupError):
         check_plain_archive(plain, KEY, tmp_path / "contents")
+
+
+@pytest.mark.spec("OPS-006", "OPS-005")
+@pytest.mark.parametrize(
+    ("version", "known"),
+    [("0.0.1", True), ("0.0.1-alpha.1", True), ("0.0.1", False), ("99.0.0", True)],
+    ids=["earlier-release", "other-pre-release", "unknown-revision", "later-release"],
+)
+def test_a_restore_accepts_only_archives_it_can_upgrade(tmp_path: Path, version: str, known: bool) -> None:
+    # An earlier release whose revision is one of the migrations upgrades; nothing else does (ADR-0155).
+    files = {"database.dump": b"dump", "secret-key": b"key"}
+    plain = _plain_archive(tmp_path, files, version=version, revision=head_revision() if known else "not_a_revision")
+    if version == "0.0.1" and known:
+        assert (check_plain_archive(plain, KEY, tmp_path / "contents") / "database.dump").read_bytes() == b"dump"
+    else:
+        with pytest.raises(BackupError, match=re.escape(version)):
+            check_plain_archive(plain, KEY, tmp_path / "contents")
 
 
 @pytest.mark.spec("OPS-006")
@@ -264,9 +289,7 @@ def new_installation_database(database: Database) -> Iterator[tuple[str, str]]:
     """
     name = f"restore_{secrets.token_hex(4)}"
     with database.superuser() as conn:
-        conn.execute(sql.SQL("CREATE DATABASE {} OWNER sibillo_owner").format(sql.Identifier(name)))
-        conn.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(sql.Identifier(name)))
-        conn.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO sibillo_app").format(sql.Identifier(name)))
+        create_database(conn, name)
     try:
         yield _with_database(database.superuser_url, name), _with_database(database.app_url, name)
     finally:
