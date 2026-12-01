@@ -280,7 +280,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
 @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
 .fp { font: 600 clamp(13px, 3.4vw, 16px)/1.5 var(--mono); letter-spacing: .02em; color: var(--ink); word-spacing: .2em; }
-.fp span { display: inline-block; white-space: nowrap; }
+.fp { text-wrap: balance; }
 
 /* Closing */
 .end { text-align: center; }
@@ -600,7 +600,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
         <div class="card">
           <h3>The project's key</h3>
           <p>The packages and the repositories are signed with the project's OpenPGP key, <a href="sibillo.asc">sibillo.asc</a>, whose fingerprint is</p>
-          <p class="fp"><span>8DA5 B7B0 AD21 B38A C172</span> <span>7B4F 9F19 1BEA 3E92 AFF6</span></p>
+          <p class="fp">8DA5 B7B0 AD21 B38A C172 7B4F 9F19 1BEA 3E92 AFF6</p>
         </div>
       </div>
     </div>
