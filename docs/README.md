@@ -12,7 +12,7 @@ backing up and restoring. The guides below cover the rest.
 | [Reach it from other devices](how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
 | [Household accounts](how-to/household-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
 | [Using Sibillo](how-to/everyday-use.md) | Internet access, sandboxes and files, memory, skills, search, delegation, notifications, languages |
-| [MCP servers](how-to/mcp-servers.md) | Home Assistant, GitHub and other services, and how people sign in |
+| [MCP servers](how-to/mcp-servers.md) | Your mail, calendar, Home Assistant and other services, each person's own |
 | [Tasks](how-to/tasks.md) | Schedules, webhooks, events and grants |
 | [Your own machines](how-to/your-own-machines.md) | The device service: install, pair, choose its account |
 | [Updates, backups and logs](how-to/maintenance.md) | Updating, backups, restore, logs, uninstalling |

@@ -27,6 +27,23 @@ stays compatible within its major version (API-005).
 
 ### Added
 
+- Remote MCP servers of each user, the connectors of phase 4: every member
+  adds the servers they use, such as their mail, calendar or Home
+  Assistant, in **Settings**, then **Services**, for themselves alone:
+  nobody else sees or uses them, the household's admins included. One
+  dialog adds the server, finds out whether it needs a token or a
+  sign-in, connects the member's account and shows its tools for review,
+  every usable tool chosen. A run that finds an accepted tool changed says
+  so, and the server is marked as needing review. A tenant admin decides,
+  in **Settings**, then **MCP servers**, whether the household's members
+  may use servers; the instance admin lists the household's internal
+  origins, such as `http://homeassistant.local:8123`, at which any member
+  may add a server on the household's network (AGT-019, AGT-028 to
+  AGT-031, AGT-041, TSK-008, UX-029, ADR-0157).
+- Migration notes: the household's servers of an alpha installation are
+  not converted, and the API's `/tenant/mcp-servers` and the servers of
+  tool permissions are gone, as alpha releases promise nothing (ADR-0153,
+  ADR-0156). Each member adds again the servers they use.
 - Upgrades from every release, from the first one on: any release updates
   to any later one with `docker compose pull` and `up`, skipping the
   releases between them; `migrate` applies every pending revision in one

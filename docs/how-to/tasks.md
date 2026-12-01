@@ -21,8 +21,9 @@ task has instructions, written as in a chat, and one or more triggers:
   64 KiB, is the event the task reads. Replacing the address stops the old
   one at once.
 - **An event of an MCP server** that offers the MCP Events extension, such
-  as a new mail. The administrator accepts a server's event types in
-  **MCP servers**, as its tools; Sibillo polls for them every minute or
+  as a new mail, of one of your own servers. You accept a server's event
+  types as its tools, for now through the API
+  (`PUT /v1/mcp-servers/{server_id}/accepted-event-types`); Sibillo polls for them every minute or
   more, or, with `SIBILLO_PUBLIC_ORIGIN` set, the service delivers them to
   that address.
 

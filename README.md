@@ -188,7 +188,7 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 | [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
 | [Household accounts](docs/how-to/household-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
 | [Using Sibillo](docs/how-to/everyday-use.md) | Internet access, files, memory, skills, search, notifications |
-| [MCP servers](docs/how-to/mcp-servers.md) | Home Assistant, GitHub and other services |
+| [MCP servers](docs/how-to/mcp-servers.md) | Your mail, calendar, Home Assistant and other services |
 | [Tasks](docs/how-to/tasks.md) | Schedules, webhooks, events and grants |
 | [Your own machines](docs/how-to/your-own-machines.md) | The device service for Linux |
 | [Updates, backups and logs](docs/how-to/maintenance.md) | Keeping an installation healthy |
