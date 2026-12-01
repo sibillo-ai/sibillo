@@ -51,13 +51,28 @@ after it has finished (ADR-0032).
 
 ## API-005: Compatibility and deprecation
 
-- **Status:** draft
-- **Priority:** SHOULD
+- **Status:** accepted
+- **Priority:** MUST
 - **Phase:** 4
-- **Verification:** review
+- **Verification:** design, unit, review
 
-Breaking changes to the public API SHOULD be introduced only with a new
-version, migration notes and a deprecation period for the previous behavior.
+From the first release on, the contract of the public API MUST change
+within a major version, named by its path (`/v1`), only in ways that its
+conventions call compatible with the contract of every earlier release of
+that version: every request that an earlier contract allowed stays valid,
+and every response stays valid for it, except for the additions that
+clients MUST tolerate, which are new properties, event types and variants,
+and new values of enumerations and error codes. Each instance release
+MUST keep its contract in `specs/contracts/released/`, and CI MUST compare
+the contract with each one kept and fail on a breaking change; the release
+check MUST refuse an instance release without its kept contract. An
+operation, parameter or property that is replaced MUST be marked
+deprecated in the contract, naming its replacement and the release that
+deprecated it, and MUST stay served for its whole major version. A
+breaking change MUST come only with a new major version, served beside
+the previous one for at least six months and two minor releases of the
+instance, with migration notes in the changelog. First-party clients MUST
+ignore what they do not know among those additions (ADR-0153).
 
 ## API-006: Voice input and output
 

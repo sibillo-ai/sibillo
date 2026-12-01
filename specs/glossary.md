@@ -188,6 +188,9 @@ new entry here first (ADR-0005).
 | Release | A version of the instance (`vX.Y.Z`, or `vX.Y.Z-alpha.N` for a pre-release) or of the device service (`device/vX.Y.Z`), published from its tag by the release workflow after a maintainer's approval (REPO-014, ADR-0149). |
 | Release channel | The tag that follows the latest release of a line, such as `alpha` or `0.1`, by which the Compose file pulls the project's images unless `SIBILLO_VERSION` pins one (OPS-012, ADR-0149). |
 | Compose file version | The whole number `SIBILLO_COMPOSE_VERSION` that a Compose file states, which grows when a release needs a new one; `migrate` refuses an older one (OPS-012, ADR-0149). |
+| Released contract | The copy of the public API's contract that an instance release keeps in `specs/contracts/released/`, which later contracts of the same major version stay compatible with (API-005, ADR-0153). |
+| Breaking change | A change of the public API's contract after which a request that an earlier release's contract allowed is refused, or a response it described is no longer valid for it, beyond the additions that clients tolerate (API-005, ADR-0153). |
+| Deprecated | Said of an operation, parameter or property of the public API that a better one replaces: marked so in the contract, still served until the next major version (API-005, ADR-0153). |
 | Pending test | A test whose requirements are all `accepted` and not yet `implemented`; its failures are reported as expected (ADR-0045). |
 | Invariant | A property that must always hold, typically a security property, verified by tests. |
 | Eval | A repeatable scenario that measures agent behavior against one or more models. |

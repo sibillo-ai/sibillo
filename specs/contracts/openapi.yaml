@@ -36,6 +36,18 @@ info:
       the AG-UI event type and `data` = the JSON-encoded AG-UI event.
       Resuming with `GET /runs/{run_id}/events` is a Sibillo extension;
       standard AG-UI clients ignore `id`.
+    - Compatibility (API-005, ADR-0153): from the first release on, the API
+      changes within its major version, the path's `/v1`, only in ways that
+      keep valid every request an earlier release's contract allowed and
+      every response it described, except for additions: new properties,
+      event types and variants of a response, and new values of its
+      enumerations and error codes. Clients ignore the properties, event
+      types and variants they do not know, and handle a value or an error
+      code they do not know as an unknown one, not as a failure. A part
+      that a better one replaces is marked `deprecated`, says `Deprecated in
+      X.Y.Z:` with its replacement, and stays until the next major version,
+      which is served beside this one for at least six months. Alpha
+      pre-releases promise nothing.
   license:
     name: CC-BY-4.0
     url: https://creativecommons.org/licenses/by/4.0/

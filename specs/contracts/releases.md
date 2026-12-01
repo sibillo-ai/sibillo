@@ -13,8 +13,15 @@ DEV-013, ADR-0149).
 | `vX.Y.Z-alpha.N` | An alpha pre-release of the instance | `version = "X.Y.ZaN"` in `src/server/pyproject.toml`, its PEP 440 form |
 | `device/vX.Y.Z` | The device service | `Version = "X.Y.Z"` in `src/device/main.go` |
 
+An instance release `vX.Y.Z` also keeps its API contract:
+`specs/contracts/released/openapi-X.Y.Z.yaml` must be identical to
+`specs/contracts/openapi.yaml`, and its `info.version` must be `X.Y.Z`. A
+`spec:` change adds the copy before the tag. An alpha pre-release keeps
+none (API-005, ADR-0153).
+
 `python3 tools/check_release.py <tag>` exits `0` when the tag is one of
-these and matches its sources, and `1` otherwise, saying why.
+these and matches its sources, its kept contract included, and `1`
+otherwise, saying why.
 
 A release of the instance has a channel: `alpha` for `vX.Y.Z-alpha.N`,
 `X.Y` for `vX.Y.Z`. Until `v0.1.0`, migration 0001 is still rewritten and
