@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Uitzoeken",
       "none": "Geen inloggen",
-      "token": "Ieders eigen token",
-      "oauth": "Iedereen logt zelf in"
+      "token": "Een token van jou",
+      "oauth": "Inloggen bij de dienst"
     },
-    "admin": {
-      "title": "MCP-servers",
-      "hint": "Diensten die de assistent kan gebruiken via het Model Context Protocol, zoals Home Assistant of GitHub. Jij kiest welke hulpmiddelen van elke server het huishouden mag gebruiken; de assistent vraagt vooraf goedkeuring bij elk hulpmiddelgebruik. Mensen die een account nodig hebben, verbinden hun eigen account.",
+    "services": {
+      "title": "Diensten",
+      "hint": "Diensten waarmee je de assistent verbindt via het Model Context Protocol, zoals je mail, je agenda of Home Assistant. Ze zijn alleen van jou: jij kiest welke hulpmiddelen de assistent mag gebruiken, en hij vraagt je vooraf goedkeuring voor elk hulpmiddelgebruik.",
       "none": "Nog geen server.",
-      "noneHint": "Een MCP-server brengt de hulpmiddelen van een dienst, zoals Home Assistant of GitHub, naar de assistent. Jij kiest welke ervan hij mag gebruiken.",
+      "noneHint": "Een MCP-server brengt de hulpmiddelen van een dienst, zoals je agenda, je mail of Home Assistant, naar de assistent. Voeg er een toe, verbind je account en kies welke hulpmiddelen hij mag gebruiken.",
       "add": "Een server toevoegen",
-      "addTitle": "Een MCP-server toevoegen",
-      "addHint": "Het adres gebruikt Streamable HTTP. Je beoordeelt de hulpmiddelen ervan nadat je hem hebt toegevoegd.",
-      "name": "Naam",
-      "prefix": "Voorvoegsel",
-      "prefixHint": "Kleine letters, cijfers en losse underscores, zoals home. Het model ziet de hulpmiddelen als prefix__tool. Dit kan later niet worden gewijzigd.",
-      "address": "Adres",
-      "addressHint": "Zoals https://api.example.com/mcp, of http://homeassistant.local:8123/api/mcp op het netwerk van het huishouden.",
-      "signIn": "Inloggen",
-      "authHints": {
-        "none": "De server heeft geen account nodig.",
-        "token": "Iedereen voert een eigen token in, aangemaakt bij de dienst.",
-        "oauth": "Iedereen logt met een eigen account in bij de dienst."
-      },
-      "clientId": "Client-ID (optioneel)",
-      "clientIdHint": "Meestal laat je dit leeg: de dienst leest de eigen beschrijving van Sibillo, zoals Home Assistant doet, of Sibillo registreert zichzelf. Sommige diensten, zoals GitHub, hebben een daar aangemaakte OAuth-app nodig, met voorlopig een willekeurige callback: zodra de dienst is toegevoegd, wordt de eigen callback hier getoond, om in de app in te stellen.",
-      "clientSecret": "Client secret (optioneel)",
-      "addButton": "Toevoegen",
-      "connecting": "Verbinden met de server…",
-      "notAdded": "De server kon niet worden toegevoegd.",
-      "taken": "Er bestaat al een server met deze naam of prefix, of het huishouden heeft 20 servers.",
-      "accepted": "{{accepted}} van {{total}} hulpmiddelen geaccepteerd",
-      "changedCount_one": "Hulpmiddelen gewijzigd sinds acceptatie: {{count}}",
-      "changedCount_other": "Hulpmiddelen gewijzigd sinds acceptatie: {{count}}",
-      "connectToList": "Verbind je eigen account onder Diensten om de hulpmiddelen ervan te tonen.",
+      "off": "Je huishoudbeheerder heeft MCP-servers uitgeschakeld: je servers worden niet gebruikt en er kan geen enkele worden toegevoegd.",
+      "denied": "Je huishoudbeheerder heeft je MCP-servers afgenomen: je servers worden niet gebruikt en er kan geen enkele worden toegevoegd.",
+      "tools": "Hulpmiddelen: {{tools}}",
+      "noTools": "Nog geen hulpmiddel gekozen.",
+      "needsReview": "Nakijken nodig",
       "callback": "Callback om bij de dienst te registreren:",
-      "off": "Uit voor iedereen",
-      "review": "Hulpmiddelen beoordelen",
-      "reviewLabel": "Beoordeel de hulpmiddelen van {{name}}",
+      "review": "Hulpmiddelen nakijken",
+      "reviewLabel": "Hulpmiddelen van {{name}} nakijken",
       "refresh": "Vernieuwen",
       "refreshLabel": "{{name}} vernieuwen",
       "refreshing": "Vernieuwen…",
       "refreshed": "{{name}}: hulpmiddelen opnieuw opgehaald",
       "notRefreshed": "De hulpmiddelen konden niet worden opgehaald",
-      "switchOff": "Uitschakelen",
-      "switchOn": "Inschakelen",
       "removeLabel": "{{name}} verwijderen",
       "removeTitle": "{{name}} verwijderen?",
-      "removeBody": "De hulpmiddelen verdwijnen uit elk gesprek, en de accountverbindingen van iedereen met de server worden vergeten."
+      "removeBody": "De hulpmiddelen verdwijnen uit je gesprekken en taken, en je verbinding ermee wordt vergeten.",
+      "state": {
+        "not_needed": "Geen account nodig",
+        "missing": "Niet verbonden",
+        "valid": "Verbonden",
+        "expired": "Inloggen verlopen"
+      },
+      "token": "Token",
+      "connect": "Verbinden",
+      "leastRights": "Geef het token de minste rechten die het nodig heeft, zoals alleen-lezen toegang, of alleen toegang tot sommige repositories.",
+      "signIn": "Inloggen",
+      "disconnect": "Verbinding verbreken",
+      "revokeHint": "Sibillo vergeet je inloggen; de dienst kan Sibillo nog steeds vermelden bij je verbonden apps, waar je het kunt verwijderen.",
+      "notConnectedError": "Niet verbonden",
+      "signingIn": "Bezig met inloggen",
+      "completing": "Inloggen afronden…",
+      "signInFailed": "Het inloggen is niet gelukt.",
+      "signedIn": "Verbonden met {{name}}",
+      "back": "Terug naar Diensten"
+    },
+    "add": {
+      "title": "Een MCP-server toevoegen",
+      "hint": "Het adres werkt met Streamable HTTP. Daarna verbind je je account, als dat nodig is, en kies je de hulpmiddelen.",
+      "name": "Naam",
+      "address": "Adres",
+      "addressHint": "Zoals https://mcp.example.com/mcp, of een adres van het netwerk van je huishouden dat je huishoudbeheerder heeft opengesteld, zoals http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Voorvoegsel",
+      "prefixHint": "Voorgesteld op basis van de naam: kleine letters, cijfers en enkele underscores. Het model ziet de hulpmiddelen als prefix__tool. Het kan later niet meer worden gewijzigd.",
+      "signIn": "Inloggen",
+      "authHints": {
+        "auto": "Sibillo zoekt uit of de server geen account, een token of inloggen nodig heeft.",
+        "none": "De server heeft geen account nodig.",
+        "token": "Je voert een eigen token in, aangemaakt bij de dienst.",
+        "oauth": "Je logt met je account in bij de dienst."
+      },
+      "clientId": "Client-ID (optioneel)",
+      "clientIdHint": "Meestal laat je dit leeg: de dienst leest de eigen beschrijving van Sibillo, zoals Home Assistant doet, of Sibillo registreert zichzelf. Sommige diensten, zoals GitHub, hebben een daar aangemaakte OAuth-app nodig, voorlopig met een willekeurige callback: zodra de dienst is toegevoegd, wordt de eigen callback hier getoond, om in de app in te stellen.",
+      "clientSecret": "Client secret (optioneel)",
+      "button": "Toevoegen",
+      "connecting": "Verbinden met de server…",
+      "notAdded": "De server kon niet worden toegevoegd.",
+      "taken": "Je hebt al een server met deze naam of dit voorvoegsel, of al 20 servers.",
+      "connectTitle": "Verbinden met {{name}}",
+      "connectHint": "{{name}} heeft je account nodig om de hulpmiddelen op te halen. Niemand anders gebruikt het.",
+      "later": "Later"
     },
     "review": {
       "title": "Hulpmiddelen van {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "De server vermeldt meer dan 100 hulpmiddelen.",
         "requires_tasks": "Het werkt alleen als achtergrondtaak, wat Sibillo niet ondersteunt.",
         "hidden_characters": "De naam, titel of beschrijving bevat tekens die je niet kunt zien, of die de leesvolgorde veranderen."
-      }
-    },
-    "services": {
-      "title": "Diensten",
-      "hint": "Diensten waaraan je huishouden de assistent heeft gekoppeld. Verbind voor diensten die een account nodig hebben je eigen account: niemand anders gebruikt het, en de assistent vraagt je om goedkeuring voor elk hulpmiddelgebruik.",
-      "none": "Je huishouden heeft nog geen dienst gekoppeld.",
-      "noneHint": "De diensten die de huishoudbeheerders van je huishouden toevoegen, verschijnen hier, zodat je je eigen account kunt verbinden waar dat nodig is.",
-      "tools": "Hulpmiddelen: {{tools}}",
-      "noAccount": "Geen account nodig.",
-      "state": {
-        "not_needed": "Geen account nodig",
-        "missing": "Niet verbonden",
-        "valid": "Verbonden",
-        "expired": "Inloggen verlopen"
       },
-      "token": "Token",
-      "connect": "Verbinden",
-      "leastRights": "Geef het token de minste rechten die het nodig heeft, zoals alleen-lezen toegang, of alleen toegang tot sommige repositories.",
-      "signIn": "Inloggen",
-      "disconnect": "Verbinding verbreken",
-      "revokeHint": "Sibillo vergeet je inloggen; de dienst kan Sibillo nog steeds vermelden bij je verbonden apps, waar je het kunt verwijderen.",
-      "notConnectedError": "Niet verbonden",
-      "signingIn": "Bezig met inloggen",
-      "completing": "Inloggen afronden…",
-      "signInFailed": "Het inloggen is niet gelukt.",
-      "signedIn": "Verbonden met {{name}}",
-      "back": "Terug naar Diensten"
+      "use": "De gekozen hulpmiddelen gebruiken"
+    },
+    "household": {
+      "title": "MCP-servers",
+      "hint": "Elk lid voegt de servers toe die het zelf gebruikt, alleen voor zichzelf: niemand anders ziet ze, ook huishoudbeheerders niet.",
+      "allowed": "Leden mogen MCP-servers gebruiken",
+      "allowedHint": "Als dit uit staat, worden de servers van niemand gebruikt en kan er geen enkele worden toegevoegd.",
+      "origins": "Interne origins",
+      "originsHint": "Adressen van het netwerk van het huishouden waarop elk lid een server mag toevoegen, zoals die van Home Assistant. Alleen de serverbeheerder wijzigt ze.",
+      "noOrigins": "Geen: servers van leden kunnen alleen openbare https-adressen bereiken.",
+      "origin": "Origin",
+      "originHint": "Zoals http://homeassistant.local:8123: http of https, een host en een poort, en niets anders.",
+      "addOrigin": "Een origin toevoegen",
+      "removeOrigin": "{{origin}} verwijderen",
+      "saveOrigins": "Origins opslaan",
+      "notSaved": "Niet opgeslagen"
     },
     "switches": {
       "title": "Diensten",
-      "hint": "Elke dienst die je huishouden heeft gekoppeld, met de hulpmiddelen die de huishoudbeheerder heeft geaccepteerd. De assistent vraagt om goedkeuring voor elk hulpmiddelgebruik.",
+      "hint": "Elk van je servers, met de hulpmiddelen die je hebt geaccepteerd. De assistent vraagt je vooraf om goedkeuring voor elk hulpmiddelgebruik.",
       "noTools": "Nog geen hulpmiddelen",
-      "notConnected": "Je account is niet verbonden: verbind het in Instellingen, onder Diensten."
-    },
-    "permissions": {
-      "title": "Diensten",
-      "hint": "Weiger een dienst om alle hulpmiddelen ervan bij deze gebruiker weg te nemen.",
-      "deny": "Weigeren"
+      "notConnected": "Je account is niet verbonden: verbind het in Instellingen, onder Diensten.",
+      "needsReview": "Sommige hulpmiddelen zijn gewijzigd: kijk ze na in Instellingen, onder Diensten."
     }
   },
   "taskSettings": {

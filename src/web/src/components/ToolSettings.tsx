@@ -6,11 +6,10 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { api, unwrap, type AuditEvent, type CapabilityClass, type PermissionSetting, type ToolInfo, type ToolName, type ToolPermissions } from "../api/client";
-import { useHouseholdMcpServers } from "../mcp";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { outcomeLabel, toolLabel, useTools } from "../tools";
-import { Badge, Button, Card, Checkbox, EmptyState, Group, Loading, Page, Row, Select } from "../ui";
+import { Badge, Button, Card, EmptyState, Group, Loading, Page, Row, Select } from "../ui";
 import { UserEgressSwitch } from "./EgressSettings";
 
 const CLASSES: CapabilityClass[] = ["reads_private_data", "ingests_untrusted", "external_communication", "irreversible", "physical"];
@@ -188,14 +187,6 @@ function PermissionsForm({ userId, stored, tools }: { userId: string; stored: To
     setSaved(false);
   }
 
-  function setServer(id: string, denied: boolean) {
-    const next = { ...(permissions.servers ?? {}) };
-    if (denied) next[id] = "deny";
-    else delete next[id];
-    setPermissions({ ...permissions, servers: next });
-    setSaved(false);
-  }
-
   async function save() {
     try {
       unwrap(await api.PUT("/tenant/users/{user_id}/tool-permissions", { params: { path: { user_id: userId } }, body: permissions }));
@@ -244,7 +235,6 @@ function PermissionsForm({ userId, stored, tools }: { userId: string; stored: To
           </div>
         </Card>
       </Group>
-      <ServerPermissions denied={permissions.servers ?? {}} onChange={setServer} />
       <div className="flex items-center gap-3">
         <Button variant="primary" busy={busy("save")} onClick={() => void run("save", save)}>
           {t("permissions.save")}
@@ -257,34 +247,3 @@ function PermissionsForm({ userId, stored, tools }: { userId: string; stored: To
   );
 }
 
-/** The household's remote MCP servers, each of which the admin can deny the user (AGT-029, ADR-0099). */
-function ServerPermissions({ denied, onChange }: { denied: Record<string, "deny">; onChange: (id: string, denied: boolean) => void }) {
-  const { t } = useTranslation();
-  const servers = useHouseholdMcpServers();
-  if (!servers.data || servers.data.length === 0) return null;
-  return (
-    <Group title={t("mcp.permissions.title")} description={t("mcp.permissions.hint")}>
-      <Card rows>
-        {servers.data.map((server) => (
-          <ServerRow key={server.id} name={server.name} denied={denied[server.id] === "deny"} onChange={(on) => onChange(server.id, on)} />
-        ))}
-      </Card>
-    </Group>
-  );
-}
-
-/** One server: its name, and the box that denies it, named by both. */
-function ServerRow({ name, denied, onChange }: { name: string; denied: boolean; onChange: (denied: boolean) => void }) {
-  const { t } = useTranslation();
-  const title = useId();
-  const field = useId();
-  const word = useId();
-  return (
-    <Row title={<span id={title}>{name}</span>}>
-      <label htmlFor={field} className="flex flex-none cursor-pointer items-center gap-2 text-small">
-        <Checkbox id={field} aria-labelledby={`${title} ${word}`} checked={denied} onChange={(event) => onChange(event.target.checked)} />
-        <span id={word}>{t("mcp.permissions.deny")}</span>
-      </label>
-    </Row>
-  );
-}

@@ -997,41 +997,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Cari tahu",
       "none": "Tiada log masuk",
-      "token": "Token sendiri setiap orang",
-      "oauth": "Setiap orang log masuk"
+      "token": "Token anda sendiri",
+      "oauth": "Log masuk ke perkhidmatan"
     },
-    "admin": {
-      "title": "Pelayan MCP",
-      "hint": "Perkhidmatan yang boleh digunakan oleh pembantu melalui Model Context Protocol, seperti Home Assistant atau GitHub. Anda memilih alat mana bagi setiap pelayan yang boleh digunakan oleh rumah tangga; pembantu bertanya sebelum setiap panggilan alat. Orang yang memerlukan akaun menyambungkan akaun mereka sendiri.",
+    "services": {
+      "title": "Perkhidmatan",
+      "hint": "Perkhidmatan yang anda sambungkan kepada pembantu melalui Model Context Protocol, seperti mel, kalendar atau Home Assistant anda. Ia milik anda sahaja: anda pilih alat mana yang boleh digunakan oleh pembantu, dan ia bertanya kepada anda sebelum setiap panggilan.",
       "none": "Belum ada pelayan.",
-      "noneHint": "Pelayan MCP membawa alat sesuatu perkhidmatan, seperti Home Assistant atau GitHub, kepada pembantu. Anda memilih alat mana yang boleh digunakannya.",
+      "noneHint": "Pelayan MCP membawa alat sesuatu perkhidmatan, seperti kalendar, mel atau Home Assistant anda, kepada pembantu. Tambah satu, sambungkan akaun anda dan pilih alat yang boleh digunakannya.",
       "add": "Tambah pelayan",
-      "addTitle": "Tambah pelayan MCP",
-      "addHint": "Alamatnya menggunakan Streamable HTTP. Anda boleh menyemak alatnya selepas menambahkannya.",
-      "name": "Nama",
-      "prefix": "Awalan",
-      "prefixHint": "Huruf kecil, digit dan garis bawah tunggal, seperti home. Model melihat alatnya sebagai prefix__tool. Ia tidak boleh diubah kemudian.",
-      "address": "Alamat",
-      "addressHint": "Contohnya https://api.example.com/mcp, atau http://homeassistant.local:8123/api/mcp pada rangkaian rumah tangga.",
-      "signIn": "Log masuk",
-      "authHints": {
-        "none": "Pelayan tidak memerlukan akaun.",
-        "token": "Setiap orang memasukkan token sendiri yang dicipta di perkhidmatan itu.",
-        "oauth": "Setiap orang log masuk ke perkhidmatan dengan akaun sendiri."
-      },
-      "clientId": "ID klien (pilihan)",
-      "clientIdHint": "Biasanya biarkan kosong: perkhidmatan membaca penerangan Sibillo sendiri, seperti yang dilakukan oleh Home Assistant, atau Sibillo mendaftar sendiri. Sesetengah perkhidmatan, seperti GitHub, memerlukan aplikasi OAuth dicipta di sana, dengan sebarang callback buat masa ini: selepas perkhidmatan ditambah, callback perkhidmatan itu dipaparkan di sini, untuk ditetapkan dalam aplikasi.",
-      "clientSecret": "Rahsia klien (pilihan)",
-      "addButton": "Tambah",
-      "connecting": "Menyambung ke pelayan…",
-      "notAdded": "Pelayan tidak dapat ditambah.",
-      "taken": "Pelayan dengan nama atau awalan ini sudah wujud, atau rumah tangga sudah mempunyai 20 pelayan.",
-      "accepted": "{{accepted}} daripada {{total}} alat diterima",
-      "changedCount_other": "Alat berubah sejak diterima: {{count}}",
-      "connectToList": "Sambungkan akaun sendiri di bawah Perkhidmatan untuk menyenaraikan alatnya.",
+      "off": "Pentadbir rumah tangga anda mematikan pelayan MCP: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
+      "denied": "Pentadbir rumah tangga anda menarik balik pelayan MCP daripada anda: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
+      "tools": "Alat: {{tools}}",
+      "noTools": "Belum ada alat dipilih.",
+      "needsReview": "Perlu disemak",
       "callback": "Callback untuk didaftarkan pada perkhidmatan:",
-      "off": "Dimatikan untuk semua orang",
       "review": "Semak alat",
       "reviewLabel": "Semak alat {{name}}",
       "refresh": "Muat semula",
@@ -1039,11 +1021,53 @@
       "refreshing": "Memuat semula…",
       "refreshed": "{{name}}: alat disenaraikan semula",
       "notRefreshed": "Alat tidak dapat disenaraikan",
-      "switchOff": "Matikan",
-      "switchOn": "Hidupkan",
-      "removeLabel": "Alih keluar {{name}}",
-      "removeTitle": "Alih keluar {{name}}?",
-      "removeBody": "Alatnya dikeluarkan daripada setiap perbualan, dan sambungan akaun semua orang kepadanya dilupakan."
+      "removeLabel": "Buang {{name}}",
+      "removeTitle": "Buang {{name}}?",
+      "removeBody": "Alatnya akan hilang daripada perbualan dan tugasan anda, dan sambungan anda kepadanya akan dilupakan.",
+      "state": {
+        "not_needed": "Tiada akaun diperlukan",
+        "missing": "Tidak disambungkan",
+        "valid": "Disambungkan",
+        "expired": "Log masuk tamat tempoh"
+      },
+      "token": "Token",
+      "connect": "Sambung",
+      "leastRights": "Berikan token hak minimum yang diperlukan, seperti akses baca sahaja, atau akses kepada beberapa repositori sahaja.",
+      "signIn": "Log masuk",
+      "disconnect": "Putuskan sambungan",
+      "revokeHint": "Sibillo melupakan log masuk anda; perkhidmatan mungkin masih menyenaraikan Sibillo dalam aplikasi bersambung anda, tempat anda boleh mengalih keluarnya.",
+      "notConnectedError": "Tidak disambungkan",
+      "signingIn": "Sedang log masuk",
+      "completing": "Menyelesaikan log masuk…",
+      "signInFailed": "Log masuk tidak berjaya.",
+      "signedIn": "Disambungkan ke {{name}}",
+      "back": "Kembali ke Perkhidmatan"
+    },
+    "add": {
+      "title": "Tambah pelayan MCP",
+      "hint": "Alamatnya menggunakan Streamable HTTP. Selepas itu anda sambungkan akaun anda, jika perlu, dan pilih alatnya.",
+      "name": "Nama",
+      "address": "Alamat",
+      "addressHint": "Contohnya https://mcp.example.com/mcp, atau alamat dalam rangkaian rumah tangga anda yang dibuka oleh pentadbirnya, seperti http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Awalan",
+      "prefixHint": "Dicadangkan daripada nama: huruf kecil, digit dan garis bawah tunggal. Model melihat alatnya sebagai prefix__tool. Ia tidak boleh diubah kemudian.",
+      "signIn": "Log masuk",
+      "authHints": {
+        "auto": "Sibillo akan mengetahui sama ada pelayan itu tidak memerlukan akaun, token atau log masuk.",
+        "none": "Pelayan ini tidak memerlukan akaun.",
+        "token": "Anda masukkan token anda sendiri, yang dicipta di perkhidmatan itu.",
+        "oauth": "Anda log masuk ke perkhidmatan itu dengan akaun anda."
+      },
+      "clientId": "Client ID (pilihan)",
+      "clientIdHint": "Biasanya biarkan kosong: perkhidmatan membaca keterangan Sibillo sendiri, seperti yang dilakukan Home Assistant, atau Sibillo mendaftarkan dirinya sendiri. Sesetengah perkhidmatan, seperti GitHub, memerlukan aplikasi OAuth yang dicipta di sana, dengan mana-mana callback buat masa ini: sebaik sahaja perkhidmatan ditambah, callback-nya sendiri dipaparkan di sini, untuk ditetapkan dalam aplikasi itu.",
+      "clientSecret": "Client secret (pilihan)",
+      "button": "Tambah",
+      "connecting": "Menyambung ke pelayan…",
+      "notAdded": "Pelayan tidak dapat ditambah.",
+      "taken": "Anda sudah mempunyai pelayan dengan nama atau awalan ini, atau sudah mempunyai 20 pelayan.",
+      "connectTitle": "Sambung ke {{name}}",
+      "connectHint": "{{name}} memerlukan akaun anda untuk menyenaraikan alatnya. Tiada sesiapa lain menggunakannya.",
+      "later": "Kemudian"
     },
     "review": {
       "title": "Alat {{name}}",
@@ -1072,44 +1096,30 @@
         "too_many_tools": "Pelayan menyenaraikan lebih daripada 100 alat.",
         "requires_tasks": "Ia berfungsi hanya sebagai tugasan latar belakang, yang tidak disokong oleh Sibillo.",
         "hidden_characters": "Namanya, tajuknya atau penerangannya mengandungi aksara yang tidak dapat anda lihat, atau yang mengubah susunan bacaan anda."
-      }
-    },
-    "services": {
-      "title": "Perkhidmatan",
-      "hint": "Perkhidmatan yang disambungkan oleh rumah tangga anda kepada pembantu. Bagi yang memerlukan akaun, sambungkan akaun sendiri: tiada orang lain menggunakannya, dan pembantu bertanya kepada anda sebelum setiap panggilan alat.",
-      "none": "Rumah tangga anda belum menyambungkan sebarang perkhidmatan.",
-      "noneHint": "Perkhidmatan yang ditambah oleh pentadbir rumah tangga anda muncul di sini, untuk anda sambungkan akaun sendiri jika diperlukan.",
-      "tools": "Alat: {{tools}}",
-      "noAccount": "Tiada akaun diperlukan.",
-      "state": {
-        "not_needed": "Tiada akaun diperlukan",
-        "missing": "Tidak disambungkan",
-        "valid": "Disambungkan",
-        "expired": "Log masuk tamat tempoh"
       },
-      "token": "Token",
-      "connect": "Sambung",
-      "leastRights": "Berikan token hak minimum yang diperlukan, seperti akses baca sahaja, atau akses kepada beberapa repositori sahaja.",
-      "signIn": "Log masuk",
-      "disconnect": "Putuskan sambungan",
-      "revokeHint": "Sibillo melupakan log masuk anda; perkhidmatan mungkin masih menyenaraikan Sibillo dalam aplikasi bersambung anda, tempat anda boleh mengalih keluarnya.",
-      "notConnectedError": "Tidak disambungkan",
-      "signingIn": "Sedang log masuk",
-      "completing": "Menyelesaikan log masuk…",
-      "signInFailed": "Log masuk tidak berjaya.",
-      "signedIn": "Disambungkan ke {{name}}",
-      "back": "Kembali ke Perkhidmatan"
+      "use": "Guna alat yang dipilih"
+    },
+    "household": {
+      "title": "Pelayan MCP",
+      "hint": "Setiap ahli menambah pelayan yang mereka gunakan, untuk diri mereka sendiri sahaja: tiada sesiapa lain melihatnya, termasuk pentadbir.",
+      "allowed": "Ahli boleh menggunakan pelayan MCP",
+      "allowedHint": "Apabila dimatikan, tiada pelayan sesiapa digunakan, dan tiada yang boleh ditambah.",
+      "origins": "Origin dalaman",
+      "originsHint": "Alamat dalam rangkaian rumah tangga yang membolehkan setiap ahli menambah pelayan, seperti alamat Home Assistant. Hanya pentadbir pelayan boleh mengubahnya.",
+      "noOrigins": "Tiada: pelayan ahli hanya mencapai alamat https awam.",
+      "origin": "Origin",
+      "originHint": "Contohnya http://homeassistant.local:8123: http atau https, hos dan port, dan tiada yang lain.",
+      "addOrigin": "Tambah origin",
+      "removeOrigin": "Buang {{origin}}",
+      "saveOrigins": "Simpan origin",
+      "notSaved": "Tidak disimpan"
     },
     "switches": {
       "title": "Perkhidmatan",
-      "hint": "Setiap perkhidmatan yang disambungkan oleh rumah tangga anda, dengan alat yang diterima oleh pentadbirnya. Pembantu bertanya sebelum setiap panggilan alat kepadanya.",
+      "hint": "Setiap pelayan anda, dengan alat yang anda terima. Pembantu bertanya sebelum setiap panggilan kepadanya.",
       "noTools": "Belum ada alat",
-      "notConnected": "Akaun anda tidak disambungkan: sambungkannya dalam Tetapan, di bawah Perkhidmatan."
-    },
-    "permissions": {
-      "title": "Perkhidmatan",
-      "hint": "Tolak perkhidmatan untuk menyingkirkan semua alatnya daripada pengguna ini.",
-      "deny": "Tolak"
+      "notConnected": "Akaun anda tidak disambungkan: sambungkannya dalam Tetapan, di bawah Perkhidmatan.",
+      "needsReview": "Sesetengah alatnya berubah: semak di Tetapan, di bawah Perkhidmatan."
     }
   },
   "taskSettings": {

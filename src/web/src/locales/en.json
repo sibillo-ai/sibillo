@@ -1013,42 +1013,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Find out",
       "none": "No sign-in",
-      "token": "Each person's own token",
-      "oauth": "Each person signs in"
+      "token": "A token of yours",
+      "oauth": "Sign in to the service"
     },
-    "admin": {
-      "title": "MCP servers",
-      "hint": "Services the assistant can use through the Model Context Protocol, such as Home Assistant or GitHub. You choose which of each server's tools the household may use; the assistant asks before every call. People who need an account connect their own.",
+    "services": {
+      "title": "Services",
+      "hint": "Services you connect the assistant to through the Model Context Protocol, such as your mail, your calendar or Home Assistant. They are yours alone: you choose which of their tools the assistant may use, and it asks you before every call.",
       "none": "No server yet.",
-      "noneHint": "An MCP server brings the tools of a service, such as Home Assistant or GitHub, to the assistant. You choose which of them it may use.",
+      "noneHint": "An MCP server brings the tools of a service, such as your calendar, your mail or Home Assistant, to the assistant. Add one, connect your account and choose the tools it may use.",
       "add": "Add a server",
-      "addTitle": "Add an MCP server",
-      "addHint": "Its address speaks Streamable HTTP. You review its tools after adding it.",
-      "name": "Name",
-      "prefix": "Prefix",
-      "prefixHint": "Lowercase letters, digits and single underscores, such as home. The model sees its tools as prefix__tool. It cannot be changed later.",
-      "address": "Address",
-      "addressHint": "Such as https://api.example.com/mcp, or http://homeassistant.local:8123/api/mcp on the household's network.",
-      "signIn": "Sign-in",
-      "authHints": {
-        "none": "The server needs no account.",
-        "token": "Each person enters a token of their own, created at the service.",
-        "oauth": "Each person signs in to the service with their own account."
-      },
-      "clientId": "Client ID (optional)",
-      "clientIdHint": "Usually leave it empty: the service reads Sibillo's own description, as Home Assistant does, or Sibillo registers itself. Some services, such as GitHub, need an OAuth app created there, with any callback for now: once the service is added, its own callback is shown here, to set in the app.",
-      "clientSecret": "Client secret (optional)",
-      "addButton": "Add",
-      "connecting": "Connecting to the server…",
-      "notAdded": "The server could not be added.",
-      "taken": "A server with this name or prefix already exists, or the household has 20 servers.",
-      "accepted": "{{accepted}} of {{total}} tools accepted",
-      "changedCount_one": "Tools changed since accepted: {{count}}",
-      "changedCount_other": "Tools changed since accepted: {{count}}",
-      "connectToList": "Connect your own account under Services to list its tools.",
+      "off": "Your household's admin turned MCP servers off: your servers are not used, and none can be added.",
+      "denied": "Your household's admin took MCP servers away from you: your servers are not used, and none can be added.",
+      "tools": "Tools: {{tools}}",
+      "noTools": "No tool chosen yet.",
+      "needsReview": "Needs review",
       "callback": "Callback to register at the service:",
-      "off": "Off for everyone",
       "review": "Review tools",
       "reviewLabel": "Review the tools of {{name}}",
       "refresh": "Refresh",
@@ -1056,11 +1037,53 @@
       "refreshing": "Refreshing…",
       "refreshed": "{{name}}: tools listed again",
       "notRefreshed": "The tools could not be listed",
-      "switchOff": "Switch off",
-      "switchOn": "Switch on",
       "removeLabel": "Remove {{name}}",
       "removeTitle": "Remove {{name}}?",
-      "removeBody": "Its tools leave every conversation, and everyone's account connections to it are forgotten."
+      "removeBody": "Its tools leave your conversations and tasks, and your connection to it is forgotten.",
+      "state": {
+        "not_needed": "No account needed",
+        "missing": "Not connected",
+        "valid": "Connected",
+        "expired": "Sign-in expired"
+      },
+      "token": "Token",
+      "connect": "Connect",
+      "leastRights": "Give the token the least rights it needs, such as read-only access, or access to some repositories only.",
+      "signIn": "Sign in",
+      "disconnect": "Disconnect",
+      "revokeHint": "Sibillo forgets your sign-in; the service may still list Sibillo among your connected apps, where you can remove it.",
+      "notConnectedError": "Not connected",
+      "signingIn": "Signing in",
+      "completing": "Finishing the sign-in…",
+      "signInFailed": "The sign-in did not work.",
+      "signedIn": "Connected to {{name}}",
+      "back": "Back to Services"
+    },
+    "add": {
+      "title": "Add an MCP server",
+      "hint": "Its address speaks Streamable HTTP. Next you connect your account, if it needs one, and choose its tools.",
+      "name": "Name",
+      "address": "Address",
+      "addressHint": "Such as https://mcp.example.com/mcp, or an address of your household's network that its admin opened, such as http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefix",
+      "prefixHint": "Proposed from the name: lowercase letters, digits and single underscores. The model sees its tools as prefix__tool. It cannot be changed later.",
+      "signIn": "Sign-in",
+      "authHints": {
+        "auto": "Sibillo finds out whether the server needs no account, a token or a sign-in.",
+        "none": "The server needs no account.",
+        "token": "You enter a token of your own, created at the service.",
+        "oauth": "You sign in to the service with your account."
+      },
+      "clientId": "Client ID (optional)",
+      "clientIdHint": "Usually leave it empty: the service reads Sibillo's own description, as Home Assistant does, or Sibillo registers itself. Some services, such as GitHub, need an OAuth app created there, with any callback for now: once the service is added, its own callback is shown here, to set in the app.",
+      "clientSecret": "Client secret (optional)",
+      "button": "Add",
+      "connecting": "Connecting to the server…",
+      "notAdded": "The server could not be added.",
+      "taken": "You already have a server with this name or prefix, or 20 servers.",
+      "connectTitle": "Connect to {{name}}",
+      "connectHint": "{{name}} needs your account to list its tools. Nobody else uses it.",
+      "later": "Later"
     },
     "review": {
       "title": "Tools of {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "The server lists more than 100 tools.",
         "requires_tasks": "It works only as a background task, which Sibillo does not support.",
         "hidden_characters": "Its name, title or description holds characters you cannot see, or that change the order you read it in."
-      }
-    },
-    "services": {
-      "title": "Services",
-      "hint": "Services your household connected the assistant to. For those that need an account, connect your own: nobody else uses it, and the assistant asks you before every call.",
-      "none": "Your household has connected no service yet.",
-      "noneHint": "The services your household's admins add appear here, for you to connect your own account where one is needed.",
-      "tools": "Tools: {{tools}}",
-      "noAccount": "No account needed.",
-      "state": {
-        "not_needed": "No account needed",
-        "missing": "Not connected",
-        "valid": "Connected",
-        "expired": "Sign-in expired"
       },
-      "token": "Token",
-      "connect": "Connect",
-      "leastRights": "Give the token the least rights it needs, such as read-only access, or access to some repositories only.",
-      "signIn": "Sign in",
-      "disconnect": "Disconnect",
-      "revokeHint": "Sibillo forgets your sign-in; the service may still list Sibillo among your connected apps, where you can remove it.",
-      "notConnectedError": "Not connected",
-      "signingIn": "Signing in",
-      "completing": "Finishing the sign-in…",
-      "signInFailed": "The sign-in did not work.",
-      "signedIn": "Connected to {{name}}",
-      "back": "Back to Services"
+      "use": "Use the chosen tools"
+    },
+    "household": {
+      "title": "MCP servers",
+      "hint": "Each member adds the servers they use, for themselves alone: nobody else sees them, admins included.",
+      "allowed": "Members may use MCP servers",
+      "allowedHint": "When off, nobody's servers are used, and none can be added.",
+      "origins": "Internal origins",
+      "originsHint": "Addresses of the household's network at which every member may add a server, such as Home Assistant's. Only the instance admin changes them.",
+      "noOrigins": "None: members' servers reach public https addresses only.",
+      "origin": "Origin",
+      "originHint": "Such as http://homeassistant.local:8123: http or https, a host and a port, and nothing else.",
+      "addOrigin": "Add an origin",
+      "removeOrigin": "Remove {{origin}}",
+      "saveOrigins": "Save origins",
+      "notSaved": "Not saved"
     },
     "switches": {
       "title": "Services",
-      "hint": "Each service connected by your household, with the tools its admin accepted. The assistant asks before every call to one.",
+      "hint": "Each of your servers, with the tools you accepted. The assistant asks before every call to one.",
       "noTools": "No tools yet",
-      "notConnected": "Your account is not connected: connect it in Settings, under Services."
-    },
-    "permissions": {
-      "title": "Services",
-      "hint": "Deny a service to take all of its tools away from this user.",
-      "deny": "Deny"
+      "notConnected": "Your account is not connected: connect it in Settings, under Services.",
+      "needsReview": "Some of its tools changed: review them in Settings, under Services."
     }
   },
   "taskSettings": {

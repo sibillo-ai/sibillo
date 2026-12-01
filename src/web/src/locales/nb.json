@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Finn ut",
       "none": "Ingen innlogging",
-      "token": "Eget token per person",
-      "oauth": "Hver person logger inn"
+      "token": "En egen token",
+      "oauth": "Logg inn på tjenesten"
     },
-    "admin": {
-      "title": "MCP-servere",
-      "hint": "Tjenester assistenten kan bruke gjennom Model Context Protocol, for eksempel Home Assistant eller GitHub. Du velger hvilke av verktøyene til hver server husstanden kan bruke; assistenten spør før hvert kall. De som trenger en konto, kobler til sin egen.",
+    "services": {
+      "title": "Tjenester",
+      "hint": "Tjenester du kobler assistenten til gjennom Model Context Protocol, som e-posten din, kalenderen din eller Home Assistant. De er bare dine: du velger hvilke av verktøyene deres assistenten kan bruke, og den spør deg før hvert kall.",
       "none": "Ingen server ennå.",
-      "noneHint": "En MCP-server gir assistenten verktøyene til en tjeneste, for eksempel Home Assistant eller GitHub. Du velger hvilke av dem den kan bruke.",
+      "noneHint": "En MCP-server gir assistenten verktøyene til en tjeneste, som kalenderen din, e-posten din eller Home Assistant. Legg til en, koble til kontoen din og velg hvilke verktøy den kan bruke.",
       "add": "Legg til en server",
-      "addTitle": "Legg til en MCP-server",
-      "addHint": "Adressen bruker Streamable HTTP. Du går gjennom verktøyene etter at du har lagt den til.",
-      "name": "Navn",
-      "prefix": "Prefiks",
-      "prefixHint": "Små bokstaver, sifre og enkle understreker, for eksempel home. Modellen ser verktøyene som prefix__tool. Det kan ikke endres senere.",
-      "address": "Adresse",
-      "addressHint": "Som https://api.example.com/mcp, eller http://homeassistant.local:8123/api/mcp på husstandens nettverk.",
-      "signIn": "Innlogging",
-      "authHints": {
-        "none": "Serveren trenger ingen konto.",
-        "token": "Hver person legger inn sitt eget token, opprettet hos tjenesten.",
-        "oauth": "Hver person logger inn på tjenesten med sin egen konto."
-      },
-      "clientId": "Klient-ID (valgfritt)",
-      "clientIdHint": "Vanligvis kan du la den stå tom: tjenesten leser Sibillos egen beskrivelse, slik Home Assistant gjør, eller Sibillo registrerer seg selv. Noen tjenester, som GitHub, trenger en OAuth-app som opprettes der, med en vilkårlig callback foreløpig: når tjenesten er lagt til, vises dens egen callback her, som skal angis i appen.",
-      "clientSecret": "Klienthemmelighet (valgfritt)",
-      "addButton": "Legg til",
-      "connecting": "Kobler til serveren…",
-      "notAdded": "Serveren kunne ikke legges til.",
-      "taken": "En server med dette navnet eller prefikset finnes allerede, eller husstanden har 20 servere.",
-      "accepted": "{{accepted}} av {{total}} verktøy godkjent",
-      "changedCount_one": "Verktøy endret siden godkjenningen: {{count}}",
-      "changedCount_other": "Verktøy endret siden godkjenningen: {{count}}",
-      "connectToList": "Koble til din egen konto under Tjenester for å vise verktøyene.",
+      "off": "Husstandsadministratoren din har slått av MCP-servere: serverne dine brukes ikke, og ingen kan legges til.",
+      "denied": "Husstandsadministratoren din har tatt MCP-servere fra deg: serverne dine brukes ikke, og ingen kan legges til.",
+      "tools": "Verktøy: {{tools}}",
+      "noTools": "Ingen verktøy valgt ennå.",
+      "needsReview": "Må gjennomgås",
       "callback": "Callback som skal registreres hos tjenesten:",
-      "off": "Av for alle",
-      "review": "Se gjennom verktøy",
-      "reviewLabel": "Se gjennom verktøyene til {{name}}",
+      "review": "Gjennomgå verktøy",
+      "reviewLabel": "Gjennomgå verktøyene til {{name}}",
       "refresh": "Oppdater",
       "refreshLabel": "Oppdater {{name}}",
       "refreshing": "Oppdaterer…",
       "refreshed": "{{name}}: verktøyene er listet opp på nytt",
       "notRefreshed": "Verktøyene kunne ikke listes opp",
-      "switchOff": "Slå av",
-      "switchOn": "Slå på",
       "removeLabel": "Fjern {{name}}",
       "removeTitle": "Fjerne {{name}}?",
-      "removeBody": "Verktøyene forsvinner fra alle samtaler, og alles kontotilkoblinger til den glemmes."
+      "removeBody": "Verktøyene forsvinner fra samtalene og oppgavene dine, og tilkoblingen til den glemmes.",
+      "state": {
+        "not_needed": "Ingen konto trengs",
+        "missing": "Ikke tilkoblet",
+        "valid": "Tilkoblet",
+        "expired": "Innloggingen er utløpt"
+      },
+      "token": "Token",
+      "connect": "Koble til",
+      "leastRights": "Gi tokenet de minste rettighetene det trenger, for eksempel skrivebeskyttet tilgang, eller tilgang bare til enkelte repositorier.",
+      "signIn": "Logg inn",
+      "disconnect": "Koble fra",
+      "revokeHint": "Sibillo glemmer innloggingen din; tjenesten kan fortsatt vise Sibillo blant tilkoblede apper, der du kan fjerne den.",
+      "notConnectedError": "Ikke tilkoblet",
+      "signingIn": "Logger inn",
+      "completing": "Fullfører innloggingen…",
+      "signInFailed": "Innloggingen fungerte ikke.",
+      "signedIn": "Tilkoblet {{name}}",
+      "back": "Tilbake til Tjenester"
+    },
+    "add": {
+      "title": "Legg til en MCP-server",
+      "hint": "Adressen bruker Streamable HTTP. Deretter kobler du til kontoen din, hvis den trenger en, og velger verktøyene.",
+      "name": "Navn",
+      "address": "Adresse",
+      "addressHint": "For eksempel https://mcp.example.com/mcp, eller en adresse i husstandens nettverk som administratoren har åpnet, som http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefiks",
+      "prefixHint": "Foreslått fra navnet: små bokstaver, sifre og enkle understreker. Modellen ser verktøyene sine som prefiks__verktøy. Det kan ikke endres senere.",
+      "signIn": "Innlogging",
+      "authHints": {
+        "auto": "Sibillo finner ut om serveren klarer seg uten konto, eller trenger en token eller innlogging.",
+        "none": "Serveren trenger ingen konto.",
+        "token": "Du oppgir en egen token, som du har laget hos tjenesten.",
+        "oauth": "Du logger inn på tjenesten med kontoen din."
+      },
+      "clientId": "Klient-ID (valgfritt)",
+      "clientIdHint": "La den vanligvis stå tom: tjenesten leser Sibillos egen beskrivelse, slik Home Assistant gjør, eller Sibillo registrerer seg selv. Noen tjenester, som GitHub, trenger en OAuth-app som opprettes der, med en vilkårlig callback foreløpig: når tjenesten er lagt til, vises dens egen callback her, som du angir i appen.",
+      "clientSecret": "Klienthemmelighet (valgfritt)",
+      "button": "Legg til",
+      "connecting": "Kobler til serveren…",
+      "notAdded": "Serveren kunne ikke legges til.",
+      "taken": "Du har allerede en server med dette navnet eller prefikset, eller 20 servere.",
+      "connectTitle": "Koble til {{name}}",
+      "connectHint": "{{name}} trenger kontoen din for å liste opp verktøyene sine. Ingen andre bruker den.",
+      "later": "Senere"
     },
     "review": {
       "title": "Verktøyene til {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Serveren viser mer enn 100 verktøy.",
         "requires_tasks": "Det fungerer bare som en bakgrunnsoppgave, noe Sibillo ikke støtter.",
         "hidden_characters": "Navnet, tittelen eller beskrivelsen inneholder tegn du ikke kan se, eller som endrer rekkefølgen du leser det i."
-      }
-    },
-    "services": {
-      "title": "Tjenester",
-      "hint": "Tjenester husstanden din har koblet assistenten til. For dem som trenger en konto, kobler du til din egen: ingen andre bruker den, og assistenten spør deg før hvert kall.",
-      "none": "Husstanden din har ikke koblet til noen tjeneste ennå.",
-      "noneHint": "Tjenestene husstandsadministratorene dine legger til, vises her, slik at du kan koble til din egen konto der det trengs.",
-      "tools": "Verktøy: {{tools}}",
-      "noAccount": "Ingen konto trengs.",
-      "state": {
-        "not_needed": "Ingen konto trengs",
-        "missing": "Ikke tilkoblet",
-        "valid": "Tilkoblet",
-        "expired": "Innloggingen er utløpt"
       },
-      "token": "Token",
-      "connect": "Koble til",
-      "leastRights": "Gi tokenet de minste rettighetene det trenger, for eksempel skrivebeskyttet tilgang, eller tilgang bare til enkelte repositorier.",
-      "signIn": "Logg inn",
-      "disconnect": "Koble fra",
-      "revokeHint": "Sibillo glemmer innloggingen din; tjenesten kan fortsatt vise Sibillo blant tilkoblede apper, der du kan fjerne den.",
-      "notConnectedError": "Ikke tilkoblet",
-      "signingIn": "Logger inn",
-      "completing": "Fullfører innloggingen…",
-      "signInFailed": "Innloggingen fungerte ikke.",
-      "signedIn": "Tilkoblet {{name}}",
-      "back": "Tilbake til Tjenester"
+      "use": "Bruk de valgte verktøyene"
+    },
+    "household": {
+      "title": "MCP-servere",
+      "hint": "Hvert medlem legger til serverne de bruker, kun for seg selv: ingen andre ser dem, administratorer inkludert.",
+      "allowed": "Medlemmer kan bruke MCP-servere",
+      "allowedHint": "Når den er av, brukes ingen servere, og ingen kan legges til.",
+      "origins": "Interne opphav",
+      "originsHint": "Adresser i husstandens nettverk der hvert medlem kan legge til en server, som Home Assistants. Bare serveradministratoren endrer dem.",
+      "noOrigins": "Ingen: medlemmenes servere kan bare nå offentlige https-adresser.",
+      "origin": "Opphav",
+      "originHint": "For eksempel http://homeassistant.local:8123: http eller https, en vert og en port, og ingenting annet.",
+      "addOrigin": "Legg til et opphav",
+      "removeOrigin": "Fjern {{origin}}",
+      "saveOrigins": "Lagre opphav",
+      "notSaved": "Ikke lagret"
     },
     "switches": {
       "title": "Tjenester",
-      "hint": "Hver tjeneste husstanden din har koblet til, med verktøyene administratoren godtok. Assistenten spør før hvert kall til en tjeneste.",
+      "hint": "Hver av serverne dine, med verktøyene du har godtatt. Assistenten spør før hvert kall til en av dem.",
       "noTools": "Ingen verktøy ennå",
-      "notConnected": "Kontoen din er ikke tilkoblet: koble den til i Innstillinger, under Tjenester."
-    },
-    "permissions": {
-      "title": "Tjenester",
-      "hint": "Nekt en tjeneste for å ta alle verktøyene dens fra denne brukeren.",
-      "deny": "Nekt"
+      "notConnected": "Kontoen din er ikke tilkoblet: koble den til i Innstillinger, under Tjenester.",
+      "needsReview": "Noen av verktøyene er endret: gjennomgå dem i Innstillinger, under Tjenester."
     }
   },
   "taskSettings": {

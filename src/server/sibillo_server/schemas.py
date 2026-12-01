@@ -646,15 +646,11 @@ type ApprovalReason = Literal[
 class ToolPermissions(Request):
     tools: dict[ToolName, PermissionSetting]
     classes: dict[CapabilityClass, PermissionSetting]
-    # Remote MCP servers denied to the user (AGT-029, ADR-0099).
-    servers: dict[uuid.UUID, Literal["deny"]] = Field(default_factory=dict[uuid.UUID, Literal["deny"]])
 
 
 class ToolPermissionsOut(Response):
     tools: dict[str, PermissionSetting]
     classes: dict[str, PermissionSetting]
-    # Left out when no server is denied (AGT-029).
-    servers: dict[str, Literal["deny"]] = Field(default_factory=dict[str, Literal["deny"]])
 
 
 class PermissionSource(Response):
@@ -1116,7 +1112,7 @@ class SkillImport(Response):
     found: list[FoundSkill]
 
 
-# --- Remote MCP servers (AGT-019, AGT-028 to AGT-031, ADR-0099, ADR-0100) ---
+# --- Remote MCP servers of each user (AGT-019, AGT-028 to AGT-031, AGT-041, ADR-0099, ADR-0100, ADR-0157) ---
 
 type McpServerPrefix = Annotated[str, Field(min_length=1, max_length=20, pattern=r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")]
 type McpServerAuth = Literal["none", "token", "oauth"]
@@ -1195,7 +1191,6 @@ class McpServer(Response):
     oauth: McpOAuth | None
     credential: McpCredentialState
     private_network: bool
-    enabled: bool
     server: McpServerInfo | None
     tools: list[McpServerTool]
     event_types: list[McpServerEventType]
@@ -1206,13 +1201,33 @@ class McpServer(Response):
 
 class McpServerList(Response):
     items: list[McpServer]
+    # Whether the household allows servers, and whether a tool permission takes them away from the user (AGT-029).
+    allowed: bool
+    denied: bool
+
+
+# An origin of the household's network: `http` or `https`, a host and a port, and nothing else (AGT-041).
+type InternalOrigin = Annotated[
+    str, Field(max_length=300, pattern=r"^https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):[0-9]{1,5}$")
+]
+
+
+class McpSettings(Request):
+    servers_allowed: bool
+    internal_origins: Annotated[list[InternalOrigin], Field(max_length=20)]
+
+
+class McpSettingsOut(Response):
+    servers_allowed: bool
+    internal_origins: list[str]
 
 
 class CreateMcpServerRequest(Request):
     name: McpServerName
     prefix: McpServerPrefix
     url: Address
-    auth: McpServerAuth
+    # Left out, Sibillo finds it out (ADR-0157).
+    auth: McpServerAuth | None = None
     oauth_client_id: OAuthClientId | None = None
     oauth_client_secret: OAuthClientSecret | None = None
 
@@ -1224,7 +1239,6 @@ class UpdateMcpServerRequest(Request):
     # Present and null: Sibillo registers a client itself, or the client has no secret (ADR-0100).
     oauth_client_id: OAuthClientId | None = None
     oauth_client_secret: OAuthClientSecret | None = None
-    enabled: bool | None = None
 
 
 class AcceptedMcpTool(Request):
@@ -1243,35 +1257,6 @@ class AcceptedMcpEventType(Request):
 
 class AcceptedMcpEventTypesRequest(Request):
     event_types: Annotated[list[AcceptedMcpEventType], Field(max_length=100)]
-
-
-class McpSummaryEventType(Response):
-    name: str
-    description: str | None
-    input_schema: dict[str, Any]
-    payload_schema: dict[str, Any] | None
-
-
-class McpSummaryTool(Response):
-    model_name: str
-    title: str | None
-    description: str | None
-
-
-class McpServerSummary(Response):
-    id: uuid.UUID
-    name: str
-    prefix: str
-    host: str
-    auth: McpServerAuth
-    credential: McpCredentialState
-    denied: bool
-    tools: list[McpSummaryTool]
-    event_types: list[McpSummaryEventType]
-
-
-class McpServerSummaryList(Response):
-    items: list[McpServerSummary]
 
 
 class McpCredentialRequest(Request):

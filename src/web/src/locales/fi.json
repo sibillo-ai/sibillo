@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Selvitä",
       "none": "Ei kirjautumista",
-      "token": "Jokaisen oma token",
-      "oauth": "Jokainen kirjautuu sisään"
+      "token": "Oma token",
+      "oauth": "Kirjaudu sisään palveluun"
     },
-    "admin": {
-      "title": "MCP-palvelimet",
-      "hint": "Palvelut, joita avustaja voi käyttää Model Context Protocolin kautta, kuten Home Assistant tai GitHub. Valitset, mitä kunkin palvelimen työkaluja kotitalous saa käyttää; avustaja kysyy ennen jokaista työkalukutsua. Henkilöt, jotka tarvitsevat tilin, yhdistävät omansa.",
+    "services": {
+      "title": "Palvelut",
+      "hint": "Palvelut, jotka yhdistät avustajaan Model Context Protocolin kautta, kuten sähköpostisi, kalenterisi tai Home Assistant. Ne ovat vain sinun: valitset, mitä niiden työkaluja avustaja saa käyttää, ja se kysyy sinulta ennen jokaista kutsua.",
       "none": "Ei vielä palvelinta.",
-      "noneHint": "MCP-palvelin tuo avustajalle palvelun työkalut, kuten Home Assistantin tai GitHubin. Valitset, mitä niistä se saa käyttää.",
+      "noneHint": "MCP-palvelin tuo avustajalle palvelun työkalut, kuten kalenterisi, sähköpostisi tai Home Assistantin. Lisää sellainen, yhdistä tilisi ja valitse työkalut, joita se saa käyttää.",
       "add": "Lisää palvelin",
-      "addTitle": "Lisää MCP-palvelin",
-      "addHint": "Sen osoite käyttää Streamable HTTP:tä. Tarkastelet sen työkaluja lisäämisen jälkeen.",
-      "name": "Nimi",
-      "prefix": "Etuliite",
-      "prefixHint": "Pienet kirjaimet, numerot ja yksittäiset alaviivat, kuten home. Malli näkee sen työkalut muodossa prefix__tool. Sitä ei voi muuttaa myöhemmin.",
-      "address": "Osoite",
-      "addressHint": "Esimerkiksi https://api.example.com/mcp tai http://homeassistant.local:8123/api/mcp kotitalouden verkossa.",
-      "signIn": "Kirjautuminen",
-      "authHints": {
-        "none": "Palvelin ei tarvitse tiliä.",
-        "token": "Jokainen syöttää oman tokeninsa, joka on luotu palvelussa.",
-        "oauth": "Jokainen kirjautuu palveluun omalla tilillään."
-      },
-      "clientId": "Asiakastunnus (valinnainen)",
-      "clientIdHint": "Jätä se yleensä tyhjäksi: palvelu lukee Sibillon oman kuvauksen, kuten Home Assistant tekee, tai Sibillo rekisteröi itsensä. Jotkin palvelut, kuten GitHub, tarvitsevat sinne luodun OAuth-sovelluksen, jossa voi aluksi olla mikä tahansa paluuosoite: kun palvelu on lisätty, sen oma paluuosoite näytetään tässä, ja se asetetaan sovelluksessa.",
-      "clientSecret": "Asiakassalaisuus (valinnainen)",
-      "addButton": "Lisää",
-      "connecting": "Yhdistetään palvelimeen…",
-      "notAdded": "Palvelinta ei voitu lisätä.",
-      "taken": "Palvelin, jolla on tämä nimi tai etuliite, on jo olemassa, tai kotitaloudella on jo 20 palvelinta.",
-      "accepted": "{{accepted}}/{{total}} työkalua hyväksytty",
-      "changedCount_one": "Hyväksynnän jälkeen muuttuneita työkaluja: {{count}}",
-      "changedCount_other": "Hyväksynnän jälkeen muuttuneita työkaluja: {{count}}",
-      "connectToList": "Yhdistä oma tilisi Palvelut-kohdassa, niin sen työkalut luetellaan.",
-      "callback": "Palveluun rekisteröitävä paluuosoite:",
-      "off": "Pois päältä kaikilta",
+      "off": "Kotitaloutesi pääkäyttäjä on poistanut MCP-palvelimet käytöstä: palvelimiasi ei käytetä, eikä uusia voi lisätä.",
+      "denied": "Kotitaloutesi pääkäyttäjä on ottanut MCP-palvelimet sinulta pois: palvelimiasi ei käytetä, eikä uusia voi lisätä.",
+      "tools": "Työkalut: {{tools}}",
+      "noTools": "Ei vielä valittua työkalua.",
+      "needsReview": "Vaatii tarkistusta",
+      "callback": "Palveluun rekisteröitävä callback-osoite:",
       "review": "Tarkista työkalut",
-      "reviewLabel": "Tarkista palvelun {{name}} työkalut",
+      "reviewLabel": "Tarkista palvelimen {{name}} työkalut",
       "refresh": "Päivitä",
       "refreshLabel": "Päivitä {{name}}",
       "refreshing": "Päivitetään…",
       "refreshed": "{{name}}: työkalut lueteltu uudelleen",
       "notRefreshed": "Työkaluja ei voitu luetella",
-      "switchOff": "Kytke pois päältä",
-      "switchOn": "Kytke päälle",
       "removeLabel": "Poista {{name}}",
       "removeTitle": "Poistetaanko {{name}}?",
-      "removeBody": "Sen työkalut poistuvat kaikista keskusteluista, ja kaikkien tilien yhteydet siihen unohdetaan."
+      "removeBody": "Sen työkalut poistuvat keskusteluistasi ja tehtävistäsi, ja yhteytesi siihen unohdetaan.",
+      "state": {
+        "not_needed": "Tiliä ei tarvita",
+        "missing": "Ei yhdistetty",
+        "valid": "Yhdistetty",
+        "expired": "Kirjautuminen vanhentunut"
+      },
+      "token": "Token",
+      "connect": "Yhdistä",
+      "leastRights": "Anna tokenille vain ne oikeudet, joita se tarvitsee, kuten vain luku -oikeus tai pääsy vain joihinkin repositorioihin.",
+      "signIn": "Kirjaudu sisään",
+      "disconnect": "Katkaise yhteys",
+      "revokeHint": "Sibillo unohtaa kirjautumisesi; palvelu voi yhä näyttää Sibillon yhdistettyjen sovellusten joukossa, mistä voit poistaa sen.",
+      "notConnectedError": "Ei yhdistetty",
+      "signingIn": "Kirjaudutaan sisään",
+      "completing": "Viimeistellään kirjautumista…",
+      "signInFailed": "Kirjautuminen ei onnistunut.",
+      "signedIn": "Yhdistetty palveluun {{name}}",
+      "back": "Takaisin palveluihin"
+    },
+    "add": {
+      "title": "Lisää MCP-palvelin",
+      "hint": "Sen osoite käyttää Streamable HTTP:tä. Seuraavaksi yhdistät tilisi, jos se tarvitsee sellaisen, ja valitset sen työkalut.",
+      "name": "Nimi",
+      "address": "Osoite",
+      "addressHint": "Esimerkiksi https://mcp.example.com/mcp tai kotitaloutesi verkon osoite, jonka sen pääkäyttäjä on avannut, kuten http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Etuliite",
+      "prefixHint": "Ehdotetaan nimestä: pieniä kirjaimia, numeroita ja yksittäisiä alaviivoja. Malli näkee sen työkalut muodossa etuliite__työkalu. Sitä ei voi muuttaa myöhemmin.",
+      "signIn": "Kirjautuminen",
+      "authHints": {
+        "auto": "Sibillo selvittää, tarvitseeko palvelin tiliä, tokenia vai kirjautumista.",
+        "none": "Palvelin ei tarvitse tiliä.",
+        "token": "Syötät oman tokenin, jonka olet luonut palvelussa.",
+        "oauth": "Kirjaudut sisään palveluun tililläsi."
+      },
+      "clientId": "Client ID (valinnainen)",
+      "clientIdHint": "Jätä se yleensä tyhjäksi: palvelu lukee Sibillon oman kuvauksen, kuten Home Assistant tekee, tai Sibillo rekisteröi itsensä. Jotkin palvelut, kuten GitHub, tarvitsevat sinne luodun OAuth-sovelluksen, jossa on aluksi mikä tahansa callback-osoite: kun palvelu on lisätty, sen oma callback-osoite näytetään tässä, ja se asetetaan sovellukseen.",
+      "clientSecret": "Client secret (valinnainen)",
+      "button": "Lisää",
+      "connecting": "Yhdistetään palvelimeen…",
+      "notAdded": "Palvelinta ei voitu lisätä.",
+      "taken": "Sinulla on jo palvelin tällä nimellä tai etuliitteellä, tai 20 palvelinta.",
+      "connectTitle": "Yhdistä palvelimeen {{name}}",
+      "connectHint": "{{name}} tarvitsee tilisi, jotta se voi luetella työkalunsa. Kukaan muu ei käytä sitä.",
+      "later": "Myöhemmin"
     },
     "review": {
       "title": "Palvelun {{name}} työkalut",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Palvelin luettelee yli 100 työkalua.",
         "requires_tasks": "Se toimii vain taustatehtävänä, mitä Sibillo ei tue.",
         "hidden_characters": "Sen nimi, otsikko tai kuvaus sisältää merkkejä, joita et näe tai jotka muuttavat lukujärjestystä."
-      }
-    },
-    "services": {
-      "title": "Palvelut",
-      "hint": "Palvelut, joihin kotitaloutesi on yhdistänyt avustajan. Niistä palveluista, jotka tarvitsevat tilin, yhdistä oma tilisi: kukaan muu ei käytä sitä, ja avustaja kysyy sinulta ennen jokaista työkalukutsua.",
-      "none": "Kotitaloutesi ei ole vielä yhdistänyt yhtään palvelua.",
-      "noneHint": "Kotitaloutesi pääkäyttäjien lisäämät palvelut ilmestyvät tähän, jotta voit yhdistää oman tilisi sinne, missä sitä tarvitaan.",
-      "tools": "Työkalut: {{tools}}",
-      "noAccount": "Tiliä ei tarvita.",
-      "state": {
-        "not_needed": "Tiliä ei tarvita",
-        "missing": "Ei yhdistetty",
-        "valid": "Yhdistetty",
-        "expired": "Kirjautuminen vanhentunut"
       },
-      "token": "Token",
-      "connect": "Yhdistä",
-      "leastRights": "Anna tokenille vain ne oikeudet, joita se tarvitsee, kuten vain luku -oikeus tai pääsy vain joihinkin repositorioihin.",
-      "signIn": "Kirjaudu sisään",
-      "disconnect": "Katkaise yhteys",
-      "revokeHint": "Sibillo unohtaa kirjautumisesi; palvelu voi yhä näyttää Sibillon yhdistettyjen sovellusten joukossa, mistä voit poistaa sen.",
-      "notConnectedError": "Ei yhdistetty",
-      "signingIn": "Kirjaudutaan sisään",
-      "completing": "Viimeistellään kirjautumista…",
-      "signInFailed": "Kirjautuminen ei onnistunut.",
-      "signedIn": "Yhdistetty palveluun {{name}}",
-      "back": "Takaisin palveluihin"
+      "use": "Käytä valittuja työkaluja"
+    },
+    "household": {
+      "title": "MCP-palvelimet",
+      "hint": "Jokainen jäsen lisää itse käyttämänsä palvelimet, vain itselleen: kukaan muu ei näe niitä, ei edes pääkäyttäjät.",
+      "allowed": "Jäsenet voivat käyttää MCP-palvelimia",
+      "allowedHint": "Kun tämä on pois päältä, kenenkään palvelimia ei käytetä, eikä uusia voi lisätä.",
+      "origins": "Sisäiset originit",
+      "originsHint": "Kotitalouden verkon osoitteet, joihin jokainen jäsen saa lisätä palvelimen, kuten Home Assistantin. Vain palvelimen ylläpitäjä muuttaa niitä.",
+      "noOrigins": "Ei mitään: jäsenten palvelimet tavoittavat vain julkisia https-osoitteita.",
+      "origin": "Origin",
+      "originHint": "Esimerkiksi http://homeassistant.local:8123: http tai https, isäntänimi ja portti, ei muuta.",
+      "addOrigin": "Lisää origin",
+      "removeOrigin": "Poista {{origin}}",
+      "saveOrigins": "Tallenna originit",
+      "notSaved": "Ei tallennettu"
     },
     "switches": {
       "title": "Palvelut",
-      "hint": "Jokainen kotitaloutesi yhdistämä palvelu ja sen pääkäyttäjän hyväksymät työkalut. Avustaja kysyy ennen jokaista työkalukutsua.",
+      "hint": "Jokainen palvelimesi ja ne työkalut, jotka olet hyväksynyt. Avustaja kysyy ennen jokaista niihin kohdistuvaa kutsua.",
       "noTools": "Ei vielä työkaluja",
-      "notConnected": "Tiliäsi ei ole yhdistetty: yhdistä se asetuksissa kohdassa Palvelut."
-    },
-    "permissions": {
-      "title": "Palvelut",
-      "hint": "Kiellä palvelu, niin kaikki sen työkalut poistuvat tältä käyttäjältä.",
-      "deny": "Kiellä"
+      "notConnected": "Tiliäsi ei ole yhdistetty: yhdistä se asetuksissa kohdassa Palvelut.",
+      "needsReview": "Jotkin sen työkaluista ovat muuttuneet: tarkista ne asetuksista kohdasta Palvelut."
     }
   },
   "taskSettings": {

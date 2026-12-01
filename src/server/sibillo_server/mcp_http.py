@@ -94,7 +94,7 @@ class _ServerTransport(httpx2.AsyncBaseTransport):
         self._checked = PublicEndpointTransport(resolve=resolve, allowed=allowed, schemes=schemes)
 
     async def handle_async_request(self, request: httpx2.Request) -> httpx2.Response:
-        exempt = self._origin is not None and _origin(str(request.url)) == self._origin
+        exempt = self._origin is not None and origin_of(str(request.url)) == self._origin
         transport = self._open if exempt else self._checked
         deadline = time.monotonic() + RESPONSE_SECONDS
         try:
@@ -111,7 +111,8 @@ class _ServerTransport(httpx2.AsyncBaseTransport):
         await self._checked.aclose()
 
 
-def _origin(url: str) -> str:
+def origin_of(url: str) -> str:
+    """The origin of an address, with its port, lowercase: as a household lists its internal origins (AGT-041)."""
     parts = urlsplit(url)
     port = parts.port or (443 if parts.scheme == "https" else 80)
     return f"{parts.scheme.lower()}://{(parts.hostname or '').lower()}:{port}"
@@ -129,11 +130,12 @@ def mcp_http_client(
 ) -> httpx2.AsyncClient:
     """The client that reaches a server's address, and its authorization server's, by the server's rules.
 
-    When the instance admin set the server's address, `server_url`'s origin may be any address (ADR-0064,
-    point 4); every other origin, such as an authorization server elsewhere, is checked (ADR-0128).
+    When the instance admin set the server's address, or it is at one of the household's internal origins,
+    `server_url`'s origin may be any address (ADR-0064, point 4, ADR-0157); every other origin, such as an
+    authorization server elsewhere, is checked (ADR-0128).
     """
     limit = httpx2.Timeout(timeout or READ_SECONDS, connect=CONNECT_SECONDS)
-    origin = _origin(server_url) if private_network and server_url is not None else None
+    origin = origin_of(server_url) if private_network and server_url is not None else None
     return httpx2.AsyncClient(
         transport=_ServerTransport(origin=origin, resolve=resolve, allowed=allowed, schemes=schemes),
         headers=headers,

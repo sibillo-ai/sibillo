@@ -1013,42 +1013,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Averiguar",
       "none": "Sen inicio de sesión",
-      "token": "Token propio de cada persoa",
-      "oauth": "Cada persoa inicia sesión"
+      "token": "Un token teu",
+      "oauth": "Iniciar sesión no servizo"
     },
-    "admin": {
-      "title": "Servidores MCP",
-      "hint": "Servizos que o asistente pode usar a través do Model Context Protocol, como Home Assistant ou GitHub. Ti escolles que ferramentas de cada servidor pode usar o fogar; o asistente pregunta antes de cada uso de ferramenta. As persoas que necesiten unha conta conectan a súa.",
+    "services": {
+      "title": "Servizos",
+      "hint": "Servizos aos que conectas o asistente a través do Model Context Protocol, como o teu correo, o teu calendario ou Home Assistant. Son só teus: ti escolle cales das súas ferramentas pode usar o asistente, e el pregúntache antes de cada uso de ferramenta.",
       "none": "Aínda non hai ningún servidor.",
-      "noneHint": "Un servidor MCP achega ao asistente as ferramentas dun servizo, como Home Assistant ou GitHub. Ti escolles cales pode usar.",
+      "noneHint": "Un servidor MCP achega ao asistente as ferramentas dun servizo, como o teu calendario, o teu correo ou Home Assistant. Engade un, conecta a túa conta e escolle as ferramentas que pode usar.",
       "add": "Engadir un servidor",
-      "addTitle": "Engadir un servidor MCP",
-      "addHint": "O seu enderezo usa Streamable HTTP. Revisas as súas ferramentas despois de engadilo.",
-      "name": "Nome",
-      "prefix": "Prefixo",
-      "prefixHint": "Letras minúsculas, díxitos e guións baixos individuais, como home. O modelo ve as súas ferramentas como prefix__tool. Non se pode cambiar despois.",
-      "address": "Enderezo",
-      "addressHint": "Como https://api.example.com/mcp, ou http://homeassistant.local:8123/api/mcp na rede do fogar.",
-      "signIn": "Inicio de sesión",
-      "authHints": {
-        "none": "O servidor non precisa conta.",
-        "token": "Cada persoa introduce un token propio, creado no servizo.",
-        "oauth": "Cada persoa inicia sesión no servizo coa súa propia conta."
-      },
-      "clientId": "ID de cliente (opcional)",
-      "clientIdHint": "Normalmente déixao baleiro: o servizo le a propia descrición de Sibillo, como fai Home Assistant, ou Sibillo rexístrase por si mesmo. Algúns servizos, como GitHub, precisan unha aplicación OAuth creada alí, cunha callback calquera por agora: unha vez engadido o servizo, a súa propia callback aparece aquí, para configurala na aplicación.",
-      "clientSecret": "Segredo de cliente (opcional)",
-      "addButton": "Engadir",
-      "connecting": "Conectando co servidor…",
-      "notAdded": "Non se puido engadir o servidor.",
-      "taken": "Xa existe un servidor con este nome ou prefixo, ou o fogar xa ten 20 servidores.",
-      "accepted": "{{accepted}} de {{total}} ferramentas aceptadas",
-      "changedCount_one": "Ferramentas cambiadas desde que se aceptaron: {{count}}",
-      "changedCount_other": "Ferramentas cambiadas desde que se aceptaron: {{count}}",
-      "connectToList": "Conecta a túa propia conta en Servizos para listar as súas ferramentas.",
-      "callback": "Callback para rexistrar no servizo:",
-      "off": "Desactivado para todos",
+      "off": "O administrador do teu fogar desactivou os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
+      "denied": "O administrador do teu fogar retirouche os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
+      "tools": "Ferramentas: {{tools}}",
+      "noTools": "Aínda non hai ningunha ferramenta escollida.",
+      "needsReview": "Necesita revisión",
+      "callback": "URL de retorno que rexistrar no servizo:",
       "review": "Revisar ferramentas",
       "reviewLabel": "Revisar as ferramentas de {{name}}",
       "refresh": "Actualizar",
@@ -1056,11 +1037,53 @@
       "refreshing": "Actualizando…",
       "refreshed": "{{name}}: ferramentas listadas de novo",
       "notRefreshed": "Non se puideron listar as ferramentas",
-      "switchOff": "Desactivar",
-      "switchOn": "Activar",
-      "removeLabel": "Quitar {{name}}",
-      "removeTitle": "Quitar {{name}}?",
-      "removeBody": "As súas ferramentas desaparecen de todas as conversas e esquécense as conexións de conta de todos con el."
+      "removeLabel": "Eliminar {{name}}",
+      "removeTitle": "Eliminar {{name}}?",
+      "removeBody": "As súas ferramentas saen das túas conversas e tarefas, e a túa conexión con el esquécese.",
+      "state": {
+        "not_needed": "Non se precisa conta",
+        "missing": "Non conectada",
+        "valid": "Conectada",
+        "expired": "Inicio de sesión caducado"
+      },
+      "token": "Token",
+      "connect": "Conectar",
+      "leastRights": "Dálle ao token os mínimos permisos que necesite, como acceso de só lectura, ou acceso só a algúns repositorios.",
+      "signIn": "Iniciar sesión",
+      "disconnect": "Desconectar",
+      "revokeHint": "Sibillo esquece o teu inicio de sesión; o servizo pode seguir listando Sibillo entre as túas aplicacións conectadas, onde podes quitalo.",
+      "notConnectedError": "Non conectada",
+      "signingIn": "Iniciando sesión",
+      "completing": "Rematando o inicio de sesión…",
+      "signInFailed": "O inicio de sesión non funcionou.",
+      "signedIn": "Conectada a {{name}}",
+      "back": "Volver a Servizos"
+    },
+    "add": {
+      "title": "Engadir un servidor MCP",
+      "hint": "O seu enderezo fala Streamable HTTP. A continuación, conecta a túa conta, se precisa unha, e escolle as súas ferramentas.",
+      "name": "Nome",
+      "address": "Enderezo",
+      "addressHint": "Como https://mcp.example.com/mcp, ou un enderezo da rede do teu fogar que o seu administrador abriu, como http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefixo",
+      "prefixHint": "Propónse a partir do nome: letras minúsculas, díxitos e guións baixos individuais. O modelo ve as súas ferramentas como prefix__tool. Non se pode cambiar despois.",
+      "signIn": "Iniciar sesión",
+      "authHints": {
+        "auto": "Sibillo averigua se o servidor non precisa conta, un token ou iniciar sesión.",
+        "none": "O servidor non precisa conta.",
+        "token": "Introduces un token teu, creado no servizo.",
+        "oauth": "Inicias sesión no servizo coa túa conta."
+      },
+      "clientId": "ID de cliente (opcional)",
+      "clientIdHint": "Normalmente déixao baleiro: o servizo le a descrición propia de Sibillo, como fai Home Assistant, ou Sibillo rexístrase por si mesmo. Algúns servizos, como GitHub, precisan unha aplicación OAuth creada alí, cunha URL de retorno calquera por agora: unha vez engadido o servizo, a súa propia URL de retorno móstrase aquí, para configurala na aplicación.",
+      "clientSecret": "Segredo de cliente (opcional)",
+      "button": "Engadir",
+      "connecting": "Conectando co servidor…",
+      "notAdded": "Non se puido engadir o servidor.",
+      "taken": "Xa tes un servidor con este nome ou prefixo, ou 20 servidores.",
+      "connectTitle": "Conectar con {{name}}",
+      "connectHint": "{{name}} precisa a túa conta para listar as súas ferramentas. Ninguén máis a usa.",
+      "later": "Máis tarde"
     },
     "review": {
       "title": "Ferramentas de {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "O servidor lista máis de 100 ferramentas.",
         "requires_tasks": "Só funciona como tarefa en segundo plano, que Sibillo non admite.",
         "hidden_characters": "O seu nome, título ou descrición contén caracteres que non podes ver, ou que cambian a orde de lectura."
-      }
-    },
-    "services": {
-      "title": "Servizos",
-      "hint": "Servizos aos que o teu fogar conectou o asistente. Para os que precisan conta, conecta a túa: ninguén máis a usa, e o asistente pregúntache antes de cada uso de ferramenta.",
-      "none": "O teu fogar aínda non conectou ningún servizo.",
-      "noneHint": "Os servizos que engadan os administradores do teu fogar aparecen aquí, para que conectes a túa propia conta cando faga falta.",
-      "tools": "Ferramentas: {{tools}}",
-      "noAccount": "Non se precisa conta.",
-      "state": {
-        "not_needed": "Non se precisa conta",
-        "missing": "Non conectada",
-        "valid": "Conectada",
-        "expired": "Inicio de sesión caducado"
       },
-      "token": "Token",
-      "connect": "Conectar",
-      "leastRights": "Dálle ao token os mínimos permisos que necesite, como acceso de só lectura, ou acceso só a algúns repositorios.",
-      "signIn": "Iniciar sesión",
-      "disconnect": "Desconectar",
-      "revokeHint": "Sibillo esquece o teu inicio de sesión; o servizo pode seguir listando Sibillo entre as túas aplicacións conectadas, onde podes quitalo.",
-      "notConnectedError": "Non conectada",
-      "signingIn": "Iniciando sesión",
-      "completing": "Rematando o inicio de sesión…",
-      "signInFailed": "O inicio de sesión non funcionou.",
-      "signedIn": "Conectada a {{name}}",
-      "back": "Volver a Servizos"
+      "use": "Usar as ferramentas escollidas"
+    },
+    "household": {
+      "title": "Servidores MCP",
+      "hint": "Cada membro engade os servidores que usa, só para si: ninguén máis os ve, administradores incluídos.",
+      "allowed": "Os membros poden usar servidores MCP",
+      "allowedHint": "Cando está desactivado, non se usan os servidores de ninguén e non se pode engadir ningún.",
+      "origins": "Orixes internas",
+      "originsHint": "Enderezos da rede do fogar nos que cada membro pode engadir un servidor, como o de Home Assistant. Só o administrador do servidor os cambia.",
+      "noOrigins": "Ningunha: os servidores dos membros só acceden a enderezos https públicos.",
+      "origin": "Orixe",
+      "originHint": "Como http://homeassistant.local:8123: http ou https, un host e un porto, e nada máis.",
+      "addOrigin": "Engadir unha orixe",
+      "removeOrigin": "Eliminar {{origin}}",
+      "saveOrigins": "Gardar orixes",
+      "notSaved": "Non gardado"
     },
     "switches": {
       "title": "Servizos",
-      "hint": "Cada servizo conectado polo teu fogar, coas ferramentas que aceptou o administrador do fogar. O asistente pregúntache antes de cada uso de ferramenta.",
+      "hint": "Cada un dos teus servidores, coas ferramentas que aceptaches. O asistente pregunta antes de cada uso dunha delas.",
       "noTools": "Aínda non hai ferramentas",
-      "notConnected": "A túa conta non está conectada: conéctaa en Configuración, en Servizos."
-    },
-    "permissions": {
-      "title": "Servizos",
-      "hint": "Denega un servizo para quitar todas as súas ferramentas a este usuario.",
-      "deny": "Denegar"
+      "notConnected": "A túa conta non está conectada: conéctaa en Configuración, en Servizos.",
+      "needsReview": "Algunhas das súas ferramentas cambiaron: revisa esas ferramentas en Configuración, en Servizos."
     }
   },
   "taskSettings": {

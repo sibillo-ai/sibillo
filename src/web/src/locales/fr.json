@@ -1029,55 +1029,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Découvrir",
       "none": "Aucune connexion",
-      "token": "Le token personnel de chaque personne",
-      "oauth": "Chaque personne se connecte"
+      "token": "Un jeton à toi",
+      "oauth": "Se connecter au service"
     },
-    "admin": {
-      "title": "Serveurs MCP",
-      "hint": "Des services que l'assistant peut utiliser via le Model Context Protocol, comme Home Assistant ou GitHub. Tu choisis quels outils de chaque serveur le foyer peut utiliser ; l'assistant demande avant chaque appel d'outil. Les personnes qui ont besoin d'un compte connectent le leur.",
+    "services": {
+      "title": "Services",
+      "hint": "Services que tu connectes à l'assistant via le Model Context Protocol, comme ta messagerie, ton agenda ou Home Assistant. Ils n'appartiennent qu'à toi : tu choisis lesquels de leurs outils l'assistant peut utiliser, et il te demande avant chaque appel d'outil.",
       "none": "Aucun serveur pour l'instant.",
-      "noneHint": "Un serveur MCP met à disposition de l'assistant les outils d'un service, comme Home Assistant ou GitHub. Tu choisis ceux qu'il peut utiliser.",
+      "noneHint": "Un serveur MCP apporte à l'assistant les outils d'un service, comme ton agenda, ta messagerie ou Home Assistant. Ajoutes-en un, connecte ton compte et choisis les outils qu'il peut utiliser.",
       "add": "Ajouter un serveur",
-      "addTitle": "Ajouter un serveur MCP",
-      "addHint": "Son adresse utilise Streamable HTTP. Tu passes en revue ses outils après l'avoir ajouté.",
-      "name": "Nom",
-      "prefix": "Préfixe",
-      "prefixHint": "Lettres minuscules, chiffres et traits de soulignement simples, par exemple home. Le modèle voit ses outils sous la forme prefix__tool. Il ne peut pas être modifié plus tard.",
-      "address": "Adresse",
-      "addressHint": "Par exemple https://api.example.com/mcp, ou http://homeassistant.local:8123/api/mcp sur le réseau du foyer.",
-      "signIn": "Connexion",
-      "authHints": {
-        "none": "Le serveur n'a pas besoin de compte.",
-        "token": "Chaque personne saisit son propre jeton, créé auprès du service.",
-        "oauth": "Chaque personne se connecte au service avec son propre compte."
-      },
-      "clientId": "ID client (facultatif)",
-      "clientIdHint": "En général, laisse-le vide : le service lit la description de Sibillo, comme le fait Home Assistant, ou Sibillo s'enregistre lui-même. Certains services, comme GitHub, nécessitent qu'une application OAuth y soit créée, avec n'importe quelle URL de rappel pour l'instant : une fois le service ajouté, sa propre URL de rappel s'affiche ici, à renseigner dans l'application.",
-      "clientSecret": "Secret client (facultatif)",
-      "addButton": "Ajouter",
-      "connecting": "Connexion au serveur…",
-      "notAdded": "Le serveur n'a pas pu être ajouté.",
-      "taken": "Un serveur avec ce nom ou ce préfixe existe déjà, ou le foyer a déjà 20 serveurs.",
-      "accepted": "{{accepted}} sur {{total}} outils acceptés",
-      "changedCount_one": "Outils modifiés depuis l'acceptation : {{count}}",
-      "changedCount_many": "Outils modifiés depuis l'acceptation : {{count}}",
-      "changedCount_other": "Outils modifiés depuis l'acceptation : {{count}}",
-      "connectToList": "Connecte ton propre compte dans Services pour lister ses outils.",
+      "off": "L'administrateur de ton foyer a désactivé les serveurs MCP : tes serveurs ne sont pas utilisés, et aucun ne peut être ajouté.",
+      "denied": "L'administrateur de ton foyer t'a retiré les serveurs MCP : tes serveurs ne sont pas utilisés, et aucun ne peut être ajouté.",
+      "tools": "Outils : {{tools}}",
+      "noTools": "Aucun outil choisi pour l'instant.",
+      "needsReview": "À vérifier",
       "callback": "URL de rappel à enregistrer auprès du service :",
-      "off": "Désactivé pour tout le monde",
       "review": "Vérifier les outils",
       "reviewLabel": "Vérifier les outils de {{name}}",
       "refresh": "Actualiser",
       "refreshLabel": "Actualiser {{name}}",
       "refreshing": "Actualisation…",
       "refreshed": "{{name}} : outils listés à nouveau",
-      "notRefreshed": "Les outils n'ont pas pu être listés",
-      "switchOff": "Désactiver",
-      "switchOn": "Activer",
+      "notRefreshed": "Impossible de lister les outils",
       "removeLabel": "Supprimer {{name}}",
       "removeTitle": "Supprimer {{name}} ?",
-      "removeBody": "Ses outils disparaissent de toutes les conversations, et les connexions de compte de chacun à ce service sont oubliées."
+      "removeBody": "Ses outils sont retirés de tes conversations et de tes tâches, et ta connexion à ce serveur est oubliée.",
+      "state": {
+        "not_needed": "Aucun compte nécessaire",
+        "missing": "Non connecté",
+        "valid": "Connecté",
+        "expired": "Connexion expirée"
+      },
+      "token": "Jeton",
+      "connect": "Connecter",
+      "leastRights": "Donne au jeton le moins de droits possible, comme un accès en lecture seule, ou l'accès à certains dépôts uniquement.",
+      "signIn": "Se connecter",
+      "disconnect": "Déconnecter",
+      "revokeHint": "Sibillo oublie ta connexion ; le service peut encore lister Sibillo parmi tes applications connectées, où tu peux le supprimer.",
+      "notConnectedError": "Non connecté",
+      "signingIn": "Connexion en cours",
+      "completing": "Finalisation de la connexion…",
+      "signInFailed": "La connexion n'a pas fonctionné.",
+      "signedIn": "Connexion à {{name}} réussie",
+      "back": "Retour aux services"
+    },
+    "add": {
+      "title": "Ajouter un serveur MCP",
+      "hint": "Son adresse utilise le protocole Streamable HTTP. Ensuite, tu connectes ton compte, s'il en faut un, et tu choisis ses outils.",
+      "name": "Nom",
+      "address": "Adresse",
+      "addressHint": "Par exemple https://mcp.example.com/mcp, ou une adresse du réseau de ton foyer que son administrateur a ouverte, comme http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Préfixe",
+      "prefixHint": "Proposé à partir du nom : lettres minuscules, chiffres et traits de soulignement simples. Le modèle voit ses outils comme préfixe__outil. Il ne pourra pas être modifié par la suite.",
+      "signIn": "Connexion",
+      "authHints": {
+        "auto": "Sibillo détermine si le serveur n'a besoin d'aucun compte, d'un jeton ou d'une connexion.",
+        "none": "Le serveur n'a besoin d'aucun compte.",
+        "token": "Tu saisis un jeton à toi, créé auprès du service.",
+        "oauth": "Tu te connectes au service avec ton compte."
+      },
+      "clientId": "ID client (facultatif)",
+      "clientIdHint": "Laisse-le généralement vide : le service lit la description que Sibillo fournit, comme le fait Home Assistant, ou Sibillo s'enregistre lui-même. Certains services, comme GitHub, nécessitent qu'une application OAuth y soit créée, avec n'importe quelle URL de rappel pour l'instant : une fois le service ajouté, son URL de rappel s'affiche ici, à renseigner dans l'application.",
+      "clientSecret": "Secret client (facultatif)",
+      "button": "Ajouter",
+      "connecting": "Connexion au serveur…",
+      "notAdded": "Le serveur n'a pas pu être ajouté.",
+      "taken": "Tu as déjà un serveur avec ce nom ou ce préfixe, ou 20 serveurs.",
+      "connectTitle": "Connexion à {{name}}",
+      "connectHint": "{{name}} a besoin de ton compte pour lister ses outils. Personne d'autre ne l'utilise.",
+      "later": "Plus tard"
     },
     "review": {
       "title": "Outils de {{name}}",
@@ -1106,44 +1128,30 @@
         "too_many_tools": "Le serveur liste plus de 100 outils.",
         "requires_tasks": "Il ne fonctionne qu'en tâche d'arrière-plan, ce que Sibillo ne prend pas en charge.",
         "hidden_characters": "Son nom, son titre ou sa description contient des caractères que tu ne peux pas voir, ou qui changent l'ordre de lecture."
-      }
-    },
-    "services": {
-      "title": "Services",
-      "hint": "Services auxquels ton foyer a connecté l'assistant. Pour ceux qui nécessitent un compte, connecte le tien : personne d'autre ne l'utilise, et l'assistant te demande avant chaque appel.",
-      "none": "Ton foyer n'a encore connecté aucun service.",
-      "noneHint": "Les services ajoutés par les administrateurs de ton foyer apparaissent ici, pour que tu connectes ton propre compte là où c'est nécessaire.",
-      "tools": "Outils : {{tools}}",
-      "noAccount": "Aucun compte nécessaire.",
-      "state": {
-        "not_needed": "Aucun compte nécessaire",
-        "missing": "Non connecté",
-        "valid": "Connecté",
-        "expired": "Connexion expirée"
       },
-      "token": "Jeton",
-      "connect": "Connecter",
-      "leastRights": "Donne au jeton le moins de droits possible, comme un accès en lecture seule, ou l'accès à certains dépôts uniquement.",
-      "signIn": "Se connecter",
-      "disconnect": "Déconnecter",
-      "revokeHint": "Sibillo oublie ta connexion ; le service peut encore lister Sibillo parmi tes applications connectées, où tu peux le supprimer.",
-      "notConnectedError": "Non connecté",
-      "signingIn": "Connexion en cours",
-      "completing": "Finalisation de la connexion…",
-      "signInFailed": "La connexion n'a pas fonctionné.",
-      "signedIn": "Connexion à {{name}} réussie",
-      "back": "Retour aux services"
+      "use": "Utiliser les outils choisis"
+    },
+    "household": {
+      "title": "Serveurs MCP",
+      "hint": "Chaque membre ajoute les serveurs qu'il utilise, pour lui seul : personne d'autre ne les voit, pas même les administrateurs.",
+      "allowed": "Les membres peuvent utiliser des serveurs MCP",
+      "allowedHint": "Lorsqu'elle est désactivée, aucun serveur n'est utilisé et aucun ne peut être ajouté.",
+      "origins": "Origines internes",
+      "originsHint": "Adresses du réseau du foyer auxquelles chaque membre peut ajouter un serveur, comme celle de Home Assistant. Seul l'administrateur du serveur peut les modifier.",
+      "noOrigins": "Aucune : les serveurs des membres ne peuvent atteindre que des adresses https publiques.",
+      "origin": "Origine",
+      "originHint": "Par exemple http://homeassistant.local:8123 : http ou https, un hôte et un port, et rien d'autre.",
+      "addOrigin": "Ajouter une origine",
+      "removeOrigin": "Supprimer {{origin}}",
+      "saveOrigins": "Enregistrer les origines",
+      "notSaved": "Non enregistré"
     },
     "switches": {
       "title": "Services",
-      "hint": "Chaque service connecté par ton foyer, avec les outils acceptés par son administrateur. L'assistant demande avant chaque appel à l'un d'eux.",
+      "hint": "Chacun de tes serveurs, avec les outils que tu as acceptés. L'assistant te demande avant chaque appel d'outil à l'un d'eux.",
       "noTools": "Aucun outil pour l'instant",
-      "notConnected": "Ton compte n'est pas connecté : connecte-le dans Paramètres, à la section Services."
-    },
-    "permissions": {
-      "title": "Services",
-      "hint": "Refuse un service pour retirer tous ses outils à cet utilisateur.",
-      "deny": "Refuser"
+      "notConnected": "Ton compte n'est pas connecté : connecte-le dans Paramètres, à la section Services.",
+      "needsReview": "Certains de ses outils ont changé : vérifie-les dans les Paramètres, sous Services."
     }
   },
   "taskSettings": {

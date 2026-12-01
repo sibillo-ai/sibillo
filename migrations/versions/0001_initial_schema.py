@@ -36,6 +36,7 @@ CONTRACT_TABLES = (
     "connections",
     "connection_models",
     "served_context_windows",
+    "tenant_mcp_settings",
     "mcp_servers",
     "mcp_server_tools",
     "mcp_server_events",
@@ -72,7 +73,7 @@ EGRESS_WRITER = (
     " OR (set_by = 'user' AND user_id = app_user_id()))"
 )
 # Tables of a tenant that every user of it reads and its tenant admins change (ADR-0069).
-TENANT_TABLES = ("connections", "connection_models", "mcp_servers", "mcp_server_tools", "mcp_server_events")
+TENANT_TABLES = ("connections", "connection_models")
 PRIVATE_TABLES = (
     "folders",
     "user_settings",
@@ -89,6 +90,9 @@ PRIVATE_TABLES = (
     "usage_ledger",
     "audit_events",
     "notification_subscriptions",
+    "mcp_servers",
+    "mcp_server_tools",
+    "mcp_server_events",
     "mcp_credentials",
     "mcp_sign_ins",
     "tasks",
@@ -482,11 +486,22 @@ TABLES = [
       FOREIGN KEY (tenant_id, connection_id) REFERENCES connections (tenant_id, id) ON DELETE CASCADE
     )
     """,
-    # A household's remote MCP servers (AGT-019, ADR-0064, ADR-0099, ADR-0100).
+    # Whether a household's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041,
+    # ADR-0157). A household without a row allows servers and has no internal origins.
+    """
+    CREATE TABLE tenant_mcp_settings (
+      tenant_id uuid PRIMARY KEY REFERENCES tenants (id),
+      servers_allowed boolean NOT NULL DEFAULT true,
+      internal_origins text[] NOT NULL DEFAULT '{}' CHECK (cardinality(internal_origins) <= 20),
+      updated_at timestamptz NOT NULL
+    )
+    """,
+    # Each user's own remote MCP servers (AGT-019, ADR-0064, ADR-0099, ADR-0100, ADR-0157).
     """
     CREATE TABLE mcp_servers (
       id uuid PRIMARY KEY,
-      tenant_id uuid NOT NULL REFERENCES tenants (id),
+      tenant_id uuid NOT NULL,
+      owner_id uuid NOT NULL,
       name text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
       prefix text NOT NULL CHECK (char_length(prefix) <= 20 AND prefix ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'),
       url text NOT NULL,
@@ -496,22 +511,23 @@ TABLES = [
       oauth jsonb,
       oauth_client_secret_ciphertext bytea,
       private_network boolean NOT NULL DEFAULT false,
-      enabled boolean NOT NULL DEFAULT true,
       server_name text,
       server_version text,
       listed_at timestamptz,
       created_at timestamptz NOT NULL,
       updated_at timestamptz NOT NULL,
-      UNIQUE (tenant_id, name),
-      UNIQUE (tenant_id, prefix),
-      UNIQUE (tenant_id, id),
-      CHECK ((oauth IS NOT NULL) = (auth = 'oauth'))
+      UNIQUE (owner_id, name),
+      UNIQUE (owner_id, prefix),
+      UNIQUE (tenant_id, owner_id, id),
+      CHECK ((oauth IS NOT NULL) = (auth = 'oauth')),
+      FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
     )
     """,
     # The tools of a remote MCP server, as last listed and as accepted (AGT-028, ADR-0099).
     """
     CREATE TABLE mcp_server_tools (
       tenant_id uuid NOT NULL,
+      owner_id uuid NOT NULL,
       server_id uuid NOT NULL,
       name text NOT NULL CHECK (name <> ''),
       listed jsonb,
@@ -522,7 +538,7 @@ TABLES = [
       ),
       accepted_at timestamptz,
       PRIMARY KEY (server_id, name),
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE,
       CHECK ((accepted IS NULL) = (accepted_at IS NULL))
     )
     """,
@@ -530,6 +546,7 @@ TABLES = [
     """
     CREATE TABLE mcp_server_events (
       tenant_id uuid NOT NULL,
+      owner_id uuid NOT NULL,
       server_id uuid NOT NULL,
       name text NOT NULL CHECK (name <> ''),
       listed jsonb,
@@ -539,7 +556,7 @@ TABLES = [
       ),
       accepted_at timestamptz,
       PRIMARY KEY (server_id, name),
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE,
       CHECK ((accepted IS NULL) = (accepted_at IS NULL))
     )
     """,
@@ -591,7 +608,7 @@ TABLES = [
       UNIQUE NULLS NOT DISTINCT (task_id, tool, arguments),
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
       FOREIGN KEY (tenant_id, owner_id, task_id) REFERENCES tasks (tenant_id, owner_id, id) ON DELETE CASCADE,
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE
     )
     """,
     # What fires a task (TSK-003, TSK-007, TSK-008, DEV-015, ADR-0106, ADR-0150).
@@ -629,7 +646,7 @@ TABLES = [
       CHECK ((kind = 'device_event') = (device_id IS NOT NULL)),
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
       FOREIGN KEY (tenant_id, owner_id, task_id) REFERENCES tasks (tenant_id, owner_id, id) ON DELETE CASCADE,
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE,
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE,
       FOREIGN KEY (tenant_id, owner_id, device_id)
         REFERENCES device_sessions (tenant_id, user_id, id) ON DELETE CASCADE
     )
@@ -1020,9 +1037,9 @@ TABLES = [
       status text NOT NULL CHECK (status IN ('valid', 'expired')),
       created_at timestamptz NOT NULL,
       updated_at timestamptz NOT NULL,
-      UNIQUE (server_id, owner_id),
+      UNIQUE (server_id),
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE
     )
     """,
     # OAuth sign-ins waiting for their redirect (AGT-031, ADR-0100).
@@ -1038,7 +1055,7 @@ TABLES = [
       created_at timestamptz NOT NULL,
       expires_at timestamptz NOT NULL,
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
-      FOREIGN KEY (tenant_id, server_id) REFERENCES mcp_servers (tenant_id, id) ON DELETE CASCADE
+      FOREIGN KEY (tenant_id, owner_id, server_id) REFERENCES mcp_servers (tenant_id, owner_id, id) ON DELETE CASCADE
     )
     """,
     # The firings of a task that wait, run or ran: one firing, one conversation (TSK-002, TSK-009, ADR-0106).
@@ -1074,16 +1091,12 @@ TABLES = [
     CREATE TABLE tool_permissions (
       tenant_id uuid NOT NULL,
       user_id uuid NOT NULL,
-      subject_kind text NOT NULL CHECK (subject_kind IN ('tool', 'class', 'server')),
+      subject_kind text NOT NULL CHECK (subject_kind IN ('tool', 'class')),
       subject text NOT NULL CHECK (
         (subject_kind = 'tool' AND subject = ANY({TOOL_NAMES}))
         OR (subject_kind = 'class' AND subject = ANY({CAPABILITY_CLASSES}))
-        OR (subject_kind = 'server' AND subject ~ '^[0-9a-f-]{{36}}$')
       ),
-      -- A server is only ever denied (AGT-029, ADR-0099).
-      setting text NOT NULL CHECK (
-        setting IN ('allow', 'ask', 'deny') AND (subject_kind <> 'server' OR setting = 'deny')
-      ),
+      setting text NOT NULL CHECK (setting IN ('allow', 'ask', 'deny')),
       updated_at timestamptz NOT NULL,
       PRIMARY KEY (tenant_id, user_id, subject_kind, subject),
       FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
@@ -1250,6 +1263,33 @@ TRIGGERS = [
     """
     CREATE TRIGGER mcp_servers_guard BEFORE INSERT OR UPDATE ON mcp_servers
     FOR EACH ROW EXECUTE FUNCTION mcp_servers_guard()
+    """,
+    # Only the instance admin opens origins of the household's network to every user's servers (AGT-041,
+    # ADR-0157); other tenant admins change the rest of the row.
+    """
+    CREATE FUNCTION tenant_mcp_settings_guard() RETURNS trigger LANGUAGE plpgsql
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+    BEGIN
+      IF public.app_is_instance_admin() THEN
+        RETURN NEW;
+      END IF;
+      -- An upsert that keeps the household's origins is an insert first, before its conflict is found.
+      IF TG_OP = 'INSERT' AND cardinality(NEW.internal_origins) > 0 AND NOT EXISTS (
+           SELECT 1 FROM public.tenant_mcp_settings s
+           WHERE s.tenant_id = NEW.tenant_id AND s.internal_origins = NEW.internal_origins
+         )
+         OR TG_OP = 'UPDATE' AND NEW.internal_origins IS DISTINCT FROM OLD.internal_origins THEN
+        RAISE EXCEPTION 'only the instance admin changes the internal origins'
+          USING ERRCODE = 'insufficient_privilege';
+      END IF;
+      RETURN NEW;
+    END
+    $$
+    """,
+    """
+    CREATE TRIGGER tenant_mcp_settings_guard BEFORE INSERT OR UPDATE ON tenant_mcp_settings
+    FOR EACH ROW EXECUTE FUNCTION tenant_mcp_settings_guard()
     """,
     # Disabling an account, and giving it a new initial password, revoke its
     # sessions; a new initial password also forgets its notification
@@ -1596,7 +1636,8 @@ PRE_AUTHENTICATION_FUNCTIONS = [
     $$
     """,
     # The work of tasks, found before any request context (ADR-0106): only identifiers, so the worker does it
-    # under the owner's context. Nothing of a paused task or of a disabled account is due.
+    # under the owner's context. Nothing of a paused task or of a disabled account is due, nor the events of a
+    # household that turned remote MCP servers off (AGT-029, ADR-0157).
     """
     CREATE FUNCTION due_task_triggers()
     RETURNS TABLE (trigger_id uuid, task_id uuid, tenant_id uuid, owner_id uuid, work text)
@@ -1608,11 +1649,14 @@ PRE_AUTHENTICATION_FUNCTIONS = [
       FROM public.task_triggers g
       JOIN public.tasks t ON t.id = g.task_id
       JOIN public.users u ON u.tenant_id = g.tenant_id AND u.id = g.owner_id
+      LEFT JOIN public.tenant_mcp_settings m ON m.tenant_id = g.tenant_id
       WHERE t.paused_at IS NULL AND u.disabled_at IS NULL AND (
         (g.kind = 'schedule' AND g.next_fire_at <= now())
-        OR (g.kind = 'mcp_event' AND g.delivery = 'poll' AND g.next_poll_at <= now())
-        OR (g.kind = 'mcp_event' AND g.delivery = 'webhook'
-            AND (g.refresh_before IS NULL OR g.refresh_before < now() + interval '10 minutes'))
+        OR (g.kind = 'mcp_event' AND coalesce(m.servers_allowed, true) AND (
+          (g.delivery = 'poll' AND g.next_poll_at <= now())
+          OR (g.delivery = 'webhook'
+              AND (g.refresh_before IS NULL OR g.refresh_before < now() + interval '10 minutes'))
+        ))
       )
     $$
     """,
@@ -1656,7 +1700,9 @@ PRE_AUTHENTICATION_FUNCTIONS = [
       FROM public.task_triggers g
       JOIN public.tasks t ON t.id = g.task_id
       JOIN public.users u ON u.tenant_id = g.tenant_id AND u.id = g.owner_id
+      LEFT JOIN public.tenant_mcp_settings m ON m.tenant_id = g.tenant_id
       WHERE g.id = $1 AND g.kind = 'mcp_event' AND g.delivery = 'webhook' AND u.disabled_at IS NULL
+        AND coalesce(m.servers_allowed, true)
     $$
     """,
     # Whether any household has a default model, for /health before any
@@ -2135,6 +2181,21 @@ APPLICATION_POLICIES = [
             ("DELETE", "USING (tenant_id = app_tenant_id() AND app_is_tenant_admin())"),
         )
     ),
+    # Every user's requests and runs read the household's settings of servers; tenant admins change them, and a
+    # trigger keeps the internal origins to the instance admin (AGT-029, AGT-041, ADR-0157).
+    *(
+        f"CREATE POLICY tenant_mcp_settings_app_{operation.lower()} ON tenant_mcp_settings"
+        f" FOR {operation} TO sibillo_app {clause}"
+        for operation, clause in (
+            ("SELECT", "USING (tenant_id = app_tenant_id())"),
+            ("INSERT", "WITH CHECK (tenant_id = app_tenant_id() AND app_is_tenant_admin())"),
+            (
+                "UPDATE",
+                "USING (tenant_id = app_tenant_id() AND app_is_tenant_admin())"
+                " WITH CHECK (tenant_id = app_tenant_id() AND app_is_tenant_admin())",
+            ),
+        )
+    ),
     # Users read their own budget, which the gateway checks; tenant admins read and change everyone's (MOD-004,
     # ADR-0145).
     *(
@@ -2215,6 +2276,8 @@ OWNER_POLICIES = [
     "CREATE POLICY connections_owner_select ON connections FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY tasks_owner_select ON tasks FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY task_triggers_owner_select ON task_triggers FOR SELECT TO sibillo_owner USING (true)",
+    # Whether a household allows remote MCP servers, for the functions of tasks (AGT-029, ADR-0157).
+    "CREATE POLICY tenant_mcp_settings_owner_select ON tenant_mcp_settings FOR SELECT TO sibillo_owner USING (true)",
     "CREATE POLICY task_firings_owner_select ON task_firings FOR SELECT TO sibillo_owner USING (true)",
 ]
 
@@ -2263,6 +2326,7 @@ PRIVILEGES = [
     "GRANT SELECT, INSERT, UPDATE, DELETE ON run_followers TO sibillo_app",
     "GRANT SELECT, INSERT ON usage_ledger TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON connections, connection_models TO sibillo_app",
+    "GRANT SELECT, INSERT, UPDATE ON tenant_mcp_settings TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON mcp_servers, mcp_server_tools, mcp_credentials TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON mcp_sign_ins TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE ON served_context_windows TO sibillo_app",
@@ -2337,6 +2401,7 @@ def downgrade() -> None:
             "DROP FUNCTION delete_account(uuid)",
             "DROP FUNCTION connections_guard()",
             "DROP FUNCTION mcp_servers_guard()",
+            "DROP FUNCTION tenant_mcp_settings_guard()",
             "DROP FUNCTION bootstrap_instance(text, text, text, text)",
             "DROP FUNCTION remove_passkeys(text)",
             "DROP FUNCTION auth_take_sign_in(bytea)",

@@ -280,11 +280,9 @@ class Permissions:
 
     tools: Mapping[str, Setting] = field(default_factory=dict[str, Setting])
     classes: Mapping[str, Setting] = field(default_factory=dict[str, Setting])
-    # The IDs of the remote MCP servers denied to the user (AGT-029, ADR-0099).
-    servers: frozenset[str] = frozenset()
 
     def to_json(self) -> dict[str, Any]:
-        return {"tools": dict(self.tools), "classes": dict(self.classes), "servers": sorted(self.servers)}
+        return {"tools": dict(self.tools), "classes": dict(self.classes)}
 
     @classmethod
     def from_json(cls, value: Any) -> Permissions:
@@ -292,12 +290,11 @@ class Permissions:
         return cls(
             tools=dict(data.get("tools") or {}),
             classes=dict(data.get("classes") or {}),
-            servers=frozenset(data.get("servers") or ()),
         )
 
-    def denies_server(self, server_id: str) -> bool:
-        """Whether the server is denied, or a class of every server's tools is (AGT-029, ADR-0099)."""
-        return server_id in self.servers or any(self.classes.get(name) == "deny" for name in SERVER_CLASSES)
+    def denies_servers(self) -> bool:
+        """Whether a class of every server's tools is denied, which takes every server away (AGT-029, ADR-0157)."""
+        return any(self.classes.get(name) == "deny" for name in SERVER_CLASSES)
 
 
 def denies_internet_access(permissions: Permissions) -> bool:

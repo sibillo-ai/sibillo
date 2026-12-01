@@ -997,53 +997,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Cari tahu",
       "none": "Tanpa masuk",
-      "token": "Token masing-masing orang",
-      "oauth": "Setiap orang masuk"
+      "token": "Token milikmu",
+      "oauth": "Masuk ke layanan"
     },
-    "admin": {
-      "title": "Server MCP",
-      "hint": "Layanan yang bisa digunakan asisten melalui Model Context Protocol, seperti Home Assistant atau GitHub. Kamu memilih alat mana dari tiap server yang boleh digunakan rumah tangga; asisten bertanya sebelum setiap penggunaan. Orang yang butuh akun menghubungkan akunnya sendiri.",
+    "services": {
+      "title": "Layanan",
+      "hint": "Layanan yang kamu hubungkan ke asisten melalui Model Context Protocol, seperti email, kalender, atau Home Assistant. Layanan ini milikmu sendiri: kamu yang memilih alat mana yang boleh dipakai asisten, dan asisten bertanya dulu sebelum setiap penggunaan alat.",
       "none": "Belum ada server.",
-      "noneHint": "Server MCP membawa alat dari suatu layanan, seperti Home Assistant atau GitHub, ke asisten. Kamu memilih mana yang boleh digunakannya.",
-      "add": "Tambah server",
-      "addTitle": "Tambah server MCP",
-      "addHint": "Alamatnya menggunakan Streamable HTTP. Kamu meninjau alatnya setelah menambahkannya.",
-      "name": "Nama",
-      "prefix": "Prefiks",
-      "prefixHint": "Huruf kecil, angka, dan garis bawah tunggal, misalnya home. Model melihat alatnya sebagai prefix__tool. Ini tidak bisa diubah nanti.",
-      "address": "Alamat",
-      "addressHint": "Misalnya https://api.example.com/mcp, atau http://homeassistant.local:8123/api/mcp di jaringan rumah tangga.",
-      "signIn": "Masuk",
-      "authHints": {
-        "none": "Server ini tidak memerlukan akun.",
-        "token": "Setiap orang memasukkan tokennya sendiri, yang dibuat di layanan tersebut.",
-        "oauth": "Setiap orang masuk ke layanan dengan akunnya sendiri."
-      },
-      "clientId": "Client ID (opsional)",
-      "clientIdHint": "Biasanya biarkan kosong: layanan membaca deskripsi Sibillo sendiri, seperti yang dilakukan Home Assistant, atau Sibillo mendaftar sendiri. Beberapa layanan, seperti GitHub, memerlukan aplikasi OAuth yang dibuat di sana, dengan callback apa pun untuk sementara: setelah layanan ditambahkan, callback-nya ditampilkan di sini, untuk dipasang di aplikasi.",
-      "clientSecret": "Client secret (opsional)",
-      "addButton": "Tambah",
-      "connecting": "Menghubungkan ke server…",
-      "notAdded": "Server tidak dapat ditambahkan.",
-      "taken": "Server dengan nama atau awalan ini sudah ada, atau rumah tangga sudah memiliki 20 server.",
-      "accepted": "{{accepted}} dari {{total}} alat diterima",
-      "changedCount_other": "Alat yang berubah sejak disetujui: {{count}}",
-      "connectToList": "Hubungkan akunmu di bagian Layanan untuk melihat daftar alatnya.",
+      "noneHint": "Server MCP membawa alat dari sebuah layanan, seperti kalender, email, atau Home Assistant, ke asisten. Tambahkan satu, hubungkan akunmu, lalu pilih alat yang boleh dipakainya.",
+      "add": "Tambahkan server",
+      "off": "Admin rumah tanggamu menonaktifkan server MCP: servermu tidak dipakai, dan tidak ada yang bisa ditambahkan.",
+      "denied": "Admin rumah tanggamu mencabut server MCP darimu: servermu tidak dipakai, dan tidak ada yang bisa ditambahkan.",
+      "tools": "Alat: {{tools}}",
+      "noTools": "Belum ada alat yang dipilih.",
+      "needsReview": "Perlu ditinjau",
       "callback": "Callback untuk didaftarkan di layanan:",
-      "off": "Nonaktif untuk semua orang",
       "review": "Tinjau alat",
       "reviewLabel": "Tinjau alat dari {{name}}",
       "refresh": "Segarkan",
       "refreshLabel": "Segarkan {{name}}",
       "refreshing": "Menyegarkan…",
       "refreshed": "{{name}}: daftar alat diperbarui",
-      "notRefreshed": "Daftar alat tidak dapat diambil",
-      "switchOff": "Matikan",
-      "switchOn": "Nyalakan",
+      "notRefreshed": "Daftar alat tidak bisa dimuat",
       "removeLabel": "Hapus {{name}}",
       "removeTitle": "Hapus {{name}}?",
-      "removeBody": "Alatnya hilang dari semua percakapan, dan koneksi akun semua orang ke layanan ini dilupakan."
+      "removeBody": "Alatnya akan hilang dari percakapan dan tugasmu, dan koneksimu ke layanan ini akan dilupakan.",
+      "state": {
+        "not_needed": "Tidak perlu akun",
+        "missing": "Belum terhubung",
+        "valid": "Terhubung",
+        "expired": "Sesi masuk kedaluwarsa"
+      },
+      "token": "Token",
+      "connect": "Hubungkan",
+      "leastRights": "Beri token hak paling sedikit yang diperlukan, misalnya akses hanya-baca, atau akses ke sebagian repositori saja.",
+      "signIn": "Masuk",
+      "disconnect": "Putuskan",
+      "revokeHint": "Sibillo melupakan sesi masukmu; layanan mungkin masih mencantumkan Sibillo di antara aplikasi yang terhubung, dan kamu bisa menghapusnya di sana.",
+      "notConnectedError": "Belum terhubung",
+      "signingIn": "Sedang masuk",
+      "completing": "Menyelesaikan proses masuk…",
+      "signInFailed": "Proses masuk gagal.",
+      "signedIn": "Terhubung ke {{name}}",
+      "back": "Kembali ke Layanan"
+    },
+    "add": {
+      "title": "Tambahkan server MCP",
+      "hint": "Alamatnya menggunakan Streamable HTTP. Setelah itu kamu menghubungkan akunmu, jika diperlukan, lalu memilih alatnya.",
+      "name": "Nama",
+      "address": "Alamat",
+      "addressHint": "Misalnya https://mcp.example.com/mcp, atau alamat di jaringan rumah tanggamu yang sudah dibuka adminnya, seperti http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefiks",
+      "prefixHint": "Diusulkan dari nama: huruf kecil, angka, dan garis bawah tunggal. Model melihat alatnya sebagai prefix__tool. Ini tidak bisa diubah nanti.",
+      "signIn": "Masuk",
+      "authHints": {
+        "auto": "Sibillo mencari tahu apakah server ini tidak butuh akun, butuh token, atau butuh masuk.",
+        "none": "Server ini tidak butuh akun.",
+        "token": "Kamu memasukkan token milikmu sendiri, yang dibuat di layanan tersebut.",
+        "oauth": "Kamu masuk ke layanan dengan akunmu."
+      },
+      "clientId": "Client ID (opsional)",
+      "clientIdHint": "Biasanya biarkan kosong: layanan membaca deskripsi Sibillo sendiri, seperti yang dilakukan Home Assistant, atau Sibillo mendaftarkan dirinya sendiri. Beberapa layanan, seperti GitHub, memerlukan aplikasi OAuth yang dibuat di sana, dengan callback apa pun untuk sementara: setelah layanan ditambahkan, callback-nya ditampilkan di sini, untuk dipasang di aplikasi tersebut.",
+      "clientSecret": "Client secret (opsional)",
+      "button": "Tambahkan",
+      "connecting": "Menghubungkan ke server…",
+      "notAdded": "Server tidak bisa ditambahkan.",
+      "taken": "Kamu sudah punya server dengan nama atau prefiks ini, atau sudah mencapai 20 server.",
+      "connectTitle": "Hubungkan ke {{name}}",
+      "connectHint": "{{name}} memerlukan akunmu untuk menampilkan daftar alatnya. Tidak ada orang lain yang memakainya.",
+      "later": "Nanti"
     },
     "review": {
       "title": "Alat dari {{name}}",
@@ -1072,44 +1096,30 @@
         "too_many_tools": "Server menampilkan lebih dari 100 alat.",
         "requires_tasks": "Alat ini hanya bekerja sebagai tugas latar belakang, yang tidak didukung Sibillo.",
         "hidden_characters": "Nama, judul, atau deskripsinya memuat karakter yang tidak terlihat, atau yang mengubah urutan membacanya."
-      }
-    },
-    "services": {
-      "title": "Layanan",
-      "hint": "Layanan yang sudah dihubungkan rumah tanggamu ke asisten. Untuk yang memerlukan akun, hubungkan akunmu sendiri: tidak ada orang lain yang memakainya, dan asisten meminta persetujuanmu sebelum setiap penggunaan alat.",
-      "none": "Rumah tanggamu belum menghubungkan layanan apa pun.",
-      "noneHint": "Layanan yang ditambahkan admin rumah tanggamu muncul di sini, agar kamu bisa menghubungkan akunmu sendiri bila diperlukan.",
-      "tools": "Alat: {{tools}}",
-      "noAccount": "Tidak perlu akun.",
-      "state": {
-        "not_needed": "Tidak perlu akun",
-        "missing": "Belum terhubung",
-        "valid": "Terhubung",
-        "expired": "Sesi masuk kedaluwarsa"
       },
-      "token": "Token",
-      "connect": "Hubungkan",
-      "leastRights": "Beri token hak paling sedikit yang diperlukan, misalnya akses hanya-baca, atau akses ke sebagian repositori saja.",
-      "signIn": "Masuk",
-      "disconnect": "Putuskan",
-      "revokeHint": "Sibillo melupakan sesi masukmu; layanan mungkin masih mencantumkan Sibillo di antara aplikasi yang terhubung, dan kamu bisa menghapusnya di sana.",
-      "notConnectedError": "Belum terhubung",
-      "signingIn": "Sedang masuk",
-      "completing": "Menyelesaikan proses masuk…",
-      "signInFailed": "Proses masuk gagal.",
-      "signedIn": "Terhubung ke {{name}}",
-      "back": "Kembali ke Layanan"
+      "use": "Gunakan alat yang dipilih"
+    },
+    "household": {
+      "title": "Server MCP",
+      "hint": "Setiap anggota menambahkan server yang mereka pakai, hanya untuk dirinya sendiri: tidak ada orang lain yang melihatnya, termasuk admin.",
+      "allowed": "Anggota boleh memakai server MCP",
+      "allowedHint": "Jika nonaktif, server siapa pun tidak dipakai, dan tidak ada yang bisa ditambahkan.",
+      "origins": "Origin internal",
+      "originsHint": "Alamat di jaringan rumah tangga tempat setiap anggota boleh menambahkan server, seperti alamat Home Assistant. Hanya administrator server yang mengubahnya.",
+      "noOrigins": "Tidak ada: server anggota hanya bisa menjangkau alamat https publik.",
+      "origin": "Origin",
+      "originHint": "Misalnya http://homeassistant.local:8123: http atau https, host dan port, tanpa tambahan lain.",
+      "addOrigin": "Tambahkan origin",
+      "removeOrigin": "Hapus {{origin}}",
+      "saveOrigins": "Simpan origin",
+      "notSaved": "Belum disimpan"
     },
     "switches": {
       "title": "Layanan",
-      "hint": "Setiap layanan yang dihubungkan rumah tanggamu, beserta alat yang diterima adminnya. Asisten meminta persetujuanmu sebelum setiap penggunaan alat.",
+      "hint": "Setiap servermu, beserta alat yang kamu setujui. Asisten bertanya sebelum setiap penggunaan alat.",
       "noTools": "Belum ada alat",
-      "notConnected": "Akunmu belum terhubung: hubungkan di Pengaturan, di bagian Layanan."
-    },
-    "permissions": {
-      "title": "Layanan",
-      "hint": "Tolak suatu layanan untuk mencabut semua alatnya dari pengguna ini.",
-      "deny": "Tolak"
+      "notConnected": "Akunmu belum terhubung: hubungkan di Pengaturan, di bagian Layanan.",
+      "needsReview": "Sebagian alatnya berubah: tinjau di Pengaturan, di bagian Layanan."
     }
   },
   "taskSettings": {

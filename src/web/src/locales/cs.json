@@ -1045,44 +1045,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Zjistit",
       "none": "Bez přihlášení",
-      "token": "Každý má vlastní token",
-      "oauth": "Každý se přihlásí"
+      "token": "Tvůj token",
+      "oauth": "Přihlásit se ke službě"
     },
-    "admin": {
-      "title": "MCP servery",
-      "hint": "Služby, které může asistent používat přes Model Context Protocol, například Home Assistant nebo GitHub. Určuješ, které nástroje každého serveru smí domácnost používat; asistent se před každým voláním nástroje zeptá. Kdo potřebuje účet, připojí si svůj.",
+    "services": {
+      "title": "Služby",
+      "hint": "Služby, které k asistentovi připojuješ přes Model Context Protocol, jako je tvůj e-mail, kalendář nebo Home Assistant. Jsou jen tvoje: vybíráš, které z jejich nástrojů smí asistent používat, a před každým voláním se tě zeptá.",
       "none": "Zatím žádný server.",
-      "noneHint": "MCP server přináší asistentovi nástroje služby, například Home Assistant nebo GitHub. Určuješ, které z nich smí asistent používat.",
+      "noneHint": "MCP server přináší asistentovi nástroje služby, jako je tvůj kalendář, e-mail nebo Home Assistant. Přidej ho, připoj svůj účet a vyber nástroje, které smí používat.",
       "add": "Přidat server",
-      "addTitle": "Přidat MCP server",
-      "addHint": "Jeho adresa komunikuje přes Streamable HTTP. Nástroje si prohlédneš po přidání.",
-      "name": "Název",
-      "prefix": "Předpona",
-      "prefixHint": "Malá písmena, číslice a jednotlivá podtržítka, například home. Model vidí nástroje serveru jako prefix__tool. Později to nelze změnit.",
-      "address": "Adresa",
-      "addressHint": "Například https://api.example.com/mcp, nebo http://homeassistant.local:8123/api/mcp v síti domácnosti.",
-      "signIn": "Přihlášení",
-      "authHints": {
-        "none": "Server nepotřebuje účet.",
-        "token": "Každý zadá vlastní token, který si vytvoří ve službě.",
-        "oauth": "Každý se ke službě přihlásí svým vlastním účtem."
-      },
-      "clientId": "Client ID (volitelné)",
-      "clientIdHint": "Obvykle ho nech prázdné: služba si přečte vlastní popis Sibillo, jako to dělá Home Assistant, nebo se Sibillo zaregistruje samo. Některé služby, například GitHub, vyžadují vytvoření OAuth aplikace, zatím s libovolným callbackem: jakmile je služba přidána, zobrazí se zde její vlastní callback, který nastavíš v aplikaci.",
-      "clientSecret": "Client secret (volitelné)",
-      "addButton": "Přidat",
-      "connecting": "Připojuji se k serveru…",
-      "notAdded": "Server se nepodařilo přidat.",
-      "taken": "Server s tímto názvem nebo prefixem už existuje, nebo má domácnost 20 serverů.",
-      "accepted": "Přijato {{accepted}} z {{total}} nástrojů",
-      "changedCount_one": "Změněný nástroj od přijetí: {{count}}",
-      "changedCount_few": "Změněné nástroje od přijetí: {{count}}",
-      "changedCount_many": "Změněné nástroje od přijetí: {{count}}",
-      "changedCount_other": "Změněné nástroje od přijetí: {{count}}",
-      "connectToList": "Připoj si vlastní účet v části Služby, aby se zobrazily její nástroje.",
-      "callback": "Callback k registraci ve službě:",
-      "off": "Vypnuto pro všechny",
+      "off": "Správce domácnosti vypnul MCP servery: tvoje servery se nepoužívají a žádné nelze přidat.",
+      "denied": "Správce domácnosti ti odebral MCP servery: tvoje servery se nepoužívají a žádné nelze přidat.",
+      "tools": "Nástroje: {{tools}}",
+      "noTools": "Zatím není vybrán žádný nástroj.",
+      "needsReview": "Vyžaduje kontrolu",
+      "callback": "Zpětné volání, které zaregistruješ u služby:",
       "review": "Zkontrolovat nástroje",
       "reviewLabel": "Zkontrolovat nástroje {{name}}",
       "refresh": "Obnovit",
@@ -1090,11 +1069,53 @@
       "refreshing": "Obnovuji…",
       "refreshed": "{{name}}: nástroje znovu načteny",
       "notRefreshed": "Nástroje se nepodařilo načíst",
-      "switchOff": "Vypnout",
-      "switchOn": "Zapnout",
       "removeLabel": "Odebrat {{name}}",
       "removeTitle": "Odebrat {{name}}?",
-      "removeBody": "Jeho nástroje zmizí ze všech konverzací a všechna připojení účtů k němu budou zapomenuta."
+      "removeBody": "Jeho nástroje zmizí z tvých konverzací a úloh a tvoje připojení k němu se zapomene.",
+      "state": {
+        "not_needed": "Není potřeba účet",
+        "missing": "Nepřipojeno",
+        "valid": "Připojeno",
+        "expired": "Přihlášení vypršelo"
+      },
+      "token": "Token",
+      "connect": "Připojit",
+      "leastRights": "Dej tokenu co nejmenší práva, která potřebuje, například přístup jen pro čtení nebo jen k některým repozitářům.",
+      "signIn": "Přihlásit se",
+      "disconnect": "Odpojit",
+      "revokeHint": "Sibillo zapomene tvoje přihlášení; služba může Sibillo stále uvádět mezi tvými připojenými aplikacemi, kde ho můžeš odebrat.",
+      "notConnectedError": "Nepřipojeno",
+      "signingIn": "Přihlašování",
+      "completing": "Dokončuji přihlášení…",
+      "signInFailed": "Přihlášení se nepovedlo.",
+      "signedIn": "Připojeno k {{name}}",
+      "back": "Zpět na Služby"
+    },
+    "add": {
+      "title": "Přidat MCP server",
+      "hint": "Jeho adresa komunikuje přes Streamable HTTP. Potom připojíš svůj účet, pokud ho vyžaduje, a vybereš jeho nástroje.",
+      "name": "Název",
+      "address": "Adresa",
+      "addressHint": "Například https://mcp.example.com/mcp, nebo adresa v síti tvé domácnosti, kterou otevřel správce domácnosti, například http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefix",
+      "prefixHint": "Navrženo z názvu: malá písmena, číslice a jednotlivá podtržítka. Model vidí jeho nástroje jako prefix__tool. Později se nedá změnit.",
+      "signIn": "Přihlášení",
+      "authHints": {
+        "auto": "Sibillo zjistí, zda server nevyžaduje žádný účet, token, nebo přihlášení.",
+        "none": "Server nevyžaduje žádný účet.",
+        "token": "Zadáš vlastní token vytvořený u služby.",
+        "oauth": "Přihlásíš se ke službě svým účtem."
+      },
+      "clientId": "Client ID (nepovinné)",
+      "clientIdHint": "Většinou ho nech prázdné: služba si přečte vlastní popis Sibilla, jako to dělá Home Assistant, nebo se Sibillo zaregistruje samo. Některé služby, například GitHub, vyžadují vytvoření OAuth aplikace tam, prozatím s libovolným zpětným voláním: jakmile je služba přidaná, zobrazí se tady její vlastní zpětné volání, které nastavíš v aplikaci.",
+      "clientSecret": "Client secret (nepovinné)",
+      "button": "Přidat",
+      "connecting": "Připojuji se k serveru…",
+      "notAdded": "Server se nepodařilo přidat.",
+      "taken": "Už máš server s tímto názvem nebo prefixem, nebo už máš 20 serverů.",
+      "connectTitle": "Připojit se k {{name}}",
+      "connectHint": "{{name}} potřebuje tvůj účet, aby mohl vypsat svoje nástroje. Nikdo jiný ho nepoužívá.",
+      "later": "Později"
     },
     "review": {
       "title": "Nástroje {{name}}",
@@ -1123,44 +1144,30 @@
         "too_many_tools": "Server uvádí více než 100 nástrojů.",
         "requires_tasks": "Funguje jen jako úloha na pozadí, což Sibillo nepodporuje.",
         "hidden_characters": "Jeho název, titulek nebo popis obsahuje znaky, které nevidíš, nebo které mění pořadí, v jakém to čteš."
-      }
-    },
-    "services": {
-      "title": "Služby",
-      "hint": "Služby, ke kterým tvoje domácnost připojila asistenta. U těch, které potřebují účet, si připoj ten svůj: nikdo jiný ho nepoužívá a asistent se tě před každým voláním zeptá.",
-      "none": "Tvoje domácnost zatím nepřipojila žádnou službu.",
-      "noneHint": "Služby, které přidají správci tvé domácnosti, se objeví zde; vlastní účet si připoj tam, kde je potřeba.",
-      "tools": "Nástroje: {{tools}}",
-      "noAccount": "Není potřeba účet.",
-      "state": {
-        "not_needed": "Není potřeba účet",
-        "missing": "Nepřipojeno",
-        "valid": "Připojeno",
-        "expired": "Přihlášení vypršelo"
       },
-      "token": "Token",
-      "connect": "Připojit",
-      "leastRights": "Dej tokenu co nejmenší práva, která potřebuje, například přístup jen pro čtení nebo jen k některým repozitářům.",
-      "signIn": "Přihlásit se",
-      "disconnect": "Odpojit",
-      "revokeHint": "Sibillo zapomene tvoje přihlášení; služba může Sibillo stále uvádět mezi tvými připojenými aplikacemi, kde ho můžeš odebrat.",
-      "notConnectedError": "Nepřipojeno",
-      "signingIn": "Přihlašování",
-      "completing": "Dokončuji přihlášení…",
-      "signInFailed": "Přihlášení se nepovedlo.",
-      "signedIn": "Připojeno k {{name}}",
-      "back": "Zpět na Služby"
+      "use": "Použít vybrané nástroje"
+    },
+    "household": {
+      "title": "MCP servery",
+      "hint": "Každý člen si přidává servery, které používá, jen pro sebe: nikdo jiný je nevidí, ani správci domácnosti.",
+      "allowed": "Členové mohou používat MCP servery",
+      "allowedHint": "Když je vypnuto, nepoužívají se žádné servery a žádné nelze přidat.",
+      "origins": "Interní původy",
+      "originsHint": "Adresy v síti domácnosti, na kterých může každý člen přidat server, například adresu Home Assistantu. Mění je jen správce serveru.",
+      "noOrigins": "Žádné: servery členů mohou sahat jen na veřejné https adresy.",
+      "origin": "Původ",
+      "originHint": "Například http://homeassistant.local:8123: http nebo https, hostitel a port, a nic jiného.",
+      "addOrigin": "Přidat původ",
+      "removeOrigin": "Odebrat {{origin}}",
+      "saveOrigins": "Uložit původy",
+      "notSaved": "Neuloženo"
     },
     "switches": {
       "title": "Služby",
-      "hint": "Každá služba připojená tvou domácností, s nástroji, které její správce přijal. Asistent se před každým voláním zeptá.",
+      "hint": "Každý tvůj server s nástroji, které jsi schválil. Asistent se před každým voláním některého z nich zeptá.",
       "noTools": "Zatím žádné nástroje",
-      "notConnected": "Tvůj účet není připojen: připoj ho v Nastavení, v části Služby."
-    },
-    "permissions": {
-      "title": "Služby",
-      "hint": "Zakaž službu, čímž tomuto uživateli odebereš všechny její nástroje.",
-      "deny": "Zakázat"
+      "notConnected": "Tvůj účet není připojen: připoj ho v Nastavení, v části Služby.",
+      "needsReview": "Některé jeho nástroje se změnily: zkontroluj je v Nastavení, v části Služby."
     }
   },
   "taskSettings": {

@@ -163,7 +163,7 @@ async def _subscription(identity: Identity, trigger_id: uuid.UUID) -> tuple[Any,
             return None, None, None, "gone"
         server = await find_server(connection, trigger.server_id)
         accepted = await _accepted_event(connection, trigger)
-    if not server.enabled or not accepted:
+    if not server.allowed or not accepted:
         return trigger, server, None, "not_accepted"
     token = await token_for(_engine(), identity, server, _RUNNER.secret_key)
     if server.auth != "none" and token is None:

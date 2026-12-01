@@ -1045,44 +1045,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Zistiť",
       "none": "Bez prihlásenia",
-      "token": "Každý má vlastný token",
-      "oauth": "Každý sa prihlási sám"
+      "token": "Tvoj token",
+      "oauth": "Prihlásiť sa do služby"
     },
-    "admin": {
-      "title": "MCP servery",
-      "hint": "Služby, ktoré môže asistent používať cez Model Context Protocol, napríklad Home Assistant alebo GitHub. Ty určuješ, ktoré nástroje jednotlivých serverov môže domácnosť používať; asistent sa pred každým použitím opýta. Kto potrebuje účet, pripojí si svoj.",
+    "services": {
+      "title": "Služby",
+      "hint": "Služby, ktoré pripájaš asistenta cez Model Context Protocol, napríklad poštu, kalendár alebo Home Assistant. Sú len tvoje: vyberáš, ktoré ich nástroje môže asistent používať, a pred každým použitím sa ťa opýta.",
       "none": "Zatiaľ žiadny server.",
-      "noneHint": "MCP server prináša asistentovi nástroje nejakej služby, napríklad Home Assistant alebo GitHub. Ty určuješ, ktoré z nich môže používať.",
+      "noneHint": "Server MCP prináša asistentovi nástroje služby, napríklad tvoj kalendár, poštu alebo Home Assistant. Pridaj jeden, pripoj svoj účet a vyber nástroje, ktoré môže používať.",
       "add": "Pridať server",
-      "addTitle": "Pridať MCP server",
-      "addHint": "Jeho adresa komunikuje cez Streamable HTTP. Po pridaní si prezrieš jeho nástroje.",
-      "name": "Názov",
-      "prefix": "Predpona",
-      "prefixHint": "Malé písmená, číslice a jednotlivé podčiarkniky, napríklad home. Model vidí jeho nástroje ako prefix__tool. Neskôr sa nedá zmeniť.",
-      "address": "Adresa",
-      "addressHint": "Napríklad https://api.example.com/mcp alebo http://homeassistant.local:8123/api/mcp v sieti domácnosti.",
-      "signIn": "Prihlásenie",
-      "authHints": {
-        "none": "Server nepotrebuje žiadny účet.",
-        "token": "Každý používateľ zadá vlastný token vytvorený v službe.",
-        "oauth": "Každý používateľ sa prihlási do služby vlastným účtom."
-      },
-      "clientId": "Client ID (voliteľné)",
-      "clientIdHint": "Zvyčajne ho nechajte prázdne: služba si prečíta vlastný popis Sibilla, ako to robí Home Assistant, alebo sa Sibillo zaregistruje samo. Niektoré služby, napríklad GitHub, vyžadujú vytvorenie OAuth aplikácie, zatiaľ s ľubovoľným spätným volaním: po pridaní služby sa tu zobrazí jej vlastné spätné volanie, ktoré nastavíte v aplikácii.",
-      "clientSecret": "Client secret (voliteľné)",
-      "addButton": "Pridať",
-      "connecting": "Pripája sa k serveru…",
-      "notAdded": "Server sa nepodarilo pridať.",
-      "taken": "Server s týmto názvom alebo prefixom už existuje, alebo má domácnosť 20 serverov.",
-      "accepted": "{{accepted}} z {{total}} nástrojov prijatých",
-      "changedCount_one": "Nástroje zmenené od schválenia: {{count}}",
-      "changedCount_few": "Nástroje zmenené od schválenia: {{count}}",
-      "changedCount_many": "Nástroje zmenené od schválenia: {{count}}",
-      "changedCount_other": "Nástroje zmenené od schválenia: {{count}}",
-      "connectToList": "Pripojte svoj vlastný účet v časti Služby, aby ste videli jej nástroje.",
-      "callback": "Spätné volanie na registráciu v službe:",
-      "off": "Vypnuté pre všetkých",
+      "off": "Správca domácnosti vypol servery MCP: tvoje servery sa nepoužívajú a nedá sa pridať žiadny.",
+      "denied": "Správca domácnosti ti odobral servery MCP: tvoje servery sa nepoužívajú a nedá sa pridať žiadny.",
+      "tools": "Nástroje: {{tools}}",
+      "noTools": "Zatiaľ nie je vybraný žiadny nástroj.",
+      "needsReview": "Treba skontrolovať",
+      "callback": "Callback na zaregistrovanie v službe:",
       "review": "Skontrolovať nástroje",
       "reviewLabel": "Skontrolovať nástroje {{name}}",
       "refresh": "Obnoviť",
@@ -1090,11 +1069,53 @@
       "refreshing": "Obnovuje sa…",
       "refreshed": "{{name}}: nástroje sa znova načítali",
       "notRefreshed": "Nástroje sa nepodarilo načítať",
-      "switchOff": "Vypnúť",
-      "switchOn": "Zapnúť",
       "removeLabel": "Odstrániť {{name}}",
       "removeTitle": "Odstrániť {{name}}?",
-      "removeBody": "Jeho nástroje zmiznú z každej konverzácie a pripojenia účtov všetkých používateľov k nemu sa zabudnú."
+      "removeBody": "Jeho nástroje zmiznú z tvojich konverzácií a úloh a pripojenie k nemu sa zabudne.",
+      "state": {
+        "not_needed": "Netreba účet",
+        "missing": "Nepripojené",
+        "valid": "Pripojené",
+        "expired": "Prihlásenie vypršalo"
+      },
+      "token": "Token",
+      "connect": "Pripojiť",
+      "leastRights": "Dajte tokenu čo najmenšie práva, aké potrebuje, napríklad prístup len na čítanie alebo prístup len k niektorým repozitárom.",
+      "signIn": "Prihlásiť sa",
+      "disconnect": "Odpojiť",
+      "revokeHint": "Sibillo zabudne vaše prihlásenie; služba môže stále uvádzať Sibillo medzi vašimi pripojenými aplikáciami, kde ho môžete odstrániť.",
+      "notConnectedError": "Chýba pripojenie",
+      "signingIn": "Prihlasovanie",
+      "completing": "Dokončuje sa prihlásenie…",
+      "signInFailed": "Prihlásenie sa nepodarilo.",
+      "signedIn": "Pripojené k {{name}}",
+      "back": "Späť na Služby"
+    },
+    "add": {
+      "title": "Pridať server MCP",
+      "hint": "Jeho adresa komunikuje cez Streamable HTTP. Potom pripojíš svoj účet, ak ho vyžaduje, a vyberieš jeho nástroje.",
+      "name": "Názov",
+      "address": "Adresa",
+      "addressHint": "Napríklad https://mcp.example.com/mcp alebo adresa v sieti domácnosti, ktorú povolil správca servera, napríklad http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefix",
+      "prefixHint": "Navrhnutý z názvu: malé písmená, číslice a jednotlivé podčiarkniky. Model vidí jeho nástroje ako prefix__tool. Neskôr sa nedá zmeniť.",
+      "signIn": "Prihlásenie",
+      "authHints": {
+        "auto": "Sibillo zistí, či server nepotrebuje účet, token alebo prihlásenie.",
+        "none": "Server nepotrebuje žiadny účet.",
+        "token": "Zadáš svoj vlastný token vytvorený v službe.",
+        "oauth": "Prihlásiš sa do služby svojím účtom."
+      },
+      "clientId": "Client ID (voliteľné)",
+      "clientIdHint": "Zvyčajne ho nechaj prázdne: služba si prečíta Sibillov vlastný opis, ako to robí Home Assistant, alebo sa Sibillo zaregistruje samo. Niektoré služby, napríklad GitHub, vyžadujú vytvorenie OAuth aplikácie, zatiaľ s ľubovoľným callbackom: keď je služba pridaná, zobrazí sa tu jej vlastný callback, ktorý nastavíš v aplikácii.",
+      "clientSecret": "Client secret (voliteľné)",
+      "button": "Pridať",
+      "connecting": "Pripája sa k serveru…",
+      "notAdded": "Server sa nepodarilo pridať.",
+      "taken": "Už máš server s týmto názvom alebo prefixom, prípadne 20 serverov.",
+      "connectTitle": "Pripojiť sa k {{name}}",
+      "connectHint": "{{name}} potrebuje tvoj účet, aby mohol zobraziť svoje nástroje. Nikto iný ho nepoužíva.",
+      "later": "Neskôr"
     },
     "review": {
       "title": "Nástroje {{name}}",
@@ -1123,44 +1144,30 @@
         "too_many_tools": "Server uvádza viac ako 100 nástrojov.",
         "requires_tasks": "Funguje len ako úloha na pozadí, ktorú Sibillo nepodporuje.",
         "hidden_characters": "Jeho názov, titulok alebo popis obsahuje znaky, ktoré nevidíte, alebo ktoré menia poradie, v ktorom ich čítate."
-      }
-    },
-    "services": {
-      "title": "Služby",
-      "hint": "Služby, ku ktorým vaša domácnosť pripojila asistenta. Pri tých, ktoré vyžadujú účet, pripojte svoj vlastný: nikto iný ho nepoužíva a asistent sa vás pred každým použitím nástroja opýta.",
-      "none": "Vaša domácnosť zatiaľ nepripojila žiadnu službu.",
-      "noneHint": "Služby, ktoré pridajú správcovia domácnosti, sa zobrazia tu, aby ste si pripojili vlastný účet tam, kde je potrebný.",
-      "tools": "Nástroje: {{tools}}",
-      "noAccount": "Nie je potrebný účet.",
-      "state": {
-        "not_needed": "Netreba účet",
-        "missing": "Nepripojené",
-        "valid": "Pripojené",
-        "expired": "Prihlásenie vypršalo"
       },
-      "token": "Token",
-      "connect": "Pripojiť",
-      "leastRights": "Dajte tokenu čo najmenšie práva, aké potrebuje, napríklad prístup len na čítanie alebo prístup len k niektorým repozitárom.",
-      "signIn": "Prihlásiť sa",
-      "disconnect": "Odpojiť",
-      "revokeHint": "Sibillo zabudne vaše prihlásenie; služba môže stále uvádzať Sibillo medzi vašimi pripojenými aplikáciami, kde ho môžete odstrániť.",
-      "notConnectedError": "Chýba pripojenie",
-      "signingIn": "Prihlasovanie",
-      "completing": "Dokončuje sa prihlásenie…",
-      "signInFailed": "Prihlásenie sa nepodarilo.",
-      "signedIn": "Pripojené k {{name}}",
-      "back": "Späť na Služby"
+      "use": "Použiť vybrané nástroje"
+    },
+    "household": {
+      "title": "Servery MCP",
+      "hint": "Každý člen si pridáva servery, ktoré používa, len pre seba: nikto iný ich nevidí, vrátane správcov.",
+      "allowed": "Členovia môžu používať servery MCP",
+      "allowedHint": "Keď je vypnuté, servery nikoho sa nepoužívajú a nedá sa pridať žiadny.",
+      "origins": "Interné adresy",
+      "originsHint": "Adresy v sieti domácnosti, na ktorých môže každý člen pridať server, napríklad adresa Home Assistantu. Mení ich len správca servera.",
+      "noOrigins": "Žiadne: servery členov dosiahnu len verejné https adresy.",
+      "origin": "Adresa",
+      "originHint": "Napríklad http://homeassistant.local:8123: http alebo https, hostiteľ a port a nič viac.",
+      "addOrigin": "Pridať adresu",
+      "removeOrigin": "Odstrániť {{origin}}",
+      "saveOrigins": "Uložiť adresy",
+      "notSaved": "Neuložené"
     },
     "switches": {
       "title": "Služby",
-      "hint": "Každá služba pripojená vašou domácnosťou, s nástrojmi, ktoré prijal správca domácnosti. Asistent sa pred každým použitím niektorého nástroja opýta.",
+      "hint": "Každý tvoj server s nástrojmi, ktoré si prijal. Asistent sa pred každým použitím opýta.",
       "noTools": "Zatiaľ žiadne nástroje",
-      "notConnected": "Váš účet nie je pripojený: pripojte ho v Nastaveniach, v časti Služby."
-    },
-    "permissions": {
-      "title": "Služby",
-      "hint": "Zakázaním služby odoberiete tomuto používateľovi všetky jej nástroje.",
-      "deny": "Zakázať"
+      "notConnected": "Váš účet nie je pripojený: pripojte ho v Nastaveniach, v časti Služby.",
+      "needsReview": "Niektoré jeho nástroje sa zmenili: skontroluj ich v Nastaveniach, v časti Služby."
     }
   },
   "taskSettings": {

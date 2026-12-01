@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Zbulo",
       "none": "Pa hyrje",
-      "token": "Tokeni i secilit person",
-      "oauth": "Secili person hyn"
+      "token": "Një token i yti",
+      "oauth": "Hyr në shërbim"
     },
-    "admin": {
-      "title": "Serverat MCP",
-      "hint": "Shërbime që asistenti mund të përdorë përmes Model Context Protocol, si Home Assistant ose GitHub. Ti zgjedh cilat mjete të secilit server mund të përdorë Shtëpia; asistenti pyet përpara çdo thirrjeje mjeti. Njerëzit që kanë nevojë për një llogari lidhin të tyren.",
-      "none": "Nuk ka ende server.",
-      "noneHint": "Një server MCP i sjell asistentit mjetet e një shërbimi, si Home Assistant ose GitHub. Ti zgjedh cilat prej tyre mund të përdorë.",
+    "services": {
+      "title": "Shërbimet",
+      "hint": "Shërbimet me të cilat e lidh asistentin përmes Model Context Protocol, si posta jote, kalendari yt ose Home Assistant. Janë vetëm të tuat: ti zgjedh cilat nga mjetet e tyre mund të përdorë asistenti, dhe ai të pyet para çdo thirrjeje mjeti.",
+      "none": "Ende asnjë server.",
+      "noneHint": "Një server MCP i sjell asistentit mjetet e një shërbimi, si kalendari yt, posta jote ose Home Assistant. Shto një të tillë, lidh llogarinë tënde dhe zgjidh mjetet që mund të përdorë.",
       "add": "Shto një server",
-      "addTitle": "Shto një server MCP",
-      "addHint": "Adresa e tij flet Streamable HTTP. I rishikon mjetet e tij pasi ta shtosh.",
-      "name": "Emër",
-      "prefix": "Prefiks",
-      "prefixHint": "Shkronja të vogla, shifra dhe nënvizime të vetme, si home. Modeli i shikon mjetet e tij si prefix__tool. Nuk mund të ndryshohet më vonë.",
-      "address": "Adresa",
-      "addressHint": "Për shembull https://api.example.com/mcp, ose http://homeassistant.local:8123/api/mcp në rrjetin e shtëpisë.",
-      "signIn": "Hyrja",
-      "authHints": {
-        "none": "Serveri nuk kërkon llogari.",
-        "token": "Çdo person vendos tokenin e vet, të krijuar te shërbimi.",
-        "oauth": "Çdo person hyn në shërbim me llogarinë e vet."
-      },
-      "clientId": "ID e klientit (opsionale)",
-      "clientIdHint": "Zakonisht lëre bosh: shërbimi lexon përshkrimin e vetë Sibillo-s, siç bën Home Assistant, ose Sibillo regjistrohet vetë. Disa shërbime, si GitHub, kërkojnë një aplikacion OAuth të krijuar atje, me një adresë kthimi çfarëdo për momentin: pasi shtohet shërbimi, adresa e kthimit e tij shfaqet këtu, për t'u vendosur në aplikacion.",
-      "clientSecret": "Sekreti i klientit (opsional)",
-      "addButton": "Shto",
-      "connecting": "Po lidhet me serverin…",
-      "notAdded": "Serveri nuk mund të shtohej.",
-      "taken": "Ekziston tashmë një server me këtë emër ose prefiks, ose shtëpia ka 20 serverë.",
-      "accepted": "{{accepted}} nga {{total}} mjete të pranuara",
-      "changedCount_one": "Mjete të ndryshuara që nga miratimi: {{count}}",
-      "changedCount_other": "Mjete të ndryshuara që nga miratimi: {{count}}",
-      "connectToList": "Lidh llogarinë tënde te Shërbimet për të listuar mjetet e tij.",
-      "callback": "Adresa e kthimit për t'u regjistruar te shërbimi:",
-      "off": "Fikur për të gjithë",
+      "off": "Admin i shtëpisë i ka fikur serverët MCP: serverët e tu nuk përdoren dhe asnjë nuk mund të shtohet.",
+      "denied": "Admin i shtëpisë të ka hequr serverët MCP: serverët e tu nuk përdoren dhe asnjë nuk mund të shtohet.",
+      "tools": "Mjetet: {{tools}}",
+      "noTools": "Ende asnjë mjet i zgjedhur.",
+      "needsReview": "Kërkon shqyrtim",
+      "callback": "Callback për t'u regjistruar te shërbimi:",
       "review": "Shqyrto mjetet",
       "reviewLabel": "Shqyrto mjetet e {{name}}",
       "refresh": "Rifresko",
       "refreshLabel": "Rifresko {{name}}",
       "refreshing": "Po rifreskohet…",
       "refreshed": "{{name}}: mjetet u listuan përsëri",
-      "notRefreshed": "Nuk u listuan dot mjetet",
-      "switchOff": "Fike",
-      "switchOn": "Ndize",
+      "notRefreshed": "Mjetet nuk mundën të listohen",
       "removeLabel": "Hiq {{name}}",
       "removeTitle": "Të hiqet {{name}}?",
-      "removeBody": "Mjetet e tij largohen nga çdo bisedë dhe lidhjet e llogarive të të gjithëve me të harrohen."
+      "removeBody": "Mjetet e tij largohen nga bisedat dhe detyrat e tua, dhe lidhja jote me të harrohet.",
+      "state": {
+        "not_needed": "Nuk kërkohet llogari",
+        "missing": "E palidhur",
+        "valid": "E lidhur",
+        "expired": "Hyrja ka skaduar"
+      },
+      "token": "Token",
+      "connect": "Lidh",
+      "leastRights": "Jepi tokenit sa më pak të drejta që i duhen, si akses vetëm për lexim, ose akses vetëm për disa depo.",
+      "signIn": "Hyr",
+      "disconnect": "Shkëput",
+      "revokeHint": "Sibillo e harron hyrjen tënde; shërbimi mund të listojë ende Sibillo mes aplikacioneve të tua të lidhura, ku mund ta heqësh.",
+      "notConnectedError": "E palidhur",
+      "signingIn": "Po bëhet hyrja",
+      "completing": "Po përfundon hyrja…",
+      "signInFailed": "Hyrja nuk funksionoi.",
+      "signedIn": "U lidh me {{name}}",
+      "back": "Kthehu te Shërbimet"
+    },
+    "add": {
+      "title": "Shto një server MCP",
+      "hint": "Adresa e tij flet Streamable HTTP. Më pas lidh llogarinë tënde, nëse i duhet një e tillë, dhe zgjidh mjetet e tij.",
+      "name": "Emri",
+      "address": "Adresa",
+      "addressHint": "Si https://mcp.example.com/mcp, ose një adresë e rrjetit të shtëpisë që e ka hapur admin i saj, si http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefiks",
+      "prefixHint": "Propozohet nga emri: shkronja të vogla, shifra dhe nënviza të vetme. Modeli i sheh mjetet e tij si prefix__tool. Nuk mund të ndryshohet më vonë.",
+      "signIn": "Hyrja",
+      "authHints": {
+        "auto": "Sibillo zbulon nëse serveri nuk kërkon llogari, kërkon një token apo një hyrje.",
+        "none": "Serveri nuk kërkon llogari.",
+        "token": "Fut një token tëndin, të krijuar te shërbimi.",
+        "oauth": "Hyn në shërbim me llogarinë tënde."
+      },
+      "clientId": "Client ID (opsionale)",
+      "clientIdHint": "Zakonisht lëre bosh: shërbimi lexon përshkrimin e vetë Sibillo-s, siç bën Home Assistant, ose Sibillo regjistrohet vetë. Disa shërbime, si GitHub, kërkojnë një aplikacion OAuth të krijuar atje, me çfarëdo callback për momentin: sapo shërbimi të shtohet, callback-u i tij shfaqet këtu, për t'u vendosur në aplikacion.",
+      "clientSecret": "Client secret (opsionale)",
+      "button": "Shto",
+      "connecting": "Po lidhet me serverin…",
+      "notAdded": "Serveri nuk mundi të shtohet.",
+      "taken": "Ke tashmë një server me këtë emër ose prefiks, ose 20 serverë.",
+      "connectTitle": "Lidhu me {{name}}",
+      "connectHint": "{{name}} kërkon llogarinë tënde për të listuar mjetet e tij. Askush tjetër nuk e përdor.",
+      "later": "Më vonë"
     },
     "review": {
       "title": "Mjetet e {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Serveri liston më shumë se 100 mjete.",
         "requires_tasks": "Funksionon vetëm si detyrë në sfond, të cilën Sibillo nuk e mbështet.",
         "hidden_characters": "Emri, titulli ose përshkrimi i tij përmban karaktere që nuk mund t'i shikosh, ose që ndryshojnë rendin e leximit."
-      }
-    },
-    "services": {
-      "title": "Shërbimet",
-      "hint": "Shërbimet me të cilat shtëpia jote e ka lidhur asistentin. Për ato që kërkojnë llogari, lidh llogarinë tënde: askush tjetër nuk e përdor atë, dhe asistenti të pyet para çdo thirrjeje.",
-      "none": "Shtëpia jote nuk ka lidhur ende asnjë shërbim.",
-      "noneHint": "Shërbimet që shtojnë adminët e shtëpisë shfaqen këtu, që të lidhësh llogarinë tënde aty ku duhet një llogari.",
-      "tools": "Mjetet: {{tools}}",
-      "noAccount": "Nuk kërkohet llogari.",
-      "state": {
-        "not_needed": "Nuk kërkohet llogari",
-        "missing": "E palidhur",
-        "valid": "E lidhur",
-        "expired": "Hyrja ka skaduar"
       },
-      "token": "Token",
-      "connect": "Lidh",
-      "leastRights": "Jepi tokenit sa më pak të drejta që i duhen, si akses vetëm për lexim, ose akses vetëm për disa depo.",
-      "signIn": "Hyr",
-      "disconnect": "Shkëput",
-      "revokeHint": "Sibillo e harron hyrjen tënde; shërbimi mund të listojë ende Sibillo mes aplikacioneve të tua të lidhura, ku mund ta heqësh.",
-      "notConnectedError": "E palidhur",
-      "signingIn": "Po bëhet hyrja",
-      "completing": "Po përfundon hyrja…",
-      "signInFailed": "Hyrja nuk funksionoi.",
-      "signedIn": "U lidh me {{name}}",
-      "back": "Kthehu te Shërbimet"
+      "use": "Përdor mjetet e zgjedhura"
+    },
+    "household": {
+      "title": "Serverët MCP",
+      "hint": "Secili anëtar shton serverët që përdor, vetëm për vete: askush tjetër nuk i sheh, përfshirë adminët.",
+      "allowed": "Anëtarët mund të përdorin serverë MCP",
+      "allowedHint": "Kur është fikur, serverët e askujt nuk përdoren dhe asnjë nuk mund të shtohet.",
+      "origins": "Origjinat e brendshme",
+      "originsHint": "Adresa të rrjetit të shtëpisë në të cilat çdo anëtar mund të shtojë një server, si ai i Home Assistant. Vetëm admin i serverit i ndryshon ato.",
+      "noOrigins": "Asnjë: serverët e anëtarëve arrijnë vetëm adresa publike https.",
+      "origin": "Origjina",
+      "originHint": "Si http://homeassistant.local:8123: http ose https, një host dhe një portë, dhe asgjë tjetër.",
+      "addOrigin": "Shto një origjinë",
+      "removeOrigin": "Hiq {{origin}}",
+      "saveOrigins": "Ruaj origjinat",
+      "notSaved": "Nuk u ruajt"
     },
     "switches": {
       "title": "Shërbimet",
-      "hint": "Çdo shërbim i lidhur nga shtëpia jote, me mjetet që ka pranuar admini i tij. Asistenti pyet para çdo thirrjeje drejt një shërbimi.",
+      "hint": "Secili nga serverët e tu, me mjetet që ke pranuar. Asistenti pyet para çdo thirrjeje mjeti drejt njërit prej tyre.",
       "noTools": "Asnjë mjet ende",
-      "notConnected": "Llogaria jote nuk është e lidhur: lidhe te Cilësimet, te Shërbimet."
-    },
-    "permissions": {
-      "title": "Shërbimet",
-      "hint": "Moho një shërbim për t'i hequr këtij përdoruesi të gjitha mjetet e tij.",
-      "deny": "Moho"
+      "notConnected": "Llogaria jote nuk është e lidhur: lidhe te Cilësimet, te Shërbimet.",
+      "needsReview": "Disa nga mjetet e tij ndryshuan: shqyrtoji te Cilësimet, nën Shërbimet."
     }
   },
   "taskSettings": {

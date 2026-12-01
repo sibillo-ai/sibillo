@@ -1,19 +1,21 @@
-// Remote MCP servers in the app: the household's, their reviewed tools, and each user's account (UX-029, ADR-0099, ADR-0100).
+// Remote MCP servers in the app: each user's own, added, connected and reviewed in one path, and the household's
+// settings of servers (UX-029, ADR-0099, ADR-0100, ADR-0157).
 import { useQueryClient } from "@tanstack/react-query";
-import { Plug, Plus } from "lucide-react";
+import { Plug, Plus, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { api, ApiError, ok, unwrap, type Schemas } from "../api/client";
-import { HOUSEHOLD_MCP_SERVERS, MCP_SERVERS, useHouseholdMcpServers, useMcpServers, type McpServer, type McpServerAuth, type McpServerSummary, type McpServerTool } from "../mcp";
+import { hostOf, MCP_SERVERS, MCP_SETTINGS, needsReview, proposedPrefix, useMcpServerList, useMcpServers, useMcpSettings, type McpServer, type McpServerAuth, type McpServerTool, type UsableServer } from "../mcp";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
-import { Badge, Button, Card, Checkbox, Dialog, EmptyState, FormField, Loading, Notice, Page, Row, Select, TextInput, Tile, TopBar } from "../ui";
+import { Badge, Button, Card, Checkbox, Dialog, EmptyState, FormField, Group, IconButton, Loading, Notice, Page, Row, Select, TextInput, Tile, TopBar } from "../ui";
 import { MenuButton } from "./Shell";
 import { Switch } from "./AssistantSettings";
 
-const AUTHS: McpServerAuth[] = ["none", "token", "oauth"];
+type Auth = McpServerAuth | "auto";
+const AUTHS: Auth[] = ["auto", "none", "token", "oauth"];
 
 /** What went wrong, from an error of the API: its detail when it gives one. */
 function problemText(error: unknown, fallback: string): string {
@@ -21,47 +23,40 @@ function problemText(error: unknown, fallback: string): string {
   return fallback;
 }
 
-// --- The household's servers, for its admins (AGT-019, AGT-028) ---
+/** Whether the server needs the user's account, and has none that works. */
+function needsAccount(server: McpServer): boolean {
+  return server.auth !== "none" && server.credential !== "valid";
+}
 
-/** The household's remote MCP servers: add, review, refresh, switch off and remove them. */
-export function McpServersSection() {
+// --- The user's own servers (AGT-019, AGT-028 to AGT-031) ---
+
+/** The user's servers: add one in one path, connect their account, review its tools, refresh and remove it. */
+export function ServicesSection() {
   const { t } = useTranslation();
-  const servers = useHouseholdMcpServers();
+  const list = useMcpServerList();
   const queries = useQueryClient();
-  const notify = useNotify();
+  const [search, setSearch] = useSearchParams();
   const [adding, setAdding] = useState(false);
-  const [reviewing, setReviewing] = useState<string | null>(null);
+  // Back from a sign-in, the server's tools wait for review (UX-029).
+  const [reviewing, setReviewing] = useState<string | null>(() => search.get("review"));
   const [removing, setRemoving] = useState<McpServer | null>(null);
+  const notify = useNotify();
   const { busy, run } = useBusy();
 
+  useEffect(() => {
+    if (!search.has("review")) return;
+    const next = new URLSearchParams(search);
+    next.delete("review");
+    setSearch(next, { replace: true });
+  }, [search, setSearch]);
+
   async function changed() {
-    await queries.invalidateQueries({ queryKey: HOUSEHOLD_MCP_SERVERS });
     await queries.invalidateQueries({ queryKey: MCP_SERVERS });
-  }
-
-  async function refresh(server: McpServer) {
-    try {
-      unwrap(await api.POST("/tenant/mcp-servers/{server_id}/refresh", { params: { path: { server_id: server.id } } }));
-      notify({ kind: "info", title: t("mcp.admin.refreshed", { name: server.name }) });
-    } catch (error) {
-      notify({ kind: "error", title: t("mcp.admin.notRefreshed"), text: problemText(error, t("errors.title")) });
-    } finally {
-      await changed();
-    }
-  }
-
-  async function switchServer(server: McpServer, enabled: boolean) {
-    try {
-      unwrap(await api.PATCH("/tenant/mcp-servers/{server_id}", { params: { path: { server_id: server.id } }, body: { enabled } }));
-    } catch (error) {
-      notify({ kind: "error", title: t("errors.title"), text: problemText(error, t("assistant.notSaved")) });
-    }
-    await changed();
   }
 
   async function remove(server: McpServer) {
     try {
-      ok(await api.DELETE("/tenant/mcp-servers/{server_id}", { params: { path: { server_id: server.id } } }));
+      ok(await api.DELETE("/mcp-servers/{server_id}", { params: { path: { server_id: server.id } } }));
     } catch (error) {
       notify({ kind: "error", title: t("errors.title"), text: problemText(error, t("assistant.notSaved")) });
     }
@@ -69,104 +64,53 @@ export function McpServersSection() {
     await changed();
   }
 
-  const current = servers.data?.find((server) => server.id === reviewing) ?? null;
-  const add = (
+  const servers = list.data?.items;
+  const mayAdd = list.data !== undefined && list.data.allowed && !list.data.denied;
+  const current = servers?.find((server) => server.id === reviewing) ?? null;
+  const add = mayAdd ? (
     <Button onClick={() => setAdding(true)}>
       <Plus aria-hidden="true" />
-      {t("mcp.admin.add")}
+      {t("mcp.services.add")}
     </Button>
-  );
+  ) : undefined;
   return (
-    <Page title={t("mcp.admin.title")} description={t("mcp.admin.hint")}>
+    <Page title={t("mcp.services.title")} description={t("mcp.services.hint")}>
       <div className="flex flex-col items-start gap-3">
-        {servers.isPending && (
+        {list.data && !list.data.allowed && <Notice tone="warn">{t("mcp.services.off")}</Notice>}
+        {list.data && list.data.allowed && list.data.denied && <Notice tone="warn">{t("mcp.services.denied")}</Notice>}
+        {list.isPending && (
           <div className="w-full">
             <Card>
               <Loading />
             </Card>
           </div>
         )}
-        {servers.data && (
+        {servers && (
           <div className="w-full">
             <Card rows>
-              {servers.data.length === 0 && (
-                <EmptyState icon={<Plug />} title={t("mcp.admin.none")} action={add}>
-                  {t("mcp.admin.noneHint")}
+              {servers.length === 0 && (
+                <EmptyState icon={<Plug />} title={t("mcp.services.none")} action={add}>
+                  {t("mcp.services.noneHint")}
                 </EmptyState>
               )}
-              {servers.data.map((server) => {
-                const accepted = server.tools.filter((tool) => tool.status === "accepted").length;
-                const changedTools = server.tools.filter((tool) => tool.status === "changed" || tool.status === "gone").length;
-                return (
-                  <Row
-                    key={server.id}
-                    leading={
-                      <Tile>
-                        <Plug />
-                      </Tile>
-                    }
-                    title={
-                      <>
-                        {server.name}
-                        <code className="font-mono text-caption font-normal text-ink-2">{server.prefix}__…</code>
-                        {!server.enabled && <Badge>{t("mcp.admin.off")}</Badge>}
-                      </>
-                    }
-                    description={
-                      <>
-                        <span className="block break-all">{server.url}</span>
-                        <span className="block">
-                          {t(`mcp.auth.${server.auth}`)} · {t("mcp.admin.accepted", { accepted, total: server.tools.length })}
-                          {changedTools > 0 && <span className="font-semibold text-danger"> · {t("mcp.admin.changedCount", { count: changedTools })}</span>}
-                        </span>
-                        {server.auth !== "none" && server.credential !== "valid" && <span className="block">{t("mcp.admin.connectToList")}</span>}
-                        {/* A client given by hand is registered at the service with this server's own callback (ADR-0122). */}
-                        {server.oauth?.client_registration === "given" && (
-                          <span className="block">
-                            {t("mcp.admin.callback")} <code className="font-mono break-all">{server.oauth.redirect_uri}</code>
-                          </span>
-                        )}
-                      </>
-                    }
-                    below={
-                      <div className="flex flex-wrap gap-2">
-                        <Button size="sm" aria-label={t("mcp.admin.reviewLabel", { name: server.name })} onClick={() => setReviewing(server.id)}>
-                          {t("mcp.admin.review")}
-                        </Button>
-                        <Button
-                          size="sm"
-                          busy={busy(`refresh ${server.id}`)}
-                          aria-label={t("mcp.admin.refreshLabel", { name: server.name })}
-                          onClick={() => void run(`refresh ${server.id}`, () => refresh(server))}
-                        >
-                          {busy(`refresh ${server.id}`) ? t("mcp.admin.refreshing") : t("mcp.admin.refresh")}
-                        </Button>
-                        <Button size="sm" busy={busy(`switch ${server.id}`)} onClick={() => void run(`switch ${server.id}`, () => switchServer(server, !server.enabled))}>
-                          {server.enabled ? t("mcp.admin.switchOff") : t("mcp.admin.switchOn")}
-                        </Button>
-                        <Button size="sm" variant="danger" aria-label={t("mcp.admin.removeLabel", { name: server.name })} onClick={() => setRemoving(server)}>
-                          {t("settings.remove")}
-                        </Button>
-                      </div>
-                    }
-                  />
-                );
-              })}
+              {servers.map((server) => (
+                <Service key={server.id} server={server} connectable={mayAdd} onReview={() => setReviewing(server.id)} onRemove={() => setRemoving(server)} onChanged={changed} />
+              ))}
             </Card>
           </div>
         )}
         {/* An empty list offers it in its place. */}
-        {servers.data?.length !== 0 && add}
+        {servers?.length !== 0 && add}
       </div>
-      {adding && <AddServerDialog onClose={() => setAdding(false)} onAdded={async () => (setAdding(false), await changed())} />}
+      {adding && <AddServer onClose={() => setAdding(false)} onChanged={changed} />}
       {current && <ReviewDialog key={current.id} server={current} onClose={() => setReviewing(null)} onSaved={changed} />}
       {removing && (
         <Dialog
           asks
           size="sm"
           onClose={() => setRemoving(null)}
-          title={t("mcp.admin.removeTitle", { name: removing.name })}
-          description={t("mcp.admin.removeBody")}
+          title={t("mcp.services.removeTitle", { name: removing.name })}
+          description={t("mcp.services.removeBody")}
           footer={
             <>
               <Button onClick={() => setRemoving(null)}>{t("connection.cancel")}</Button>
@@ -181,36 +125,228 @@ export function McpServersSection() {
   );
 }
 
-function AddServerDialog({ onClose, onAdded }: { onClose: () => void; onAdded: () => Promise<void> }) {
+/** One server of the user's: its account, its tools, and what can be done with it. */
+function Service({
+  server,
+  connectable,
+  onReview,
+  onRemove,
+  onChanged,
+}: {
+  server: McpServer;
+  connectable: boolean;
+  onReview: () => void;
+  onRemove: () => void;
+  onChanged: () => Promise<void>;
+}) {
   const { t } = useTranslation();
-  const [auth, setAuth] = useState<McpServerAuth>("none");
+  const notify = useNotify();
+  const heading = useId();
+  const { busy, run } = useBusy();
+
+  async function refresh() {
+    try {
+      unwrap(await api.POST("/mcp-servers/{server_id}/refresh", { params: { path: { server_id: server.id } } }));
+      notify({ kind: "info", title: t("mcp.services.refreshed", { name: server.name }) });
+    } catch (error) {
+      notify({ kind: "error", title: t("mcp.services.notRefreshed"), text: problemText(error, t("errors.title")) });
+    } finally {
+      await onChanged();
+    }
+  }
+
+  async function disconnect() {
+    try {
+      ok(await api.DELETE("/mcp-servers/{server_id}/credential", { params: { path: { server_id: server.id } } }));
+    } finally {
+      await onChanged();
+    }
+  }
+
+  const accepted = server.tools.filter((tool) => tool.status === "accepted");
+  const review = needsReview(server);
+  const connected = server.credential === "valid";
+  return (
+    // A region named by the server.
+    <section aria-labelledby={heading}>
+      <Row
+        leading={
+          <Tile>
+            <Plug />
+          </Tile>
+        }
+        title={
+          <>
+            <span id={heading}>{server.name}</span>
+            <code className="font-mono text-caption font-normal text-ink-2">{server.prefix}__…</code>
+            {review && <Badge tone="warn">{t("mcp.services.needsReview")}</Badge>}
+          </>
+        }
+        description={
+          <>
+            <span className="block break-all">{hostOf(server.url)}</span>
+            <span className="block">{accepted.length > 0 ? t("mcp.services.tools", { tools: accepted.map((tool) => tool.accepted?.title ?? tool.name).join(", ") }) : t("mcp.services.noTools")}</span>
+            {/* A client given by hand is registered at the service with this server's own callback (ADR-0122). */}
+            {server.oauth?.client_registration === "given" && (
+              <span className="block">
+                {t("mcp.services.callback")} <code className="font-mono break-all">{server.oauth.redirect_uri}</code>
+              </span>
+            )}
+          </>
+        }
+        below={
+          <div className="flex flex-col gap-3">
+            {connectable && needsAccount(server) && <Connect server={server} onConnected={onChanged} />}
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" {...(review ? { variant: "primary" as const } : {})} aria-label={t("mcp.services.reviewLabel", { name: server.name })} onClick={onReview}>
+                {t("mcp.services.review")}
+              </Button>
+              {connectable && (
+                <Button size="sm" busy={busy("refresh")} aria-label={t("mcp.services.refreshLabel", { name: server.name })} onClick={() => void run("refresh", refresh)}>
+                  {busy("refresh") ? t("mcp.services.refreshing") : t("mcp.services.refresh")}
+                </Button>
+              )}
+              {server.auth !== "none" && server.credential !== "missing" && (
+                <Button size="sm" busy={busy("disconnect")} onClick={() => void run("disconnect", disconnect)}>
+                  {t("mcp.services.disconnect")}
+                </Button>
+              )}
+              <Button size="sm" variant="danger" aria-label={t("mcp.services.removeLabel", { name: server.name })} onClick={onRemove}>
+                {t("settings.remove")}
+              </Button>
+            </div>
+            {server.auth === "oauth" && server.credential !== "missing" && <p className="text-small text-ink-2">{t("mcp.services.revokeHint")}</p>}
+          </div>
+        }
+      >
+        {server.auth !== "none" && <Badge tone={connected ? "ok" : server.credential === "expired" ? "warn" : "neutral"}>{t(`mcp.services.state.${server.credential}`)}</Badge>}
+      </Row>
+    </section>
+  );
+}
+
+/** The user's account on a server: a token they enter, or a sign-in at the service (AGT-030, AGT-031). */
+function Connect({ server, onConnected }: { server: McpServer; onConnected: (server: McpServer) => Promise<void> | void }) {
+  const { t } = useTranslation();
+  const notify = useNotify();
+  const [token, setToken] = useState("");
+  const [busy, setBusy] = useState<"connect" | "signIn" | null>(null);
+
+  async function connect(event: React.FormEvent) {
+    event.preventDefault();
+    // A form inside a dialog's form submits only itself.
+    event.stopPropagation();
+    setBusy("connect");
+    try {
+      const connected = unwrap(await api.PUT("/mcp-servers/{server_id}/credential", { params: { path: { server_id: server.id } }, body: { token } }));
+      setToken("");
+      await onConnected(connected);
+    } catch (error) {
+      notify({ kind: "error", title: t("mcp.services.notConnectedError"), text: problemText(error, t("errors.title")) });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function signIn() {
+    setBusy("signIn");
+    try {
+      const started = unwrap(await api.POST("/mcp-servers/{server_id}/sign-in", { params: { path: { server_id: server.id } } }));
+      window.location.assign(started.authorization_url);
+    } catch (error) {
+      notify({ kind: "error", title: t("mcp.services.notConnectedError"), text: problemText(error, t("errors.title")) });
+      setBusy(null);
+    }
+  }
+
+  if (server.auth === "oauth") {
+    return (
+      <div>
+        <Button busy={busy === "signIn"} disabled={busy !== null} onClick={() => void signIn()}>
+          {t("mcp.services.signIn")}
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <form onSubmit={(event) => void connect(event)}>
+      <FormField label={t("mcp.services.token")} hint={t("mcp.services.leastRights")}>
+        {(ties) => (
+          <div className="flex gap-2">
+            <TextInput {...ties} type="password" autoComplete="off" required value={token} onChange={(event) => setToken(event.target.value)} />
+            <Button type="submit" busy={busy === "connect"} disabled={busy !== null}>
+              {t("mcp.services.connect")}
+            </Button>
+          </div>
+        )}
+      </FormField>
+    </form>
+  );
+}
+
+/**
+ * Adding a server in one path: what it is, then the user's account when it needs one, then its tools for review, so that it
+ * is ready when the dialog closes (UX-029, ADR-0157).
+ */
+function AddServer({ onClose, onChanged }: { onClose: () => void; onChanged: () => Promise<void> }) {
+  const { t } = useTranslation();
+  const [server, setServer] = useState<McpServer | null>(null);
+
+  async function reached(next: McpServer) {
+    setServer(next);
+    await onChanged();
+  }
+
+  if (server === null) return <AddServerDialog onClose={onClose} onAdded={reached} />;
+  if (needsAccount(server)) {
+    return (
+      <Dialog
+        onClose={onClose}
+        title={t("mcp.add.connectTitle", { name: server.name })}
+        description={t("mcp.add.connectHint", { name: server.name })}
+        footer={<Button onClick={onClose}>{t("mcp.add.later")}</Button>}
+      >
+        <Connect server={server} onConnected={reached} />
+      </Dialog>
+    );
+  }
+  return <ReviewDialog server={server} onClose={onClose} onSaved={onChanged} />;
+}
+
+function AddServerDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (server: McpServer) => Promise<void> }) {
+  const { t } = useTranslation();
+  const [auth, setAuth] = useState<Auth>("auto");
+  const [name, setName] = useState("");
+  const [prefix, setPrefix] = useState("");
+  // The prefix follows the name until the user changes it.
+  const [prefixTouched, setPrefixTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
   async function add(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const text = (name: string) => String(form.get(name) ?? "").trim();
+    const text = (field: string) => String(form.get(field) ?? "").trim();
     const clientId = text("oauth_client_id");
     const clientSecret = text("oauth_client_secret");
     setBusy(true);
     setProblem(null);
     try {
-      unwrap(
-        await api.POST("/tenant/mcp-servers", {
+      const added = unwrap(
+        await api.POST("/mcp-servers", {
           body: {
-            name: text("name"),
-            prefix: text("prefix"),
+            name: name.trim(),
+            prefix,
             url: text("url"),
-            auth,
+            ...(auth === "auto" ? {} : { auth }),
             ...(auth === "oauth" && clientId ? { oauth_client_id: clientId } : {}),
             ...(auth === "oauth" && clientId && clientSecret ? { oauth_client_secret: clientSecret } : {}),
           },
         }),
       );
-      await onAdded();
+      await onAdded(added);
     } catch (error) {
-      setProblem(problemText(error, error instanceof ApiError && error.status === 409 ? t("mcp.admin.taken") : t("mcp.admin.notAdded")));
+      setProblem(problemText(error, error instanceof ApiError && error.status === 409 ? t("mcp.add.taken") : t("mcp.add.notAdded")));
     } finally {
       setBusy(false);
     }
@@ -219,28 +355,57 @@ function AddServerDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (
   return (
     <Dialog
       onClose={onClose}
-      title={t("mcp.admin.addTitle")}
-      description={t("mcp.admin.addHint")}
+      title={t("mcp.add.title")}
+      description={t("mcp.add.hint")}
       onSubmit={(event) => void add(event)}
       footer={
         <>
           <Button onClick={onClose}>{t("connection.cancel")}</Button>
           <Button type="submit" variant="primary" busy={busy}>
-            {t("mcp.admin.addButton")}
+            {t("mcp.add.button")}
           </Button>
         </>
       }
     >
-      <FormField label={t("mcp.admin.name")}>{(ties) => <TextInput {...ties} name="name" required maxLength={100} />}</FormField>
-      <FormField label={t("mcp.admin.prefix")} hint={t("mcp.admin.prefixHint")}>
-        {(ties) => <TextInput {...ties} name="prefix" required maxLength={20} pattern="[a-z][a-z0-9]*(_[a-z0-9]+)*" autoComplete="off" mono />}
+      <FormField label={t("mcp.add.name")}>
+        {(ties) => (
+          <TextInput
+            {...ties}
+            name="name"
+            required
+            maxLength={100}
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (!prefixTouched) setPrefix(event.target.value.trim() ? proposedPrefix(event.target.value) : "");
+            }}
+          />
+        )}
       </FormField>
-      <FormField label={t("mcp.admin.address")} hint={t("mcp.admin.addressHint")}>
+      <FormField label={t("mcp.add.address")} hint={t("mcp.add.addressHint")}>
         {(ties) => <TextInput {...ties} name="url" type="url" required />}
       </FormField>
-      <FormField label={t("mcp.admin.signIn")} hint={t(`mcp.admin.authHints.${auth}`)}>
+      <FormField label={t("mcp.add.prefix")} hint={t("mcp.add.prefixHint")}>
         {(ties) => (
-          <Select {...ties} value={auth} onChange={(event) => setAuth(event.target.value as McpServerAuth)}>
+          <TextInput
+            {...ties}
+            name="prefix"
+            required
+            maxLength={20}
+            pattern="[a-z][a-z0-9]*(_[a-z0-9]+)*"
+            autoComplete="off"
+            mono
+            value={prefix}
+            onChange={(event) => {
+              setPrefix(event.target.value);
+              setPrefixTouched(true);
+            }}
+          />
+        )}
+      </FormField>
+      <FormField label={t("mcp.add.signIn")} hint={t(`mcp.add.authHints.${auth}`)}>
+        {(ties) => (
+          <Select {...ties} value={auth} onChange={(event) => setAuth(event.target.value as Auth)}>
             {AUTHS.map((item) => (
               <option key={item} value={item}>
                 {t(`mcp.auth.${item}`)}
@@ -251,13 +416,13 @@ function AddServerDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (
       </FormField>
       {auth === "oauth" && (
         <>
-          <FormField label={t("mcp.admin.clientId")} hint={t("mcp.admin.clientIdHint")}>
+          <FormField label={t("mcp.add.clientId")} hint={t("mcp.add.clientIdHint")}>
             {(ties) => <TextInput {...ties} name="oauth_client_id" autoComplete="off" />}
           </FormField>
-          <FormField label={t("mcp.admin.clientSecret")}>{(ties) => <TextInput {...ties} name="oauth_client_secret" type="password" autoComplete="off" />}</FormField>
+          <FormField label={t("mcp.add.clientSecret")}>{(ties) => <TextInput {...ties} name="oauth_client_secret" type="password" autoComplete="off" />}</FormField>
         </>
       )}
-      {busy && <Notice role="status">{t("mcp.admin.connecting")}</Notice>}
+      {busy && <Notice role="status">{t("mcp.add.connecting")}</Notice>}
       {problem && <Notice tone="error">{problem}</Notice>}
     </Dialog>
   );
@@ -297,11 +462,19 @@ function ToolDetails({ tool }: { tool: McpServerTool }) {
   );
 }
 
-/** Every tool a server lists, each accepted or not by the admin, as the model would read it (AGT-028). */
+const usableTool = (tool: McpServerTool) => tool.listed !== null && tool.problem === null;
+
+/**
+ * Every tool a server lists, each accepted or not by its owner, as the model would read it (AGT-028). A server whose tools
+ * were never accepted, as one just added or signed in to, has every usable tool chosen; later, the tools accepted.
+ */
 function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose: () => void; onSaved: () => Promise<void> }) {
   const { t } = useTranslation();
   const notify = useNotify();
-  const [chosen, setChosen] = useState(() => new Set(server.tools.filter((tool) => tool.status === "accepted").map((tool) => tool.name)));
+  const fresh = server.tools.every((tool) => tool.accepted === null);
+  const [chosen, setChosen] = useState(
+    () => new Set(server.tools.filter((tool) => (fresh ? usableTool(tool) : tool.status === "accepted")).map((tool) => tool.name)),
+  );
   const [busy, setBusy] = useState(false);
 
   function toggle(name: string, on: boolean) {
@@ -313,9 +486,9 @@ function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose
 
   async function save() {
     setBusy(true);
-    const tools = server.tools.filter((tool) => chosen.has(tool.name) && tool.digest !== null).map((tool) => ({ name: tool.name, digest: tool.digest ?? "" }));
+    const tools = server.tools.filter((tool) => chosen.has(tool.name) && usableTool(tool) && tool.digest !== null).map((tool) => ({ name: tool.name, digest: tool.digest ?? "" }));
     try {
-      unwrap(await api.PUT("/tenant/mcp-servers/{server_id}/accepted-tools", { params: { path: { server_id: server.id } }, body: { tools } }));
+      unwrap(await api.PUT("/mcp-servers/{server_id}/accepted-tools", { params: { path: { server_id: server.id } }, body: { tools } }));
       await onSaved();
       onClose();
     } catch (error) {
@@ -334,9 +507,9 @@ function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose
       description={t("mcp.review.hint")}
       footer={
         <>
-          <Button onClick={onClose}>{t("conversationMenu.cancel")}</Button>
+          <Button onClick={onClose}>{fresh ? t("mcp.add.later") : t("conversationMenu.cancel")}</Button>
           <Button variant="primary" busy={busy} onClick={() => void save()}>
-            {t("conversationMenu.save")}
+            {t("mcp.review.use")}
           </Button>
         </>
       }
@@ -349,7 +522,7 @@ function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose
         )}
         {server.tools.map((tool) => {
           const label = tool.listed?.title ?? tool.accepted?.title ?? tool.name;
-          const usable = tool.listed !== null && tool.problem === null;
+          const usable = usableTool(tool);
           return (
             <Row
               key={tool.name}
@@ -370,149 +543,7 @@ function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose
   );
 }
 
-// --- Each user's account (AGT-030, AGT-031) ---
-
-/** The household's services, and the user's account on each: connect a token, sign in, or disconnect. */
-export function ServicesSection() {
-  const { t } = useTranslation();
-  const servers = useMcpServers();
-  return (
-    <Page title={t("mcp.services.title")} description={t("mcp.services.hint")}>
-      {servers.isPending && (
-        <Card>
-          <Loading />
-        </Card>
-      )}
-      {servers.data && (
-        <Card rows>
-          {servers.data.length === 0 && (
-            <EmptyState icon={<Plug />} title={t("mcp.services.none")}>
-              {t("mcp.services.noneHint")}
-            </EmptyState>
-          )}
-          {servers.data.map((server) => (
-            <Service key={server.id} server={server} />
-          ))}
-        </Card>
-      )}
-    </Page>
-  );
-}
-
-function Service({ server }: { server: McpServerSummary }) {
-  const { t } = useTranslation();
-  const queries = useQueryClient();
-  const notify = useNotify();
-  const heading = useId();
-  const [token, setToken] = useState("");
-  const [busy, setBusy] = useState<"connect" | "signIn" | "disconnect" | null>(null);
-
-  async function changed() {
-    await queries.invalidateQueries({ queryKey: MCP_SERVERS });
-    await queries.invalidateQueries({ queryKey: HOUSEHOLD_MCP_SERVERS });
-  }
-
-  async function connect(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy("connect");
-    try {
-      unwrap(await api.PUT("/mcp-servers/{server_id}/credential", { params: { path: { server_id: server.id } }, body: { token } }));
-      setToken("");
-      await changed();
-    } catch (error) {
-      notify({ kind: "error", title: t("mcp.services.notConnectedError"), text: problemText(error, t("errors.title")) });
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function signIn() {
-    setBusy("signIn");
-    try {
-      const started = unwrap(await api.POST("/mcp-servers/{server_id}/sign-in", { params: { path: { server_id: server.id } } }));
-      window.location.assign(started.authorization_url);
-    } catch (error) {
-      notify({ kind: "error", title: t("mcp.services.notConnectedError"), text: problemText(error, t("errors.title")) });
-      setBusy(null);
-    }
-  }
-
-  async function disconnect() {
-    setBusy("disconnect");
-    try {
-      ok(await api.DELETE("/mcp-servers/{server_id}/credential", { params: { path: { server_id: server.id } } }));
-      await changed();
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  const connected = server.credential === "valid";
-  const account = !server.denied && server.auth !== "none";
-  return (
-    // A region named by the service, as each service was before it became a row.
-    <section aria-labelledby={heading}>
-      <Row
-        leading={
-          <Tile>
-            <Plug />
-          </Tile>
-        }
-        title={
-          <>
-            <span id={heading}>{server.name}</span>
-            <span className="text-small font-normal text-ink-2">{server.host}</span>
-          </>
-        }
-        description={
-          <>
-            {server.tools.length > 0 && <span className="block">{t("mcp.services.tools", { tools: server.tools.map((tool) => tool.title ?? tool.model_name).join(", ") })}</span>}
-            {server.denied ? <span className="block">{t("permissions.lockedByAdmin")}</span> : server.auth === "none" && <span className="block">{t("mcp.services.noAccount")}</span>}
-          </>
-        }
-        below={
-          account && (
-            <div className="flex flex-col gap-3">
-              {server.auth === "token" && (
-                <form onSubmit={(event) => void connect(event)}>
-                  <FormField label={t("mcp.services.token")} hint={t("mcp.services.leastRights")}>
-                    {(ties) => (
-                      <div className="flex gap-2">
-                        <TextInput {...ties} type="password" autoComplete="off" required value={token} onChange={(event) => setToken(event.target.value)} />
-                        <Button type="submit" busy={busy === "connect"} disabled={busy !== null}>
-                          {t("mcp.services.connect")}
-                        </Button>
-                      </div>
-                    )}
-                  </FormField>
-                </form>
-              )}
-              {server.auth === "oauth" && !connected && (
-                <div>
-                  <Button busy={busy === "signIn"} disabled={busy !== null} onClick={() => void signIn()}>
-                    {t("mcp.services.signIn")}
-                  </Button>
-                </div>
-              )}
-              {server.credential !== "missing" && (
-                <div className="flex flex-col items-start gap-1">
-                  <Button size="sm" busy={busy === "disconnect"} disabled={busy !== null} onClick={() => void disconnect()}>
-                    {t("mcp.services.disconnect")}
-                  </Button>
-                  {server.auth === "oauth" && <p className="text-small text-ink-2">{t("mcp.services.revokeHint")}</p>}
-                </div>
-              )}
-            </div>
-          )
-        }
-      >
-        {account && <Badge tone={connected ? "ok" : server.credential === "expired" ? "warn" : "neutral"}>{t(`mcp.services.state.${server.credential}`)}</Badge>}
-      </Row>
-    </section>
-  );
-}
-
-/** Where a sign-in to a service comes back: completes it, then shows the services (ADR-0100, point 4). */
+/** Where a sign-in to a service comes back: completes it, then shows the server's tools for review (ADR-0100, point 4). */
 export function McpSignIn() {
   const { t } = useTranslation();
   const [search] = useSearchParams();
@@ -541,7 +572,7 @@ export function McpSignIn() {
         const server = unwrap(await api.POST("/mcp-sign-in", { body }));
         await queries.invalidateQueries({ queryKey: MCP_SERVERS });
         notify({ kind: "info", title: t("mcp.services.signedIn", { name: server.name }) });
-        await navigate("/settings?section=services", { replace: true });
+        await navigate(`/settings?section=services&review=${encodeURIComponent(server.id)}`, { replace: true });
       } catch (error) {
         setFailed(problemText(error, t("mcp.services.signInFailed")));
       }
@@ -568,17 +599,114 @@ export function McpSignIn() {
   );
 }
 
+// --- The household's settings of servers (AGT-029, AGT-041) ---
+
+/** Whether the household's members may use servers, and the internal origins, which only the instance admin changes. */
+export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean }) {
+  const { t } = useTranslation();
+  const settings = useMcpSettings();
+  const queries = useQueryClient();
+  const notify = useNotify();
+  const [draft, setDraft] = useState<string[] | null>(null);
+  // The switch shows the choice at once, while it is stored.
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [origin, setOrigin] = useState("");
+  const { busy, run } = useBusy();
+
+  async function store(next: Schemas["McpSettings"]) {
+    try {
+      unwrap(await api.PUT("/tenant/mcp-settings", { body: next }));
+      setDraft(null);
+      setAdding(false);
+      setOrigin("");
+    } catch (error) {
+      notify({ kind: "error", title: t("mcp.household.notSaved"), text: problemText(error, t("errors.title")) });
+    }
+    await queries.invalidateQueries({ queryKey: MCP_SETTINGS });
+    await queries.invalidateQueries({ queryKey: MCP_SERVERS });
+  }
+
+  const current = settings.data;
+  const origins = draft ?? current?.internal_origins ?? [];
+  const pending = origin.trim() ? [...origins, origin.trim()] : origins;
+  return (
+    <Page title={t("mcp.household.title")} description={t("mcp.household.hint")}>
+      {settings.isPending && (
+        <Card>
+          <Loading />
+        </Card>
+      )}
+      {current && (
+        <>
+          <Card rows>
+            <Switch
+              label={t("mcp.household.allowed")}
+              description={t("mcp.household.allowedHint")}
+              checked={allowed ?? current.servers_allowed}
+              onChange={(on) => {
+                setAllowed(on);
+                void run("allowed", async () => {
+                  await store({ servers_allowed: on, internal_origins: current.internal_origins });
+                  setAllowed(null);
+                });
+              }}
+            />
+          </Card>
+          <Group title={t("mcp.household.origins")} description={t("mcp.household.originsHint")}>
+            <Card rows>
+              {origins.length === 0 && <Row title={t("mcp.household.noOrigins")} />}
+              {origins.map((item) => (
+                <Row key={item} title={<code className="font-mono font-normal">{item}</code>}>
+                  {instanceAdmin && (
+                    <IconButton label={t("mcp.household.removeOrigin", { origin: item })} onClick={() => setDraft(origins.filter((other) => other !== item))}>
+                      <X />
+                    </IconButton>
+                  )}
+                </Row>
+              ))}
+            </Card>
+            {instanceAdmin && (
+              <div className="flex flex-col items-start gap-3">
+                {adding ? (
+                  <div className="w-full">
+                    <FormField label={t("mcp.household.origin")} hint={t("mcp.household.originHint")}>
+                      {(ties) => <TextInput {...ties} value={origin} autoComplete="off" mono onChange={(event) => setOrigin(event.target.value)} />}
+                    </FormField>
+                  </div>
+                ) : (
+                  <Button size="sm" onClick={() => setAdding(true)}>
+                    <Plus aria-hidden="true" />
+                    {t("mcp.household.addOrigin")}
+                  </Button>
+                )}
+                {(draft !== null || origin.trim() !== "") && (
+                  <Button variant="primary" busy={busy("origins")} onClick={() => void run("origins", () => store({ servers_allowed: current.servers_allowed, internal_origins: pending }))}>
+                    {t("mcp.household.saveOrigins")}
+                  </Button>
+                )}
+              </div>
+            )}
+          </Group>
+        </>
+      )}
+    </Page>
+  );
+}
+
 // --- Switches (AGT-029) ---
 
 /**
- * One switch per server, with its tools: rows for the card that holds them, beside the tool switches.
- * A denied server is off and locked (ADR-0099).
+ * One switch per server of the user's, with its accepted tools: rows for the card that holds them, beside the tool switches.
+ * Servers taken away from the user, by the household or a tool permission, are off and locked (ADR-0157).
  */
 export function ServerSwitches({ off, onChange }: { off: string[]; onChange: (off: string[]) => void }) {
   const { t } = useTranslation();
   const servers = useMcpServers();
+  const list = useMcpServerList();
   if (!servers.data || servers.data.length === 0) return null;
-  const isOn = (server: McpServerSummary) => !off.includes(server.id) && !server.denied;
+  const isOn = (server: UsableServer) => !off.includes(server.id) && !server.denied;
+  const changed = new Set((list.data?.items ?? []).filter(needsReview).map((server) => server.id));
   return (
     <>
       {servers.data.map((server) => (
@@ -590,6 +718,7 @@ export function ServerSwitches({ off, onChange }: { off: string[]; onChange: (of
               {server.tools.length > 0 ? server.tools.map((tool) => tool.title ?? tool.model_name).join(", ") : t("mcp.switches.noTools")}
               {server.denied && <span className="block">{t("permissions.lockedByAdmin")}</span>}
               {!server.denied && server.auth !== "none" && server.credential !== "valid" && <span className="block">{t("mcp.switches.notConnected")}</span>}
+              {!server.denied && changed.has(server.id) && <span className="block">{t("mcp.switches.needsReview")}</span>}
             </>
           }
           checked={isOn(server)}

@@ -1029,43 +1029,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Află automat",
       "none": "Fără conectare",
-      "token": "Token propriu pentru fiecare persoană",
-      "oauth": "Fiecare persoană se conectează"
+      "token": "Un token al tău",
+      "oauth": "Conectare la serviciu"
     },
-    "admin": {
-      "title": "Servere MCP",
-      "hint": "Servicii pe care asistentul le poate folosi prin Model Context Protocol, cum ar fi Home Assistant sau GitHub. Tu alegi ce instrumente ale fiecărui server poate folosi gospodăria; asistentul întreabă înainte de fiecare apel. Cei care au nevoie de un cont și-l conectează pe al lor.",
+    "services": {
+      "title": "Servicii",
+      "hint": "Serviciile la care conectezi asistentul prin Model Context Protocol, cum ar fi poșta ta, calendarul tău sau Home Assistant. Sunt doar ale tale: tu alegi ce instrumente ale lor poate folosi asistentul, iar el te întreabă înainte de fiecare apel.",
       "none": "Niciun server încă.",
-      "noneHint": "Un server MCP aduce la asistent instrumentele unui serviciu, cum ar fi Home Assistant sau GitHub. Tu alegi pe care le poate folosi.",
+      "noneHint": "Un server MCP aduce la asistent instrumentele unui serviciu, cum ar fi calendarul tău, poșta ta sau Home Assistant. Adaugă unul, conectează-ți contul și alege instrumentele pe care le poate folosi.",
       "add": "Adaugă un server",
-      "addTitle": "Adaugă un server MCP",
-      "addHint": "Adresa lui folosește Streamable HTTP. Îi verifici instrumentele după ce îl adaugi.",
-      "name": "Nume",
-      "prefix": "Prefix",
-      "prefixHint": "Litere mici, cifre și underscore-uri singulare, de exemplu home. Modelul vede instrumentele ca prefix__tool. Nu poate fi schimbat mai târziu.",
-      "address": "Adresă",
-      "addressHint": "De exemplu https://api.example.com/mcp, sau http://homeassistant.local:8123/api/mcp în rețeaua gospodăriei.",
-      "signIn": "Conectare",
-      "authHints": {
-        "none": "Serverul nu are nevoie de cont.",
-        "token": "Fiecare persoană introduce propriul token, creat la serviciu.",
-        "oauth": "Fiecare persoană se conectează la serviciu cu propriul cont."
-      },
-      "clientId": "Client ID (opțional)",
-      "clientIdHint": "De obicei, lasă-l gol: serviciul citește descrierea lui Sibillo, așa cum face Home Assistant, sau Sibillo se înregistrează singur. Unele servicii, precum GitHub, au nevoie de o aplicație OAuth creată acolo, cu un callback oarecare deocamdată: după ce serviciul este adăugat, callback-ul propriu este afișat aici, ca să îl setezi în aplicație.",
-      "clientSecret": "Client secret (opțional)",
-      "addButton": "Adaugă",
-      "connecting": "Se conectează la server…",
-      "notAdded": "Serverul nu a putut fi adăugat.",
-      "taken": "Există deja un server cu acest nume sau prefix, ori gospodăria are 20 de servere.",
-      "accepted": "{{accepted}} din {{total}} instrumente acceptate",
-      "changedCount_one": "Instrument modificat de la acceptare: {{count}}",
-      "changedCount_few": "Instrumente modificate de la acceptare: {{count}}",
-      "changedCount_other": "Instrumente modificate de la acceptare: {{count}}",
-      "connectToList": "Conectează-ți propriul cont în Servicii pentru a-i lista instrumentele.",
+      "off": "Administratorul gospodăriei tale a dezactivat serverele MCP: serverele tale nu sunt folosite și nu poate fi adăugat niciunul.",
+      "denied": "Administratorul gospodăriei tale ți-a retras accesul la serverele MCP: serverele tale nu sunt folosite și nu poate fi adăugat niciunul.",
+      "tools": "Instrumente: {{tools}}",
+      "noTools": "Niciun instrument ales încă.",
+      "needsReview": "Necesită verificare",
       "callback": "Callback de înregistrat la serviciu:",
-      "off": "Oprit pentru toți",
       "review": "Verifică instrumentele",
       "reviewLabel": "Verifică instrumentele din {{name}}",
       "refresh": "Reîmprospătează",
@@ -1073,11 +1053,53 @@
       "refreshing": "Se reîmprospătează…",
       "refreshed": "{{name}}: instrumentele au fost listate din nou",
       "notRefreshed": "Instrumentele nu au putut fi listate",
-      "switchOff": "Oprește",
-      "switchOn": "Pornește",
       "removeLabel": "Elimină {{name}}",
       "removeTitle": "Elimini {{name}}?",
-      "removeBody": "Instrumentele sale dispar din fiecare conversație, iar conexiunile tuturor conturilor la acesta sunt uitate."
+      "removeBody": "Instrumentele lui ies din conversațiile și sarcinile tale, iar conexiunea la el este uitată.",
+      "state": {
+        "not_needed": "Nu este nevoie de cont",
+        "missing": "Neconectat",
+        "valid": "Conectat",
+        "expired": "Conectarea a expirat"
+      },
+      "token": "Token",
+      "connect": "Conectează-te",
+      "leastRights": "Dă tokenului doar drepturile minime necesare, cum ar fi acces doar pentru citire sau acces doar la unele repository-uri.",
+      "signIn": "Conectează-te",
+      "disconnect": "Deconectează-te",
+      "revokeHint": "Sibillo uită conectarea ta; serviciul poate afișa în continuare Sibillo printre aplicațiile tale conectate, de unde îl poți elimina.",
+      "notConnectedError": "Neconectat",
+      "signingIn": "Se conectează",
+      "completing": "Se finalizează conectarea…",
+      "signInFailed": "Conectarea nu a funcționat.",
+      "signedIn": "Te-ai conectat la {{name}}",
+      "back": "Înapoi la Servicii"
+    },
+    "add": {
+      "title": "Adaugă un server MCP",
+      "hint": "Adresa lui vorbește Streamable HTTP. Apoi îți conectezi contul, dacă este nevoie de unul, și alegi instrumentele lui.",
+      "name": "Nume",
+      "address": "Adresă",
+      "addressHint": "De exemplu https://mcp.example.com/mcp sau o adresă din rețeaua gospodăriei tale pe care a deschis-o administratorul acesteia, cum ar fi http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefix",
+      "prefixHint": "Propus din nume: litere mici, cifre și câte un singur underscore. Modelul vede instrumentele lui ca prefix__tool. Nu poate fi schimbat mai târziu.",
+      "signIn": "Conectare",
+      "authHints": {
+        "auto": "Sibillo află dacă serverul nu are nevoie de cont, de un token sau de conectare.",
+        "none": "Serverul nu are nevoie de cont.",
+        "token": "Introduci un token al tău, creat la serviciu.",
+        "oauth": "Te conectezi la serviciu cu contul tău."
+      },
+      "clientId": "Client ID (opțional)",
+      "clientIdHint": "De obicei lasă-l gol: serviciul citește descrierea proprie a Sibillo, cum face Home Assistant, sau Sibillo se înregistrează singur. Unele servicii, cum ar fi GitHub, au nevoie de o aplicație OAuth creată acolo, cu un callback oarecare deocamdată: după ce serviciul este adăugat, callback-ul lui apare aici, ca să îl pui în aplicație.",
+      "clientSecret": "Client secret (opțional)",
+      "button": "Adaugă",
+      "connecting": "Se conectează la server…",
+      "notAdded": "Serverul nu a putut fi adăugat.",
+      "taken": "Ai deja un server cu acest nume sau prefix ori ai 20 de servere.",
+      "connectTitle": "Conectează-te la {{name}}",
+      "connectHint": "{{name}} are nevoie de contul tău ca să îi listeze instrumentele. Nimeni altcineva nu îl folosește.",
+      "later": "Mai târziu"
     },
     "review": {
       "title": "Instrumentele din {{name}}",
@@ -1106,44 +1128,30 @@
         "too_many_tools": "Serverul listează peste 100 de instrumente.",
         "requires_tasks": "Funcționează doar ca sarcină în fundal, iar Sibillo nu acceptă acest lucru.",
         "hidden_characters": "Numele, titlul sau descrierea sa conțin caractere pe care nu le poți vedea sau care schimbă ordinea în care citești."
-      }
-    },
-    "services": {
-      "title": "Servicii",
-      "hint": "Serviciile la care gospodăria ta a conectat asistentul. Pentru cele care au nevoie de un cont, conectează-ți propriul cont: nimeni altcineva nu îl folosește, iar asistentul te întreabă înainte de fiecare apel.",
-      "none": "Gospodăria ta nu a conectat încă niciun serviciu.",
-      "noneHint": "Serviciile adăugate de administratorii gospodăriei tale apar aici, ca să îți conectezi propriul cont acolo unde este nevoie.",
-      "tools": "Instrumente: {{tools}}",
-      "noAccount": "Nu este nevoie de cont.",
-      "state": {
-        "not_needed": "Nu este nevoie de cont",
-        "missing": "Neconectat",
-        "valid": "Conectat",
-        "expired": "Conectarea a expirat"
       },
-      "token": "Token",
-      "connect": "Conectează-te",
-      "leastRights": "Dă tokenului doar drepturile minime necesare, cum ar fi acces doar pentru citire sau acces doar la unele repository-uri.",
-      "signIn": "Conectează-te",
-      "disconnect": "Deconectează-te",
-      "revokeHint": "Sibillo uită conectarea ta; serviciul poate afișa în continuare Sibillo printre aplicațiile tale conectate, de unde îl poți elimina.",
-      "notConnectedError": "Neconectat",
-      "signingIn": "Se conectează",
-      "completing": "Se finalizează conectarea…",
-      "signInFailed": "Conectarea nu a funcționat.",
-      "signedIn": "Te-ai conectat la {{name}}",
-      "back": "Înapoi la Servicii"
+      "use": "Folosește instrumentele alese"
+    },
+    "household": {
+      "title": "Servere MCP",
+      "hint": "Fiecare membru își adaugă serverele pe care le folosește, doar pentru el: nimeni altcineva nu le vede, nici administratorii.",
+      "allowed": "Membrii pot folosi servere MCP",
+      "allowedHint": "Când este dezactivat, serverele nimănui nu sunt folosite și nu poate fi adăugat niciunul.",
+      "origins": "Origini interne",
+      "originsHint": "Adrese din rețeaua gospodăriei la care fiecare membru poate adăuga un server, cum ar fi cea a Home Assistant. Doar administratorul serverului le schimbă.",
+      "noOrigins": "Niciuna: serverele membrilor ajung doar la adrese https publice.",
+      "origin": "Origine",
+      "originHint": "De exemplu http://homeassistant.local:8123: http sau https, un host și un port, nimic altceva.",
+      "addOrigin": "Adaugă o origine",
+      "removeOrigin": "Elimină {{origin}}",
+      "saveOrigins": "Salvează originile",
+      "notSaved": "Nesalvat"
     },
     "switches": {
       "title": "Servicii",
-      "hint": "Fiecare serviciu conectat de gospodăria ta, cu instrumentele acceptate de administratorul gospodăriei. Asistentul întreabă înainte de fiecare apel către un serviciu.",
+      "hint": "Fiecare dintre serverele tale, cu instrumentele pe care le-ai acceptat. Asistentul întreabă înainte de fiecare apel către unul dintre ele.",
       "noTools": "Încă niciun instrument",
-      "notConnected": "Contul tău nu este conectat: conectează-l din Setări, la Servicii."
-    },
-    "permissions": {
-      "title": "Servicii",
-      "hint": "Refuză un serviciu pentru a-i lua acestui utilizator toate instrumentele.",
-      "deny": "Refuză"
+      "notConnected": "Contul tău nu este conectat: conectează-l din Setări, la Servicii.",
+      "needsReview": "Unele dintre instrumentele lui s-au schimbat: verifică-le în Setări, la Servicii."
     }
   },
   "taskSettings": {

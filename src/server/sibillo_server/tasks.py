@@ -39,7 +39,7 @@ from sibillo_server.credentials import uuid7
 from sibillo_server.database import UNIQUE_VIOLATION, Identity, sqlstate, transaction
 from sibillo_server.encryption import decrypt_labelled
 from sibillo_server.mcp_events import fresh, reviewed, signature_valid
-from sibillo_server.mcp_servers import servers_of, tool_status
+from sibillo_server.mcp_servers import servers_of, servers_usable, tool_status
 from sibillo_server.memory import memory_enabled
 from sibillo_server.permissions import permissions_of
 from sibillo_server.recurrence import RecurrenceError, next_occurrence, parse_start
@@ -268,12 +268,11 @@ async def task_response(
 
 
 async def server_tools(connection: AsyncConnection, identity: Identity) -> dict[str, uuid.UUID]:
-    """The remote MCP servers' tools the user may be offered, by model name, with their server (AGT-029)."""
-    permissions = await permissions_of(connection, identity.user_id)
+    """The tools of the user's remote MCP servers they may be offered, by model name, with their server (AGT-029)."""
     found: dict[str, uuid.UUID] = {}
-    for server in await servers_of(connection, enabled_only=True):
-        if permissions.denies_server(str(server.id)):
-            continue
+    if not await servers_usable(connection, identity):
+        return found
+    for server in await servers_of(connection):
         rows = await connection.execute(
             text("SELECT name, listed, accepted, problem FROM mcp_server_tools WHERE server_id = :id"),
             {"id": server.id},
@@ -372,9 +371,8 @@ async def _check_trigger(
         if paired is None:
             raise errors.invalid(f"{location}/device_id", "not_a_paired_device")
         return NewTrigger("device_event", device_id=item.device_id)
-    server = next((s for s in await servers_of(connection, enabled_only=True) if s.id == item.server_id), None)
-    permissions = await permissions_of(connection, identity.user_id)
-    if server is None or permissions.denies_server(str(server.id)):
+    server = next((s for s in await servers_of(connection) if s.id == item.server_id), None)
+    if server is None or not await servers_usable(connection, identity):
         raise errors.invalid(f"{location}/server_id", "not_usable")
     row = (
         await connection.execute(

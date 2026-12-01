@@ -997,53 +997,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "自动检测",
       "none": "无需登录",
-      "token": "每个人自己的令牌",
-      "oauth": "每个人分别登录"
+      "token": "你自己的令牌",
+      "oauth": "登录服务"
     },
-    "admin": {
-      "title": "MCP 服务器",
-      "hint": "助手可以通过 Model Context Protocol 使用的服务，例如 Home Assistant 或 GitHub。你可以选择家庭可以使用每个服务器中的哪些工具；助手在每次调用前都会询问。需要账户的人可以连接自己的账户。",
+    "services": {
+      "title": "服务",
+      "hint": "你通过模型上下文协议（Model Context Protocol）让助手连接的服务，例如你的邮件、日历或 Home Assistant。它们只属于你：由你选择助手可以使用其中哪些工具，而且每次调用前它都会先征求你的批准。",
       "none": "还没有服务器。",
-      "noneHint": "MCP 服务器会把某个服务（例如 Home Assistant 或 GitHub）的工具提供给助手。你可以选择允许它使用其中哪些工具。",
+      "noneHint": "MCP 服务器会把某个服务（例如你的日历、邮件或 Home Assistant）的工具带给助手。添加一个服务器，连接你的账户，再选择它可以使用的工具。",
       "add": "添加服务器",
-      "addTitle": "添加 MCP 服务器",
-      "addHint": "它的地址使用 Streamable HTTP。添加后，你可以查看它的工具。",
-      "name": "名称",
-      "prefix": "前缀",
-      "prefixHint": "小写字母、数字和单个下划线，例如 home。模型会将其工具视为 prefix__tool。之后无法更改。",
-      "address": "地址",
-      "addressHint": "例如 https://api.example.com/mcp，或家庭网络中的 http://homeassistant.local:8123/api/mcp。",
-      "signIn": "登录",
-      "authHints": {
-        "none": "该服务器不需要账号。",
-        "token": "每个人填写自己在服务中创建的令牌。",
-        "oauth": "每个人用自己的账号登录该服务。"
-      },
-      "clientId": "客户端 ID（可选）",
-      "clientIdHint": "通常留空即可：服务会读取 Sibillo 自己的描述（Home Assistant 就是这样），或者 Sibillo 会自行注册。有些服务（例如 GitHub）需要在那里创建一个 OAuth 应用，回调地址暂时随便填：服务添加后，这里会显示它自己的回调地址，再填到应用里。",
-      "clientSecret": "客户端密钥（可选）",
-      "addButton": "添加",
-      "connecting": "正在连接服务器…",
-      "notAdded": "无法添加该服务器。",
-      "taken": "已存在同名或同前缀的服务器，或者家庭中的服务器已达 20 个。",
-      "accepted": "已接受 {{accepted}}/{{total}} 个工具",
-      "changedCount_other": "自接受以来有变化的工具：{{count}}",
-      "connectToList": "在“服务”中连接你自己的账号，即可列出它的工具。",
-      "callback": "需要在服务中登记的回调地址：",
-      "off": "对所有人关闭",
-      "review": "审核工具",
-      "reviewLabel": "审核 {{name}} 的工具",
+      "off": "你的家庭管理员关闭了 MCP 服务器：你的服务器不会被使用，也无法再添加。",
+      "denied": "你的家庭管理员已禁止你使用 MCP 服务器：你的服务器不会被使用，也无法再添加。",
+      "tools": "工具：{{tools}}",
+      "noTools": "还没有选择工具。",
+      "needsReview": "需要检查",
+      "callback": "在服务中注册的回调地址：",
+      "review": "检查工具",
+      "reviewLabel": "检查 {{name}} 的工具",
       "refresh": "刷新",
       "refreshLabel": "刷新 {{name}}",
       "refreshing": "正在刷新…",
-      "refreshed": "{{name}}：已重新列出工具",
+      "refreshed": "{{name}}：工具已重新列出",
       "notRefreshed": "无法列出工具",
-      "switchOff": "关闭",
-      "switchOn": "开启",
       "removeLabel": "移除 {{name}}",
       "removeTitle": "要移除 {{name}} 吗？",
-      "removeBody": "它的工具会从所有对话中消失，每个人与它的账号连接也会被清除。"
+      "removeBody": "它的工具将从你的对话和任务中移除，你与它的连接也会被清除。",
+      "state": {
+        "not_needed": "无需账号",
+        "missing": "未连接",
+        "valid": "已连接",
+        "expired": "登录已过期"
+      },
+      "token": "令牌",
+      "connect": "连接",
+      "leastRights": "给令牌尽可能少的权限，例如只读，或只访问部分仓库。",
+      "signIn": "登录",
+      "disconnect": "断开连接",
+      "revokeHint": "Sibillo 会忘记你的登录信息；该服务可能仍会在你已连接的应用中列出 Sibillo，你可以在那里移除它。",
+      "notConnectedError": "未连接",
+      "signingIn": "正在登录",
+      "completing": "正在完成登录…",
+      "signInFailed": "登录失败。",
+      "signedIn": "已连接到 {{name}}",
+      "back": "返回服务"
+    },
+    "add": {
+      "title": "添加 MCP 服务器",
+      "hint": "它的地址使用 Streamable HTTP。接下来，如果服务器需要账户，你会连接自己的账户，然后选择它的工具。",
+      "name": "名称",
+      "address": "地址",
+      "addressHint": "例如 https://mcp.example.com/mcp，或家庭管理员开放的家庭网络地址，例如 http://homeassistant.local:8123/api/mcp。",
+      "prefix": "前缀",
+      "prefixHint": "根据名称自动生成：小写字母、数字和单个下划线。模型看到的工具名是 prefix__tool。之后无法更改。",
+      "signIn": "登录",
+      "authHints": {
+        "auto": "Sibillo 会自动判断服务器是否需要账户、令牌或登录。",
+        "none": "服务器不需要账户。",
+        "token": "你输入自己在服务中创建的令牌。",
+        "oauth": "你用自己的账户登录服务。"
+      },
+      "clientId": "客户端 ID（可选）",
+      "clientIdHint": "通常留空即可：服务会读取 Sibillo 自己的描述（Home Assistant 就是这样），或者由 Sibillo 自行注册。某些服务（例如 GitHub）需要先在那里创建一个 OAuth 应用，回调地址暂时填什么都可以：添加服务后，这里会显示它自己的回调地址，供你在应用中设置。",
+      "clientSecret": "客户端密钥（可选）",
+      "button": "添加",
+      "connecting": "正在连接服务器…",
+      "notAdded": "无法添加服务器。",
+      "taken": "你已经有同名或同前缀的服务器，或者已经有 20 个服务器。",
+      "connectTitle": "连接到 {{name}}",
+      "connectHint": "{{name}} 需要你的账户才能列出它的工具。只有你会使用它。",
+      "later": "稍后"
     },
     "review": {
       "title": "{{name}} 的工具",
@@ -1072,44 +1096,30 @@
         "too_many_tools": "该服务器列出的工具超过 100 个。",
         "requires_tasks": "它只能作为后台任务运行，而 Sibillo 不支持这种用法。",
         "hidden_characters": "它的名称、标题或说明中含有你看不见的字符，或会改变阅读顺序的字符。"
-      }
-    },
-    "services": {
-      "title": "服务",
-      "hint": "你的家庭为助手连接的服务。需要账号的服务，请连接你自己的账号：别人不会用到它，而且助手每次调用前都会先问你。",
-      "none": "你的家庭还没有连接任何服务。",
-      "noneHint": "家庭管理员添加的服务会出现在这里，需要账号时你可以连接自己的账号。",
-      "tools": "工具：{{tools}}",
-      "noAccount": "无需账号。",
-      "state": {
-        "not_needed": "无需账号",
-        "missing": "未连接",
-        "valid": "已连接",
-        "expired": "登录已过期"
       },
-      "token": "令牌",
-      "connect": "连接",
-      "leastRights": "给令牌尽可能少的权限，例如只读，或只访问部分仓库。",
-      "signIn": "登录",
-      "disconnect": "断开连接",
-      "revokeHint": "Sibillo 会忘记你的登录信息；该服务可能仍会在你已连接的应用中列出 Sibillo，你可以在那里移除它。",
-      "notConnectedError": "未连接",
-      "signingIn": "正在登录",
-      "completing": "正在完成登录…",
-      "signInFailed": "登录失败。",
-      "signedIn": "已连接到 {{name}}",
-      "back": "返回服务"
+      "use": "使用选中的工具"
+    },
+    "household": {
+      "title": "MCP 服务器",
+      "hint": "每位成员添加的服务器只供自己使用：包括家庭管理员在内，其他人都看不到。",
+      "allowed": "成员可以使用 MCP 服务器",
+      "allowedHint": "关闭后，任何人的服务器都不会被使用，也无法添加。",
+      "origins": "内部源地址",
+      "originsHint": "家庭网络中允许每位成员添加服务器的地址，例如 Home Assistant 的地址。只有服务器管理员可以更改。",
+      "noOrigins": "无：成员的服务器只能访问公开的 https 地址。",
+      "origin": "源地址",
+      "originHint": "例如 http://homeassistant.local:8123：只包含 http 或 https、主机名和端口，不能有其他内容。",
+      "addOrigin": "添加源地址",
+      "removeOrigin": "移除 {{origin}}",
+      "saveOrigins": "保存源地址",
+      "notSaved": "未保存"
     },
     "switches": {
       "title": "服务",
-      "hint": "你的家庭连接的每个服务，以及管理员已接受的工具。助手每次调用前都会先问你。",
+      "hint": "你的每个服务器，以及你已接受使用的工具。助手每次调用其中任何一个之前都会征求你的批准。",
       "noTools": "还没有工具",
-      "notConnected": "你的账号尚未连接：请在“设置”的“服务”中连接。"
-    },
-    "permissions": {
-      "title": "服务",
-      "hint": "拒绝某个服务，即可让该用户无法使用它的所有工具。",
-      "deny": "拒绝"
+      "notConnected": "你的账号尚未连接：请在“设置”的“服务”中连接。",
+      "needsReview": "它的部分工具发生了变化：请在设置中的“服务”下检查。"
     }
   },
   "taskSettings": {

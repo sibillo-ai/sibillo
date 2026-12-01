@@ -1029,55 +1029,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Noskaidrot",
       "none": "Nav pierakstīšanās",
-      "token": "Katram savs tokens",
-      "oauth": "Katrs pierakstās"
+      "token": "Tavs tokens",
+      "oauth": "Pierakstīties pakalpojumā"
     },
-    "admin": {
-      "title": "MCP serveri",
-      "hint": "Pakalpojumi, ko asistents var izmantot, izmantojot Model Context Protocol, piemēram, Home Assistant vai GitHub. Tu izvēlies, kurus no katra servera rīkiem mājsaimniecība drīkst izmantot; asistents jautā pirms katra izsaukuma. Cilvēki, kuriem nepieciešams konts, pieslēdz savu.",
-      "none": "Vēl nav servera.",
-      "noneHint": "MCP serveris nodrošina asistentam pakalpojuma, piemēram, Home Assistant vai GitHub, rīkus. Tu izvēlies, kurus no tiem tas drīkst izmantot.",
+    "services": {
+      "title": "Pakalpojumi",
+      "hint": "Pakalpojumi, kuriem tu pievieno asistentu, izmantojot Model Context Protocol, piemēram, tavs pasts, tavs kalendārs vai Home Assistant. Tie ir tikai tavi: tu izvēlies, kurus no to rīkiem asistents drīkst izmantot, un tas pirms katra izsaukuma tev jautā.",
+      "none": "Vēl nav neviena servera.",
+      "noneHint": "MCP serveris nodrošina asistentam pakalpojuma rīkus, piemēram, tavu kalendāru, pastu vai Home Assistant. Pievieno vienu, savieno savu kontu un izvēlies rīkus, ko tas drīkst izmantot.",
       "add": "Pievienot serveri",
-      "addTitle": "Pievienot MCP serveri",
-      "addHint": "Tā adrese atbalsta Streamable HTTP. Pēc pievienošanas tu pārskatīsi tā rīkus.",
-      "name": "Nosaukums",
-      "prefix": "Prefikss",
-      "prefixHint": "Mazie burti, cipari un atsevišķas pasvītrojuma zīmes, piemēram, home. Modelis redz tā rīkus kā prefix__tool. To vēlāk nevar mainīt.",
-      "address": "Adrese",
-      "addressHint": "Piemēram, https://api.example.com/mcp vai http://homeassistant.local:8123/api/mcp mājsaimniecības tīklā.",
-      "signIn": "Pierakstīšanās",
-      "authHints": {
-        "none": "Serverim konts nav vajadzīgs.",
-        "token": "Katrs ievada savu tokenu, kas izveidots pakalpojumā.",
-        "oauth": "Katrs pierakstās pakalpojumā ar savu kontu."
-      },
-      "clientId": "Klienta ID (neobligāts)",
-      "clientIdHint": "Parasti atstāj to tukšu: pakalpojums nolasa Sibillo paša aprakstu, kā to dara Home Assistant, vai arī Sibillo reģistrējas pats. Daži pakalpojumi, piemēram, GitHub, prasa tur izveidotu OAuth lietotni ar jebkuru atgriešanās adresi pagaidām: kad pakalpojums ir pievienots, šeit tiek parādīta tā īstā atgriešanās adrese, ko iestatīt lietotnē.",
-      "clientSecret": "Klienta noslēpums (neobligāts)",
-      "addButton": "Pievienot",
-      "connecting": "Savienojas ar serveri…",
-      "notAdded": "Serveri neizdevās pievienot.",
-      "taken": "Serveris ar šādu nosaukumu vai prefiksu jau pastāv, vai arī mājsaimniecībai jau ir 20 serveri.",
-      "accepted": "Pieņemti {{accepted}} no {{total}} rīkiem",
-      "changedCount_zero": "Rīki, kas mainīti kopš apstiprināšanas: {{count}}",
-      "changedCount_one": "Rīki, kas mainīti kopš apstiprināšanas: {{count}}",
-      "changedCount_other": "Rīki, kas mainīti kopš apstiprināšanas: {{count}}",
-      "connectToList": "Savieno savu kontu sadaļā Pakalpojumi, lai redzētu tā rīkus.",
+      "off": "Tavas mājsaimniecības administrators ir izslēdzis MCP serverus: tavi serveri netiek izmantoti, un nevienu nevar pievienot.",
+      "denied": "Tavas mājsaimniecības administrators tev atņēma MCP serverus: tavi serveri netiek izmantoti, un nevienu nevar pievienot.",
+      "tools": "Rīki: {{tools}}",
+      "noTools": "Vēl nav izvēlēts neviens rīks.",
+      "needsReview": "Jāpārskata",
       "callback": "Atgriešanās adrese, kas jāreģistrē pakalpojumā:",
-      "off": "Izslēgts visiem",
       "review": "Pārskatīt rīkus",
       "reviewLabel": "Pārskatīt {{name}} rīkus",
       "refresh": "Atsvaidzināt",
       "refreshLabel": "Atsvaidzināt {{name}}",
       "refreshing": "Atsvaidzina…",
       "refreshed": "{{name}}: rīku saraksts atjaunots",
-      "notRefreshed": "Rīku sarakstu neizdevās iegūt",
-      "switchOff": "Izslēgt",
-      "switchOn": "Ieslēgt",
+      "notRefreshed": "Rīkus neizdevās uzskaitīt",
       "removeLabel": "Noņemt {{name}}",
       "removeTitle": "Noņemt {{name}}?",
-      "removeBody": "Tā rīki pazūd no visām sarunām, un visu lietotāju kontu savienojumi ar to tiek aizmirsti."
+      "removeBody": "Tā rīki vairs nebūs tavās sarunās un uzdevumos, un tavs savienojums ar to tiks aizmirsts.",
+      "state": {
+        "not_needed": "Konts nav vajadzīgs",
+        "missing": "Nav savienots",
+        "valid": "Savienots",
+        "expired": "Pierakstīšanās beigusies"
+      },
+      "token": "Tokens",
+      "connect": "Savienot",
+      "leastRights": "Piešķir tokenam mazākās vajadzīgās tiesības, piemēram, tikai lasīšanas piekļuvi vai piekļuvi tikai dažām repozitorijām.",
+      "signIn": "Pierakstīties",
+      "disconnect": "Atvienot",
+      "revokeHint": "Sibillo aizmirst tavu pierakstīšanos; pakalpojums joprojām var uzrādīt Sibillo starp tavām savienotajām lietotnēm, kur to vari noņemt.",
+      "notConnectedError": "Nav savienots",
+      "signingIn": "Pierakstās",
+      "completing": "Pabeidz pierakstīšanos…",
+      "signInFailed": "Pierakstīšanās neizdevās.",
+      "signedIn": "Savienots ar {{name}}",
+      "back": "Atpakaļ uz Pakalpojumiem"
+    },
+    "add": {
+      "title": "Pievienot MCP serveri",
+      "hint": "Tā adrese runā Streamable HTTP. Pēc tam tu savieno savu kontu, ja tas nepieciešams, un izvēlies tā rīkus.",
+      "name": "Nosaukums",
+      "address": "Adrese",
+      "addressHint": "Piemēram, https://mcp.example.com/mcp, vai tavas mājsaimniecības tīkla adrese, ko atvēris tās administrators, piemēram, http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefikss",
+      "prefixHint": "Ieteikts no nosaukuma: mazie burti, cipari un atsevišķas pasvītrojuma zīmes. Modelis tā rīkus redz kā prefix__tool. To vēlāk nevar mainīt.",
+      "signIn": "Pierakstīšanās",
+      "authHints": {
+        "auto": "Sibillo noskaidro, vai serverim nav nepieciešams konts, vai arī vajag tokenu vai pierakstīšanos.",
+        "none": "Serverim nav nepieciešams konts.",
+        "token": "Tu ievadi savu tokenu, kas izveidots pakalpojumā.",
+        "oauth": "Tu pieraksties pakalpojumā ar savu kontu."
+      },
+      "clientId": "Klienta ID (neobligāts)",
+      "clientIdHint": "Parasti atstāj to tukšu: pakalpojums nolasa Sibillo aprakstu, kā to dara Home Assistant, vai arī Sibillo reģistrējas pats. Daži pakalpojumi, piemēram, GitHub, prasa tur izveidotu OAuth lietotni, pagaidām ar jebkuru atgriešanās adresi: kad pakalpojums ir pievienots, tā atgriešanās adrese tiek parādīta šeit, lai to iestatītu lietotnē.",
+      "clientSecret": "Klienta noslēpums (neobligāts)",
+      "button": "Pievienot",
+      "connecting": "Savienojas ar serveri…",
+      "notAdded": "Serveri neizdevās pievienot.",
+      "taken": "Tev jau ir serveris ar šādu nosaukumu vai prefiksu, vai arī 20 serveri.",
+      "connectTitle": "Savienot ar {{name}}",
+      "connectHint": "{{name}} ir nepieciešams tavs konts, lai uzskaitītu tā rīkus. Neviens cits to neizmanto.",
+      "later": "Vēlāk"
     },
     "review": {
       "title": "{{name}} rīki",
@@ -1106,44 +1128,30 @@
         "too_many_tools": "Serveris uzrāda vairāk nekā 100 rīkus.",
         "requires_tasks": "Tas darbojas tikai kā fona uzdevums, ko Sibillo neatbalsta.",
         "hidden_characters": "Tā nosaukumā, virsrakstā vai aprakstā ir rakstzīmes, ko nevar redzēt vai kas maina lasīšanas secību."
-      }
-    },
-    "services": {
-      "title": "Pakalpojumi",
-      "hint": "Pakalpojumi, ar kuriem tava mājsaimniecība ir savienojusi asistentu. Tiem, kam vajadzīgs konts, savieno savu: neviens cits to neizmanto, un asistents pirms katra izsaukuma jautā tev.",
-      "none": "Tava mājsaimniecība vēl nav savienojusi nevienu pakalpojumu.",
-      "noneHint": "Pakalpojumi, ko pievieno tavas mājsaimniecības administratori, parādās šeit, lai tu varētu savienot savu kontu tur, kur tas vajadzīgs.",
-      "tools": "Rīki: {{tools}}",
-      "noAccount": "Konts nav vajadzīgs.",
-      "state": {
-        "not_needed": "Konts nav vajadzīgs",
-        "missing": "Nav savienots",
-        "valid": "Savienots",
-        "expired": "Pierakstīšanās beigusies"
       },
-      "token": "Tokens",
-      "connect": "Savienot",
-      "leastRights": "Piešķir tokenam mazākās vajadzīgās tiesības, piemēram, tikai lasīšanas piekļuvi vai piekļuvi tikai dažām repozitorijām.",
-      "signIn": "Pierakstīties",
-      "disconnect": "Atvienot",
-      "revokeHint": "Sibillo aizmirst tavu pierakstīšanos; pakalpojums joprojām var uzrādīt Sibillo starp tavām savienotajām lietotnēm, kur to vari noņemt.",
-      "notConnectedError": "Nav savienots",
-      "signingIn": "Pierakstās",
-      "completing": "Pabeidz pierakstīšanos…",
-      "signInFailed": "Pierakstīšanās neizdevās.",
-      "signedIn": "Savienots ar {{name}}",
-      "back": "Atpakaļ uz Pakalpojumiem"
+      "use": "Izmantot izvēlētos rīkus"
+    },
+    "household": {
+      "title": "MCP serveri",
+      "hint": "Katrs dalībnieks pievieno serverus, ko izmanto, tikai sev: neviens cits tos neredz, arī administratori.",
+      "allowed": "Dalībnieki drīkst izmantot MCP serverus",
+      "allowedHint": "Kad izslēgts, neviens serveris netiek izmantots, un nevienu nevar pievienot.",
+      "origins": "Iekšējās izcelsmes",
+      "originsHint": "Tavas mājsaimniecības tīkla adreses, kurās katrs dalībnieks drīkst pievienot serveri, piemēram, Home Assistant adresi. Tās maina tikai servera administrators.",
+      "noOrigins": "Nav nevienas: dalībnieku serveri sasniedz tikai publiskas https adreses.",
+      "origin": "Izcelsme",
+      "originHint": "Piemēram, http://homeassistant.local:8123: http vai https, resursdators un ports, un nekas cits.",
+      "addOrigin": "Pievienot izcelsmi",
+      "removeOrigin": "Noņemt {{origin}}",
+      "saveOrigins": "Saglabāt izcelsmes",
+      "notSaved": "Nav saglabāts"
     },
     "switches": {
       "title": "Pakalpojumi",
-      "hint": "Katrs pakalpojums, ko savienojusi tava mājsaimniecība, ar rīkiem, ko pieņēmis tās administrators. Asistents pirms katra izsaukuma jautā.",
+      "hint": "Katrs no taviem serveriem ar rīkiem, ko esi pieņēmis. Asistents pirms katra izsaukuma uz kādu no tiem jautā.",
       "noTools": "Vēl nav rīku",
-      "notConnected": "Tavs konts nav savienots: savieno to iestatījumos, sadaļā Pakalpojumi."
-    },
-    "permissions": {
-      "title": "Pakalpojumi",
-      "hint": "Aizliedz pakalpojumu, lai šim lietotājam atņemtu visus tā rīkus.",
-      "deny": "Aizliegt"
+      "notConnected": "Tavs konts nav savienots: savieno to iestatījumos, sadaļā Pakalpojumi.",
+      "needsReview": "Daži tā rīki ir mainījušies: pārskati tos iestatījumos, sadaļā Pakalpojumi."
     }
   },
   "taskSettings": {

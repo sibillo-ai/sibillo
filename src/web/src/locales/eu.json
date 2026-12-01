@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Detektatu",
       "none": "Ez da saioa hasi behar",
-      "token": "Bakoitzak bere tokena",
-      "oauth": "Bakoitzak saioa hasi behar du"
+      "token": "Zure token bat",
+      "oauth": "Saioa hasi zerbitzuan"
     },
-    "admin": {
-      "title": "MCP zerbitzariak",
-      "hint": "Laguntzaileak Model Context Protocol bidez erabil ditzakeen zerbitzuak, hala nola Home Assistant edo GitHub. Zerbitzari bakoitzaren tresnetatik etxeak zein erabil ditzakeen aukeratzen duzu; laguntzaileak deia egin aurretik galdetzen du. Kontua behar dutenek beren kontua konektatzen dute.",
+    "services": {
+      "title": "Zerbitzuak",
+      "hint": "Model Context Protocol bidez laguntzailea konektatzen duzun zerbitzuak, hala nola zure posta, zure egutegia edo Home Assistant. Zureak bakarrik dira: zuk aukeratzen duzu haien tresnetatik zein erabil ditzakeen laguntzaileak, eta dei bakoitzaren aurretik galdetu egiten dizu.",
       "none": "Oraindik ez dago zerbitzaririk.",
-      "noneHint": "MCP zerbitzari batek zerbitzu baten tresnak ekartzen dizkio laguntzaileari, hala nola Home Assistenterenak edo GitHubenak. Zuk aukeratzen duzu zein erabil ditzakeen.",
+      "noneHint": "MCP zerbitzari batek zerbitzu baten tresnak ekartzen dizkio laguntzaileari, hala nola zure egutegia, zure posta edo Home Assistant. Gehitu bat, konektatu zure kontua eta aukeratu erabil ditzakeen tresnak.",
       "add": "Gehitu zerbitzari bat",
-      "addTitle": "Gehitu MCP zerbitzari bat",
-      "addHint": "Haren helbideak Streamable HTTP erabiltzen du. Gehitu ondoren, haren tresnak berrikusiko dituzu.",
-      "name": "Izena",
-      "prefix": "Aurrizkia",
-      "prefixHint": "Letra xeheak, digituak eta gidoi baxu bakunak, adibidez home. Modeloak prefix__tool gisa ikusten ditu tresnak. Ezin da geroago aldatu.",
-      "address": "Helbidea",
-      "addressHint": "Adibidez, https://api.example.com/mcp, edo http://homeassistant.local:8123/api/mcp etxeko sarean.",
-      "signIn": "Saioa hasi",
-      "authHints": {
-        "none": "Zerbitzariak ez du konturik behar.",
-        "token": "Pertsona bakoitzak bere tokena sartzen du, zerbitzuan sortua.",
-        "oauth": "Pertsona bakoitzak bere kontuarekin saioa hasten du zerbitzuan."
-      },
-      "clientId": "Bezeroaren IDa (aukerakoa)",
-      "clientIdHint": "Normalean utzi hutsik: zerbitzuak Sibilloren deskribapena irakurtzen du, Home Assistant-ek egiten duen bezala, edo Sibillok bere burua erregistratzen du. Zerbitzu batzuek, adibidez GitHub-ek, han sortutako OAuth aplikazioa behar dute, oraingoz edozein callback-ekin: zerbitzua gehitutakoan, bere callback propioa hemen erakusten da, aplikazioan ezartzeko.",
-      "clientSecret": "Bezeroaren sekretua (aukerakoa)",
-      "addButton": "Gehitu",
-      "connecting": "Zerbitzarira konektatzen…",
-      "notAdded": "Ezin izan da zerbitzaria gehitu.",
-      "taken": "Izen edo aurrizki hori duen zerbitzari bat badago jada, edo etxeak 20 zerbitzari ditu.",
-      "accepted": "{{total}} tresnetatik {{accepted}} onartuta",
-      "changedCount_one": "Onartu zirenetik aldatu diren tresnak: {{count}}",
-      "changedCount_other": "Onartu zirenetik aldatu diren tresnak: {{count}}",
-      "connectToList": "Konektatu zure kontua Zerbitzuak atalean, haren tresnak zerrendatzeko.",
-      "callback": "Zerbitzuan erregistratzeko callback-a:",
-      "off": "Guztientzat itzalita",
+      "off": "Zure etxeko administratzaileak MCP zerbitzariak desaktibatu ditu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
+      "denied": "Zure etxeko administratzaileak MCP zerbitzariak kendu dizkizu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
+      "tools": "Tresnak: {{tools}}",
+      "noTools": "Oraindik ez da tresnarik aukeratu.",
+      "needsReview": "Berrikusi behar da",
+      "callback": "Zerbitzuan erregistratzeko callbacka:",
       "review": "Berrikusi tresnak",
       "reviewLabel": "Berrikusi {{name}} zerbitzariaren tresnak",
       "refresh": "Eguneratu",
       "refreshLabel": "Eguneratu {{name}}",
       "refreshing": "Eguneratzen…",
-      "refreshed": "{{name}}: tresnak berriro zerrendatu dira",
+      "refreshed": "{{name}}: tresnak berriz zerrendatu dira",
       "notRefreshed": "Ezin izan dira tresnak zerrendatu",
-      "switchOff": "Itzali",
-      "switchOn": "Piztu",
       "removeLabel": "Kendu {{name}}",
-      "removeTitle": "Kendu {{name}}?",
-      "removeBody": "Bere tresnak elkarrizketa guztietatik ateratzen dira, eta harekin lotutako guztien kontu-konexioak ahaztu egiten dira."
+      "removeTitle": "{{name}} kendu?",
+      "removeBody": "Bere tresnak zure elkarrizketetatik eta zereginetatik kentzen dira, eta harekin duzun konexioa ahaztu egiten da.",
+      "state": {
+        "not_needed": "Ez da konturik behar",
+        "missing": "Konektatu gabe",
+        "valid": "Konektatuta",
+        "expired": "Saioa iraungita"
+      },
+      "token": "Tokena",
+      "connect": "Konektatu",
+      "leastRights": "Eman tokenari behar dituen gutxieneko baimenak, adibidez irakurtzeko soilik, edo biltegi batzuetarako sarbidea soilik.",
+      "signIn": "Saioa hasi",
+      "disconnect": "Deskonektatu",
+      "revokeHint": "Sibillok zure saioa ahazten du; zerbitzuak Sibillo zure konektatutako aplikazioen artean zerrenda dezake oraindik, eta han kendu dezakezu.",
+      "notConnectedError": "Konektatu gabe",
+      "signingIn": "Saioa hasten",
+      "completing": "Saioa amaitzen…",
+      "signInFailed": "Ezin izan da saioa hasi.",
+      "signedIn": "{{name}} zerbitzura konektatuta",
+      "back": "Zerbitzuetara itzuli"
+    },
+    "add": {
+      "title": "Gehitu MCP zerbitzari bat",
+      "hint": "Bere helbideak Streamable HTTP erabiltzen du. Ondoren zure kontua konektatzen duzu, behar badu, eta bere tresnak aukeratzen dituzu.",
+      "name": "Izena",
+      "address": "Helbidea",
+      "addressHint": "Adibidez, https://mcp.example.com/mcp, edo zure etxeko sareko helbide bat, administratzaileak irekia, hala nola http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Aurrizkia",
+      "prefixHint": "Izenetik proposatua: letra xeheak, digituak eta azpimarra bakarrak. Modeloak prefix__tool gisa ikusten ditu bere tresnak. Ezin da geroago aldatu.",
+      "signIn": "Saio-hasiera",
+      "authHints": {
+        "auto": "Sibillok detektatzen du zerbitzariak konturik, tokenik edo saio-hasierarik behar duen.",
+        "none": "Zerbitzariak ez du konturik behar.",
+        "token": "Zuk zeuk zerbitzuan sortutako token bat sartzen duzu.",
+        "oauth": "Zure kontuarekin saioa hasten duzu zerbitzuan."
+      },
+      "clientId": "Client ID (aukerakoa)",
+      "clientIdHint": "Normalean utzi hutsik: zerbitzuak Sibilloren deskribapen propioa irakurtzen du, Home Assistantek egiten duen bezala, edo Sibillok bere burua erregistratzen du. Zenbait zerbitzuk, hala nola GitHubek, bertan sortutako OAuth aplikazio bat behar dute, oraingoz edozein callbackekin: zerbitzua gehitu ondoren, bere callbacka hemen erakusten da, aplikazioan ezartzeko.",
+      "clientSecret": "Client secret (aukerakoa)",
+      "button": "Gehitu",
+      "connecting": "Zerbitzarira konektatzen…",
+      "notAdded": "Ezin izan da zerbitzaria gehitu.",
+      "taken": "Dagoeneko baduzu izen edo aurrizki hori duen zerbitzari bat, edo 20 zerbitzari.",
+      "connectTitle": "Konektatu {{name}} zerbitzarira",
+      "connectHint": "{{name}} zerbitzariak zure kontua behar du bere tresnak zerrendatzeko. Beste inork ez du erabiltzen.",
+      "later": "Geroago"
     },
     "review": {
       "title": "{{name}} zerbitzariaren tresnak",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Zerbitzariak 100 tresna baino gehiago zerrendatzen ditu.",
         "requires_tasks": "Atzeko planoko zeregin gisa soilik dabil, eta Sibillok ez du onartzen.",
         "hidden_characters": "Bere izenak, izenburuak edo deskribapenak ikusten ez dituzun karaktereak ditu, edo irakurtzeko ordena aldatzen dutenak."
-      }
-    },
-    "services": {
-      "title": "Zerbitzuak",
-      "hint": "Zure etxeak asistentea konektatu duen zerbitzuak. Kontua behar dutenetan, konektatu zurea: inork ez du erabiltzen, eta asistenteak tresna-dei bakoitzaren aurretik galdetzen dizu.",
-      "none": "Zure etxeak ez du oraindik zerbitzurik konektatu.",
-      "noneHint": "Zure etxeko administratzaileek gehitutako zerbitzuak hemen agertzen dira, behar denean zure kontua konektatzeko.",
-      "tools": "Tresnak: {{tools}}",
-      "noAccount": "Ez da konturik behar.",
-      "state": {
-        "not_needed": "Ez da konturik behar",
-        "missing": "Konektatu gabe",
-        "valid": "Konektatuta",
-        "expired": "Saioa iraungita"
       },
-      "token": "Tokena",
-      "connect": "Konektatu",
-      "leastRights": "Eman tokenari behar dituen gutxieneko baimenak, adibidez irakurtzeko soilik, edo biltegi batzuetarako sarbidea soilik.",
-      "signIn": "Saioa hasi",
-      "disconnect": "Deskonektatu",
-      "revokeHint": "Sibillok zure saioa ahazten du; zerbitzuak Sibillo zure konektatutako aplikazioen artean zerrenda dezake oraindik, eta han kendu dezakezu.",
-      "notConnectedError": "Konektatu gabe",
-      "signingIn": "Saioa hasten",
-      "completing": "Saioa amaitzen…",
-      "signInFailed": "Ezin izan da saioa hasi.",
-      "signedIn": "{{name}} zerbitzura konektatuta",
-      "back": "Zerbitzuetara itzuli"
+      "use": "Erabili aukeratutako tresnak"
+    },
+    "household": {
+      "title": "MCP zerbitzariak",
+      "hint": "Kide bakoitzak berak erabiltzen dituen zerbitzariak gehitzen ditu, bere bururako bakarrik: beste inork ez ditu ikusten, administratzaileek ere ez.",
+      "allowed": "Kideek MCP zerbitzariak erabil ditzakete",
+      "allowedHint": "Desaktibatuta, inoren zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
+      "origins": "Barne-jatorriak",
+      "originsHint": "Etxeko sareko helbideak, kide bakoitzak zerbitzari bat gehitu ahal izateko, hala nola Home Assistantena. Zerbitzariaren administratzaileak bakarrik aldatzen ditu.",
+      "noOrigins": "Bat ere ez: kideen zerbitzariek https helbide publikoak soilik atzitzen dituzte.",
+      "origin": "Jatorria",
+      "originHint": "Adibidez, http://homeassistant.local:8123: http edo https, ostalari bat eta ataka bat, eta besterik ez.",
+      "addOrigin": "Gehitu jatorri bat",
+      "removeOrigin": "Kendu {{origin}}",
+      "saveOrigins": "Gorde jatorriak",
+      "notSaved": "Ez da gorde"
     },
     "switches": {
       "title": "Zerbitzuak",
-      "hint": "Zure etxeak konektatutako zerbitzu bakoitza, etxeko administratzaileak onartutako tresnekin. Asistenteak tresna-dei bakoitzaren aurretik galdetzen du.",
+      "hint": "Zure zerbitzari bakoitza, onartu zenituen tresnekin. Laguntzaileak galdetu egiten du, horietako bati dei egin aurretik.",
       "noTools": "Oraindik tresnarik ez",
-      "notConnected": "Zure kontua ez dago konektatuta: konektatu Ezarpenean, Zerbitzuak atalean."
-    },
-    "permissions": {
-      "title": "Zerbitzuak",
-      "hint": "Ukatu zerbitzu bat erabiltzaile honi haren tresna guztiak kentzeko.",
-      "deny": "Ukatu"
+      "notConnected": "Zure kontua ez dago konektatuta: konektatu Ezarpenean, Zerbitzuak atalean.",
+      "needsReview": "Bere tresna batzuk aldatu dira: berrikusi itzazu Ezarpenetan, Zerbitzuak atalean."
     }
   },
   "taskSettings": {

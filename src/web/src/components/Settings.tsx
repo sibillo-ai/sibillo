@@ -73,7 +73,7 @@ export function Settings({ me }: { me: User }) {
   const household: TabItem[] = admin
     ? [
         { id: "models", label: t("settings.models"), icon: <Plug aria-hidden="true" /> },
-        { id: "mcp-servers", label: t("mcp.admin.title"), icon: <Blocks aria-hidden="true" /> },
+        { id: "mcp-servers", label: t("mcp.household.title"), icon: <Blocks aria-hidden="true" /> },
         { id: "permissions", label: t("permissions.title"), icon: <ShieldCheck aria-hidden="true" /> },
         { id: "members", label: t("settings.members"), icon: <UserRound aria-hidden="true" /> },
       ]
@@ -133,7 +133,7 @@ export function Settings({ me }: { me: User }) {
               ) : tab === "models" && admin ? (
                 <ModelsSection />
               ) : tab === "mcp-servers" && admin ? (
-                <McpServersSection />
+                <McpServersSection instanceAdmin={me.instance_admin} />
               ) : tab === "permissions" && admin ? (
                 <ToolPermissionsSection />
               ) : tab === "members" && admin ? (

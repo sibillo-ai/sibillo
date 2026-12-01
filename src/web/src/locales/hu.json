@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Kiderítés",
       "none": "Nincs bejelentkezés",
-      "token": "Mindenki a saját tokenjét használja",
-      "oauth": "Mindenki bejelentkezik"
+      "token": "A saját tokened",
+      "oauth": "Bejelentkezés a szolgáltatásba"
     },
-    "admin": {
-      "title": "MCP-kiszolgálók",
-      "hint": "Szolgáltatások, amelyeket az asszisztens a Model Context Protocolon keresztül használhat, például a Home Assistant vagy a GitHub. Te választod ki, hogy a háztartás mely eszközöket használhatja az egyes kiszolgálókról; az asszisztens minden eszközhívás előtt kérdez. Aki fiókot igényel, a sajátját kapcsolja össze.",
-      "none": "Még nincs kiszolgáló.",
-      "noneHint": "Egy MCP-kiszolgáló elhozza az asszisztensnek egy szolgáltatás eszközeit, például a Home Assistantét vagy a GitHubét. Te választod ki, hogy melyeket használhatja.",
-      "add": "Kiszolgáló hozzáadása",
-      "addTitle": "MCP-kiszolgáló hozzáadása",
-      "addHint": "A címe Streamable HTTP-t használ. A hozzáadás után átnézed az eszközeit.",
-      "name": "Név",
-      "prefix": "Előtag",
-      "prefixHint": "Kisbetűk, számjegyek és egyes aláhúzások, például home. A modell az eszközeit prefix__tool formában látja. Később nem módosítható.",
-      "address": "Cím",
-      "addressHint": "Például https://api.example.com/mcp, illetve a háztartás hálózatán http://homeassistant.local:8123/api/mcp.",
-      "signIn": "Bejelentkezés",
-      "authHints": {
-        "none": "A szerverhez nem kell fiók.",
-        "token": "Mindenki a saját tokenjét adja meg, amelyet a szolgáltatásnál hozott létre.",
-        "oauth": "Mindenki a saját fiókjával jelentkezik be a szolgáltatásba."
-      },
-      "clientId": "Ügyfél-azonosító (nem kötelező)",
-      "clientIdHint": "Általában hagyd üresen: a szolgáltatás elolvassa a Sibillo saját leírását, ahogy a Home Assistant is teszi, vagy a Sibillo regisztrálja magát. Néhány szolgáltatásnál, például a GitHubnál, ott kell létrehozni egy OAuth-alkalmazást, egyelőre bármilyen visszahívási URL-lel: amint a szolgáltatás hozzá van adva, itt megjelenik a saját visszahívási URL-je, amelyet az alkalmazásban kell beállítani.",
-      "clientSecret": "Ügyfél-titok (nem kötelező)",
-      "addButton": "Hozzáadás",
-      "connecting": "Kapcsolódás a szerverhez…",
-      "notAdded": "A szervert nem sikerült hozzáadni.",
-      "taken": "Már létezik ilyen nevű vagy előtagú szerver, vagy a háztartásnak már 20 szervere van.",
-      "accepted": "{{total}} eszközből {{accepted}} elfogadva",
-      "changedCount_one": "Az elfogadás óta megváltozott eszközök: {{count}}",
-      "changedCount_other": "Az elfogadás óta megváltozott eszközök: {{count}}",
-      "connectToList": "A szerver eszközeinek listázásához kapcsold össze a saját fiókodat a Szolgáltatások alatt.",
+    "services": {
+      "title": "Szolgáltatások",
+      "hint": "Szolgáltatások, amelyeket a Model Context Protocolon keresztül kapcsolsz össze az asszisztenssel, például a levelezésed, a naptárad vagy a Home Assistant. Kizárólag a tieid: te választod ki, hogy az asszisztens mely eszközeiket használhatja, és minden eszközhívás előtt megkérdez.",
+      "none": "Még nincs szerver.",
+      "noneHint": "Egy MCP-szerver elhozza az asszisztensnek egy szolgáltatás eszközeit, például a naptáradét, a levelezésedét vagy a Home Assistantét. Adj hozzá egyet, kapcsold össze a fiókodat, és válaszd ki, hogy mely eszközöket használhatja.",
+      "add": "Szerver hozzáadása",
+      "off": "A háztartás-admin kikapcsolta az MCP-szervereket: a szervereid nem használatosak, és újat sem lehet hozzáadni.",
+      "denied": "A háztartás-admin elvette tőled az MCP-szervereket: a szervereid nem használatosak, és újat sem lehet hozzáadni.",
+      "tools": "Eszközök: {{tools}}",
+      "noTools": "Még nincs kiválasztott eszköz.",
+      "needsReview": "Áttekintésre vár",
       "callback": "A szolgáltatásnál regisztrálandó visszahívási URL:",
-      "off": "Mindenki számára kikapcsolva",
       "review": "Eszközök áttekintése",
       "reviewLabel": "{{name}} eszközeinek áttekintése",
       "refresh": "Frissítés",
       "refreshLabel": "{{name}} frissítése",
       "refreshing": "Frissítés…",
       "refreshed": "{{name}}: az eszközök újra listázva",
-      "notRefreshed": "Az eszközöket nem sikerült listázni.",
-      "switchOff": "Kikapcsolás",
-      "switchOn": "Bekapcsolás",
+      "notRefreshed": "Az eszközöket nem sikerült listázni",
       "removeLabel": "{{name}} eltávolítása",
       "removeTitle": "{{name}} eltávolítása?",
-      "removeBody": "Az eszközei minden beszélgetésből eltűnnek, és mindenki fiók-kapcsolata ezzel a szerverrel elfelejtődik."
+      "removeBody": "Az eszközei eltűnnek a beszélgetéseidből és a feladataidból, a hozzá tartozó kapcsolatod pedig elfelejtődik.",
+      "state": {
+        "not_needed": "Nem kell fiók",
+        "missing": "Nincs összekapcsolva",
+        "valid": "Összekapcsolva",
+        "expired": "A bejelentkezés lejárt"
+      },
+      "token": "Token",
+      "connect": "Összekapcsolás",
+      "leastRights": "A tokennek csak a feltétlenül szükséges jogokat add meg, például csak olvasási hozzáférést, vagy hozzáférést csak néhány tárolóhoz.",
+      "signIn": "Bejelentkezés",
+      "disconnect": "Leválasztás",
+      "revokeHint": "A Sibillo elfelejti a bejelentkezésedet; a szolgáltatás továbbra is listázhatja a Sibillót az összekapcsolt alkalmazásaid között, ahol eltávolíthatod.",
+      "notConnectedError": "Nincs összekapcsolva",
+      "signingIn": "Bejelentkezés folyamatban",
+      "completing": "Bejelentkezés befejezése…",
+      "signInFailed": "A bejelentkezés nem sikerült.",
+      "signedIn": "Összekapcsolva: {{name}}",
+      "back": "Vissza a Szolgáltatásokhoz"
+    },
+    "add": {
+      "title": "MCP-szerver hozzáadása",
+      "hint": "A címe Streamable HTTP-t használ. Ezután összekapcsolod a fiókodat, ha szükséges, és kiválasztod az eszközeit.",
+      "name": "Név",
+      "address": "Cím",
+      "addressHint": "Például https://mcp.example.com/mcp, vagy a háztartásod hálózatának egy címe, amelyet a rendszergazda nyitott meg, például http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Előtag",
+      "prefixHint": "A névből javasolt: kisbetűk, számjegyek és egyes aláhúzásjelek. A modell az eszközeit prefix__tool formában látja. Később nem módosítható.",
+      "signIn": "Bejelentkezés",
+      "authHints": {
+        "auto": "A Sibillo kideríti, hogy a szerverhez nem kell fiók, token vagy bejelentkezés.",
+        "none": "A szerverhez nem kell fiók.",
+        "token": "A szolgáltatásnál létrehozott saját tokenedet adod meg.",
+        "oauth": "A fiókoddal bejelentkezel a szolgáltatásba."
+      },
+      "clientId": "Client ID (nem kötelező)",
+      "clientIdHint": "Általában hagyd üresen: a szolgáltatás elolvassa a Sibillo saját leírását, ahogy a Home Assistant teszi, vagy a Sibillo regisztrálja magát. Egyes szolgáltatásoknál, például a GitHubnál, ott kell létrehozni egy OAuth-alkalmazást, egyelőre bármilyen visszahívási URL-lel: amint a szolgáltatás hozzáadva, itt megjelenik a saját visszahívási URL-je, hogy beállítsd az alkalmazásban.",
+      "clientSecret": "Client secret (nem kötelező)",
+      "button": "Hozzáadás",
+      "connecting": "Csatlakozás a szerverhez…",
+      "notAdded": "A szervert nem sikerült hozzáadni.",
+      "taken": "Már van ilyen nevű vagy előtagú szervered, vagy 20 szervered.",
+      "connectTitle": "Csatlakozás a következőhöz: {{name}}",
+      "connectHint": "A {{name}} igényli a fiókodat az eszközei listázásához. Rajtad kívül senki sem használja.",
+      "later": "Később"
     },
     "review": {
       "title": "{{name}} eszközei",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "A szerver több mint 100 eszközt listáz.",
         "requires_tasks": "Csak háttérfeladatként működik, amelyet a Sibillo nem támogat.",
         "hidden_characters": "A nevében, címében vagy leírásában olyan karakterek vannak, amelyeket nem látsz, vagy megváltoztatják az olvasás sorrendjét."
-      }
-    },
-    "services": {
-      "title": "Szolgáltatások",
-      "hint": "Szolgáltatások, amelyekhez a háztartásod hozzákapcsolta az asszisztenst. Ha egyhez fiók kell, kapcsold össze a sajátodat: senki más nem használja, és az asszisztens minden eszközhívás előtt kérdez.",
-      "none": "A háztartásod még nem kapcsolt össze egyetlen szolgáltatást sem.",
-      "noneHint": "A háztartásod háztartás-adminjai által hozzáadott szolgáltatások itt jelennek meg, hogy ahol fiók kell, összekapcsolhasd a sajátodat.",
-      "tools": "Eszközök: {{tools}}",
-      "noAccount": "Nem kell fiók.",
-      "state": {
-        "not_needed": "Nem kell fiók",
-        "missing": "Nincs összekapcsolva",
-        "valid": "Összekapcsolva",
-        "expired": "A bejelentkezés lejárt"
       },
-      "token": "Token",
-      "connect": "Összekapcsolás",
-      "leastRights": "A tokennek csak a feltétlenül szükséges jogokat add meg, például csak olvasási hozzáférést, vagy hozzáférést csak néhány tárolóhoz.",
-      "signIn": "Bejelentkezés",
-      "disconnect": "Leválasztás",
-      "revokeHint": "A Sibillo elfelejti a bejelentkezésedet; a szolgáltatás továbbra is listázhatja a Sibillót az összekapcsolt alkalmazásaid között, ahol eltávolíthatod.",
-      "notConnectedError": "Nincs összekapcsolva",
-      "signingIn": "Bejelentkezés folyamatban",
-      "completing": "Bejelentkezés befejezése…",
-      "signInFailed": "A bejelentkezés nem sikerült.",
-      "signedIn": "Összekapcsolva: {{name}}",
-      "back": "Vissza a Szolgáltatásokhoz"
+      "use": "A kiválasztott eszközök használata"
+    },
+    "household": {
+      "title": "MCP-szerverek",
+      "hint": "Minden tag csak a saját maga által használt szervereket adja hozzá, kizárólag magának: rajtuk kívül senki sem látja őket, a háztartás-adminok sem.",
+      "allowed": "A tagok használhatnak MCP-szervereket",
+      "allowedHint": "Kikapcsolva senki szerverei sem használatosak, és újat sem lehet hozzáadni.",
+      "origins": "Belső originok",
+      "originsHint": "A háztartás hálózatának olyan címei, amelyeknél minden tag hozzáadhat szervert, például a Home Assistantét. Csak a rendszergazda módosítja őket.",
+      "noOrigins": "Nincs: a tagok szerverei csak nyilvános https-címeket érnek el.",
+      "origin": "Origin",
+      "originHint": "Például http://homeassistant.local:8123: http vagy https, egy hoszt és egy port, semmi más.",
+      "addOrigin": "Origin hozzáadása",
+      "removeOrigin": "{{origin}} eltávolítása",
+      "saveOrigins": "Originok mentése",
+      "notSaved": "Nincs mentve"
     },
     "switches": {
       "title": "Szolgáltatások",
-      "hint": "Minden szolgáltatás, amelyet a háztartásod összekapcsolt, a háztartás-admin által elfogadott eszközökkel együtt. Az asszisztens minden eszközhívás előtt kérdez.",
+      "hint": "Az összes szervered, az általad elfogadott eszközökkel. Az asszisztens minden eszközhívás előtt megkérdez.",
       "noTools": "Még nincsenek eszközök",
-      "notConnected": "A fiókod nincs összekapcsolva: kapcsold össze a Beállításokban, a Szolgáltatások alatt."
-    },
-    "permissions": {
-      "title": "Szolgáltatások",
-      "hint": "Tiltsd le a szolgáltatást, hogy minden eszközét elvedd ettől a felhasználótól.",
-      "deny": "Letiltás"
+      "notConnected": "A fiókod nincs összekapcsolva: kapcsold össze a Beállításokban, a Szolgáltatások alatt.",
+      "needsReview": "Néhány eszköze megváltozott: tekintsd át őket a Beállításokban, a Szolgáltatások alatt."
     }
   },
   "taskSettings": {

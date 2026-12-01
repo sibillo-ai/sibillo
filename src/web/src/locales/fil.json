@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Alamin",
       "none": "Walang sign-in",
-      "token": "Sariling token ng bawat tao",
-      "oauth": "Bawat tao ay mag-sign in"
+      "token": "Sarili mong token",
+      "oauth": "Mag-sign in sa serbisyo"
     },
-    "admin": {
-      "title": "Mga MCP server",
-      "hint": "Mga serbisyong magagamit ng assistant sa pamamagitan ng Model Context Protocol, tulad ng Home Assistant o GitHub. Ikaw ang pipili kung aling mga kasangkapan ng bawat server ang maaaring gamitin ng sambahayan; nagtatanong ang assistant bago ang bawat paggamit ng kasangkapan. Ang mga taong nangangailangan ng account ay nagkokonekta ng sarili nilang account.",
+    "services": {
+      "title": "Mga Serbisyo",
+      "hint": "Mga serbisyong ikinokonekta mo ang assistant sa pamamagitan ng Model Context Protocol, tulad ng iyong mail, kalendaryo o Home Assistant. Sa iyo lang ang mga ito: ikaw ang pumipili kung aling mga kasangkapan nila ang maaaring gamitin ng assistant, at nagtatanong ito sa iyo bago ang bawat paggamit.",
       "none": "Wala pang server.",
-      "noneHint": "Ang MCP server ay nagdadala ng mga kasangkapan ng isang serbisyo, tulad ng Home Assistant o GitHub, sa assistant. Ikaw ang pipili kung alin sa mga ito ang maaari nitong gamitin.",
+      "noneHint": "Dinadala ng MCP server sa assistant ang mga kasangkapan ng isang serbisyo, tulad ng iyong kalendaryo, mail o Home Assistant. Magdagdag ng isa, ikonekta ang iyong account at piliin ang mga kasangkapang maaari nitong gamitin.",
       "add": "Magdagdag ng server",
-      "addTitle": "Magdagdag ng MCP server",
-      "addHint": "Ang address nito ay gumagamit ng Streamable HTTP. Susuriin mo ang mga kasangkapan nito pagkatapos idagdag ito.",
-      "name": "Pangalan",
-      "prefix": "Prefix",
-      "prefixHint": "Maliliit na titik, digit at isahang underscore, tulad ng home. Nakikita ng model ang mga kasangkapan nito bilang prefix__tool. Hindi na ito mababago mamaya.",
-      "address": "Address",
-      "addressHint": "Tulad ng https://api.example.com/mcp, o http://homeassistant.local:8123/api/mcp sa network ng sambahayan.",
-      "signIn": "Pag-sign in",
-      "authHints": {
-        "none": "Hindi kailangan ng account ang server.",
-        "token": "Bawat tao ay naglalagay ng sarili niyang token, na ginawa sa serbisyo.",
-        "oauth": "Bawat tao ay nag-sign in sa serbisyo gamit ang sarili niyang account."
-      },
-      "clientId": "Client ID (opsyonal)",
-      "clientIdHint": "Karaniwang iwanan itong walang laman: binabasa ng serbisyo ang sariling paglalarawan ng Sibillo, gaya ng ginagawa ng Home Assistant, o nagrerehistro ang Sibillo mismo. May mga serbisyong, tulad ng GitHub, na nangangailangan ng OAuth app na ginawa doon, kahit anong callback muna: kapag naidagdag na ang serbisyo, ang sarili nitong callback ang ipapakita dito, para itakda sa app.",
-      "clientSecret": "Client secret (opsyonal)",
-      "addButton": "Idagdag",
-      "connecting": "Kumokonekta sa server…",
-      "notAdded": "Hindi maidagdag ang server.",
-      "taken": "May server nang may ganitong pangalan o prefix, o may 20 server na ang sambahayan.",
-      "accepted": "{{accepted}} sa {{total}} kasangkapan ang tinanggap",
-      "changedCount_one": "Mga kasangkapan na nagbago mula nang tanggapin: {{count}}",
-      "changedCount_other": "Mga kasangkapan na nagbago mula nang tanggapin: {{count}}",
-      "connectToList": "Ikonekta ang sarili mong account sa ilalim ng Mga Serbisyo para mailista ang mga kasangkapan nito.",
+      "off": "Pinatay ng tagapamahala ng sambahayan mo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
+      "denied": "Inalis sa iyo ng tagapamahala ng sambahayan mo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
+      "tools": "Mga kasangkapan: {{tools}}",
+      "noTools": "Wala pang napiling kasangkapan.",
+      "needsReview": "Kailangang suriin",
       "callback": "Callback na irehistro sa serbisyo:",
-      "off": "Naka-off para sa lahat",
       "review": "Suriin ang mga kasangkapan",
       "reviewLabel": "Suriin ang mga kasangkapan ng {{name}}",
       "refresh": "I-refresh",
       "refreshLabel": "I-refresh ang {{name}}",
       "refreshing": "Nagre-refresh…",
       "refreshed": "{{name}}: nailista muli ang mga kasangkapan",
-      "notRefreshed": "Hindi nailista ang mga kasangkapan",
-      "switchOff": "I-off",
-      "switchOn": "I-on",
+      "notRefreshed": "Hindi mailista ang mga kasangkapan",
       "removeLabel": "Alisin ang {{name}}",
       "removeTitle": "Alisin ang {{name}}?",
-      "removeBody": "Mawawala ang mga kasangkapan nito sa bawat usapan, at makakalimutan ang mga koneksyon ng account ng lahat dito."
+      "removeBody": "Mawawala ang mga kasangkapan nito sa iyong mga usapan at gawain, at makakalimutan ang koneksyon mo rito.",
+      "state": {
+        "not_needed": "Hindi kailangan ng account",
+        "missing": "Hindi konektado",
+        "valid": "Konektado",
+        "expired": "Nag-expire ang pag-sign in"
+      },
+      "token": "Token",
+      "connect": "Ikonekta",
+      "leastRights": "Bigyan ang token ng pinakamaliit na karapatang kailangan nito, tulad ng read-only na access, o access sa ilang repository lamang.",
+      "signIn": "Mag-sign in",
+      "disconnect": "Idiskonekta",
+      "revokeHint": "Nakalimutan na ng Sibillo ang pag-sign in mo; maaaring nakalista pa rin ang Sibillo sa mga konektadong app mo sa serbisyo, kung saan maaari mo itong alisin.",
+      "notConnectedError": "Hindi konektado",
+      "signingIn": "Nagsa-sign in",
+      "completing": "Tinatapos ang pag-sign in…",
+      "signInFailed": "Hindi gumana ang pag-sign in.",
+      "signedIn": "Konektado sa {{name}}",
+      "back": "Bumalik sa Mga Serbisyo"
+    },
+    "add": {
+      "title": "Magdagdag ng MCP server",
+      "hint": "Gumagamit ng Streamable HTTP ang address nito. Susunod, ikokonekta mo ang iyong account, kung kailangan nito, at pipiliin ang mga kasangkapan nito.",
+      "name": "Pangalan",
+      "address": "Address",
+      "addressHint": "Tulad ng https://mcp.example.com/mcp, o isang address sa network ng sambahayan mo na binuksan ng tagapamahala nito, tulad ng http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefix",
+      "prefixHint": "Iminumungkahi mula sa pangalan: maliliit na titik, mga digit at isahang underscore. Nakikita ng model ang mga kasangkapan nito bilang prefix__tool. Hindi na ito mababago mamaya.",
+      "signIn": "Pag-sign in",
+      "authHints": {
+        "auto": "Aalamin ng Sibillo kung ang server ay hindi nangangailangan ng account, ng token o ng pag-sign in.",
+        "none": "Hindi nangangailangan ng account ang server.",
+        "token": "Maglalagay ka ng sarili mong token, na ginawa sa serbisyo.",
+        "oauth": "Mag-sign in ka sa serbisyo gamit ang iyong account."
+      },
+      "clientId": "Client ID (opsyonal)",
+      "clientIdHint": "Karaniwang iwanan itong blangko: binabasa ng serbisyo ang sariling paglalarawan ng Sibillo, tulad ng ginagawa ng Home Assistant, o nagrerehistro mismo ang Sibillo. May mga serbisyong, tulad ng GitHub, nangangailangan ng OAuth app na ginawa doon, na may kahit anong callback sa ngayon: kapag naidagdag na ang serbisyo, ipapakita rito ang sarili nitong callback, para itakda sa app.",
+      "clientSecret": "Client secret (opsyonal)",
+      "button": "Idagdag",
+      "connecting": "Kumokonekta sa server…",
+      "notAdded": "Hindi naidagdag ang server.",
+      "taken": "Mayroon ka nang server na may ganitong pangalan o prefix, o 20 server na.",
+      "connectTitle": "Kumonekta sa {{name}}",
+      "connectHint": "Kailangan ng {{name}} ang iyong account para mailista ang mga kasangkapan nito. Walang ibang gumagamit nito.",
+      "later": "Mamaya"
     },
     "review": {
       "title": "Mga kasangkapan ng {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Mahigit 100 kasangkapan ang nakalista ng server.",
         "requires_tasks": "Gumagana lamang ito bilang gawain sa background, na hindi sinusuportahan ng Sibillo.",
         "hidden_characters": "May mga karakter sa pangalan, pamagat o paglalarawan nito na hindi mo nakikita, o nagbabago sa ayos ng pagbasa mo."
-      }
-    },
-    "services": {
-      "title": "Mga Serbisyo",
-      "hint": "Mga serbisyong ikinonekta ng sambahayan mo sa assistant. Para sa mga nangangailangan ng account, ikonekta ang sarili mo: walang ibang gumagamit nito, at nagtatanong sa iyo ang assistant bago ang bawat paggamit ng kasangkapan.",
-      "none": "Wala pang ikinokonektang serbisyo ang sambahayan mo.",
-      "noneHint": "Ang mga serbisyong idinadagdag ng mga tagapamahala ng sambahayan mo ay lalabas dito, para ikonekta mo ang sarili mong account kung saan kailangan.",
-      "tools": "Mga kasangkapan: {{tools}}",
-      "noAccount": "Hindi kailangan ng account.",
-      "state": {
-        "not_needed": "Hindi kailangan ng account",
-        "missing": "Hindi konektado",
-        "valid": "Konektado",
-        "expired": "Nag-expire ang pag-sign in"
       },
-      "token": "Token",
-      "connect": "Ikonekta",
-      "leastRights": "Bigyan ang token ng pinakamaliit na karapatang kailangan nito, tulad ng read-only na access, o access sa ilang repository lamang.",
-      "signIn": "Mag-sign in",
-      "disconnect": "Idiskonekta",
-      "revokeHint": "Nakalimutan na ng Sibillo ang pag-sign in mo; maaaring nakalista pa rin ang Sibillo sa mga konektadong app mo sa serbisyo, kung saan maaari mo itong alisin.",
-      "notConnectedError": "Hindi konektado",
-      "signingIn": "Nagsa-sign in",
-      "completing": "Tinatapos ang pag-sign in…",
-      "signInFailed": "Hindi gumana ang pag-sign in.",
-      "signedIn": "Konektado sa {{name}}",
-      "back": "Bumalik sa Mga Serbisyo"
+      "use": "Gamitin ang mga napiling kasangkapan"
+    },
+    "household": {
+      "title": "Mga MCP server",
+      "hint": "Bawat miyembro ay nagdadagdag ng mga server na ginagamit nila, para sa sarili lang nila: walang ibang nakakakita sa mga ito, kahit ang mga tagapamahala.",
+      "allowed": "Maaaring gumamit ng mga MCP server ang mga miyembro",
+      "allowedHint": "Kapag patay ito, walang server na ginagamit, at walang maidaragdag.",
+      "origins": "Mga panloob na origin",
+      "originsHint": "Mga address sa network ng sambahayan kung saan maaaring magdagdag ng server ang bawat miyembro, tulad ng sa Home Assistant. Ang tagapangasiwa ng server lang ang nagbabago sa mga ito.",
+      "noOrigins": "Wala: ang mga server ng mga miyembro ay nakakaabot lang sa mga pampublikong https address.",
+      "origin": "Origin",
+      "originHint": "Tulad ng http://homeassistant.local:8123: http o https, isang host at isang port, at wala nang iba.",
+      "addOrigin": "Magdagdag ng origin",
+      "removeOrigin": "Alisin ang {{origin}}",
+      "saveOrigins": "I-save ang mga origin",
+      "notSaved": "Hindi na-save"
     },
     "switches": {
       "title": "Mga Serbisyo",
-      "hint": "Bawat serbisyong ikinonekta ng sambahayan mo, kasama ang mga kasangkapang tinanggap ng tagapamahala nito. Nagtatanong ang assistant bago ang bawat paggamit ng kasangkapan.",
+      "hint": "Bawat isa sa mga server mo, kasama ang mga kasangkapang tinanggap mo. Nagtatanong ang assistant bago ang bawat paggamit ng alinman sa kanila.",
       "noTools": "Wala pang kasangkapan",
-      "notConnected": "Hindi konektado ang account mo: ikonekta ito sa Mga Setting, sa ilalim ng Mga Serbisyo."
-    },
-    "permissions": {
-      "title": "Mga Serbisyo",
-      "hint": "I-deny ang isang serbisyo para alisin ang lahat ng kasangkapan nito mula sa user na ito.",
-      "deny": "I-deny"
+      "notConnected": "Hindi konektado ang account mo: ikonekta ito sa Mga Setting, sa ilalim ng Mga Serbisyo.",
+      "needsReview": "Nagbago ang ilan sa mga kasangkapan nito: suriin ang mga ito sa Mga Setting, sa ilalim ng Mga Serbisyo."
     }
   },
   "taskSettings": {

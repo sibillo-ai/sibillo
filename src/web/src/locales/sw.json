@@ -1013,42 +1013,23 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Tambua",
       "none": "Hakuna kuingia",
-      "token": "Token ya kila mtu",
-      "oauth": "Kila mtu anaingia"
+      "token": "Token yako mwenyewe",
+      "oauth": "Ingia kwenye huduma"
     },
-    "admin": {
-      "title": "Seva za MCP",
-      "hint": "Huduma ambazo msaidizi anaweza kutumia kupitia Model Context Protocol, kama Home Assistant au GitHub. Wewe huchagua ni zana zipi za kila seva ambazo kaya inaweza kutumia; msaidizi huomba kabla ya kila mwito. Watu wanaohitaji akaunti huunganisha zao.",
+    "services": {
+      "title": "Huduma",
+      "hint": "Huduma unazounganisha msaidizi nazo kupitia Model Context Protocol, kama barua pepe yako, kalenda yako au Home Assistant. Ni zako peke yako: wewe huchagua ni zana zipi zake ambazo msaidizi anaweza kutumia, na huuliza kabla ya kila mwito wa zana.",
       "none": "Hakuna seva bado.",
-      "noneHint": "Seva ya MCP huleta zana za huduma, kama Home Assistant au GitHub, kwa msaidizi. Wewe huchagua ni zipi anaweza kutumia.",
+      "noneHint": "Seva ya MCP huleta zana za huduma, kama kalenda yako, barua pepe yako au Home Assistant, kwa msaidizi. Ongeza seva moja, unganisha akaunti yako na uchague zana anazoweza kutumia.",
       "add": "Ongeza seva",
-      "addTitle": "Ongeza seva ya MCP",
-      "addHint": "Anwani yake hutumia Streamable HTTP. Unakagua zana zake baada ya kuiongeza.",
-      "name": "Jina",
-      "prefix": "Kiambishi awali",
-      "prefixHint": "Herufi ndogo, tarakimu na alama moja ya chini, kama home. Modeli huona zana zake kama prefix__tool. Haiwezi kubadilishwa baadaye.",
-      "address": "Anwani",
-      "addressHint": "Kama https://api.example.com/mcp, au http://homeassistant.local:8123/api/mcp kwenye mtandao wa kaya.",
-      "signIn": "Kuingia",
-      "authHints": {
-        "none": "Seva haihitaji akaunti.",
-        "token": "Kila mtu anaingiza tokeni yake mwenyewe, iliyoundwa kwenye huduma.",
-        "oauth": "Kila mtu anaingia kwenye huduma na akaunti yake mwenyewe."
-      },
-      "clientId": "Kitambulisho cha mteja (si lazima)",
-      "clientIdHint": "Kwa kawaida acha wazi: huduma husoma maelezo ya Sibillo yenyewe, kama Home Assistant hufanya, au Sibillo hujisajili yenyewe. Huduma zingine, kama GitHub, zinahitaji programu ya OAuth iliyoundwa huko, na callback yoyote kwa sasa: huduma ikiishaongezwa, callback yake yenyewe huonyeshwa hapa, ili uiweke kwenye programu.",
-      "clientSecret": "Siri ya mteja (si lazima)",
-      "addButton": "Ongeza",
-      "connecting": "Inaunganisha na seva…",
-      "notAdded": "Seva haikuweza kuongezwa.",
-      "taken": "Tayari kuna seva yenye jina hili au kiambishi awali hiki, au kaya ina seva 20.",
-      "accepted": "Zana {{accepted}} kati ya {{total}} zimekubaliwa",
-      "changedCount_one": "Zana zilizobadilika tangu kukubaliwa: {{count}}",
-      "changedCount_other": "Zana zilizobadilika tangu kukubaliwa: {{count}}",
-      "connectToList": "Unganisha akaunti yako mwenyewe chini ya Huduma ili kuorodhesha zana zake.",
+      "off": "Msimamizi wa kaya yako amezima seva za MCP: seva zako hazitumiki, na hakuna inayoweza kuongezwa.",
+      "denied": "Msimamizi wa kaya yako amekuzuia kutumia seva za MCP: seva zako hazitumiki, na hakuna inayoweza kuongezwa.",
+      "tools": "Zana: {{tools}}",
+      "noTools": "Hakuna zana iliyochaguliwa bado.",
+      "needsReview": "Inahitaji kukaguliwa",
       "callback": "Callback ya kusajili kwenye huduma:",
-      "off": "Imezimwa kwa kila mtu",
       "review": "Kagua zana",
       "reviewLabel": "Kagua zana za {{name}}",
       "refresh": "Sasisha",
@@ -1056,11 +1037,53 @@
       "refreshing": "Inasasisha…",
       "refreshed": "{{name}}: zana zimeorodheshwa tena",
       "notRefreshed": "Zana hazikuweza kuorodheshwa",
-      "switchOff": "Zima",
-      "switchOn": "Washa",
       "removeLabel": "Ondoa {{name}}",
       "removeTitle": "Ondoa {{name}}?",
-      "removeBody": "Zana zake zinaondolewa kwenye kila mazungumzo, na miunganisho ya akaunti za kila mtu nayo inasahaulika."
+      "removeBody": "Zana zake zitaondoka kwenye mazungumzo na kazi zako, na muunganisho wako nayo utasahaulika.",
+      "state": {
+        "not_needed": "Hakuna akaunti inayohitajika",
+        "missing": "Haijaunganishwa",
+        "valid": "Imeunganishwa",
+        "expired": "Kuingia kumepitwa na wakati"
+      },
+      "token": "Tokeni",
+      "connect": "Unganisha",
+      "leastRights": "Ipe tokeni haki chache zaidi zinazohitajika, kama ufikiaji wa kusoma tu, au ufikiaji wa hifadhi fulani tu.",
+      "signIn": "Ingia",
+      "disconnect": "Tenganisha",
+      "revokeHint": "Sibillo husahau kuingia kwako; huduma inaweza bado kuorodhesha Sibillo miongoni mwa programu zako zilizounganishwa, ambapo unaweza kuiondoa.",
+      "notConnectedError": "Haijaunganishwa",
+      "signingIn": "Inaingia",
+      "completing": "Inakamilisha kuingia…",
+      "signInFailed": "Kuingia hakukufanikiwa.",
+      "signedIn": "Imeunganishwa na {{name}}",
+      "back": "Rudi kwenye Huduma"
+    },
+    "add": {
+      "title": "Ongeza seva ya MCP",
+      "hint": "Anwani yake inatumia Streamable HTTP. Kisha unganisha akaunti yako, ikiwa inahitaji moja, na uchague zana zake.",
+      "name": "Jina",
+      "address": "Anwani",
+      "addressHint": "Kama https://mcp.example.com/mcp, au anwani ya mtandao wa kaya yako ambayo msimamizi wake ameifungua, kama http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Kiambishi awali",
+      "prefixHint": "Hupendekezwa kutoka kwa jina: herufi ndogo, tarakimu na alama za chini moja moja. Modeli huona zana zake kama prefix__tool. Hakiwezi kubadilishwa baadaye.",
+      "signIn": "Kuingia",
+      "authHints": {
+        "auto": "Sibillo hutambua ikiwa seva haihitaji akaunti, inahitaji token, au inahitaji kuingia.",
+        "none": "Seva haihitaji akaunti.",
+        "token": "Unaweka token yako mwenyewe, iliyoundwa kwenye huduma.",
+        "oauth": "Unaingia kwenye huduma kwa akaunti yako."
+      },
+      "clientId": "Client ID (si lazima)",
+      "clientIdHint": "Kawaida iache tupu: huduma husoma maelezo ya Sibillo yenyewe, kama Home Assistant hufanya, au Sibillo hujisajili. Huduma zingine, kama GitHub, huhitaji programu ya OAuth iliyoundwa huko, ikiwa na callback yoyote kwa sasa: mara tu huduma inapoongezwa, callback yake yenyewe huonyeshwa hapa, ili kuiweka kwenye programu.",
+      "clientSecret": "Client secret (si lazima)",
+      "button": "Ongeza",
+      "connecting": "Inaunganisha na seva…",
+      "notAdded": "Seva haikuweza kuongezwa.",
+      "taken": "Tayari una seva yenye jina hili au kiambishi hiki, au una seva 20.",
+      "connectTitle": "Unganisha na {{name}}",
+      "connectHint": "{{name}} inahitaji akaunti yako ili kuorodhesha zana zake. Hakuna mtu mwingine anaitumia.",
+      "later": "Baadaye"
     },
     "review": {
       "title": "Zana za {{name}}",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Seva inaorodhesha zaidi ya zana 100.",
         "requires_tasks": "Inafanya kazi tu kama kazi ya chinichini, ambayo Sibillo haiiungi mkono.",
         "hidden_characters": "Jina, kichwa au maelezo yake yana herufi usizoweza kuziona, au zinazobadilisha mpangilio wa kusoma."
-      }
-    },
-    "services": {
-      "title": "Huduma",
-      "hint": "Huduma ambazo kaya yako imeziunganisha na msaidizi. Kwa zile zinazohitaji akaunti, unganisha yako mwenyewe: hakuna mtu mwingine anayetumia, na msaidizi hukuuliza kabla ya kila mwito.",
-      "none": "Kaya yako bado haijaunganisha huduma yoyote.",
-      "noneHint": "Huduma ambazo wasimamizi wa kaya yako wanaongeza zitaonekana hapa, ili uunganishe akaunti yako mwenyewe pale inapohitajika.",
-      "tools": "Zana: {{tools}}",
-      "noAccount": "Hakuna akaunti inayohitajika.",
-      "state": {
-        "not_needed": "Hakuna akaunti inayohitajika",
-        "missing": "Haijaunganishwa",
-        "valid": "Imeunganishwa",
-        "expired": "Kuingia kumepitwa na wakati"
       },
-      "token": "Tokeni",
-      "connect": "Unganisha",
-      "leastRights": "Ipe tokeni haki chache zaidi zinazohitajika, kama ufikiaji wa kusoma tu, au ufikiaji wa hifadhi fulani tu.",
-      "signIn": "Ingia",
-      "disconnect": "Tenganisha",
-      "revokeHint": "Sibillo husahau kuingia kwako; huduma inaweza bado kuorodhesha Sibillo miongoni mwa programu zako zilizounganishwa, ambapo unaweza kuiondoa.",
-      "notConnectedError": "Haijaunganishwa",
-      "signingIn": "Inaingia",
-      "completing": "Inakamilisha kuingia…",
-      "signInFailed": "Kuingia hakukufanikiwa.",
-      "signedIn": "Imeunganishwa na {{name}}",
-      "back": "Rudi kwenye Huduma"
+      "use": "Tumia zana zilizochaguliwa"
+    },
+    "household": {
+      "title": "Seva za MCP",
+      "hint": "Kila mwanakaya huongeza seva anazotumia, kwa ajili yake mwenyewe peke yake: hakuna mtu mwingine anaziona, hata wasimamizi.",
+      "allowed": "Wanakaya wanaweza kutumia seva za MCP",
+      "allowedHint": "Ikiwa imezimwa, seva za mtu yeyote hazitumiki, na hakuna inayoweza kuongezwa.",
+      "origins": "Vyanzo vya ndani",
+      "originsHint": "Anwani za mtandao wa kaya ambazo kila mwanakaya anaweza kuongeza seva, kama ile ya Home Assistant. Msimamizi wa seva peke yake ndiye hubadilisha hizi.",
+      "noOrigins": "Hakuna: seva za wanakaya hufikia anwani za https za umma peke yake.",
+      "origin": "Chanzo",
+      "originHint": "Kama http://homeassistant.local:8123: http au https, host na port, na hakuna kingine.",
+      "addOrigin": "Ongeza chanzo",
+      "removeOrigin": "Ondoa {{origin}}",
+      "saveOrigins": "Hifadhi vyanzo",
+      "notSaved": "Haijahifadhiwa"
     },
     "switches": {
       "title": "Huduma",
-      "hint": "Kila huduma iliyounganishwa na kaya yako, pamoja na zana ambazo msimamizi wa kaya alikubali. Msaidizi huuliza kabla ya kila mwito kwa huduma yoyote.",
+      "hint": "Kila seva yako, pamoja na zana ulizozikubali. Msaidizi huuliza kabla ya kila mwito wa zana kwa mojawapo.",
       "noTools": "Hakuna zana bado",
-      "notConnected": "Akaunti yako haijaunganishwa: iunganishe katika Mipangilio, chini ya Huduma."
-    },
-    "permissions": {
-      "title": "Huduma",
-      "hint": "Kataa huduma ili kumnyima mtumiaji huyu zana zake zote.",
-      "deny": "Kataa"
+      "notConnected": "Akaunti yako haijaunganishwa: iunganishe katika Mipangilio, chini ya Huduma.",
+      "needsReview": "Baadhi ya zana zake zimebadilika: zikague kwenye Mipangilio, chini ya Huduma."
     }
   },
   "taskSettings": {

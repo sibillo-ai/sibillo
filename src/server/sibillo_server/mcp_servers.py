@@ -1,11 +1,13 @@
-"""Remote MCP servers of a household, their reviewed tools, and each user's credential (AGT-019, AGT-028 to AGT-031).
+"""Remote MCP servers of each user, their reviewed tools, and the user's credential (AGT-019, AGT-028 to AGT-031).
 
-A tenant admin adds, changes and removes the household's servers and accepts
-their tools (ADR-0099); row-level security enforces it, and the role checks
-here only choose between `403` and trying. Each user gives a token of their
-own or signs in with OAuth (ADR-0100): their credential is a private row,
-which no one else reads. A new address, authentication or OAuth client starts
-a new generation of a server, and credentials of an older one are not used.
+A server is its owner's own, as a conversation is (ADR-0157): the owner adds,
+changes and removes it, gives their token or signs in with OAuth (ADR-0100),
+and accepts its tools (ADR-0099); row-level security keeps every row of it
+private. A household decides whether its users may use servers, and its
+instance admin lists the household's internal origins, at which any user's
+server may reach the household's network (AGT-029, AGT-041). A new address,
+authentication or OAuth client starts a new generation of a server, and a
+credential of an older one is not used.
 """
 
 from __future__ import annotations
@@ -37,6 +39,7 @@ from sibillo_server.mcp_events import EventType, list_event_types
 from sibillo_server.mcp_events import digest as event_digest
 from sibillo_server.mcp_events import problems as event_problems
 from sibillo_server.mcp_events import reviewed as event_reviewed
+from sibillo_server.mcp_http import origin_of
 from sibillo_server.mcp_oauth import (
     OAuthError,
     OAuthSettings,
@@ -61,9 +64,12 @@ MAX_PENDING_SIGN_INS = 10
 # An access token expiring this soon is renewed before it is used (ADR-0100, point 7).
 RENEW_BEFORE_SECONDS = 60
 SERVER_COLUMNS = (
-    "id, name, prefix, url, auth, generation, oauth, oauth_client_secret_ciphertext, private_network, enabled,"
-    " server_name, server_version, listed_at, created_at, updated_at"
+    "s.id, s.name, s.prefix, s.url, s.auth, s.generation, s.oauth, s.oauth_client_secret_ciphertext,"
+    " s.private_network, s.server_name, s.server_version, s.listed_at, s.created_at, s.updated_at,"
+    " coalesce(m.servers_allowed, true) AS allowed, coalesce(m.internal_origins, '{}') AS internal_origins"
 )
+# A server with what its household decided: whether servers are allowed, and the internal origins (ADR-0157).
+SERVER_FROM = "mcp_servers s LEFT JOIN tenant_mcp_settings m ON m.tenant_id = s.tenant_id"
 
 
 class _ConnectionLimit:
@@ -87,7 +93,7 @@ _LIMIT = _ConnectionLimit()
 
 @dataclass(frozen=True)
 class Server:
-    """A row of `mcp_servers`."""
+    """A row of `mcp_servers`, with what its household decided of servers."""
 
     id: uuid.UUID
     name: str
@@ -98,16 +104,24 @@ class Server:
     oauth: OAuthSettings | None
     client_secret_ciphertext: bytes | None
     private_network: bool
-    enabled: bool
     server_name: str | None
     server_version: str | None
     listed_at: datetime.datetime | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    # Whether the household allows its users servers (AGT-029).
+    allowed: bool = True
+    # The household's internal origins, read at each connection (AGT-041).
+    internal_origins: tuple[str, ...] = ()
+
+    @property
+    def open_origin(self) -> bool:
+        """Whether its address's origin may be private: the instance admin set it, or it is internal (AGT-041)."""
+        return self.private_network or origin_of(self.url) in self.internal_origins
 
     @property
     def target(self) -> Target:
-        return Target(self.url, self.private_network)
+        return Target(self.url, self.open_origin)
 
     @property
     def host(self) -> str:
@@ -132,22 +146,22 @@ def _server(row: Any) -> Server:
         if row.oauth_client_secret_ciphertext is None
         else bytes(row.oauth_client_secret_ciphertext),
         private_network=row.private_network,
-        enabled=row.enabled,
         server_name=row.server_name,
         server_version=row.server_version,
         listed_at=row.listed_at,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        allowed=row.allowed,
+        internal_origins=tuple(row.internal_origins),
     )
 
 
-async def servers_of(connection: AsyncConnection, *, enabled_only: bool = False) -> list[Server]:
-    """The household's servers, by name; row-level security scopes them to the tenant."""
-    where = " WHERE enabled" if enabled_only else ""
+async def servers_of(connection: AsyncConnection) -> list[Server]:
+    """The user's servers, by name; row-level security keeps them to their owner (ADR-0157)."""
     rows = (
         await connection.execute(
             # Names sort as people read them, at query time; the database orders by code point (ADR-0156).
-            text(f'SELECT {SERVER_COLUMNS} FROM mcp_servers{where} ORDER BY name COLLATE "und-x-icu", id')  # noqa: S608
+            text(f'SELECT {SERVER_COLUMNS} FROM {SERVER_FROM} ORDER BY s.name COLLATE "und-x-icu", s.id')  # noqa: S608
         )
     ).all()
     return [_server(row) for row in rows]
@@ -156,13 +170,31 @@ async def servers_of(connection: AsyncConnection, *, enabled_only: bool = False)
 async def find_server(connection: AsyncConnection, server_id: uuid.UUID, *, lock: bool = False) -> Server:
     row = (
         await connection.execute(
-            text(f"SELECT {SERVER_COLUMNS} FROM mcp_servers WHERE id = :id{' FOR UPDATE' if lock else ''}"),  # noqa: S608
+            text(
+                f"SELECT {SERVER_COLUMNS} FROM {SERVER_FROM} WHERE s.id = :id"  # noqa: S608
+                + (" FOR UPDATE OF s" if lock else "")
+            ),
             {"id": server_id},
         )
     ).one_or_none()
     if row is None:
         raise errors.not_found()
     return _server(row)
+
+
+@dataclass(frozen=True)
+class HouseholdSettings:
+    """Whether a household's users may use servers, and its internal origins (AGT-029, AGT-041)."""
+
+    servers_allowed: bool = True
+    internal_origins: tuple[str, ...] = ()
+
+
+async def household_settings(connection: AsyncConnection) -> HouseholdSettings:
+    row = (
+        await connection.execute(text("SELECT servers_allowed, internal_origins FROM tenant_mcp_settings"))
+    ).one_or_none()
+    return HouseholdSettings() if row is None else HouseholdSettings(row.servers_allowed, tuple(row.internal_origins))
 
 
 # --- Credentials (AGT-030, ADR-0099 point 3) ---
@@ -283,7 +315,7 @@ async def token_for(
             return access
         refresh = decrypt_labelled(key, row.id, "refresh", bytes(row.refresh_token_ciphertext))
         try:
-            tokens = await renew(server.oauth, server.client_secret(key), server.url, server.private_network, refresh)
+            tokens = await renew(server.oauth, server.client_secret(key), server.url, server.open_origin, refresh)
         except OAuthError:
             await connection.execute(expired, {"id": row.id})
             return None
@@ -397,19 +429,20 @@ async def _event_types(connection: AsyncConnection, server: Server) -> list[sche
 
 
 async def store_event_types(
-    connection: AsyncConnection, server: Server, tenant_id: uuid.UUID, types: list[EventType]
+    connection: AsyncConnection, server: Server, owner: Identity, types: list[EventType]
 ) -> None:
     """Keep the event types as just listed, as tools are kept (TSK-008, ADR-0106)."""
     found = event_problems(types)
     for item in types:
         await connection.execute(
             text(
-                "INSERT INTO mcp_server_events (tenant_id, server_id, name, listed, problem)"
-                " VALUES (:tenant, :server, :name, CAST(:listed AS jsonb), :problem)"
+                "INSERT INTO mcp_server_events (tenant_id, owner_id, server_id, name, listed, problem)"
+                " VALUES (:tenant, :owner, :server, :name, CAST(:listed AS jsonb), :problem)"
                 " ON CONFLICT (server_id, name) DO UPDATE SET listed = EXCLUDED.listed, problem = EXCLUDED.problem"
             ),
             {
-                "tenant": tenant_id,
+                "tenant": owner.tenant_id,
+                "owner": owner.user_id,
                 "server": server.id,
                 "name": item.name[:200],
                 "listed": json.dumps(item.listed()),
@@ -458,7 +491,6 @@ async def _view(connection: AsyncConnection, server: Server, origin: str | None)
         ),
         credential=await credential_state(connection, server),
         private_network=server.private_network,
-        enabled=server.enabled,
         server=None
         if server.server_name is None
         else schemas.McpServerInfo(name=server.server_name, version=server.server_version or ""),
@@ -470,7 +502,7 @@ async def _view(connection: AsyncConnection, server: Server, origin: str | None)
     )
 
 
-async def store_listing(connection: AsyncConnection, server: Server, tenant_id: uuid.UUID, listing: Listing) -> None:
+async def store_listing(connection: AsyncConnection, server: Server, owner: Identity, listing: Listing) -> None:
     """Keep the tools as just listed: `listed` and `problem` for every tool (ADR-0099, point 6)."""
     found = problems(server.prefix, listing.tools)
     # No more are kept than a server may offer; a longer listing is unusable anyway (ADR-0128).
@@ -478,12 +510,13 @@ async def store_listing(connection: AsyncConnection, server: Server, tenant_id: 
     for listed in kept:
         await connection.execute(
             text(
-                "INSERT INTO mcp_server_tools (tenant_id, server_id, name, listed, problem)"
-                " VALUES (:tenant, :server, :name, CAST(:listed AS jsonb), :problem)"
+                "INSERT INTO mcp_server_tools (tenant_id, owner_id, server_id, name, listed, problem)"
+                " VALUES (:tenant, :owner, :server, :name, CAST(:listed AS jsonb), :problem)"
                 " ON CONFLICT (server_id, name) DO UPDATE SET listed = EXCLUDED.listed, problem = EXCLUDED.problem"
             ),
             {
-                "tenant": tenant_id,
+                "tenant": owner.tenant_id,
+                "owner": owner.user_id,
                 "server": server.id,
                 "name": listed.name,
                 "listed": json.dumps(listed.listed()),
@@ -529,20 +562,36 @@ def _sign_in_failed(detail: str) -> errors.ApiError:
     return _refused("mcp_server.sign_in_failed", "Sign-in failed", detail)
 
 
-def _check_admin(identity: Identity) -> None:
-    if not identity.tenant_admin:
-        raise errors.permission_denied()
-
-
 def _public_origin(request: Request) -> str | None:
     origin = request.app.state.configuration.public_origin
     return origin if isinstance(origin, str) and origin else None
 
 
-def _check_address(url: str, identity: Identity) -> None:
-    """An address set by a user who is not the instance admin is `https` (ADR-0099, point 4)."""
-    if not identity.instance_admin and urlsplit(url).scheme != "https":
+def _open(url: str, identity: Identity, settings: HouseholdSettings) -> bool:
+    """Whether an address the user sets may reach private networks: the instance admin's, or at an internal
+    origin of the household (ADR-0099, point 4, AGT-041)."""
+    return identity.instance_admin or origin_of(url) in settings.internal_origins
+
+
+def _check_address(url: str, identity: Identity, settings: HouseholdSettings) -> None:
+    """Any other address is `https` (ADR-0099, point 4)."""
+    if not _open(url, identity, settings) and urlsplit(url).scheme != "https":
         raise errors.invalid("/url", "https_required")
+
+
+async def servers_usable(connection: AsyncConnection, identity: Identity) -> bool:
+    """Whether the household allows servers and no tool permission takes them away from the user (AGT-029)."""
+    settings = await household_settings(connection)
+    return settings.servers_allowed and not (await permissions_of(connection, identity.user_id)).denies_servers()
+
+
+async def _may_connect(connection: AsyncConnection, identity: Identity) -> HouseholdSettings:
+    """The household's settings, when the user may connect to their servers: the household allows servers, and no
+    tool permission takes them away from the user (AGT-029)."""
+    settings = await household_settings(connection)
+    if not settings.servers_allowed or (await permissions_of(connection, identity.user_id)).denies_servers():
+        raise errors.permission_denied()
+    return settings
 
 
 async def _list(target: Target, token: str | None) -> Listing:
@@ -573,21 +622,67 @@ def _unique(error: DBAPIError) -> errors.ApiError | None:
     return errors.conflict() if sqlstate(error) == UNIQUE_VIOLATION else None
 
 
-# --- The household's servers, for tenant admins (AGT-019, AGT-028) ---
+@dataclass
+class _Found:
+    """What adding a server found: its authentication, and its tools and event types when it needs no credential."""
+
+    auth: str
+    listing: Listing | None = None
+    events: list[EventType] | None = None
+    oauth: OAuthSettings | None = None
+    client_secret: str | None = None
 
 
-@router.post("/tenant/mcp-servers", status_code=status.HTTP_201_CREATED, response_model=schemas.McpServer)
+async def _find_out(
+    request: Request, body: schemas.CreateMcpServerRequest, server_id: uuid.UUID, target: Target
+) -> _Found:
+    """Connect to a new server: with the authentication given, or else one found out (ADR-0157, point 3).
+
+    A server that lists its tools without a credential is `none`; one that refuses and whose authorization server
+    is found is `oauth`; one that refuses otherwise is `token`.
+    """
+    url = target.url
+    if body.auth == "token":
+        return _Found("token")
+    if body.auth == "oauth":
+        oauth, secret = await _oauth_settings(
+            request, server_id, url, target.private_network, body.oauth_client_id, body.oauth_client_secret
+        )
+        return _Found("oauth", oauth=oauth, client_secret=secret)
+    try:
+        listing = await list_tools(target, None)
+    except ServerError as error:
+        if body.auth == "none" or not error.unauthorized:
+            raise _unreachable(error) from None
+        origin = _public_origin(request)
+        if origin is None:
+            return _Found("token")
+        try:
+            oauth, secret = await settings_for(
+                url, target.private_network, origin, server_id, body.oauth_client_id, body.oauth_client_secret
+            )
+        except OAuthError:
+            if body.oauth_client_id is not None:
+                raise _oauth_unsupported("the server's authorization server could not be found") from None
+            return _Found("token")
+        return _Found("oauth", oauth=oauth, client_secret=secret)
+    return _Found("none", listing=listing, events=await _list_events(target, None))
+
+
+# --- The user's own servers (AGT-019, AGT-028 to AGT-031, ADR-0157) ---
+
+
+@router.post("/mcp-servers", status_code=status.HTTP_201_CREATED, response_model=schemas.McpServer)
 async def create_mcp_server(
     body: schemas.CreateMcpServerRequest, request: Request, identity: Authenticated, engine: Engine, key: SecretKey
 ) -> schemas.McpServer:
-    _check_admin(identity)
     url = str(body.url)
-    _check_address(url, identity)
-    if body.auth != "oauth" and (body.oauth_client_id is not None or body.oauth_client_secret is not None):
+    if body.auth not in (None, "oauth") and (body.oauth_client_id is not None or body.oauth_client_secret is not None):
         raise errors.invalid("/oauth_client_id", "only_for_oauth")
     if body.oauth_client_secret is not None and body.oauth_client_id is None:
         raise errors.invalid("/oauth_client_secret", "without_client_id")
     async with transaction(engine, identity) as connection:
+        settings = await _may_connect(connection, identity)
         count = (await connection.execute(text("SELECT count(*) FROM mcp_servers"))).scalar_one()
         taken = (
             await connection.execute(
@@ -595,52 +690,46 @@ async def create_mcp_server(
                 {"prefix": body.prefix, "name": body.name},
             )
         ).first()
+    _check_address(url, identity, settings)
     if count >= MAX_SERVERS or taken is not None:
         raise errors.conflict()
-    target = Target(url, identity.instance_admin)
-    listing: Listing | None = None
-    events: list[EventType] | None = None
-    oauth: OAuthSettings | None = None
-    client_secret: str | None = None
+    target = Target(url, _open(url, identity, settings))
     # Known before discovery: the server's redirect address and client document name it (ADR-0122).
     server_id = uuid7()
-    if body.auth == "none":
+    if body.auth != "token":
         _LIMIT.take(identity.tenant_id)
-        listing = await _list(target, None)
-        events = await _list_events(target, None)
-    elif body.auth == "oauth":
-        _LIMIT.take(identity.tenant_id)
-        oauth, client_secret = await _oauth_settings(
-            request, server_id, url, target.private_network, body.oauth_client_id, body.oauth_client_secret
-        )
+    found = await _find_out(request, body, server_id, target)
     try:
         async with transaction(engine, identity) as connection:
             await connection.execute(
                 text(
-                    "INSERT INTO mcp_servers (id, tenant_id, name, prefix, url, auth, generation, oauth,"
-                    " oauth_client_secret_ciphertext, private_network, enabled, created_at, updated_at) VALUES (:id,"
-                    " :tenant, :name, :prefix, :url, :auth, :generation, CAST(:oauth AS jsonb), :secret,"
-                    " :private_network, true, now(), now())"
+                    "INSERT INTO mcp_servers (id, tenant_id, owner_id, name, prefix, url, auth, generation, oauth,"
+                    " oauth_client_secret_ciphertext, private_network, created_at, updated_at) VALUES (:id,"
+                    " :tenant, :owner, :name, :prefix, :url, :auth, :generation, CAST(:oauth AS jsonb), :secret,"
+                    " :private_network, now(), now())"
                 ),
                 {
                     "id": server_id,
                     "tenant": identity.tenant_id,
+                    "owner": identity.user_id,
                     "name": body.name,
                     "prefix": body.prefix,
                     "url": url,
-                    "auth": body.auth,
+                    "auth": found.auth,
                     "generation": uuid.uuid4(),
-                    "oauth": None if oauth is None else json.dumps(oauth.to_json()),
-                    "secret": None if client_secret is None else encrypt(key, server_id, client_secret),
-                    "private_network": target.private_network,
+                    "oauth": None if found.oauth is None else json.dumps(found.oauth.to_json()),
+                    "secret": None if found.client_secret is None else encrypt(key, server_id, found.client_secret),
+                    # Only the instance admin's address is private by itself; an internal origin is read at each
+                    # connection (AGT-041).
+                    "private_network": identity.instance_admin,
                 },
             )
             server = await find_server(connection, server_id)
-            if listing is not None:
-                await store_listing(connection, server, identity.tenant_id, listing)
+            if found.listing is not None:
+                await store_listing(connection, server, identity, found.listing)
                 server = await find_server(connection, server_id)
-            if events is not None:
-                await store_event_types(connection, server, identity.tenant_id, events)
+            if found.events is not None:
+                await store_event_types(connection, server, identity, found.events)
             return await _view(connection, server, _public_origin(request))
     except DBAPIError as error:
         if (refusal := _unique(error)) is not None:
@@ -648,26 +737,28 @@ async def create_mcp_server(
         raise
 
 
-@router.get("/tenant/mcp-servers", response_model=schemas.McpServerList)
+@router.get("/mcp-servers", response_model=schemas.McpServerList)
 async def list_mcp_servers(request: Request, identity: Authenticated, engine: Engine) -> schemas.McpServerList:
-    _check_admin(identity)
     origin = _public_origin(request)
     async with transaction(engine, identity) as connection:
+        settings = await household_settings(connection)
+        permissions = await permissions_of(connection, identity.user_id)
         return schemas.McpServerList(
-            items=[await _view(connection, server, origin) for server in await servers_of(connection)]
+            items=[await _view(connection, server, origin) for server in await servers_of(connection)],
+            allowed=settings.servers_allowed,
+            denied=permissions.denies_servers(),
         )
 
 
-@router.get("/tenant/mcp-servers/{server_id}", response_model=schemas.McpServer)
+@router.get("/mcp-servers/{server_id}", response_model=schemas.McpServer)
 async def get_mcp_server(
     server_id: uuid.UUID, request: Request, identity: Authenticated, engine: Engine
 ) -> schemas.McpServer:
-    _check_admin(identity)
     async with transaction(engine, identity) as connection:
         return await _view(connection, await find_server(connection, server_id), _public_origin(request))
 
 
-@router.patch("/tenant/mcp-servers/{server_id}", response_model=schemas.McpServer)
+@router.patch("/mcp-servers/{server_id}", response_model=schemas.McpServer)
 async def update_mcp_server(
     server_id: uuid.UUID,
     body: schemas.UpdateMcpServerRequest,
@@ -676,25 +767,22 @@ async def update_mcp_server(
     engine: Engine,
     key: SecretKey,
 ) -> schemas.McpServer:
-    _check_admin(identity)
     present = body.model_fields_set
     if not present:
         raise errors.invalid("/", "empty")
-    for name in ("name", "url", "auth", "enabled"):
+    for name in ("name", "url", "auth"):
         if name in present and getattr(body, name) is None:
             raise errors.invalid(f"/{name}", "null")
     async with transaction(engine, identity) as connection:
         server = await find_server(connection, server_id)
     url = str(body.url) if "url" in present else server.url
-    if "url" in present:
-        _check_address(url, identity)
     auth = body.auth if "auth" in present and body.auth is not None else server.auth
     moved = "url" in present and not same_address(url, server.url)
     client_changed = bool(present & {"oauth_client_id", "oauth_client_secret"})
     if client_changed and auth != "oauth":
         raise errors.invalid("/oauth_client_id", "only_for_oauth")
-    # A client secret a tenant admin gave goes only to the address it was given for: a new address needs it
-    # again, or another client (AGT-030, ADR-0128).
+    # A client secret goes only to the address it was given for: a new address needs it again, or another client
+    # (AGT-030, ADR-0128).
     if (
         moved
         and auth == "oauth"
@@ -703,8 +791,17 @@ async def update_mcp_server(
     ):
         raise errors.invalid("/oauth_client_secret", "required_with_new_address")
     new_generation = moved or auth != server.auth or client_changed
-    # A new address is private only when the instance admin sets it (ADR-0099, point 4).
-    target = Target(url, identity.instance_admin if moved else server.private_network)
+    private_network = server.private_network
+    target = server.target
+    if new_generation:
+        # Connecting to the server again needs the household to allow servers (AGT-029).
+        async with transaction(engine, identity) as connection:
+            settings = await _may_connect(connection, identity)
+        if moved:
+            _check_address(url, identity, settings)
+            # A new address is private only when the instance admin sets it (ADR-0099, point 4).
+            private_network = identity.instance_admin
+        target = Target(url, _open(url, identity, settings) if moved else server.open_origin)
     listing: Listing | None = None
     events: list[EventType] | None = None
     oauth, client_secret_ciphertext = server.oauth, server.client_secret_ciphertext
@@ -730,7 +827,7 @@ async def update_mcp_server(
         async with transaction(engine, identity) as connection:
             await connection.execute(
                 text(
-                    "UPDATE mcp_servers SET name = :name, url = :url, auth = :auth, enabled = :enabled,"
+                    "UPDATE mcp_servers SET name = :name, url = :url, auth = :auth,"
                     " private_network = :private_network, oauth = CAST(:oauth AS jsonb),"
                     " oauth_client_secret_ciphertext = :secret,"
                     " generation = CASE WHEN :new_generation THEN gen_random_uuid() ELSE generation END,"
@@ -741,8 +838,7 @@ async def update_mcp_server(
                     "name": body.name if "name" in present else server.name,
                     "url": url,
                     "auth": auth,
-                    "enabled": body.enabled if "enabled" in present else server.enabled,
-                    "private_network": target.private_network,
+                    "private_network": private_network,
                     "oauth": None if oauth is None else json.dumps(oauth.to_json()),
                     "secret": client_secret_ciphertext,
                     "new_generation": new_generation,
@@ -774,10 +870,10 @@ async def update_mcp_server(
                 await connection.execute(text("DELETE FROM mcp_sign_ins WHERE server_id = :id"), {"id": server_id})
             server = await find_server(connection, server_id)
             if listing is not None:
-                await store_listing(connection, server, identity.tenant_id, listing)
+                await store_listing(connection, server, identity, listing)
                 server = await find_server(connection, server_id)
             if events is not None:
-                await store_event_types(connection, server, identity.tenant_id, events)
+                await store_event_types(connection, server, identity, events)
             return await _view(connection, server, _public_origin(request))
     except DBAPIError as error:
         if (refusal := _unique(error)) is not None:
@@ -785,32 +881,25 @@ async def update_mcp_server(
         raise
 
 
-@router.delete("/tenant/mcp-servers/{server_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
+@router.delete("/mcp-servers/{server_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
 async def delete_mcp_server(server_id: uuid.UUID, identity: Authenticated, engine: Engine) -> Response:
-    _check_admin(identity)
     async with transaction(engine, identity) as connection:
         await find_server(connection, server_id)
-        await connection.execute(
-            text("DELETE FROM tool_permissions WHERE subject_kind = 'server' AND subject = :id"), {"id": str(server_id)}
-        )
+        # Its tools, event types, credential, sign-ins, and the grants and triggers that name it go with it.
         await connection.execute(text("DELETE FROM mcp_servers WHERE id = :id"), {"id": server_id})
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@router.post("/tenant/mcp-servers/{server_id}/refresh", response_model=schemas.McpServer)
-async def refresh_mcp_server(
-    server_id: uuid.UUID, request: Request, identity: Authenticated, engine: Engine, key: SecretKey
-) -> schemas.McpServer:
-    _check_admin(identity)
-    async with transaction(engine, identity) as connection:
-        server = await find_server(connection, server_id)
-    _LIMIT.take(identity.tenant_id)
+async def _listed_with_credential(
+    engine: AsyncEngine, identity: Identity, server: Server, key: bytes
+) -> tuple[Listing, list[EventType] | None]:
+    """The server's tools and event types, listed with the user's credential, renewed once if refused."""
     token = await token_for(engine, identity, server, key)
     if server.auth != "none" and token is None:
         raise _refused(
             "mcp_server.credential_missing",
             "No credential",
-            "connect your own account to the server to list its tools",
+            "connect your account to the server to list its tools",
         )
     try:
         listing = await list_tools(server.target, token)
@@ -821,15 +910,26 @@ async def refresh_mcp_server(
         if token is None:
             raise _unreachable(error) from None
         listing = await _list(server.target, token)
-    events = await _list_events(server.target, token)
+    return listing, await _list_events(server.target, token)
+
+
+@router.post("/mcp-servers/{server_id}/refresh", response_model=schemas.McpServer)
+async def refresh_mcp_server(
+    server_id: uuid.UUID, request: Request, identity: Authenticated, engine: Engine, key: SecretKey
+) -> schemas.McpServer:
     async with transaction(engine, identity) as connection:
-        await store_listing(connection, server, identity.tenant_id, listing)
+        server = await find_server(connection, server_id)
+        await _may_connect(connection, identity)
+    _LIMIT.take(identity.tenant_id)
+    listing, events = await _listed_with_credential(engine, identity, server, key)
+    async with transaction(engine, identity) as connection:
+        await store_listing(connection, server, identity, listing)
         if events is not None:
-            await store_event_types(connection, server, identity.tenant_id, events)
+            await store_event_types(connection, server, identity, events)
         return await _view(connection, await find_server(connection, server_id), _public_origin(request))
 
 
-@router.put("/tenant/mcp-servers/{server_id}/accepted-tools", response_model=schemas.McpServer)
+@router.put("/mcp-servers/{server_id}/accepted-tools", response_model=schemas.McpServer)
 async def set_accepted_mcp_tools(
     server_id: uuid.UUID,
     body: schemas.AcceptedMcpToolsRequest,
@@ -837,7 +937,6 @@ async def set_accepted_mcp_tools(
     identity: Authenticated,
     engine: Engine,
 ) -> schemas.McpServer:
-    _check_admin(identity)
     names = [item.name for item in body.tools]
     if len(set(names)) != len(names):
         raise errors.invalid("/tools", "an item is listed twice")
@@ -851,7 +950,7 @@ async def set_accepted_mcp_tools(
         }
         for item in body.tools:
             row = rows.get(item.name)
-            # Refused when the listing changed since the admin saw it, or the tool cannot be accepted (AGT-028).
+            # Refused when the listing changed since the user saw it, or the tool cannot be accepted (AGT-028).
             if row is None or row.listed is None or row.problem is not None or digest(row.listed) != item.digest:
                 raise errors.conflict()
         await connection.execute(
@@ -876,7 +975,7 @@ async def set_accepted_mcp_tools(
         return await _view(connection, server, _public_origin(request))
 
 
-@router.put("/tenant/mcp-servers/{server_id}/accepted-event-types", response_model=schemas.McpServer)
+@router.put("/mcp-servers/{server_id}/accepted-event-types", response_model=schemas.McpServer)
 async def set_accepted_mcp_event_types(
     server_id: uuid.UUID,
     body: schemas.AcceptedMcpEventTypesRequest,
@@ -884,7 +983,6 @@ async def set_accepted_mcp_event_types(
     identity: Authenticated,
     engine: Engine,
 ) -> schemas.McpServer:
-    _check_admin(identity)
     names = [item.name for item in body.event_types]
     if len(set(names)) != len(names):
         raise errors.invalid("/event_types", "an item is listed twice")
@@ -898,7 +996,7 @@ async def set_accepted_mcp_event_types(
         }
         for item in body.event_types:
             row = rows.get(item.name)
-            # Refused when the listing changed since the admin saw it, or the type cannot be accepted (TSK-008).
+            # Refused when the listing changed since the user saw it, or the type cannot be accepted (TSK-008).
             if row is None or row.listed is None or row.problem is not None or event_digest(row.listed) != item.digest:
                 raise errors.conflict()
         await connection.execute(
@@ -923,101 +1021,40 @@ async def set_accepted_mcp_event_types(
         return await _view(connection, server, _public_origin(request))
 
 
-# --- The household's servers, for each user (AGT-029 to AGT-031) ---
-
-
-async def _summary(connection: AsyncConnection, server: Server, denied: bool) -> schemas.McpServerSummary:
-    rows = (
-        await connection.execute(
-            text(
-                "SELECT name, listed, accepted, problem FROM mcp_server_tools WHERE server_id = :id"
-                " AND accepted IS NOT NULL ORDER BY name"
-            ),
-            {"id": server.id},
-        )
-    ).all()
-    events = (
-        await connection.execute(
-            text(
-                "SELECT name, listed, accepted, problem FROM mcp_server_events WHERE server_id = :id"
-                " AND accepted IS NOT NULL ORDER BY name"
-            ),
-            {"id": server.id},
-        )
-    ).all()
-    return schemas.McpServerSummary(
-        id=server.id,
-        name=server.name,
-        prefix=server.prefix,
-        host=server.host,
-        auth=cast(Any, server.auth),
-        credential=await credential_state(connection, server),
-        denied=denied,
-        tools=[
-            schemas.McpSummaryTool(
-                model_name=f"{server.prefix}__{row.name}",
-                title=row.accepted.get("title"),
-                description=row.accepted.get("description"),
-            )
-            for row in rows
-            if tool_status(row.listed, row.accepted, row.problem) == "accepted"
-        ],
-        event_types=[
-            schemas.McpSummaryEventType(
-                name=row.name,
-                description=row.accepted.get("description"),
-                input_schema=cast(dict[str, Any], row.accepted.get("inputSchema") or {}),
-                payload_schema=row.accepted.get("payloadSchema"),
-            )
-            for row in events
-            if event_status(row.listed, row.accepted, row.problem) == "accepted"
-        ],
-    )
-
-
-@router.get("/mcp-servers", response_model=schemas.McpServerSummaryList)
-async def list_my_mcp_servers(identity: Authenticated, engine: Engine) -> schemas.McpServerSummaryList:
-    async with transaction(engine, identity) as connection:
-        permissions = await permissions_of(connection, identity.user_id)
-        return schemas.McpServerSummaryList(
-            items=[
-                await _summary(connection, server, permissions.denies_server(str(server.id)))
-                for server in await servers_of(connection, enabled_only=True)
-            ]
-        )
+# --- The user's credential (AGT-030, AGT-031) ---
 
 
 async def _usable(connection: AsyncConnection, identity: Identity, server_id: uuid.UUID, auth: str) -> Server:
-    """A server the user may connect to: switched on, not denied to them, and of that authentication."""
+    """A server of the user's they may connect to: the household allows servers, a tool permission does not take
+    them away, and it has that authentication."""
     server = await find_server(connection, server_id)
-    if not server.enabled:
-        raise errors.not_found()
-    if (await permissions_of(connection, identity.user_id)).denies_server(str(server.id)):
-        raise errors.permission_denied()
+    await _may_connect(connection, identity)
     if server.auth != auth:
         raise errors.conflict()
     return server
 
 
-async def _summary_of(engine: AsyncEngine, identity: Identity, server_id: uuid.UUID) -> schemas.McpServerSummary:
-    async with transaction(engine, identity) as connection:
-        server = await find_server(connection, server_id)
-        permissions = await permissions_of(connection, identity.user_id)
-        return await _summary(connection, server, permissions.denies_server(str(server.id)))
-
-
-@router.put("/mcp-servers/{server_id}/credential", response_model=schemas.McpServerSummary)
+@router.put("/mcp-servers/{server_id}/credential", response_model=schemas.McpServer)
 async def set_mcp_credential(
-    server_id: uuid.UUID, body: schemas.McpCredentialRequest, identity: Authenticated, engine: Engine, key: SecretKey
-) -> schemas.McpServerSummary:
+    server_id: uuid.UUID,
+    body: schemas.McpCredentialRequest,
+    request: Request,
+    identity: Authenticated,
+    engine: Engine,
+    key: SecretKey,
+) -> schemas.McpServer:
     async with transaction(engine, identity) as connection:
         server = await _usable(connection, identity, server_id, "token")
     _LIMIT.take(identity.tenant_id)
-    # Tried first; nothing of the listing is kept (AGT-030).
-    await _list(server.target, body.token)
+    # Tried first; the listing is kept for the owner's review (AGT-030, ADR-0157).
+    listing = await _list(server.target, body.token)
+    events = await _list_events(server.target, body.token)
     async with transaction(engine, identity) as connection:
         await _store_credential(connection, identity, server, key, "token", body.token, None, None)
-    return await _summary_of(engine, identity, server_id)
+        await store_listing(connection, server, identity, listing)
+        if events is not None:
+            await store_event_types(connection, server, identity, events)
+        return await _view(connection, await find_server(connection, server_id), _public_origin(request))
 
 
 @router.delete("/mcp-servers/{server_id}/credential", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
@@ -1087,10 +1124,10 @@ async def start_mcp_sign_in(
     )
 
 
-@router.post("/mcp-sign-in", response_model=schemas.McpServerSummary)
+@router.post("/mcp-sign-in", response_model=schemas.McpServer)
 async def complete_mcp_sign_in(
     body: schemas.CompleteMcpSignInRequest, request: Request, identity: Authenticated, engine: Engine, key: SecretKey
-) -> schemas.McpServerSummary:
+) -> schemas.McpServer:
     origin = _public_origin(request)
     async with transaction(engine, identity) as connection:
         # Only a pending sign-in of the same user, used up at once (ADR-0100, point 5).
@@ -1111,6 +1148,8 @@ async def complete_mcp_sign_in(
         raise _sign_in_failed("the redirect came back at another server's address")
     if server.generation != found.server_generation or server.oauth is None or origin is None:
         raise _sign_in_failed("the server changed since the sign-in started")
+    if not server.allowed:
+        raise _sign_in_failed("the household turned remote MCP servers off")
     if body.error is not None or body.code is None:
         raise _sign_in_failed(f"the service answered {body.error or 'without a code'}")
     if (body.iss is not None or server.oauth.iss_parameter_supported) and not same_address(
@@ -1123,7 +1162,7 @@ async def complete_mcp_sign_in(
             server.oauth,
             server.client_secret(key),
             server.url,
-            server.private_network,
+            server.open_origin,
             origin,
             server.id,
             body.code,
@@ -1132,11 +1171,71 @@ async def complete_mcp_sign_in(
     except OAuthError as error:
         raise _sign_in_failed(str(error)) from None
     try:
-        await list_tools(server.target, tokens.access_token)
+        # Tried, and the listing kept for the owner's review (ADR-0157).
+        listing = await list_tools(server.target, tokens.access_token)
     except ServerError as error:
         raise _sign_in_failed(str(error)) from None
+    events = await _list_events(server.target, tokens.access_token)
     async with transaction(engine, identity) as connection:
         await _store_credential(
             connection, identity, server, key, "oauth", tokens.access_token, tokens.refresh_token, tokens.expires_in
         )
-    return await _summary_of(engine, identity, server.id)
+        await store_listing(connection, server, identity, listing)
+        if events is not None:
+            await store_event_types(connection, server, identity, events)
+        return await _view(connection, await find_server(connection, server.id), origin)
+
+
+# --- The household's settings of servers, for tenant admins (AGT-029, AGT-041) ---
+
+
+def _settings_out(settings: HouseholdSettings) -> schemas.McpSettingsOut:
+    return schemas.McpSettingsOut(
+        servers_allowed=settings.servers_allowed, internal_origins=list(settings.internal_origins)
+    )
+
+
+@router.get("/tenant/mcp-settings", response_model=schemas.McpSettingsOut)
+async def get_mcp_settings(identity: Authenticated, engine: Engine) -> schemas.McpSettingsOut:
+    if not identity.tenant_admin:
+        raise errors.permission_denied()
+    async with transaction(engine, identity) as connection:
+        return _settings_out(await household_settings(connection))
+
+
+def _normalized_origin(origin: str, index: int) -> str:
+    """An origin as the household keeps it: lowercase, with a port Sibillo can reach (AGT-041)."""
+    parts = urlsplit(origin.lower())
+    try:
+        port = parts.port
+    except ValueError:
+        port = None
+    if port is None or not 0 < port < 65536 or parts.hostname is None:
+        raise errors.invalid(f"/internal_origins/{index}", "not_an_origin")
+    return origin.lower()
+
+
+@router.put("/tenant/mcp-settings", response_model=schemas.McpSettingsOut)
+async def set_mcp_settings(
+    body: schemas.McpSettings, identity: Authenticated, engine: Engine
+) -> schemas.McpSettingsOut:
+    if not identity.tenant_admin:
+        raise errors.permission_denied()
+    origins = [_normalized_origin(origin, index) for index, origin in enumerate(body.internal_origins)]
+    if len(set(origins)) != len(origins):
+        raise errors.invalid("/internal_origins", "an item is listed twice")
+    async with transaction(engine, identity) as connection:
+        current = await household_settings(connection)
+        # Only the instance admin opens the household's network to every user's servers (AGT-041).
+        if tuple(origins) != current.internal_origins and not identity.instance_admin:
+            raise errors.permission_denied()
+        await connection.execute(
+            text(
+                "INSERT INTO tenant_mcp_settings (tenant_id, servers_allowed, internal_origins, updated_at)"
+                " VALUES (:tenant, :allowed, :origins, now()) ON CONFLICT (tenant_id) DO UPDATE"
+                " SET servers_allowed = EXCLUDED.servers_allowed, internal_origins = EXCLUDED.internal_origins,"
+                " updated_at = now()"
+            ),
+            {"tenant": identity.tenant_id, "allowed": body.servers_allowed, "origins": origins},
+        )
+        return _settings_out(await household_settings(connection))

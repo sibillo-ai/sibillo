@@ -1013,54 +1013,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Kendisi bulsun",
       "none": "Giriş yok",
-      "token": "Her kişinin kendi token'ı",
-      "oauth": "Her kişi giriş yapar"
+      "token": "Kendi token'ın",
+      "oauth": "Servise giriş yap"
     },
-    "admin": {
-      "title": "MCP sunucuları",
-      "hint": "Asistanın Model Context Protocol üzerinden kullanabileceği servisler; örneğin Home Assistant veya GitHub. Her sunucunun araçlarından hangilerini hanenin kullanabileceğini sen seçersin; asistan her araç çağrısından önce sorar. Hesaba ihtiyacı olan kişiler kendi hesaplarını bağlar.",
+    "services": {
+      "title": "Servisler",
+      "hint": "Model Context Protocol üzerinden asistanı bağladığın servisler; örneğin e-postan, takvimin veya Home Assistant. Bunlar yalnızca sana aittir: asistanın hangi araçlarını kullanabileceğini sen seçersin ve her çağrıdan önce sana sorar.",
       "none": "Henüz sunucu yok.",
-      "noneHint": "Bir MCP sunucusu, Home Assistant veya GitHub gibi bir servisin araçlarını asistana sunar. Bunlardan hangilerini kullanabileceğini sen seçersin.",
+      "noneHint": "Bir MCP sunucusu, takvimin, e-postan veya Home Assistant gibi bir servisin araçlarını asistana kazandırır. Bir tane ekle, hesabını bağla ve kullanabileceği araçları seç.",
       "add": "Sunucu ekle",
-      "addTitle": "MCP sunucusu ekle",
-      "addHint": "Adresi Streamable HTTP üzerinden çalışır. Ekledikten sonra araçlarını gözden geçirirsin.",
-      "name": "Ad",
-      "prefix": "Önek",
-      "prefixHint": "Küçük harfler, rakamlar ve tekli alt çizgiler; örneğin home. Model, araçlarını prefix__tool olarak görür. Bu sonradan değiştirilemez.",
-      "address": "Adres",
-      "addressHint": "Örneğin https://api.example.com/mcp veya hanenin ağında http://homeassistant.local:8123/api/mcp.",
-      "signIn": "Giriş",
-      "authHints": {
-        "none": "Sunucu hesap gerektirmez.",
-        "token": "Herkes serviste oluşturduğu kendi token'ını girer.",
-        "oauth": "Herkes kendi hesabıyla servise giriş yapar."
-      },
-      "clientId": "İstemci kimliği (isteğe bağlı)",
-      "clientIdHint": "Genellikle boş bırak: servis, Home Assistant'ın yaptığı gibi Sibillo'nun kendi açıklamasını okur veya Sibillo kendini kaydeder. GitHub gibi bazı servisler, orada oluşturulmuş bir OAuth uygulaması ister; şimdilik herhangi bir callback yeterli: servis eklendiğinde, uygulamada ayarlaman için kendi callback'i burada gösterilir.",
-      "clientSecret": "İstemci gizli anahtarı (isteğe bağlı)",
-      "addButton": "Ekle",
-      "connecting": "Sunucuya bağlanılıyor…",
-      "notAdded": "Sunucu eklenemedi.",
-      "taken": "Bu ada veya öneke sahip bir sunucu zaten var ya da hanede 20 sunucu var.",
-      "accepted": "{{total}} araçtan {{accepted}} tanesi kabul edildi",
-      "changedCount_one": "Kabul edildiğinden beri değişen araçlar: {{count}}",
-      "changedCount_other": "Kabul edildiğinden beri değişen araçlar: {{count}}",
-      "connectToList": "Araçlarını listelemek için Servisler altında kendi hesabını bağla.",
-      "callback": "Serviste kaydedilecek callback:",
-      "off": "Herkes için kapalı",
+      "off": "Hane yöneticisi MCP sunucularını kapattı: sunucuların kullanılmıyor ve yeni sunucu eklenemiyor.",
+      "denied": "Hane yöneticisi MCP sunucularını senden aldı: sunucuların kullanılmıyor ve yeni sunucu eklenemiyor.",
+      "tools": "Araçlar: {{tools}}",
+      "noTools": "Henüz araç seçilmedi.",
+      "needsReview": "İncelenmeli",
+      "callback": "Servise kaydedilecek callback adresi:",
       "review": "Araçları incele",
-      "reviewLabel": "{{name}} araçlarını incele",
+      "reviewLabel": "{{name}} sunucusunun araçlarını incele",
       "refresh": "Yenile",
       "refreshLabel": "{{name}} sunucusunu yenile",
       "refreshing": "Yenileniyor…",
       "refreshed": "{{name}}: araçlar yeniden listelendi",
       "notRefreshed": "Araçlar listelenemedi",
-      "switchOff": "Kapat",
-      "switchOn": "Aç",
       "removeLabel": "{{name}} sunucusunu kaldır",
-      "removeTitle": "{{name}} sunucusu kaldırılsın mı?",
-      "removeBody": "Araçları her konuşmadan çıkar ve herkesin ona bağlı hesap bağlantıları unutulur."
+      "removeTitle": "{{name}} kaldırılsın mı?",
+      "removeBody": "Araçları konuşmalarından ve görevlerinden çıkar, ona olan bağlantın unutulur.",
+      "state": {
+        "not_needed": "Hesap gerekmez",
+        "missing": "Bağlı değil",
+        "valid": "Bağlı",
+        "expired": "Giriş süresi doldu"
+      },
+      "token": "Token",
+      "connect": "Bağla",
+      "leastRights": "Token'a ihtiyaç duyduğu en az yetkiyi ver; örneğin yalnızca okuma erişimi veya yalnızca bazı depolara erişim.",
+      "signIn": "Giriş yap",
+      "disconnect": "Bağlantıyı kes",
+      "revokeHint": "Sibillo girişini unutur; servis, Sibillo'yu bağlı uygulamaların arasında hâlâ listeleyebilir; oradan kaldırabilirsin.",
+      "notConnectedError": "Bağlı değil",
+      "signingIn": "Giriş yapılıyor",
+      "completing": "Giriş tamamlanıyor…",
+      "signInFailed": "Giriş yapılamadı.",
+      "signedIn": "{{name}} bağlandı",
+      "back": "Servislere dön"
+    },
+    "add": {
+      "title": "MCP sunucusu ekle",
+      "hint": "Adresi Streamable HTTP konuşur. Ardından, gerekiyorsa hesabını bağlar ve araçlarını seçersin.",
+      "name": "Ad",
+      "address": "Adres",
+      "addressHint": "Örneğin https://mcp.example.com/mcp ya da hane ağının yöneticisi tarafından açılmış bir adres: http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Ön ek",
+      "prefixHint": "Addan önerilir: küçük harfler, rakamlar ve tek alt çizgiler. Model, araçlarını prefix__tool olarak görür. Sonradan değiştirilemez.",
+      "signIn": "Giriş",
+      "authHints": {
+        "auto": "Sibillo, sunucunun bir hesap, bir token ya da giriş gerektirip gerektirmediğini kendisi bulur.",
+        "none": "Sunucu hesap gerektirmiyor.",
+        "token": "Serviste oluşturduğun kendi token'ını girersin.",
+        "oauth": "Hesabınla servise giriş yaparsın."
+      },
+      "clientId": "Client ID (isteğe bağlı)",
+      "clientIdHint": "Genellikle boş bırak: servis, Home Assistant'ın yaptığı gibi Sibillo'nun kendi tanımını okur ya da Sibillo kendini kaydeder. GitHub gibi bazı servisler, orada bir OAuth uygulaması oluşturmanı gerektirir; şimdilik herhangi bir callback ile: servis eklendikten sonra, uygulamaya girmen için kendi callback adresi burada gösterilir.",
+      "clientSecret": "Client secret (isteğe bağlı)",
+      "button": "Ekle",
+      "connecting": "Sunucuya bağlanılıyor…",
+      "notAdded": "Sunucu eklenemedi.",
+      "taken": "Bu adda ya da ön ekte zaten bir sunucun var ya da 20 sunucuya ulaştın.",
+      "connectTitle": "{{name}} sunucusuna bağlan",
+      "connectHint": "{{name}}, araçlarını listelemek için hesabını istiyor. Onu senden başka kimse kullanmıyor.",
+      "later": "Daha sonra"
     },
     "review": {
       "title": "{{name}} araçları",
@@ -1089,44 +1112,30 @@
         "too_many_tools": "Sunucu 100'den fazla araç listeliyor.",
         "requires_tasks": "Yalnızca arka plan görevi olarak çalışır; Sibillo bunu desteklemez.",
         "hidden_characters": "Adı, başlığı veya açıklaması göremediğin ya da okuma sıranı değiştiren karakterler içeriyor."
-      }
-    },
-    "services": {
-      "title": "Servisler",
-      "hint": "Hanenin asistanı bağladığı servisler. Hesap gerektirenler için kendi hesabını bağla: onu başkası kullanmaz ve asistan her araç çağrısından önce sana sorar.",
-      "none": "Hanen henüz hiçbir servis bağlamadı.",
-      "noneHint": "Hane yöneticilerinin eklediği servisler burada görünür; hesap gerekenlerde kendi hesabını bağlarsın.",
-      "tools": "Araçlar: {{tools}}",
-      "noAccount": "Hesap gerekmez.",
-      "state": {
-        "not_needed": "Hesap gerekmez",
-        "missing": "Bağlı değil",
-        "valid": "Bağlı",
-        "expired": "Giriş süresi doldu"
       },
-      "token": "Token",
-      "connect": "Bağla",
-      "leastRights": "Token'a ihtiyaç duyduğu en az yetkiyi ver; örneğin yalnızca okuma erişimi veya yalnızca bazı depolara erişim.",
-      "signIn": "Giriş yap",
-      "disconnect": "Bağlantıyı kes",
-      "revokeHint": "Sibillo girişini unutur; servis, Sibillo'yu bağlı uygulamaların arasında hâlâ listeleyebilir; oradan kaldırabilirsin.",
-      "notConnectedError": "Bağlı değil",
-      "signingIn": "Giriş yapılıyor",
-      "completing": "Giriş tamamlanıyor…",
-      "signInFailed": "Giriş yapılamadı.",
-      "signedIn": "{{name}} bağlandı",
-      "back": "Servislere dön"
+      "use": "Seçilen araçları kullan"
+    },
+    "household": {
+      "title": "MCP sunucuları",
+      "hint": "Her üye kullandığı sunucuları yalnızca kendisi için ekler: yöneticiler dahil, başka kimse onları görmez.",
+      "allowed": "Üyeler MCP sunucularını kullanabilir",
+      "allowedHint": "Kapalıyken kimsenin sunucusu kullanılmaz ve yeni sunucu eklenemez.",
+      "origins": "Dahili origin'ler",
+      "originsHint": "Her üyenin sunucu ekleyebileceği hane ağı adresleri; örneğin Home Assistant'ınki. Bunları yalnızca sunucu yöneticisi değiştirir.",
+      "noOrigins": "Yok: üyelerin sunucuları yalnızca herkese açık https adreslerine erişebilir.",
+      "origin": "Origin",
+      "originHint": "Örneğin http://homeassistant.local:8123: http ya da https, bir ana makine ve bir port; başka bir şey değil.",
+      "addOrigin": "Origin ekle",
+      "removeOrigin": "{{origin}} origin'ini kaldır",
+      "saveOrigins": "Origin'leri kaydet",
+      "notSaved": "Kaydedilmedi"
     },
     "switches": {
       "title": "Servisler",
-      "hint": "Hanenin bağladığı her servis, hane yöneticisinin kabul ettiği araçlarla birlikte. Asistan bunlardan birine yapılacak her araç çağrısından önce sorar.",
+      "hint": "Kabul ettiğin araçlarıyla birlikte her bir sunucun. Asistan her çağrıdan önce sorar.",
       "noTools": "Henüz araç yok",
-      "notConnected": "Hesabın bağlı değil: Ayarlar'da Servisler altında bağla."
-    },
-    "permissions": {
-      "title": "Servisler",
-      "hint": "Bir servisi reddet, böylece tüm araçları bu kullanıcıdan alınır.",
-      "deny": "Reddet"
+      "notConnected": "Hesabın bağlı değil: Ayarlar'da Servisler altında bağla.",
+      "needsReview": "Bazı araçları değişti: Ayarlar'da Servisler altından incele."
     }
   },
   "taskSettings": {

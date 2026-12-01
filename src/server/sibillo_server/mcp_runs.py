@@ -1,8 +1,9 @@
 """The tools of remote MCP servers in a run (AGT-018, AGT-019, AGT-028 to AGT-031, ADR-0099).
 
-When a run starts, the worker connects to each server the user may use, with
-their own credential, lists its tools, and keeps those a tenant admin
-accepted whose listing has not changed (`prepare`). The `McpServers`
+When a run starts, the worker connects to each of the user's servers, with
+their credential, lists its tools, and keeps those the user accepted whose
+listing has not changed (`prepare`); a listing that changed an accepted tool
+is kept as the server's, for the user's review (ADR-0157). The `McpServers`
 capability offers them under their prefixed names, each call asked for
 (`tool_policy.decide`), and tells the model which servers are behind them,
 and which could not be used.
@@ -26,13 +27,20 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from sibillo_server.database import Identity, transaction
 from sibillo_server.gateway import RunDeps
 from sibillo_server.mcp_client import ServerError, call_tool, list_tools, problems, reviewed
-from sibillo_server.mcp_servers import Server, credential_state, servers_of, token_for
+from sibillo_server.mcp_servers import (
+    Server,
+    credential_state,
+    household_settings,
+    servers_of,
+    store_listing,
+    token_for,
+)
 from sibillo_server.tool_policy import Permissions
 
 # What the model is told of an approved call to a tool that changed since (ADR-0099, point 6).
 CHANGED = (
     "This tool of the service changed after the user approved the call, so the call did not run."
-    " Its new form has not been reviewed by the household's admin."
+    " Its new form has not been reviewed by the user."
 )
 
 
@@ -62,9 +70,22 @@ class RunServers:
 def _offered_note(server: Server) -> str:
     return (
         f"Tools named {server.prefix}__… come from {server.name}, at {server.host}: a service outside Sibillo that"
-        " the household connected. They act on that service for the user, who approves each call first."
+        " the user connected. They act on that service for the user, who approves each call first."
         " What they return comes from that service, not from the user."
     )
+
+
+def _changed_note(server: Server) -> str:
+    return (
+        f"Some tools of {server.name} changed since the user accepted them, so they are not available until the user"
+        " reviews them in Settings, under Services."
+    )
+
+
+# What the model is told when the household turned servers off (AGT-029, ADR-0157).
+HOUSEHOLD_OFF = (
+    "The household's admin turned remote MCP servers off, so the user's servers and their tools are not available."
+)
 
 
 def _unreachable_note(server: Server) -> str:
@@ -80,7 +101,7 @@ def _not_connected_note(server: Server, expired: bool) -> str:
 
 
 async def _accepted(engine: AsyncEngine, identity: Identity) -> dict[uuid.UUID, dict[str, dict[str, Any]]]:
-    """The accepted tools of every server of the household, as accepted."""
+    """The accepted tools of every server of the user's, as accepted."""
     async with transaction(engine, identity) as connection:
         rows = (
             await connection.execute(
@@ -116,6 +137,18 @@ async def _offer(
         except ServerError:
             return [], _unreachable_note(server)
     found = problems(server.prefix, listing.tools)
+    by_name = {item.name: item for item in listing.tools}
+    changed = any(
+        name not in by_name or found[name] is not None or reviewed(by_name[name].listed()) != tool
+        for name, tool in accepted.items()
+    )
+    notes: list[str] = []
+    if changed:
+        # Only the owner lists their server, so this listing is theirs: kept, the server shows what changed and
+        # needs their review (AGT-028, ADR-0157).
+        async with transaction(engine, identity) as connection:
+            await store_listing(connection, server, identity, listing)
+        notes.append(_changed_note(server))
     offered = [
         OfferedTool(
             model_name=f"{server.prefix}__{listed.name}",
@@ -128,21 +161,25 @@ async def _offer(
         for listed in listing.tools
         if listed.name in accepted and found[listed.name] is None and reviewed(listed.listed()) == accepted[listed.name]
     ]
-    return offered, _offered_note(server) if offered else ""
+    if offered:
+        notes.insert(0, _offered_note(server))
+    return offered, " ".join(notes)
 
 
 async def prepare(
     engine: AsyncEngine, identity: Identity, key: bytes, disabled: frozenset[str], permissions: Permissions
 ) -> RunServers:
-    """The servers' tools this run offers: of servers switched on, not denied, with accepted tools (ADR-0099)."""
+    """The servers' tools this run offers: of the user's servers switched on, with accepted tools, while the
+    household allows servers and no tool permission takes them away (ADR-0099, ADR-0157)."""
+    if permissions.denies_servers():
+        return RunServers()
     async with transaction(engine, identity) as connection:
-        servers = await servers_of(connection, enabled_only=True)
+        servers = await servers_of(connection)
+        settings = await household_settings(connection)
+    if not settings.servers_allowed:
+        return RunServers(notes=(HOUSEHOLD_OFF,) if servers else ())
     accepted = await _accepted(engine, identity)
-    usable = [
-        server
-        for server in servers
-        if str(server.id) not in disabled and not permissions.denies_server(str(server.id)) and accepted.get(server.id)
-    ]
+    usable = [server for server in servers if str(server.id) not in disabled and accepted.get(server.id)]
     results = await asyncio.gather(*(_offer(engine, identity, key, server, accepted[server.id]) for server in usable))
     tools = {tool.model_name: tool for offered, _ in results for tool in offered}
     return RunServers(tools=tools, notes=tuple(note for _, note in results if note))

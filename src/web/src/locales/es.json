@@ -1029,55 +1029,77 @@
   },
   "mcp": {
     "auth": {
+      "auto": "Averiguar",
       "none": "Sin inicio de sesión",
-      "token": "Token propio de cada persona",
-      "oauth": "Cada persona inicia sesión"
+      "token": "Un token tuyo",
+      "oauth": "Inicia sesión en el servicio"
     },
-    "admin": {
-      "title": "Servidores MCP",
-      "hint": "Servicios que el asistente puede usar a través del Model Context Protocol, como Home Assistant o GitHub. Tú eliges qué herramientas de cada servidor puede usar el hogar; el asistente pregunta antes de cada uso de herramienta. Cada persona que necesite una cuenta conecta la suya.",
+    "services": {
+      "title": "Servicios",
+      "hint": "Servicios a los que conectas al asistente mediante el Model Context Protocol, como tu correo, tu calendario o Home Assistant. Son solo tuyos: tú eliges cuáles de sus herramientas puede usar el asistente, y este te pregunta antes de cada uso de herramienta.",
       "none": "Aún no hay ningún servidor.",
-      "noneHint": "Un servidor MCP aporta al asistente las herramientas de un servicio, como Home Assistant o GitHub. Tú eliges cuáles puede usar.",
+      "noneHint": "Un servidor MCP pone a disposición del asistente las herramientas de un servicio, como tu calendario, tu correo o Home Assistant. Añade uno, conecta tu cuenta y elige las herramientas que puede usar.",
       "add": "Añadir un servidor",
-      "addTitle": "Añadir un servidor MCP",
-      "addHint": "Su dirección usa Streamable HTTP. Revisarás sus herramientas después de añadirlo.",
-      "name": "Nombre",
-      "prefix": "Prefijo",
-      "prefixHint": "Letras minúsculas, dígitos y guiones bajos simples, como home. El modelo ve sus herramientas como prefijo__herramienta. No se puede cambiar después.",
-      "address": "Dirección",
-      "addressHint": "Por ejemplo, https://api.example.com/mcp, o http://homeassistant.local:8123/api/mcp en la red del hogar.",
-      "signIn": "Inicio de sesión",
-      "authHints": {
-        "none": "El servidor no necesita ninguna cuenta.",
-        "token": "Cada persona introduce su propio token, creado en el servicio.",
-        "oauth": "Cada persona inicia sesión en el servicio con su propia cuenta."
-      },
-      "clientId": "Client ID (opcional)",
-      "clientIdHint": "Normalmente déjalo vacío: el servicio lee la propia descripción de Sibillo, como hace Home Assistant, o Sibillo se registra por su cuenta. Algunos servicios, como GitHub, necesitan una app de OAuth creada allí, con cualquier callback por ahora: una vez añadido el servicio, aquí se muestra su propio callback, para configurarlo en la app.",
-      "clientSecret": "Client secret (opcional)",
-      "addButton": "Añadir",
-      "connecting": "Conectando con el servidor…",
-      "notAdded": "No se pudo añadir el servidor.",
-      "taken": "Ya existe un servidor con este nombre o prefijo, o el hogar ya tiene 20 servidores.",
-      "accepted": "{{accepted}} de {{total}} herramientas aceptadas",
-      "changedCount_one": "Herramientas cambiadas desde que se aceptaron: {{count}}",
-      "changedCount_many": "Herramientas cambiadas desde que se aceptaron: {{count}}",
-      "changedCount_other": "Herramientas cambiadas desde que se aceptaron: {{count}}",
-      "connectToList": "Conecta tu propia cuenta en Servicios para ver sus herramientas.",
-      "callback": "Callback que registrar en el servicio:",
-      "off": "Desactivado para todos",
+      "off": "El administrador del hogar desactivó los servidores MCP: tus servidores no se usan y no se puede añadir ninguno.",
+      "denied": "El administrador del hogar te quitó los servidores MCP: tus servidores no se usan y no se puede añadir ninguno.",
+      "tools": "Herramientas: {{tools}}",
+      "noTools": "Aún no has elegido ninguna herramienta.",
+      "needsReview": "Requiere revisión",
+      "callback": "Callback que debes registrar en el servicio:",
       "review": "Revisar herramientas",
       "reviewLabel": "Revisar las herramientas de {{name}}",
       "refresh": "Actualizar",
       "refreshLabel": "Actualizar {{name}}",
       "refreshing": "Actualizando…",
-      "refreshed": "{{name}}: se han vuelto a listar las herramientas",
+      "refreshed": "{{name}}: herramientas listadas de nuevo",
       "notRefreshed": "No se pudieron listar las herramientas",
-      "switchOff": "Desactivar",
-      "switchOn": "Activar",
       "removeLabel": "Eliminar {{name}}",
       "removeTitle": "¿Eliminar {{name}}?",
-      "removeBody": "Sus herramientas desaparecen de todas las conversaciones y se olvidan las cuentas de todos conectadas a él."
+      "removeBody": "Sus herramientas dejan de estar en tus conversaciones y tareas, y tu conexión con él se olvida.",
+      "state": {
+        "not_needed": "No hace falta cuenta",
+        "missing": "Sin conectar",
+        "valid": "Conectado",
+        "expired": "Sesión caducada"
+      },
+      "token": "Token",
+      "connect": "Conectar",
+      "leastRights": "Dale al token los mínimos permisos que necesite, como solo lectura o acceso únicamente a algunos repositorios.",
+      "signIn": "Iniciar sesión",
+      "disconnect": "Desconectar",
+      "revokeHint": "Sibillo olvida tu inicio de sesión; puede que el servicio siga mostrando a Sibillo entre tus apps conectadas, donde puedes quitarlo.",
+      "notConnectedError": "Sin conectar",
+      "signingIn": "Iniciando sesión",
+      "completing": "Terminando el inicio de sesión…",
+      "signInFailed": "El inicio de sesión no ha funcionado.",
+      "signedIn": "Conectado a {{name}}",
+      "back": "Volver a Servicios"
+    },
+    "add": {
+      "title": "Añadir un servidor MCP",
+      "hint": "Su dirección usa Streamable HTTP. Después conectas tu cuenta, si necesita una, y eliges sus herramientas.",
+      "name": "Nombre",
+      "address": "Dirección",
+      "addressHint": "Por ejemplo, https://mcp.example.com/mcp, o una dirección de la red de tu hogar que haya abierto el administrador del hogar, como http://homeassistant.local:8123/api/mcp.",
+      "prefix": "Prefijo",
+      "prefixHint": "Se propone a partir del nombre: letras minúsculas, dígitos y guiones bajos simples. El modelo ve sus herramientas como prefijo__herramienta. No se puede cambiar después.",
+      "signIn": "Inicio de sesión",
+      "authHints": {
+        "auto": "Sibillo averigua si el servidor no necesita cuenta, un token o un inicio de sesión.",
+        "none": "El servidor no necesita cuenta.",
+        "token": "Introduces un token tuyo, creado en el servicio.",
+        "oauth": "Inicias sesión en el servicio con tu cuenta."
+      },
+      "clientId": "ID de cliente (opcional)",
+      "clientIdHint": "Normalmente déjalo vacío: el servicio lee la propia descripción de Sibillo, como hace Home Assistant, o Sibillo se registra por sí mismo. Algunos servicios, como GitHub, necesitan una app OAuth creada allí, con cualquier callback por ahora: una vez añadido el servicio, su propio callback se muestra aquí, para configurarlo en la app.",
+      "clientSecret": "Secreto de cliente (opcional)",
+      "button": "Añadir",
+      "connecting": "Conectando con el servidor…",
+      "notAdded": "No se pudo añadir el servidor.",
+      "taken": "Ya tienes un servidor con este nombre o prefijo, o 20 servidores.",
+      "connectTitle": "Conectar con {{name}}",
+      "connectHint": "{{name}} necesita tu cuenta para listar sus herramientas. Nadie más lo usa.",
+      "later": "Más tarde"
     },
     "review": {
       "title": "Herramientas de {{name}}",
@@ -1106,44 +1128,30 @@
         "too_many_tools": "El servidor lista más de 100 herramientas.",
         "requires_tasks": "Solo funciona como tarea en segundo plano, algo que Sibillo no admite.",
         "hidden_characters": "Su nombre, título o descripción contiene caracteres que no puedes ver, o que cambian el orden en que se lee."
-      }
-    },
-    "services": {
-      "title": "Servicios",
-      "hint": "Servicios a los que tu hogar ha conectado el asistente. En los que necesitan una cuenta, conecta la tuya: nadie más la usa y el asistente te pregunta antes de cada uso de herramienta.",
-      "none": "Tu hogar aún no ha conectado ningún servicio.",
-      "noneHint": "Los servicios que añadan los administradores de tu hogar aparecen aquí, para que conectes tu propia cuenta donde haga falta.",
-      "tools": "Herramientas: {{tools}}",
-      "noAccount": "No hace falta ninguna cuenta.",
-      "state": {
-        "not_needed": "No hace falta cuenta",
-        "missing": "Sin conectar",
-        "valid": "Conectado",
-        "expired": "Sesión caducada"
       },
-      "token": "Token",
-      "connect": "Conectar",
-      "leastRights": "Dale al token los mínimos permisos que necesite, como solo lectura o acceso únicamente a algunos repositorios.",
-      "signIn": "Iniciar sesión",
-      "disconnect": "Desconectar",
-      "revokeHint": "Sibillo olvida tu inicio de sesión; puede que el servicio siga mostrando a Sibillo entre tus apps conectadas, donde puedes quitarlo.",
-      "notConnectedError": "Sin conectar",
-      "signingIn": "Iniciando sesión",
-      "completing": "Terminando el inicio de sesión…",
-      "signInFailed": "El inicio de sesión no ha funcionado.",
-      "signedIn": "Conectado a {{name}}",
-      "back": "Volver a Servicios"
+      "use": "Usar las herramientas elegidas"
+    },
+    "household": {
+      "title": "Servidores MCP",
+      "hint": "Cada miembro añade los servidores que usa, solo para sí mismo: nadie más los ve, incluidos los administradores.",
+      "allowed": "Los miembros pueden usar servidores MCP",
+      "allowedHint": "Cuando está desactivado, no se usan los servidores de nadie y no se puede añadir ninguno.",
+      "origins": "Orígenes internos",
+      "originsHint": "Direcciones de la red del hogar en las que cada miembro puede añadir un servidor, como la de Home Assistant. Solo el administrador del servidor las cambia.",
+      "noOrigins": "Ninguno: los servidores de los miembros solo acceden a direcciones https públicas.",
+      "origin": "Origen",
+      "originHint": "Por ejemplo, http://homeassistant.local:8123: http o https, un host y un puerto, y nada más.",
+      "addOrigin": "Añadir un origen",
+      "removeOrigin": "Eliminar {{origin}}",
+      "saveOrigins": "Guardar orígenes",
+      "notSaved": "No guardado"
     },
     "switches": {
       "title": "Servicios",
-      "hint": "Cada servicio conectado por tu hogar, con las herramientas que aceptó su administrador. El asistente pregunta antes de cada uso de herramienta.",
+      "hint": "Cada uno de tus servidores, con las herramientas que aceptaste. El asistente pregunta antes de cada uso de herramienta.",
       "noTools": "Aún no hay herramientas",
-      "notConnected": "Tu cuenta no está conectada: conéctala en Ajustes, en Servicios."
-    },
-    "permissions": {
-      "title": "Servicios",
-      "hint": "Deniega un servicio para quitarle a este usuario todas sus herramientas.",
-      "deny": "Denegar"
+      "notConnected": "Tu cuenta no está conectada: conéctala en Ajustes, en Servicios.",
+      "needsReview": "Algunas de sus herramientas cambiaron: revísalas en Ajustes, en Servicios."
     }
   },
   "taskSettings": {
