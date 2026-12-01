@@ -17,6 +17,8 @@ unless you say so.
 
 </div>
 
+<img src="docs/images/hero-dark.png" alt="Sibillo in the browser: a conversation where the assistant analysed a year of electricity bills from an attached file, ran its analysis in the sandbox and made a chart, which is open in the files panel beside the chat. The household's other chats sit in Home and School folders on the left.">
+
 ## What it does
 
 - 👨‍👩‍👧 **One server, the whole household.** Everyone has their own chats,
@@ -37,8 +39,9 @@ unless you say so.
 - 🎙️ **Talk to it.** Dictate, listen to answers, or go hands-free in the car.
 - 🌍 **Anywhere.** Any browser, on the phone or the computer, in 53
   languages.
-- 🔒 **Nothing phones home.** No telemetry and no update checks, and
-  encrypted backups every night.
+- 🔒 **Nothing phones home.** No telemetry and no update checks: see
+  [what leaves your server](#what-leaves-your-server). Encrypted backups
+  every night.
 
 ## Quick start
 
@@ -169,6 +172,28 @@ A checkout updates with `git pull` and
   <img src="docs/images/architecture-light.svg" alt="Every member of the household reaches Sibillo on your server over HTTPS. Sibillo talks to the models you choose and to approved services, and runs code in a gVisor sandbox per conversation; a network guard lets sandboxes reach the internet only when you allow it, and your home network never.">
 </picture>
 
+## What leaves your server
+
+Sibillo sends nothing to its project: no telemetry, no crash reports, no
+update checks. The server connects only to what you chose, and tests check
+that it reaches nothing else:
+
+- 🧠 **The models you connect.** A remote provider receives what its model
+  is sent; models on your own network keep everything at home.
+- 🔎 **Search engines, through your own SearXNG.** They see your server's
+  address and the query, never who asked.
+- 🔌 **The services you add**, such as Home Assistant or GitHub, and their
+  sign-in pages.
+- 🔔 **Your browser's push service** (Google, Mozilla, Apple or Microsoft),
+  for notifications that say only that something happened.
+- 🪪 **Your identity provider**, if you set one up.
+
+A chat's sandbox has no network at all until you allow internet access.
+Then it reaches the internet, for web pages and packages, but never your
+home network, and resolves names only through one public resolver, Quad9
+by default. The web app loads nothing from other sites: no CDN, no web
+fonts, no analytics.
+
 ## Security
 
 Sibillo is built to hold a family's private data and to run code a model
@@ -176,8 +201,8 @@ wrote after reading the internet. Every user's data is scoped by Postgres
 row-level security; every conversation runs in its own gVisor sandbox,
 behind a firewall it cannot touch; credentials never enter a sandbox; and
 whatever came from elsewhere is tracked, so that you are asked before it
-could send anything out. Images are signed, and nothing is sent to the
-project. The details are in the [threat model](specs/threat-model.md).
+could send anything out. Images are signed. The details are in the
+[threat model](specs/threat-model.md).
 Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 ## Documentation
