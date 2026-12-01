@@ -60,7 +60,8 @@ other component can read a workspace volume.
    database that has users and an archive of another Sibillo version
    (before the first release, ADR-0071), loads the database, writes the
    archive's secret key into `.env`, and imports the workspaces. It runs
-   nothing from the archive.
+   nothing from the archive. Amended by ADR-0154: while it loads the
+   database, the restore keeps every other connection to it out.
 6. **One workspace from an older archive:** `restore --workspace USERNAME
    FILE` replaces only that user's workspace, in a running instance, after
    stopping their sandbox: the way back from a workspace that went wrong

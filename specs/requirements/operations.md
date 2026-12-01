@@ -79,7 +79,8 @@ that a backup can be restored into a working instance (ADR-0077). A run that
 is still active MUST NOT stop a backup; nothing unencrypted MUST reach the
 backup folder; and a restore MUST refuse an archive it cannot authenticate
 with the backup key, or one with entries its manifest does not list
-(ADR-0130).
+(ADR-0130). While a restore loads the database, no other client but a
+superuser MUST be connected to it (ADR-0154).
 
 ## OPS-007: Verifiable release images
 
