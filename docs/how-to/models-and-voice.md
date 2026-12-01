@@ -1,0 +1,72 @@
+# Models and voice
+
+Sibillo answers with the models you connect: local servers on your network, remote providers, or both.
+
+## Connect a model
+
+Sign in to the web app as the administrator, open **Settings**, then
+**Models**, and choose **Add a connection** (MOD-008):
+
+- **OpenRouter** needs only its API key, and brings every OpenRouter model,
+  most used first.
+- **Your own server**, such as Ollama, llama.cpp, vLLM or LM Studio, needs
+  its address, like `http://192.168.1.10:11434/v1`, and brings every model it
+  serves. Addresses on your home network work only for the server's
+  administrator, the account `setup` created (MOD-009).
+
+The connection is tested step by step before it is saved; if it fails, the
+test says which step failed and why. Then choose the **Default model** that
+new conversations start with. Anyone in the household can switch models in a
+conversation, from the message box. API keys are stored encrypted and never
+shown again, and a key is sent only to the address it was given for: moving
+a server that has a key to a new address asks for the key again, or for its
+removal (ADR-0117).
+
+The same can be done through the API. With Ollama on your network:
+
+```bash
+TOKEN=$(curl -s http://127.0.0.1:8080/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username": "YOUR-USERNAME", "password": "YOUR-PASSWORD", "device_name": "terminal"}' \
+  | python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])')
+CONNECTION=$(curl -s http://127.0.0.1:8080/v1/tenant/connections \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"name": "Home server", "kind": "openai", "base_url": "http://192.168.1.10:11434/v1", "location": "local"}' \
+  | python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])')
+curl -s -X PUT http://127.0.0.1:8080/v1/tenant/default-model \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d "{\"connection_id\": \"$CONNECTION\", \"model\": \"llama3.2\"}"
+```
+
+For OpenRouter, send `{"name": "OpenRouter", "kind": "openrouter",
+"api_key": "sk-or-..."}` instead; it reports the cost of each answer, which
+is recorded as it is, in US dollars.
+
+## Turn on voice
+
+Voice turns need a model that transcribes and a model that reads aloud
+(UX-005, ADR-0088). They come from your connections, like chat models: in
+**Settings**, then **Models**, choose the household's **Transcription model**
+and **Speech model**, with its voice. Then the message box offers **Dictate**
+and **Hands-free**, and every answer **Read aloud**. The assistant is told
+when a message was dictated, so it reads past misheard words, and in
+hands-free mode that its answer will be read aloud, so it writes it for
+listening.
+
+- **OpenRouter** lists its transcription and speech models and their voices.
+  Your voice then leaves the household, as the settings and the hands-free
+  screen say.
+- **Your own speech server** keeps it at home: any server with
+  OpenAI-compatible `/audio/transcriptions` and `/audio/speech`, such as
+  [speaches](https://github.com/speaches-ai/speaches) (Whisper with Piper or
+  Kokoro voices) or [LocalAI](https://github.com/mudler/LocalAI). Add it as a
+  connection; its models whose names say `whisper`, `transcribe` or `stt`
+  transcribe, those that say `tts`, `speech`, `voice`, `kokoro` or `piper`
+  speak, and you type the voice's name. Small CPUs transcribe well with
+  Whisper `small`; the local voices sound plainer than remote ones.
+
+Hands-free mode is made for the car: one large button, and your headset's or
+car's next-track button, start and end a turn, and short sounds tell you
+when it listens, works and answers. Once an answer is read, it listens
+again by itself, so a conversation needs one press per turn, to end it. Keep the phone unlocked with the app
+open: a web app stops recording when the screen locks.
