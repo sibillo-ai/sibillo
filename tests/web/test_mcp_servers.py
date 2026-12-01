@@ -118,6 +118,8 @@ def test_a_token_server_is_connected_reviewed_and_switched(
     page: Page, server: Server, user: Account, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="token")
+    # A server that takes tokens alone publishes no OAuth metadata.
+    mcp.misbehaviours.add("no_resource_metadata")
     sign_in(page, user)
     dialog = _open_add_dialog(page)
     name = f"Lights {mcp.id}"
