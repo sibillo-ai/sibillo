@@ -129,6 +129,12 @@ jobs:
           - part: restore
             paths: tests/e2e/test_restore.py
             budget: 360
+          # Upgrading an installation of the latest release to the images under test (OPS-005, ADR-0155): the
+          # release's images pulled and installed, then updated, as the restore part installs twice. It skips until
+          # a release keeps a released database; the budget is the restore part's and a pull, to be measured then.
+          - part: upgrade
+            paths: tests/e2e/test_upgrade.py
+            budget: 420
           # The eval suite checks itself with the scripted model, without a
           # real one (EVL-006, ADR-0092): each scenario starts sandboxes.
           - part: evals
@@ -261,7 +267,7 @@ jobs:
           docker pull --quiet debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885
           docker pull --quiet fedora:43
       - name: Build the server image
-        if: matrix.part == 'end-to-end' || matrix.part == 'restore'
+        if: matrix.part == 'end-to-end' || matrix.part == 'restore' || matrix.part == 'upgrade'
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
@@ -271,7 +277,7 @@ jobs:
           cache-from: type=gha,scope=server
           cache-to: type=gha,mode=max,scope=server
       - name: Build the sandbox driver image
-        if: matrix.part == 'end-to-end' || matrix.part == 'restore'
+        if: matrix.part == 'end-to-end' || matrix.part == 'restore' || matrix.part == 'upgrade'
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .

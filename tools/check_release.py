@@ -1,4 +1,4 @@
-"""Check that a release's tag matches its sources (REPO-014, API-005, ADR-0149, ADR-0153).
+"""Check that a release's tag matches its sources (REPO-014, API-005, OPS-005, ADR-0149, ADR-0153, ADR-0155).
 
 Usage: python3 tools/check_release.py TAG [--root PATH]
 
@@ -8,8 +8,9 @@ whose version must be `X.Y.ZaN`, its PEP 440 form; `device/vX.Y.Z` the device
 service, whose `Version` in src/device/main.go must be `X.Y.Z`. Any other tag
 is refused. An instance release `vX.Y.Z` also keeps its API contract:
 specs/contracts/released/openapi-X.Y.Z.yaml must be identical to
-specs/contracts/openapi.yaml, with `info.version` `X.Y.Z`; an alpha keeps
-none. See specs/contracts/releases.md.
+specs/contracts/openapi.yaml, with `info.version` `X.Y.Z`, and its released
+database: tests/upgrades/X.Y.Z.sql, whose first line is `-- Sibillo X.Y.Z`;
+an alpha keeps neither. See specs/contracts/releases.md.
 
 Read without a TOML, Go or YAML parser, like the other tools.
 """
@@ -45,7 +46,9 @@ def check(root: Path, tag: str) -> list[str]:
             return [
                 f"{tag} does not match the server's version {found!r} in src/server/pyproject.toml: it needs {wanted!r}"
             ]
-        return [] if instance.group(2) else _kept_contract(root, tag, instance.group(1))
+        if instance.group(2):
+            return []
+        return _kept_contract(root, tag, instance.group(1)) + _released_database(root, tag, instance.group(1))
     device = DEVICE.match(tag)
     if device:
         wanted = device.group(1)
@@ -74,6 +77,20 @@ def _kept_contract(root: Path, tag: str, version: str) -> list[str]:
     found = CONTRACT_VERSION.search(text)
     if found is None or found.group(1) != version:
         return [f"{tag}: the info.version of {kept.as_posix()} is {found and found.group(1)!r}: it needs {version!r}"]
+    return []
+
+
+def _released_database(root: Path, tag: str, version: str) -> list[str]:
+    kept = Path("tests") / "upgrades" / f"{version}.sql"
+    if not (root / kept).is_file():
+        return [
+            f"{tag} does not keep its released database: add {kept.as_posix()}"
+            f" with `uv run python -m tests.support.upgrades dump {version}`"
+        ]
+    with (root / kept).open(encoding="utf-8") as text:
+        first = text.readline().rstrip("\n")
+    if first != f"-- Sibillo {version}":
+        return [f"{tag}: {kept.as_posix()} starts with {first!r}: it needs '-- Sibillo {version}'"]
     return []
 
 
