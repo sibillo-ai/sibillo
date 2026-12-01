@@ -1825,215 +1825,48 @@ paths:
         "429": { $ref: "#/components/responses/RateLimited" }
         "413": { $ref: "#/components/responses/PayloadTooLarge" }
 
-  /tenant/mcp-servers:
-    post:
-      tags: [administration]
-      operationId: createMcpServer
-      summary: Add a remote MCP server to the current tenant (tenant admin only).
-      description: |
-        For `auth` `none`, Sibillo connects to the server and lists its tools
-        first; when it cannot, the server is not saved and the answer is
-        `mcp_server.unreachable`, with the step that failed. For `oauth`, it
-        finds the server's authorization server and registers with it, unless
-        a client is given; when it cannot, the answer is
-        `mcp_server.oauth_unsupported` (ADR-0100). A `token` or `oauth` server
-        is listed once the admin has given their own credential and refreshes
-        it. No tool is accepted yet (AGT-028). Only a user who is also the
-        instance admin may use a private address or `http` (AGT-019,
-        ADR-0099). A tenant has at most 20 servers. Connecting to servers and
-        their authorization servers outside runs is limited to 20 times a
-        minute per tenant (T-31).
-      x-requirements: [AGT-019, AGT-028, AGT-031, MOD-002, TEN-006]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/CreateMcpServerRequest" }
-      responses:
-        "201":
-          description: Server added, with its tools as listed.
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "409": { $ref: "#/components/responses/Conflict" }
-        "422": { $ref: "#/components/responses/McpServerRefused" }
-        "429": { $ref: "#/components/responses/RateLimited" }
-        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+  /tenant/mcp-settings:
     get:
       tags: [administration]
-      operationId: listMcpServers
-      summary: List the remote MCP servers of the current tenant (tenant admin only).
-      x-requirements: [AGT-019, AGT-028, MOD-002, TEN-006]
+      operationId: getMcpSettings
+      summary: Whether the household's users may use remote MCP servers, and its internal origins (tenant admin only).
+      x-requirements: [AGT-029, AGT-041, TEN-006]
       responses:
         "200":
-          description: Every server of the tenant, by name, with its tools.
+          description: The household's settings.
           content:
             application/json:
-              schema:
-                type: object
-                required: [items]
-                properties:
-                  items:
-                    type: array
-                    items: { $ref: "#/components/schemas/McpServer" }
+              schema: { $ref: "#/components/schemas/McpSettings" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/Forbidden" }
-
-  /tenant/mcp-servers/{server_id}:
-    parameters:
-      - $ref: "#/components/parameters/McpServerId"
-    get:
-      tags: [administration]
-      operationId: getMcpServer
-      summary: A remote MCP server, with its tools (tenant admin only).
-      x-requirements: [AGT-019, AGT-028, TEN-006]
-      responses:
-        "200":
-          description: The server.
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-    patch:
-      tags: [administration]
-      operationId: updateMcpServer
-      summary: Change a remote MCP server (tenant admin only).
-      description: |
-        A new address, authentication or OAuth client is tried first, as when
-        adding a server, and starts a new generation of the server: every
-        user's credential given before is no longer used (AGT-030). A new
-        address clears every accepted tool, and one set by a user who is not
-        the instance admin must be public (AGT-019, AGT-028). The prefix
-        never changes.
-      x-requirements: [AGT-019, AGT-028, AGT-030, AGT-031, MOD-002, TEN-006]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/UpdateMcpServerRequest" }
-      responses:
-        "200":
-          description: The updated server.
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "409": { $ref: "#/components/responses/Conflict" }
-        "422": { $ref: "#/components/responses/McpServerRefused" }
-        "429": { $ref: "#/components/responses/RateLimited" }
-        "413": { $ref: "#/components/responses/PayloadTooLarge" }
-    delete:
-      tags: [administration]
-      operationId: deleteMcpServer
-      summary: Remove a remote MCP server (tenant admin only).
-      description: |
-        Its tools are no longer offered from the next run, and the tool
-        permissions that deny it and every user's credential for it are
-        removed with it (AGT-019, AGT-029, AGT-030).
-      x-requirements: [AGT-019, AGT-029, AGT-030, TEN-006]
-      responses:
-        "204": { description: Server removed. }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-
-  /tenant/mcp-servers/{server_id}/refresh:
-    parameters:
-      - $ref: "#/components/parameters/McpServerId"
-    post:
-      tags: [administration]
-      operationId: refreshMcpServer
-      summary: List a remote MCP server's tools again (tenant admin only).
-      description: |
-        Shows which accepted tools and event types changed or are gone, and
-        which are new; accepting none of them changes nothing (AGT-028,
-        TSK-008). A `token` or
-        `oauth` server is listed with the admin's own credential, and
-        answers `mcp_server.credential_missing` when they have none, or
-        `mcp_server.unauthorized` when the server refuses it (AGT-030). A
-        server that cannot be reached answers `mcp_server.unreachable`. Each
-        keeps the last listing.
-      x-requirements: [AGT-028, AGT-030, TSK-008, TEN-006]
-      responses:
-        "200":
-          description: The server, with its tools as listed now.
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "422": { $ref: "#/components/responses/McpServerRefused" }
-        "429": { $ref: "#/components/responses/RateLimited" }
-
-  /tenant/mcp-servers/{server_id}/accepted-tools:
-    parameters:
-      - $ref: "#/components/parameters/McpServerId"
     put:
       tags: [administration]
-      operationId: setAcceptedMcpTools
-      summary: Replace the accepted tools of a remote MCP server (tenant admin only).
+      operationId: setMcpSettings
+      summary: Replace the household's settings of remote MCP servers (tenant admin only).
       description: |
-        Each tool named is accepted as last listed, and every other tool of
-        the server is no longer accepted. The request is refused with
-        `resource.conflict`, and nothing changes, when a digest is not that
-        of the tool's last listing, or a tool cannot be accepted (AGT-028,
-        ADR-0099). Applies from the next run.
-      x-requirements: [AGT-028, TEN-006]
+        While `servers_allowed` is false, no user of the household can add,
+        refresh, sign in to or give a token to a server, and the control
+        plane connects to none of the household's servers: their tools are
+        not offered and their events are not received (AGT-029, ADR-0157).
+        A request that changes `internal_origins` is refused with
+        `permission.denied`, and nothing changes, unless the requesting user
+        is the instance admin (AGT-041). Origins are kept lowercase, with
+        their port, as in `http://homeassistant.local:8123`. Applies from the
+        next connection.
+      x-requirements: [AGT-029, AGT-041, TEN-006]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/AcceptedMcpToolsRequest" }
+            schema: { $ref: "#/components/schemas/McpSettings" }
       responses:
         "200":
-          description: The server, with its tools.
+          description: The settings, as stored.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
+              schema: { $ref: "#/components/schemas/McpSettings" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "409": { $ref: "#/components/responses/Conflict" }
-        "422": { $ref: "#/components/responses/ValidationFailed" }
-        "413": { $ref: "#/components/responses/PayloadTooLarge" }
-
-  /tenant/mcp-servers/{server_id}/accepted-event-types:
-    parameters:
-      - $ref: "#/components/parameters/McpServerId"
-    put:
-      tags: [administration]
-      operationId: setAcceptedMcpEventTypes
-      summary: Replace the accepted event types of a remote MCP server (tenant admin only).
-      description: |
-        Each event type named is accepted as last listed, and every other
-        event type of the server is no longer accepted: the triggers on it
-        receive no more events until it is accepted again. The request is
-        refused with `resource.conflict`, and nothing changes, when a digest
-        is not that of the type's last listing, or a type cannot be accepted
-        (TSK-008, ADR-0106).
-      x-requirements: [TSK-008, TEN-006]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/AcceptedMcpEventTypesRequest" }
-      responses:
-        "200":
-          description: The server, with its tools and event types.
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/McpServer" }
-        "401": { $ref: "#/components/responses/Unauthenticated" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
         "413": { $ref: "#/components/responses/PayloadTooLarge" }
 
@@ -2840,17 +2673,62 @@ paths:
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
 
   /mcp-servers:
+    post:
+      tags: [conversations]
+      operationId: createMcpServer
+      summary: Add a remote MCP server for the user.
+      description: |
+        The server is the user's own: no other user, a tenant admin
+        included, can see or use it (AGT-019, ADR-0157). Without `auth`,
+        Sibillo connects without a credential and finds it out: `none` when
+        the server lists its tools, `oauth` when it answers 401 and its
+        authorization server is found (ADR-0100), `token` when it answers
+        401 otherwise. A server that cannot be reached is not saved, and the
+        answer is `mcp_server.unreachable`, with the step that failed. For
+        `oauth`, Sibillo finds the authorization server and registers with
+        it, unless a client is given, and answers
+        `mcp_server.oauth_unsupported` when it cannot. A `none` server is
+        listed at once; a `token` or `oauth` server once the user gives their
+        token or signs in. No tool is accepted yet (AGT-028). Only a user who
+        is also the instance admin may use a private address or `http`,
+        except at one of the household's internal origins (AGT-041). A user
+        has at most 20 servers. Refused with `permission.denied` while the
+        household does not allow servers, or a tool permission takes them
+        away from the user (AGT-029). Connecting to servers and their
+        authorization servers outside runs is limited to 20 times a minute
+        per tenant (T-31).
+      x-requirements: [AGT-019, AGT-028, AGT-029, AGT-031, AGT-041, MOD-002, TEN-006, TEN-007]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateMcpServerRequest" }
+      responses:
+        "201":
+          description: Server added, with its tools as listed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/McpServerRefused" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
     get:
       tags: [conversations]
-      operationId: listMyMcpServers
-      summary: The household's remote MCP servers, and what applies to them for the user.
+      operationId: listMcpServers
+      summary: The user's remote MCP servers, with their tools and event types.
       description: |
-        Every server of the tenant that is switched on, by name, with its
-        accepted tools and the state of the user's credential. Clients list
-        a switch for each server beside the tool switches, and show a server
-        denied to the user switched off and locked (AGT-029, AGT-030,
-        ADR-0099). Never a credential or a full address.
-      x-requirements: [AGT-029, AGT-030, CNV-013, UX-029, TEN-006]
+        Every server of the user, by name, with every tool and event type as
+        last listed and as accepted, for their review, and the state of the
+        user's credential. Clients list a switch for each server beside the
+        tool switches (AGT-029, CNV-013). `allowed` says whether the
+        household allows servers, and `denied` whether a tool permission
+        takes them away from the user; while either holds them back, no
+        server's tools are offered (AGT-029, ADR-0157). Never a credential
+        or a client secret.
+      x-requirements: [AGT-019, AGT-028, AGT-029, AGT-030, CNV-013, UX-029, TEN-006, TEN-007]
       responses:
         "200":
           description: The servers.
@@ -2858,13 +2736,180 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required: [items, allowed, denied]
                 properties:
                   items:
                     type: array
-                    items: { $ref: "#/components/schemas/McpServerSummary" }
+                    items: { $ref: "#/components/schemas/McpServer" }
+                  allowed:
+                    type: boolean
+                    description: Whether the household allows its users remote MCP servers.
+                  denied:
+                    type: boolean
+                    description: Whether a tool permission of a capability class takes every server's tools away from the user.
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+
+  /mcp-servers/{server_id}:
+    parameters:
+      - $ref: "#/components/parameters/McpServerId"
+    get:
+      tags: [conversations]
+      operationId: getMcpServer
+      summary: One of the user's remote MCP servers, with its tools.
+      x-requirements: [AGT-019, AGT-028, TEN-006, TEN-007]
+      responses:
+        "200":
+          description: The server.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [conversations]
+      operationId: updateMcpServer
+      summary: Change one of the user's remote MCP servers.
+      description: |
+        A new address, authentication or OAuth client is tried first, as when
+        adding a server, and starts a new generation of the server: the
+        user's credential given before is no longer used (AGT-030). A new
+        address clears every accepted tool, and one set by a user who is not
+        the instance admin must be public, or at one of the household's
+        internal origins (AGT-019, AGT-028, AGT-041). The prefix never
+        changes. A new address, authentication or client is refused with
+        `permission.denied` while the household does not allow servers.
+      x-requirements: [AGT-019, AGT-028, AGT-030, AGT-031, AGT-041, MOD-002, TEN-006, TEN-007]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateMcpServerRequest" }
+      responses:
+        "200":
+          description: The updated server.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/McpServerRefused" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+    delete:
+      tags: [conversations]
+      operationId: deleteMcpServer
+      summary: Remove one of the user's remote MCP servers.
+      description: |
+        Its tools are no longer offered from the next run, and the user's
+        credential for it, its pending sign-ins, and the task grants and
+        triggers that name it are removed with it (AGT-019, AGT-030,
+        TSK-004, TSK-008). Allowed also while the household does not allow
+        servers.
+      x-requirements: [AGT-019, AGT-029, AGT-030, TEN-006, TEN-007]
+      responses:
+        "204": { description: Server removed. }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /mcp-servers/{server_id}/refresh:
+    parameters:
+      - $ref: "#/components/parameters/McpServerId"
+    post:
+      tags: [conversations]
+      operationId: refreshMcpServer
+      summary: List one of the user's remote MCP servers again.
+      description: |
+        Shows which accepted tools and event types changed or are gone, and
+        which are new; accepting none of them changes nothing (AGT-028,
+        TSK-008). A `token` or `oauth` server is listed with the user's
+        credential, and answers `mcp_server.credential_missing` when they
+        have none, or `mcp_server.unauthorized` when the server refuses it
+        (AGT-030). A server that cannot be reached answers
+        `mcp_server.unreachable`. Each keeps the last listing. Refused with
+        `permission.denied` while the household does not allow servers, or
+        a tool permission takes them away from the user (AGT-029).
+      x-requirements: [AGT-028, AGT-029, AGT-030, TSK-008, TEN-006, TEN-007]
+      responses:
+        "200":
+          description: The server, with its tools as listed now.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/McpServerRefused" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /mcp-servers/{server_id}/accepted-tools:
+    parameters:
+      - $ref: "#/components/parameters/McpServerId"
+    put:
+      tags: [conversations]
+      operationId: setAcceptedMcpTools
+      summary: Replace the accepted tools of one of the user's remote MCP servers.
+      description: |
+        Each tool named is accepted as last listed, and every other tool of
+        the server is no longer accepted. The request is refused with
+        `resource.conflict`, and nothing changes, when a digest is not that
+        of the tool's last listing, or a tool cannot be accepted (AGT-028,
+        ADR-0099). Applies from the next run.
+      x-requirements: [AGT-028, TEN-006, TEN-007]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AcceptedMcpToolsRequest" }
+      responses:
+        "200":
+          description: The server, with its tools.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+
+  /mcp-servers/{server_id}/accepted-event-types:
+    parameters:
+      - $ref: "#/components/parameters/McpServerId"
+    put:
+      tags: [conversations]
+      operationId: setAcceptedMcpEventTypes
+      summary: Replace the accepted event types of one of the user's remote MCP servers.
+      description: |
+        Each event type named is accepted as last listed, and every other
+        event type of the server is no longer accepted: the triggers on it
+        receive no more events until it is accepted again. The request is
+        refused with `resource.conflict`, and nothing changes, when a digest
+        is not that of the type's last listing, or a type cannot be accepted
+        (TSK-008, ADR-0106).
+      x-requirements: [TSK-008, TEN-006, TEN-007]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AcceptedMcpEventTypesRequest" }
+      responses:
+        "200":
+          description: The server, with its tools and event types.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/McpServer" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/PasswordChangeRequired" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
 
   /mcp-servers/{server_id}/credential:
     parameters:
@@ -2876,11 +2921,13 @@ paths:
       description: |
         The token is tried first by listing the server's tools, and refused
         with `mcp_server.unauthorized` when the server refuses it, or
-        `mcp_server.unreachable` when it cannot be reached; nothing of the
-        listing is kept. It replaces the user's credential for the server,
-        is used only for the user, and is never returned (AGT-030,
-        ADR-0099). A server whose `auth` is not `token` answers
-        `resource.conflict`; a server denied to the user, `permission.denied`.
+        `mcp_server.unreachable` when it cannot be reached; the listing is
+        kept, for the user's review (AGT-028, ADR-0157). It replaces the
+        user's credential for the server, is used only for the user, and is
+        never returned (AGT-030, ADR-0099). A server whose `auth` is not
+        `token` answers `resource.conflict`; while the household does not
+        allow servers, or a tool permission takes them away from the user,
+        `permission.denied` (AGT-029).
         Counts toward the tenant's limit of connections to servers (T-31).
       x-requirements: [AGT-030, MOD-002, TEN-006, TEN-007]
       requestBody:
@@ -2890,10 +2937,10 @@ paths:
             schema: { $ref: "#/components/schemas/McpCredentialRequest" }
       responses:
         "200":
-          description: The server, as the user now sees it.
+          description: The server, with its tools as listed now.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/McpServerSummary" }
+              schema: { $ref: "#/components/schemas/McpServer" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -2931,8 +2978,9 @@ paths:
         `SIBILLO_PUBLIC_ORIGIN` followed by `/mcp-sign-in/{server_id}`, whose
         page completes it with `completeMcpSignIn` (AGT-031, ADR-0100,
         ADR-0122). A server
-        whose `auth` is not `oauth` answers `resource.conflict`; a server
-        denied to the user, `permission.denied`.
+        whose `auth` is not `oauth` answers `resource.conflict`; while the
+        household does not allow servers, or a tool permission takes them
+        away from the user, `permission.denied` (AGT-029).
       x-requirements: [AGT-031, TEN-006, TEN-007]
       responses:
         "200":
@@ -2980,8 +3028,9 @@ paths:
         server whose redirect address received it, `server_id`; the sign-in
         is used up at once (ADR-0122). When the authorization server returns its issuer,
         or said it would, `iss` must be that issuer. Sibillo exchanges the
-        code for tokens, tries them by listing the server's tools, and keeps
-        them as the user's credential (AGT-030, AGT-031, ADR-0100). Any
+        code for tokens, tries them by listing the server's tools, keeps the
+        listing for the user's review (AGT-028, ADR-0157), and keeps the
+        tokens as the user's credential (AGT-030, AGT-031, ADR-0100). Any
         failure answers `mcp_server.sign_in_failed`, with the step that
         failed. Counts toward the tenant's limit of connections to servers
         (T-31).
@@ -2993,10 +3042,10 @@ paths:
             schema: { $ref: "#/components/schemas/CompleteMcpSignInRequest" }
       responses:
         "200":
-          description: Signed in; the server, as the user now sees it.
+          description: Signed in; the server, with its tools as listed now.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/McpServerSummary" }
+              schema: { $ref: "#/components/schemas/McpServer" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "422": { $ref: "#/components/responses/McpServerRefused" }
@@ -3853,7 +3902,7 @@ components:
         The request is invalid (`request.validation_failed`); Sibillo could
         not connect to the server or list its tools
         (`mcp_server.unreachable`); the server refused the credential
-        (`mcp_server.unauthorized`); the admin has no credential of their own
+        (`mcp_server.unauthorized`); the user has not given their credential
         to list a server with (`mcp_server.credential_missing`); the server
         or its authorization server lacks what OAuth sign-in needs, or
         `SIBILLO_PUBLIC_ORIGIN` is not set (`mcp_server.oauth_unsupported`);
@@ -4850,12 +4899,37 @@ components:
       uniqueItems: true
       items: { $ref: "#/components/schemas/ToolName" }
 
+    McpSettings:
+      type: object
+      description: |
+        A household's settings of remote MCP servers (AGT-029, AGT-041,
+        ADR-0157). Only the instance admin may change `internal_origins`.
+      required: [servers_allowed, internal_origins]
+      additionalProperties: false
+      properties:
+        servers_allowed:
+          type: boolean
+          description: Whether the household's users may use remote MCP servers; true by default.
+        internal_origins:
+          type: array
+          description: |
+            Origins on the household's network at which any of its users may
+            add a server, reached at private or local addresses: `http` or
+            `https`, a host name or IP literal and a port, with nothing
+            else, such as `http://homeassistant.local:8123`.
+          maxItems: 20
+          uniqueItems: true
+          items:
+            type: string
+            pattern: "^https?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9.-]+):[0-9]{1,5}$"
+            maxLength: 300
+
     McpServerPrefix:
       type: string
       description: |
         What a server's tools are prefixed with for the model, as in
-        `<prefix>__<tool>` (AGT-019, ADR-0099); unique in the tenant, and
-        never changed.
+        `<prefix>__<tool>` (AGT-019, ADR-0099); unique among the user's
+        servers, and never changed (ADR-0157).
       pattern: "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
       minLength: 1
       maxLength: 20
@@ -4863,12 +4937,14 @@ components:
     McpServer:
       type: object
       description: |
-        A remote MCP server of the household (AGT-019, ADR-0099).
-        `private_network` is true when the address was set by a user who is
-        the instance admin, which allows a private address. `credential` is
-        the state of the requesting admin's own credential; other users'
-        credentials are never shown, nor is a client secret.
-      required: [id, name, prefix, url, auth, oauth, credential, private_network, enabled, server, tools, event_types, listed_at, created_at, updated_at]
+        A remote MCP server of the user, private to them (AGT-019, ADR-0099,
+        ADR-0157). `private_network` is true when the address was set by a
+        user who is the instance admin, which allows a private address; an
+        address at one of the household's internal origins needs no flag
+        (AGT-041). `credential` is the state of the user's credential, which
+        is never shown, nor is a client secret. A server with tools whose
+        `status` is `changed` or `gone` needs the user's review (AGT-028).
+      required: [id, name, prefix, url, auth, oauth, credential, private_network, server, tools, event_types, listed_at, created_at, updated_at]
       properties:
         id: { $ref: "#/components/schemas/Id" }
         name: { type: string }
@@ -4891,16 +4967,13 @@ components:
                   type: string
                   enum: [given, metadata_document, dynamic]
                   description: |
-                    Whether the client was given by a tenant admin, is Sibillo's
+                    Whether the client was given by the user, is Sibillo's
                     Client ID Metadata Document, or was registered by Sibillo.
                 has_client_secret: { type: boolean }
                 scope: { type: [string, "null"], description: "The scope sign-ins ask for." }
             - type: "null"
         credential: { $ref: "#/components/schemas/McpCredentialState" }
         private_network: { type: boolean }
-        enabled:
-          type: boolean
-          description: False when a tenant admin switched it off for everyone.
         server:
           description: What the server said of itself when last listed; `null` before.
           oneOf:
@@ -5038,10 +5111,12 @@ components:
     CreateMcpServerRequest:
       type: object
       description: |
+        Without `auth`, Sibillo finds it out (ADR-0157).
         `oauth_client_id`, and `oauth_client_secret` when the client has
-        one, may be given only for `oauth`; without them Sibillo registers
-        a client dynamically (ADR-0100).
-      required: [name, prefix, url, auth]
+        one, may be given only for `oauth`; without them Sibillo uses its
+        Client ID Metadata Document or registers a client dynamically
+        (ADR-0100).
+      required: [name, prefix, url]
       additionalProperties: false
       properties:
         name: { type: string, minLength: 1, maxLength: 100 }
@@ -5066,7 +5141,6 @@ components:
         auth: { $ref: "#/components/schemas/McpServerAuth" }
         oauth_client_id: { oneOf: [{ type: string, minLength: 1, maxLength: 2000 }, { type: "null" }] }
         oauth_client_secret: { oneOf: [{ type: string, minLength: 1, maxLength: 4000 }, { type: "null" }], writeOnly: true }
-        enabled: { type: boolean }
 
     McpCredentialRequest:
       type: object
@@ -5124,7 +5198,7 @@ components:
       properties:
         tools:
           type: array
-          description: The tools to accept, each by its name and the digest of its listing the admin saw.
+          description: The tools to accept, each by its name and the digest of its listing the user saw.
           maxItems: 100
           items:
             type: object
@@ -5141,7 +5215,7 @@ components:
       properties:
         event_types:
           type: array
-          description: The event types to accept, each by its name and the digest of its listing the admin saw.
+          description: The event types to accept, each by its name and the digest of its listing the user saw.
           maxItems: 100
           items:
             type: object
@@ -5150,42 +5224,6 @@ components:
             properties:
               name: { type: string }
               digest: { type: string, pattern: "^[0-9a-f]{64}$" }
-
-    McpServerSummary:
-      type: object
-      description: A remote MCP server as a user of the household sees it (AGT-029, ADR-0099).
-      required: [id, name, prefix, host, auth, credential, denied, tools, event_types]
-      properties:
-        id: { $ref: "#/components/schemas/Id" }
-        name: { type: string }
-        prefix: { $ref: "#/components/schemas/McpServerPrefix" }
-        host: { type: string, description: "The host of its address, which its tools' calls reach." }
-        auth: { $ref: "#/components/schemas/McpServerAuth" }
-        credential: { $ref: "#/components/schemas/McpCredentialState" }
-        denied:
-          type: boolean
-          description: Whether a tool permission, of the server or of a capability class, takes it away from the user.
-        tools:
-          type: array
-          description: Its accepted tools that the server lists as accepted, as runs offer them.
-          items:
-            type: object
-            required: [model_name, title, description]
-            properties:
-              model_name: { type: string }
-              title: { type: [string, "null"] }
-              description: { type: [string, "null"] }
-        event_types:
-          type: array
-          description: Its accepted event types that the server lists as accepted, which the user's tasks may be triggered by (TSK-008).
-          items:
-            type: object
-            required: [name, description, input_schema, payload_schema]
-            properties:
-              name: { type: string }
-              description: { type: [string, "null"] }
-              input_schema: { type: object }
-              payload_schema: { type: [object, "null"] }
 
     DisabledServers:
       type: array
@@ -5227,14 +5265,6 @@ components:
           type: object
           propertyNames: { $ref: "#/components/schemas/CapabilityClass" }
           additionalProperties: { $ref: "#/components/schemas/PermissionSetting" }
-        servers:
-          type: object
-          description: |
-            Remote MCP servers denied to the user, by ID; a server left out
-            is available, each call asked (AGT-029, ADR-0099). Optional in a
-            request, where leaving it out keeps none denied.
-          propertyNames: { $ref: "#/components/schemas/Id" }
-          additionalProperties: { type: string, enum: [deny] }
 
     ToolInfo:
       type: object
@@ -6531,7 +6561,7 @@ components:
         Calendar's API holds them, firing at most once every 15 minutes, and
         once at its start without recurrence (TSK-003, ADR-0109); a webhook
         trigger (TSK-007); or an accepted
-        event type of a remote MCP server the user may use, with the
+        event type of one of the user's remote MCP servers, with the
         subscription's arguments, valid against its input schema (TSK-008);
         or the device events of one of the user's paired devices that is
         not revoked (DEV-015, ADR-0150).

@@ -74,6 +74,8 @@ process.
    with the server's ID as associated data, and never returned; with one,
    Sibillo authenticates to the token endpoint with `client_secret_basic`,
    or with `client_secret_post` when only that is offered.
+   Amended by ADR-0157: the server's owner gives the client, when the
+   service needs one.
 4. **The redirect lands in the web app.** The redirect address is
    `SIBILLO_PUBLIC_ORIGIN` followed by `/mcp-sign-in`, a page of the web
    app that sends what it received to the API with the user's session, and

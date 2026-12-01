@@ -55,6 +55,8 @@ the protocol.
    in to the service (ADR-0100). A household has at most 20 servers. A tenant
    admin can switch a server off for everyone. This amends ADR-0064 point 3:
    there is no credential of the household.
+   Superseded by ADR-0157: every server is one user's own, at most 20
+   per user, with a prefix unique among their servers.
 3. **Credentials are each user's own** (AGT-030). A user who wants the tools
    of a `token` or `oauth` server gives their own credential: a token they
    paste, such as a Home Assistant long-lived access token or a GitHub
@@ -77,6 +79,8 @@ the protocol.
    it: every credential of an older generation is ignored, and deleted the
    next time its owner's requests or runs meet it, since the server may now
    be another one.
+   Amended by ADR-0157: the listing that tries a token, or a sign-in, is
+   kept, since the owner reviews the server.
 4. **Where a server may be** is ADR-0064 point 4, with the rules of
    connections (ADR-0069): an address set by a user who is the instance admin
    may be private and `http`; any other must be `https`, and is checked at
@@ -118,6 +122,8 @@ the protocol.
    tools changed, and how. A resumed run lists again, and an approved call to
    a tool that is no longer offered as accepted does not run: the model is
    told the tool changed.
+   Amended by ADR-0157: the server's owner reviews its tools, and a run
+   that finds an accepted tool changed keeps its listing.
 7. **Reviewed descriptions do not make a run untrusted.** This refines
    ADR-0064 point 6. A description a tenant admin accepted, which cannot
    change without them, is no more an injection risk than the descriptions of
@@ -137,6 +143,9 @@ the protocol.
    credential. A capability class set to `deny` takes away every server's
    tools, as it takes away every other tool of that class; `ask` and `allow`
    change nothing, since every call is asked anyway (AGT-018).
+   Superseded by ADR-0157: a tenant admin decides whether the household's
+   users may use servers at all; a server is denied to nobody else, since
+   only its owner uses it.
 9. **One switch per server.** A user switches a whole server on or off, in a
    conversation and in their defaults, beside the switches of ADR-0087; the
    tool settings show each server as a group of its own, with its accepted
@@ -175,6 +184,9 @@ the protocol.
     `/mcp-servers/{server_id}/sign-in` (ADR-0100). Tool permissions gain
     `servers`; user settings, conversations and their requests gain
     `disabled_servers`.
+    Superseded by ADR-0157: each user manages their own servers at
+    `/mcp-servers`, and tenant admins only the household's setting and
+    internal origins, at `/tenant/mcp-settings`.
 13. **Tests serve their own MCP server** on the loopback address, added by
     a user who is the instance admin, as the test model is (ADR-0069), whose
     tools the tests script and change, and which checks the tokens it is

@@ -75,7 +75,8 @@ Three forces shape it:
      256 bits, stored only as a hash and shown once; the body, at most
      64 KiB, is the event (TSK-007).
    - An **event of a remote MCP server**: the server's event types are
-     reviewed by a tenant admin as its tools are (point 6), and the user
+     reviewed by a tenant admin as its tools are (point 6; by the server's
+     owner since ADR-0157), and the user
      subscribes to an accepted type with the arguments it declares, with
      their own server credential when the server needs one (TSK-008).
      Devices will emit events over the same extension, on the MCP connection

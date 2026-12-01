@@ -194,10 +194,10 @@ NOT be created in any other way (ADR-0090).
 Framework capabilities that execute commands, fetch URLs, search the web
 locally or connect to MCP servers MUST NOT run in the control plane. They MUST
 run in the user's sandbox or use provider-native tools (ADR-0030, ADR-0035).
-There are two exceptions. Remote MCP servers over HTTP added by a tenant admin
+There are two exceptions. Remote MCP servers over HTTP that users add
 (AGT-019): the control plane calls them as a client, through the address
-rules of ADR-0064, and never starts MCP programs. Web search (AGT-020): the
-worker sends queries to the instance's search service, and nothing else
+rules of AGT-019 and AGT-041, and never starts MCP programs. Web search
+(AGT-020): the worker sends queries to the instance's search service, and nothing else
 (ADR-0075).
 
 ## AGT-014: Bounded tool output
@@ -300,29 +300,34 @@ any tool permission or allowance; only a fixed grant of a task, given in
 advance for that exact invocation, MAY stand in for it (TSK-004). Tools of the sandbox and Sibillo's own tools follow
 AGT-006 alone (ADR-0063, ADR-0064, ADR-0099, ADR-0106).
 
-## AGT-019: Remote MCP servers of a household
+## AGT-019: Remote MCP servers of each user
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
 
-A tenant admin MUST be able to add remote MCP servers, reached over
-Streamable HTTP, to their tenant, and to list, change, switch off and remove
-them; their tools MUST be available to the users of that tenant (AGT-029) and
-to no other tenant. A server MUST need either no credential or a credential
-of each user (AGT-030); no credential MAY be shared between users. Only a
-tenant admin who is also the instance admin MAY use a
-private or local address, for that address's origin only: an address an
-OAuth flow finds elsewhere MUST be checked as any other; other tenant admins
-MUST use public `https` addresses, checked at connection time, without
-following redirects off the server's origin (ADR-0061, ADR-0128). Every
-response MUST be bounded in size and in total time. The control plane MUST only call a server's tools, never start a
-program, and MUST NOT give the model the server's instructions, resources or
-prompts. A server's tools MUST be offered under names prefixed with the
-server's prefix, which no tool of Sibillo or of another server can take.
-Their results MUST be untrusted content (AGT-003) (ADR-0064, ADR-0099,
-ADR-0100).
+A user MUST be able to add remote MCP servers, reached over Streamable HTTP,
+for themselves, and to list, change and remove them. A server MUST be
+private to the user who added it (TEN-007): its tools MUST be offered only
+in that user's runs, and no other user, a tenant admin included, MAY read,
+list, change or use it. A user MUST NOT have more than 20 servers. A server
+MUST need either no credential or its owner's credential (AGT-030). Only a
+server whose address the instance admin set, or whose origin is one of the
+household's internal origins (AGT-041), MAY use a private or local address,
+for that address's origin only: an address an OAuth flow finds elsewhere
+MUST be checked as any other; every other server MUST use a public `https`
+address, checked at connection time, without following redirects off the
+server's origin (ADR-0061, ADR-0128). Every response MUST be bounded in
+size and in total time. The control plane MUST only call a server's tools,
+never start a program, and MUST NOT give the model the server's
+instructions, resources or prompts. A server's tools MUST be offered under
+names prefixed with the server's prefix, which no tool of Sibillo or of
+another server of the same user can take. Their results MUST be untrusted
+content (AGT-003) (ADR-0064, ADR-0099, ADR-0100, ADR-0157).
+
+Rationale: the services worth connecting, such as a mailbox or a calendar,
+know each person, and the person who connects one is the one who uses it.
 
 ## AGT-020: Web search
 
@@ -461,47 +466,56 @@ nobody had chosen, as an internal error, and lost its work.
 
 ## AGT-028: Tools of an MCP server are reviewed
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
 
-A tool of a remote MCP server MUST be offered to the model only after a
-tenant admin accepted it, having been shown its name, title, description,
+A tool of a remote MCP server MUST be offered to the model only after the
+server's owner accepted it, having been shown its name, title, description,
 input schema and annotations as the server listed them, and only while the
 server lists its title, description and input schema exactly as accepted. A
-tool that changed, or a new one, MUST NOT be offered until a tenant admin
-accepts it again, and an approved call to a tool that is no longer offered
-as accepted MUST NOT run. An acceptance MUST be refused when the server's
-listing changed after the admin saw it, and a new address MUST clear a
+tool that changed, or a new one, MUST NOT be offered until the owner accepts
+it again, and an approved call to a tool that is no longer offered as
+accepted MUST NOT run. An acceptance MUST be refused when the server's
+listing changed after the owner saw it, and a new address MUST clear a
 server's acceptances. A tool whose name, title or description holds
 invisible or bidirectional control characters MUST NOT be accepted.
 Accepted descriptions MUST NOT by themselves make a run have untrusted
-content (ADR-0099, ADR-0128).
+content. A run that finds an accepted tool changed or gone MUST keep that
+listing as the server's, and its instructions MUST name the server and say
+that some of its tools wait for the user's review (ADR-0099, ADR-0128,
+ADR-0157).
 
 Rationale: tool descriptions reach the model in every run, and the server
 can change them at any time (T-29).
 
-## AGT-029: Remote MCP servers for each user
+## AGT-029: Who may use remote MCP servers
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration
 
-A tenant admin MUST be able to deny a remote MCP server to a user; a denied
-server MUST NOT be offered to that user, a call to its tools MUST be refused,
-and the user MUST NOT be able to switch it on. A capability class set to
-`deny` for a user MUST take away the tools of every server, as it does for
-other tools of that class (AGT-002). A user MUST be able to switch each
-server on or off for a conversation and in their defaults, as for tools
-(CNV-013); a server added later MUST be on (ADR-0099).
+A tenant admin MUST be able to decide whether the users of their household
+may use remote MCP servers; by default they MAY. While they may not, a user
+of the household MUST NOT be able to add a server, refresh one, give it a
+token or sign in to it; the control plane MUST NOT connect to the
+household's servers, so that their tools are not offered and their events
+are not received (TSK-008); and the run's instructions MUST say that the
+household turned servers off. Each user MUST still be able to see and remove
+their servers and credentials. A capability class set to `deny` for a user
+MUST take away the tools of every server, as it does for other tools of that
+class (AGT-002), and that user MUST NOT be able to add a server. A user MUST be able to switch each of their
+servers on or off for a conversation and in their defaults, as for tools
+(CNV-013); a server added later MUST be on (ADR-0099, ADR-0157).
 
-Rationale: a household may want a server for some of its members only.
+Rationale: a household may not want its members to connect services, and a
+member kept from the internet must not reach it through a server.
 
 ## AGT-030: Each user's own credential for an MCP server
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -518,14 +532,14 @@ renewed, MUST NOT be offered the server's tools, and the run's instructions
 MUST say that their account is not connected. A new address, authentication
 or OAuth client of a server MUST make every credential given for it before
 unusable (ADR-0099), and a new address MUST NOT receive the client secret
-a tenant admin gave for the old one (ADR-0128).
+given for the old one (ADR-0128).
 
 Rationale: most services know each person; a shared credential would let
 one user act on a service as another (T-37).
 
 ## AGT-031: Signing in to an MCP server with OAuth
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -534,8 +548,8 @@ A user MUST be able to obtain their credential for a remote MCP server by
 signing in to the service in their browser, with OAuth 2.1's authorization
 code flow and PKCE (`S256`), as the MCP authorization specification
 describes. The control plane MUST find the server's authorization server
-from its metadata, and use a client given by a tenant admin, its own Client
-ID Metadata Document when the authorization server reads them, or a client
+from its metadata, and use a client given by the server's owner, its own
+Client ID Metadata Document when the authorization server reads them, or a client
 registered dynamically. Each server MUST have a redirect address and a
 Client ID Metadata Document of its own, the document naming only its
 address, and a sign-in MUST be completed only at the redirect address of its
@@ -764,3 +778,25 @@ read as it is, and MUST NOT use or change the state of the browser tools
 
 Rationale: pages built by JavaScript hold a frame and a script, and
 `read_page` returned a few words for them.
+
+## AGT-041: Internal origins of a household
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration, security
+
+A tenant admin who is also the instance admin MUST be able to keep the
+household's internal origins: at most 20 origins on its network, each an
+`http` or `https` scheme, a host name or IP literal and a port, without
+user, path, query or fragment. No other user MAY change the list; tenant
+admins MAY read it. A remote MCP server whose address has one of these
+origins MAY reach that origin at a private or local address, whoever added
+it, as one whose address the instance admin set (AGT-019); an address an
+OAuth flow finds on another origin MUST be checked as any other. The list
+MUST be read at each connection, so that a server of an origin removed from
+it is refused from its next connection (ADR-0157).
+
+Rationale: household services such as home automation sit on the
+household's network, which only the instance admin may open to the control
+plane (T-21, T-60).

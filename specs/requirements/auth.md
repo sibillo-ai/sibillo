@@ -197,7 +197,7 @@ never their own and never an instance admin's. Deleting an account MUST
 delete for good everything that is its user's: their conversations with
 their runs, messages, workflows and workspaces, their folders, memory,
 skills, tasks and settings, their sessions, passkeys and notification
-subscriptions, their credentials for remote MCP servers, the tool
+subscriptions, their remote MCP servers and credentials for them, the tool
 permissions, data egress policies and budget set for them, their audit
 events and their entries in the cost ledger. An account that is not
 disabled, or that has a run queued or running, MUST NOT be deleted

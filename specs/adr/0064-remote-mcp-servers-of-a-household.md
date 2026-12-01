@@ -22,6 +22,8 @@ remote endpoint as a client, at a checked address, does neither.
    to every user of the tenant. There is nothing to configure per user and no
    server shared between tenants. Amended by ADR-0099: a tenant admin can
    deny a server to a user, and each user gives their own credential.
+   Superseded by ADR-0157: every server is one user's own, and a tenant
+   admin only decides whether the household's users may add them.
 3. **One credential per server,** such as a token, entered by the tenant
    admin, stored encrypted like a model's API key and never returned (MOD-002).
    Amended by ADR-0099 and ADR-0100: there is no credential of the
@@ -30,7 +32,9 @@ remote endpoint as a client, at a checked address, does neither.
    also the instance admin, trusted (ADR-0011), may use any address, such as
    Home Assistant on the household's network or a container next to
    Sibillo; any other tenant admin only public `https` addresses, checked
-   at connection time as for tenant models (ADR-0061).
+   at connection time as for tenant models (ADR-0061). Amended by
+   ADR-0157: any user may also use an internal origin of the household,
+   which only the instance admin lists.
 5. **Every call is approved** with a button (AGT-018). MCP's tool annotations,
    such as `readOnlyHint`, are hints from the server and grant nothing.
 6. **Everything from a server is untrusted content:** its tool descriptions as

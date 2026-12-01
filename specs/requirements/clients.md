@@ -527,30 +527,38 @@ Rationale: journey J13.
 
 ## UX-029: Remote MCP servers in the app
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
 
-Among the household's settings, clients MUST let a tenant admin add a remote
-MCP server, with its name, prefix, address and authentication, and an OAuth
-client when the service needs one, and change, refresh, switch off and
-remove one, showing why a connection failed. For each server they MUST list
-every tool it offers, with its name, title, description, input schema and
-annotations, and let the admin accept or withdraw each one; a tool that
-changed since it was accepted MUST be shown as changed, with what changed
-(AGT-028). The tool permissions of a user MUST list the servers, each of
-which the admin can deny. The user's tool switches, in a conversation and in
-their defaults, MUST show each server as a group with one switch and its
-accepted tools, and a denied server switched off and locked. For a server
-that needs a credential, they MUST show whether the user's account is
-connected, let the user enter a token or sign in, with advice to give a
-token the least rights it needs, and remove their credential (AGT-030,
-AGT-031). In a conversation, a call to a server's tool MUST show the
-server's name, and its approval request the arguments and the server's host
-(AGT-018, ADR-0099, ADR-0100).
+Among their settings, clients MUST let a user add a remote MCP server, with
+its name, address and prefix, proposing the prefix from the name, and an
+OAuth client when the service needs one, and change, refresh and remove
+their servers, showing why a connection failed. Adding a server MUST be one
+path: once it is added, clients MUST ask for the user's token, with advice
+to give it the least rights it needs, or sign them in, when the server needs
+a credential, and then show its tools for review, each with its name, title,
+description, input schema and annotations, every usable tool chosen to be
+accepted, so that the user accepts them, or fewer, before leaving it
+(AGT-028). A tool that changed since it was accepted MUST be shown as
+changed, with what changed, and a server with tools changed or gone MUST be
+marked as needing review among the user's settings and in the tool
+switches. The user's tool switches, in a conversation and in their
+defaults, MUST show each server as a group with one switch and its accepted
+tools. For a server that needs a credential, clients MUST show whether the
+user's account is connected, and let them enter a token again, sign in
+again and remove their credential (AGT-030, AGT-031). Among the household's
+settings, clients MUST let a tenant admin decide whether its users may use
+remote MCP servers (AGT-029), and let the instance admin keep its internal
+origins (AGT-041); while servers are not allowed, or a tool permission takes
+them away from the user, clients MUST say so where the user's servers are
+listed, and offer no adding. In a conversation, a call to a server's tool
+MUST show the server's name, and its approval request the arguments and the
+server's host (AGT-018, ADR-0099, ADR-0100, ADR-0157).
 
-Rationale: journey J13.
+Rationale: journey J13; a server is ready to use when the person who added
+it leaves its dialog.
 
 ## UX-030: The thread follows the answer only from its end
 
@@ -581,7 +589,7 @@ instructions, settings, time zone, triggers and grants. For a schedule they MUST
 from its start and recurrence, and show the next firing, or that it ended
 (ADR-0109); for a webhook trigger, show its address once and let
 the user replace it; for an event trigger, offer the accepted event types of
-the servers the user may use and a form for the subscription's arguments
+the user's servers and a form for the subscription's arguments
 from its schema. Grants MUST be chosen from the tools the task may be given,
 with the arguments of a fixed grant in full, and a task that TSK-005 refuses
 MUST be shown with the reason and which grants to remove. A task's page MUST

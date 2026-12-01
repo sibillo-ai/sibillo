@@ -90,12 +90,12 @@ new entry here first (ADR-0005).
 | Schedule | A trigger that fires at a start and at the times of its iCalendar recurrence (RFC 5545), in the task's time zone; once, without recurrence (TSK-003, ADR-0109). |
 | Webhook trigger | A trigger that fires when a request reaches its secret address of the instance, whose body is the event (TSK-007). |
 | Event | Something that happened outside Sibillo, delivered by a remote MCP server or a connected device with the MCP Events extension, or by a request to a webhook trigger; its data is untrusted content (TSK-008, ADR-0106). |
-| Accepted event type | A type of event of a remote MCP server that a tenant admin accepted as the server listed it; offered only while the server lists it unchanged (TSK-008, ADR-0106). |
+| Accepted event type | A type of event of a remote MCP server that the server's owner accepted as the server listed it; offered only while the server lists it unchanged (TSK-008, ADR-0106, ADR-0157). |
 | Firing | One time a trigger fires a task, which starts one conversation (TSK-002, TSK-009). |
 | Change event | A content-free announcement, on the user's stream of changes, that a conversation was created, a run started or finished, or a task fired, with their identifiers (API-008, ADR-0108). |
 | Task grant | A call a task's runs may make without approval, given by its user when the task is saved: a fixed grant, of one tool with all its arguments, an open grant, of one tool with any arguments; or a grant of internet access (TSK-004, TSK-005, ADR-0106, ADR-0113). Not to be confused with an allowance, which lasts one turn or one conversation. |
 | Memory item | A short text the assistant retains about a user across conversations, given to every run while memory is on; written by the user or by the assistant's memory tools, and untrusted when the assistant wrote it from untrusted content. Visible, editable and deletable by the user (MEM-001 to MEM-008, ADR-0095). |
-| Connector | An integration with an external system (calendar, mail, files, home automation), exposed to the agent as mediated tools. Not to be confused with a connection. |
+| Connector | An integration with an external system (calendar, mail, files, home automation), exposed to the agent as mediated tools. In Sibillo, a remote MCP server that a user adds (ADR-0106, ADR-0157). Not to be confused with a connection. |
 
 ## Devices and connectors
 
@@ -111,10 +111,11 @@ new entry here first (ADR-0005).
 | Device credential | The secret a paired device presents on its device connection, never accepted as a sign-in, and ended by revoking the device (DEV-001, DEV-011, ADR-0148). |
 | Device event | Something a script, timer or hook of a paired device says happened, with `sibillo-device emit`: a description of one line, its data and the account that emitted it; queued on the device until the instance has it, and able to fire the tasks of the device's owner (DEV-010, DEV-015, ADR-0150). |
 | Device protocol version | The number of the device protocol's version, which grows only with a change the previous version could not follow; a device and the instance use the highest both support (DEV-014, ADR-0148). |
-| Remote MCP server | A service reached over Streamable HTTP with the Model Context Protocol, added by a tenant admin, whose accepted tools the assistant can call, each call approved, with the user's server credential when it needs one (AGT-018, AGT-019, ADR-0064, ADR-0099). |
-| Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added and fixed (AGT-019, ADR-0099). |
-| Accepted tool | A tool of a remote MCP server that a tenant admin accepted as the server listed it; offered only while the server lists its title, description and input schema unchanged (AGT-028, ADR-0099). |
+| Remote MCP server | A service reached over Streamable HTTP with the Model Context Protocol, that a user added for themselves and that is private to them, whose accepted tools the assistant can call in that user's runs, each call approved, with the user's server credential when it needs one (AGT-018, AGT-019, ADR-0064, ADR-0099, ADR-0157). |
+| Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added, unique among its owner's servers, and fixed (AGT-019, ADR-0099, ADR-0157). |
+| Accepted tool | A tool of a remote MCP server that the server's owner accepted as the server listed it; offered only while the server lists its title, description and input schema unchanged (AGT-028, ADR-0099, ADR-0157). |
 | Server credential | A user's own token for a remote MCP server, entered by the user or obtained when they sign in to the service with OAuth; used only for that user, and seen by no one (AGT-030, AGT-031, ADR-0099, ADR-0100). |
+| Internal origin | An origin on the household's network, such as `http://homeassistant.local:8123`, that the instance admin listed for the household, at which any of its users may add a remote MCP server (AGT-041, ADR-0157). |
 
 ## Clients
 

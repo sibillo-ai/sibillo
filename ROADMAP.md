@@ -157,8 +157,12 @@ by a fixed grant of a task, and none surprising.
 **Goal:** the features that make it an assistant rather than a chat, and the
 release engineering to let others run it.
 
-Includes: connectors over open protocols (calendar, mail, files, home
-automation through mediated tools), OpenID Connect (AUTH-003),
+Includes: connectors over open protocols, as remote MCP servers that each
+user adds for themselves, for their calendar, mail, files or home
+automation, in one dialog that connects their account and reviews the
+tools, while the household allows them, with the internal origins of the
+household's network listed by the instance admin (AGT-019, AGT-028 to
+AGT-031, AGT-041, TSK-008, UX-029, ADR-0157); OpenID Connect (AUTH-003),
 compatibility of the public API (API-005), and upgrade guarantees
 (OPS-005). A debug mode, release gating by evals and a rule on bundled
 models were dropped (ADR-0151). Multi-step research producing reports was
@@ -183,11 +187,8 @@ a second maintainer and the governance transition described in
 
 Ideas kept for after these phases, not planned yet:
 
-- personal remote MCP servers that a user adds for themselves (ADR-0064,
-  ADR-0099);
-- a credential of the household for remote MCP servers reached through one
-  shared account, and revoking a server's
-  tokens when a user removes them (ADR-0099, ADR-0100);
+- revoking a remote MCP server's tokens when a user removes them
+  (ADR-0100);
 - sessions of external coding agents shown as Sibillo conversations;
 - sharing data between users: copies of conversations and artifacts sent to
   another user, shared spaces and their data egress policy (CNV-010,

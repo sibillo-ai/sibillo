@@ -108,10 +108,10 @@ minimum needed and nothing else.
 | `auth_start_identity_sign_in(purpose text, state_hash bytea, browser_hash bytea, code_verifier text, nonce text, source inet)` | `allowed boolean, retry_after_seconds integer, expires_at timestamptz` | Starts a sign-in through the identity provider (AUTH-003, AUTH-015, ADR-0152): refused when 20 sign-ins were started from `source` in the 10 minutes before; else records it, valid for 10 minutes. A `link` is recorded for the request context's user, and raises `insufficient_privilege` without one; a `sign_in` for no user. Deletes every expired sign-in |
 | `auth_take_identity_sign_in(state_hash bytea)` | `purpose, tenant_id, user_id, browser_hash, code_verifier, nonce, expires_at`, or no row | Completes one: deletes the sign-in with that state hash and returns it, so that a state is used once whatever the outcome; also deletes every expired sign-in |
 | `auth_find_identity(issuer text, subject text)` | `user_id, tenant_id, username, role, instance_admin, disabled`, or no row | The account a linked identity signs in to (AUTH-003): exact matches of both |
-| `due_task_triggers()` | `trigger_id, task_id, tenant_id, owner_id, work` for every trigger with work due, of a task that is not paused and whose owner's account is not disabled: `fire` for a schedule whose `next_fire_at` has passed, `poll` for an `mcp_event` trigger polled whose `next_poll_at` has passed, `renew` for an `mcp_event` trigger delivered by webhook whose `refresh_before` is less than 10 minutes away | Firing schedules and following event subscriptions (TSK-003, TSK-008, ADR-0106): only identifiers, so the worker does the work under the owner's request context |
+| `due_task_triggers()` | `trigger_id, task_id, tenant_id, owner_id, work` for every trigger with work due, of a task that is not paused and whose owner's account is not disabled: `fire` for a schedule whose `next_fire_at` has passed, `poll` for an `mcp_event` trigger polled whose `next_poll_at` has passed, `renew` for an `mcp_event` trigger delivered by webhook whose `refresh_before` is less than 10 minutes away; `mcp_event` triggers only in a household that allows remote MCP servers (`tenant_mcp_settings`, AGT-029) | Firing schedules and following event subscriptions (TSK-003, TSK-008, ADR-0106): only identifiers, so the worker does the work under the owner's request context |
 | `waiting_task_firings()` | `firing_id, task_id, tenant_id, owner_id` for the oldest `waiting` firing of every task that has no `running` firing and whose owner's account is not disabled | Starting firings that wait their turn (TSK-009), as a sweep behind the worker's own start of the next firing when one ends |
 | `find_webhook_trigger(token_hash bytea)` | `trigger_id, task_id, tenant_id, owner_id, paused`, or no row | A request to a webhook trigger (TSK-007): the trigger whose `token_hash` it is, of a user whose account is not disabled |
-| `find_event_subscription(trigger_id uuid)` | `task_id, tenant_id, owner_id, paused, secret_ciphertext`, or no row | A delivery of MCP events by webhook (TSK-008): the `mcp_event` trigger delivered by webhook with that ID, of a user whose account is not disabled, with its encrypted secret to check the signature |
+| `find_event_subscription(trigger_id uuid)` | `task_id, tenant_id, owner_id, paused, secret_ciphertext`, or no row | A delivery of MCP events by webhook (TSK-008): the `mcp_event` trigger delivered by webhook with that ID, of a user whose account is not disabled, in a household that allows remote MCP servers (AGT-029), with its encrypted secret to check the signature |
 | `bootstrap_instance(tenant_name text, username text, display_name text, password_hash text)` | `tenant_id, user_id` | Creates the first tenant and its first user, who is instance admin and tenant admin; fails if any user exists (AUTH-007). Executable only by `sibillo_owner`, run by the setup command |
 | `remove_passkeys(username text)` | `integer`, the number removed | Deletes every passkey of the user with that username, ignoring case, and fails when there is none such user (AUTH-010, ADR-0094). Executable only by `sibillo_owner`, run by the `remove-passkeys` command |
 
@@ -790,13 +790,12 @@ row means the tool or class follows its approval default.
 | Column | Type | Notes |
 |---|---|---|
 | `tenant_id`, `user_id` | uuid | not null; (`tenant_id`, `user_id`) references `users` |
-| `subject_kind` | text | `tool`, `class` or `server` |
-| `subject` | text | a name of `ToolName`, a `CapabilityClass` of the API contract, or the ID of a row of `mcp_servers` (AGT-029, ADR-0099) |
-| `setting` | text | `allow`, `ask` or `deny`; only `deny` for a server |
+| `subject_kind` | text | `tool` or `class` |
+| `subject` | text | a name of `ToolName` or a `CapabilityClass` of the API contract |
+| `setting` | text | `allow`, `ask` or `deny` |
 | `updated_at` | timestamptz | not null |
 
 Primary key (`tenant_id`, `user_id`, `subject_kind`, `subject`).
-Removing a server deletes the rows whose subject is that server.
 
 Policies:
 - `SELECT` where `tenant_id = app_tenant_id()` and (`user_id = app_user_id()`
@@ -932,50 +931,73 @@ ADR-0069).
 Primary key (`connection_id`, `model`). Policies as for `connections`;
 listing the models again replaces the rows of the connection.
 
-### `mcp_servers`
+### `tenant_mcp_settings`
 
-A household's remote MCP servers (AGT-019, ADR-0064, ADR-0099).
+Whether a household's users may use remote MCP servers, and its internal
+origins (AGT-029, AGT-041, ADR-0157). A household without a row allows
+servers and has no internal origins.
+
+| Column | Type | Notes |
+|---|---|---|
+| `tenant_id` | uuid | primary key, references `tenants` |
+| `servers_allowed` | boolean | not null, default true |
+| `internal_origins` | text[] | not null, default empty; at most 20 distinct origins, each `http` or `https`, `://`, a lowercase host name or IP literal, `:` and a port, as in `http://homeassistant.local:8123` |
+| `updated_at` | timestamptz | not null |
+
+Policies: `SELECT` where `tenant_id = app_tenant_id()`, since every user's
+requests and runs read it; `INSERT` and `UPDATE` where `tenant_id =
+app_tenant_id()` and `app_is_tenant_admin()`. A trigger refuses an `INSERT`
+with origins, or an `UPDATE` that changes `internal_origins`, unless
+`app_is_instance_admin()`.
+
+### `mcp_servers` (private)
+
+Each user's own remote MCP servers (AGT-019, ADR-0064, ADR-0099,
+ADR-0157). Tenant admins cannot read them.
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | uuid | primary key |
-| `tenant_id` | uuid | not null, references `tenants` |
-| `name` | text | not null; unique within the tenant; from 1 to 100 characters |
-| `prefix` | text | not null; unique within the tenant; from 1 to 20 lowercase letters, digits and single underscores, starting with a letter; never changed |
+| `tenant_id`, `owner_id` | uuid | not null; (`tenant_id`, `owner_id`) references `users` on delete cascade |
+| `name` | text | not null; unique among the owner's servers; from 1 to 100 characters |
+| `prefix` | text | not null; unique among the owner's servers; from 1 to 20 lowercase letters, digits and single underscores, starting with a letter; never changed |
 | `url` | text | not null; the address of its Streamable HTTP endpoint |
 | `auth` | text | not null; `none`, `token` or `oauth` (AGT-030, AGT-031) |
 | `generation` | uuid | not null; a new random value whenever `url`, `auth` or the OAuth client changes; credentials and sign-ins of another generation are not used (ADR-0099) |
 | `oauth` | jsonb | for `oauth`, what discovery found and the client (ADR-0100): `{issuer, authorization_endpoint, token_endpoint, iss_parameter_supported, scope, client_id, client_registration, token_endpoint_auth_method}`, where `client_registration` is `given`, `metadata_document` or `dynamic` and `token_endpoint_auth_method` is `none`, `client_secret_basic` or `client_secret_post`; null otherwise |
 | `oauth_client_secret_ciphertext` | bytea | the OAuth client's secret, encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY` with the server's ID as associated data (MOD-002); null when the client has none |
-| `private_network` | boolean | not null, default false; true when `url` was set by a user who is the instance admin, as in `connections` |
-| `enabled` | boolean | not null, default true; false when a tenant admin switched it off for everyone |
+| `private_network` | boolean | not null, default false; true when `url` was set by a user who is the instance admin, as in `connections`; an address at one of the household's internal origins needs no flag, since the list is read at each connection (AGT-041) |
 | `server_name`, `server_version` | text | what the server said of itself when last listed; null before |
 | `listed_at` | timestamptz | when its tools were last listed |
 | `created_at`, `updated_at` | timestamptz | not null |
 
-At most 20 rows per tenant. Policies as for `connections`, and the same
-trigger keeps `private_network` honest, with `url` for `base_url`. `oauth`
-is not null exactly when `auth` is `oauth`.
+Unique (`tenant_id`, `owner_id`, `id`), which the tables of its tools,
+event types, credential and sign-ins, and the tasks' grants and triggers,
+reference. At most 20 rows per owner. The same trigger as for
+`connections` keeps `private_network` honest, with `url` for `base_url`.
+`oauth` is not null exactly when `auth` is `oauth`.
 
-### `mcp_server_tools`
+### `mcp_server_tools` (private)
 
 The tools of a remote MCP server, as last listed and as accepted (AGT-028,
 ADR-0099).
 
 | Column | Type | Notes |
 |---|---|---|
-| `tenant_id` | uuid | not null |
-| `server_id` | uuid | not null; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade |
+| `tenant_id`, `owner_id` | uuid | not null |
+| `server_id` | uuid | not null; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade |
 | `name` | text | not null; the server's name for the tool, without the prefix |
 | `listed` | jsonb | the tool as last listed, `{title, description, inputSchema, annotations}`; null when the last listing did not have it |
-| `accepted` | jsonb | the tool as a tenant admin accepted it, `{title, description, inputSchema}`; null when not accepted |
+| `accepted` | jsonb | the tool as the server's owner accepted it, `{title, description, inputSchema}`; null when not accepted |
 | `problem` | text | why the listed tool cannot be accepted: `name`, `description_too_long`, `schema_too_large`, `too_many_tools`, `requires_tasks` or `hidden_characters` (ADR-0128); else null |
 | `accepted_at` | timestamptz | set exactly when `accepted` is |
 
-Primary key (`server_id`, `name`). Policies as for `connections`. Listing
-the tools again sets `listed` and `problem` for every tool, and deletes the
-rows that end with neither `listed` nor `accepted`; a new `url` sets
-`accepted` to null in every row of the server.
+Primary key (`server_id`, `name`). Listing the tools again, when the owner
+gives a credential or refreshes the server, and in a run that finds an
+accepted tool changed or gone (AGT-028, ADR-0157), sets `listed` and
+`problem` for every tool, and deletes the rows that end with neither
+`listed` nor `accepted`; a new `url` sets `accepted` to null in every row
+of the server.
 
 ### `mcp_credentials` (private)
 
@@ -986,7 +1008,7 @@ ADR-0099, ADR-0100). Tenant admins cannot read them.
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id`, `owner_id` | uuid | not null; (`tenant_id`, `owner_id`) references `users` on delete cascade |
-| `server_id` | uuid | not null; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade |
+| `server_id` | uuid | not null; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade |
 | `server_generation` | uuid | not null; the server's `generation` when the credential was given; a credential of another generation is not used, and is deleted when its owner's requests or runs meet it |
 | `kind` | text | not null; `token` when entered by the user, `oauth` when obtained by signing in |
 | `access_token_ciphertext` | bytea | not null; encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY`, with the row's ID followed by `:access` as associated data (MOD-002) |
@@ -995,7 +1017,7 @@ ADR-0099, ADR-0100). Tenant admins cannot read them.
 | `status` | text | not null; `valid`, or `expired` once the server refused it or renewing it failed |
 | `created_at`, `updated_at` | timestamptz | not null |
 
-Unique (`server_id`, `owner_id`). Renewing a token locks its row (`SELECT …
+Unique (`server_id`). Renewing a token locks its row (`SELECT …
 FOR UPDATE`) until the new tokens are stored.
 
 ### `mcp_sign_ins` (private)
@@ -1007,7 +1029,7 @@ for 10 minutes and deleted when used (AGT-031, ADR-0100).
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id`, `owner_id` | uuid | not null; (`tenant_id`, `owner_id`) references `users` on delete cascade |
-| `server_id` | uuid | not null; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade |
+| `server_id` | uuid | not null; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade |
 | `server_generation` | uuid | not null; the server's `generation` when the sign-in started |
 | `state_hash` | bytea | not null; unique; SHA-256 of the `state` |
 | `code_verifier` | text | not null; the PKCE code verifier |
@@ -1037,22 +1059,22 @@ Primary key (`connection_id`, `model`). Policies: `SELECT`, `INSERT` and
 `UPDATE` where `tenant_id = app_tenant_id()`; no `DELETE` but through its
 connection.
 
-### `mcp_server_events`
+### `mcp_server_events` (private)
 
 The event types of a remote MCP server, as last listed and as accepted
 (TSK-008, ADR-0106).
 
 | Column | Type | Notes |
 |---|---|---|
-| `tenant_id` | uuid | not null |
-| `server_id` | uuid | not null; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade |
+| `tenant_id`, `owner_id` | uuid | not null |
+| `server_id` | uuid | not null; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade |
 | `name` | text | not null; the server's name for the event type |
 | `listed` | jsonb | the type as last listed, `{description, inputSchema, payloadSchema, delivery}`; null when the last listing did not have it |
-| `accepted` | jsonb | the type as a tenant admin accepted it, `{description, inputSchema, payloadSchema}`; null when not accepted |
+| `accepted` | jsonb | the type as the server's owner accepted it, `{description, inputSchema, payloadSchema}`; null when not accepted |
 | `problem` | text | why the listed type cannot be accepted: `name`, `description_too_long`, `schema_too_large`, `too_many_events` or `no_supported_delivery` (neither `poll` nor `webhook`); else null |
 | `accepted_at` | timestamptz | set exactly when `accepted` is |
 
-Primary key (`server_id`, `name`). Policies as for `connections`. Listing
+Primary key (`server_id`, `name`). Listing
 the server again lists its event types as it lists its tools, with the same
 rules; a new `url` sets `accepted` to null in every row of the server.
 
@@ -1092,7 +1114,7 @@ The task grants of a task (TSK-004, TSK-005, ADR-0106).
 | `tenant_id`, `owner_id` | uuid | not null |
 | `task_id` | uuid | not null; (`tenant_id`, `owner_id`, `task_id`) references `tasks` on delete cascade |
 | `tool` | text | not null; the name the model knows the tool by: a `ToolName` of the API contract, or `<prefix>__<name>` of a remote MCP server's tool |
-| `server_id` | uuid | the server of a server's tool, else null; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade |
+| `server_id` | uuid | the server of a server's tool, else null; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade |
 | `arguments` | jsonb | for a fixed grant, the call's arguments, a JSON object, at most 4 KiB; null for an open grant |
 | `created_at` | timestamptz | not null |
 
@@ -1116,7 +1138,7 @@ The triggers of a task (TSK-003, TSK-007, TSK-008, DEV-015, ADR-0106, ADR-0150).
 | `recurrence` | text[] | for `schedule`, its lines of RFC 5545 recurrence, at most 5; empty for once; else null |
 | `next_fire_at` | timestamptz | for `schedule`, its next firing time, null once its last occurrence passed; indexed; else null |
 | `token_hash` | bytea | for `webhook`, the SHA-256 of its token; unique; else null |
-| `server_id` | uuid | for `mcp_event`, the server; (`tenant_id`, `server_id`) references `mcp_servers` on delete cascade; else null |
+| `server_id` | uuid | for `mcp_event`, one of the owner's servers; (`tenant_id`, `owner_id`, `server_id`) references `mcp_servers` on delete cascade; else null |
 | `server_generation` | uuid | for `mcp_event`, the server's `generation` when the subscription was made; a subscription of another generation is made again, with the owner's credential of the new one |
 | `event_name` | text | for `mcp_event`, the event type; else null |
 | `event_arguments` | jsonb | for `mcp_event`, the subscription's arguments, a JSON object of at most 4 KiB; else null |
@@ -1178,7 +1200,7 @@ session the event says was revoked. Payloads carry no content.
 
 `device_sessions`, `device_connections`, `device_calls`, `device_events`, `notification_subscriptions`, `passkey_challenges`, `folders`, `user_settings`, `memory_items`, `skills`, `skill_files`, `conversations`,
 `conversation_plans`, `conversation_messages`, `compaction_checkpoints`, `delegations`, `runs`, `run_followers`, `usage_ledger`,
-`audit_events`, `mcp_credentials`, `mcp_sign_ins`, `tasks`, `task_grants`,
+`audit_events`, `mcp_servers`, `mcp_server_tools`, `mcp_server_events`, `mcp_credentials`, `mcp_sign_ins`, `tasks`, `task_grants`,
 `task_triggers` and `task_firings` use the same policy for
 every operation:
 
@@ -1231,6 +1253,7 @@ keys, not by privileges of `sibillo_app`.
 | `audit_events` | `SELECT`, `INSERT`; `UPDATE` of `outcome`, `scope`, `reason` and `attempts`: an event is written when the call is decided and completed as it runs |
 | `connections` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `connection_models` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| `tenant_mcp_settings` | `SELECT`, `INSERT`, `UPDATE` |
 | `mcp_servers` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `mcp_server_tools` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `mcp_credentials` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |

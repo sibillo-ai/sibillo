@@ -128,24 +128,25 @@ address (ADR-0106).
 
 ## TSK-008: Events of remote MCP servers
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 2
 - **Verification:** integration, security
 
 The control plane MUST support the MCP Events extension
 (`io.modelcontextprotocol/events`) for remote MCP servers (AGT-019): it MUST
-list a server's event types, and a tenant admin MUST accept or withdraw each
-one, which is offered only while the server lists it unchanged, as for tools
-(AGT-028). A user MUST be able to give their task a trigger on an accepted
-event type of a server they may use, with the subscription's arguments, using
-their own server credential when the server needs one (AGT-030). The worker
+list a server's event types, and the server's owner MUST accept or withdraw
+each one, which is offered only while the server lists it unchanged, as for
+tools (AGT-028). A user MUST be able to give their task a trigger on an
+accepted event type of one of their own servers, with the subscription's
+arguments, using their server credential when the server needs one
+(AGT-030). The worker
 MUST receive events by polling, at most once a minute, and SHOULD receive them
 by webhooks when the instance has a public origin, accepting a delivery only
 with a valid Standard Webhooks signature with the subscription's own secret,
 a timestamp less than five minutes old and a delivery ID not seen before. An
 event MUST fire the task at most once, by its event ID, and its data MUST be
-bounded as tool results are (AGT-014) (ADR-0106).
+bounded as tool results are (AGT-014) (ADR-0106, ADR-0157).
 
 ## TSK-009: Limits on firing
 

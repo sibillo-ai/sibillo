@@ -245,8 +245,10 @@ signature against the instance's public key (RFC 8292).
 
 Tests never reach a real MCP server. The test suite serves its own on
 `127.0.0.1`, over Streamable HTTP, and adds it through the API as a remote MCP
-server of the test's tenant, set by a user who is the instance admin, since
-only such a server may use the loopback address (ADR-0099). The tests script
+server of a test user who is the instance admin, since only such a server may
+use the loopback address (ADR-0099), or of another user once a test lists its
+origin among the internal origins of that user's household (AGT-041,
+ADR-0157). The tests script
 its tools: their names, titles, descriptions, input schemas, annotations and
 results, an error result, a call that takes longer than the test's
 `SIBILLO_MCP_CALL_SECONDS`, and a tool that requires task execution; and

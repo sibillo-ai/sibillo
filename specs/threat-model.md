@@ -98,7 +98,7 @@ beyond keeping them configurable and updatable.
 | T-18 | The host egress rules disappear (firewall reload, reboot, manual change) while sandboxes run, leaving them unfiltered | — | SBX-015, OPS-002 |
 | T-19 | Run data stored by the durable execution engine, outside row-level security, is read across users or tenants, or survives deletion | X2 | TEN-009 |
 | T-20 | A client forges or replays approval decisions to run tools the user did not approve | X2, X4 | AGT-012, AUTH-004 |
-| T-21 | A framework capability fetches URLs, runs commands or reaches MCP servers from the control plane, bypassing the sandbox (SSRF to the LAN or host) | X1 | AGT-013, AGT-020, AGT-021, SBX-009 |
+| T-21 | A framework capability fetches URLs, runs commands or reaches MCP servers from the control plane, bypassing the sandbox (SSRF to the LAN or host) | X1 | AGT-013, AGT-019, AGT-020, AGT-021, AGT-041, SBX-009 |
 | T-22 | Active content in an artifact or a workspace file (scripts in a web page or SVG), possibly derived from untrusted content, runs with the user's session and calls the API or reads other data | X1 | ART-003, UX-002, UX-020 |
 | T-23 | Notifications leak conversation content to the push services of browser vendors | — | UX-004 |
 | T-39 | A user saves a notification subscription whose endpoint is an address of the instance or of the household network, so that the server sends requests there | X2 | UX-004, OBS-006 |
@@ -140,6 +140,7 @@ beyond keeping them configurable and updatable.
 | T-57 | Whoever holds a user's session or password for a while links an identity of their own at the identity provider, and keeps signing in after the session is revoked or the account reset | X2, X4 | AUTH-003, AUTH-013, AUTH-015, UX-050 |
 | T-58 | An attacker makes a victim's browser complete a sign-in through the identity provider that the attacker started, so that the victim works in the attacker's account and leaves their data there | X4 | AUTH-003, AUTH-005 |
 | T-59 | A stolen or injected authorization code, or a forged or replayed ID token, signs an attacker in as a user with a linked identity | X4 | AUTH-003, AUTH-006 |
+| T-60 | A user adds remote MCP servers at the household's internal origins, or at addresses that resolve to the household's network, to probe its services or the host, or to read what they answer | X2 | AGT-019, AGT-029, AGT-041 |
 
 ## The lethal trifecta in Sibillo
 
@@ -184,6 +185,15 @@ Prompts are never relied upon as a security boundary.
   provider disables the person, until it expires or is revoked (AUTH-003,
   ADR-0152).
 
+- **Tools accepted without reading.** The owner of a remote MCP server
+  reviews its tools, and the app offers every usable tool to accept; an
+  owner who accepts descriptions that carry injected instructions exposes
+  their own runs to them. Every call is still approved, and the trifecta
+  rule applies from the first result (AGT-018, AGT-028, ADR-0157).
+- **Internal origins open to every member.** Any member may add a server at
+  an origin the instance admin listed, and send MCP requests to any path of
+  it; what it answers reaches them only as tools or as the step of a failure
+  (AGT-041, T-60, ADR-0157).
 - **A device that runs as root.** A device whose owner chose `--root` or
   `--sudo` is administered by any command its user approves; the approval
   shows the command, but a user who approves without reading gives the
@@ -221,11 +231,10 @@ Prompts are never relied upon as a security boundary.
   show the link's host before it is clicked, but not the rest of the
   address, and following a link never asks (UX-002, ADR-0126).
 - **An OAuth mix-up through Sibillo's client documents.** A malicious
-  remote MCP server of the household can name its own client document of
-  Sibillo at an honest authorization server that reads them and does not
-  send `iss`, and obtain a code of that server for its token endpoint. It
-  needs a tenant admin to add the malicious server and a user to sign in to
-  it; redirect addresses and documents of each server stop every other form
+  remote MCP server can name its own client document of Sibillo at an
+  honest authorization server that reads them and does not send `iss`, and
+  obtain a code of that server for its token endpoint. It needs a user to
+  add the malicious server and sign in to it; redirect addresses and documents of each server stop every other form
   of the mix-up (AGT-031, ADR-0122).
 - **Exfiltration from a compromised sandbox.** A sandbox whose conversation
   has internet access can send out the data it contains. This is bounded to
