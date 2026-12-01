@@ -1,8 +1,9 @@
-"""Encryption of the API keys of model configurations (MOD-002, ADR-0051).
+"""Encryption of the secrets stored in the database (MOD-002, ADR-0051, ADR-0099, ADR-0156).
 
 AES-256-GCM under the key of `SIBILLO_SECRET_KEY`. The identifier of the
-configuration is the associated data, so a ciphertext copied to another
-configuration does not decrypt.
+row is the associated data, so a ciphertext copied to another row does not
+decrypt. A stored secret starts with the byte of its format, so that a new
+key or algorithm can take another one later.
 """
 
 from __future__ import annotations
@@ -13,16 +14,28 @@ import uuid
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 NONCE_BYTES = 12
+# The format of a stored secret: this byte, a 12-byte nonce, and the ciphertext with its tag (ADR-0156).
+FORMAT = b"\x01"
+
+
+def _seal(key: bytes, plaintext: str, associated: bytes) -> bytes:
+    nonce = os.urandom(NONCE_BYTES)
+    return FORMAT + nonce + AESGCM(key).encrypt(nonce, plaintext.encode(), associated)
+
+
+def _open(key: bytes, stored: bytes, associated: bytes) -> str:
+    if stored[:1] != FORMAT:
+        raise ValueError("the stored secret is of another format than this version of Sibillo reads")
+    nonce, sealed = stored[1 : 1 + NONCE_BYTES], stored[1 + NONCE_BYTES :]
+    return AESGCM(key).decrypt(nonce, sealed, associated).decode()
 
 
 def encrypt(key: bytes, configuration_id: uuid.UUID, plaintext: str) -> bytes:
-    nonce = os.urandom(NONCE_BYTES)
-    return nonce + AESGCM(key).encrypt(nonce, plaintext.encode(), configuration_id.bytes)
+    return _seal(key, plaintext, configuration_id.bytes)
 
 
 def decrypt(key: bytes, configuration_id: uuid.UUID, ciphertext: bytes) -> str:
-    nonce, sealed = ciphertext[:NONCE_BYTES], ciphertext[NONCE_BYTES:]
-    return AESGCM(key).decrypt(nonce, sealed, configuration_id.bytes).decode()
+    return _open(key, ciphertext, configuration_id.bytes)
 
 
 def _labelled(row_id: uuid.UUID, label: str) -> bytes:
@@ -31,10 +44,8 @@ def _labelled(row_id: uuid.UUID, label: str) -> bytes:
 
 def encrypt_labelled(key: bytes, row_id: uuid.UUID, label: str, plaintext: str) -> bytes:
     """Encrypt one of a row's secrets, with the row's ID and the secret's label as associated data (ADR-0099)."""
-    nonce = os.urandom(NONCE_BYTES)
-    return nonce + AESGCM(key).encrypt(nonce, plaintext.encode(), _labelled(row_id, label))
+    return _seal(key, plaintext, _labelled(row_id, label))
 
 
 def decrypt_labelled(key: bytes, row_id: uuid.UUID, label: str, ciphertext: bytes) -> str:
-    nonce, sealed = ciphertext[:NONCE_BYTES], ciphertext[NONCE_BYTES:]
-    return AESGCM(key).decrypt(nonce, sealed, _labelled(row_id, label)).decode()
+    return _open(key, ciphertext, _labelled(row_id, label))

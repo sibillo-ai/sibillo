@@ -661,7 +661,12 @@ async def create_connection(
 async def list_connections(identity: Authenticated, engine: Engine) -> schemas.ConnectionList:
     _check_admin(identity)
     async with transaction(engine, identity) as connection:
-        rows = (await connection.execute(text(f"SELECT {COLUMNS} FROM connections c ORDER BY c.name, c.id"))).all()  # noqa: S608
+        rows = (
+            await connection.execute(
+                # Names sort as people read them, at query time; the database orders by code point (ADR-0156).
+                text(f'SELECT {COLUMNS} FROM connections c ORDER BY c.name COLLATE "und-x-icu", c.id')  # noqa: S608
+            )
+        ).all()
     return schemas.ConnectionList(items=[_connection(row) for row in rows])
 
 
@@ -982,7 +987,7 @@ async def list_models(identity: Authenticated, engine: Engine, secret: SecretKey
                     " c.models_refreshed_at < now() - make_interval(secs => :age) AS stale"
                     " FROM connection_models m JOIN connections c ON c.id = m.connection_id"
                     " LEFT JOIN served_context_windows s ON s.connection_id = m.connection_id AND s.model = m.model"
-                    " ORDER BY c.name, c.id, m.position"
+                    ' ORDER BY c.name COLLATE "und-x-icu", c.id, m.position'
                 ),
                 {"age": REFRESH_SECONDS},
             )

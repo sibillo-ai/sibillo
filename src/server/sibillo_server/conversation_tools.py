@@ -145,7 +145,10 @@ async def list_tasks(ctx: RunContext[RunDeps]) -> str:
     async with transaction(deps.engine, deps.identity) as connection:
         tasks = (
             await connection.execute(
-                text("SELECT id, name, instructions, time_zone, paused_at FROM tasks ORDER BY name, id")
+                text(
+                    "SELECT id, name, instructions, time_zone, paused_at FROM tasks"
+                    ' ORDER BY name COLLATE "und-x-icu", id'
+                )
             )
         ).all()
         listed: list[dict[str, Any]] = []

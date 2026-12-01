@@ -10,7 +10,9 @@ CREATE ROLE sibillo_owner LOGIN PASSWORD :'owner_password'
   NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE;
 CREATE ROLE sibillo_app LOGIN PASSWORD :'app_password'
   NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT;
-CREATE DATABASE sibillo OWNER sibillo_owner;
+-- A locale that never changes with the image's operating system, so that no index on text needs rebuilding (ADR-0156).
+CREATE DATABASE sibillo OWNER sibillo_owner TEMPLATE template0 ENCODING 'UTF8'
+  LOCALE_PROVIDER builtin BUILTIN_LOCALE 'C.UTF-8' LOCALE 'C.UTF-8';
 REVOKE ALL ON DATABASE sibillo FROM PUBLIC;
 GRANT CONNECT ON DATABASE sibillo TO sibillo_app;
 SQL

@@ -123,6 +123,7 @@ from sibillo_server.settings import BUILT_IN_BASE_INSTRUCTIONS
 from sibillo_server.skills import TOOLS as SKILL_TOOLS
 from sibillo_server.skills import RunSkills, run_skills, sandbox_preparer
 from sibillo_server.task_policy import Grant
+from sibillo_server.task_runner import FIRING_WORKFLOW
 from sibillo_server.task_runner import configure as configure_tasks
 from sibillo_server.task_runner import sweep as sweep_tasks
 from sibillo_server.task_tools import TOOLS as TASK_TOOLS
@@ -1314,6 +1315,85 @@ async def _fail_abandoned_runs() -> None:
         logger.warning("run %s was left active by a crash, and is failed", row.run_id)
 
 
+# What the workflows of an earlier release may still be: started, or queued and not yet started (ADR-0155).
+INTERRUPTED_STATUSES = ["PENDING", "ENQUEUED"]
+
+
+async def end_interrupted_runs() -> None:
+    """End the runs, delegated runs and firings whose workflows another application version left, which this one
+    cannot recover: an update interrupted them (OPS-005, ADR-0155, ADR-0156).
+
+    Run and delegation workflows are cancelled, and their runs failed with `run.worker_lost` under their owner's
+    request context; firing workflows are deleted, so that a waiting firing starts again under this version.
+    """
+    left = [
+        status
+        for status in await DBOS.list_workflows_async(
+            status=INTERRUPTED_STATUSES,
+            name=[RUN_WORKFLOW, DELEGATION_WORKFLOW, FIRING_WORKFLOW],
+            load_input=False,
+            load_output=False,
+        )
+        if status.app_version != APPLICATION_VERSION
+    ]
+    if not left:
+        return
+    runs = [status.workflow_id for status in left if status.name == RUN_WORKFLOW]
+    for status in left:
+        if status.name in (RUN_WORKFLOW, DELEGATION_WORKFLOW):
+            await DBOS.cancel_workflow_async(status.workflow_id)
+    firings = [status.workflow_id for status in left if status.name == FIRING_WORKFLOW]
+    if firings:
+        await DBOS.delete_workflows_async(firings)
+    async with transaction(_engine(), None) as connection:
+        found = (
+            await connection.execute(
+                text("SELECT * FROM active_runs(CAST(:ids AS uuid[]))"), {"ids": [uuid.UUID(run) for run in runs]}
+            )
+        ).all()
+    for row in found:
+        owner = Identity(
+            session_id=uuid.UUID(int=0),
+            user_id=row.owner_id,
+            tenant_id=row.tenant_id,
+            role="member",
+            instance_admin=False,
+        )
+        async with transaction(_engine(), owner) as connection:
+            conversation_id = (
+                await connection.execute(
+                    text(
+                        "UPDATE runs SET status = CASE WHEN status = 'cancelled' THEN status ELSE 'failed' END,"
+                        " error_code = CASE WHEN status = 'cancelled' THEN error_code ELSE 'run.worker_lost' END,"
+                        " finished_at = now()"
+                        " WHERE id = :id AND (status IN ('queued', 'running') OR finished_at IS NULL)"
+                        " RETURNING conversation_id"
+                    ),
+                    {"id": row.run_id},
+                )
+            ).scalar_one_or_none()
+            if conversation_id is None:
+                continue
+            await connection.execute(
+                text(
+                    "UPDATE delegations SET status = 'failed', error_code = 'run.worker_lost', finished_at = now()"
+                    " WHERE run_id = :id AND status IN ('queued', 'running')"
+                ),
+                {"id": row.run_id},
+            )
+            await connection.execute(
+                text(
+                    "UPDATE task_firings SET status = 'done', finished_at = now(), event = NULL"
+                    " WHERE conversation_id = :id AND status = 'running'"
+                ),
+                {"id": conversation_id},
+            )
+            await announce(
+                connection, owner, change_event("run_finished", conversation_id=conversation_id, run_id=row.run_id)
+            )
+        logger.warning("run %s was interrupted by an update of Sibillo, and is failed", row.run_id)
+
+
 # A temporary conversation is deleted a day after its last activity (CNV-011, ADR-0082).
 TEMPORARY_HOURS = 24
 
@@ -1433,6 +1513,8 @@ async def _approval_loop(seconds: int) -> None:
         try:
             await _deny_expired_approvals()
             await _fail_abandoned_runs()
+            # Also a run the earlier API queued as it stopped, after this worker started (ADR-0155).
+            await end_interrupted_runs()
         except Exception:
             logger.exception("the sweep for expired approvals failed")
         await asyncio.sleep(seconds)

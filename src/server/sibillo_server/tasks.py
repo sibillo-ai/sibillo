@@ -579,7 +579,10 @@ async def create_task(
 @router.get("/tasks", response_model=schemas.TaskList)
 async def list_tasks(identity: Authenticated, engine: Engine) -> schemas.TaskList:
     async with transaction(engine, identity) as connection:
-        ids = [row.id for row in await connection.execute(text("SELECT id FROM tasks ORDER BY name, id"))]
+        ids = [
+            row.id
+            for row in await connection.execute(text('SELECT id FROM tasks ORDER BY name COLLATE "und-x-icu", id'))
+        ]
         return schemas.TaskList(items=[await task_response(connection, await find_task(connection, i)) for i in ids])
 
 

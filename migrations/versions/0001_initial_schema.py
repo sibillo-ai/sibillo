@@ -742,7 +742,6 @@ TABLES = [
       owner_id uuid NOT NULL,
       title text NOT NULL,
       active_run_id uuid,
-      usage jsonb,
       pending_interrupts jsonb,
       approvals_expire_at timestamptz,
       temporary boolean NOT NULL DEFAULT false,
@@ -1554,6 +1553,19 @@ PRE_AUTHENTICATION_FUNCTIONS = [
         AND r.created_at < now() - make_interval(hours => $1)
     $$
     """,
+    # Runs whose workflows an update interrupted (OPS-005, ADR-0155): identifiers only, across tenants, so the
+    # worker ends each under its owner's context.
+    """
+    CREATE FUNCTION active_runs(run_ids uuid[])
+    RETURNS TABLE (run_id uuid, tenant_id uuid, owner_id uuid)
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path = pg_catalog, pg_temp
+    AS $$
+      SELECT r.id, r.tenant_id, r.owner_id FROM public.runs r
+      WHERE r.id = ANY ($1)
+        AND (r.status IN ('queued', 'running') OR (r.status = 'cancelled' AND r.finished_at IS NULL))
+    $$
+    """,
     # Temporary conversations to delete (CNV-011, ADR-0082): identifiers only,
     # across tenants, so the worker deletes each under its owner's context.
     """
@@ -2273,7 +2285,7 @@ PRIVILEGES = [
       auth_record_login_attempt(text, inet, boolean), auth_check_login_attempt(text, inet), auth_take_sign_in(bytea),
       auth_start_identity_sign_in(text, bytea, bytea, text, text, inet), auth_take_identity_sign_in(bytea),
       auth_find_identity(text, text),
-      retention_expired_runs(integer), abandoned_runs(integer),
+      retention_expired_runs(integer), abandoned_runs(integer), active_runs(uuid[]),
       expired_temporary_conversations(integer), expired_approvals(), default_model_configured(),
       due_task_triggers(), waiting_task_firings(), find_webhook_trigger(bytea), find_event_subscription(uuid)
       TO sibillo_app

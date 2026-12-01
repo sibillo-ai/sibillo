@@ -600,7 +600,7 @@ async def list_skills(identity: Authenticated, engine: Engine) -> schemas.Skills
         rows = await connection.execute(
             text(
                 f"SELECT {SKILL_COLUMNS} FROM skills s"  # noqa: S608
-                " LEFT JOIN conversations c ON c.id = s.conversation_id ORDER BY s.name"
+                ' LEFT JOIN conversations c ON c.id = s.conversation_id ORDER BY s.name COLLATE "und-x-icu"'
             )
         )
         own = [_own(row) for row in rows]
@@ -1053,7 +1053,7 @@ async def run_skills(connection: AsyncConnection, disabled: Iterable[str]) -> tu
     rows = await connection.execute(
         text(
             "SELECT s.id, s.name, s.untrusted, f.content FROM skills s JOIN skill_files f ON f.skill_id = s.id"
-            " AND f.path = 'SKILL.md' WHERE s.enabled ORDER BY s.name"
+            " AND f.path = 'SKILL.md' WHERE s.enabled ORDER BY s.name COLLATE \"und-x-icu\""
         )
     )
     skills += [RunSkill(row.name, bytes(row.content), row.untrusted, row.id) for row in rows if row.name not in off]

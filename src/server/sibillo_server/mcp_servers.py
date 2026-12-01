@@ -144,7 +144,12 @@ def _server(row: Any) -> Server:
 async def servers_of(connection: AsyncConnection, *, enabled_only: bool = False) -> list[Server]:
     """The household's servers, by name; row-level security scopes them to the tenant."""
     where = " WHERE enabled" if enabled_only else ""
-    rows = (await connection.execute(text(f"SELECT {SERVER_COLUMNS} FROM mcp_servers{where} ORDER BY name, id"))).all()  # noqa: S608
+    rows = (
+        await connection.execute(
+            # Names sort as people read them, at query time; the database orders by code point (ADR-0156).
+            text(f'SELECT {SERVER_COLUMNS} FROM mcp_servers{where} ORDER BY name COLLATE "und-x-icu", id')  # noqa: S608
+        )
+    ).all()
     return [_server(row) for row in rows]
 
 

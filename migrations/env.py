@@ -35,9 +35,9 @@ def _url() -> str:
 
 
 def _run_migrations(connection: Connection) -> None:
-    # Each migration commits on its own, so a failure leaves the database at
-    # the last revision that completed.
-    context.configure(connection=connection, transaction_per_migration=True)
+    # Every pending revision in one transaction: an upgrade that fails leaves the
+    # database at the revision it had, which the earlier release still runs on (ADR-0155).
+    context.configure(connection=connection, transaction_per_migration=False)
     with context.begin_transaction():
         context.run_migrations()
 

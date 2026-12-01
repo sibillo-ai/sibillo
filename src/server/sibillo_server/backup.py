@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 from collections.abc import AsyncGenerator, Sequence
@@ -35,7 +36,14 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from sibillo_server.config import BackupConfiguration
 from sibillo_server.database import create_engine
-from sibillo_server.durable import APPLICATION_VERSION
+from sibillo_server.releases import (
+    alembic_ini,
+    database_revisions,
+    is_release,
+    migration_revisions,
+    release_version,
+    version_key,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -244,10 +252,9 @@ def check_plain_archive(plain: Path, backup_key: str, destination: Path) -> Path
             manifest = json.loads(manifest_bytes)
         except ValueError as error:
             raise BackupError("the archive's manifest is not JSON") from error
-        if manifest.get("version") != APPLICATION_VERSION:
-            raise BackupError(
-                f"the archive was made by Sibillo {manifest.get('version')}, and this is {APPLICATION_VERSION}"
-            )
+        refused = _refused_version(manifest.get("version"), manifest.get("revision"))
+        if refused is not None:
+            raise BackupError(refused)
         listed: dict[str, Any] = manifest.get("entries", {})
         for name, member in members.items():
             if name in (MANIFEST, MAC):
@@ -266,6 +273,23 @@ def check_plain_archive(plain: Path, backup_key: str, destination: Path) -> Path
         if not path.is_file() or path.stat().st_size != entry["size"] or _sha256(path) != entry["sha256"]:
             raise BackupError(f"the archive's {name} does not match its manifest")
     return destination
+
+
+def _refused_version(version: object, revision: object) -> str | None:
+    """Why a restore refuses an archive of this version and database revision, or None when it upgrades it: its own
+    version's, or an earlier release's whose revision is one of its migrations (OPS-005, ADR-0155)."""
+    own = release_version()
+    if version == own:
+        return None
+    made = f"the archive was made by Sibillo {version}, and this is {own}"
+    if not isinstance(version, str) or not is_release(version):
+        return f"{made}: only the archives of releases, not pre-releases, are restored into another version"
+    made_key, own_key = version_key(version), version_key(own)
+    if made_key is None or own_key is None or made_key > own_key:
+        return f"{made}: restore it with that version or a later one"
+    if not isinstance(revision, str) or revision not in migration_revisions():
+        return f"{made}, whose database revision {revision} this version does not know"
+    return None
 
 
 def _sha256(path: Path) -> str:
@@ -347,8 +371,11 @@ async def make_backup(configuration: BackupConfiguration) -> Path:
             )
         entries = sorted(path for path in contents.rglob("*") if path.is_file())
         checksums = {path: await asyncio.to_thread(_sha256, path) for path in entries}
+        revisions = await database_revisions(configuration.database_url)
         manifest = {
-            "version": APPLICATION_VERSION,
+            "version": release_version(),
+            # The database's revision, which tells a later version whether it can upgrade it (ADR-0155).
+            "revision": min(revisions) if revisions else None,
             "created": created.isoformat(timespec="seconds"),
             "database_taken": database_taken,
             "workspaces_taken": _now(),
@@ -527,18 +554,18 @@ async def restore(configuration: BackupConfiguration, archive: Path, env_file: P
             raise BackupError("the database has users: restore only into a fresh installation")
         database, password = _libpq(configuration.database_url)
         async with database_to_itself(engine):
+            # Everything of the installation's schema goes first: an earlier release's archive does not hold the
+            # objects a later schema added, which `pg_restore --clean` would leave beside it (ADR-0155).
+            async with engine.begin() as connection:
+                await connection.execute(text("DROP OWNED BY sibillo_owner"))
             await asyncio.to_thread(
                 _tool,
-                [
-                    "pg_restore",
-                    "--clean",
-                    "--if-exists",
-                    "--single-transaction",
-                    f"--dbname={database}",
-                    str(contents / DATABASE),
-                ],
+                ["pg_restore", "--single-transaction", f"--dbname={database}", str(contents / DATABASE)],
                 environment=password,
             )
+        if env_file is not None:
+            # An earlier release's database, upgraded as `migrate` does, as the owner (OPS-005, ADR-0155).
+            await asyncio.to_thread(_upgrade, configuration.database_url, env_file)
         for path in sorted((contents / "workspaces").glob("*/*/*.tar")):
             await _import_workspace(configuration, f"{path.parent.parent.name}/{path.parent.name}/{path.stem}", path)
         if env_file is not None:
@@ -546,6 +573,25 @@ async def restore(configuration: BackupConfiguration, archive: Path, env_file: P
     finally:
         await engine.dispose()
         await asyncio.to_thread(shutil.rmtree, folder, True)
+
+
+def _upgrade(superuser_url: str, env_file: Path) -> None:
+    """Migrate the restored database as `sibillo_owner`, whose password the installation's `.env` holds."""
+    values = dict(
+        line.split("=", 1) for line in env_file.read_text().splitlines() if "=" in line and not line.startswith("#")
+    )
+    password = values.get("SIBILLO_OWNER_PASSWORD", "").strip()
+    if not password:
+        raise BackupError(f"{env_file} has no SIBILLO_OWNER_PASSWORD to migrate the restored database with")
+    parts = urlsplit(superuser_url.replace("postgres://", "postgresql://", 1))
+    host = parts.hostname or ""
+    netloc = f"sibillo_owner:{quote(password, safe='')}@{host}" + (f":{parts.port}" if parts.port else "")
+    owner_url = urlunsplit(("postgresql", netloc, parts.path, "", ""))
+    # The migrations' own command, in a process of its own: the URL is in its environment, never on a command line.
+    _tool(
+        [sys.executable, "-m", "alembic", "-c", str(alembic_ini()), "upgrade", "head"],
+        environment={"SIBILLO_DATABASE_URL": owner_url},
+    )
 
 
 async def restore_workspace(configuration: BackupConfiguration, archive: Path, username: str) -> None:
