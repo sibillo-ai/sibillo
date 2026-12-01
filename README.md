@@ -112,6 +112,14 @@ The web app now opens at `http://127.0.0.1:8080/` on the server itself, and
 the API answers at `http://127.0.0.1:8080/v1`; `curl
 http://127.0.0.1:8080/v1/health` says `degraded` until a model is configured.
 
+The API is described by [its contract](specs/contracts/openapi.yaml), which
+scripts and other clients can rely on: from the first release, `0.1.0`, it
+changes within `/v1` only by additions, a client ignores the properties,
+event types and values it does not know, and what a better operation or
+property replaces is marked deprecated and stays until a new major version,
+served beside `/v1` for at least six months. Alpha releases promise nothing
+(API-005, ADR-0153).
+
 The Compose file follows the channel `alpha`, the newest alpha release; set
 `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to stay
 on one version. Each image is signed by the project's release workflow, and

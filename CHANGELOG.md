@@ -5,7 +5,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Until 1.0.0, minor versions may contain breaking changes; each one will come
-with migration notes.
+with migration notes. The public API is the exception: from 0.1.0 on, it
+stays compatible within its major version (API-005).
 
 ## [Unreleased]
 
@@ -26,6 +27,12 @@ with migration notes.
 
 ### Added
 
+- A promise to the API's clients from the first release on: the API
+  changes within `/v1` only by additions, what is replaced stays as
+  deprecated until a new major version, and each release keeps its
+  contract in `specs/contracts/released/`, which CI compares every change
+  with (API-005, ADR-0153). The release check refuses a release without
+  it.
 - Signing in through the household's identity provider: the instance
   administrator sets an OpenID Connect provider, such as Authelia or
   Keycloak, with `SIBILLO_OIDC_ISSUER`, `SIBILLO_OIDC_CLIENT_ID`,
