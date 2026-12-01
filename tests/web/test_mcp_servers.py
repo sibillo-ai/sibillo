@@ -1,4 +1,4 @@
-"""Remote MCP servers in the web client (UX-029, AGT-018, AGT-028 to AGT-031, AGT-041, ADR-0157).
+"""Remote MCP servers in the web client (UX-029, AGT-018, AGT-028 to AGT-031, AGT-041, TSK-008, ADR-0157).
 
 The servers are the tests' own (tests/support/mcp.py), on the loopback address, which the household's instance
 admin opens as an internal origin. The model the tests serve calls a server's tool when a message is
@@ -18,7 +18,7 @@ from playwright.sync_api import Browser, Locator, Page, expect
 from tests.support.accounts import Account, body, create_account, create_tenant, login
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.mcp import McpService, tool
+from tests.support.mcp import McpService, event_type, tool
 from tests.support.mcp_servers import add_server, get_server, internal_origin, open_to_household, ready, tools_of
 from tests.support.server import Server, free_port
 from tests.web.conftest import accessibility_violations, sign_in
@@ -111,6 +111,62 @@ def test_every_tool_of_a_long_list_can_be_reached_and_accepted(
         page.mouse.wheel(0, 400)
     expect(last).to_be_in_viewport()
     expect(review.get_by_role("button", name="Use the chosen tools")).to_be_in_viewport()
+
+
+@pytest.mark.spec("UX-029", "TSK-008", "UX-007")
+def test_a_user_reviews_and_accepts_the_event_types_of_a_server_beside_its_tools(
+    page: Page, server: Server, user: Account, mcp_service: McpService
+) -> None:
+    mcp = mcp_service.new(
+        event_types=[
+            event_type("mail.received", description="Happens when a mail arrives."),
+            event_type("mail.flagged"),
+        ]
+    )
+    token = login(server, user)
+    # Its tools are accepted already; its event types never were.
+    added = ready(server, token, mcp)
+    name = added["name"]
+    sign_in(page, user)
+    page.goto("/settings?section=services")
+    page.get_by_role("button", name=f"Review the tools of {name}").click()
+    review = page.get_by_role("dialog", name=f"Tools and events of {name}")
+    expect(review.get_by_role("checkbox", name="Accept Turn on")).to_be_checked(timeout=30_000)
+    # Each event type with its description and the schemas of its arguments and of its data, every usable one chosen.
+    expect(review).to_contain_text("Happens when a mail arrives.")
+    expect(review).to_contain_text('"folder"')
+    expect(review).to_contain_text('"subject"')
+    received = review.get_by_role("checkbox", name="Accept the event mail.received")
+    flagged = review.get_by_role("checkbox", name="Accept the event mail.flagged")
+    expect(received).to_be_checked()
+    expect(flagged).to_be_checked()
+    flagged.uncheck()
+    assert accessibility_violations(page) == []
+    review.get_by_role("button", name="Use the chosen tools and events").click()
+    expect(review).to_have_count(0)
+    stored = get_server(server, token, added["id"])
+    assert {item["name"]: item["status"] for item in stored["event_types"]} == {
+        "mail.received": "accepted",
+        "mail.flagged": "not_accepted",
+    }
+    assert {item["status"] for item in stored["tools"]} == {"accepted"}
+    entry = page.get_by_role("region", name=name)
+    expect(entry).to_contain_text("Events: mail.received")
+    # An event type that changes is shown as changed, and the server as needing review.
+    mcp.change_event_type("mail.received", description="Happens when a mail arrives, and forwards it.")
+    entry.get_by_role("button", name=f"Refresh {name}").click()
+    expect(entry).to_contain_text("Needs review", timeout=30_000)
+    entry.get_by_role("button", name=f"Review the tools of {name}").click()
+    review = page.get_by_role("dialog", name=f"Tools and events of {name}")
+    expect(review).to_contain_text("Changed")
+    expect(review).to_contain_text("forwards it")
+    received = review.get_by_role("checkbox", name="Accept the event mail.received")
+    expect(received).not_to_be_checked()
+    received.check()
+    review.get_by_role("button", name="Use the chosen tools and events").click()
+    expect(review).to_have_count(0)
+    stored = get_server(server, token, added["id"])
+    assert {item["name"]: item["status"] for item in stored["event_types"]}["mail.received"] == "accepted"
 
 
 @pytest.mark.spec("UX-029", "AGT-029", "AGT-030", "UX-007")

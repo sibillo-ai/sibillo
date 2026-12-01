@@ -292,9 +292,16 @@ class McpService:
     servers: dict[str, McpServer] = field(default_factory=dict[str, McpServer])
     lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
 
-    def new(self, *, auth: str = "none", tools: list[dict[str, Any]] | None = None) -> McpServer:
-        """A new scripted server, by default with the tools `turn_on` and `turn_off`."""
+    def new(
+        self,
+        *,
+        auth: str = "none",
+        tools: list[dict[str, Any]] | None = None,
+        event_types: list[dict[str, Any]] | None = None,
+    ) -> McpServer:
+        """A new scripted server, by default with the tools `turn_on` and `turn_off` and no event types."""
         server = McpServer(self, secrets.token_hex(6), auth=auth)
+        server.event_types = event_types or []
         server.tools = (
             tools
             if tools is not None
