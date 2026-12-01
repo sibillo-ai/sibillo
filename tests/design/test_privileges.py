@@ -196,6 +196,8 @@ OWNER_POLICIES = {
     "tasks": {"SELECT"},
     "task_triggers": {"SELECT"},
     "task_firings": {"SELECT"},
+    # Whether a household allows remote MCP servers, for the functions of tasks (AGT-029, ADR-0157).
+    "tenant_mcp_settings": {"SELECT"},
 }
 
 
