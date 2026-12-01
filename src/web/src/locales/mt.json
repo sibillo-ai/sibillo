@@ -1076,6 +1076,8 @@
       "denied": "L-admin tad-dar tiegħek ħadlek is-servers MCP: is-servers tiegħek mhumiex użati, u ma jistax jiżdied wieħed.",
       "tools": "Għodod: {{tools}}",
       "noTools": "Għadha ma ntgħażlet l-ebda għodda.",
+      "events": "Avvenimenti: {{events}}",
+      "noEvents": "Għadu ma ntgħażel l-ebda avveniment.",
       "needsReview": "Jeħtieġ reviżjoni",
       "callback": "Callback biex tirreġistra fis-servizz:",
       "review": "Irrevedi l-għodod",
@@ -1161,7 +1163,24 @@
         "requires_tasks": "Taħdem biss bħala kompitu fl-isfond, li Sibillo ma jappoġġjax.",
         "hidden_characters": "Isimha, it-titlu jew id-deskrizzjoni tagħha fihom karattri li ma tistax tarahom, jew li jbiddlu l-ordni li taqra biha."
       },
-      "use": "Uża l-għodod magħżula"
+      "use": "Uża l-għodod magħżula",
+      "titleWithEvents": "L-għodod u l-avvenimenti ta' {{name}}",
+      "tools": "Għodod",
+      "events": "Avvenimenti",
+      "eventsHint": "Kompitu jista' jibda meta s-server jirrapporta avveniment li taċċetta, u jaqra d-dejta tal-avveniment. Avveniment li jinbidel ma jibda l-ebda kompitu sakemm terġa' taċċettah.",
+      "acceptEvent": "Aċċetta l-avveniment {{name}}",
+      "arguments": "Il-parametri li l-kompitu jagħtih",
+      "payload": "Id-dejta li jġib",
+      "eventGoneHint": "Is-server ma għadux jelenka dan l-avveniment.",
+      "eventsListedAgain": "L-avvenimenti tas-server inbidlu mill-aħħar darba li rajthom: erġa' ħares lejhom.",
+      "eventProblems": {
+        "name": "Isimu twil wisq jew fih karattri li Sibillo ma taċċettax.",
+        "description_too_long": "Id-deskrizzjoni tiegħu hija itwal minn 4,000 karattru.",
+        "schema_too_large": "Waħda mill-iskemi tiegħu hija deskritta f'aktar minn 16 KB.",
+        "too_many_events": "Is-server jelenka aktar minn 100 avveniment.",
+        "no_supported_delivery": "Is-server ma jibagħtux la permezz ta' polling u lanqas permezz ta' webhook."
+      },
+      "useWithEvents": "Uża l-għodod u l-avvenimenti magħżula"
     },
     "household": {
       "title": "Servers MCP",

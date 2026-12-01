@@ -1028,6 +1028,8 @@
       "denied": "O administrador do teu fogar retirouche os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
       "tools": "Ferramentas: {{tools}}",
       "noTools": "Aínda non hai ningunha ferramenta escollida.",
+      "events": "Eventos: {{events}}",
+      "noEvents": "Aínda non hai ningún evento escollido.",
       "needsReview": "Necesita revisión",
       "callback": "URL de retorno que rexistrar no servizo:",
       "review": "Revisar ferramentas",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Só funciona como tarefa en segundo plano, que Sibillo non admite.",
         "hidden_characters": "O seu nome, título ou descrición contén caracteres que non podes ver, ou que cambian a orde de lectura."
       },
-      "use": "Usar as ferramentas escollidas"
+      "use": "Usar as ferramentas escollidas",
+      "titleWithEvents": "Ferramentas e eventos de {{name}}",
+      "tools": "Ferramentas",
+      "events": "Eventos",
+      "eventsHint": "Unha tarefa pode comezar cando o servidor informe dun evento que aceptes, e le os datos do evento. Un evento que cambia non inicia ningunha tarefa ata que o aceptes de novo.",
+      "acceptEvent": "Aceptar o evento {{name}}",
+      "arguments": "Axustes que lle dá unha tarefa",
+      "payload": "Datos que achega",
+      "eventGoneHint": "O servidor xa non lista este evento.",
+      "eventsListedAgain": "Os eventos do servidor cambiaron desde que os viches: míraos de novo.",
+      "eventProblems": {
+        "name": "O seu nome é demasiado longo ou ten caracteres que Sibillo non acepta.",
+        "description_too_long": "A súa descrición ten máis de 4.000 caracteres.",
+        "schema_too_large": "Un dos seus esquemas descríbese en máis de 16 KB.",
+        "too_many_events": "O servidor lista máis de 100 eventos.",
+        "no_supported_delivery": "O servidor non o entrega nin por consulta periódica nin por webhook."
+      },
+      "useWithEvents": "Usar as ferramentas e os eventos escollidos"
     },
     "household": {
       "title": "Servidores MCP",

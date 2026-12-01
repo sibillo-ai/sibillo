@@ -1044,6 +1044,8 @@
       "denied": "L'administrateur de ton foyer t'a retiré les serveurs MCP : tes serveurs ne sont pas utilisés, et aucun ne peut être ajouté.",
       "tools": "Outils : {{tools}}",
       "noTools": "Aucun outil choisi pour l'instant.",
+      "events": "Événements : {{events}}",
+      "noEvents": "Aucun événement choisi pour l'instant.",
       "needsReview": "À vérifier",
       "callback": "URL de rappel à enregistrer auprès du service :",
       "review": "Vérifier les outils",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Il ne fonctionne qu'en tâche d'arrière-plan, ce que Sibillo ne prend pas en charge.",
         "hidden_characters": "Son nom, son titre ou sa description contient des caractères que tu ne peux pas voir, ou qui changent l'ordre de lecture."
       },
-      "use": "Utiliser les outils choisis"
+      "use": "Utiliser les outils choisis",
+      "titleWithEvents": "Outils et événements de {{name}}",
+      "tools": "Outils",
+      "events": "Événements",
+      "eventsHint": "Une tâche peut démarrer lorsque le serveur signale un événement que tu acceptes, et elle lit les données de l'événement. Un événement qui change ne démarre aucune tâche tant que tu ne l'acceptes pas à nouveau.",
+      "acceptEvent": "Accepter l'événement {{name}}",
+      "arguments": "Paramètres que lui donne une tâche",
+      "payload": "Données qu'il apporte",
+      "eventGoneHint": "Le serveur ne liste plus cet événement.",
+      "eventsListedAgain": "Les événements du serveur ont changé depuis que tu les as vus : regarde-les à nouveau.",
+      "eventProblems": {
+        "name": "Son nom est trop long ou contient des caractères que Sibillo n'accepte pas.",
+        "description_too_long": "Sa description dépasse 4 000 caractères.",
+        "schema_too_large": "L'un de ses schémas est décrit sur plus de 16 Ko.",
+        "too_many_events": "Le serveur liste plus de 100 événements.",
+        "no_supported_delivery": "Le serveur ne le transmet ni par interrogation périodique ni par webhook."
+      },
+      "useWithEvents": "Utiliser les outils et événements choisis"
     },
     "household": {
       "title": "Serveurs MCP",

@@ -1012,6 +1012,8 @@
       "denied": "你的家庭管理員已收回你的 MCP 伺服器：你的伺服器不會被使用，也無法新增。",
       "tools": "工具：{{tools}}",
       "noTools": "尚未選擇任何工具。",
+      "events": "事件：{{events}}",
+      "noEvents": "尚未選擇任何事件。",
       "needsReview": "需要檢視",
       "callback": "要在服務上登記的回呼網址：",
       "review": "檢視工具",
@@ -1097,7 +1099,24 @@
         "requires_tasks": "它只能以背景任務運作，Sibillo 不支援這種方式。",
         "hidden_characters": "名稱、標題或描述含有你看不見的字元，或會改變閱讀順序的字元。"
       },
-      "use": "使用已選擇的工具"
+      "use": "使用已選擇的工具",
+      "titleWithEvents": "{{name}} 的工具和事件",
+      "tools": "工具",
+      "events": "事件",
+      "eventsHint": "伺服器回報你接受的事件時，任務即可啟動，並讀取該事件的資料。有變更的事件在你重新接受前不會啟動任何任務。",
+      "acceptEvent": "接受事件 {{name}}",
+      "arguments": "任務提供給它的設定",
+      "payload": "它帶來的資料",
+      "eventGoneHint": "伺服器已不再列出這個事件。",
+      "eventsListedAgain": "自你上次查看後，伺服器的事件已有變更：請再查看一次。",
+      "eventProblems": {
+        "name": "名稱過長，或含有 Sibillo 不接受的字元。",
+        "description_too_long": "描述超過 4,000 個字元。",
+        "schema_too_large": "其中一個結構描述超過 16 KB。",
+        "too_many_events": "伺服器列出超過 100 個事件。",
+        "no_supported_delivery": "伺服器既不以輪詢，也不以 Webhook 傳送這個事件。"
+      },
+      "useWithEvents": "使用已選擇的工具和事件"
     },
     "household": {
       "title": "MCP 伺服器",

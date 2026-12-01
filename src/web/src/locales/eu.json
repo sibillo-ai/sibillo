@@ -1028,6 +1028,8 @@
       "denied": "Zure etxeko administratzaileak MCP zerbitzariak kendu dizkizu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
       "tools": "Tresnak: {{tools}}",
       "noTools": "Oraindik ez da tresnarik aukeratu.",
+      "events": "Gertaerak: {{events}}",
+      "noEvents": "Oraindik ez da gertaerarik aukeratu.",
       "needsReview": "Berrikusi behar da",
       "callback": "Zerbitzuan erregistratzeko callbacka:",
       "review": "Berrikusi tresnak",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Atzeko planoko zeregin gisa soilik dabil, eta Sibillok ez du onartzen.",
         "hidden_characters": "Bere izenak, izenburuak edo deskribapenak ikusten ez dituzun karaktereak ditu, edo irakurtzeko ordena aldatzen dutenak."
       },
-      "use": "Erabili aukeratutako tresnak"
+      "use": "Erabili aukeratutako tresnak",
+      "titleWithEvents": "{{name}} zerbitzariaren tresnak eta gertaerak",
+      "tools": "Tresnak",
+      "events": "Gertaerak",
+      "eventsHint": "Zeregin bat abiarazi daiteke zerbitzariak onartu duzun gertaera bat jakinarazten duenean, eta gertaeraren datuak irakurtzen ditu. Aldatzen den gertaerak ez du zereginik abiarazten berriro onartzen duzun arte.",
+      "acceptEvent": "Onartu {{name}} gertaera",
+      "arguments": "Zeregin batek ematen dizkion ezarpenak",
+      "payload": "Ekartzen dituen datuak",
+      "eventGoneHint": "Zerbitzariak ez du gertaera hau zerrendatzen jada.",
+      "eventsListedAgain": "Zerbitzariaren gertaerak aldatu dira ikusi zenituenetik: begiratu berriro.",
+      "eventProblems": {
+        "name": "Bere izena luzeegia da, edo Sibillok onartzen ez dituen karaktereak ditu.",
+        "description_too_long": "Bere deskribapena 4.000 karaktere baino luzeagoa da.",
+        "schema_too_large": "Haren eskemetako bat 16 KB baino gehiagotan deskribatuta dago.",
+        "too_many_events": "Zerbitzariak 100 gertaera baino gehiago zerrendatzen ditu.",
+        "no_supported_delivery": "Zerbitzariak ez du bidaltzen ez sondeoz, ez webhook bidez."
+      },
+      "useWithEvents": "Erabili aukeratutako tresnak eta gertaerak"
     },
     "household": {
       "title": "MCP zerbitzariak",

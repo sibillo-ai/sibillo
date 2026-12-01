@@ -1044,6 +1044,8 @@
       "denied": "Tavas mājsaimniecības administrators tev atņēma MCP serverus: tavi serveri netiek izmantoti, un nevienu nevar pievienot.",
       "tools": "Rīki: {{tools}}",
       "noTools": "Vēl nav izvēlēts neviens rīks.",
+      "events": "Notikumi: {{events}}",
+      "noEvents": "Vēl nav izvēlēts neviens notikums.",
       "needsReview": "Jāpārskata",
       "callback": "Atgriešanās adrese, kas jāreģistrē pakalpojumā:",
       "review": "Pārskatīt rīkus",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Tas darbojas tikai kā fona uzdevums, ko Sibillo neatbalsta.",
         "hidden_characters": "Tā nosaukumā, virsrakstā vai aprakstā ir rakstzīmes, ko nevar redzēt vai kas maina lasīšanas secību."
       },
-      "use": "Izmantot izvēlētos rīkus"
+      "use": "Izmantot izvēlētos rīkus",
+      "titleWithEvents": "{{name}} rīki un notikumi",
+      "tools": "Rīki",
+      "events": "Notikumi",
+      "eventsHint": "Uzdevums var sākties, kad serveris ziņo par notikumu, ko tu pieņem, un tas nolasa notikuma datus. Notikums, kas mainās, nesāk nevienu uzdevumu, kamēr to atkal nepieņem.",
+      "acceptEvent": "Pieņemt notikumu {{name}}",
+      "arguments": "Iestatījumi, ko uzdevums tam piešķir",
+      "payload": "Dati, ko tas atnes",
+      "eventGoneHint": "Serveris šo notikumu vairs neuzrāda.",
+      "eventsListedAgain": "Servera notikumi ir mainījušies kopš pēdējās apskates: apskati tos vēlreiz.",
+      "eventProblems": {
+        "name": "Tā nosaukums ir pārāk garš vai satur rakstzīmes, ko Sibillo nepieņem.",
+        "description_too_long": "Tā apraksts ir garāks par 4000 rakstzīmēm.",
+        "schema_too_large": "Viena no tā shēmām ir aprakstīta vairāk nekā 16 KB.",
+        "too_many_events": "Serveris uzrāda vairāk nekā 100 notikumus.",
+        "no_supported_delivery": "Serveris to nenosūta ne ar aptauju, ne ar webhook."
+      },
+      "useWithEvents": "Izmantot izvēlētos rīkus un notikumus"
     },
     "household": {
       "title": "MCP serveri",

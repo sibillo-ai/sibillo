@@ -1028,6 +1028,8 @@
       "denied": "Hane yöneticisi MCP sunucularını senden aldı: sunucuların kullanılmıyor ve yeni sunucu eklenemiyor.",
       "tools": "Araçlar: {{tools}}",
       "noTools": "Henüz araç seçilmedi.",
+      "events": "Olaylar: {{events}}",
+      "noEvents": "Henüz olay seçilmedi.",
       "needsReview": "İncelenmeli",
       "callback": "Servise kaydedilecek callback adresi:",
       "review": "Araçları incele",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Yalnızca arka plan görevi olarak çalışır; Sibillo bunu desteklemez.",
         "hidden_characters": "Adı, başlığı veya açıklaması göremediğin ya da okuma sıranı değiştiren karakterler içeriyor."
       },
-      "use": "Seçilen araçları kullan"
+      "use": "Seçilen araçları kullan",
+      "titleWithEvents": "{{name}} araçları ve olayları",
+      "tools": "Araçlar",
+      "events": "Olaylar",
+      "eventsHint": "Bir görev, sunucunun kabul ettiğin bir olay bildirdiğinde başlayabilir ve olayın verisini okur. Değişen bir olay, yeniden kabul edene kadar hiçbir görevi başlatmaz.",
+      "acceptEvent": "{{name}} olayını kabul et",
+      "arguments": "Bir görevin ona verdiği ayarlar",
+      "payload": "Getirdiği veriler",
+      "eventGoneHint": "Sunucu bu olayı artık listelemiyor.",
+      "eventsListedAgain": "Sunucunun olayları sen gördükten sonra değişti: onlara yeniden bak.",
+      "eventProblems": {
+        "name": "Adı çok uzun veya Sibillo'nun kabul etmediği karakterler içeriyor.",
+        "description_too_long": "Açıklaması 4.000 karakterden uzun.",
+        "schema_too_large": "Şemalarından biri 16 KB'den fazla olarak tanımlanmış.",
+        "too_many_events": "Sunucu 100'den fazla olay listeliyor.",
+        "no_supported_delivery": "Sunucu bunu ne yoklama ne de webhook ile iletiyor."
+      },
+      "useWithEvents": "Seçilen araçları ve olayları kullan"
     },
     "household": {
       "title": "MCP sunucuları",

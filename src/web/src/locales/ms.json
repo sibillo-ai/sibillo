@@ -1012,6 +1012,8 @@
       "denied": "Pentadbir rumah tangga anda menarik balik pelayan MCP daripada anda: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
       "tools": "Alat: {{tools}}",
       "noTools": "Belum ada alat dipilih.",
+      "events": "Peristiwa: {{events}}",
+      "noEvents": "Belum ada peristiwa dipilih.",
       "needsReview": "Perlu disemak",
       "callback": "Callback untuk didaftarkan pada perkhidmatan:",
       "review": "Semak alat",
@@ -1097,7 +1099,24 @@
         "requires_tasks": "Ia berfungsi hanya sebagai tugasan latar belakang, yang tidak disokong oleh Sibillo.",
         "hidden_characters": "Namanya, tajuknya atau penerangannya mengandungi aksara yang tidak dapat anda lihat, atau yang mengubah susunan bacaan anda."
       },
-      "use": "Guna alat yang dipilih"
+      "use": "Guna alat yang dipilih",
+      "titleWithEvents": "Alat dan peristiwa {{name}}",
+      "tools": "Alat",
+      "events": "Peristiwa",
+      "eventsHint": "Tugasan boleh bermula apabila pelayan melaporkan peristiwa yang anda terima, dan ia membaca data peristiwa itu. Peristiwa yang berubah tidak memulakan sebarang tugasan sehingga anda menerimanya semula.",
+      "acceptEvent": "Terima peristiwa {{name}}",
+      "arguments": "Tetapan yang diberikan tugasan kepadanya",
+      "payload": "Data yang dibawanya",
+      "eventGoneHint": "Pelayan tidak lagi menyenaraikan peristiwa ini.",
+      "eventsListedAgain": "Peristiwa pelayan telah berubah sejak anda melihatnya: lihat semula.",
+      "eventProblems": {
+        "name": "Namanya terlalu panjang atau mengandungi aksara yang tidak diterima Sibillo.",
+        "description_too_long": "Penerangannya lebih daripada 4,000 aksara.",
+        "schema_too_large": "Salah satu skemanya diterangkan dalam lebih daripada 16 KB.",
+        "too_many_events": "Pelayan menyenaraikan lebih daripada 100 peristiwa.",
+        "no_supported_delivery": "Pelayan tidak menghantarnya melalui pengundian mahupun webhook."
+      },
+      "useWithEvents": "Guna alat dan peristiwa yang dipilih"
     },
     "household": {
       "title": "Pelayan MCP",

@@ -1092,6 +1092,8 @@
       "denied": "Mae gweinyddwr dy aelwyd wedi tynnu gweinyddwyr MCP oddi arnat: ni ddefnyddir dy weinyddwyr, ac ni ellir ychwanegu'r un.",
       "tools": "Offerynnau: {{tools}}",
       "noTools": "Dim offeryn wedi'i ddewis eto.",
+      "events": "Digwyddiadau: {{events}}",
+      "noEvents": "Heb ddewis digwyddiad eto.",
       "needsReview": "Angen ei adolygu",
       "callback": "Galwad yn ôl i'w chofrestru yn y gwasanaeth:",
       "review": "Adolygu offerynnau",
@@ -1177,7 +1179,24 @@
         "requires_tasks": "Mae'n gweithio fel tasg gefndir yn unig, ac nid yw Sibillo yn cefnogi hynny.",
         "hidden_characters": "Mae ei enw, ei deitl neu ei ddisgrifiad yn cynnwys nodau na alli eu gweld, neu sy'n newid y drefn rwyt ti'n ei darllen."
       },
-      "use": "Defnyddio'r offerynnau a ddewiswyd"
+      "use": "Defnyddio'r offerynnau a ddewiswyd",
+      "titleWithEvents": "Offerynnau a digwyddiadau {{name}}",
+      "tools": "Offerynnau",
+      "events": "Digwyddiadau",
+      "eventsHint": "Gall tasg ddechrau pan fydd y gweinydd yn adrodd digwyddiad rwyt ti'n ei dderbyn, ac mae'n darllen data'r digwyddiad. Ni fydd digwyddiad sy'n newid yn cychwyn unrhyw dasg nes i ti ei dderbyn eto.",
+      "acceptEvent": "Derbyn y digwyddiad {{name}}",
+      "arguments": "Gosodiadau a rydd tasg iddo",
+      "payload": "Data a ddaw ag ef",
+      "eventGoneHint": "Nid yw'r gweinydd yn rhestru'r digwyddiad hwn mwyach.",
+      "eventsListedAgain": "Mae digwyddiadau'r gweinydd wedi newid ers i ti eu gweld: edrycha arnynt eto.",
+      "eventProblems": {
+        "name": "Mae ei enw'n rhy hir neu'n cynnwys nodau nad yw Sibillo yn eu derbyn.",
+        "description_too_long": "Mae ei ddisgrifiad yn hwy na 4,000 o nodau.",
+        "schema_too_large": "Disgrifir un o'i sgemâu mewn mwy na 16 KB.",
+        "too_many_events": "Mae'r gweinydd yn rhestru mwy na 100 o ddigwyddiadau.",
+        "no_supported_delivery": "Nid yw'r gweinydd yn ei anfon naill ai drwy bleidleisio na thrwy webhook."
+      },
+      "useWithEvents": "Defnyddio'r offerynnau a'r digwyddiadau a ddewiswyd"
     },
     "household": {
       "title": "Gweinyddwyr MCP",

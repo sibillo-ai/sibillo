@@ -1028,6 +1028,8 @@
       "denied": "Husstandsadministratoren din har tatt MCP-servere fra deg: serverne dine brukes ikke, og ingen kan legges til.",
       "tools": "Verktøy: {{tools}}",
       "noTools": "Ingen verktøy valgt ennå.",
+      "events": "Hendelser: {{events}}",
+      "noEvents": "Ingen hendelser er valgt ennå.",
       "needsReview": "Må gjennomgås",
       "callback": "Callback som skal registreres hos tjenesten:",
       "review": "Gjennomgå verktøy",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Det fungerer bare som en bakgrunnsoppgave, noe Sibillo ikke støtter.",
         "hidden_characters": "Navnet, tittelen eller beskrivelsen inneholder tegn du ikke kan se, eller som endrer rekkefølgen du leser det i."
       },
-      "use": "Bruk de valgte verktøyene"
+      "use": "Bruk de valgte verktøyene",
+      "titleWithEvents": "Verktøyene og hendelsene til {{name}}",
+      "tools": "Verktøy",
+      "events": "Hendelser",
+      "eventsHint": "En oppgave kan starte når serveren melder en hendelse du godtar, og den leser dataene i hendelsen. En hendelse som endrer seg, starter ingen oppgave før du godtar den på nytt.",
+      "acceptEvent": "Godta hendelsen {{name}}",
+      "arguments": "Innstillingene en oppgave gir den",
+      "payload": "Data den tar med seg",
+      "eventGoneHint": "Serveren viser ikke denne hendelsen lenger.",
+      "eventsListedAgain": "Serverens hendelser er endret siden du så dem: se på dem igjen.",
+      "eventProblems": {
+        "name": "Navnet er for langt eller inneholder tegn Sibillo ikke godtar.",
+        "description_too_long": "Beskrivelsen er lengre enn 4 000 tegn.",
+        "schema_too_large": "Et av skjemaene er beskrevet med mer enn 16 KB.",
+        "too_many_events": "Serveren viser mer enn 100 hendelser.",
+        "no_supported_delivery": "Serveren sender den verken med polling eller webhook."
+      },
+      "useWithEvents": "Bruk de valgte verktøyene og hendelsene"
     },
     "household": {
       "title": "MCP-servere",

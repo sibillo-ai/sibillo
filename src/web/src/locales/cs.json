@@ -1060,6 +1060,8 @@
       "denied": "Správce domácnosti ti odebral MCP servery: tvoje servery se nepoužívají a žádné nelze přidat.",
       "tools": "Nástroje: {{tools}}",
       "noTools": "Zatím není vybrán žádný nástroj.",
+      "events": "Události: {{events}}",
+      "noEvents": "Zatím není vybrána žádná událost.",
       "needsReview": "Vyžaduje kontrolu",
       "callback": "Zpětné volání, které zaregistruješ u služby:",
       "review": "Zkontrolovat nástroje",
@@ -1145,7 +1147,24 @@
         "requires_tasks": "Funguje jen jako úloha na pozadí, což Sibillo nepodporuje.",
         "hidden_characters": "Jeho název, titulek nebo popis obsahuje znaky, které nevidíš, nebo které mění pořadí, v jakém to čteš."
       },
-      "use": "Použít vybrané nástroje"
+      "use": "Použít vybrané nástroje",
+      "titleWithEvents": "Nástroje a události {{name}}",
+      "tools": "Nástroje",
+      "events": "Události",
+      "eventsHint": "Úloha může začít, když server ohlásí událost, kterou přijmeš, a čte přitom data události. Událost, která se změní, nespustí žádnou úlohu, dokud ji znovu nepřijmeš.",
+      "acceptEvent": "Přijmout událost {{name}}",
+      "arguments": "Nastavení, které úloha dostává",
+      "payload": "Data, která přináší",
+      "eventGoneHint": "Server tuto událost už neuvádí.",
+      "eventsListedAgain": "Události serveru se od tvého posledního zobrazení změnily: prohlédni si je znovu.",
+      "eventProblems": {
+        "name": "Jeho název je příliš dlouhý nebo obsahuje znaky, které Sibillo nepřijímá.",
+        "description_too_long": "Jeho popis je delší než 4 000 znaků.",
+        "schema_too_large": "Jedno z jeho schémat je popsáno na více než 16 KB.",
+        "too_many_events": "Server uvádí více než 100 událostí.",
+        "no_supported_delivery": "Server ji doručuje ani dotazováním, ani webhookem."
+      },
+      "useWithEvents": "Použít vybrané nástroje a události"
     },
     "household": {
       "title": "MCP servery",

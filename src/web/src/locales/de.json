@@ -1028,6 +1028,8 @@
       "denied": "Der Haushalts-Admin hat dir MCP-Server entzogen: Deine Server werden nicht genutzt, und es können keine hinzugefügt werden.",
       "tools": "Werkzeuge: {{tools}}",
       "noTools": "Noch kein Werkzeug ausgewählt.",
+      "events": "Ereignisse: {{events}}",
+      "noEvents": "Noch kein Ereignis ausgewählt.",
       "needsReview": "Muss geprüft werden",
       "callback": "Callback, der beim Dienst hinterlegt werden muss:",
       "review": "Werkzeuge prüfen",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Es funktioniert nur als Hintergrundaufgabe, was Sibillo nicht unterstützt.",
         "hidden_characters": "Sein Name, Titel oder seine Beschreibung enthält Zeichen, die du nicht sehen kannst oder die die Reihenfolge verändern, in der du liest."
       },
-      "use": "Ausgewählte Werkzeuge verwenden"
+      "use": "Ausgewählte Werkzeuge verwenden",
+      "titleWithEvents": "Werkzeuge und Ereignisse von {{name}}",
+      "tools": "Werkzeuge",
+      "events": "Ereignisse",
+      "eventsHint": "Eine Aufgabe kann starten, wenn der Server ein Ereignis meldet, das du akzeptiert hast, und sie liest dann die Daten des Ereignisses. Ein Ereignis, das sich ändert, startet keine Aufgabe, bis du es erneut akzeptierst.",
+      "acceptEvent": "Ereignis {{name}} akzeptieren",
+      "arguments": "Einstellungen, die eine Aufgabe ihm gibt",
+      "payload": "Daten, die es mitbringt",
+      "eventGoneHint": "Der Server listet dieses Ereignis nicht mehr auf.",
+      "eventsListedAgain": "Die Ereignisse des Servers haben sich seit deinem letzten Blick geändert: Sieh sie dir erneut an.",
+      "eventProblems": {
+        "name": "Sein Name ist zu lang oder enthält Zeichen, die Sibillo nicht akzeptiert.",
+        "description_too_long": "Seine Beschreibung ist länger als 4.000 Zeichen.",
+        "schema_too_large": "Eines seiner Schemas wird in mehr als 16 KB beschrieben.",
+        "too_many_events": "Der Server listet mehr als 100 Ereignisse auf.",
+        "no_supported_delivery": "Der Server liefert es weder per Polling noch per Webhook."
+      },
+      "useWithEvents": "Ausgewählte Werkzeuge und Ereignisse verwenden"
     },
     "household": {
       "title": "MCP-Server",

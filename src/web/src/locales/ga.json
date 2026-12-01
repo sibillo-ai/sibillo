@@ -1076,6 +1076,8 @@
       "denied": "Bhain riarthóir do theaghlaigh freastalaithe MCP díot: ní úsáidtear do chuid freastalaithe, agus ní féidir ceann ar bith a chur leis.",
       "tools": "Uirlisí: {{tools}}",
       "noTools": "Níl aon uirlis roghnaithe fós.",
+      "events": "Imeachtaí: {{events}}",
+      "noEvents": "Níl aon imeacht roghnaithe fós.",
       "needsReview": "Teastaíonn athbhreithniú",
       "callback": "Aisghlao le clárú ag an tseirbhís:",
       "review": "Athbhreithnigh uirlisí",
@@ -1161,7 +1163,24 @@
         "requires_tasks": "Ní oibríonn sé ach mar thasc cúlra, rud nach dtacaíonn Sibillo leis.",
         "hidden_characters": "Tá carachtair ina ainm, ina theideal nó ina chur síos nach féidir leat a fheiceáil, nó a athraíonn an t-ord ina léann tú é."
       },
-      "use": "Úsáid na huirlisí roghnaithe"
+      "use": "Úsáid na huirlisí roghnaithe",
+      "titleWithEvents": "Uirlisí agus imeachtaí {{name}}",
+      "tools": "Uirlisí",
+      "events": "Imeachtaí",
+      "eventsHint": "Is féidir le tasc tosú nuair a thuairisceoidh an freastalaí imeacht a nglacann tú leis, agus léann sé sonraí an imeachta. Ní thosaíonn imeacht a athraíonn aon tasc go dtí go nglacann tú leis arís.",
+      "acceptEvent": "Glac leis an imeacht {{name}}",
+      "arguments": "Na socruithe a thugann tasc dó",
+      "payload": "Sonraí a thugann sé",
+      "eventGoneHint": "Ní liostaíonn an freastalaí an imeacht seo a thuilleadh.",
+      "eventsListedAgain": "Tháinig athrú ar imeachtaí an fhreastalaí ó chonaic tú iad: féach orthu arís.",
+      "eventProblems": {
+        "name": "Tá a ainm rófhada nó tá carachtair ann nach nglacann Sibillo leo.",
+        "description_too_long": "Tá a chur síos níos faide ná 4,000 carachtar.",
+        "schema_too_large": "Tá cur síos ar cheann de na scéimeanna aige i mbreis agus 16 KB.",
+        "too_many_events": "Liostaíonn an freastalaí níos mó ná 100 imeacht.",
+        "no_supported_delivery": "Ní sheachadann an freastalaí é ní trí vótáil ná trí webhook."
+      },
+      "useWithEvents": "Úsáid na huirlisí agus na himeachtaí roghnaithe"
     },
     "household": {
       "title": "Freastalaithe MCP",

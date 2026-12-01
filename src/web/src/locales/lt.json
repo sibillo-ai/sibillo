@@ -1060,6 +1060,8 @@
       "denied": "Tavo namų ūkio administratorius atėmė iš tavęs MCP serverius: tavo serveriai nenaudojami ir jų negalima pridėti.",
       "tools": "Įrankiai: {{tools}}",
       "noTools": "Kol kas nepasirinktas nė vienas įrankis.",
+      "events": "Įvykiai: {{events}}",
+      "noEvents": "Kol kas nepasirinktas nė vienas įvykis.",
       "needsReview": "Reikia peržiūrėti",
       "callback": "Grįžimo adresas, kurį reikia užregistruoti paslaugoje:",
       "review": "Peržiūrėti įrankius",
@@ -1145,7 +1147,24 @@
         "requires_tasks": "Jis veikia tik kaip foninė užduotis, kurios Sibillo nepalaiko.",
         "hidden_characters": "Jo pavadinime, antraštėje ar aprašyme yra simbolių, kurių nematai arba kurie pakeičia skaitymo tvarką."
       },
-      "use": "Naudoti pasirinktus įrankius"
+      "use": "Naudoti pasirinktus įrankius",
+      "titleWithEvents": "{{name}} įrankiai ir įvykiai",
+      "tools": "Įrankiai",
+      "events": "Įvykiai",
+      "eventsHint": "Užduotis gali prasidėti, kai serveris praneša apie įvykį, kurį priimi, ir ji perskaito to įvykio duomenis. Įvykis, kuris pasikeičia, nepradeda jokios užduoties, kol jo vėl nepriimsi.",
+      "acceptEvent": "Priimti įvykį {{name}}",
+      "arguments": "Nustatymai, kuriuos užduotis jam suteikia",
+      "payload": "Duomenys, kuriuos jis atneša",
+      "eventGoneHint": "Serveris šio įvykio nebeišvardija.",
+      "eventsListedAgain": "Serverio įvykiai pasikeitė nuo tada, kai juos matei: peržiūrėk juos dar kartą.",
+      "eventProblems": {
+        "name": "Jo pavadinimas per ilgas arba turi simbolių, kurių Sibillo nepriima.",
+        "description_too_long": "Jo aprašymas ilgesnis nei 4 000 simbolių.",
+        "schema_too_large": "Viena iš jo schemų aprašyta daugiau nei 16 KB.",
+        "too_many_events": "Serveris išvardija daugiau nei 100 įvykių.",
+        "no_supported_delivery": "Serveris jo neperduoda nei apklausos, nei webhook būdu."
+      },
+      "useWithEvents": "Naudoti pasirinktus įrankius ir įvykius"
     },
     "household": {
       "title": "MCP serveriai",

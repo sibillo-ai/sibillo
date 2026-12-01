@@ -1028,6 +1028,8 @@
       "denied": "Sinu majapidamise admin võttis MCP-serverid sinult ära: sinu servereid ei kasutata ja ühtegi ei saa lisada.",
       "tools": "Tööriistad: {{tools}}",
       "noTools": "Ühtegi tööriista pole veel valitud.",
+      "events": "Sündmused: {{events}}",
+      "noEvents": "Ühtegi sündmust pole veel valitud.",
       "needsReview": "Vajab ülevaatamist",
       "callback": "Tagasikutse, mille teenuses registreerida:",
       "review": "Vaata tööriistad üle",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "See töötab ainult taustal ülesandena, mida Sibillo ei toeta.",
         "hidden_characters": "Selle nimi, pealkiri või kirjeldus sisaldab märke, mida ei näe, või mis muudavad lugemise järjekorda."
       },
-      "use": "Kasuta valitud tööriistu"
+      "use": "Kasuta valitud tööriistu",
+      "titleWithEvents": "{{name}} tööriistad ja sündmused",
+      "tools": "Tööriistad",
+      "events": "Sündmused",
+      "eventsHint": "Ülesanne saab alata, kui server teatab sündmusest, mille sa oled kinnitanud, ja see loeb sündmuse andmeid. Muutunud sündmus ei käivita ühtegi ülesannet enne, kui oled selle uuesti kinnitanud.",
+      "acceptEvent": "Kinnita sündmus {{name}}",
+      "arguments": "Seaded, mille ülesanne talle annab",
+      "payload": "Andmed, mida see toob",
+      "eventGoneHint": "Server ei loetle seda sündmust enam.",
+      "eventsListedAgain": "Serveri sündmused on pärast nende nägemist muutunud: vaata need uuesti üle.",
+      "eventProblems": {
+        "name": "Selle nimi on liiga pikk või sisaldab märke, mida Sibillo ei luba.",
+        "description_too_long": "Selle kirjeldus on pikem kui 4000 tähemärki.",
+        "schema_too_large": "Üks selle skeemidest on kirjeldatud rohkem kui 16 KB mahus.",
+        "too_many_events": "Server loetleb rohkem kui 100 sündmust.",
+        "no_supported_delivery": "Server ei saada seda ei küsitluse ega webhooki teel."
+      },
+      "useWithEvents": "Kasuta valitud tööriistu ja sündmusi"
     },
     "household": {
       "title": "MCP-serverid",

@@ -1028,6 +1028,8 @@
       "denied": "Heimilisstjóri heimilisins þíns tók MCP-netþjóna af þér: netþjónarnir þínir eru ekki notaðir, og ekki er hægt að bæta neinum við.",
       "tools": "Verkfæri: {{tools}}",
       "noTools": "Ekkert verkfæri valið ennþá.",
+      "events": "Atburðir: {{events}}",
+      "noEvents": "Enginn atburður valinn ennþá.",
       "needsReview": "Þarf yfirferð",
       "callback": "Endurkall sem á að skrá hjá þjónustunni:",
       "review": "Fara yfir verkfæri",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Það virkar aðeins sem bakgrunnsverkefni, sem Sibillo styður ekki.",
         "hidden_characters": "Heiti þess, titill eða lýsing inniheldur stafi sem ekki sjást, eða sem breyta því í hvaða röð þú lest það."
       },
-      "use": "Nota valin verkfæri"
+      "use": "Nota valin verkfæri",
+      "titleWithEvents": "Verkfæri og atburðir {{name}}",
+      "tools": "Verkfæri",
+      "events": "Atburðir",
+      "eventsHint": "Verkefni getur hafist þegar þjónninn tilkynnir atburð sem þú samþykkir, og það les gögn atburðarins. Atburður sem breytist ræsir ekki verkefni fyrr en þú samþykkir hann aftur.",
+      "acceptEvent": "Samþykkja atburðinn {{name}}",
+      "arguments": "Stillingar sem verkefni gefur honum",
+      "payload": "Gögnin sem hann flytur",
+      "eventGoneHint": "Þjónninn er ekki lengur með þennan atburð á lista.",
+      "eventsListedAgain": "Atburðir þjónsins breyttust síðan þú sást þá: skoðaðu þá aftur.",
+      "eventProblems": {
+        "name": "Heiti hans er of langt eða inniheldur stafi sem Sibillo tekur ekki við.",
+        "description_too_long": "Lýsing hans er lengri en 4.000 stafir.",
+        "schema_too_large": "Inntak hans er lýst í meira en 16 KB.",
+        "too_many_events": "Þjónninn er með fleiri en 100 atburði á lista.",
+        "no_supported_delivery": "Þjónninn sendir hann hvorki með könnun (polling) né webhook."
+      },
+      "useWithEvents": "Nota valin verkfæri og atburði"
     },
     "household": {
       "title": "MCP-netþjónar",

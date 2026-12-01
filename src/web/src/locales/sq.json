@@ -1028,6 +1028,8 @@
       "denied": "Admin i shtëpisë të ka hequr serverët MCP: serverët e tu nuk përdoren dhe asnjë nuk mund të shtohet.",
       "tools": "Mjetet: {{tools}}",
       "noTools": "Ende asnjë mjet i zgjedhur.",
+      "events": "Ngjarjet: {{events}}",
+      "noEvents": "Ende asnjë ngjarje e zgjedhur.",
       "needsReview": "Kërkon shqyrtim",
       "callback": "Callback për t'u regjistruar te shërbimi:",
       "review": "Shqyrto mjetet",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Funksionon vetëm si detyrë në sfond, të cilën Sibillo nuk e mbështet.",
         "hidden_characters": "Emri, titulli ose përshkrimi i tij përmban karaktere që nuk mund t'i shikosh, ose që ndryshojnë rendin e leximit."
       },
-      "use": "Përdor mjetet e zgjedhura"
+      "use": "Përdor mjetet e zgjedhura",
+      "titleWithEvents": "Mjetet dhe ngjarjet e {{name}}",
+      "tools": "Mjetet",
+      "events": "Ngjarjet",
+      "eventsHint": "Një detyrë mund të nisë kur serveri raporton një ngjarje që ti e pranon, dhe lexon të dhënat e ngjarjes. Një ngjarje që ndryshon nuk nis asnjë detyrë derisa ta pranosh përsëri.",
+      "acceptEvent": "Prano ngjarjen {{name}}",
+      "arguments": "Cilësimet që i jep një detyrë",
+      "payload": "Të dhënat që sjell",
+      "eventGoneHint": "Serveri nuk e liston më këtë ngjarje.",
+      "eventsListedAgain": "Ngjarjet e serverit kanë ndryshuar që kur i pe: rishiqi.",
+      "eventProblems": {
+        "name": "Emri i saj është shumë i gjatë ose ka karaktere që Sibillo nuk i pranon.",
+        "description_too_long": "Përshkrimi i saj është më i gjatë se 4.000 karaktere.",
+        "schema_too_large": "Një nga skemat e saj përshkruhet në më shumë se 16 KB.",
+        "too_many_events": "Serveri liston më shumë se 100 ngjarje.",
+        "no_supported_delivery": "Serveri e dërgon atë as me pyetje, as me webhook."
+      },
+      "useWithEvents": "Përdor mjetet dhe ngjarjet e zgjedhura"
     },
     "household": {
       "title": "Serverët MCP",

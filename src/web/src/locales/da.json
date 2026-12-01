@@ -1028,6 +1028,8 @@
       "denied": "Din husstandsadministrator har taget MCP-servere fra dig: dine servere bruges ikke, og der kan ikke tilføjes nogen.",
       "tools": "Værktøjer: {{tools}}",
       "noTools": "Ingen værktøjer valgt endnu.",
+      "events": "Hændelser: {{events}}",
+      "noEvents": "Ingen hændelse valgt endnu.",
       "needsReview": "Skal gennemgås",
       "callback": "Callback-adresse, som skal registreres hos tjenesten:",
       "review": "Gennemgå værktøjer",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Det fungerer kun som en baggrundsopgave, som Sibillo ikke understøtter.",
         "hidden_characters": "Dets navn, titel eller beskrivelse indeholder tegn, som du ikke kan se, eller som ændrer den rækkefølge, du læser det i."
       },
-      "use": "Brug de valgte værktøjer"
+      "use": "Brug de valgte værktøjer",
+      "titleWithEvents": "Værktøjer og hændelser fra {{name}}",
+      "tools": "Værktøjer",
+      "events": "Hændelser",
+      "eventsHint": "En opgave kan starte, når serveren melder en hændelse, du har godkendt, og den læser hændelsens data. En hændelse, der ændres, starter ingen opgave, før du godkender den igen.",
+      "acceptEvent": "Godkend hændelsen {{name}}",
+      "arguments": "Indstillinger, en opgave giver den",
+      "payload": "Data den medbringer",
+      "eventGoneHint": "Serveren viser ikke længere denne hændelse.",
+      "eventsListedAgain": "Serverens hændelser er ændret, siden du så dem: se dem igen.",
+      "eventProblems": {
+        "name": "Dets navn er for langt eller indeholder tegn, som Sibillo ikke accepterer.",
+        "description_too_long": "Dets beskrivelse er længere end 4.000 tegn.",
+        "schema_too_large": "Et af dets skemaer er beskrevet i mere end 16 KB.",
+        "too_many_events": "Serveren viser mere end 100 hændelser.",
+        "no_supported_delivery": "Serveren leverer den hverken via polling eller webhook."
+      },
+      "useWithEvents": "Brug de valgte værktøjer og hændelser"
     },
     "household": {
       "title": "MCP-servere",

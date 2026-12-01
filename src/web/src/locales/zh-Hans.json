@@ -1012,6 +1012,8 @@
       "denied": "你的家庭管理员已禁止你使用 MCP 服务器：你的服务器不会被使用，也无法再添加。",
       "tools": "工具：{{tools}}",
       "noTools": "还没有选择工具。",
+      "events": "事件：{{events}}",
+      "noEvents": "还没有选择事件。",
       "needsReview": "需要检查",
       "callback": "在服务中注册的回调地址：",
       "review": "检查工具",
@@ -1097,7 +1099,24 @@
         "requires_tasks": "它只能作为后台任务运行，而 Sibillo 不支持这种用法。",
         "hidden_characters": "它的名称、标题或说明中含有你看不见的字符，或会改变阅读顺序的字符。"
       },
-      "use": "使用选中的工具"
+      "use": "使用选中的工具",
+      "titleWithEvents": "{{name}} 的工具和事件",
+      "tools": "工具",
+      "events": "事件",
+      "eventsHint": "服务器上报你接受的事件时，任务即可启动，并读取该事件的数据。发生变化的事件在你重新接受之前不会启动任何任务。",
+      "acceptEvent": "接受事件 {{name}}",
+      "arguments": "任务提供给它的设置",
+      "payload": "它携带的数据",
+      "eventGoneHint": "服务器已不再列出这个事件。",
+      "eventsListedAgain": "自你上次查看后，服务器的事件已发生变化：请重新查看。",
+      "eventProblems": {
+        "name": "名称太长，或含有 Sibillo 不接受的字符。",
+        "description_too_long": "说明超过 4,000 个字符。",
+        "schema_too_large": "其中一个架构的描述超过 16 KB。",
+        "too_many_events": "服务器列出的事件超过 100 个。",
+        "no_supported_delivery": "服务器既不支持轮询，也不支持 Webhook 投递它。"
+      },
+      "useWithEvents": "使用选中的工具和事件"
     },
     "household": {
       "title": "MCP 服务器",

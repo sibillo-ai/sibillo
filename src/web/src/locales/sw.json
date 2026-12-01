@@ -1028,6 +1028,8 @@
       "denied": "Msimamizi wa kaya yako amekuzuia kutumia seva za MCP: seva zako hazitumiki, na hakuna inayoweza kuongezwa.",
       "tools": "Zana: {{tools}}",
       "noTools": "Hakuna zana iliyochaguliwa bado.",
+      "events": "Matukio: {{events}}",
+      "noEvents": "Hakuna tukio lililochaguliwa bado.",
       "needsReview": "Inahitaji kukaguliwa",
       "callback": "Callback ya kusajili kwenye huduma:",
       "review": "Kagua zana",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Inafanya kazi tu kama kazi ya chinichini, ambayo Sibillo haiiungi mkono.",
         "hidden_characters": "Jina, kichwa au maelezo yake yana herufi usizoweza kuziona, au zinazobadilisha mpangilio wa kusoma."
       },
-      "use": "Tumia zana zilizochaguliwa"
+      "use": "Tumia zana zilizochaguliwa",
+      "titleWithEvents": "Zana na matukio ya {{name}}",
+      "tools": "Zana",
+      "events": "Matukio",
+      "eventsHint": "Kazi inaweza kuanza seva inapotoa tukio unalokubali, nayo inasoma data ya tukio hilo. Tukio linalobadilika halianzishi kazi yoyote hadi uliakubali tena.",
+      "acceptEvent": "Kubali tukio {{name}}",
+      "arguments": "Mipangilio ambayo kazi inaipa",
+      "payload": "Data inayoleta",
+      "eventGoneHint": "Seva haiorodheshi tena tukio hili.",
+      "eventsListedAgain": "Matukio ya seva yamebadilika tangu ulipoyaona: yaangalie tena.",
+      "eventProblems": {
+        "name": "Jina lake ni refu mno au lina herufi ambazo Sibillo haikubali.",
+        "description_too_long": "Maelezo yake ni marefu kuliko herufi 4,000.",
+        "schema_too_large": "Mojawapo ya skimu zake imeelezwa kwa zaidi ya KB 16.",
+        "too_many_events": "Seva inaorodhesha zaidi ya matukio 100.",
+        "no_supported_delivery": "Seva haiyatumi kwa kuuliza wala kwa webhook."
+      },
+      "useWithEvents": "Tumia zana na matukio uliyochagua"
     },
     "household": {
       "title": "Seva za MCP",

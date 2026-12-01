@@ -1060,6 +1060,8 @@
       "denied": "Administrator domu odebrał Ci dostęp do serwerów MCP: Twoje serwery nie są używane i nie można dodać żadnego.",
       "tools": "Narzędzia: {{tools}}",
       "noTools": "Nie wybrano jeszcze żadnego narzędzia.",
+      "events": "Zdarzenia: {{events}}",
+      "noEvents": "Nie wybrano jeszcze żadnego zdarzenia.",
       "needsReview": "Wymaga przeglądu",
       "callback": "Adres zwrotny do zarejestrowania w usłudze:",
       "review": "Przejrzyj narzędzia",
@@ -1145,7 +1147,24 @@
         "requires_tasks": "Działa tylko jako zadanie w tle, którego Sibillo nie obsługuje.",
         "hidden_characters": "Jego nazwa, tytuł lub opis zawiera znaki, których nie widzisz, albo takie, które zmieniają kolejność czytania."
       },
-      "use": "Użyj wybranych narzędzi"
+      "use": "Użyj wybranych narzędzi",
+      "titleWithEvents": "Narzędzia i zdarzenia {{name}}",
+      "tools": "Narzędzia",
+      "events": "Zdarzenia",
+      "eventsHint": "Zadanie może się rozpocząć, gdy serwer zgłosi zdarzenie, które zaakceptujesz, i odczyta dane tego zdarzenia. Zdarzenie, które się zmieni, nie uruchomi żadnego zadania, dopóki go ponownie nie zaakceptujesz.",
+      "acceptEvent": "Zaakceptuj zdarzenie {{name}}",
+      "arguments": "Ustawienia, jakie zadanie mu nadaje",
+      "payload": "Dane, które przynosi",
+      "eventGoneHint": "Serwer nie wyświetla już tego zdarzenia.",
+      "eventsListedAgain": "Zdarzenia serwera zmieniły się od czasu, gdy je widziano: przejrzyj je ponownie.",
+      "eventProblems": {
+        "name": "Jego nazwa jest za długa lub zawiera znaki, których Sibillo nie przyjmuje.",
+        "description_too_long": "Jego opis ma więcej niż 4000 znaków.",
+        "schema_too_large": "Jeden z jego schematów jest opisany w ponad 16 KB.",
+        "too_many_events": "Serwer wyświetla więcej niż 100 zdarzeń.",
+        "no_supported_delivery": "Serwer dostarcza je ani przez odpytywanie, ani przez webhook."
+      },
+      "useWithEvents": "Użyj wybranych narzędzi i zdarzeń"
     },
     "household": {
       "title": "Serwery MCP",

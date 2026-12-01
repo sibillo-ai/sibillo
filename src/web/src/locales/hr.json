@@ -1044,6 +1044,8 @@
       "denied": "Administrator tvog kućanstva oduzeo ti je MCP poslužitelje: tvoji se poslužitelji ne koriste i nijedan se ne može dodati.",
       "tools": "Alati: {{tools}}",
       "noTools": "Još nije odabran nijedan alat.",
+      "events": "Događaji: {{events}}",
+      "noEvents": "Još nije odabran nijedan događaj.",
       "needsReview": "Treba pregled",
       "callback": "Povratni poziv za registraciju u usluzi:",
       "review": "Pregledaj alate",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Radi samo kao pozadinski zadatak, što Sibillo ne podržava.",
         "hidden_characters": "Njegov naziv, naslov ili opis sadrži znakove koje ne možeš vidjeti ili koji mijenjaju redoslijed čitanja."
       },
-      "use": "Koristi odabrane alate"
+      "use": "Koristi odabrane alate",
+      "titleWithEvents": "Alati i događaji za {{name}}",
+      "tools": "Alati",
+      "events": "Događaji",
+      "eventsHint": "Zadatak može započeti kad poslužitelj javi događaj koji prihvaćaš, a čita podatke tog događaja. Događaj koji se promijeni ne pokreće zadatke dok ga ponovno ne prihvatiš.",
+      "acceptEvent": "Prihvati događaj {{name}}",
+      "arguments": "Postavke koje mu zadatak daje",
+      "payload": "Podaci koje donosi",
+      "eventGoneHint": "Poslužitelj više ne prikazuje ovaj događaj.",
+      "eventsListedAgain": "Događaji poslužitelja promijenili su se od zadnjeg pregleda: pogledaj ih ponovno.",
+      "eventProblems": {
+        "name": "Naziv mu je predug ili sadrži znakove koje Sibillo ne prihvaća.",
+        "description_too_long": "Opis mu je dulji od 4.000 znakova.",
+        "schema_too_large": "Jedan od ulaza mu je opisan s više od 16 KB.",
+        "too_many_events": "Poslužitelj prikazuje više od 100 događaja.",
+        "no_supported_delivery": "Poslužitelj ga šalje ni dohvaćanjem (polling) ni webhookom."
+      },
+      "useWithEvents": "Koristi odabrane alate i događaje"
     },
     "household": {
       "title": "MCP poslužitelji",

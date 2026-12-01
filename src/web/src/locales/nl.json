@@ -1028,6 +1028,8 @@
       "denied": "Je huishoudbeheerder heeft je MCP-servers afgenomen: je servers worden niet gebruikt en er kan geen enkele worden toegevoegd.",
       "tools": "Hulpmiddelen: {{tools}}",
       "noTools": "Nog geen hulpmiddel gekozen.",
+      "events": "Gebeurtenissen: {{events}}",
+      "noEvents": "Nog geen gebeurtenis gekozen.",
       "needsReview": "Nakijken nodig",
       "callback": "Callback om bij de dienst te registreren:",
       "review": "Hulpmiddelen nakijken",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Het werkt alleen als achtergrondtaak, wat Sibillo niet ondersteunt.",
         "hidden_characters": "De naam, titel of beschrijving bevat tekens die je niet kunt zien, of die de leesvolgorde veranderen."
       },
-      "use": "De gekozen hulpmiddelen gebruiken"
+      "use": "De gekozen hulpmiddelen gebruiken",
+      "titleWithEvents": "Hulpmiddelen en gebeurtenissen van {{name}}",
+      "tools": "Hulpmiddelen",
+      "events": "Gebeurtenissen",
+      "eventsHint": "Een taak kan starten wanneer de server een gebeurtenis meldt die je accepteert, en hij leest de gegevens van die gebeurtenis. Een gebeurtenis die verandert, start geen taak totdat je die opnieuw accepteert.",
+      "acceptEvent": "De gebeurtenis {{name}} accepteren",
+      "arguments": "Instellingen die een taak eraan geeft",
+      "payload": "Gegevens die ze meebrengt",
+      "eventGoneHint": "De server vermeldt deze gebeurtenis niet meer.",
+      "eventsListedAgain": "De gebeurtenissen van de server zijn veranderd sinds je ze zag: bekijk ze opnieuw.",
+      "eventProblems": {
+        "name": "De naam is te lang of bevat tekens die Sibillo niet accepteert.",
+        "description_too_long": "De beschrijving is langer dan 4.000 tekens.",
+        "schema_too_large": "Een van de schema's wordt in meer dan 16 KB beschreven.",
+        "too_many_events": "De server vermeldt meer dan 100 gebeurtenissen.",
+        "no_supported_delivery": "De server levert hem niet via polling of via een webhook."
+      },
+      "useWithEvents": "De gekozen hulpmiddelen en gebeurtenissen gebruiken"
     },
     "household": {
       "title": "MCP-servers",

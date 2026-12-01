@@ -1012,6 +1012,8 @@
       "denied": "Admin rumah tanggamu mencabut server MCP darimu: servermu tidak dipakai, dan tidak ada yang bisa ditambahkan.",
       "tools": "Alat: {{tools}}",
       "noTools": "Belum ada alat yang dipilih.",
+      "events": "Peristiwa: {{events}}",
+      "noEvents": "Belum ada peristiwa yang dipilih.",
       "needsReview": "Perlu ditinjau",
       "callback": "Callback untuk didaftarkan di layanan:",
       "review": "Tinjau alat",
@@ -1097,7 +1099,24 @@
         "requires_tasks": "Alat ini hanya bekerja sebagai tugas latar belakang, yang tidak didukung Sibillo.",
         "hidden_characters": "Nama, judul, atau deskripsinya memuat karakter yang tidak terlihat, atau yang mengubah urutan membacanya."
       },
-      "use": "Gunakan alat yang dipilih"
+      "use": "Gunakan alat yang dipilih",
+      "titleWithEvents": "Alat dan peristiwa dari {{name}}",
+      "tools": "Alat",
+      "events": "Peristiwa",
+      "eventsHint": "Tugas bisa dimulai saat server melaporkan peristiwa yang kamu terima, dan tugas itu membaca data peristiwanya. Peristiwa yang berubah tidak memulai tugas apa pun sampai kamu menerimanya lagi.",
+      "acceptEvent": "Terima peristiwa {{name}}",
+      "arguments": "Pengaturan yang diberikan tugas",
+      "payload": "Data yang dibawanya",
+      "eventGoneHint": "Server tidak lagi menampilkan peristiwa ini.",
+      "eventsListedAgain": "Peristiwa di server berubah sejak terakhir kamu lihat: tinjau lagi.",
+      "eventProblems": {
+        "name": "Namanya terlalu panjang atau memuat karakter yang tidak diterima Sibillo.",
+        "description_too_long": "Deskripsinya lebih dari 4.000 karakter.",
+        "schema_too_large": "Salah satu masukannya dijelaskan lebih dari 16 KB.",
+        "too_many_events": "Server menampilkan lebih dari 100 peristiwa.",
+        "no_supported_delivery": "Server mengirimkannya tanpa polling maupun webhook."
+      },
+      "useWithEvents": "Gunakan alat dan peristiwa yang dipilih"
     },
     "household": {
       "title": "Server MCP",

@@ -1012,6 +1012,8 @@
       "denied": "Quản trị viên hộ gia đình đã lấy đi quyền dùng máy chủ MCP của bạn: các máy chủ của bạn không được dùng và không thể thêm máy chủ nào.",
       "tools": "Công cụ: {{tools}}",
       "noTools": "Chưa chọn công cụ nào.",
+      "events": "Sự kiện: {{events}}",
+      "noEvents": "Chưa chọn sự kiện nào.",
       "needsReview": "Cần xem lại",
       "callback": "Callback cần đăng ký tại dịch vụ:",
       "review": "Xem lại công cụ",
@@ -1097,7 +1099,24 @@
         "requires_tasks": "Nó chỉ hoạt động như một tác vụ chạy nền, mà Sibillo không hỗ trợ.",
         "hidden_characters": "Tên, tiêu đề hoặc mô tả của nó chứa các ký tự bạn không nhìn thấy, hoặc làm thay đổi thứ tự đọc."
       },
-      "use": "Dùng các công cụ đã chọn"
+      "use": "Dùng các công cụ đã chọn",
+      "titleWithEvents": "Công cụ và sự kiện của {{name}}",
+      "tools": "Công cụ",
+      "events": "Sự kiện",
+      "eventsHint": "Một tác vụ có thể bắt đầu khi máy chủ báo một sự kiện mà bạn chấp nhận, và tác vụ sẽ đọc dữ liệu của sự kiện đó. Sự kiện đã thay đổi sẽ không khởi chạy tác vụ nào cho đến khi bạn chấp nhận lại.",
+      "acceptEvent": "Chấp nhận sự kiện {{name}}",
+      "arguments": "Cài đặt mà tác vụ cung cấp cho sự kiện",
+      "payload": "Dữ liệu sự kiện mang theo",
+      "eventGoneHint": "Máy chủ không còn liệt kê sự kiện này.",
+      "eventsListedAgain": "Các sự kiện của máy chủ đã thay đổi kể từ lần bạn xem: hãy xem lại.",
+      "eventProblems": {
+        "name": "Tên quá dài hoặc chứa ký tự mà Sibillo không chấp nhận.",
+        "description_too_long": "Mô tả dài hơn 4.000 ký tự.",
+        "schema_too_large": "Một trong các lược đồ của sự kiện được mô tả trong hơn 16 KB.",
+        "too_many_events": "Máy chủ liệt kê hơn 100 sự kiện.",
+        "no_supported_delivery": "Máy chủ không gửi sự kiện này bằng cách truy vấn hay bằng webhook."
+      },
+      "useWithEvents": "Dùng các công cụ và sự kiện đã chọn"
     },
     "household": {
       "title": "Máy chủ MCP",

@@ -1044,6 +1044,8 @@
       "denied": "El administrador del hogar te quitó los servidores MCP: tus servidores no se usan y no se puede añadir ninguno.",
       "tools": "Herramientas: {{tools}}",
       "noTools": "Aún no has elegido ninguna herramienta.",
+      "events": "Eventos: {{events}}",
+      "noEvents": "Aún no has elegido ningún evento.",
       "needsReview": "Requiere revisión",
       "callback": "Callback que debes registrar en el servicio:",
       "review": "Revisar herramientas",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Solo funciona como tarea en segundo plano, algo que Sibillo no admite.",
         "hidden_characters": "Su nombre, título o descripción contiene caracteres que no puedes ver, o que cambian el orden en que se lee."
       },
-      "use": "Usar las herramientas elegidas"
+      "use": "Usar las herramientas elegidas",
+      "titleWithEvents": "Herramientas y eventos de {{name}}",
+      "tools": "Herramientas",
+      "events": "Eventos",
+      "eventsHint": "Una tarea puede empezar cuando el servidor comunica un evento que aceptes, y lee los datos del evento. Un evento que cambia no inicia ninguna tarea hasta que lo aceptes de nuevo.",
+      "acceptEvent": "Aceptar el evento {{name}}",
+      "arguments": "Configuración que le da una tarea",
+      "payload": "Datos que trae",
+      "eventGoneHint": "El servidor ya no lista este evento.",
+      "eventsListedAgain": "Los eventos del servidor han cambiado desde que los viste: míralos de nuevo.",
+      "eventProblems": {
+        "name": "Su nombre es demasiado largo o tiene caracteres que Sibillo no acepta.",
+        "description_too_long": "Su descripción tiene más de 4000 caracteres.",
+        "schema_too_large": "Uno de sus esquemas se describe en más de 16 KB.",
+        "too_many_events": "El servidor lista más de 100 eventos.",
+        "no_supported_delivery": "El servidor no lo entrega ni por consulta periódica ni por webhook."
+      },
+      "useWithEvents": "Usar las herramientas y los eventos elegidos"
     },
     "household": {
       "title": "Servidores MCP",

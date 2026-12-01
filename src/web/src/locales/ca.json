@@ -1044,6 +1044,8 @@
       "denied": "L'administrador de la llar t'ha tret els servidors MCP: els teus servidors no es fan servir i no se'n pot afegir cap.",
       "tools": "Eines: {{tools}}",
       "noTools": "Encara no has triat cap eina.",
+      "events": "Esdeveniments: {{events}}",
+      "noEvents": "Encara no has triat cap esdeveniment.",
       "needsReview": "Cal revisar-ho",
       "callback": "URL de retorn per registrar al servei:",
       "review": "Revisa les eines",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Només funciona com a tasca en segon pla, cosa que Sibillo no admet.",
         "hidden_characters": "El seu nom, títol o descripció conté caràcters que no pots veure, o que canvien l'ordre en què es llegeix."
       },
-      "use": "Fes servir les eines triades"
+      "use": "Fes servir les eines triades",
+      "titleWithEvents": "Eines i esdeveniments de {{name}}",
+      "tools": "Eines",
+      "events": "Esdeveniments",
+      "eventsHint": "Una tasca pot començar quan el servidor informa d'un esdeveniment que acceptes, i llegeix les dades de l'esdeveniment. Un esdeveniment que canvia no inicia cap tasca fins que no l'acceptes de nou.",
+      "acceptEvent": "Accepta l'esdeveniment {{name}}",
+      "arguments": "Configuració que una tasca li dona",
+      "payload": "Dades que aporta",
+      "eventGoneHint": "El servidor ja no llista aquest esdeveniment.",
+      "eventsListedAgain": "Els esdeveniments del servidor han canviat des que els vas veure: torna'ls a mirar.",
+      "eventProblems": {
+        "name": "El seu nom és massa llarg o té caràcters que Sibillo no accepta.",
+        "description_too_long": "La seva descripció té més de 4.000 caràcters.",
+        "schema_too_large": "Un dels seus esquemes es descriu en més de 16 KB.",
+        "too_many_events": "El servidor llista més de 100 esdeveniments.",
+        "no_supported_delivery": "El servidor no l'envia ni per sondeig ni per webhook."
+      },
+      "useWithEvents": "Fes servir les eines i els esdeveniments triats"
     },
     "household": {
       "title": "Servidors MCP",

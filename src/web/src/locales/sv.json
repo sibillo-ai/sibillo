@@ -1028,6 +1028,8 @@
       "denied": "Din hushållsadministratör har tagit bort MCP-servrar från dig: dina servrar används inte och inga kan läggas till.",
       "tools": "Verktyg: {{tools}}",
       "noTools": "Inget verktyg valt ännu.",
+      "events": "Händelser: {{events}}",
+      "noEvents": "Ingen händelse vald ännu.",
       "needsReview": "Behöver granskas",
       "callback": "Callback-adress att registrera hos tjänsten:",
       "review": "Granska verktyg",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Det fungerar bara som en bakgrundsuppgift, vilket Sibillo inte stöder.",
         "hidden_characters": "Dess namn, titel eller beskrivning innehåller tecken som du inte kan se, eller som ändrar ordningen du läser den i."
       },
-      "use": "Använd de valda verktygen"
+      "use": "Använd de valda verktygen",
+      "titleWithEvents": "Verktyg och händelser för {{name}}",
+      "tools": "Verktyg",
+      "events": "Händelser",
+      "eventsHint": "En uppgift kan starta när servern rapporterar en händelse som du godkänner, och den läser händelsens data. En händelse som ändras startar ingen uppgift förrän du godkänner den igen.",
+      "acceptEvent": "Godkänn händelsen {{name}}",
+      "arguments": "Inställningar som en uppgift ger den",
+      "payload": "Data den tar med sig",
+      "eventGoneHint": "Servern listar inte längre den här händelsen.",
+      "eventsListedAgain": "Serverns händelser har ändrats sedan du såg dem: titta på dem igen.",
+      "eventProblems": {
+        "name": "Namnet är för långt eller innehåller tecken som Sibillo inte godkänner.",
+        "description_too_long": "Beskrivningen är längre än 4 000 tecken.",
+        "schema_too_large": "Ett av dess scheman beskrivs med mer än 16 KB.",
+        "too_many_events": "Servern listar fler än 100 händelser.",
+        "no_supported_delivery": "Servern levererar den varken genom avfrågning eller webhook."
+      },
+      "useWithEvents": "Använd de valda verktygen och händelserna"
     },
     "household": {
       "title": "MCP-servrar",

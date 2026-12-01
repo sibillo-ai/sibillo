@@ -1060,6 +1060,8 @@
       "denied": "Skrbnik tvojega gospodinjstva ti je odvzel MCP strežnike: tvoji strežniki se ne uporabljajo in nobenega ni mogoče dodati.",
       "tools": "Orodja: {{tools}}",
       "noTools": "Nobeno orodje še ni izbrano.",
+      "events": "Dogodki: {{events}}",
+      "noEvents": "Še noben dogodek ni izbran.",
       "needsReview": "Potrebuje pregled",
       "callback": "Povratni klic za registracijo pri storitvi:",
       "review": "Preglej orodja",
@@ -1145,7 +1147,24 @@
         "requires_tasks": "Deluje samo kot opravilo v ozadju, česar Sibillo ne podpira.",
         "hidden_characters": "Njegovo ime, naslov ali opis vsebuje znake, ki jih ne vidiš, ali ki spremenijo vrstni red branja."
       },
-      "use": "Uporabi izbrana orodja"
+      "use": "Uporabi izbrana orodja",
+      "titleWithEvents": "Orodja in dogodki storitve {{name}}",
+      "tools": "Orodja",
+      "events": "Dogodki",
+      "eventsHint": "Opravilo se lahko zažene, ko strežnik sporoči dogodek, ki ga sprejmeš, in prebere podatke dogodka. Dogodek, ki se spremeni, ne zažene opravila, dokler ga znova ne sprejmeš.",
+      "acceptEvent": "Sprejmi dogodek {{name}}",
+      "arguments": "Nastavitve, ki mu jih opravilo da",
+      "payload": "Podatki, ki jih prinaša",
+      "eventGoneHint": "Strežnik tega dogodka ne navaja več.",
+      "eventsListedAgain": "Dogodki strežnika so se spremenili, odkar si jih videl: poglej jih znova.",
+      "eventProblems": {
+        "name": "Njegovo ime je predolgo ali vsebuje znake, ki jih Sibillo ne sprejema.",
+        "description_too_long": "Njegov opis je daljši od 4.000 znakov.",
+        "schema_too_large": "Ena od njegovih shem je opisana z več kot 16 KB.",
+        "too_many_events": "Strežnik navaja več kot 100 dogodkov.",
+        "no_supported_delivery": "Strežnik ga dostavlja ne s poizvedovanjem ne prek webhooka."
+      },
+      "useWithEvents": "Uporabi izbrana orodja in dogodke"
     },
     "household": {
       "title": "MCP strežniki",

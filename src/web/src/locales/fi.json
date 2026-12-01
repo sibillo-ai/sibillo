@@ -1028,6 +1028,8 @@
       "denied": "Kotitaloutesi pääkäyttäjä on ottanut MCP-palvelimet sinulta pois: palvelimiasi ei käytetä, eikä uusia voi lisätä.",
       "tools": "Työkalut: {{tools}}",
       "noTools": "Ei vielä valittua työkalua.",
+      "events": "Tapahtumat: {{events}}",
+      "noEvents": "Ei vielä valittua tapahtumaa.",
       "needsReview": "Vaatii tarkistusta",
       "callback": "Palveluun rekisteröitävä callback-osoite:",
       "review": "Tarkista työkalut",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Se toimii vain taustatehtävänä, mitä Sibillo ei tue.",
         "hidden_characters": "Sen nimi, otsikko tai kuvaus sisältää merkkejä, joita et näe tai jotka muuttavat lukujärjestystä."
       },
-      "use": "Käytä valittuja työkaluja"
+      "use": "Käytä valittuja työkaluja",
+      "titleWithEvents": "Palvelun {{name}} työkalut ja tapahtumat",
+      "tools": "Työkalut",
+      "events": "Tapahtumat",
+      "eventsHint": "Tehtävä voi käynnistyä, kun palvelin ilmoittaa hyväksymästäsi tapahtumasta, ja se lukee tapahtuman tiedot. Muuttunut tapahtuma ei käynnistä tehtävää ennen kuin hyväksyt sen uudelleen.",
+      "acceptEvent": "Hyväksy tapahtuma {{name}}",
+      "arguments": "Tehtävän sille antamat asetukset",
+      "payload": "Sen tuomat tiedot",
+      "eventGoneHint": "Palvelin ei enää luettele tätä tapahtumaa.",
+      "eventsListedAgain": "Palvelimen tapahtumat ovat muuttuneet sen jälkeen, kun näit ne: katso ne uudelleen.",
+      "eventProblems": {
+        "name": "Sen nimi on liian pitkä tai sisältää merkkejä, joita Sibillo ei hyväksy.",
+        "description_too_long": "Sen kuvaus on yli 4 000 merkkiä pitkä.",
+        "schema_too_large": "Yksi sen skeemoista on kuvattu yli 16 kt:ssa.",
+        "too_many_events": "Palvelin luettelee yli 100 tapahtumaa.",
+        "no_supported_delivery": "Palvelin ei toimita sitä kyselemällä eikä webhookilla."
+      },
+      "useWithEvents": "Käytä valittuja työkaluja ja tapahtumia"
     },
     "household": {
       "title": "MCP-palvelimet",

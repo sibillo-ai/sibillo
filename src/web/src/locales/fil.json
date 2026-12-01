@@ -1028,6 +1028,8 @@
       "denied": "Inalis sa iyo ng tagapamahala ng sambahayan mo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
       "tools": "Mga kasangkapan: {{tools}}",
       "noTools": "Wala pang napiling kasangkapan.",
+      "events": "Mga event: {{events}}",
+      "noEvents": "Wala pang napiling event.",
       "needsReview": "Kailangang suriin",
       "callback": "Callback na irehistro sa serbisyo:",
       "review": "Suriin ang mga kasangkapan",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Gumagana lamang ito bilang gawain sa background, na hindi sinusuportahan ng Sibillo.",
         "hidden_characters": "May mga karakter sa pangalan, pamagat o paglalarawan nito na hindi mo nakikita, o nagbabago sa ayos ng pagbasa mo."
       },
-      "use": "Gamitin ang mga napiling kasangkapan"
+      "use": "Gamitin ang mga napiling kasangkapan",
+      "titleWithEvents": "Mga kasangkapan at event ng {{name}}",
+      "tools": "Mga kasangkapan",
+      "events": "Mga event",
+      "eventsHint": "Maaaring magsimula ang isang gawain kapag iniulat ng server ang event na tinanggap mo, at binabasa nito ang data ng event. Ang event na nagbago ay hindi magsisimula ng anumang gawain hangga't hindi mo ito tinatanggap muli.",
+      "acceptEvent": "Tanggapin ang event na {{name}}",
+      "arguments": "Mga setting na ibinibigay ng gawain dito",
+      "payload": "Data na dala nito",
+      "eventGoneHint": "Hindi na nakalista ng server ang event na ito.",
+      "eventsListedAgain": "Nagbago ang mga event ng server mula nang makita mo ang mga ito: tingnan mo ulit ang mga ito.",
+      "eventProblems": {
+        "name": "Masyadong mahaba ang pangalan nito o may mga karakter na hindi tinatanggap ng Sibillo.",
+        "description_too_long": "Mahigit 4,000 karakter ang haba ng paglalarawan nito.",
+        "schema_too_large": "Mahigit 16 KB ang paglalarawan ng isa sa mga schema nito.",
+        "too_many_events": "Mahigit 100 event ang nakalista ng server.",
+        "no_supported_delivery": "Hindi ito inihahatid ng server sa pamamagitan ng polling o ng webhook."
+      },
+      "useWithEvents": "Gamitin ang mga napiling kasangkapan at event"
     },
     "household": {
       "title": "Mga MCP server",

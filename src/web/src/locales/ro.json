@@ -1044,6 +1044,8 @@
       "denied": "Administratorul gospodăriei tale ți-a retras accesul la serverele MCP: serverele tale nu sunt folosite și nu poate fi adăugat niciunul.",
       "tools": "Instrumente: {{tools}}",
       "noTools": "Niciun instrument ales încă.",
+      "events": "Evenimente: {{events}}",
+      "noEvents": "Niciun eveniment ales încă.",
       "needsReview": "Necesită verificare",
       "callback": "Callback de înregistrat la serviciu:",
       "review": "Verifică instrumentele",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Funcționează doar ca sarcină în fundal, iar Sibillo nu acceptă acest lucru.",
         "hidden_characters": "Numele, titlul sau descrierea sa conțin caractere pe care nu le poți vedea sau care schimbă ordinea în care citești."
       },
-      "use": "Folosește instrumentele alese"
+      "use": "Folosește instrumentele alese",
+      "titleWithEvents": "Instrumentele și evenimentele din {{name}}",
+      "tools": "Instrumente",
+      "events": "Evenimente",
+      "eventsHint": "O sarcină poate porni când serverul raportează un eveniment pe care îl accepți, iar ea citește datele evenimentului. Un eveniment care se modifică nu pornește nicio sarcină până nu îl accepți din nou.",
+      "acceptEvent": "Acceptă evenimentul {{name}}",
+      "arguments": "Setările pe care i le dă o sarcină",
+      "payload": "Date pe care le aduce",
+      "eventGoneHint": "Serverul nu mai listează acest eveniment.",
+      "eventsListedAgain": "Evenimentele serverului s-au schimbat de când le-ai văzut: verifică-le din nou.",
+      "eventProblems": {
+        "name": "Numele său este prea lung sau conține caractere pe care Sibillo nu le acceptă.",
+        "description_too_long": "Descrierea sa are peste 4.000 de caractere.",
+        "schema_too_large": "Una dintre schemele sale este descrisă în peste 16 KB.",
+        "too_many_events": "Serverul listează peste 100 de evenimente.",
+        "no_supported_delivery": "Serverul îl livrează nici prin interogare, nici prin webhook."
+      },
+      "useWithEvents": "Folosește instrumentele și evenimentele alese"
     },
     "household": {
       "title": "Servere MCP",

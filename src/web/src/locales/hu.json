@@ -1028,6 +1028,8 @@
       "denied": "A háztartás-admin elvette tőled az MCP-szervereket: a szervereid nem használatosak, és újat sem lehet hozzáadni.",
       "tools": "Eszközök: {{tools}}",
       "noTools": "Még nincs kiválasztott eszköz.",
+      "events": "Események: {{events}}",
+      "noEvents": "Még nincs kiválasztott esemény.",
       "needsReview": "Áttekintésre vár",
       "callback": "A szolgáltatásnál regisztrálandó visszahívási URL:",
       "review": "Eszközök áttekintése",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "Csak háttérfeladatként működik, amelyet a Sibillo nem támogat.",
         "hidden_characters": "A nevében, címében vagy leírásában olyan karakterek vannak, amelyeket nem látsz, vagy megváltoztatják az olvasás sorrendjét."
       },
-      "use": "A kiválasztott eszközök használata"
+      "use": "A kiválasztott eszközök használata",
+      "titleWithEvents": "{{name}} eszközei és eseményei",
+      "tools": "Eszközök",
+      "events": "Események",
+      "eventsHint": "A feladat akkor indulhat, ha a szerver olyan eseményt jelez, amelyet elfogadtál, és beolvassa az esemény adatait. A megváltozott esemény addig nem indít feladatot, amíg újra nem fogadod el.",
+      "acceptEvent": "{{name}} esemény elfogadása",
+      "arguments": "A feladat által adott beállítások",
+      "payload": "Az általa hozott adatok",
+      "eventGoneHint": "A szerver már nem listázza ezt az eseményt.",
+      "eventsListedAgain": "A szerver eseményei megváltoztak, mióta láttad őket: nézd meg őket újra.",
+      "eventProblems": {
+        "name": "A neve túl hosszú, vagy olyan karaktereket tartalmaz, amelyeket a Sibillo nem fogad el.",
+        "description_too_long": "A leírása hosszabb 4000 karakternél.",
+        "schema_too_large": "Egy bemenetének leírása meghaladja a 16 KB-ot.",
+        "too_many_events": "A szerver több mint 100 eseményt listáz.",
+        "no_supported_delivery": "A szerver nem küldi sem lekérdezéssel (polling), sem webhookon keresztül."
+      },
+      "useWithEvents": "A kiválasztott eszközök és események használata"
     },
     "household": {
       "title": "MCP-szerverek",
