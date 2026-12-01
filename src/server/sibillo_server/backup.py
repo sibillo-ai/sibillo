@@ -21,7 +21,8 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
-from collections.abc import Sequence
+from collections.abc import AsyncGenerator, Sequence
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime, time, timedelta
 from pathlib import Path
 from typing import Any, cast
@@ -461,6 +462,57 @@ def _set_secret_key(env_file: Path, secret_key: str) -> None:
     env_file.write_text("\n".join(replaced) + "\n")
 
 
+# How long a restore waits for the connections it closed to end (ADR-0154).
+CLOSE_CONNECTIONS_SECONDS = 30
+
+
+async def _set_connection_limit(engine: AsyncEngine, limit: int) -> None:
+    async with engine.connect() as connection:
+        name = (await connection.execute(text("SELECT current_database()"))).scalar_one()
+        quoted = (await connection.execute(text("SELECT quote_ident(:name)"), {"name": name})).scalar_one()
+        await connection.execute(text(f"ALTER DATABASE {quoted} CONNECTION LIMIT {int(limit)}"))
+        await connection.commit()
+
+
+async def _close_other_connections(engine: AsyncEngine) -> None:
+    """Close every other client connection to the database, and wait until none is left."""
+    deadline = asyncio.get_running_loop().time() + CLOSE_CONNECTIONS_SECONDS
+    async with engine.connect() as connection:
+        while True:
+            left = (
+                await connection.execute(
+                    text(
+                        "SELECT count(pg_terminate_backend(pid, 5000)) FROM pg_stat_activity"
+                        " WHERE datname = current_database() AND pid <> pg_backend_pid()"
+                        " AND backend_type = 'client backend'"
+                    )
+                )
+            ).scalar_one()
+            await connection.commit()
+            if not left:
+                return
+            if asyncio.get_running_loop().time() > deadline:
+                raise BackupError("other connections to the database did not end: stop the API and the worker")
+            await asyncio.sleep(0.2)
+
+
+@asynccontextmanager
+async def database_to_itself(engine: AsyncEngine) -> AsyncGenerator[None]:
+    """Keep every connection but a superuser's out of the database while the block runs (ADR-0154).
+
+    The API and the worker of the new installation would otherwise hold locks
+    that `pg_restore --clean` waits for, and deadlock it.
+    """
+    # A connection limit binds everyone but superusers, and with them the restore's pg_restore.
+    await _set_connection_limit(engine, 0)
+    try:
+        await _close_other_connections(engine)
+        yield
+    finally:
+        # No limit, as the installation creates the database (deploy/postgres/initdb.sh).
+        await _set_connection_limit(engine, -1)
+
+
 async def restore(configuration: BackupConfiguration, archive: Path, env_file: Path | None) -> None:
     """Restore a whole instance into a fresh installation (OPS-006)."""
     # Staged outside the backup folder, where an interrupted one left nothing readable (ADR-0130).
@@ -474,18 +526,19 @@ async def restore(configuration: BackupConfiguration, archive: Path, env_file: P
         if users:
             raise BackupError("the database has users: restore only into a fresh installation")
         database, password = _libpq(configuration.database_url)
-        await asyncio.to_thread(
-            _tool,
-            [
-                "pg_restore",
-                "--clean",
-                "--if-exists",
-                "--single-transaction",
-                f"--dbname={database}",
-                str(contents / DATABASE),
-            ],
-            environment=password,
-        )
+        async with database_to_itself(engine):
+            await asyncio.to_thread(
+                _tool,
+                [
+                    "pg_restore",
+                    "--clean",
+                    "--if-exists",
+                    "--single-transaction",
+                    f"--dbname={database}",
+                    str(contents / DATABASE),
+                ],
+                environment=password,
+            )
         for path in sorted((contents / "workspaces").glob("*/*/*.tar")):
             await _import_workspace(configuration, f"{path.parent.parent.name}/{path.parent.name}/{path.stem}", path)
         if env_file is not None:
