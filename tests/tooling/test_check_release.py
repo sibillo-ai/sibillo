@@ -1,5 +1,5 @@
 """Tests for tools/check_release.py: a release's tag matches its sources, and an instance release keeps its API
-contract (REPO-014, API-005, ADR-0149, ADR-0153)."""
+contract and its released database (REPO-014, API-005, OPS-005, ADR-0149, ADR-0153, ADR-0155)."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def _contract(version: str) -> str:
     )
 
 
-@mark.spec("REPO-014", "API-005")
+@mark.spec("REPO-014", "API-005", "OPS-005")
 class CheckReleaseTest(unittest.TestCase):
     def problems(
         self,
@@ -41,6 +41,7 @@ class CheckReleaseTest(unittest.TestCase):
         server: str = "0.1.0a1",
         device: str = "0.1.0",
         released: dict[str, str] | None = None,
+        databases: dict[str, str] | None = None,
     ) -> list[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -51,6 +52,9 @@ class CheckReleaseTest(unittest.TestCase):
                 released if released is not None else {"openapi-0.1.0.yaml": _contract("0.1.0")}
             ).items():
                 (contracts / "released" / name).write_text(text)
+            (root / "tests" / "upgrades").mkdir(parents=True)
+            for name, text in (databases if databases is not None else {"0.1.0.sql": "-- Sibillo 0.1.0\n"}).items():
+                (root / "tests" / "upgrades" / name).write_text(text)
             (root / "src" / "server").mkdir(parents=True)
             (root / "src" / "server" / "pyproject.toml").write_text(
                 f'[project]\nname = "sibillo-server"\nversion = "{server}"\n'
@@ -104,6 +108,17 @@ class CheckReleaseTest(unittest.TestCase):
             (contracts / "released" / "openapi-0.2.0.yaml").write_text(_contract("0.1.9"))
             found = check(root, "v0.2.0")
         self.assertTrue(found and "info.version" in found[0] and "'0.1.9'" in found[0], found)
+
+    def test_an_alpha_keeps_no_released_database(self) -> None:
+        self.assertEqual(self.problems("v0.1.0-alpha.1", databases={}), [])
+
+    def test_a_release_of_the_instance_without_its_released_database_is_refused(self) -> None:
+        found = self.problems("v0.1.0", server="0.1.0", databases={})
+        self.assertTrue(found and "tests/upgrades/0.1.0.sql" in found[0], found)
+
+    def test_a_released_database_that_names_another_release_is_refused(self) -> None:
+        found = self.problems("v0.1.0", server="0.1.0", databases={"0.1.0.sql": "-- Sibillo 0.0.9\n"})
+        self.assertTrue(found and "-- Sibillo 0.1.0" in found[0], found)
 
     def test_a_tag_of_no_known_form_is_refused(self) -> None:
         for tag in ("0.1.0", "v0.1", "v0.1.0-beta.1", "v0.1.0-alpha", "device/0.1.0", "device/v0.1.0-alpha.1", "x"):
