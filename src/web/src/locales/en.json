@@ -1028,6 +1028,8 @@
       "denied": "Your household's admin took MCP servers away from you: your servers are not used, and none can be added.",
       "tools": "Tools: {{tools}}",
       "noTools": "No tool chosen yet.",
+      "events": "Events: {{events}}",
+      "noEvents": "No event chosen yet.",
       "needsReview": "Needs review",
       "callback": "Callback to register at the service:",
       "review": "Review tools",
@@ -1113,7 +1115,24 @@
         "requires_tasks": "It works only as a background task, which Sibillo does not support.",
         "hidden_characters": "Its name, title or description holds characters you cannot see, or that change the order you read it in."
       },
-      "use": "Use the chosen tools"
+      "use": "Use the chosen tools",
+      "titleWithEvents": "Tools and events of {{name}}",
+      "tools": "Tools",
+      "events": "Events",
+      "eventsHint": "A task can start when the server reports an event you accept, and it reads the event's data. An event that changes starts no task until you accept it again.",
+      "acceptEvent": "Accept the event {{name}}",
+      "arguments": "Settings a task gives it",
+      "payload": "Data it brings",
+      "eventGoneHint": "The server no longer lists this event.",
+      "eventsListedAgain": "The server's events changed since you saw them: look at them again.",
+      "eventProblems": {
+        "name": "Its name is too long or has characters Sibillo does not accept.",
+        "description_too_long": "Its description is longer than 4,000 characters.",
+        "schema_too_large": "One of its schemas is described in more than 16 KB.",
+        "too_many_events": "The server lists more than 100 events.",
+        "no_supported_delivery": "The server delivers it neither by polling nor by webhook."
+      },
+      "useWithEvents": "Use the chosen tools and events"
     },
     "household": {
       "title": "MCP servers",

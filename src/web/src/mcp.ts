@@ -5,6 +5,7 @@ import { api, unwrap, type Schemas } from "./api/client";
 
 export type McpServer = Schemas["McpServer"];
 export type McpServerTool = Schemas["McpServerTool"];
+export type McpServerEventType = Schemas["McpServerEventType"];
 export type McpServerAuth = Schemas["McpServerAuth"];
 export type McpSettings = Schemas["McpSettings"];
 

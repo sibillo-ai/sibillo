@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { api, ApiError, ok, unwrap, type Schemas } from "../api/client";
-import { hostOf, MCP_SERVERS, MCP_SETTINGS, needsReview, proposedPrefix, useMcpServerList, useMcpServers, useMcpSettings, type McpServer, type McpServerAuth, type McpServerTool, type UsableServer } from "../mcp";
+import { hostOf, MCP_SERVERS, MCP_SETTINGS, needsReview, proposedPrefix, useMcpServerList, useMcpServers, useMcpSettings, type McpServer, type McpServerAuth, type McpServerEventType, type McpServerTool, type UsableServer } from "../mcp";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { Badge, Button, Card, Checkbox, Dialog, EmptyState, FormField, Group, IconButton, Loading, Notice, Page, Row, Select, TextInput, Tile, TopBar } from "../ui";
@@ -164,6 +164,7 @@ function Service({
   }
 
   const accepted = server.tools.filter((tool) => tool.status === "accepted");
+  const acceptedEvents = server.event_types.filter((type) => type.status === "accepted");
   const review = needsReview(server);
   const connected = server.credential === "valid";
   return (
@@ -186,6 +187,10 @@ function Service({
           <>
             <span className="block break-all">{hostOf(server.url)}</span>
             <span className="block">{accepted.length > 0 ? t("mcp.services.tools", { tools: accepted.map((tool) => tool.accepted?.title ?? tool.name).join(", ") }) : t("mcp.services.noTools")}</span>
+            {/* Only a server with the MCP Events extension has event types (TSK-008). */}
+            {server.event_types.length > 0 && (
+              <span className="block">{acceptedEvents.length > 0 ? t("mcp.services.events", { events: acceptedEvents.map((type) => type.name).join(", ") }) : t("mcp.services.noEvents")}</span>
+            )}
             {/* A client given by hand is registered at the service with this server's own callback (ADR-0122). */}
             {server.oauth?.client_registration === "given" && (
               <span className="block">
@@ -462,83 +467,173 @@ function ToolDetails({ tool }: { tool: McpServerTool }) {
   );
 }
 
-const usableTool = (tool: McpServerTool) => tool.listed !== null && tool.problem === null;
+/** An event type as its server lists it: its description, and the schemas of a subscription's arguments and of its data. */
+function EventTypeDetails({ type }: { type: McpServerEventType }) {
+  const { t } = useTranslation();
+  const listed = type.listed;
+  const accepted = type.accepted;
+  return (
+    <div className="flex flex-col gap-2 text-small">
+      {type.status === "changed" && accepted && (
+        <div className="rounded-md bg-hover px-3 py-2">
+          <p className="font-semibold">{t("mcp.review.whenAccepted")}</p>
+          <p className="whitespace-pre-wrap">{accepted.description}</p>
+        </div>
+      )}
+      {listed ? (
+        <>
+          {type.status === "changed" && <p className="font-semibold">{t("mcp.review.now")}</p>}
+          <p className="whitespace-pre-wrap">{listed.description || t("mcp.review.noDescription")}</p>
+          <details>
+            <summary className="cursor-pointer font-semibold text-ink-2">{t("mcp.review.arguments")}</summary>
+            <pre className="mt-1 max-h-60 overflow-auto rounded-sm bg-hover p-2 font-mono text-caption">{JSON.stringify(listed.input_schema, null, 2)}</pre>
+          </details>
+          {listed.payload_schema && (
+            <details>
+              <summary className="cursor-pointer font-semibold text-ink-2">{t("mcp.review.payload")}</summary>
+              <pre className="mt-1 max-h-60 overflow-auto rounded-sm bg-hover p-2 font-mono text-caption">{JSON.stringify(listed.payload_schema, null, 2)}</pre>
+            </details>
+          )}
+        </>
+      ) : (
+        <p className="text-ink-2">{t("mcp.review.eventGoneHint")}</p>
+      )}
+    </div>
+  );
+}
+
+/** Whether a tool or an event type can be accepted: listed, and without a problem. */
+const usableTool = (item: McpServerTool | McpServerEventType) => item.listed !== null && item.problem === null;
+
+/** What the review chooses at first: every usable item when none was ever accepted, as on a server just added; else those accepted. */
+function initiallyChosen(items: (McpServerTool | McpServerEventType)[]): Set<string> {
+  const fresh = items.every((item) => item.accepted === null);
+  return new Set(items.filter((item) => (fresh ? usableTool(item) : item.status === "accepted")).map((item) => item.name));
+}
+
+/** A set with a name added or taken away. */
+function toggled(chosen: Set<string>, name: string, on: boolean): Set<string> {
+  const next = new Set(chosen);
+  if (on) next.add(name);
+  else next.delete(name);
+  return next;
+}
 
 /**
- * Every tool a server lists, each accepted or not by its owner, as the model would read it (AGT-028). A server whose tools
- * were never accepted, as one just added or signed in to, has every usable tool chosen; later, the tools accepted.
+ * Every tool a server lists, each accepted or not by its owner, as the model would read it (AGT-028), and every event type,
+ * which a task's trigger may use once accepted (TSK-008). Tools never accepted, as on a server just added or signed in to,
+ * are all chosen when usable; later, the tools accepted. Event types are chosen the same way, apart from the tools.
  */
 function ReviewDialog({ server, onClose, onSaved }: { server: McpServer; onClose: () => void; onSaved: () => Promise<void> }) {
   const { t } = useTranslation();
   const notify = useNotify();
   const fresh = server.tools.every((tool) => tool.accepted === null);
-  const [chosen, setChosen] = useState(
-    () => new Set(server.tools.filter((tool) => (fresh ? usableTool(tool) : tool.status === "accepted")).map((tool) => tool.name)),
-  );
+  const events = server.event_types;
+  const [chosen, setChosen] = useState(() => initiallyChosen(server.tools));
+  const [chosenEvents, setChosenEvents] = useState(() => initiallyChosen(events));
   const [busy, setBusy] = useState(false);
-
-  function toggle(name: string, on: boolean) {
-    const next = new Set(chosen);
-    if (on) next.add(name);
-    else next.delete(name);
-    setChosen(next);
-  }
 
   async function save() {
     setBusy(true);
-    const tools = server.tools.filter((tool) => chosen.has(tool.name) && usableTool(tool) && tool.digest !== null).map((tool) => ({ name: tool.name, digest: tool.digest ?? "" }));
+    const picked = <T extends McpServerTool | McpServerEventType>(items: T[], names: Set<string>) =>
+      items.filter((item) => names.has(item.name) && usableTool(item) && item.digest !== null).map((item) => ({ name: item.name, digest: item.digest ?? "" }));
+    const path = { params: { path: { server_id: server.id } } };
+    let fallback = t("mcp.review.listedAgain");
     try {
-      unwrap(await api.PUT("/mcp-servers/{server_id}/accepted-tools", { params: { path: { server_id: server.id } }, body: { tools } }));
+      unwrap(await api.PUT("/mcp-servers/{server_id}/accepted-tools", { ...path, body: { tools: picked(server.tools, chosen) } }));
+      // A server without the MCP Events extension lists none, and has none accepted (TSK-008).
+      if (events.length > 0) {
+        fallback = t("mcp.review.eventsListedAgain");
+        unwrap(await api.PUT("/mcp-servers/{server_id}/accepted-event-types", { ...path, body: { event_types: picked(events, chosenEvents) } }));
+      }
       await onSaved();
       onClose();
     } catch (error) {
-      notify({ kind: "error", title: t("mcp.review.notSaved"), text: problemText(error, t("mcp.review.listedAgain")) });
+      notify({ kind: "error", title: t("mcp.review.notSaved"), text: problemText(error, fallback) });
       await onSaved();
     } finally {
       setBusy(false);
     }
   }
 
+  const tools = (
+    <Card rows>
+      {server.tools.length === 0 && (
+        <EmptyState icon={<Plug />} title={t("mcp.review.noTools")}>
+          {t("mcp.review.noToolsHint")}
+        </EmptyState>
+      )}
+      {server.tools.map((tool) => {
+        const label = tool.listed?.title ?? tool.accepted?.title ?? tool.name;
+        const usable = usableTool(tool);
+        return (
+          <Row
+            key={tool.name}
+            leading={<Checkbox aria-label={t("mcp.review.accept", { name: label })} checked={usable && chosen.has(tool.name)} disabled={!usable} onChange={(event) => setChosen(toggled(chosen, tool.name, event.target.checked))} />}
+            title={
+              <>
+                {label}
+                {tool.status !== "not_accepted" && <Badge tone={tool.status === "accepted" ? "ok" : "warn"}>{t(`mcp.review.status.${tool.status}`)}</Badge>}
+              </>
+            }
+            description={tool.problem ? <span className="text-danger">{t(`mcp.review.problems.${tool.problem}`)}</span> : undefined}
+            below={<ToolDetails tool={tool} />}
+          />
+        );
+      })}
+    </Card>
+  );
+
   return (
     <Dialog
       size="lg"
       onClose={onClose}
-      title={t("mcp.review.title", { name: server.name })}
+      title={t(events.length > 0 ? "mcp.review.titleWithEvents" : "mcp.review.title", { name: server.name })}
       description={t("mcp.review.hint")}
       footer={
         <>
           <Button onClick={onClose}>{fresh ? t("mcp.add.later") : t("conversationMenu.cancel")}</Button>
           <Button variant="primary" busy={busy} onClick={() => void save()}>
-            {t("mcp.review.use")}
+            {events.length > 0 ? t("mcp.review.useWithEvents") : t("mcp.review.use")}
           </Button>
         </>
       }
     >
-      <Card rows>
-        {server.tools.length === 0 && (
-          <EmptyState icon={<Plug />} title={t("mcp.review.noTools")}>
-            {t("mcp.review.noToolsHint")}
-          </EmptyState>
-        )}
-        {server.tools.map((tool) => {
-          const label = tool.listed?.title ?? tool.accepted?.title ?? tool.name;
-          const usable = usableTool(tool);
-          return (
-            <Row
-              key={tool.name}
-              leading={<Checkbox aria-label={t("mcp.review.accept", { name: label })} checked={usable && chosen.has(tool.name)} disabled={!usable} onChange={(event) => toggle(tool.name, event.target.checked)} />}
-              title={
-                <>
-                  {label}
-                  {tool.status !== "not_accepted" && <Badge tone={tool.status === "accepted" ? "ok" : "warn"}>{t(`mcp.review.status.${tool.status}`)}</Badge>}
-                </>
-              }
-              description={tool.problem ? <span className="text-danger">{t(`mcp.review.problems.${tool.problem}`)}</span> : undefined}
-              below={<ToolDetails tool={tool} />}
-            />
-          );
-        })}
-      </Card>
+      {events.length === 0 ? (
+        tools
+      ) : (
+        <>
+          <Group title={t("mcp.review.tools")}>{tools}</Group>
+          <Group title={t("mcp.review.events")} description={t("mcp.review.eventsHint")}>
+            <Card rows>
+              {events.map((type) => {
+                const usable = usableTool(type);
+                return (
+                  <Row
+                    key={type.name}
+                    leading={
+                      <Checkbox
+                        aria-label={t("mcp.review.acceptEvent", { name: type.name })}
+                        checked={usable && chosenEvents.has(type.name)}
+                        disabled={!usable}
+                        onChange={(event) => setChosenEvents(toggled(chosenEvents, type.name, event.target.checked))}
+                      />
+                    }
+                    title={
+                      <>
+                        <code className="font-mono">{type.name}</code>
+                        {type.status !== "not_accepted" && <Badge tone={type.status === "accepted" ? "ok" : "warn"}>{t(`mcp.review.status.${type.status}`)}</Badge>}
+                      </>
+                    }
+                    description={type.problem ? <span className="text-danger">{t(`mcp.review.eventProblems.${type.problem}`)}</span> : undefined}
+                    below={<EventTypeDetails type={type} />}
+                  />
+                );
+              })}
+            </Card>
+          </Group>
+        </>
+      )}
     </Dialog>
   );
 }

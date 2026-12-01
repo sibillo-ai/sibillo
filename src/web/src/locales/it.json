@@ -1044,6 +1044,8 @@
       "denied": "L'amministratore della tua famiglia ti ha tolto i server MCP: i tuoi server non vengono usati e non se ne possono aggiungere.",
       "tools": "Strumenti: {{tools}}",
       "noTools": "Ancora nessuno strumento scelto.",
+      "events": "Eventi: {{events}}",
+      "noEvents": "Ancora nessun evento scelto.",
       "needsReview": "Da rivedere",
       "callback": "Callback da registrare sul servizio:",
       "review": "Esamina gli strumenti",
@@ -1129,7 +1131,24 @@
         "requires_tasks": "Funziona solo come attività in background, che Sibillo non supporta.",
         "hidden_characters": "Il suo nome, titolo o descrizione contiene caratteri che non puoi vedere, o che cambiano l'ordine in cui li leggi."
       },
-      "use": "Usa gli strumenti scelti"
+      "use": "Usa gli strumenti scelti",
+      "titleWithEvents": "Strumenti ed eventi di {{name}}",
+      "tools": "Strumenti",
+      "events": "Eventi",
+      "eventsHint": "Un'attività può partire quando il server segnala un evento che accetti, e ne legge i dati. Un evento che cambia non fa partire attività finché non lo accetti di nuovo.",
+      "acceptEvent": "Accetta l'evento {{name}}",
+      "arguments": "Impostazioni che un'attività gli dà",
+      "payload": "Dati che porta",
+      "eventGoneHint": "Il server non elenca più questo evento.",
+      "eventsListedAgain": "Gli eventi del server sono cambiati da quando li hai visti: guardali di nuovo.",
+      "eventProblems": {
+        "name": "Il suo nome è troppo lungo o ha caratteri che Sibillo non accetta.",
+        "description_too_long": "La sua descrizione supera i 4.000 caratteri.",
+        "schema_too_large": "Uno dei suoi schemi è descritto in più di 16 KB.",
+        "too_many_events": "Il server elenca più di 100 eventi.",
+        "no_supported_delivery": "Il server non lo consegna né su richiesta né via webhook."
+      },
+      "useWithEvents": "Usa gli strumenti e gli eventi scelti"
     },
     "household": {
       "title": "Server MCP",
