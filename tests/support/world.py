@@ -87,6 +87,12 @@ def create_tenant(conn: psycopg.Connection) -> uuid.UUID:
         "INSERT INTO tenants (id, name, created_at) VALUES (%s, %s, now())",
         (tenant_id, f"tenant-{tenant_id}"),
     )
+    # Its settings of remote MCP servers, as a household that allows them (AGT-029).
+    conn.execute(
+        "INSERT INTO tenant_mcp_settings (tenant_id, servers_allowed, internal_origins, updated_at)"
+        " VALUES (%s, true, '{}', now())",
+        (tenant_id,),
+    )
     return tenant_id
 
 

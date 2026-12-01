@@ -207,7 +207,8 @@ def test_events_of_a_household_that_turned_servers_off_are_not_followed(database
         delivered = _event_trigger(conn, alice, task_id, "webhook")
         conn.execute(
             "INSERT INTO tenant_mcp_settings (tenant_id, servers_allowed, internal_origins, updated_at)"
-            " VALUES (%s, false, '{}', now())",
+            " VALUES (%s, false, '{}', now())"
+            " ON CONFLICT (tenant_id) DO UPDATE SET servers_allowed = false",
             (alice.tenant_id,),
         )
         _as_app(conn)
