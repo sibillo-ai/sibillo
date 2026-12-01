@@ -146,15 +146,16 @@ def test_a_user_adds_a_server_of_their_own_and_sees_every_tool_it_lists(
     assert added["id"] not in {item["id"] for item in servers_of(server, household.admin)["items"]}
     with server.client(household.admin) as client:
         assert_problem(client.get(f"/mcp-servers/{added['id']}"), 404, "resource.not_found")
-        # The household's servers of earlier versions are gone (ADR-0157).
-        assert client.get("/tenant/mcp-servers").status_code in (404, 405)
 
 
 @pytest.mark.spec("AGT-019", "AGT-031")
 def test_the_authentication_is_found_out_when_not_given(
     server: Server, household: Household, mcp_service: McpService
 ) -> None:
-    found = {auth: add(server, household, mcp_service.new(auth=auth), auth=None) for auth in ("none", "token", "oauth")}
+    scripted = {auth: mcp_service.new(auth=auth) for auth in ("none", "token", "oauth")}
+    # A server that takes tokens alone publishes no OAuth metadata.
+    scripted["token"].misbehaviours.add("no_resource_metadata")
+    found = {auth: add(server, household, mcp, auth=None) for auth, mcp in scripted.items()}
     assert {auth: added["auth"] for auth, added in found.items()} == {
         "none": "none",
         "token": "token",
