@@ -1,7 +1,8 @@
 """Nightly backups, and the health of an instance whose backups fail (OPS-010, OPS-011, ADR-0077).
 
 Making and restoring archives needs the deployment's containers, and is
-tested end to end (tests/e2e/test_deployment.py).
+tested end to end (tests/e2e/test_restore.py); how a restore keeps the
+database to itself is tested here (ADR-0154).
 """
 
 from __future__ import annotations
@@ -10,20 +11,25 @@ import asyncio
 import hashlib
 import io
 import json
+import secrets
 import tarfile
 import time
 import uuid
+from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import httpx
+import psycopg
 import pytest
+from psycopg import sql
 
 from sibillo_server.backup import (
     BackupError,
     active_conversations,
     check_plain_archive,
+    database_to_itself,
     manifest_mac,
     new_backup_key,
     next_backup,
@@ -248,3 +254,96 @@ def test_a_run_abandoned_for_two_days_is_failed(
         assert time.monotonic() < deadline, "the abandoned run stayed running"
         time.sleep(1)
     assert get_run(server, token, run_id)["status"] == "failed"
+
+
+@pytest.fixture
+def new_installation_database(database: Database) -> Iterator[tuple[str, str]]:
+    """A database of its own, created as the installation creates its own: its superuser and application URLs.
+
+    Not the database of the other tests, whose connections a restore would close.
+    """
+    name = f"restore_{secrets.token_hex(4)}"
+    with database.superuser() as conn:
+        conn.execute(sql.SQL("CREATE DATABASE {} OWNER sibillo_owner").format(sql.Identifier(name)))
+        conn.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(sql.Identifier(name)))
+        conn.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO sibillo_app").format(sql.Identifier(name)))
+    try:
+        yield _with_database(database.superuser_url, name), _with_database(database.app_url, name)
+    finally:
+        with database.superuser() as conn:
+            conn.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(name)))
+
+
+def _with_database(url: str, name: str) -> str:
+    return f"{url.rsplit('/', 1)[0]}/{name}"
+
+
+def _connection_limit(superuser_url: str) -> int:
+    with psycopg.connect(superuser_url, autocommit=True) as conn:
+        row = conn.execute("SELECT datconnlimit FROM pg_database WHERE datname = current_database()").fetchone()
+    assert row is not None
+    return int(row[0])
+
+
+def _connects(url: str) -> bool:
+    try:
+        with psycopg.connect(url, connect_timeout=10) as conn:
+            conn.execute("SELECT 1")
+    except psycopg.OperationalError:
+        return False
+    return True
+
+
+@pytest.mark.spec("OPS-006")
+def test_a_restore_has_the_database_to_itself_while_it_loads_it(
+    new_installation_database: tuple[str, str],
+) -> None:
+    superuser_url, app_url = new_installation_database
+    # The worker of a new installation, in a transaction on its tables, as DBOS polls them.
+    worker = psycopg.connect(app_url)
+    worker.execute("SELECT count(*) FROM pg_class")
+
+    async def load() -> tuple[bool, bool]:
+        engine = create_engine(superuser_url)
+        try:
+            async with database_to_itself(engine):
+                # Where pg_restore runs: the application is kept out, the superuser is not (ADR-0154).
+                return await asyncio.to_thread(_connects, app_url), await asyncio.to_thread(_connects, superuser_url)
+        finally:
+            await engine.dispose()
+
+    try:
+        application, superuser = asyncio.run(load())
+        assert not application, "the application connected while the restore loaded the database"
+        assert superuser, "the restore's own pg_restore could not connect"
+        with pytest.raises(psycopg.OperationalError):
+            worker.execute("SELECT 1")
+    finally:
+        worker.close()
+    assert _connects(app_url), "the application cannot connect after the restore"
+    assert _connection_limit(superuser_url) == -1
+
+
+@pytest.mark.spec("OPS-006")
+def test_a_restore_lets_the_application_back_in_when_it_fails_or_was_stopped(
+    new_installation_database: tuple[str, str],
+) -> None:
+    superuser_url, app_url = new_installation_database
+    # As a restore stopped while it loaded the database leaves it (ADR-0154).
+    with psycopg.connect(superuser_url, autocommit=True) as conn:
+        name = superuser_url.rsplit("/", 1)[1]
+        conn.execute(sql.SQL("ALTER DATABASE {} CONNECTION LIMIT 0").format(sql.Identifier(name)))
+    assert not _connects(app_url)
+
+    async def fail() -> None:
+        engine = create_engine(superuser_url)
+        try:
+            async with database_to_itself(engine):
+                raise BackupError("pg_restore failed")
+        finally:
+            await engine.dispose()
+
+    with pytest.raises(BackupError):
+        asyncio.run(fail())
+    assert _connection_limit(superuser_url) == -1
+    assert _connects(app_url)
