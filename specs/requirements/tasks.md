@@ -128,7 +128,7 @@ address (ADR-0106).
 
 ## TSK-008: Events of remote MCP servers
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 2
 - **Verification:** integration, security

@@ -302,7 +302,7 @@ AGT-006 alone (ADR-0063, ADR-0064, ADR-0099, ADR-0106).
 
 ## AGT-019: Remote MCP servers of each user
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -466,7 +466,7 @@ nobody had chosen, as an internal error, and lost its work.
 
 ## AGT-028: Tools of an MCP server are reviewed
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -492,7 +492,7 @@ can change them at any time (T-29).
 
 ## AGT-029: Who may use remote MCP servers
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration
@@ -515,7 +515,7 @@ member kept from the internet must not reach it through a server.
 
 ## AGT-030: Each user's own credential for an MCP server
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -539,7 +539,7 @@ one user act on a service as another (T-37).
 
 ## AGT-031: Signing in to an MCP server with OAuth
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -781,7 +781,7 @@ Rationale: pages built by JavaScript hold a frame and a script, and
 
 ## AGT-041: Internal origins of a household
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration, security
