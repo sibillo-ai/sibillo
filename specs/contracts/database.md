@@ -169,6 +169,7 @@ these are the only policies for that role:
 | `tasks` | `SELECT` | `due_task_triggers`, `waiting_task_firings`, `find_webhook_trigger`, `find_event_subscription` |
 | `task_triggers` | `SELECT` | `due_task_triggers`, `find_webhook_trigger`, `find_event_subscription` |
 | `task_firings` | `SELECT` | `waiting_task_firings`, `account_storage` |
+| `tenant_mcp_settings` | `SELECT` | `due_task_triggers`, `find_event_subscription`, whether the household allows remote MCP servers (AGT-029) |
 
 A webhook trigger's token, and a delivery's signature with its
 subscription's secret, authenticate a request as that trigger: once
