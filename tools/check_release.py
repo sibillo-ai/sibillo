@@ -1,4 +1,4 @@
-"""Check that a release's tag matches its sources (REPO-014, ADR-0149).
+"""Check that a release's tag matches its sources (REPO-014, API-005, ADR-0149, ADR-0153).
 
 Usage: python3 tools/check_release.py TAG [--root PATH]
 
@@ -6,9 +6,12 @@ A tag `vX.Y.Z` releases the instance, whose version in
 src/server/pyproject.toml must be `X.Y.Z`; `vX.Y.Z-alpha.N` an alpha of it,
 whose version must be `X.Y.ZaN`, its PEP 440 form; `device/vX.Y.Z` the device
 service, whose `Version` in src/device/main.go must be `X.Y.Z`. Any other tag
-is refused. See specs/contracts/releases.md.
+is refused. An instance release `vX.Y.Z` also keeps its API contract:
+specs/contracts/released/openapi-X.Y.Z.yaml must be identical to
+specs/contracts/openapi.yaml, with `info.version` `X.Y.Z`; an alpha keeps
+none. See specs/contracts/releases.md.
 
-Read without a TOML or Go parser, like the other tools.
+Read without a TOML, Go or YAML parser, like the other tools.
 """
 
 from __future__ import annotations
@@ -22,6 +25,8 @@ INSTANCE = re.compile(r"^v(\d+\.\d+\.\d+)(?:-alpha\.([1-9]\d*))?$")
 DEVICE = re.compile(r"^device/v(\d+\.\d+\.\d+)$")
 SERVER_VERSION = re.compile(r'^version\s*=\s*"([^"]+)"\s*$', re.MULTILINE)
 DEVICE_VERSION = re.compile(r'^const Version = "([^"]+)"\s*$', re.MULTILINE)
+# The `version` of the top-level `info` object: the first key of that name indented once below it.
+CONTRACT_VERSION = re.compile(r"^info:\s*\n(?:(?:  .*|\s*)\n)*?  version:\s*[\"']?([^\"'\s]+)", re.MULTILINE)
 
 
 def _found(pattern: re.Pattern[str], path: Path) -> str | None:
@@ -40,7 +45,7 @@ def check(root: Path, tag: str) -> list[str]:
             return [
                 f"{tag} does not match the server's version {found!r} in src/server/pyproject.toml: it needs {wanted!r}"
             ]
-        return []
+        return [] if instance.group(2) else _kept_contract(root, tag, instance.group(1))
     device = DEVICE.match(tag)
     if device:
         wanted = device.group(1)
@@ -52,6 +57,24 @@ def check(root: Path, tag: str) -> list[str]:
             ]
         return []
     return [f"{tag} is not a release tag: vX.Y.Z, vX.Y.Z-alpha.N or device/vX.Y.Z (specs/contracts/releases.md)"]
+
+
+def _kept_contract(root: Path, tag: str, version: str) -> list[str]:
+    contracts = Path("specs") / "contracts"
+    kept = contracts / "released" / f"openapi-{version}.yaml"
+    if not (root / kept).is_file():
+        return [
+            f"{tag} does not keep its API contract:"
+            f" add {kept.as_posix()}, a copy of {contracts.as_posix()}/openapi.yaml"
+        ]
+    text = (root / kept).read_text(encoding="utf-8")
+    current = root / contracts / "openapi.yaml"
+    if not current.is_file() or current.read_text(encoding="utf-8") != text:
+        return [f"{tag}: {kept.as_posix()} differs from {contracts.as_posix()}/openapi.yaml"]
+    found = CONTRACT_VERSION.search(text)
+    if found is None or found.group(1) != version:
+        return [f"{tag}: the info.version of {kept.as_posix()} is {found and found.group(1)!r}: it needs {version!r}"]
+    return []
 
 
 def main(argv: list[str] | None = None) -> int:
