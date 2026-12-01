@@ -39,6 +39,12 @@ when a conversation finds one, the assistant says so, and the server shows
 shows what changed. **Disconnect** makes Sibillo forget your token or
 sign-in; revoke it at the service to end it there too.
 
+A server that offers the MCP Events extension, such as a mail server that
+reports new mail, also lists its **events** in the same review, each with
+the settings a task gives it and the data it brings. Accept those your
+tasks should start on (see [Tasks](tasks.md)); an event that changes is
+reviewed again, as a tool is.
+
 ### Signing in with OAuth
 
 Signing in needs `SIBILLO_PUBLIC_ORIGIN` (see

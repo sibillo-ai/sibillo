@@ -22,10 +22,10 @@ task has instructions, written as in a chat, and one or more triggers:
   one at once.
 - **An event of an MCP server** that offers the MCP Events extension, such
   as a new mail, of one of your own servers. You accept a server's event
-  types as its tools, for now through the API
-  (`PUT /v1/mcp-servers/{server_id}/accepted-event-types`); Sibillo polls for them every minute or
-  more, or, with `SIBILLO_PUBLIC_ORIGIN` set, the service delivers them to
-  that address.
+  types beside its tools, in **Review tools** under **Settings**,
+  **Services** (see [MCP servers](mcp-servers.md)); Sibillo polls for them
+  every minute or more, or, with `SIBILLO_PUBLIC_ORIGIN` set, the service
+  delivers them to that address.
 
 Each time it runs, the task starts a new conversation, listed with the
 others and under the task, and the notification says it is ready. Nobody is
