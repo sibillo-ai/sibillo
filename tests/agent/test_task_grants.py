@@ -11,7 +11,6 @@ asking.
 from __future__ import annotations
 
 import json
-import secrets
 from typing import Any
 
 import pytest
@@ -22,6 +21,7 @@ from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
 from tests.support.households import Member, new_member
 from tests.support.mcp import McpServer, McpService
+from tests.support.mcp_servers import accept_tools, add_server, open_to_household
 from tests.support.runs import create_conversation, start_run, wait_for_run
 from tests.support.search import SearchServer
 from tests.support.server import Server
@@ -69,21 +69,12 @@ def _set_permissions(
 
 
 def _add_server(server: Server, member: Member, mcp_service: McpService) -> tuple[McpServer, str]:
-    """A remote MCP server of the member's household, its tool `turn_on` accepted: the server and its prefix."""
+    """A remote MCP server of the member's own, its tool `turn_on` accepted: the server and its prefix."""
     mcp = mcp_service.new()
-    prefix = f"t{secrets.token_hex(4)}"
-    with server.client(member.model.admin_token) as client:
-        added = client.post(
-            "/tenant/mcp-servers", json={"name": f"Lights {mcp.id}", "prefix": prefix, "url": mcp.url, "auth": "none"}
-        )
-        assert added.status_code == 201, added.text
-        listed = {tool["name"]: tool for tool in body(added)["tools"]}
-        accepted = client.put(
-            f"/tenant/mcp-servers/{body(added)['id']}/accepted-tools",
-            json={"tools": [{"name": "turn_on", "digest": listed["turn_on"]["digest"]}]},
-        )
-    assert accepted.status_code == 200, accepted.text
-    return mcp, prefix
+    open_to_household(server, member.model.admin_token, mcp_service)
+    added = add_server(server, member.token, mcp, name=f"Lights {mcp.id}")
+    accept_tools(server, member.token, added["id"], ["turn_on"])
+    return mcp, added["prefix"]
 
 
 # --- TSK-004: task grants ---

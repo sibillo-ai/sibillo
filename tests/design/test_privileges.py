@@ -108,14 +108,16 @@ GRANTS: dict[str, dict[str, Columns]] = {
     "usage_ledger": {"SELECT": EVERY, "INSERT": EVERY},
     "connections": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "connection_models": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
-    # A household's remote MCP servers, and each user's credentials and sign-ins (ADR-0099, ADR-0100).
+    # Whether a household's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
+    "tenant_mcp_settings": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
+    # Each user's remote MCP servers, credentials and sign-ins (ADR-0099, ADR-0100, ADR-0157).
     "mcp_servers": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "mcp_server_tools": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "mcp_credentials": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "mcp_sign_ins": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY},
     # Any user of a household records the window its Ollama server runs a model with (MOD-019, ADR-0093).
     "served_context_windows": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
-    # The event types of a household's remote MCP servers, and each user's tasks (TSK-001, TSK-008, ADR-0106).
+    # The event types of each user's remote MCP servers, and their tasks (TSK-001, TSK-008, ADR-0106).
     "mcp_server_events": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "tasks": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "task_grants": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY},

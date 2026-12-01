@@ -36,6 +36,9 @@ KEY_COLUMNS: dict[str, tuple[str, ...]] = {
     "conversation_messages": ("run_id", "seq"),
     "usage_ledger": ("id",),
     "audit_events": ("id",),
+    "mcp_servers": ("id",),
+    "mcp_server_tools": ("server_id", "name"),
+    "mcp_server_events": ("server_id", "name"),
     "mcp_credentials": ("id",),
     "mcp_sign_ins": ("id",),
     "notification_subscriptions": ("device_session_id",),
@@ -60,7 +63,7 @@ class User:
     token_hash: bytes
     conversation_id: uuid.UUID
     run_id: uuid.UUID
-    # A remote MCP server of the user's tenant, which their credential and sign-in are for (ADR-0099).
+    # The user's own remote MCP server, which their credential and sign-in are for (ADR-0099, ADR-0157).
     mcp_server_id: uuid.UUID
     # Primary key value of the user's row in each private table, as a tuple.
     rows: dict[str, tuple[object, ...]]
@@ -221,22 +224,30 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         " created_at) VALUES (%s, %s, %s, %s, %s, 'call-1', 'web_search', 'not_needed', now())",
         (audit_id, tenant_id, user_id, conversation_id, run_id),
     )
-    # A server of the tenant, with one tool, for the user's credential and sign-in (AGT-030, AGT-031).
+    # A server of the user's own, with one tool, for their credential and sign-in (AGT-019, AGT-030, AGT-031).
     conn.execute(
-        "INSERT INTO mcp_servers (id, tenant_id, name, prefix, url, auth, generation, private_network, enabled,"
-        " created_at, updated_at) VALUES (%s, %s, %s, %s, 'https://mcp.example/mcp', 'token', %s, false, true,"
+        "INSERT INTO mcp_servers (id, tenant_id, owner_id, name, prefix, url, auth, generation, private_network,"
+        " created_at, updated_at) VALUES (%s, %s, %s, %s, %s, 'https://mcp.example/mcp', 'token', %s, false,"
         " now(), now())",
-        (mcp_server_id, tenant_id, f"Server {mcp_server_id}", f"w{mcp_server_id.hex[-8:]}", mcp_server_id),
+        (mcp_server_id, tenant_id, user_id, f"Server {mcp_server_id}", f"w{mcp_server_id.hex[-8:]}", mcp_server_id),
     )
     conn.execute(
-        "INSERT INTO mcp_server_tools (tenant_id, server_id, name, listed) VALUES (%s, %s, 'turn_on', %s)",
-        (tenant_id, mcp_server_id, Jsonb({"title": None, "description": "x", "inputSchema": {}, "annotations": None})),
+        "INSERT INTO mcp_server_tools (tenant_id, owner_id, server_id, name, listed)"
+        " VALUES (%s, %s, %s, 'turn_on', %s)",
+        (
+            tenant_id,
+            user_id,
+            mcp_server_id,
+            Jsonb({"title": None, "description": "x", "inputSchema": {}, "annotations": None}),
+        ),
     )
     # And one event type, listed and not accepted (TSK-008).
     conn.execute(
-        "INSERT INTO mcp_server_events (tenant_id, server_id, name, listed) VALUES (%s, %s, 'door_opened', %s)",
+        "INSERT INTO mcp_server_events (tenant_id, owner_id, server_id, name, listed)"
+        " VALUES (%s, %s, %s, 'door_opened', %s)",
         (
             tenant_id,
+            user_id,
             mcp_server_id,
             Jsonb({"description": "x", "inputSchema": {}, "payloadSchema": {}, "delivery": ["poll"]}),
         ),
@@ -320,6 +331,9 @@ def create_user(conn: psycopg.Connection, tenant_id: uuid.UUID, role: str) -> Us
         "conversation_messages": (run_id, 1),
         "usage_ledger": (ledger_id,),
         "audit_events": (audit_id,),
+        "mcp_servers": (mcp_server_id,),
+        "mcp_server_tools": (mcp_server_id, "turn_on"),
+        "mcp_server_events": (mcp_server_id, "door_opened"),
         "mcp_credentials": (credential_id,),
         "mcp_sign_ins": (sign_in_id,),
         "notification_subscriptions": (session_id,),

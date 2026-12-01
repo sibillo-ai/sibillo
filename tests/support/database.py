@@ -49,6 +49,10 @@ PRIVATE_TABLES = (
     "runs",
     "usage_ledger",
     "audit_events",
+    # Each user's own remote MCP servers, their tools and event types (AGT-019, AGT-028, TSK-008, ADR-0157).
+    "mcp_servers",
+    "mcp_server_tools",
+    "mcp_server_events",
     # Each user's own credential for a remote MCP server, and their sign-ins (AGT-030, AGT-031, ADR-0099).
     "mcp_credentials",
     "mcp_sign_ins",
@@ -81,11 +85,8 @@ TENANT_TABLES = (
     "passkeys",
     # The identity each user linked, which a tenant admin's new initial password removes (AUTH-015, ADR-0152).
     "linked_identities",
-    # A household's remote MCP servers and their tools (AGT-019, AGT-028, ADR-0099).
-    "mcp_servers",
-    "mcp_server_tools",
-    # The event types of a household's remote MCP servers (TSK-008, ADR-0106).
-    "mcp_server_events",
+    # Whether a household's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
+    "tenant_mcp_settings",
 )
 # Tables without policies for sibillo_app, reached only through functions; the pairings of device services have
 # no user until confirmed (DEV-001, ADR-0148), nor sign-ins through the identity provider until completed

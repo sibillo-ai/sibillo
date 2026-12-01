@@ -72,11 +72,11 @@ def test_an_empty_list_says_what_it_is_for_and_offers_its_first_entry(page: Page
     expect(tasks.get_by_role("button", name="New task")).to_have_count(1)
 
 
-@pytest.mark.spec("UX-038")
-def test_an_empty_household_list_offers_its_first_entry_to_a_tenant_admin(page: Page, admin: Account) -> None:
-    sign_in(page, admin)
-    _settings(page, "Household", "MCP servers")
-    servers = page.get_by_role("region", name="MCP servers")
+@pytest.mark.spec("UX-038", "UX-029")
+def test_an_empty_list_of_servers_offers_its_first_entry(page: Page, member: Account) -> None:
+    sign_in(page, member)
+    _settings(page, "Yours", "Services")
+    servers = page.get_by_role("region", name="Services")
     expect(servers).to_contain_text("No server yet")
     expect(servers).to_contain_text("An MCP server brings the tools of a service")
     expect(servers.get_by_role("button", name="Add a server")).to_have_count(1)

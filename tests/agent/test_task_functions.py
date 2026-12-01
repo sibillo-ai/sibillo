@@ -195,3 +195,25 @@ def test_an_event_subscription_is_found_by_its_trigger(database: Database, world
     disable_user(database, alice)
     with database.app() as conn:
         assert conn.execute(query, (delivered,)).fetchall() == []
+
+
+@pytest.mark.spec("AGT-029", "TSK-008")
+def test_events_of_a_household_that_turned_servers_off_are_not_followed(database: Database, world: World) -> None:
+    alice = world.alice
+    with _unseen_by_the_worker(database) as conn:
+        task_id = _task(conn, alice)
+        schedule = _schedule(conn, alice, task_id, due=True)
+        polled = _event_trigger(conn, alice, task_id, "poll", poll_due=True)
+        delivered = _event_trigger(conn, alice, task_id, "webhook")
+        conn.execute(
+            "INSERT INTO tenant_mcp_settings (tenant_id, servers_allowed, internal_origins, updated_at)"
+            " VALUES (%s, false, '{}', now())",
+            (alice.tenant_id,),
+        )
+        _as_app(conn)
+        found = {trigger for trigger, _ in _due(conn)}
+        # A schedule still fires; the server's events wait until the household allows servers again (ADR-0157).
+        assert schedule in found
+        assert not found & {polled, delivered}
+        query = "SELECT task_id FROM find_event_subscription(%s)"
+        assert conn.execute(query, (delivered,)).fetchall() == []

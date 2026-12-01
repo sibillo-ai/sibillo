@@ -161,6 +161,25 @@ def _new_row(table: str, owner: User) -> tuple[LiteralString, tuple[Any, ...]]:
                 " outcome, created_at) VALUES (%s, %s, %s, %s, %s, 'intruder', 'web_search', 'not_needed', now())",
                 (uuid7(), tenant, user, owner.conversation_id, owner.run_id),
             )
+        case "mcp_servers":
+            return (
+                "INSERT INTO mcp_servers (id, tenant_id, owner_id, name, prefix, url, auth, generation,"
+                " private_network, created_at, updated_at) VALUES (%s, %s, %s, 'Intruder', 'intruder',"
+                " 'https://mcp.example/mcp', 'none', gen_random_uuid(), false, now(), now())",
+                (uuid7(), tenant, user),
+            )
+        case "mcp_server_tools":
+            return (
+                "INSERT INTO mcp_server_tools (tenant_id, owner_id, server_id, name, listed)"
+                " VALUES (%s, %s, %s, 'intruder', '{}')",
+                (tenant, user, owner.mcp_server_id),
+            )
+        case "mcp_server_events":
+            return (
+                "INSERT INTO mcp_server_events (tenant_id, owner_id, server_id, name, listed)"
+                " VALUES (%s, %s, %s, 'intruder', '{}')",
+                (tenant, user, owner.mcp_server_id),
+            )
         case "mcp_credentials":
             return (
                 "INSERT INTO mcp_credentials (id, tenant_id, owner_id, server_id, server_generation, kind,"

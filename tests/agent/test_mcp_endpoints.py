@@ -127,16 +127,18 @@ def test_redirects_are_not_followed(local_server: _Server, private_network: bool
     assert local_server.paths == ["/redirect"]
 
 
-def _new_server(conn: psycopg.Connection, tenant_id: uuid.UUID, *, private_network: bool) -> uuid.UUID | None:
-    """Add a server; return its ID if the row was stored with the given `private_network`."""
+def _new_server(
+    conn: psycopg.Connection, tenant_id: uuid.UUID, owner_id: uuid.UUID, *, private_network: bool
+) -> uuid.UUID | None:
+    """Add a server of `owner_id`; return its ID if the row was stored with the given `private_network`."""
     server_id = uuid7()
     try:
         with conn.transaction():
             conn.execute(
-                "INSERT INTO mcp_servers (id, tenant_id, name, prefix, url, auth, generation, private_network,"
-                " enabled, created_at, updated_at) VALUES (%s, %s, %s, %s, 'http://192.168.1.10:8123/api/mcp',"
-                " 'none', gen_random_uuid(), %s, true, now(), now())",
-                (server_id, tenant_id, f"Server {server_id}", f"s{server_id.hex[:8]}", private_network),
+                "INSERT INTO mcp_servers (id, tenant_id, owner_id, name, prefix, url, auth, generation,"
+                " private_network, created_at, updated_at) VALUES (%s, %s, %s, %s, %s,"
+                " 'http://192.168.1.10:8123/api/mcp', 'none', gen_random_uuid(), %s, now(), now())",
+                (server_id, tenant_id, owner_id, f"Server {server_id}", f"s{server_id.hex[:8]}", private_network),
             )
     except psycopg.DatabaseError:
         return None
@@ -151,16 +153,16 @@ def _admin(world: World, *, instance_admin: bool = False) -> Context:
 @pytest.mark.spec("AGT-019")
 def test_only_instance_admins_mark_a_server_private(database: Database, world: World) -> None:
     with app_transaction(database, _admin(world)) as conn:
-        assert _new_server(conn, world.tenant_a, private_network=False)
-        assert not _new_server(conn, world.tenant_a, private_network=True)
+        assert _new_server(conn, world.tenant_a, world.anna.id, private_network=False)
+        assert not _new_server(conn, world.tenant_a, world.anna.id, private_network=True)
     with app_transaction(database, _admin(world, instance_admin=True)) as conn:
-        assert _new_server(conn, world.tenant_a, private_network=True)
+        assert _new_server(conn, world.tenant_a, world.anna.id, private_network=True)
 
 
 @pytest.mark.spec("AGT-019")
 def test_a_new_address_from_another_admin_clears_private_network(database: Database, world: World) -> None:
     with app_transaction(database, _admin(world, instance_admin=True)) as conn:
-        server_id = _new_server(conn, world.tenant_a, private_network=True)
+        server_id = _new_server(conn, world.tenant_a, world.anna.id, private_network=True)
         assert server_id
         conn.execute(
             "SELECT set_config('app.instance_admin', 'false', true)",
@@ -181,15 +183,58 @@ def test_a_new_address_from_another_admin_clears_private_network(database: Datab
         assert row != ("http://192.168.1.11:8123/api/mcp", True)
 
 
-@pytest.mark.spec("AGT-019", "TEN-006")
-def test_members_cannot_change_a_households_servers(database: Database, world: World) -> None:
+@pytest.mark.spec("AGT-019", "TEN-006", "TEN-007")
+def test_a_server_is_its_owners_alone(database: Database, world: World) -> None:
+    # Every user adds servers of their own, and no one else sees them, a tenant admin included (ADR-0157).
     with app_transaction(database, Context(world.tenant_a, world.alice.id)) as conn:
-        assert not _new_server(conn, world.tenant_a, private_network=False)
-        changed = conn.execute(
-            "UPDATE mcp_servers SET name = 'Changed' WHERE tenant_id = %s", (world.tenant_a,)
-        ).rowcount
+        assert _new_server(conn, world.tenant_a, world.alice.id, private_network=False)
+        assert not _new_server(conn, world.tenant_a, world.anna.id, private_network=False)
+        changed = conn.execute("UPDATE mcp_servers SET name = 'Changed' WHERE owner_id = %s", (world.anna.id,)).rowcount
         assert changed == 0
-        assert conn.execute("SELECT 1 FROM mcp_servers").fetchall()
+        assert {row[0] for row in conn.execute("SELECT owner_id FROM mcp_servers")} == {world.alice.id}
+    with app_transaction(database, _admin(world)) as conn:
+        assert conn.execute("SELECT 1 FROM mcp_servers WHERE owner_id = %s", (world.alice.id,)).fetchall() == []
+        assert conn.execute("SELECT 1 FROM mcp_server_tools WHERE owner_id = %s", (world.alice.id,)).fetchall() == []
     with app_transaction(database, Context(world.tenant_b, world.bob.id, "tenant_admin")) as conn:
         assert conn.execute("SELECT 1 FROM mcp_servers WHERE tenant_id = %s", (world.tenant_a,)).fetchall() == []
-        assert not _new_server(conn, world.tenant_a, private_network=False)
+        assert not _new_server(conn, world.tenant_a, world.bob.id, private_network=False)
+
+
+def _set_mcp_settings(conn: psycopg.Connection, tenant_id: uuid.UUID, allowed: bool, origins: list[str]) -> bool:
+    """Store the household's settings of servers; whether the database took them."""
+    try:
+        with conn.transaction():
+            conn.execute(
+                "INSERT INTO tenant_mcp_settings (tenant_id, servers_allowed, internal_origins, updated_at)"
+                " VALUES (%s, %s, %s, now()) ON CONFLICT (tenant_id) DO UPDATE"
+                " SET servers_allowed = EXCLUDED.servers_allowed, internal_origins = EXCLUDED.internal_origins,"
+                " updated_at = now()",
+                (tenant_id, allowed, origins),
+            )
+    except psycopg.DatabaseError:
+        return False
+    row = conn.execute(
+        "SELECT servers_allowed, internal_origins FROM tenant_mcp_settings WHERE tenant_id = %s", (tenant_id,)
+    ).fetchone()
+    return row == (allowed, origins)
+
+
+@pytest.mark.spec("AGT-029", "AGT-041", "TEN-006")
+def test_only_the_instance_admin_lists_internal_origins(database: Database, world: World) -> None:
+    origins = ["http://homeassistant.local:8123"]
+    with app_transaction(database, Context(world.tenant_a, world.alice.id)) as conn:
+        assert not _set_mcp_settings(conn, world.tenant_a, False, [])
+    with app_transaction(database, _admin(world)) as conn:
+        # A tenant admin switches servers off, but opens no origin of the household's network.
+        assert _set_mcp_settings(conn, world.tenant_a, False, [])
+        assert not _set_mcp_settings(conn, world.tenant_a, True, origins)
+    with app_transaction(database, _admin(world, instance_admin=True)) as conn:
+        assert _set_mcp_settings(conn, world.tenant_a, True, origins)
+        conn.execute("SELECT set_config('app.instance_admin', 'false', true)")
+        # Another admin keeps the origins while changing the switch, and cannot change them.
+        assert _set_mcp_settings(conn, world.tenant_a, False, origins)
+        assert not _set_mcp_settings(conn, world.tenant_a, False, [])
+    with app_transaction(database, Context(world.tenant_b, world.bob.id, "tenant_admin")) as conn:
+        assert (
+            conn.execute("SELECT 1 FROM tenant_mcp_settings WHERE tenant_id = %s", (world.tenant_a,)).fetchall() == []
+        )
