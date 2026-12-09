@@ -105,7 +105,7 @@ def page(browser: Browser, web_origin: str) -> Iterator[Page]:
 
 @pytest.fixture
 def member(database: Database, default_model: HarnessModel) -> Account:
-    """A member of a household whose default model is the harness model."""
+    """A member of a tenant whose default model is the harness model."""
     account = create_account(database, create_tenant(database))
     default_model.connect(account.tenant_id)
     return account
@@ -113,7 +113,7 @@ def member(database: Database, default_model: HarnessModel) -> Account:
 
 @pytest.fixture
 def admin(database: Database, default_model: HarnessModel) -> Account:
-    """A tenant admin, also the instance admin, of a household whose default model is the harness model."""
+    """A tenant admin, also the instance admin, of a tenant whose default model is the harness model."""
     account = create_account(database, create_tenant(database), "tenant_admin", instance_admin=True)
     default_model.connect(account.tenant_id)
     return account

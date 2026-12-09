@@ -16,10 +16,10 @@ from tests.support.accounts import body
 from tests.support.changes import ARRIVAL_SECONDS, following
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import create_conversation, start_run, wait_for_run
 from tests.support.server import Server
 from tests.support.tasks import create_task, wait_for_conversations
+from tests.support.tenants import Member, new_member
 
 # How long the model takes to write a title, when the test makes it slow (tests/support/model.py).
 SLOW_TITLE_SECONDS = 6

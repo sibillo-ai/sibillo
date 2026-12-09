@@ -4,7 +4,7 @@ A subscription's endpoint comes from the client, and the worker sends
 requests to it. The API accepts only `https` endpoints on the hosts of
 ADR-0101, and the worker checks again before it sends, so that a row written
 some other way cannot make it call an address of the instance or of the
-household's network.
+local network.
 """
 
 from __future__ import annotations

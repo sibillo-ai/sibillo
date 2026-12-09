@@ -132,7 +132,7 @@ def model(deployment: Deployment) -> Iterator[ModelServer]:
 
 @dataclass(frozen=True)
 class Upgraded:
-    """What the household had before the update."""
+    """What the tenant had before the update."""
 
     conversation_id: str
     last_run_id: str
@@ -177,7 +177,7 @@ def upgraded(deployment: Deployment, model: ModelServer) -> Upgraded:
 
 
 @pytest.mark.spec("OPS-005")
-def test_an_upgraded_installation_has_the_household_and_its_conversations(
+def test_an_upgraded_installation_has_the_tenant_and_its_conversations(
     deployment: Deployment, upgraded: Upgraded
 ) -> None:
     headers = {"Authorization": f"Bearer {admin_token(deployment)}"}

@@ -18,9 +18,9 @@ from tests.support.database import Database
 from tests.support.device_service import ServiceContainer
 from tests.support.devices import device_named, devices, wait_until
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.pairing import confirm, look_up
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 CODE = re.compile(r"^Pairing code: ([23456789BCDFGHJKLMNPQRSTVWXZ]{4}-[23456789BCDFGHJKLMNPQRSTVWXZ]{4})$")
 

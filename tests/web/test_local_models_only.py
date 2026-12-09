@@ -1,6 +1,6 @@
 """Local models only, in the web client (UX-024, MOD-003, ADR-0091).
 
-Each household reaches the model the tests serve through a server whose
+Each tenant reaches the model the tests serve through a server whose
 inference runs locally and, here, through OpenRouter, which runs remotely
 (tests/support/model.py).
 """
@@ -16,22 +16,22 @@ from playwright.sync_api import Page, expect
 
 from tests.support.accounts import Account, create_account
 from tests.support.database import Database
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.server import Server
 from tests.web.conftest import accessibility_violations, sign_in
 
 REASON = re.compile("only local models", re.IGNORECASE)
 
 
-def _openrouter(server: Server, household: HouseholdModel) -> str:
-    """Give the household OpenRouter, with its speech models: the new connection."""
-    with server.client(household.admin_token) as client:
+def _openrouter(server: Server, tenant: TenantModel) -> str:
+    """Give the tenant OpenRouter, with its speech models: the new connection."""
+    with server.client(tenant.admin_token) as client:
         created = client.post(
             "/tenant/connections",
             json={
                 "name": "OpenRouter",
                 "kind": "openrouter",
-                "base_url": household.endpoint.openrouter_url,
+                "base_url": tenant.endpoint.openrouter_url,
                 "api_key": f"sk-or-v1-{secrets.token_hex(8)}",
             },
         )
@@ -88,24 +88,24 @@ def test_a_member_keeps_their_chats_at_home(
     picker.get_by_role("button", name=re.compile("test-model")).click()
     _send(page, f"after {mark}")
     expect(main).to_contain_text(f"Echo: after {mark}", timeout=30_000)
-    # Voice uses the household's remote speech models: unavailable, saying why.
+    # Voice uses the tenant's remote speech models: unavailable, saying why.
     dictate = page.get_by_role("button", name="Dictate")
     expect(dictate).to_be_disabled()
     expect(dictate).to_have_accessible_description(REASON)
 
 
 @pytest.mark.spec("UX-024", "MOD-003", "UX-015", "UX-007")
-def test_a_household_admin_chooses_local_models_only(
+def test_a_tenant_admin_chooses_local_models_only(
     page: Page, server: Server, database: Database, admin: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(admin.tenant_id)
-    _openrouter(server, household)
+    tenant = default_model.connect(admin.tenant_id)
+    _openrouter(server, tenant)
     member = create_account(database, admin.tenant_id)
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
     # For one member, with their tool permissions.
-    sections.get_by_role("group", name="Household").get_by_role("button", name="Tool permissions").click()
+    sections.get_by_role("group", name="Everyone").get_by_role("button", name="Tool permissions").click()
     permissions = page.get_by_role("region", name="Tool permissions")
     permissions.get_by_label("User").select_option(label=member.username)
     for_member = permissions.get_by_role("switch", name="Only local models")
@@ -120,12 +120,12 @@ def test_a_household_admin_chooses_local_models_only(
     own = page.get_by_role("region", name="Assistant").get_by_role("switch", name="Use only local models")
     expect(own).to_be_checked()
     expect(own).to_be_disabled()
-    expect(page.get_by_role("main")).to_contain_text("Your household's admin chose only local models for you.")
-    # For the whole household, among its models.
+    expect(page.get_by_role("main")).to_contain_text("An admin chose only local models for you.")
+    # For the whole tenant, among its models.
     page.context.clear_cookies()
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
-    sections.get_by_role("group", name="Household").get_by_role("button", name="Models").click()
+    sections.get_by_role("group", name="Everyone").get_by_role("button", name="Models").click()
     everyone = page.get_by_role("main").get_by_role("switch", name="Only local models for everyone")
     expect(everyone).not_to_be_checked()
     everyone.check()
@@ -135,4 +135,4 @@ def test_a_household_admin_chooses_local_models_only(
     own = page.get_by_role("region", name="Assistant").get_by_role("switch", name="Use only local models")
     expect(own).to_be_checked()
     expect(own).to_be_disabled()
-    expect(page.get_by_role("main")).to_contain_text("Your household uses only local models.")
+    expect(page.get_by_role("main")).to_contain_text("An admin chose only local models for everyone.")

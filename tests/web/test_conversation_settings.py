@@ -42,14 +42,14 @@ def _saved(response: Response) -> bool:
 
 
 def _add_openrouter(server: Server, model: HarnessModel, tenant_id: uuid.UUID) -> None:
-    household = model.connect(tenant_id)
-    with server.client(household.admin_token) as client:
+    tenant = model.connect(tenant_id)
+    with server.client(tenant.admin_token) as client:
         response = client.post(
             "/tenant/connections",
             json={
                 "name": "OpenRouter",
                 "kind": "openrouter",
-                "base_url": household.endpoint.openrouter_url,
+                "base_url": tenant.endpoint.openrouter_url,
                 "api_key": f"sk-or-v1-{uuid4().hex}",
             },
         )
@@ -256,33 +256,33 @@ def test_the_browser_tools_have_a_group_of_their_own(page: Page, member: Account
 
 
 @pytest.mark.spec("UX-015", "UX-007")
-def test_the_households_settings_are_set_apart_for_its_admins(
+def test_the_tenants_settings_are_set_apart_for_its_admins(
     page: Page, admin: Account, member: Account, default_model: HarnessModel
 ) -> None:
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
-    household = sections.get_by_role("group", name="Household")
-    expect(household.get_by_role("button", name="Models")).to_be_visible()
+    tenant = sections.get_by_role("group", name="Everyone")
+    expect(tenant.get_by_role("button", name="Models")).to_be_visible()
     expect(sections.get_by_role("group", name="Yours").get_by_role("button", name="Assistant")).to_be_visible()
-    household.get_by_role("button", name="Models").click()
+    tenant.get_by_role("button", name="Models").click()
     main = page.get_by_role("main")
-    expect(main).to_contain_text("These settings apply to every user of the household.")
-    expect(main.get_by_role("button", name="Household default model")).to_contain_text("test-model")
+    expect(main).to_contain_text("These settings apply to everyone.")
+    expect(main.get_by_role("button", name="Default model for everyone")).to_contain_text("test-model")
     assert accessibility_violations(page) == []
     # The user's own default says what it overrides, and what applies without one.
     sections.get_by_role("button", name="Assistant").click()
     own = main.get_by_role("button", name="Your default model")
-    expect(own).to_contain_text("Household default: test-model")
-    expect(main).to_contain_text("overrides the household's default model")
+    expect(own).to_contain_text("Default for everyone: test-model")
+    expect(main).to_contain_text("overrides the default model for everyone")
     # A member sees only their own settings.
     page.context.clear_cookies()
     sign_in(page, member)
     page.get_by_role("link", name="Settings").click()
-    expect(sections.get_by_role("group", name="Household")).to_have_count(0)
+    expect(sections.get_by_role("group", name="Everyone")).to_have_count(0)
     expect(page.get_by_role("button", name="Models")).to_have_count(0)
     own = page.get_by_role("main").get_by_role("button", name="Your default model")
-    expect(own).to_contain_text("Household default: test-model")
+    expect(own).to_contain_text("Default for everyone: test-model")
 
 
 @pytest.mark.spec("CNV-013", "UX-003", "UX-007")

@@ -268,7 +268,7 @@ def test_the_sandbox_reads_and_makes_documents(sandboxes: Driver) -> None:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         figure = plt.figure()
-        figure.text(0.1, 0.5, "Household budget")
+        figure.text(0.1, 0.5, "Tenant budget")
         figure.savefig("budget.pdf")
         EOF
 
@@ -287,7 +287,7 @@ def test_the_sandbox_reads_and_makes_documents(sandboxes: Driver) -> None:
         fc-list : family | sort -u
         """,
     )
-    assert "Household budget" in output
+    assert "Tenant budget" in output
     assert "qpdf-ok" in output
     assert "<li>basil</li>" in output
     assert "pandoc-docx-ok" in output

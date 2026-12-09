@@ -1,4 +1,4 @@
-"""An Ollama server's own context window, in the household's settings (MOD-019, ADR-0093)."""
+"""An Ollama server's own context window, in the tenant's settings (MOD-019, ADR-0093)."""
 
 from __future__ import annotations
 

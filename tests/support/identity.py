@@ -2,7 +2,7 @@
 
 One provider per test session serves several issuers, `{base}/i/{name}`, each
 an OpenID Connect provider whose metadata is that of `VARIANTS[name]`. The
-API is given the issuer `household` (specs/contracts/test-harness.md); tests
+API is given the issuer `tenant` (specs/contracts/test-harness.md); tests
 start a twin API to try the others.
 
 Signing in at the provider is a page with a form, as a person would see it;
@@ -38,15 +38,15 @@ import pytest
 CLIENT_ID = "sibillo-test"
 PUBLIC_CLIENT_ID = "sibillo-public"
 # The name the harness gives the provider (specs/contracts/test-harness.md).
-NAME = "Household ID"
+NAME = "Example ID"
 # The issuer the harness's API is given.
-HOUSEHOLD = "household"
+TENANT = "tenant"
 # The page of the web app the provider redirects to (ADR-0152, point 5).
 REDIRECT_PATH = "/identity-sign-in"
 
 # How each issuer's metadata differs from a provider that does everything as it should.
 VARIANTS: dict[str, dict[str, Any]] = {
-    HOUSEHOLD: {},
+    TENANT: {},
     # Offers only `client_secret_post` to authenticate the client.
     "post-only": {"token_endpoint_auth_methods_supported": ["client_secret_post"]},
     # Does not say that it returns its issuer with the code, and does not.
@@ -143,10 +143,10 @@ class IdentityProvider:
     signing_key: bytes = field(default_factory=lambda: secrets.token_bytes(32))
     lock: threading.Lock = field(default_factory=threading.Lock)
 
-    def issuer(self, name: str = HOUSEHOLD) -> str:
+    def issuer(self, name: str = TENANT) -> str:
         return f"{self.base}/i/{name}"
 
-    def environment(self, name: str = HOUSEHOLD) -> dict[str, str]:
+    def environment(self, name: str = TENANT) -> dict[str, str]:
         """The variables an API is given for the issuer `name` (specs/contracts/test-harness.md)."""
         return {
             "SIBILLO_OIDC_ISSUER": self.issuer(name),
@@ -155,7 +155,7 @@ class IdentityProvider:
             "SIBILLO_OIDC_NAME": NAME,
         }
 
-    def requests_for(self, name: str = HOUSEHOLD) -> list[TokenRequest]:
+    def requests_for(self, name: str = TENANT) -> list[TokenRequest]:
         with self.lock:
             return [request for request in self.token_requests if request.issuer == name]
 
@@ -344,7 +344,7 @@ def _handler(provider: IdentityProvider) -> type[BaseHTTPRequestHandler]:
                 if key not in ("login", "quirk")
             )
             page = (
-                "<!doctype html><html lang=en><title>Household ID</title><main><h1>Sign in to Household ID</h1>"
+                "<!doctype html><html lang=en><title>Example ID</title><main><h1>Sign in to Example ID</h1>"
                 f'<form method="get">{hidden}<label>Login <input name="login" autocomplete="off"></label>'
                 '<button type="submit">Continue</button>'
                 '<button type="submit" name="quirk" value="denied">Refuse</button></form></main></html>'

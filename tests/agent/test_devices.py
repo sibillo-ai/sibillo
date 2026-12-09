@@ -36,9 +36,9 @@ from tests.support.devices import (
     wait_until,
 )
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import create_conversation, get_run, messages, start_run, wait_for_run
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 WEB_TOOLS = {"current_location", "take_photo", "pick_file"}
 

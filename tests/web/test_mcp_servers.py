@@ -1,6 +1,6 @@
 """Remote MCP servers in the web client (UX-029, AGT-018, AGT-028 to AGT-031, AGT-041, TSK-008, ADR-0157).
 
-The servers are the tests' own (tests/support/mcp.py), on the loopback address, which the household's instance
+The servers are the tests' own (tests/support/mcp.py), on the loopback address, which the tenant's instance
 admin opens as an internal origin. The model the tests serve calls a server's tool when a message is
 `tool:<prefix>__<tool> <arguments>` (tests/support/model.py).
 """
@@ -19,21 +19,21 @@ from tests.support.accounts import Account, body, create_account, create_tenant,
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
 from tests.support.mcp import McpService, event_type, tool
-from tests.support.mcp_servers import add_server, get_server, internal_origin, open_to_household, ready, tools_of
+from tests.support.mcp_servers import add_server, get_server, internal_origin, open_to_tenant, ready, tools_of
 from tests.support.server import Server, free_port
 from tests.web.conftest import accessibility_violations, sign_in
 
 
 @pytest.fixture
 def opened(server: Server, admin: Account, mcp_service: McpService) -> Account:
-    """The admin's household, with the scripted service's origin among its internal origins (AGT-041)."""
-    open_to_household(server, login(server, admin), mcp_service)
+    """The admin's tenant, with the scripted service's origin among its internal origins (AGT-041)."""
+    open_to_tenant(server, login(server, admin), mcp_service)
     return admin
 
 
 @pytest.fixture
 def user(database: Database, opened: Account) -> Account:
-    """A member of that household, who adds servers of their own."""
+    """A member of that tenant, who adds servers of their own."""
     return create_account(database, opened.tenant_id)
 
 
@@ -233,7 +233,7 @@ def test_a_call_shows_its_server_and_host_before_it_runs(
 
 
 @pytest.mark.spec("UX-029", "AGT-029", "AGT-041")
-def test_the_household_decides_whether_its_users_may_add_servers(
+def test_the_tenant_decides_whether_its_users_may_add_servers(
     page: Page, server: Server, database: Database, opened: Account, user: Account, mcp_service: McpService
 ) -> None:
     admin = create_account(database, opened.tenant_id, "tenant_admin")
@@ -302,7 +302,7 @@ def test_a_user_signs_in_to_a_service_and_comes_back_to_its_review(
     origin, api = signing_origin
     admin = create_account(database, create_tenant(database), "tenant_admin", instance_admin=True)
     default_model.connect(admin.tenant_id)
-    open_to_household(server, login(server, admin), mcp_service)
+    open_to_tenant(server, login(server, admin), mcp_service)
     member = create_account(database, admin.tenant_id)
     mcp = mcp_service.new(auth="oauth")
     token = login(server, member)

@@ -31,7 +31,6 @@ from tests.support.devices import (
     wait_until,
 )
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.pairing import Paired, pair
 from tests.support.runs import create_conversation, start_run, wait_for_run
 from tests.support.server import Server
@@ -48,6 +47,7 @@ from tests.support.tasks import (
     wait_for_conversations,
     webhook,
 )
+from tests.support.tenants import Member, new_member
 
 ARRIVAL = 10
 

@@ -1,4 +1,4 @@
-"""Changing a connection in the household's settings (UX-025, UX-016, MOD-008)."""
+"""Changing a connection in the tenant's settings (UX-025, UX-016, MOD-008)."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def test_adding_a_server_sets_its_context_window(
     dialog.get_by_label("Address").fill(default_model.endpoint.url)
     dialog.get_by_label("Context window").fill("16384")
     dialog.get_by_role("button", name="Connect", exact=True).click()
-    expect(page.get_by_role("main")).to_contain_text(f"{name}Runs at home", timeout=30_000)
+    expect(page.get_by_role("main")).to_contain_text(f"{name}Local", timeout=30_000)
     assert _connections(server, admin)[name]["context_window"] == 16384
 
 
@@ -88,14 +88,14 @@ def test_changing_a_server_keeps_what_is_not_changed(
     dialog.get_by_label("Context window").fill("32768")
     dialog.get_by_role("button", name="Save").click()
     expect(dialog).to_be_hidden(timeout=30_000)
-    expect(page.get_by_role("main")).to_contain_text(f"{renamed}Runs at home")
+    expect(page.get_by_role("main")).to_contain_text(f"{renamed}Local")
     changed = _connections(server, admin)[renamed]
     assert (changed["context_window"], changed["base_url"], changed["has_api_key"]) == (
         32768,
         default_model.endpoint.url,
         True,
     )
-    # The key of a connection to the household's own server can be removed.
+    # The key of a connection to the tenant's own server can be removed.
     dialog = _edit(page, renamed)
     dialog.get_by_label("Remove the API key").check()
     dialog.get_by_role("button", name="Save").click()

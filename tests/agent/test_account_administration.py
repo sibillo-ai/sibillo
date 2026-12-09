@@ -97,7 +97,7 @@ def test_a_reset_is_refused_where_the_api_does_not_allow_it(
     # An instance admin's, by a tenant admin who is not one.
     operator = create_account(database, admin.tenant_id, "tenant_admin", instance_admin=True)
     assert_problem(_reset(server, admin_token, operator.id, _password()), 403, "permission.denied")
-    # Another household's member is not found.
+    # Another tenant's member is not found.
     elsewhere = create_account(database, create_tenant(database))
     assert_problem(_reset(server, admin_token, elsewhere.id, _password()), 404, "resource.not_found")
     # A password shorter than an account's.
@@ -217,7 +217,7 @@ def test_a_deletion_is_refused_where_the_api_does_not_allow_it(
         conn.execute("UPDATE users SET disabled_at = now() WHERE id = %s", (disabled_operator.id,))
     assert_problem(_delete(server, admin_token, disabled_operator.id), 403, "permission.denied")
     assert_problem(_delete(server, operator_token, disabled_operator.id), 403, "permission.denied")
-    # Another household's account is not found.
+    # Another tenant's account is not found.
     elsewhere = create_account(database, create_tenant(database))
     disable_account(database, elsewhere)
     assert_problem(_delete(server, admin_token, elsewhere.id), 404, "resource.not_found")

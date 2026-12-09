@@ -32,9 +32,9 @@ from tests.support.devices import (
     refusal,
 )
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.pairing import CODE_ALPHABET, INSTANCE_PROTOCOLS, claim, confirm, look_up, pair, start
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 CODE = re.compile(r"^[23456789BCDFGHJKLMNPQRSTVWXZ]{4}-[23456789BCDFGHJKLMNPQRSTVWXZ]{4}$")
 CREDENTIAL = re.compile(r"^sbd_[A-Za-z0-9_-]{43}$")

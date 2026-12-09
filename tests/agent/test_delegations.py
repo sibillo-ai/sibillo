@@ -29,10 +29,10 @@ from tests.support.approvals import (
 )
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import create_conversation, start_run, text_of, wait_for_run
 from tests.support.search import SearchServer, result
 from tests.support.server import RUN_REQUEST_LIMIT, Server
+from tests.support.tenants import Member, new_member
 
 DELEGATION_SECONDS = 20
 

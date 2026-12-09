@@ -17,7 +17,7 @@ import pytest
 from playwright.sync_api import Locator, Page, expect
 
 from tests.support.accounts import Account
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.server import Server
 from tests.web.conftest import accessibility_violations, sign_in
 
@@ -50,17 +50,17 @@ def page(page: Page) -> Iterator[Page]:
     assert errors == []
 
 
-def _speech(server: Server, household: HouseholdModel, *, remote: bool = False) -> None:
-    """Give the household its speech models: the test server's, or OpenRouter's."""
-    with server.client(household.admin_token) as client:
-        connection_id = household.connection_id
+def _speech(server: Server, tenant: TenantModel, *, remote: bool = False) -> None:
+    """Give the tenant its speech models: the test server's, or OpenRouter's."""
+    with server.client(tenant.admin_token) as client:
+        connection_id = tenant.connection_id
         if remote:
             created = client.post(
                 "/tenant/connections",
                 json={
                     "name": "OpenRouter",
                     "kind": "openrouter",
-                    "base_url": household.endpoint.openrouter_url,
+                    "base_url": tenant.endpoint.openrouter_url,
                     "api_key": f"sk-or-v1-{secrets.token_hex(8)}",
                 },
             )
@@ -104,8 +104,8 @@ def test_without_speech_models_there_is_no_voice(page: Page, member: Account) ->
 def test_dictation_puts_the_spoken_turn_in_the_message_box(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     sign_in(page, member)
     page.get_by_role("button", name="Dictate").click()
     # In the message box: the voice as it is captured, and a button to stop.
@@ -118,21 +118,21 @@ def test_dictation_puts_the_spoken_turn_in_the_message_box(
     stop.click()
     # Shown as it was heard, for the user to review: nothing is sent.
     expect(page.get_by_label("Message")).to_have_value(re.compile(r"^Heard \d+ bytes of \w+$"), timeout=15_000)
-    assert household.endpoint.speech("/audio/transcriptions")[-1].body["model"] == "test-transcribe"
+    assert tenant.endpoint.speech("/audio/transcriptions")[-1].body["model"] == "test-transcribe"
     expect(page.get_by_role("main").get_by_role("listitem")).to_have_count(0)
     # Sent, the assistant is told it was dictated.
     said = page.get_by_label("Message").input_value()
     page.get_by_role("button", name="Send").click()
     _answer(page, f"Echo: {said}")
-    assert "dictated" in household.endpoint.requests_with(said)[0].system_text()
+    assert "dictated" in tenant.endpoint.requests_with(said)[0].system_text()
 
 
 @pytest.mark.spec("UX-005", "UX-007")
 def test_an_answer_is_read_aloud_naming_what_is_not_read(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     sign_in(page, member)
     _send(page, "Here is the script.\n\n```python\nprint('not read')\n```\n\nThat is all.")
     _answer(page, "That is all.")
@@ -140,7 +140,7 @@ def test_an_answer_is_read_aloud_naming_what_is_not_read(
     expect(page.get_by_role("button", name="Stop reading")).to_be_visible()
     assert accessibility_violations(page) == []
     expect(page.get_by_role("button", name="Read aloud")).to_be_visible(timeout=15_000)
-    said = " ".join(str(r.body["input"]) for r in household.endpoint.speech("/audio/speech"))
+    said = " ".join(str(r.body["input"]) for r in tenant.endpoint.speech("/audio/speech"))
     assert "Here is the script." in said
     assert "That is all." in said
     assert "not read" not in said
@@ -159,8 +159,8 @@ def _hands_free(page: Page) -> Locator:
 def test_hands_free_turns_with_one_large_button_and_sounds(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     sign_in(page, member)
     page.evaluate(WATCH_CUES)
     button = _hands_free(page)
@@ -193,12 +193,12 @@ def test_hands_free_turns_with_one_large_button_and_sounds(
     expect(button).to_have_attribute("data-voice-state", "reading", timeout=30_000)
     # Once the answer is read, the next turn starts by itself, with the sound of a turn starting.
     expect(button).to_have_attribute("data-voice-state", "listening", timeout=30_000)
-    said = " ".join(str(r.body["input"]) for r in household.endpoint.speech("/audio/speech"))
+    said = " ".join(str(r.body["input"]) for r in tenant.endpoint.speech("/audio/speech"))
     assert "Echo: Heard" in said
     # The assistant was told its answer is read aloud.
     sent = re.search(r"Echo: (Heard \d+ bytes of \w+)", said)
     assert sent is not None
-    assert "read aloud" in household.endpoint.requests_with(sent.group(1))[0].system_text()
+    assert "read aloud" in tenant.endpoint.requests_with(sent.group(1))[0].system_text()
     cues: list[str] = page.evaluate("window.__cues")
     assert cues[:2] == ["start", "end"]
     assert cues[-2:] == ["answer", "start"]
@@ -250,11 +250,11 @@ def test_hands_free_mode_says_which_step_a_turn_is_at_and_why_it_failed(
 def test_media_buttons_start_and_end_a_turn_and_stop_the_reading(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     sign_in(page, member)
     # The served model is shared by every test of the session.
-    before = len(household.endpoint.speech("/audio/transcriptions"))
+    before = len(tenant.endpoint.speech("/audio/transcriptions"))
     button = _hands_free(page)
     page.keyboard.press("MediaTrackNext")
     expect(button).to_have_attribute("data-voice-state", "listening")
@@ -270,7 +270,7 @@ def test_media_buttons_start_and_end_a_turn_and_stop_the_reading(
     # The second turn is answered and read in turn, and the third starts by itself.
     expect(button).to_have_attribute("data-voice-state", "reading", timeout=30_000)
     expect(button).to_have_attribute("data-voice-state", "listening", timeout=30_000)
-    assert len(household.endpoint.speech("/audio/transcriptions")) - before == 2
+    assert len(tenant.endpoint.speech("/audio/transcriptions")) - before == 2
 
 
 @pytest.mark.spec("UX-005", "MOD-010")
@@ -308,17 +308,17 @@ def _transcribed_as(page: Page, text: str) -> None:
     )
 
 
-def _spoken(household: HouseholdModel, before: int) -> list[str]:
+def _spoken(tenant: TenantModel, before: int) -> list[str]:
     """What the client asked the speech model to say since `before` requests."""
-    return [str(request.body["input"]) for request in household.endpoint.speech("/audio/speech")[before:]]
+    return [str(request.body["input"]) for request in tenant.endpoint.speech("/audio/speech")[before:]]
 
 
-def _asked_hands_free(page: Page, household: HouseholdModel, text: str) -> tuple[Locator, int]:
+def _asked_hands_free(page: Page, tenant: TenantModel, text: str) -> tuple[Locator, int]:
     """Say a turn hands-free that ends with an approval request: the request, and the speech requests before it."""
     _transcribed_as(page, text)
     page.evaluate(WATCH_CUES)
     button = _hands_free(page)
-    before = len(household.endpoint.speech("/audio/speech"))
+    before = len(tenant.endpoint.speech("/audio/speech"))
     button.click()
     expect(button).to_have_attribute("data-voice-state", "listening")
     page.wait_for_timeout(600)
@@ -332,11 +332,11 @@ def _asked_hands_free(page: Page, household: HouseholdModel, text: str) -> tuple
 def test_a_request_for_internet_access_is_heard_and_answered_only_by_its_buttons(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     page.set_viewport_size({"width": 390, "height": 844})
     sign_in(page, member)
-    request, before = _asked_hands_free(page, household, "tool:request_internet_access {}")
+    request, before = _asked_hands_free(page, tenant, "tool:request_internet_access {}")
     # In place of the large button: one large button for each answer, Deny first, none chosen.
     expect(page.locator("[data-voice-state]")).to_have_attribute("data-voice-state", "asking")
     buttons = request.get_by_role("button")
@@ -354,7 +354,7 @@ def test_a_request_for_internet_access_is_heard_and_answered_only_by_its_buttons
     expect(page.locator("[data-voice-cue]")).to_have_attribute("data-voice-cue", "request", timeout=10_000)
     spoken: list[str] = []
     for _ in range(50):
-        spoken = _spoken(household, before)
+        spoken = _spoken(tenant, before)
         if spoken:
             break
         page.wait_for_timeout(200)
@@ -362,29 +362,29 @@ def test_a_request_for_internet_access_is_heard_and_answered_only_by_its_buttons
     cues: list[str] = page.evaluate("window.__cues")
     assert "request" in cues
     # The microphone stays closed: a media button says the request again, and starts no turn.
-    transcriptions = len(household.endpoint.speech("/audio/transcriptions"))
+    transcriptions = len(tenant.endpoint.speech("/audio/transcriptions"))
     page.keyboard.press("MediaTrackNext")
     for _ in range(50):
-        if len(_spoken(household, before)) >= 2:
+        if len(_spoken(tenant, before)) >= 2:
             break
         page.wait_for_timeout(200)
-    assert _spoken(household, before)[1:2] == [spoken[0]]
+    assert _spoken(tenant, before)[1:2] == [spoken[0]]
     expect(page.locator("[data-voice-state]")).to_have_attribute("data-voice-state", "asking")
-    assert len(household.endpoint.speech("/audio/transcriptions")) == transcriptions
+    assert len(tenant.endpoint.speech("/audio/transcriptions")) == transcriptions
     # Answered by its button: the turn goes on, its answer is read aloud, and the next turn starts.
     buttons.nth(1).click()
     state = page.locator("[data-voice-state]")
     expect(state).to_have_attribute("data-voice-state", "reading", timeout=30_000)
     expect(state).to_have_attribute("data-voice-state", "listening", timeout=30_000)
-    assert any("internet access" in said for said in _spoken(household, before)[2:])
+    assert any("internet access" in said for said in _spoken(tenant, before)[2:])
 
 
 @pytest.mark.spec("UX-041")
 def test_another_request_says_that_a_request_waits_on_the_screen_with_the_tools_name(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _speech(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
     sign_in(page, member)
     proposal: dict[str, object] = {
         "name": "Spoken",
@@ -392,11 +392,11 @@ def test_another_request_says_that_a_request_waits_on_the_screen_with_the_tools_
         "time_zone": "Europe/Rome",
         "triggers": [],
     }
-    request, before = _asked_hands_free(page, household, f"tool:propose_task {json.dumps(proposal)}")
+    request, before = _asked_hands_free(page, tenant, f"tool:propose_task {json.dumps(proposal)}")
     expect(request.get_by_role("button")).to_have_text(["Deny", "Allow once"])
     spoken: list[str] = []
     for _ in range(50):
-        spoken = _spoken(household, before)
+        spoken = _spoken(tenant, before)
         if spoken:
             break
         page.wait_for_timeout(200)

@@ -94,10 +94,10 @@ def test_a_member_changes_only_their_own_choice(database: Database, world: World
     _arrange(database, world.tenant_a, None, "admin")
     _arrange(database, world.tenant_a, world.alice.id, "admin")
     with app_transaction(database, _member(world)) as conn:
-        # They read what applies to them: the household's and their admin's.
+        # They read what applies to them: the tenant's and their admin's.
         assert _visible(conn, None, "admin")
         assert _visible(conn, world.alice.id, "admin")
-        # They loosen neither, and set nothing for the household or another user.
+        # They loosen neither, and set nothing for the tenant or another user.
         assert not _delete(conn, None, "admin")
         assert not _delete(conn, world.alice.id, "admin")
         assert not _insert(conn, world.tenant_a, None, "admin")
@@ -113,7 +113,7 @@ def test_a_member_changes_only_their_own_choice(database: Database, world: World
 
 
 @pytest.mark.spec("MOD-003", "TEN-002")
-def test_policies_stay_in_their_household(database: Database, world: World) -> None:
+def test_policies_stay_in_their_tenant(database: Database, world: World) -> None:
     _arrange(database, world.tenant_a, None, "admin")
     with app_transaction(database, Context(world.tenant_b, world.bob.id, "tenant_admin")) as conn:
         assert not _visible(conn, None, "admin")

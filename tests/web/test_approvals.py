@@ -118,14 +118,14 @@ def test_the_activity_page_lists_every_tool_call(page: Page, member: Account, de
 
 
 @pytest.mark.spec("UX-023", "AGT-002", "CNV-013", "UX-007")
-def test_a_household_admin_sets_what_each_member_may_use(
+def test_a_tenant_admin_sets_what_each_member_may_use(
     page: Page, database: Database, admin: Account, default_model: HarnessModel
 ) -> None:
     member = create_account(database, admin.tenant_id)
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
-    sections.get_by_role("group", name="Household").get_by_role("button", name="Tool permissions").click()
+    sections.get_by_role("group", name="Everyone").get_by_role("button", name="Tool permissions").click()
     permissions = page.get_by_role("region", name="Tool permissions")
     permissions.get_by_label("User").select_option(label=member.username)
     expect(permissions.get_by_label("Search the web", exact=True)).to_have_value("default")
@@ -143,4 +143,4 @@ def test_a_household_admin_sets_what_each_member_may_use(
     switch = page.get_by_role("main").get_by_role("switch", name="Search the web", exact=True)
     expect(switch).not_to_be_checked()
     expect(switch).to_be_disabled()
-    expect(page.get_by_role("main")).to_contain_text("Turned off by your household's admin")
+    expect(page.get_by_role("main")).to_contain_text("Turned off by an admin")

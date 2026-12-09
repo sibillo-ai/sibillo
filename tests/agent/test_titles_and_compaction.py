@@ -11,9 +11,9 @@ import pytest
 from tests.support.accounts import body
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import create_conversation, messages, start_run, wait_for_run
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 TITLE_SECONDS = 30
 # A window small enough that a few long turns exceed 80% of it.

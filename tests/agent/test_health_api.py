@@ -21,7 +21,7 @@ def instance_admin(database: Database) -> Account:
 
 @pytest.fixture
 def some_default(database: Database, default_model: HarnessModel) -> None:
-    """At least one household of the instance has a default model."""
+    """At least one tenant of the instance has a default model."""
     default_model.connect(create_tenant(database))
 
 
@@ -49,10 +49,10 @@ def test_instance_admins_see_every_check(server: Server, instance_admin: Account
 
 
 @pytest.mark.spec("OPS-002", "MOD-008")
-def test_an_instance_where_no_household_has_a_default_model_is_degraded(
+def test_an_instance_where_no_tenant_has_a_default_model_is_degraded(
     database: Database, server: Server, instance_admin: Account, some_default: None
 ) -> None:
-    # Tests run one at a time, so the defaults of every household are set aside meanwhile.
+    # Tests run one at a time, so the defaults of every tenant are set aside meanwhile.
     with database.superuser() as conn:
         defaults = conn.execute("SELECT id, default_model FROM connections WHERE default_model IS NOT NULL").fetchall()
         conn.execute("UPDATE connections SET default_model = NULL")

@@ -19,7 +19,6 @@ import pytest
 from tests.support.accounts import assert_problem, body, create_account, disable_account, login
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import start_run, wait_for_run
 from tests.support.server import Server
 from tests.support.tasks import (
@@ -43,6 +42,7 @@ from tests.support.tasks import (
     wait_for_conversations,
     webhook,
 )
+from tests.support.tenants import Member, new_member
 
 
 @pytest.fixture
@@ -89,7 +89,7 @@ def test_a_user_creates_lists_changes_and_deletes_their_task(server: Server, mem
     assert task["grant_check"]["passes"] is True
     assert task["skipped"] == {"count": 0, "last_at": None}
     assert task["last_fired_at"] is None
-    # Settings left out come from the user's defaults: the household's default model.
+    # Settings left out come from the user's defaults: the tenant's default model.
     assert task["model"] == {"connection_id": member.model.connection_id, "model": "test-model"}
     (trigger,) = task["triggers"]
     assert trigger["kind"] == "schedule"
@@ -135,7 +135,7 @@ def test_a_task_keeps_at_least_one_trigger(server: Server, member: Member) -> No
 @pytest.mark.spec("TSK-001", "TEN-007")
 def test_a_task_belongs_to_its_user_alone(database: Database, server: Server, member: Member) -> None:
     task = create_task(server, member.token)
-    # The household's tenant admin, also the instance admin, and another member of it.
+    # A tenant admin, also the instance admin, and another member of the tenant.
     others = [member.model.admin_token, login(server, create_account(database, member.account.tenant_id))]
     for token in others:
         with server.client(token) as client:

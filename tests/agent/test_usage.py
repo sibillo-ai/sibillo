@@ -11,10 +11,10 @@ import pytest
 from tests.support.accounts import body
 from tests.support.database import Database, uuid7
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.model import OPENROUTER_COST
 from tests.support.runs import create_conversation, messages, start_run, wait_for_run
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 
 @pytest.fixture
@@ -23,7 +23,7 @@ def member(database: Database, server: Server, harness_model: HarnessModel) -> M
 
 
 def _openrouter(server: Server, member: Member) -> str:
-    """Add OpenRouter to the household and make its most used model the default."""
+    """Add OpenRouter to the tenant and make its most used model the default."""
     with server.client(member.model.admin_token) as client:
         response = client.post(
             "/tenant/connections",

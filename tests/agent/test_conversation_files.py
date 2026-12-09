@@ -24,7 +24,7 @@ import pytest
 
 from tests.support.accounts import Account, assert_problem, create_account, create_tenant, login
 from tests.support.database import Database
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.model import saw
 from tests.support.runs import create_conversation, messages, run_input, start_run, text_of, wait_for_run
 from tests.support.sandbox import WORKSPACE_QUOTA_BYTES
@@ -360,28 +360,28 @@ def _webp() -> bytes:
 
 
 @dataclass(frozen=True)
-class Household:
+class Tenant:
     account: Account
     token: str
-    model: HouseholdModel
+    model: TenantModel
 
 
 @pytest.fixture
-def household(database: Database, server: Server, default_model: HarnessModel) -> Household:
-    """A household whose default model is not known to accept images."""
+def tenant(database: Database, server: Server, default_model: HarnessModel) -> Tenant:
+    """A tenant whose default model is not known to accept images."""
     account = create_account(database, create_tenant(database))
-    return Household(account, login(server, account), default_model.connect(account.tenant_id))
+    return Tenant(account, login(server, account), default_model.connect(account.tenant_id))
 
 
 @pytest.fixture
-def seeing(server: Server, household: Household) -> Household:
-    """The household, once its admin said that its default model accepts images (MOD-020)."""
-    with server.client(household.model.admin_token) as client:
+def seeing(server: Server, tenant: Tenant) -> Tenant:
+    """The tenant, once its admin said that its default model accepts images (MOD-020)."""
+    with server.client(tenant.model.admin_token) as client:
         response = client.patch(
-            f"/tenant/connections/{household.model.connection_id}", json={"image_models": ["test-model"]}
+            f"/tenant/connections/{tenant.model.connection_id}", json={"image_models": ["test-model"]}
         )
     assert response.status_code == 200, response.text
-    return household
+    return tenant
 
 
 def _attach(client: httpx.Client, conversation_id: str, name: str, data: bytes) -> str:
@@ -412,7 +412,7 @@ def _ask(
     return run_id, str(answers[-1]["content"])
 
 
-def _request_of(model: HouseholdModel, text: str) -> str:
+def _request_of(model: TenantModel, text: str) -> str:
     """The body of the request that answered the message holding `text`, as JSON."""
     bodies = [json.dumps(request.body) for request in model.endpoint.requests if request.body.get("tools")]
     (found,) = [body for body in bodies if text in body][-1:]
@@ -421,7 +421,7 @@ def _request_of(model: HouseholdModel, text: str) -> str:
 
 @pytest.mark.spec("CNV-020")
 def test_an_attached_image_reaches_a_model_that_accepts_images(
-    database: Database, server: Server, seeing: Household
+    database: Database, server: Server, seeing: Tenant
 ) -> None:
     conversation = create_conversation(server, seeing.token)["id"]
     photo = _png()
@@ -452,7 +452,7 @@ def test_an_attached_image_reaches_a_model_that_accepts_images(
 
 
 @pytest.mark.spec("CNV-020")
-def test_an_image_is_told_by_its_bytes_and_bounded_by_its_size(server: Server, seeing: Household) -> None:
+def test_an_image_is_told_by_its_bytes_and_bounded_by_its_size(server: Server, seeing: Tenant) -> None:
     conversation = create_conversation(server, seeing.token)["id"]
     jpeg, gif, webp = _jpeg(), _gif(), _webp()
     with server.client(seeing.token) as client:
@@ -473,27 +473,25 @@ def test_an_image_is_told_by_its_bytes_and_bounded_by_its_size(server: Server, s
 
 
 @pytest.mark.spec("CNV-020", "MOD-020")
-def test_a_model_not_known_to_accept_images_is_told_that_it_cannot_see_them(
-    server: Server, household: Household
-) -> None:
-    conversation = create_conversation(server, household.token)["id"]
-    with server.client(household.token) as client:
+def test_a_model_not_known_to_accept_images_is_told_that_it_cannot_see_them(server: Server, tenant: Tenant) -> None:
+    conversation = create_conversation(server, tenant.token)["id"]
+    with server.client(tenant.token) as client:
         path = _attach(client, conversation, "photo.png", _png())
     text = f"images? {secrets.token_hex(4)}"
-    _, answer = _ask(server, household.token, conversation, text, [path])
+    _, answer = _ask(server, tenant.token, conversation, text, [path])
     assert answer == saw([])
-    request = _request_of(household.model, text)
+    request = _request_of(tenant.model, text)
     assert "uploads/photo.png" in request
     # It is told to say so to the user, rather than to try some other way.
     assert "cannot see images" in request
     # Nor is it offered the tool that looks at one.
     assert '"view_image"' not in request
-    _, events = start_run(server, household.token, conversation, "look:uploads/photo.png")
+    _, events = start_run(server, tenant.token, conversation, "look:uploads/photo.png")
     assert text_of(events) == "No tool view_image"
 
 
 @pytest.mark.spec("CNV-020")
-def test_the_assistant_looks_at_an_image_of_the_workspace(server: Server, seeing: Household) -> None:
+def test_the_assistant_looks_at_an_image_of_the_workspace(server: Server, seeing: Tenant) -> None:
     conversation = create_conversation(server, seeing.token)["id"]
     plot = _png()
     with server.client(seeing.token) as client:
@@ -530,7 +528,7 @@ def test_the_assistant_looks_at_an_image_of_the_workspace(server: Server, seeing
 
 
 @pytest.mark.spec("CNV-020")
-def test_an_image_follows_its_file_in_later_turns(database: Database, server: Server, seeing: Household) -> None:
+def test_an_image_follows_its_file_in_later_turns(database: Database, server: Server, seeing: Tenant) -> None:
     conversation = create_conversation(server, seeing.token)["id"]
     photo = _png()
     with server.client(seeing.token) as client:

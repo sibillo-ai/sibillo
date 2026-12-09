@@ -15,7 +15,6 @@ import pytest
 
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.server import Server
 from tests.support.tasks import (
     create_task,
@@ -27,6 +26,7 @@ from tests.support.tasks import (
     trigger_of,
     wait_for_conversations,
 )
+from tests.support.tenants import Member, new_member
 
 
 @pytest.fixture

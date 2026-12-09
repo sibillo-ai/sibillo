@@ -28,7 +28,7 @@ from tests.support.model import ModelServer
 
 @dataclass(frozen=True)
 class Restored:
-    """What the household had before its server was lost and its backup restored (OPS-006)."""
+    """What the tenant had before its server was lost and its backup restored (OPS-006)."""
 
     conversation_id: str
     last_run_id: str
@@ -69,7 +69,7 @@ def restored(deployment: Deployment, reachable_model: ModelServer) -> Restored:
     assert project_resources(deployment.project) == [], "the removed installation left something in the host's Docker"
     deployment.env_file.unlink()
 
-    # A new installation, with the household's backup key, then the README's restore command.
+    # A new installation, with the tenant's backup key, then the README's restore command.
     deployment.compose("run", "--rm", "--no-deps", "init")
     new_key = env_values(deployment)["SIBILLO_BACKUP_KEY"]
     deployment.env_file.write_text(deployment.env_file.read_text().replace(new_key, key))
@@ -81,7 +81,7 @@ def restored(deployment: Deployment, reachable_model: ModelServer) -> Restored:
 
 
 @pytest.mark.spec("OPS-006")
-def test_a_restored_installation_has_the_household_and_its_conversations(
+def test_a_restored_installation_has_the_tenant_and_its_conversations(
     deployment: Deployment, restored: Restored
 ) -> None:
     headers = {"Authorization": f"Bearer {admin_token(deployment)}"}

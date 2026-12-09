@@ -1,7 +1,7 @@
 """Accounts and the HTTP surface hold against a stolen session (AUTH-005, AUTH-006, AUTH-008, AUTH-010, ADR-0131).
 
 A stolen admin session must not weaken its own account, nor the instance
-admin's; a household must keep an admin; the source of a sign-in is the one
+admin's; a tenant must keep an admin; the source of a sign-in is the one
 the trusted proxy saw; and every answer carries the headers that keep it out
 of caches, frames and other origins.
 """
@@ -57,7 +57,7 @@ def test_an_admin_changes_neither_their_own_account_nor_the_last_admin(
     token = login(server, admin)
     for change in ({"disabled": True}, {"role": "member"}):
         assert_problem(_patch(server, token, admin, **change), 403, "permission.denied")
-    # Another admin may not leave the household without one: there would be none left once this one goes.
+    # Another admin may not leave the tenant without one: there would be none left once this one goes.
     other = create_account(database, tenant, "tenant_admin")
     assert _patch(server, token, other, role="member").status_code == 200
     assert_problem(_patch(server, login(server, other), admin, role="member"), 403, "permission.denied")

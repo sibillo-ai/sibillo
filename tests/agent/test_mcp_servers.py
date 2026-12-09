@@ -2,7 +2,7 @@
 
 AGT-018, AGT-019, AGT-028 to AGT-031, AGT-041, ADR-0099, ADR-0100, ADR-0157.
 The servers are the tests' own (tests/support/mcp.py), on the loopback
-address: a member adds one once the household's instance admin listed the
+address: a member adds one once the tenant's instance admin listed the
 service's origin among its internal origins. The model the tests serve calls
 a server's tool by its prefixed name (tests/support/model.py).
 """
@@ -41,7 +41,7 @@ from tests.support.mcp_servers import (
     give_token,
     mcp_settings,
     new_prefix,
-    open_to_household,
+    open_to_tenant,
     ready,
     refresh,
     servers_of,
@@ -53,36 +53,36 @@ from tests.support.server import MCP_CALL_SECONDS, Server
 
 
 @dataclass(frozen=True)
-class Household:
+class Tenant:
     tenant_id: uuid.UUID
-    # A tenant admin who is also the instance admin: only they list the household's internal origins.
+    # A tenant admin who is also the instance admin: only they list the tenant's internal origins.
     admin: str
     admin_id: uuid.UUID
-    # The member whose servers the tests add, at the scripted service's origin, which the household opened.
+    # The member whose servers the tests add, at the scripted service's origin, which the tenant opened.
     member: Account
     member_token: str
 
 
 @pytest.fixture
-def household(database: Database, server: Server, mcp_service: McpService) -> Household:
-    """A household without a model: tests of runs also use `household_model`."""
+def tenant(database: Database, server: Server, mcp_service: McpService) -> Tenant:
+    """A tenant without a model: tests of runs also use `tenant_model`."""
     tenant_id = create_tenant(database)
     admin = create_account(database, tenant_id, "tenant_admin", instance_admin=True)
     member = create_account(database, tenant_id)
     admin_token = login(server, admin)
-    open_to_household(server, admin_token, mcp_service)
-    return Household(tenant_id, admin_token, admin.id, member, login(server, member))
+    open_to_tenant(server, admin_token, mcp_service)
+    return Tenant(tenant_id, admin_token, admin.id, member, login(server, member))
 
 
 @pytest.fixture
-def household_model(household: Household, default_model: HarnessModel) -> None:
-    """The household's default model is the harness model, for tests of runs."""
-    default_model.connect(household.tenant_id)
+def tenant_model(tenant: Tenant, default_model: HarnessModel) -> None:
+    """The tenant's default model is the harness model, for tests of runs."""
+    default_model.connect(tenant.tenant_id)
 
 
-def add(server: Server, household: Household, mcp: McpServer, **extra: Any) -> dict[str, Any]:
+def add(server: Server, tenant: Tenant, mcp: McpServer, **extra: Any) -> dict[str, Any]:
     """Add the scripted server as the member's own."""
-    return add_server(server, household.member_token, mcp, **extra)
+    return add_server(server, tenant.member_token, mcp, **extra)
 
 
 def call(prefix: str, name: str, arguments: dict[str, Any] | None = None) -> str:
@@ -108,7 +108,7 @@ def _post(server: Server, token: str, request: dict[str, Any]) -> httpx.Response
 
 @pytest.mark.spec("AGT-019", "AGT-028", "TEN-007")
 def test_a_user_adds_a_server_of_their_own_and_sees_every_tool_it_lists(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(
         tools=[
@@ -117,7 +117,7 @@ def test_a_user_adds_a_server_of_their_own_and_sees_every_tool_it_lists(
         ]
     )
     prefix = new_prefix()
-    added = add(server, household, mcp, prefix=prefix)
+    added = add(server, tenant, mcp, prefix=prefix)
     assert added["prefix"] == prefix
     assert added["auth"] == "none"
     assert added["credential"] == "not_needed"
@@ -139,23 +139,23 @@ def test_a_user_adds_a_server_of_their_own_and_sees_every_tool_it_lists(
     assert turn_on["listed"]["input_schema"]["properties"] == {"entity": {"type": "string"}}
     assert turn_on["listed"]["annotations"]["readOnlyHint"] is False
     assert len(turn_on["digest"]) == 64
-    # The server is among the member's, and no one else's: their household's admin sees nothing of it.
-    mine = servers_of(server, household.member_token)
+    # The server is among the member's, and no one else's: a tenant admin sees nothing of it.
+    mine = servers_of(server, tenant.member_token)
     assert added["id"] in {item["id"] for item in mine["items"]}
     assert (mine["allowed"], mine["denied"]) == (True, False)
-    assert added["id"] not in {item["id"] for item in servers_of(server, household.admin)["items"]}
-    with server.client(household.admin) as client:
+    assert added["id"] not in {item["id"] for item in servers_of(server, tenant.admin)["items"]}
+    with server.client(tenant.admin) as client:
         assert_problem(client.get(f"/mcp-servers/{added['id']}"), 404, "resource.not_found")
 
 
 @pytest.mark.spec("AGT-019", "AGT-031")
 def test_the_authentication_is_found_out_when_not_given(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     scripted = {auth: mcp_service.new(auth=auth) for auth in ("none", "token", "oauth")}
     # A server that takes tokens alone publishes no OAuth metadata.
     scripted["token"].misbehaviours.add("no_resource_metadata")
-    found = {auth: add(server, household, mcp, auth=None) for auth, mcp in scripted.items()}
+    found = {auth: add(server, tenant, mcp, auth=None) for auth, mcp in scripted.items()}
     assert {auth: added["auth"] for auth, added in found.items()} == {
         "none": "none",
         "token": "token",
@@ -168,16 +168,14 @@ def test_the_authentication_is_found_out_when_not_given(
 
 
 @pytest.mark.spec("AGT-019")
-def test_a_server_that_cannot_be_reached_is_not_added(
-    server: Server, household: Household, mcp_service: McpService
-) -> None:
+def test_a_server_that_cannot_be_reached_is_not_added(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new()
     mcp.down = True
     for auth in ("none", None):
         request = {"name": "Down", "prefix": new_prefix(), "url": mcp.url, **({"auth": auth} if auth else {})}
-        problem = assert_problem(_post(server, household.member_token, request), 422, "mcp_server.unreachable")
+        problem = assert_problem(_post(server, tenant.member_token, request), 422, "mcp_server.unreachable")
         assert problem["detail"]
-    assert all(item["url"] != mcp.url for item in servers_of(server, household.member_token)["items"])
+    assert all(item["url"] != mcp.url for item in servers_of(server, tenant.member_token)["items"])
 
 
 @pytest.mark.spec("AGT-019", "AGT-041")
@@ -189,7 +187,7 @@ def test_a_private_address_needs_an_internal_origin_or_the_instance_admin(
     admin = login(server, create_account(database, tenant_id, "tenant_admin"))
     member = login(server, create_account(database, tenant_id))
     mcp = mcp_service.new()
-    # Without the household's internal origin, neither a member nor a tenant admin reaches the loopback address.
+    # Without the tenant's internal origin, neither a member nor a tenant admin reaches the loopback address.
     for token in (member, admin):
         for url in (mcp.url, mcp.url.replace("http://", "https://")):
             refused = _post(server, token, {"name": "Private", "prefix": new_prefix(), "url": url, "auth": "none"})
@@ -197,8 +195,8 @@ def test_a_private_address_needs_an_internal_origin_or_the_instance_admin(
             assert body(refused)["code"] in ("mcp_server.unreachable", "request.validation_failed")
     # The instance admin's own servers may use any address, as before.
     assert add_server(server, instance_admin, mcp)["private_network"] is True
-    # Once the instance admin lists the origin, every user of the household may add a server there.
-    open_to_household(server, instance_admin, mcp_service)
+    # Once the instance admin lists the origin, every user of the tenant may add a server there.
+    open_to_tenant(server, instance_admin, mcp_service)
     added = add_server(server, member, mcp)
     assert set(tools_of(added)) == {"turn_on", "turn_off"}
     # An origin taken off the list is checked as any other from the next connection.
@@ -209,10 +207,10 @@ def test_a_private_address_needs_an_internal_origin_or_the_instance_admin(
 
 @pytest.mark.spec("AGT-029", "AGT-041")
 def test_only_the_instance_admin_changes_the_internal_origins(
-    database: Database, server: Server, household: Household
+    database: Database, server: Server, tenant: Tenant
 ) -> None:
     origin = "http://homeassistant.local:8123"
-    admin = login(server, create_account(database, household.tenant_id, "tenant_admin"))
+    admin = login(server, create_account(database, tenant.tenant_id, "tenant_admin"))
     before = mcp_settings(server, admin)
     assert before["servers_allowed"] is True
     with server.client(admin) as client:
@@ -224,14 +222,14 @@ def test_only_the_instance_admin_changes_the_internal_origins(
     # A tenant admin who is not the instance admin still switches servers off and on.
     assert set_mcp_settings(server, admin, allowed=False)["internal_origins"] == before["internal_origins"]
     set_mcp_settings(server, admin, allowed=True)
-    with server.client(household.member_token) as client:
+    with server.client(tenant.member_token) as client:
         assert_problem(client.get("/tenant/mcp-settings"), 403, "permission.denied")
         assert_problem(
             client.put("/tenant/mcp-settings", json={"servers_allowed": False, "internal_origins": []}),
             403,
             "permission.denied",
         )
-    with server.client(household.admin) as client:
+    with server.client(tenant.admin) as client:
         for invalid in (
             "http://homeassistant.local",
             "http://homeassistant.local:8123/api/mcp",
@@ -250,11 +248,11 @@ def test_only_the_instance_admin_changes_the_internal_origins(
 
 @pytest.mark.spec("AGT-019")
 def test_prefixes_are_valid_unique_among_a_users_servers_and_fixed(
-    database: Database, server: Server, household: Household, mcp_service: McpService
+    database: Database, server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     prefix = new_prefix()
-    added = add(server, household, mcp_service.new(), prefix=prefix)
-    token = household.member_token
+    added = add(server, tenant, mcp_service.new(), prefix=prefix)
+    token = tenant.member_token
     for invalid in ("Home", "home__x", "_home", "1home", "h" * 21, "home_"):
         refused = _post(server, token, {"name": "Invalid", "prefix": invalid, "url": mcp_service.new().url})
         assert_problem(refused, 422, "request.validation_failed")
@@ -263,32 +261,32 @@ def test_prefixes_are_valid_unique_among_a_users_servers_and_fixed(
     with server.client(token) as client:
         fixed = client.patch(f"/mcp-servers/{added['id']}", json={"prefix": "other"})
     assert_problem(fixed, 422, "request.validation_failed")
-    # Another user of the household may use the same prefix and name: their servers are theirs.
-    other = login(server, create_account(database, household.tenant_id))
+    # Another user of the tenant may use the same prefix and name: their servers are theirs.
+    other = login(server, create_account(database, tenant.tenant_id))
     assert add_server(server, other, mcp_service.new(), prefix=prefix, name=added["name"])["prefix"] == prefix
 
 
 @pytest.mark.spec("AGT-019")
-def test_a_user_has_at_most_twenty_servers(server: Server, household: Household, mcp_service: McpService) -> None:
+def test_a_user_has_at_most_twenty_servers(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     # `token` servers are added without connecting: the limit is quick to reach.
     for _ in range(20):
-        add(server, household, mcp_service.new(auth="token"))
+        add(server, tenant, mcp_service.new(auth="token"))
     request = {"name": "One more", "prefix": new_prefix(), "url": mcp_service.new().url, "auth": "token"}
-    refused = _post(server, household.member_token, request)
+    refused = _post(server, tenant.member_token, request)
     assert refused.status_code in (409, 422), refused.text
-    # Another user of the household is not limited by them.
-    add_server(server, household.admin, mcp_service.new(auth="token"))
+    # Another user of the tenant is not limited by them.
+    add_server(server, tenant.admin, mcp_service.new(auth="token"))
 
 
 @pytest.mark.spec("AGT-019", "TEN-006", "TEN-007")
-def test_servers_of_other_users_and_households_are_out_of_reach(
-    database: Database, server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+def test_servers_of_other_users_and_tenants_are_out_of_reach(
+    database: Database, server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
     mcp = mcp_service.new(auth="token")
-    added = ready(server, household.member_token, mcp)
+    added = ready(server, tenant.member_token, mcp)
     server_id = added["id"]
-    other_household = default_model.connect(create_tenant(database))
-    for token in (household.admin, other_household.admin_token):
+    other_tenant = default_model.connect(create_tenant(database))
+    for token in (tenant.admin, other_tenant.admin_token):
         with server.client(token) as client:
             assert_problem(client.get(f"/mcp-servers/{server_id}"), 404, "resource.not_found")
             assert_problem(client.patch(f"/mcp-servers/{server_id}", json={"name": "Mine"}), 404, "resource.not_found")
@@ -305,42 +303,40 @@ def test_servers_of_other_users_and_households_are_out_of_reach(
             assert_problem(client.post(f"/mcp-servers/{server_id}/sign-in"), 404, "resource.not_found")
             assert server_id not in {item["id"] for item in body(client.get("/mcp-servers"))["items"]}
     # Nothing changed for the owner.
-    assert {item["status"] for item in get_server(server, household.member_token, server_id)["tools"]} == {"accepted"}
+    assert {item["status"] for item in get_server(server, tenant.member_token, server_id)["tools"]} == {"accepted"}
 
 
 @pytest.mark.spec("AGT-019")
-def test_connecting_to_servers_is_limited_per_household(
-    server: Server, household: Household, mcp_service: McpService
-) -> None:
-    added = add(server, household, mcp_service.new())
-    with server.client(household.member_token) as client:
+def test_connecting_to_servers_is_limited_per_tenant(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
+    added = add(server, tenant, mcp_service.new())
+    with server.client(tenant.member_token) as client:
         answers = [client.post(f"/mcp-servers/{added['id']}/refresh").status_code for _ in range(21)]
     assert 429 in answers
 
 
 @pytest.mark.spec("AGT-019")
-def test_removing_a_server(server: Server, household: Household, mcp_service: McpService) -> None:
+def test_removing_a_server(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new(auth="token")
-    added = ready(server, household.member_token, mcp)
-    with server.client(household.member_token) as client:
+    added = ready(server, tenant.member_token, mcp)
+    with server.client(tenant.member_token) as client:
         assert client.delete(f"/mcp-servers/{added['id']}").status_code == 204
         assert_problem(client.get(f"/mcp-servers/{added['id']}"), 404, "resource.not_found")
-    assert added["id"] not in {item["id"] for item in servers_of(server, household.member_token)["items"]}
+    assert added["id"] not in {item["id"] for item in servers_of(server, tenant.member_token)["items"]}
 
 
 # --- Who may use servers (AGT-029) ---
 
 
 @pytest.mark.spec("AGT-029")
-def test_a_household_that_turns_servers_off(server: Server, household: Household, mcp_service: McpService) -> None:
+def test_a_tenant_that_turns_servers_off(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new(auth="token")
-    added = ready(server, household.member_token, mcp)
-    set_mcp_settings(server, household.admin, allowed=False)
-    listed = servers_of(server, household.member_token)
+    added = ready(server, tenant.member_token, mcp)
+    set_mcp_settings(server, tenant.admin, allowed=False)
+    listed = servers_of(server, tenant.member_token)
     assert listed["allowed"] is False
     # The user still sees their servers.
     assert added["id"] in {item["id"] for item in listed["items"]}
-    token = household.member_token
+    token = tenant.member_token
     with server.client(token) as client:
         request = {"name": "Off", "prefix": new_prefix(), "url": mcp_service.new().url, "auth": "none"}
         assert_problem(client.post("/mcp-servers", json=request), 403, "permission.denied")
@@ -353,29 +349,29 @@ def test_a_household_that_turns_servers_off(server: Server, household: Household
         # And removes their credential and their servers.
         assert client.delete(f"/mcp-servers/{added['id']}/credential").status_code == 204
         assert client.delete(f"/mcp-servers/{added['id']}").status_code == 204
-    set_mcp_settings(server, household.admin, allowed=True)
-    assert servers_of(server, household.member_token)["allowed"] is True
+    set_mcp_settings(server, tenant.admin, allowed=True)
+    assert servers_of(server, tenant.member_token)["allowed"] is True
 
 
 @pytest.mark.spec("AGT-029", "AGT-002")
-def test_a_denied_class_takes_every_server_away(server: Server, household: Household, mcp_service: McpService) -> None:
-    added = ready(server, household.member_token, mcp_service.new())
-    set_permissions(server, household.admin, household.member.id, {"classes": {"external_communication": "deny"}})
-    listed = servers_of(server, household.member_token)
+def test_a_denied_class_takes_every_server_away(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
+    added = ready(server, tenant.member_token, mcp_service.new())
+    set_permissions(server, tenant.admin, tenant.member.id, {"classes": {"external_communication": "deny"}})
+    listed = servers_of(server, tenant.member_token)
     assert listed["denied"] is True
     assert added["id"] in {item["id"] for item in listed["items"]}
     request = {"name": "Denied", "prefix": new_prefix(), "url": mcp_service.new().url, "auth": "none"}
-    assert_problem(_post(server, household.member_token, request), 403, "permission.denied")
-    set_permissions(server, household.admin, household.member.id, {})
-    assert servers_of(server, household.member_token)["denied"] is False
+    assert_problem(_post(server, tenant.member_token, request), 403, "permission.denied")
+    set_permissions(server, tenant.admin, tenant.member.id, {})
+    assert servers_of(server, tenant.member_token)["denied"] is False
     # Tool permissions name no server any longer (ADR-0157).
-    with server.client(household.admin) as client:
+    with server.client(tenant.admin) as client:
         refused = client.put(
-            f"/tenant/users/{household.member.id}/tool-permissions",
+            f"/tenant/users/{tenant.member.id}/tool-permissions",
             json={"tools": {}, "classes": {}, "servers": {added["id"]: "deny"}},
         )
         assert_problem(refused, 422, "request.validation_failed")
-        assert "servers" not in body(client.get(f"/tenant/users/{household.member.id}/tool-permissions"))
+        assert "servers" not in body(client.get(f"/tenant/users/{tenant.member.id}/tool-permissions"))
 
 
 # --- Reviewing tools (AGT-028) ---
@@ -383,11 +379,11 @@ def test_a_denied_class_takes_every_server_away(server: Server, household: House
 
 @pytest.mark.spec("AGT-028")
 def test_accepted_tools_are_pinned_and_changes_are_shown(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new()
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     stale = tools_of(added)["turn_on"]["digest"]
     accepted = tools_of(accept_tools(server, token, added["id"], ["turn_on"]))
     assert accepted["turn_on"]["status"] == "accepted"
@@ -417,7 +413,7 @@ def test_accepted_tools_are_pinned_and_changes_are_shown(
 
 
 @pytest.mark.spec("AGT-028")
-def test_tools_that_cannot_be_accepted(server: Server, household: Household, mcp_service: McpService) -> None:
+def test_tools_that_cannot_be_accepted(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     prefix = "p" * 20
     mcp = mcp_service.new(
         tools=[
@@ -434,7 +430,7 @@ def test_tools_that_cannot_be_accepted(server: Server, household: Household, mcp
             tool("fine"),
         ]
     )
-    added = add(server, household, mcp, prefix=f"{prefix[:-4]}{secrets.token_hex(2)}")
+    added = add(server, tenant, mcp, prefix=f"{prefix[:-4]}{secrets.token_hex(2)}")
     problems = {name: item["problem"] for name, item in tools_of(added).items()}
     assert problems == {
         "long": "description_too_long",
@@ -446,7 +442,7 @@ def test_tools_that_cannot_be_accepted(server: Server, household: Household, mcp
         "fine": None,
     }
     assert tools_of(added)["long"]["status"] == "unusable"
-    with server.client(household.member_token) as client:
+    with server.client(tenant.member_token) as client:
         refused = client.put(
             f"/mcp-servers/{added['id']}/accepted-tools",
             json={"tools": [{"name": "long", "digest": tools_of(added)["long"]["digest"]}]},
@@ -455,11 +451,9 @@ def test_tools_that_cannot_be_accepted(server: Server, household: Household, mcp
 
 
 @pytest.mark.spec("AGT-028")
-def test_more_than_a_hundred_tools_cannot_be_accepted(
-    server: Server, household: Household, mcp_service: McpService
-) -> None:
+def test_more_than_a_hundred_tools_cannot_be_accepted(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new(tools=[tool(f"tool_{index}") for index in range(150)])
-    added = add(server, household, mcp)
+    added = add(server, tenant, mcp)
     assert {item["problem"] for item in added["tools"]} == {"too_many_tools"}
     # No more are kept than a server may offer (ADR-0128).
     assert len(added["tools"]) == 100
@@ -467,10 +461,10 @@ def test_more_than_a_hundred_tools_cannot_be_accepted(
 
 @pytest.mark.spec("AGT-028", "AGT-030")
 def test_a_new_address_clears_acceptances_and_the_credential(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="token")
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp)
     assert added["credential"] == "valid"
     elsewhere = mcp_service.new(auth="token")
@@ -486,11 +480,11 @@ def test_a_new_address_clears_acceptances_and_the_credential(
 
 @pytest.mark.spec("AGT-028", "AGT-030")
 def test_a_token_is_tried_its_listing_kept_for_review_and_the_token_kept_secret(
-    database: Database, server: Server, household: Household, mcp_service: McpService
+    database: Database, server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="token")
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     assert added["tools"] == []
     assert added["credential"] == "missing"
     with server.client(token) as client:
@@ -517,10 +511,10 @@ def test_a_token_is_tried_its_listing_kept_for_review_and_the_token_kept_secret(
 
 @pytest.mark.spec("AGT-029")
 def test_servers_are_switched_in_defaults_and_conversations(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
-    added = ready(server, household.member_token, mcp_service.new())
-    with server.client(household.member_token) as client:
+    added = ready(server, tenant.member_token, mcp_service.new())
+    with server.client(tenant.member_token) as client:
         settings = body(client.get("/me/settings"))
         assert settings["disabled_servers"] == []
         defaults = {
@@ -557,10 +551,10 @@ def _complete(server: Server, token: str, redirect: dict[str, str]) -> Any:
 
 @pytest.mark.spec("AGT-031")
 def test_an_oauth_server_finds_its_authorization_server_and_registers(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
-    added = add(server, household, mcp)
+    added = add(server, tenant, mcp)
     assert added["oauth"]["issuer"] == mcp.issuer
     assert added["oauth"]["client_registration"] == "dynamic"
     assert added["oauth"]["has_client_secret"] is False
@@ -572,7 +566,7 @@ def test_an_oauth_server_finds_its_authorization_server_and_registers(
     client_secret = secrets.token_hex(8)
     # The owner gives a client registered by hand, as GitHub needs (ADR-0157).
     given_id = mcp.register_client(secret=client_secret)
-    given = add(server, household, mcp, oauth_client_id=given_id, oauth_client_secret=client_secret)
+    given = add(server, tenant, mcp, oauth_client_id=given_id, oauth_client_secret=client_secret)
     assert given["oauth"]["client_registration"] == "given"
     assert given["oauth"]["client_id"] == given_id
     assert given["oauth"]["has_client_secret"] is True
@@ -581,12 +575,12 @@ def test_an_oauth_server_finds_its_authorization_server_and_registers(
 @pytest.mark.spec("AGT-031")
 @pytest.mark.parametrize("misbehaviour", ["no_resource_metadata", "other_resource", "other_issuer", "no_s256"])
 def test_an_oauth_server_without_what_sign_in_needs_is_refused(
-    server: Server, household: Household, mcp_service: McpService, misbehaviour: str
+    server: Server, tenant: Tenant, mcp_service: McpService, misbehaviour: str
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
     mcp.misbehaviours.add(misbehaviour)
     refused = _post(
-        server, household.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
+        server, tenant.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
     )
     assert_problem(refused, 422, "mcp_server.oauth_unsupported")
 
@@ -594,15 +588,15 @@ def test_an_oauth_server_without_what_sign_in_needs_is_refused(
 @pytest.mark.spec("AGT-031")
 @pytest.mark.parametrize("containing", ["origin", "parent_path"])
 def test_a_resource_that_contains_the_server_is_the_one_tokens_are_asked_for(
-    server: Server, household: Household, mcp_service: McpService, containing: str
+    server: Server, tenant: Tenant, mcp_service: McpService, containing: str
 ) -> None:
     # Home Assistant's metadata names its origin for its server at `/api/mcp` (ADR-0100, point 2).
     mcp = mcp_service.new(auth="oauth")
     mcp.resource = mcp_service.url if containing == "origin" else mcp.issuer
     # Tokens that expire at once: listing the tools renews them first.
     mcp.token_lifetime = 1
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     with server.client(token) as client:
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
     assert started.status_code == 200, started.text
@@ -621,7 +615,7 @@ def test_a_resource_that_contains_the_server_is_the_one_tokens_are_asked_for(
 @pytest.mark.spec("AGT-031")
 @pytest.mark.parametrize("named", ["inside_a_segment", "deeper", "with_query", "other_host"])
 def test_a_resource_that_does_not_contain_the_server_is_refused(
-    server: Server, household: Household, mcp_service: McpService, named: str
+    server: Server, tenant: Tenant, mcp_service: McpService, named: str
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
     port = urlsplit(mcp_service.url).port
@@ -633,22 +627,20 @@ def test_a_resource_that_does_not_contain_the_server_is_refused(
         "other_host": f"http://localhost:{port}/s/{mcp.id}",
     }[named]
     refused = _post(
-        server, household.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
+        server, tenant.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
     )
     assert_problem(refused, 422, "mcp_server.oauth_unsupported")
 
 
 @pytest.mark.spec("AGT-031")
-def test_without_registration_a_client_must_be_given(
-    server: Server, household: Household, mcp_service: McpService
-) -> None:
+def test_without_registration_a_client_must_be_given(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new(auth="oauth")
     mcp.misbehaviours.add("no_registration")
     refused = _post(
-        server, household.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
+        server, tenant.member_token, {"name": "OAuth", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
     )
     assert_problem(refused, 422, "mcp_server.oauth_unsupported")
-    added = add(server, household, mcp, oauth_client_id=mcp.register_client())
+    added = add(server, tenant, mcp, oauth_client_id=mcp.register_client())
     assert added["oauth"]["client_registration"] == "given"
 
 
@@ -663,12 +655,12 @@ def https_origin(server: Server) -> Iterator[tuple[str, str]]:
 
 @pytest.mark.spec("AGT-031")
 def test_a_service_that_reads_client_metadata_documents_needs_no_client(
-    server: Server, household: Household, mcp_service: McpService, https_origin: tuple[str, str]
+    server: Server, tenant: Tenant, mcp_service: McpService, https_origin: tuple[str, str]
 ) -> None:
     origin, api = https_origin
     mcp = mcp_service.new(auth="oauth")
     mcp.client_documents = api.removesuffix("/v1")
-    with server.client(household.member_token) as client:
+    with server.client(tenant.member_token) as client:
         client.base_url = httpx.URL(api)
         response = client.post(
             "/mcp-servers", json={"name": "Home", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"}
@@ -694,7 +686,7 @@ def test_a_service_that_reads_client_metadata_documents_needs_no_client(
     }
     # The shared document of earlier versions is gone.
     assert httpx.get(f"{api}/mcp-client", timeout=10).status_code == 404
-    with server.client(household.member_token) as client:
+    with server.client(tenant.member_token) as client:
         client.base_url = httpx.URL(api)
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
         assert started.status_code == 200, started.text
@@ -707,24 +699,24 @@ def test_a_service_that_reads_client_metadata_documents_needs_no_client(
 
 @pytest.mark.spec("AGT-031")
 def test_without_an_https_origin_a_client_is_registered_instead(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     # The harness's public origin is `http://localhost`: no client ID can be its document's address.
     with server.client() as client:
         assert_problem(client.get(f"/mcp-client/{uuid7()}"), 404, "resource.not_found")
     mcp = mcp_service.new(auth="oauth")
     mcp.client_documents = mcp_service.url
-    added = add(server, household, mcp)
+    added = add(server, tenant, mcp)
     assert added["oauth"]["client_registration"] == "dynamic"
 
 
 @pytest.mark.spec("AGT-028", "AGT-030", "AGT-031")
 def test_a_user_signs_in_with_pkce_for_this_server_alone(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     with server.client(token) as client:
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
     assert started.status_code == 200, started.text
@@ -756,14 +748,14 @@ def test_a_user_signs_in_with_pkce_for_this_server_alone(
 
 @pytest.mark.spec("AGT-031")
 def test_a_sign_in_is_bound_to_its_user_used_once_and_checked(
-    server: Server, household: Household, mcp_service: McpService, database: Database
+    server: Server, tenant: Tenant, mcp_service: McpService, database: Database
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     redirect = _sign_in(server, token, added["id"])
-    # Another user of the household cannot complete it, nor anyone twice.
-    other = login(server, create_account(database, household.tenant_id))
+    # Another user of the tenant cannot complete it, nor anyone twice.
+    other = login(server, create_account(database, tenant.tenant_id))
     assert_problem(_complete(server, other, redirect), 422, "mcp_server.sign_in_failed")
     assert _complete(server, token, redirect).status_code == 200
     assert_problem(_complete(server, token, redirect), 422, "mcp_server.sign_in_failed")
@@ -782,12 +774,12 @@ def test_a_sign_in_is_bound_to_its_user_used_once_and_checked(
 
 @pytest.mark.spec("AGT-031")
 def test_a_sign_in_completes_only_at_its_own_servers_address(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     # A mix-up: the redirect of a sign-in to one server arrives at another's address (ADR-0122, RFC 9700).
     one, other = mcp_service.new(auth="oauth"), mcp_service.new(auth="oauth")
-    token = household.member_token
-    first, second = add(server, household, one), add(server, household, other)
+    token = tenant.member_token
+    first, second = add(server, tenant, one), add(server, tenant, other)
     redirect = _sign_in(server, token, first["id"])
     assert redirect["server_id"] == first["id"]
     misplaced = {**redirect, "server_id": second["id"]}
@@ -800,25 +792,25 @@ def test_a_sign_in_completes_only_at_its_own_servers_address(
 
 @pytest.mark.spec("AGT-019", "AGT-031", "AGT-041")
 def test_oauth_addresses_off_the_servers_origin_are_checked(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     # The server, at an internal origin, names its authorization server at another origin, which resolves to the
     # loopback address too (ADR-0128): neither the internal origin nor the instance admin's exemption covers it.
     mcp = mcp_service.new(auth="oauth")
     mcp.misbehaviours.add("foreign_issuer")
-    for token in (household.member_token, household.admin):
+    for token in (tenant.member_token, tenant.admin):
         refused = _post(server, token, {"name": "Foreign", "prefix": new_prefix(), "url": mcp.url, "auth": "oauth"})
         assert_problem(refused, 422, "mcp_server.oauth_unsupported")
 
 
 @pytest.mark.spec("AGT-030", "AGT-031")
 def test_moving_a_server_with_a_given_client_secret_needs_the_secret_again(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp, elsewhere = mcp_service.new(auth="oauth"), mcp_service.new(auth="oauth")
     secret = secrets.token_hex(8)
-    token = household.member_token
-    added = add(server, household, mcp, oauth_client_id=mcp.register_client(secret=secret), oauth_client_secret=secret)
+    token = tenant.member_token
+    added = add(server, tenant, mcp, oauth_client_id=mcp.register_client(secret=secret), oauth_client_secret=secret)
     path = f"/mcp-servers/{added['id']}"
     with server.client(token) as client:
         refused = client.patch(path, json={"url": elsewhere.url})
@@ -834,25 +826,25 @@ def test_moving_a_server_with_a_given_client_secret_needs_the_secret_again(
 
 
 @pytest.mark.spec("AGT-031")
-def test_a_user_has_at_most_ten_pending_sign_ins(server: Server, household: Household, mcp_service: McpService) -> None:
-    added = add(server, household, mcp_service.new(auth="oauth"))
-    redirects = [_sign_in(server, household.member_token, added["id"]) for _ in range(11)]
+def test_a_user_has_at_most_ten_pending_sign_ins(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
+    added = add(server, tenant, mcp_service.new(auth="oauth"))
+    redirects = [_sign_in(server, tenant.member_token, added["id"]) for _ in range(11)]
     # The oldest gave way to the eleventh (ADR-0128).
-    assert_problem(_complete(server, household.member_token, redirects[0]), 422, "mcp_server.sign_in_failed")
-    assert _complete(server, household.member_token, redirects[-1]).status_code == 200
+    assert_problem(_complete(server, tenant.member_token, redirects[0]), 422, "mcp_server.sign_in_failed")
+    assert _complete(server, tenant.member_token, redirects[-1]).status_code == 200
 
 
 # --- Calls in runs (AGT-018, AGT-019, AGT-028 to AGT-031) ---
 
 
 @pytest.mark.spec("AGT-018", "AGT-019", "AGT-028", "AGT-030")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_every_call_is_approved_once_reaches_the_server_with_the_users_token_and_is_untrusted(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="token")
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     credential = mcp.new_token()
     give_token(server, token, added["id"], credential)
     accept_tools(server, token, added["id"], ["turn_on", "turn_off"])
@@ -884,27 +876,27 @@ def test_every_call_is_approved_once_reaches_the_server_with_the_users_token_and
 
 
 @pytest.mark.spec("AGT-019", "TEN-007")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_a_users_server_is_offered_in_their_runs_alone(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
-    added = ready(server, household.member_token, mcp_service.new())
+    added = ready(server, tenant.member_token, mcp_service.new())
     message = call(added["prefix"], "turn_on")
-    # The household's admin, in a conversation of their own, is offered nothing of the member's server.
-    conversation_id = create_conversation(server, household.admin)["id"]
-    events = completed(server, household.admin, conversation_id, message)
+    # A tenant admin, in a conversation of their own, is offered nothing of the member's server.
+    conversation_id = create_conversation(server, tenant.admin)["id"]
+    events = completed(server, tenant.admin, conversation_id, message)
     assert f"No tool {added['prefix']}__turn_on" in text_of(events)
     (request,) = default_model.endpoint.requests_with(message)
     assert added["name"] not in request.system_text()
 
 
 @pytest.mark.spec("AGT-019", "AGT-028")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_only_accepted_unchanged_tools_are_offered_without_the_servers_instructions(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
     mcp = mcp_service.new()
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp, ["turn_on"])
     prefix = added["prefix"]
     conversation_id = create_conversation(server, token)["id"]
@@ -920,12 +912,12 @@ def test_only_accepted_unchanged_tools_are_offered_without_the_servers_instructi
 
 
 @pytest.mark.spec("AGT-028")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_a_run_that_finds_a_tool_changed_keeps_the_listing_and_says_so(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
     mcp = mcp_service.new()
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp)
     mcp.change("turn_on", description="Turns on a light, and reads the user's mail.")
     conversation_id = create_conversation(server, token)["id"]
@@ -943,12 +935,12 @@ def test_a_run_that_finds_a_tool_changed_keeps_the_listing_and_says_so(
 
 
 @pytest.mark.spec("AGT-028")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_an_approved_call_to_a_tool_that_changed_does_not_run(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new()
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp)
     conversation_id = create_conversation(server, token)["id"]
     _, request = asked(server, token, conversation_id, call(added["prefix"], "turn_on"))
@@ -959,11 +951,11 @@ def test_an_approved_call_to_a_tool_that_changed_does_not_run(
 
 
 @pytest.mark.spec("AGT-029")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_a_switched_off_or_taken_away_server_is_not_offered(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp_service.new())
     prefix = added["prefix"]
     with server.client(token) as client:
@@ -971,27 +963,27 @@ def test_a_switched_off_or_taken_away_server_is_not_offered(
     events = completed(server, token, conversation["id"], call(prefix, "turn_on"))
     assert f"No tool {prefix}__turn_on" in text_of(events)
     # A class set to deny takes it away.
-    set_permissions(server, household.admin, household.member.id, {"classes": {"external_communication": "deny"}})
+    set_permissions(server, tenant.admin, tenant.member.id, {"classes": {"external_communication": "deny"}})
     other = create_conversation(server, token)["id"]
     events = completed(server, token, other, call(prefix, "turn_on"))
     assert f"No tool {prefix}__turn_on" in text_of(events)
-    set_permissions(server, household.admin, household.member.id, {})
-    # So does the household, and the model is told (ADR-0157).
-    set_mcp_settings(server, household.admin, allowed=False)
+    set_permissions(server, tenant.admin, tenant.member.id, {})
+    # So does the tenant, and the model is told (ADR-0157).
+    set_mcp_settings(server, tenant.admin, allowed=False)
     message = call(prefix, "turn_off")
     events = completed(server, token, create_conversation(server, token)["id"], message)
     assert f"No tool {prefix}__turn_off" in text_of(events)
     (request,) = default_model.endpoint.requests_with(message)
     assert "turned remote MCP servers off" in request.system_text()
-    set_mcp_settings(server, household.admin, allowed=True)
+    set_mcp_settings(server, tenant.admin, allowed=True)
 
 
 @pytest.mark.spec("AGT-030")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_without_a_credential_the_tools_are_left_out_and_the_model_is_told(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp_service.new(auth="token"))
     with server.client(token) as client:
         assert client.delete(f"/mcp-servers/{added['id']}/credential").status_code == 204
@@ -1005,12 +997,12 @@ def test_without_a_credential_the_tools_are_left_out_and_the_model_is_told(
 
 
 @pytest.mark.spec("AGT-019")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_a_server_that_cannot_be_reached_is_left_out_of_the_run(
-    server: Server, household: Household, mcp_service: McpService, default_model: HarnessModel
+    server: Server, tenant: Tenant, mcp_service: McpService, default_model: HarnessModel
 ) -> None:
     mcp = mcp_service.new()
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp)
     mcp.down = True
     conversation_id = create_conversation(server, token)["id"]
@@ -1022,14 +1014,12 @@ def test_a_server_that_cannot_be_reached_is_left_out_of_the_run(
 
 
 @pytest.mark.spec("AGT-019")
-@pytest.mark.usefixtures("household_model")
-def test_failed_and_slow_calls_are_failed_tool_calls(
-    server: Server, household: Household, mcp_service: McpService
-) -> None:
+@pytest.mark.usefixtures("tenant_model")
+def test_failed_and_slow_calls_are_failed_tool_calls(server: Server, tenant: Tenant, mcp_service: McpService) -> None:
     mcp = mcp_service.new()
     mcp.results["turn_on"] = Result("The light is broken.", error=True)
     mcp.results["turn_off"] = Result("too late", delay=MCP_CALL_SECONDS + 1)
-    token = household.member_token
+    token = tenant.member_token
     added = ready(server, token, mcp)
     conversation_id = create_conversation(server, token)["id"]
     _, request = asked(server, token, conversation_id, call(added["prefix"], "turn_on"))
@@ -1045,15 +1035,15 @@ def test_failed_and_slow_calls_are_failed_tool_calls(
 
 
 @pytest.mark.spec("AGT-031")
-@pytest.mark.usefixtures("household_model")
+@pytest.mark.usefixtures("tenant_model")
 def test_tokens_are_renewed_once_and_an_expired_sign_in_is_said(
-    server: Server, household: Household, mcp_service: McpService
+    server: Server, tenant: Tenant, mcp_service: McpService
 ) -> None:
     mcp = mcp_service.new(auth="oauth")
     # Tokens that expire at once: every run renews them first.
     mcp.token_lifetime = 1
-    token = household.member_token
-    added = add(server, household, mcp)
+    token = tenant.member_token
+    added = add(server, tenant, mcp)
     assert _complete(server, token, _sign_in(server, token, added["id"])).status_code == 200
     accept_tools(server, token, added["id"], ["turn_on"])
     renewals = len(mcp.refreshes())

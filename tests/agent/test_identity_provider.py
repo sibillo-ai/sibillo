@@ -1,8 +1,8 @@
-"""Signing in through the household's identity provider, and linking an identity to an account.
+"""Signing in through the tenant's identity provider, and linking an identity to an account.
 
 AUTH-003 and AUTH-015, as ADR-0152 decides; responses as in
 specs/contracts/openapi.yaml. The identity provider is the test suite's
-(tests/support/identity.py): the API is given its issuer `household`, and
+(tests/support/identity.py): the API is given its issuer `tenant`, and
 twin APIs its other issuers.
 """
 

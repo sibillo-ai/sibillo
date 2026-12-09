@@ -93,7 +93,7 @@ def test_an_account_has_at_most_one_linked_identity_and_an_identity_one_account(
         with pytest.raises(errors.UniqueViolation), conn.transaction():
             conn.execute(INSERT, (uuid7(), world.alice.tenant_id, world.alice.id, f"second-{uuid7()}"))
         (subject,) = conn.execute("SELECT subject FROM linked_identities").fetchone() or ("",)
-    # The same identity, in another household.
+    # The same identity, in another tenant.
     with app_transaction(database, _context(world.bob)) as conn:
         conn.execute("DELETE FROM linked_identities WHERE user_id = %s", (world.bob.id,))
         with pytest.raises(errors.UniqueViolation), conn.transaction():

@@ -2,7 +2,7 @@
 
 The tests reach servers on the loopback address, so the admin is also the
 instance admin (MOD-009). A refused port, a name under `.invalid`, a path
-that is not an API and a web page stand in for the failures a household
+that is not an API and a web page stand in for the failures a tenant
 meets. Untrusted certificates and timeouts are not served here.
 """
 
@@ -139,7 +139,7 @@ def test_testing_a_saved_connection_refreshes_its_models(
 
 
 @pytest.mark.spec("MOD-013")
-def test_tests_are_rate_limited_per_household(server: Server, token: str) -> None:
+def test_tests_are_rate_limited_per_tenant(server: Server, token: str) -> None:
     refused = _openai(f"http://127.0.0.1:{_closed_port()}/v1")
     with server.client(token) as client:
         statuses = [client.post("/tenant/connection-tests", json=refused).status_code for _ in range(21)]

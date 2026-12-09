@@ -13,7 +13,7 @@ import pytest
 
 from tests.support.accounts import Account, assert_problem, create_account, create_tenant, login
 from tests.support.database import Database
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.runs import (
     create_conversation,
     get_run,
@@ -33,12 +33,12 @@ def account(database: Database) -> Account:
 
 
 @pytest.fixture
-def household(account: Account, default_model: HarnessModel) -> HouseholdModel:
+def tenant(account: Account, default_model: HarnessModel) -> TenantModel:
     return default_model.connect(account.tenant_id)
 
 
 @pytest.fixture
-def token(server: Server, account: Account, household: HouseholdModel) -> str:
+def token(server: Server, account: Account, tenant: TenantModel) -> str:
     return login(server, account)
 
 

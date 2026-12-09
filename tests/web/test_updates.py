@@ -43,9 +43,9 @@ def test_the_instance_admin_sees_the_version_where_releases_are_and_that_sibillo
 
 
 @pytest.mark.spec("UX-048")
-def test_a_member_and_a_household_admin_see_no_updates(page: Page, database: Database) -> None:
-    household_admin = create_account(database, create_tenant(database), "tenant_admin")
-    sign_in(page, household_admin)
+def test_a_member_and_a_tenant_admin_see_no_updates(page: Page, database: Database) -> None:
+    tenant_admin = create_account(database, create_tenant(database), "tenant_admin")
+    sign_in(page, tenant_admin)
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
     expect(sections.get_by_role("button", name="Members")).to_be_visible()

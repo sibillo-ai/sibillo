@@ -16,7 +16,7 @@ import pytest
 
 from tests.support.accounts import Account, assert_problem, body, create_account, create_tenant, login
 from tests.support.database import Database, uuid7
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.model import COMPLETION_TOKENS, PROMPT_TOKENS
 from tests.support.runs import (
     create_conversation,
@@ -39,16 +39,16 @@ def account(database: Database) -> Account:
 
 
 @pytest.fixture
-def household(account: Account, default_model: HarnessModel) -> HouseholdModel:
+def tenant(account: Account, default_model: HarnessModel) -> TenantModel:
     return default_model.connect(account.tenant_id)
 
 
 @pytest.fixture
-def token(server: Server, account: Account, household: HouseholdModel) -> str:
+def token(server: Server, account: Account, tenant: TenantModel) -> str:
     return login(server, account)
 
 
-def _endpoint_host(model: HarnessModel | HouseholdModel) -> str:
+def _endpoint_host(model: HarnessModel | TenantModel) -> str:
     return urllib.parse.urlsplit(model.endpoint.url).netloc
 
 
@@ -94,7 +94,7 @@ def test_a_run_streams_ag_ui_events_with_sequence_numbers(server: Server, token:
 
 
 @pytest.mark.spec("API-004", "AGT-009", "MOD-005")
-def test_a_finished_run_records_its_outcome(server: Server, token: str, household: HouseholdModel) -> None:
+def test_a_finished_run_records_its_outcome(server: Server, token: str, tenant: TenantModel) -> None:
     conversation = create_conversation(server, token)
     run_id, events = start_run(server, token, conversation["id"], "hello")
     run = wait_for_run(server, token, run_id)
@@ -107,8 +107,8 @@ def test_a_finished_run_records_its_outcome(server: Server, token: str, househol
     )
     assert run["error_code"] is None
     assert run["model"] == {
-        "connection_id": household.connection_id,
-        "provider": _endpoint_host(household),
+        "connection_id": tenant.connection_id,
+        "provider": _endpoint_host(tenant),
         "model": "test-model",
     }
     assert run["last_event_seq"] == len(events)
@@ -258,7 +258,7 @@ def test_invalid_run_inputs_are_rejected(server: Server, token: str, problem: st
 
 @pytest.mark.spec("MOD-008", "MOD-012")
 def test_runs_need_a_model(database: Database, server: Server) -> None:
-    # A household without connections has no default model.
+    # A tenant without connections has no default model.
     token = login(server, create_account(database, create_tenant(database)))
     conversation = create_conversation(server, token)
     assert conversation["model"] is None
@@ -309,13 +309,13 @@ def test_a_failing_model_fails_the_run_visibly(server: Server, token: str) -> No
 
 
 @pytest.mark.spec("MOD-002", "MOD-008")
-def test_the_api_key_reaches_only_the_model(server: Server, token: str, household: HouseholdModel) -> None:
+def test_the_api_key_reaches_only_the_model(server: Server, token: str, tenant: TenantModel) -> None:
     secret = f"sk-{uuid7()}"
-    with server.client(household.admin_token) as client:
-        assert client.patch(f"/tenant/connections/{household.connection_id}", json={"api_key": secret}).is_success
+    with server.client(tenant.admin_token) as client:
+        assert client.patch(f"/tenant/connections/{tenant.connection_id}", json={"api_key": secret}).is_success
     conversation = create_conversation(server, token)
     run_id, events = start_run(server, token, conversation["id"], "with key")
-    (request,) = household.endpoint.requests_with("with key")
+    (request,) = tenant.endpoint.requests_with("with key")
     assert request.authorization == f"Bearer {secret}"
     visible = str(events) + str(get_run(server, token, run_id)) + str(messages(server, token, conversation["id"]))
     assert secret not in visible
@@ -323,7 +323,7 @@ def test_the_api_key_reaches_only_the_model(server: Server, token: str, househol
 
 @pytest.mark.spec("MOD-006", "MOD-005")
 def test_every_model_request_is_in_the_cost_ledger(
-    database: Database, server: Server, account: Account, token: str, household: HouseholdModel
+    database: Database, server: Server, account: Account, token: str, tenant: TenantModel
 ) -> None:
     conversation = create_conversation(server, token)
     run_id, _ = start_run(server, token, conversation["id"], "hello")
@@ -340,7 +340,7 @@ def test_every_model_request_is_in_the_cost_ledger(
             conversation["id"],
             run_id,
             "run",
-            _endpoint_host(household),
+            _endpoint_host(tenant),
             "test-model",
             PROMPT_TOKENS,
             COMPLETION_TOKENS,
@@ -352,13 +352,13 @@ def test_every_model_request_is_in_the_cost_ledger(
 
 @pytest.mark.spec("MOD-006")
 def test_remote_servers_are_priced_from_the_catalog(
-    database: Database, server: Server, token: str, household: HouseholdModel
+    database: Database, server: Server, token: str, tenant: TenantModel
 ) -> None:
     # A remote server that does not report costs, serving a model the catalog knows (ADR-0069).
-    with server.client(household.admin_token) as client:
+    with server.client(tenant.admin_token) as client:
         response = client.post(
             "/tenant/connections",
-            json={"name": "Remote", "kind": "openai", "base_url": household.endpoint.url, "location": "remote"},
+            json={"name": "Remote", "kind": "openai", "base_url": tenant.endpoint.url, "location": "remote"},
         )
         assert response.status_code == 201, response.text
         remote = {"connection_id": body(response)["id"], "model": "gpt-4o-mini"}

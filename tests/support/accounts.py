@@ -20,7 +20,7 @@ from tests.support.server import Server
 
 _HASHER = PasswordHasher()
 # The password of every account a test arranges, hashed once: hashing costs 60 ms (AUTH-001), which a
-# test that needs an account, and often a second one for the household's admin, would pay again.
+# test that needs an account, and often a second one for a tenant admin, would pay again.
 # A test that needs a password of its own passes one to `create_account`.
 _SHARED_PASSWORD = "test-password-" + secrets.token_urlsafe(16)
 _SHARED_HASH = _HASHER.hash(_SHARED_PASSWORD)

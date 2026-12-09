@@ -28,7 +28,7 @@ def test_a_new_address_alone_never_receives_the_stored_key(
     database: Database, server: Server, harness_model: HarnessModel
 ) -> None:
     tenant = create_tenant(database)
-    # The instance admin adds the connection, with a key, at an address of the household.
+    # The instance admin adds the connection, with a key, at an address of the tenant.
     owner = create_account(database, tenant, "tenant_admin", instance_admin=True)
     key = f"sk-secret-{uuid4().hex}"
     connection = {

@@ -2,8 +2,8 @@
 
 See ADR-0157. The scripted servers listen on the loopback address, so a user
 who is not the instance admin adds one only once the instance admin listed
-the service's origin among their household's internal origins (AGT-041):
-`open_to_household` does that.
+the service's origin among their tenant's internal origins (AGT-041):
+`open_to_tenant` does that.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from tests.support.server import Server
 
 
 def internal_origin(mcp_service: McpService) -> str:
-    """The origin of the service that serves every scripted server, as the household lists it."""
+    """The origin of the service that serves every scripted server, as the tenant lists it."""
     parts = urlsplit(mcp_service.url)
     return f"{parts.scheme}://{parts.hostname}:{parts.port}"
 
@@ -33,7 +33,7 @@ def mcp_settings(server: Server, admin_token: str) -> dict[str, Any]:
 def set_mcp_settings(
     server: Server, admin_token: str, *, allowed: bool = True, origins: list[str] | None = None
 ) -> dict[str, Any]:
-    """Store the household's settings of servers; `origins` left out keeps the household's."""
+    """Store the tenant's settings of servers; `origins` left out keeps the tenant's."""
     current = mcp_settings(server, admin_token)
     request = {
         "servers_allowed": allowed,
@@ -45,8 +45,8 @@ def set_mcp_settings(
     return body(response)
 
 
-def open_to_household(server: Server, instance_admin_token: str, mcp_service: McpService) -> None:
-    """List the scripted service's origin among the household's internal origins, as its instance admin."""
+def open_to_tenant(server: Server, instance_admin_token: str, mcp_service: McpService) -> None:
+    """List the scripted service's origin among the tenant's internal origins, as its instance admin."""
     origins = mcp_settings(server, instance_admin_token)["internal_origins"]
     origin = internal_origin(mcp_service)
     if origin not in origins:

@@ -10,9 +10,9 @@ import pytest
 from tests.support.accounts import assert_problem, body
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.runs import create_conversation, messages, start_run, wait_for_run
 from tests.support.server import Server
+from tests.support.tenants import Member, new_member
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-"""The household's members in the settings, their budgets and usage (UX-044, UX-045, AUTH-013, AUTH-014, MOD-004,
+"""The tenant's members in the settings, their budgets and usage (UX-044, UX-045, AUTH-013, AUTH-014, MOD-004,
 MOD-021, ADR-0144, ADR-0145)."""
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ def _signs_in(server: Server, username: str, password: str) -> int:
 def _members(page: Page) -> None:
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
-    sections.get_by_role("group", name="Household").get_by_role("button", name="Members").click()
+    sections.get_by_role("group", name="Everyone").get_by_role("button", name="Members").click()
 
 
 def _spent(database: Database, account: Account, *, cost: str = "0", tokens: int = 0) -> None:

@@ -201,7 +201,7 @@ def test_a_server_is_its_owners_alone(database: Database, world: World) -> None:
 
 
 def _set_mcp_settings(conn: psycopg.Connection, tenant_id: uuid.UUID, allowed: bool, origins: list[str]) -> bool:
-    """Store the household's settings of servers; whether the database took them."""
+    """Store the tenant's settings of servers; whether the database took them."""
     try:
         with conn.transaction():
             conn.execute(
@@ -225,7 +225,7 @@ def test_only_the_instance_admin_lists_internal_origins(database: Database, worl
     with app_transaction(database, Context(world.tenant_a, world.alice.id)) as conn:
         assert not _set_mcp_settings(conn, world.tenant_a, False, [])
     with app_transaction(database, _admin(world)) as conn:
-        # A tenant admin switches servers off, but opens no origin of the household's network.
+        # A tenant admin switches servers off, but opens no origin of the local network.
         assert _set_mcp_settings(conn, world.tenant_a, False, [])
         assert not _set_mcp_settings(conn, world.tenant_a, True, origins)
     with app_transaction(database, _admin(world, instance_admin=True)) as conn:

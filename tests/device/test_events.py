@@ -28,10 +28,10 @@ from tests.support.device_service import (
 )
 from tests.support.devices import device_events, wait_until
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.pairing import pair
 from tests.support.server import Server
 from tests.support.tasks import create_task, on_device, wait_for_conversations
+from tests.support.tenants import Member, new_member
 
 SPOOL = "/var/spool/sibillo-device/events"
 DROPPED = "/var/spool/sibillo-device/dropped"

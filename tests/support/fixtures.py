@@ -54,7 +54,7 @@ def search_service(request: pytest.FixtureRequest) -> SearchServer:
 
 @pytest.fixture(scope="session")
 def identity_provider(request: pytest.FixtureRequest) -> IdentityProvider:
-    """The identity provider the tests serve, whose issuer `household` the API is given (ADR-0152)."""
+    """The identity provider the tests serve, whose issuer `tenant` the API is given (ADR-0152)."""
     return start_identity_provider(request.config)
 
 
@@ -101,32 +101,32 @@ def server(
 
 
 @dataclass(frozen=True)
-class HouseholdModel:
-    """The harness model as one household reaches it: its connection and default model (ADR-0069)."""
+class TenantModel:
+    """The harness model as one tenant reaches it: its connection and default model (ADR-0069)."""
 
     connection_id: str
-    # A user of the household who is its tenant admin and the instance admin.
+    # A user of the tenant who is its tenant admin and the instance admin.
     admin_token: str
     endpoint: ModelServer
 
 
 @dataclass(frozen=True)
 class HarnessModel:
-    """The model served by the tests, which households reach through a connection of their own."""
+    """The model served by the tests, which tenants reach through a connection of their own."""
 
     endpoint: ModelServer
     database: Database
     server: Server
-    households: dict[uuid.UUID, HouseholdModel] = field(default_factory=dict[uuid.UUID, HouseholdModel])
+    tenants: dict[uuid.UUID, TenantModel] = field(default_factory=dict[uuid.UUID, TenantModel])
 
-    def connect(self, tenant_id: uuid.UUID) -> HouseholdModel:
+    def connect(self, tenant_id: uuid.UUID) -> TenantModel:
         """Give the tenant a connection to the harness model and make `test-model` its default model.
 
         The connection is added by a user who is also the instance admin, since
         only such a connection may use the loopback address (MOD-009).
         """
-        household = self.households.get(tenant_id)
-        if household is None:
+        tenant = self.tenants.get(tenant_id)
+        if tenant is None:
             admin = create_account(self.database, tenant_id, "tenant_admin", instance_admin=True)
             token = login(self.server, admin)
             with self.server.client(token) as client:
@@ -135,14 +135,14 @@ class HarnessModel:
                     json={"name": "Test server", "kind": "openai", "base_url": self.endpoint.url, "location": "local"},
                 )
             assert response.status_code == 201, response.text
-            household = HouseholdModel(body(response)["id"], token, self.endpoint)
-            self.households[tenant_id] = household
-        with self.server.client(household.admin_token) as client:
+            tenant = TenantModel(body(response)["id"], token, self.endpoint)
+            self.tenants[tenant_id] = tenant
+        with self.server.client(tenant.admin_token) as client:
             response = client.put(
-                "/tenant/default-model", json={"connection_id": household.connection_id, "model": "test-model"}
+                "/tenant/default-model", json={"connection_id": tenant.connection_id, "model": "test-model"}
             )
         assert response.status_code == 200, response.text
-        return household
+        return tenant
 
 
 @pytest.fixture(scope="session")
@@ -159,5 +159,5 @@ def harness_model(database: Database, server: Server, model_server: ModelServer)
 
 @pytest.fixture
 def default_model(harness_model: HarnessModel) -> HarnessModel:
-    """The harness model; tests connect the households that need a model with `connect`."""
+    """The harness model; tests connect the tenants that need a model with `connect`."""
     return harness_model

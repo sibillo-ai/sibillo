@@ -21,9 +21,8 @@ from tests.support.accounts import assert_problem, body
 from tests.support.approvals import fresh_query, internet_request, search
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.mcp import McpServer, McpService, deliver, event_type
-from tests.support.mcp_servers import accept_event_types, add_server, get_server, give_token, open_to_household
+from tests.support.mcp_servers import accept_event_types, add_server, get_server, give_token, open_to_tenant
 from tests.support.runs import start_run, wait_for_run
 from tests.support.server import Server, fresh_source
 from tests.support.tasks import (
@@ -43,6 +42,7 @@ from tests.support.tasks import (
     wait_for_conversations,
     webhook,
 )
+from tests.support.tenants import Member, new_member
 
 
 def _reached_model(model: HarnessModel, text: str) -> bool:
@@ -171,8 +171,8 @@ def test_only_the_hash_of_a_webhook_token_is_stored(database: Database, server: 
 
 
 def _add_server(server: Server, member: Member, mcp: McpServer) -> dict[str, Any]:
-    """A server of the member's own, at the scripted service's origin, which their household opened (AGT-041)."""
-    open_to_household(server, member.model.admin_token, mcp.service)
+    """A server of the member's own, at the scripted service's origin, which their tenant opened (AGT-041)."""
+    open_to_tenant(server, member.model.admin_token, mcp.service)
     return add_server(server, member.token, mcp, name=f"Mail {mcp.id}")
 
 
@@ -230,7 +230,7 @@ def test_the_owner_reviews_event_types_as_tools(server: Server, member: Member, 
     assert {item["name"]: item["status"] for item in refreshed["event_types"]}["mail.received"] == "changed"
     assert_problem(stale, 409, "resource.conflict")
     assert _statuses(server, member, added["id"])["mail.received"] == "changed"
-    # No one else reviews them: the household's admin does not reach the server (ADR-0157).
+    # No one else reviews them: a tenant admin does not reach the server (ADR-0157).
     with server.client(member.model.admin_token) as client:
         assert_problem(client.get(f"/mcp-servers/{added['id']}"), 404, "resource.not_found")
 

@@ -159,7 +159,7 @@ def test_audit_events_are_visible_only_to_the_user_they_acted_for(
     conversation_id = create_conversation(server, token)["id"]
     completed(server, token, conversation_id, f"run:echo {fresh_query()}")
     assert activity(server, token, conversation_id=conversation_id)
-    # Not to another member of the household, nor to its admin.
+    # Not to another member of the tenant, nor to its admin.
     for role in ("member", "tenant_admin"):
         other = login(server, create_account(database, account.tenant_id, role))
         assert activity(server, other, conversation_id=conversation_id) == []

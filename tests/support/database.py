@@ -85,7 +85,7 @@ TENANT_TABLES = (
     "passkeys",
     # The identity each user linked, which a tenant admin's new initial password removes (AUTH-015, ADR-0152).
     "linked_identities",
-    # Whether a household's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
+    # Whether a tenant's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
     "tenant_mcp_settings",
 )
 # Tables without policies for sibillo_app, reached only through functions; the pairings of device services have

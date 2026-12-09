@@ -14,7 +14,7 @@ import pytest
 
 from tests.support.accounts import Account, body, create_account, create_tenant, login
 from tests.support.database import Database
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.runs import create_conversation, start_run, text_of, wait_for_run
 from tests.support.server import Server
 
@@ -33,7 +33,7 @@ def account(database: Database) -> Account:
 
 
 @pytest.fixture
-def household(account: Account, default_model: HarnessModel) -> HouseholdModel:
+def tenant(account: Account, default_model: HarnessModel) -> TenantModel:
     return default_model.connect(account.tenant_id)
 
 
@@ -43,16 +43,16 @@ def token(server: Server, account: Account) -> str:
 
 
 @pytest.fixture
-def openrouter(server: Server, household: HouseholdModel) -> OpenRouterModel:
-    """An OpenRouter connection of the household, whose most used model is its default."""
+def openrouter(server: Server, tenant: TenantModel) -> OpenRouterModel:
+    """An OpenRouter connection of the tenant, whose most used model is its default."""
     api_key = f"sk-or-v1-{secrets.token_hex(16)}"
-    with server.client(household.admin_token) as client:
+    with server.client(tenant.admin_token) as client:
         response = client.post(
             "/tenant/connections",
             json={
                 "name": "OpenRouter",
                 "kind": "openrouter",
-                "base_url": household.endpoint.openrouter_url,
+                "base_url": tenant.endpoint.openrouter_url,
                 "api_key": api_key,
             },
         )

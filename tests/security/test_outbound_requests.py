@@ -1,7 +1,7 @@
 """Outbound requests are bounded, and checked by what they reach (MOD-009, MOD-010, AGT-019, ADR-0128).
 
 The transports of connections and of remote MCP servers are exercised here
-against servers this test starts, and the API against the household of the
+against servers this test starts, and the API against the tenant of the
 test session.
 """
 

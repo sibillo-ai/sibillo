@@ -69,7 +69,7 @@ def test_only_the_newest_archives_are_kept(tmp_path: Path) -> None:
     for name in names:
         (tmp_path / name).write_bytes(b"archive")
     (tmp_path / "status.json").write_text("{}")
-    (tmp_path / "notes.txt").write_text("the household's own file")
+    (tmp_path / "notes.txt").write_text("the tenant's own file")
     prune_archives(tmp_path, keep=3)
     assert sorted(path.name for path in tmp_path.iterdir()) == sorted([*names[-3:], "notes.txt", "status.json"])
 

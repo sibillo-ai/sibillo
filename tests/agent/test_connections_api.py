@@ -1,4 +1,4 @@
-"""Connections of a household through the API (MOD-008, MOD-002, ADR-0069).
+"""Connections of a tenant through the API (MOD-008, MOD-002, ADR-0069).
 
 Connections in these tests reach the model the tests serve, on the loopback
 address, so they are added by a user who is the instance admin as well as a
@@ -24,7 +24,7 @@ KEY_VALUE = "sk-test-secret-value"
 
 @pytest.fixture
 def admin(database: Database) -> Account:
-    """A tenant admin of a new household who is also the instance admin."""
+    """A tenant admin of a new tenant who is also the instance admin."""
     return create_account(database, create_tenant(database), "tenant_admin", instance_admin=True)
 
 
@@ -85,7 +85,7 @@ def test_connections_can_be_renamed_and_their_key_removed(
 
 
 @pytest.mark.spec("MOD-008")
-def test_names_are_unique_in_a_household(server: Server, admin: Account, harness_model: HarnessModel) -> None:
+def test_names_are_unique_in_a_tenant(server: Server, admin: Account, harness_model: HarnessModel) -> None:
     with server.client(login(server, admin)) as client:
         connection = body(client.post("/tenant/connections", json=_server(harness_model)))
         duplicate = client.post("/tenant/connections", json=_server(harness_model, name=connection["name"]))
@@ -146,7 +146,7 @@ def test_only_tenant_admins_manage_connections(
 
 
 @pytest.mark.spec("MOD-008", "TEN-006")
-def test_connections_of_other_households_are_out_of_reach(
+def test_connections_of_other_tenants_are_out_of_reach(
     database: Database, server: Server, admin: Account, harness_model: HarnessModel
 ) -> None:
     other = create_account(database, create_tenant(database), "tenant_admin", instance_admin=True)

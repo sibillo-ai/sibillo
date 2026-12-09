@@ -160,7 +160,7 @@ def test_a_user_removes_a_passkey_with_their_password(passkey_page: Page, databa
 
 
 @pytest.mark.spec("UX-026", "AUTH-010", "UX-015", "UX-007")
-def test_a_household_admin_removes_the_passkeys_of_a_member(
+def test_a_tenant_admin_removes_the_passkeys_of_a_member(
     passkey_page: Page, server: Server, database: Database, admin: Account
 ) -> None:
     page = passkey_page
@@ -170,7 +170,7 @@ def test_a_household_admin_removes_the_passkeys_of_a_member(
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
     sections = page.get_by_role("navigation", name="Settings sections")
-    sections.get_by_role("group", name="Household").get_by_role("button", name="Members").click()
+    sections.get_by_role("group", name="Everyone").get_by_role("button", name="Members").click()
     members = page.get_by_role("region", name="Members")
     row = members.get_by_role("listitem").filter(has_text=member.username)
     expect(row).to_contain_text("2 passkeys")

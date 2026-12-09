@@ -18,7 +18,7 @@ import pytest
 from playwright.sync_api import Browser, Locator, Page, Route, expect
 
 from tests.support.accounts import Account
-from tests.support.fixtures import HarnessModel, HouseholdModel
+from tests.support.fixtures import HarnessModel, TenantModel
 from tests.support.model import REFUSAL, SERVER_MODELS
 from tests.support.server import RUN_REQUEST_LIMIT, Server
 from tests.web.conftest import accessibility_violations, sign_in
@@ -218,14 +218,14 @@ def test_cancelling_the_confirmation_keeps_everything(page: Page, member: Accoun
     _answer(page, f"Echo: keep {mark}")
 
 
-def _add_openrouter(server: Server, household: HouseholdModel) -> None:
-    with server.client(household.admin_token) as client:
+def _add_openrouter(server: Server, tenant: TenantModel) -> None:
+    with server.client(tenant.admin_token) as client:
         response = client.post(
             "/tenant/connections",
             json={
                 "name": "OpenRouter",
                 "kind": "openrouter",
-                "base_url": household.endpoint.openrouter_url,
+                "base_url": tenant.endpoint.openrouter_url,
                 "api_key": f"sk-or-v1-{uuid4().hex}",
             },
         )
@@ -236,8 +236,8 @@ def _add_openrouter(server: Server, household: HouseholdModel) -> None:
 def test_choosing_the_model_of_a_conversation(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:
-    household = default_model.connect(member.tenant_id)
-    _add_openrouter(server, household)
+    tenant = default_model.connect(member.tenant_id)
+    _add_openrouter(server, tenant)
     sign_in(page, member)
     page.get_by_role("button", name=re.compile("test-model")).click()
     picker = page.get_by_role("dialog", name="Choose a model")
@@ -253,7 +253,7 @@ def test_choosing_the_model_of_a_conversation(
     expect(picker.get_by_role("button", name=re.compile("Test: Popular"))).to_have_count(0)
     picker.get_by_role("searchbox").fill("")
     picker.get_by_role("button", name=re.compile("Test: Popular")).click()
-    # The data of this conversation now leaves the household, and its model's button says so, in words too (MOD-010).
+    # The data of this conversation now leaves the tenant, and its model's button says so, in words too (MOD-010).
     chosen = page.get_by_role("button", name=re.compile(r"Test: Popular.*remotely, at OpenRouter"))
     expect(chosen).to_be_visible()
     expect(chosen).to_have_attribute("title", re.compile("OpenRouter"))
@@ -261,7 +261,7 @@ def test_choosing_the_model_of_a_conversation(
     mark = uuid4().hex[:8]
     _send(page, f"through openrouter {mark}")
     _answer(page, f"Echo: through openrouter {mark}")
-    (request,) = household.endpoint.requests_with(f"through openrouter {mark}")
+    (request,) = tenant.endpoint.requests_with(f"through openrouter {mark}")
     assert (request.openrouter, request.body["model"]) == (True, "test/popular")
 
 
@@ -306,7 +306,7 @@ def test_adding_a_connection_shows_its_test(page: Page, admin: Account, default_
     dialog.get_by_label("Address").fill(default_model.endpoint.url)
     dialog.get_by_role("button", name="Connect", exact=True).click()
     # The name also appears in the default model list and the notice: look in the connections.
-    expect(page.get_by_role("main")).to_contain_text(f"{name}Runs at home", timeout=30_000)
+    expect(page.get_by_role("main")).to_contain_text(f"{name}Local", timeout=30_000)
     expect(page.get_by_role("main")).to_contain_text(f"{len(SERVER_MODELS)} models")
 
 
@@ -474,9 +474,9 @@ def test_typing_starts_in_the_expected_field(page: Page, member: Account) -> Non
 @pytest.mark.spec("MOD-010")
 def test_a_local_model_says_it_runs_at_home(page: Page, member: Account) -> None:
     sign_in(page, member)
-    model = page.get_by_role("button", name=re.compile(r"test-model.*on your home server"))
+    model = page.get_by_role("button", name=re.compile(r"test-model.*on your own server"))
     expect(model).to_be_visible()
-    expect(model).to_have_attribute("title", re.compile("home server"))
+    expect(model).to_have_attribute("title", re.compile("own server"))
 
 
 @pytest.mark.spec("UX-018")
@@ -531,9 +531,9 @@ def test_touch_screens_keep_the_keyboard_closed(browser: Browser, web_origin: st
         context.close()
 
 
-def _openrouter_default(server: Server, household: HouseholdModel) -> None:
-    _add_openrouter(server, household)
-    with server.client(household.admin_token) as client:
+def _openrouter_default(server: Server, tenant: TenantModel) -> None:
+    _add_openrouter(server, tenant)
+    with server.client(tenant.admin_token) as client:
         (option,) = [m for m in client.get("/models").json()["items"] if m["model"] == "test/popular"]
         assert client.put(
             "/tenant/default-model", json={"connection_id": option["connection_id"], "model": "test/popular"}
@@ -809,12 +809,12 @@ def test_the_default_model_is_chosen_with_the_model_picker(
     _add_openrouter(server, default_model.connect(admin.tenant_id))
     sign_in(page, admin)
     page.get_by_role("link", name="Settings").click()
-    page.get_by_role("button", name="Household default model").click()
+    page.get_by_role("button", name="Default model for everyone").click()
     picker = page.get_by_role("dialog", name="Choose a model")
     expect(picker).to_be_visible()
     picker.get_by_role("searchbox").fill("popular")
     picker.get_by_role("button", name=re.compile("Test: Popular")).click()
-    expect(page.get_by_role("button", name="Household default model")).to_contain_text("Test: Popular")
+    expect(page.get_by_role("button", name="Default model for everyone")).to_contain_text("Test: Popular")
     page.get_by_role("link", name="New chat").click()
     expect(page.get_by_role("button", name=re.compile("Test: Popular"))).to_be_visible()
 

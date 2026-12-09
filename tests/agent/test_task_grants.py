@@ -19,9 +19,8 @@ from tests.support.accounts import assert_problem, body
 from tests.support.approvals import approve, asked, deny, fresh_query, resumed, search, with_untrusted_content
 from tests.support.database import Database
 from tests.support.fixtures import HarnessModel
-from tests.support.households import Member, new_member
 from tests.support.mcp import McpServer, McpService
-from tests.support.mcp_servers import accept_tools, add_server, open_to_household
+from tests.support.mcp_servers import accept_tools, add_server, open_to_tenant
 from tests.support.runs import create_conversation, start_run, wait_for_run
 from tests.support.search import SearchServer
 from tests.support.server import Server
@@ -40,6 +39,7 @@ from tests.support.tasks import (
     wait_for_conversations,
     webhook,
 )
+from tests.support.tenants import Member, new_member
 
 
 @pytest.fixture
@@ -71,7 +71,7 @@ def _set_permissions(
 def _add_server(server: Server, member: Member, mcp_service: McpService) -> tuple[McpServer, str]:
     """A remote MCP server of the member's own, its tool `turn_on` accepted: the server and its prefix."""
     mcp = mcp_service.new()
-    open_to_household(server, member.model.admin_token, mcp_service)
+    open_to_tenant(server, member.model.admin_token, mcp_service)
     added = add_server(server, member.token, mcp, name=f"Lights {mcp.id}")
     accept_tools(server, member.token, added["id"], ["turn_on"])
     return mcp, added["prefix"]
@@ -181,7 +181,7 @@ def test_a_grant_is_checked_again_at_every_call(database: Database, server: Serv
     task = create_task(
         server, member.token, chain(("read_file", {"path": "/workspace/notes.md"})), grants=[open_grant("read_file")]
     )
-    # After the task was saved, the household's admin asks every reading of a file by the user.
+    # After the task was saved, a tenant admin asks every reading of a file by the user.
     _set_permissions(server, member, {"read_file": "ask"})
     item = _fired(database, server, member, task)
     assert item["outcome"] == "completed"
