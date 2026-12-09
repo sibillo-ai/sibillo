@@ -86,6 +86,7 @@ def test_connections_say_which_models_transcribe_and_which_speak(server: Server,
         "gpt-4o-mini": ("chat", None),
         "test-transcribe": ("transcription", None),
         "test-tts": ("speech", None),
+        "plain-notools": ("chat", None),
     }
     # OpenRouter says, with the voices of each speech model.
     remote = {m["model"]: m for m in items if m["connection_id"] == tenant.openrouter_id}

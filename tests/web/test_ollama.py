@@ -25,7 +25,7 @@ def test_admins_are_told_when_ollama_serves_a_smaller_window(
             "/tenant/connections",
             json={
                 "name": "Ollama box",
-                "kind": "openai",
+                "kind": "openai_compatible",
                 "base_url": default_model.endpoint.ollama_url,
                 "location": "local",
                 "context_window": CONNECTION_WINDOW,

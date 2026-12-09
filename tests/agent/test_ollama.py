@@ -43,7 +43,7 @@ def tenant(database: Database, server: Server, default_model: HarnessModel) -> T
             "/tenant/connections",
             json={
                 "name": "Ollama",
-                "kind": "openai",
+                "kind": "openai_compatible",
                 "base_url": model.endpoint.ollama_url,
                 "location": "local",
                 "context_window": CONNECTION_WINDOW,

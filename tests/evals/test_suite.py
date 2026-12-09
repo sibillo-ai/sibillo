@@ -30,7 +30,9 @@ def player(database: Database, server: Server, sandboxes: Driver, search_service
 
 @pytest.fixture(scope="module")
 def scripted(model_server: ModelServer) -> ModelUnderEvaluation:
-    return ModelUnderEvaluation("scripted", "openai", "test-model", base_url=model_server.url, location="local")
+    return ModelUnderEvaluation(
+        "scripted", "openai_compatible", "test-model", base_url=model_server.url, location="local"
+    )
 
 
 def _play(scenario: Scenario, player: Player, scripted: ModelUnderEvaluation, passing: bool) -> tuple[Outcome, str]:

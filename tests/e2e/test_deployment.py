@@ -127,7 +127,7 @@ def test_a_conversation_runs_a_command_in_the_sandbox(deployment: Deployment, re
             "/tenant/connections",
             json={
                 "name": "Served by the tests",
-                "kind": "openai",
+                "kind": "openai_compatible",
                 "base_url": reachable_model.url,
                 "location": "local",
             },

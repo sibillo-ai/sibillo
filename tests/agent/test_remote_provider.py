@@ -72,7 +72,7 @@ def test_openrouter_connections_are_remote(server: Server, tenant: TenantModel) 
         created = client.post("/tenant/connections", json=connection | {"name": "Remote", "api_key": "sk-or-v1-a"})
         assert created.status_code == 201, created.text
         assert (body(created)["kind"], body(created)["location"]) == ("openrouter", "remote")
-        for invalid in ({"location": "local"}, {"kind": "anthropic"}):
+        for invalid in ({"location": "local"}, {"kind": "bedrock"}):
             assert_problem(
                 client.post("/tenant/connections", json=connection | {"api_key": "sk-or-v1-b"} | invalid),
                 422,

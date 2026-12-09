@@ -91,9 +91,10 @@ def test_openrouter_says_which_models_accept_images_and_an_admin_says_it_for_ano
         # Names, without repeats, and not too many.
         for refused in (["test-model", "test-model"], [""], ["m"] * 201, "test-model"):
             assert client.patch(path, json={"image_models": refused}).status_code == 422, refused
-        # OpenRouter says it itself.
+        # OpenRouter says it itself: what an admin says counts only where a provider does not (ADR-0159).
         theirs = client.patch(f"/tenant/connections/{tenant.openrouter_id}", json={"image_models": ["test/free"]})
-        assert theirs.status_code == 422, theirs.text
+        assert theirs.status_code == 200, theirs.text
+        assert images()[tenant.openrouter_id]["test/free"] is ("test/free" in OPENROUTER_IMAGE_MODELS)
         assert client.patch(path, json={"image_models": []}).status_code == 200
     assert images()[local]["test-model"] is None
     # Only a tenant admin says it.
@@ -118,7 +119,11 @@ def test_every_member_sees_every_model_of_the_tenant(server: Server, tenant: Ten
         by_connection.setdefault(item["connection_id"], []).append(item)
     local = by_connection[tenant.model.connection_id]
     assert [m["model"] for m in local] == list(SERVER_MODELS)
-    assert {(m["location"], m["tools"], m["connection_name"]) for m in local} == {("local", None, "Test server")}
+    assert {(m["location"], m["connection_name"]) for m in local} == {("local", "Test server")}
+    # The server does not say which models call tools; the connection's test found that its first one does (MOD-025).
+    assert {m["model"]: m["tools"] for m in local} == {
+        model: True if model == "test-model" else None for model in SERVER_MODELS
+    }
     # Its chat models, and its speech models after them (ADR-0088).
     remote = [m for m in by_connection[tenant.openrouter_id] if m["kind"] == "chat"]
     # Most used in the past week first, as OpenRouter ordered them when asked.
@@ -335,7 +340,12 @@ def test_openrouter_brings_a_free_default_model(
         # A later connection leaves the default as it is.
         other = client.post(
             "/tenant/connections",
-            json={"name": "Server", "kind": "openai", "base_url": harness_model.endpoint.url, "location": "local"},
+            json={
+                "name": "Server",
+                "kind": "openai_compatible",
+                "base_url": harness_model.endpoint.url,
+                "location": "local",
+            },
         )
         assert other.status_code == 201, other.text
         assert body(client.get("/models"))["default"] == {"connection_id": openrouter, "model": "test/free"}
@@ -351,7 +361,12 @@ def test_a_server_brings_its_first_model_as_default(
     with server.client(token) as client:
         response = client.post(
             "/tenant/connections",
-            json={"name": "Server", "kind": "openai", "base_url": harness_model.endpoint.url, "location": "local"},
+            json={
+                "name": "Server",
+                "kind": "openai_compatible",
+                "base_url": harness_model.endpoint.url,
+                "location": "local",
+            },
         )
         assert response.status_code == 201, response.text
         assert body(client.get("/models"))["default"] == {

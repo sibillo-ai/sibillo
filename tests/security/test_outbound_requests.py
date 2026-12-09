@@ -81,7 +81,7 @@ def test_global_addresses_are_public(address: str) -> None:
 def test_a_response_over_its_bound_fails(large_server: str) -> None:
     async def fetch() -> None:
         # Even for an address the instance admin set, which may be private.
-        async with connection_client(Target("openai", large_server, None, True)) as client:
+        async with connection_client(Target("openai_compatible", large_server, None, True)) as client:
             await client.get(f"{large_server}/models")
 
     with pytest.raises(httpx.HTTPError):
@@ -104,7 +104,12 @@ def tenant_admin(database: Database) -> Account:
 
 
 def _openai(base_url: str, **changes: Any) -> dict[str, Any]:
-    return {"name": f"Server {uuid7()}", "kind": "openai", "base_url": base_url, "location": "remote"} | changes
+    return {
+        "name": f"Server {uuid7()}",
+        "kind": "openai_compatible",
+        "base_url": base_url,
+        "location": "remote",
+    } | changes
 
 
 @pytest.mark.spec("MOD-010")

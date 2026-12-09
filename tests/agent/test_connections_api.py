@@ -29,7 +29,12 @@ def admin(database: Database) -> Account:
 
 
 def _server(model: HarnessModel, **changes: Any) -> dict[str, Any]:
-    connection = {"name": f"Server {uuid7()}", "kind": "openai", "base_url": model.endpoint.url, "location": "local"}
+    connection = {
+        "name": f"Server {uuid7()}",
+        "kind": "openai_compatible",
+        "base_url": model.endpoint.url,
+        "location": "local",
+    }
     return connection | changes
 
 
@@ -42,7 +47,7 @@ def test_admins_add_connections_with_write_only_keys(
         assert created.status_code == 201, created.text
         connection = body(created)
         listed = body(client.get("/tenant/connections"))["items"]
-    assert connection["kind"] == "openai"
+    assert connection["kind"] == "openai_compatible"
     assert connection["location"] == "local"
     assert connection["has_api_key"] is True
     assert connection["private_network"] is True

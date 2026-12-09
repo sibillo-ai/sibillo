@@ -44,7 +44,7 @@ def restored(deployment: Deployment, reachable_model: ModelServer) -> Restored:
             "/tenant/connections",
             json={
                 "name": "With a key",
-                "kind": "openai",
+                "kind": "openai_compatible",
                 "base_url": reachable_model.url,
                 "api_key": api_key,
                 "location": "local",

@@ -36,7 +36,7 @@ def tenant_admin(database: Database) -> Account:
 
 def _openai(base_url: str) -> dict[str, Any]:
     # Remote: only the instance admin's addresses may be local (MOD-010, ADR-0128).
-    return {"name": f"Server {uuid7()}", "kind": "openai", "base_url": base_url, "location": "remote"}
+    return {"name": f"Server {uuid7()}", "kind": "openai_compatible", "base_url": base_url, "location": "remote"}
 
 
 @pytest.mark.spec("MOD-009", "MOD-013")

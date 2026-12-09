@@ -49,7 +49,7 @@ def test_adding_a_server_sets_its_context_window(
     _settings(page, admin)
     page.get_by_role("button", name="Add a connection").click()
     dialog = page.get_by_role("dialog")
-    dialog.get_by_role("button", name="Your own server").click()
+    dialog.get_by_role("button", name="Other OpenAI-compatible server").click()
     name = f"Workstation {uuid4().hex[:6]}"
     dialog.get_by_label("Name", exact=True).fill(name)
     dialog.get_by_label("Address").fill(default_model.endpoint.url)
@@ -69,7 +69,7 @@ def test_changing_a_server_keeps_what_is_not_changed(
         admin,
         {
             "name": name,
-            "kind": "openai",
+            "kind": "openai_compatible",
             "base_url": default_model.endpoint.url,
             "location": "local",
             "api_key": f"key-{uuid4().hex}",
@@ -113,7 +113,7 @@ def test_a_new_address_asks_for_the_key_again(
         admin,
         {
             "name": name,
-            "kind": "openai",
+            "kind": "openai_compatible",
             "base_url": default_model.endpoint.url,
             "location": "local",
             "api_key": f"key-{uuid4().hex}",
@@ -152,7 +152,11 @@ def test_a_change_that_fails_its_test_is_not_saved(
     page: Page, server: Server, admin: Account, default_model: HarnessModel
 ) -> None:
     name = f"Laptop {uuid4().hex[:6]}"
-    _add(server, admin, {"name": name, "kind": "openai", "base_url": default_model.endpoint.url, "location": "local"})
+    _add(
+        server,
+        admin,
+        {"name": name, "kind": "openai_compatible", "base_url": default_model.endpoint.url, "location": "local"},
+    )
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         closed = probe.getsockname()[1]

@@ -10,7 +10,7 @@
 # A small model on this machine, through Ollama's OpenAI-compatible API.
 [[model]]
 name = "gemma4 e4b (local)"
-kind = "openai"
+kind = "ollama"
 base_url = "http://127.0.0.1:11434/v1"
 location = "local"
 model = "gemma4:e4b"

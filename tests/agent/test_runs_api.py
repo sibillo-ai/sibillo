@@ -358,7 +358,7 @@ def test_remote_servers_are_priced_from_the_catalog(
     with server.client(tenant.admin_token) as client:
         response = client.post(
             "/tenant/connections",
-            json={"name": "Remote", "kind": "openai", "base_url": tenant.endpoint.url, "location": "remote"},
+            json={"name": "Remote", "kind": "openai_compatible", "base_url": tenant.endpoint.url, "location": "remote"},
         )
         assert response.status_code == 201, response.text
         remote = {"connection_id": body(response)["id"], "model": "gpt-4o-mini"}

@@ -117,6 +117,7 @@ GRANTS: dict[str, dict[str, Columns]] = {
     "mcp_sign_ins": {"SELECT": EVERY, "INSERT": EVERY, "DELETE": EVERY},
     # Any user of a tenant records the window its Ollama server runs a model with (MOD-019, ADR-0093).
     "served_context_windows": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
+    "connection_statuses": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
     # The event types of each user's remote MCP servers, and their tasks (TSK-001, TSK-008, ADR-0106).
     "mcp_server_events": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "tasks": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},

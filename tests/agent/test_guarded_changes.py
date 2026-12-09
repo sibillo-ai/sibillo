@@ -304,7 +304,8 @@ def _new_connection(conn: psycopg.Connection, tenant_id: uuid.UUID, *, private_n
     _applies(
         conn,
         "INSERT INTO connections (id, tenant_id, name, kind, base_url, location, private_network, created_at,"
-        " updated_at) VALUES (%s, %s, %s, 'openai', 'http://192.168.1.10:11434/v1', 'local', %s, now(), now())",
+        " updated_at) VALUES (%s, %s, %s, 'openai_compatible', 'http://192.168.1.10:11434/v1', 'local', %s,"
+        " now(), now())",
         (connection_id, tenant_id, f"Server {connection_id}", private_network),
     )
     row = conn.execute("SELECT private_network FROM connections WHERE id = %s", (connection_id,)).fetchone()

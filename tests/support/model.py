@@ -89,6 +89,16 @@ ADR-0110): as OpenRouter, `image` among the `input_modalities` of
 `OPENROUTER_IMAGE_MODELS`; as Ollama, the capability `vision` for
 `OLLAMA_IMAGE_MODELS`; as any other server, nothing.
 
+Under `/openai`, `/anthropic`, `/google`, `/mistral`, `/deepseek`,
+`/dwarfstar`, `/lmstudio`, `/llamacpp` and `/vllm`, it answers as those
+providers do (ADR-0159), with `tests.support.providers`: Mistral's chat
+completions refuse a `tool_choice` of `required`, and DeepSeek's and
+DwarfStar's refuse a request with tools that holds an assistant tool call
+without its `reasoning_content`. Each takes every key but `REJECTED_KEY`, in
+the header its provider names. Under every prefix, a request that offers the
+connection test's tool, `CHECK_TOOL`, calls it, unless its model's name says
+`notools`, which answers `CHECK_ANSWER` (MOD-025).
+
 Every request is recorded, with its headers, so that tests can check what
 reached the model.
 """
@@ -104,6 +114,9 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, cast
 
+from tests.support import providers
+from tests.support.providers import CHECK_ANSWER, CHECK_TOOL
+
 PROMPT_TOKENS = 10
 COMPLETION_TOKENS = 5
 SLOW_PIECE_SECONDS = 0.5
@@ -113,7 +126,22 @@ OPENROUTER_COST = 0.000420
 # The models of the OpenAI-compatible server.
 # `gpt-4o-mini` is a model the price catalog knows.
 # `test-transcribe` and `test-tts` are speech models, by their names (ADR-0088).
-SERVER_MODELS = ("test-model", "refuses-tools", "gpt-4o-mini", "test-transcribe", "test-tts")
+# `plain-notools` answers the connection test's request without calling its tool (MOD-025).
+SERVER_MODELS = ("test-model", "refuses-tools", "gpt-4o-mini", "test-transcribe", "test-tts", "plain-notools")
+# The prefixes under which the model answers as the providers of ADR-0159 do.
+PROVIDER_PREFIXES = (
+    "/openai",
+    "/anthropic",
+    "/google",
+    "/mistral",
+    "/deepseek",
+    "/dwarfstar",
+    "/lmstudio",
+    "/llamacpp",
+    "/vllm",
+)
+# The providers whose chat completions carry reasoning as DeepSeek does, and want it back.
+DEEPSEEK_STYLE = ("/deepseek", "/dwarfstar")
 OLLAMA_PREFIX = "/ollama"
 OLLAMA_VERSION = "0.40.16"
 # The models of the Ollama server (ADR-0093).
@@ -272,6 +300,10 @@ class ModelServer:
         """The base URL at which the model answers as an Ollama server's OpenAI-compatible API."""
         return self.url.removesuffix("/v1") + f"{OLLAMA_PREFIX}/v1"
 
+    def at(self, prefix: str) -> str:
+        """The address of the model under `prefix`, such as `/anthropic` or `/dwarfstar/v1`."""
+        return self.url.removesuffix("/v1") + prefix
+
     @property
     def openrouter_url(self) -> str:
         """The base URL at which the model answers as OpenRouter."""
@@ -337,7 +369,7 @@ def _looking(body: dict[str, Any]) -> tuple[str, bool] | None:
     return None
 
 
-def _command_tool(tools: list[dict[str, Any]]) -> tuple[str, str]:
+def command_tool(tools: list[dict[str, Any]]) -> tuple[str, str]:
     """The name of the tool that runs a command, and the name of its command argument."""
     functions = [cast(dict[str, Any], tool.get("function", {})) for tool in tools]
     # A tool that runs a command and waits for it, rather than one that
@@ -411,6 +443,10 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 )
             elif not self.openrouter and path == "/v1/models":
                 self._json(200, {"object": "list", "data": [{"id": name, "object": "model"} for name in SERVER_MODELS]})
+            elif (prefix := _prefix(path)) and (listed := providers.model_list(prefix, path.removeprefix(prefix))):
+                if self._key_refused(prefix):
+                    return
+                self._json(200, listed)
             else:
                 data = b"404 page not found"
                 self.send_response(404)
@@ -427,6 +463,8 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 self._transcribe(raw)
                 return
             body = cast(dict[str, Any], json.loads(raw or b"{}"))
+            if self._native(body):
+                return
             if self.path == f"{OLLAMA_PREFIX}/api/show":
                 self._ollama_show(body)
                 return
@@ -458,6 +496,26 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 return
             if body.get("model") == "refuses-tools" and body.get("tools"):
                 self._json(400, {"error": {"message": REFUSES_TOOLS_ERROR, "type": "api_error"}})
+                return
+            prefix = _prefix(self.path)
+            if prefix and self._key_refused(prefix):
+                return
+            if prefix == "/mistral" and body.get("tool_choice") == "required":
+                message = "Invalid tool_choice: expected one of 'auto', 'none', 'any'"
+                self._json(422, {"object": "error", "message": message, "type": "invalid_request_error"})
+                return
+            if prefix in DEEPSEEK_STYLE and (missing := _without_reasoning(body)) is not None:
+                message = f"Missing `reasoning_content` field in the assistant message at message index {missing}"
+                self._json(400, {"error": {"message": message, "type": "invalid_request_error"}})
+                return
+            messages_so_far = cast(list[dict[str, Any]], body.get("messages", []))
+            if CHECK_TOOL in request.tool_names() and not (
+                messages_so_far and messages_so_far[-1].get("role") == "tool"
+            ):
+                if "notools" in str(body.get("model", "")):
+                    self._answer(body, [(CHECK_ANSWER, 0.0)])
+                else:
+                    self._call(body, CHECK_TOOL, "{}")
                 return
             if not self.path.endswith("/chat/completions") or last == "fail":
                 self._error(500, "scripted failure", "server_error")
@@ -527,6 +585,83 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 self._stream(body, _pieces(last))
             else:
                 self._json(200, self._completion(body, "".join(piece for piece, _ in _pieces(last))))
+
+        def json_answer(self, status: int, payload: dict[str, Any]) -> None:
+            self._json(status, payload)
+
+        def _key_refused(self, prefix: str) -> bool:
+            """Refuse `REJECTED_KEY`, or a key in another header than the provider's, as the provider does."""
+            if prefix == "/anthropic":
+                # Anthropic documents `x-api-key`; its client sends the key as a bearer token.
+                bearer = (self.headers.get("Authorization") or "").removeprefix("Bearer ")
+                key = self.headers.get("x-api-key") or bearer or None
+                if key is None or key == REJECTED_KEY:
+                    error = {"type": "authentication_error", "message": "invalid x-api-key"}
+                    self._json(401, {"type": "error", "error": error})
+                    return True
+                return False
+            if prefix == "/google":
+                key = self.headers.get("x-goog-api-key")
+                if key is None or key == REJECTED_KEY:
+                    # Gemini answers a key it does not know with 400, and says why in the details.
+                    error = {
+                        "code": 400,
+                        "message": "API key not valid. Please pass a valid API key.",
+                        "status": "INVALID_ARGUMENT",
+                        "details": [{"@type": "type.googleapis.com/google.rpc.ErrorInfo", "reason": "API_KEY_INVALID"}],
+                    }
+                    self._json(400, {"error": error})
+                    return True
+                return False
+            if self.headers.get("Authorization") == f"Bearer {REJECTED_KEY}":
+                self._json(401, {"error": {"message": "Incorrect API key provided", "type": "invalid_request_error"}})
+                return True
+            return False
+
+        def _native(self, body: dict[str, Any]) -> bool:
+            """Answer a request of a native protocol: OpenAI's Responses, Anthropic's or Gemini's (ADR-0159)."""
+            path = self.path.partition("?")[0]
+            google = path.startswith(("/google/v1beta/models/", "/google/v1/models/")) and (
+                path.endswith(":generateContent") or path.endswith(":streamGenerateContent")
+            )
+            if path not in ("/openai/v1/responses", "/anthropic/v1/messages") and not google:
+                return False
+            headers = {name.lower(): value for name, value in self.headers.items()}
+            model.record(ModelRequest(self.headers.get("Authorization"), body, headers, False, "POST", self.path))
+            if self._key_refused(_prefix(path) or ""):
+                return True
+            protocol = providers.Protocol(self)
+            if path == "/openai/v1/responses":
+                reply = providers.decide(providers.responses_conversation(body))
+                if reply is None:
+                    self._error(500, "scripted failure", "server_error")
+                else:
+                    providers.responses_answer(protocol, body, reply)
+                return True
+            if path == "/anthropic/v1/messages":
+                conversation, refusal = providers.anthropic_conversation(body)
+                if refusal is not None:
+                    error = {"type": "invalid_request_error", "message": refusal}
+                    self._json(400, {"type": "error", "error": error})
+                    return True
+                reply = providers.decide(conversation)
+                if reply is None:
+                    self._json(500, {"type": "error", "error": {"type": "api_error", "message": "scripted failure"}})
+                else:
+                    providers.anthropic_answer(protocol, body, reply)
+                return True
+            name, _, method = path.split("/models/", 1)[1].partition(":")
+            stream = method == "streamGenerateContent"
+            conversation, refusal = providers.google_conversation(body, name, stream)
+            if refusal is not None:
+                self._json(400, {"error": {"code": 400, "message": refusal, "status": "INVALID_ARGUMENT"}})
+                return True
+            reply = providers.decide(conversation)
+            if reply is None:
+                self._json(500, {"error": {"code": 500, "message": "scripted failure", "status": "INTERNAL"}})
+            else:
+                providers.google_answer(protocol, name, stream, reply)
+            return True
 
         def _transcribe(self, raw: bytes) -> None:
             """A transcription, from a multipart form or OpenRouter's JSON (ADR-0088)."""
@@ -605,7 +740,7 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 result = str(messages[-1].get("content", ""))
                 self._answer(body, [(f"Tool said: {result[:2000]}", 0.0)])
                 return
-            name, argument = _command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
+            name, argument = command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
             self._call(body, name, json.dumps({argument: command}))
 
         def _thinking_tool_turn(self, body: dict[str, Any], command: str) -> None:
@@ -614,7 +749,7 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 result = str(messages[-1].get("content", ""))
                 self._think(body, "Looking at the result", f"Tool said: {result[:2000]}")
                 return
-            name, argument = _command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
+            name, argument = command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
             self._call(body, name, json.dumps({argument: command}), reasoning=f"Planning: {command}")
 
         def _tool_turns(self, body: dict[str, Any], commands: list[str]) -> None:
@@ -626,7 +761,7 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                 result = str(messages[-1].get("content", ""))
                 self._answer(body, [(f"Tool said: {result[:2000]}", 0.0)])
                 return
-            name, argument = _command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
+            name, argument = command_tool(cast(list[dict[str, Any]], body.get("tools", [])))
             self._call(body, name, json.dumps({argument: commands[done]}))
 
         def _chained_turns(self, body: dict[str, Any], calls: list[str]) -> None:
@@ -860,6 +995,22 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
             self.wfile.flush()
 
     return Handler
+
+
+def _prefix(path: str) -> str | None:
+    """The provider prefix a path starts with, if any (ADR-0159)."""
+    return next((prefix for prefix in PROVIDER_PREFIXES if path.startswith(f"{prefix}/")), None)
+
+
+def _without_reasoning(body: dict[str, Any]) -> int | None:
+    """The index of an assistant tool call without its `reasoning_content`, in a request with tools, as DeepSeek
+    refuses it; `None` when there is none."""
+    if not body.get("tools"):
+        return None
+    for index, message in enumerate(cast(list[dict[str, Any]], body.get("messages", []))):
+        if message.get("role") == "assistant" and message.get("tool_calls") and "reasoning_content" not in message:
+            return index
+    return None
 
 
 def _openrouter_models(most_used_first: bool) -> list[dict[str, Any]]:

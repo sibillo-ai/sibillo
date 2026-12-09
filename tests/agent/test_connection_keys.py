@@ -33,7 +33,7 @@ def test_a_new_address_alone_never_receives_the_stored_key(
     key = f"sk-secret-{uuid4().hex}"
     connection = {
         "name": f"Server {uuid7()}",
-        "kind": "openai",
+        "kind": "openai_compatible",
         "base_url": harness_model.endpoint.url,
         "location": "local",
         "api_key": key,

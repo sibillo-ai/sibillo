@@ -78,6 +78,8 @@ TENANT_TABLES = (
     "connections",
     "connection_models",
     "served_context_windows",
+    # Whether each connection works, which any user's run records (MOD-024, ADR-0159).
+    "connection_statuses",
     "tool_permissions",
     "egress_policies",
     # A tenant admin's limits on a user's model requests (MOD-004, ADR-0145).

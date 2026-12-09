@@ -289,7 +289,8 @@ def test_adding_a_connection_shows_its_test(page: Page, admin: Account, default_
     dialog.get_by_role("button", name="OpenRouter").click()
     expect(dialog.get_by_label("API key")).to_be_visible()
     expect(dialog.get_by_label("Address")).to_have_count(0)
-    dialog.get_by_role("button", name="Your own server").click()
+    dialog.get_by_role("button", name="Choose another provider").click()
+    dialog.get_by_role("button", name="Other OpenAI-compatible server").click()
     name = f"Gaming PC {uuid4().hex[:6]}"
     dialog.get_by_label("Name", exact=True).fill(name)
     with socket.socket() as probe:

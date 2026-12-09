@@ -343,7 +343,8 @@ def _served_window(database: Database, tenant_id: uuid.UUID) -> uuid.UUID:
     with database.superuser() as conn:
         conn.execute(
             "INSERT INTO connections (id, tenant_id, name, kind, base_url, location, context_window, created_at,"
-            " updated_at) VALUES (%s, %s, %s, 'openai', 'https://models.example/v1', 'local', 8192, now(), now())",
+            " updated_at) VALUES (%s, %s, %s, 'openai_compatible', 'https://models.example/v1', 'local', 8192,"
+            " now(), now())",
             (connection_id, tenant_id, f"server-{connection_id}"),
         )
         conn.execute(

@@ -132,7 +132,12 @@ class HarnessModel:
             with self.server.client(token) as client:
                 response = client.post(
                     "/tenant/connections",
-                    json={"name": "Test server", "kind": "openai", "base_url": self.endpoint.url, "location": "local"},
+                    json={
+                        "name": "Test server",
+                        "kind": "openai_compatible",
+                        "base_url": self.endpoint.url,
+                        "location": "local",
+                    },
                 )
             assert response.status_code == 201, response.text
             tenant = TenantModel(body(response)["id"], token, self.endpoint)
