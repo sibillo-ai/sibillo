@@ -89,7 +89,7 @@ write raw packets on its link (ADR-0113, ADR-0129).
 
 Sandboxes SHOULD resolve names only through a resolver chosen by the
 instance, and SHOULD NOT be able to resolve names of containers or hosts
-internal to the instance or the household network. DNS traffic from a
+internal to the instance or the local network. DNS traffic from a
 sandbox, on ports 53 and 853, SHOULD reach only the instance's resolver,
 blocked outside the sandbox's kernel as SBX-005 is, and the instance's
 resolver SHOULD be refused when it is a local address (ADR-0098).
@@ -281,7 +281,7 @@ sandbox (ADR-0129).
 - **Verification:** integration
 
 The sandbox image MUST include, ready to run without the network, tools to
-read, make and convert the files of a household: PDF text and pages, Word,
+read, make and convert everyday files: PDF text and pages, Word,
 Excel and PowerPoint files read and written from Python, conversion of these
 and of HTML to Markdown, documents with pandoc and common fonts, typeset to
 PDF without further options, images,
@@ -321,7 +321,7 @@ the run MUST fail with the code `sandbox.unavailable`, never
 `internal.error`, and clients MUST say that the workspace cannot be reached
 and that the user can try again (UX-014).
 
-Rationale: an internal error sends the user, or the household's admin,
+Rationale: an internal error sends the user, or a tenant admin,
 looking for a fault of Sibillo, when the sandbox only needs a moment, or its
 host needs attention.
 

@@ -108,10 +108,10 @@ minimum needed and nothing else.
 | `auth_start_identity_sign_in(purpose text, state_hash bytea, browser_hash bytea, code_verifier text, nonce text, source inet)` | `allowed boolean, retry_after_seconds integer, expires_at timestamptz` | Starts a sign-in through the identity provider (AUTH-003, AUTH-015, ADR-0152): refused when 20 sign-ins were started from `source` in the 10 minutes before; else records it, valid for 10 minutes. A `link` is recorded for the request context's user, and raises `insufficient_privilege` without one; a `sign_in` for no user. Deletes every expired sign-in |
 | `auth_take_identity_sign_in(state_hash bytea)` | `purpose, tenant_id, user_id, browser_hash, code_verifier, nonce, expires_at`, or no row | Completes one: deletes the sign-in with that state hash and returns it, so that a state is used once whatever the outcome; also deletes every expired sign-in |
 | `auth_find_identity(issuer text, subject text)` | `user_id, tenant_id, username, role, instance_admin, disabled`, or no row | The account a linked identity signs in to (AUTH-003): exact matches of both |
-| `due_task_triggers()` | `trigger_id, task_id, tenant_id, owner_id, work` for every trigger with work due, of a task that is not paused and whose owner's account is not disabled: `fire` for a schedule whose `next_fire_at` has passed, `poll` for an `mcp_event` trigger polled whose `next_poll_at` has passed, `renew` for an `mcp_event` trigger delivered by webhook whose `refresh_before` is less than 10 minutes away; `mcp_event` triggers only in a household that allows remote MCP servers (`tenant_mcp_settings`, AGT-029) | Firing schedules and following event subscriptions (TSK-003, TSK-008, ADR-0106): only identifiers, so the worker does the work under the owner's request context |
+| `due_task_triggers()` | `trigger_id, task_id, tenant_id, owner_id, work` for every trigger with work due, of a task that is not paused and whose owner's account is not disabled: `fire` for a schedule whose `next_fire_at` has passed, `poll` for an `mcp_event` trigger polled whose `next_poll_at` has passed, `renew` for an `mcp_event` trigger delivered by webhook whose `refresh_before` is less than 10 minutes away; `mcp_event` triggers only in a tenant that allows remote MCP servers (`tenant_mcp_settings`, AGT-029) | Firing schedules and following event subscriptions (TSK-003, TSK-008, ADR-0106): only identifiers, so the worker does the work under the owner's request context |
 | `waiting_task_firings()` | `firing_id, task_id, tenant_id, owner_id` for the oldest `waiting` firing of every task that has no `running` firing and whose owner's account is not disabled | Starting firings that wait their turn (TSK-009), as a sweep behind the worker's own start of the next firing when one ends |
 | `find_webhook_trigger(token_hash bytea)` | `trigger_id, task_id, tenant_id, owner_id, paused`, or no row | A request to a webhook trigger (TSK-007): the trigger whose `token_hash` it is, of a user whose account is not disabled |
-| `find_event_subscription(trigger_id uuid)` | `task_id, tenant_id, owner_id, paused, secret_ciphertext`, or no row | A delivery of MCP events by webhook (TSK-008): the `mcp_event` trigger delivered by webhook with that ID, of a user whose account is not disabled, in a household that allows remote MCP servers (AGT-029), with its encrypted secret to check the signature |
+| `find_event_subscription(trigger_id uuid)` | `task_id, tenant_id, owner_id, paused, secret_ciphertext`, or no row | A delivery of MCP events by webhook (TSK-008): the `mcp_event` trigger delivered by webhook with that ID, of a user whose account is not disabled, in a tenant that allows remote MCP servers (AGT-029), with its encrypted secret to check the signature |
 | `bootstrap_instance(tenant_name text, username text, display_name text, password_hash text)` | `tenant_id, user_id` | Creates the first tenant and its first user, who is instance admin and tenant admin; fails if any user exists (AUTH-007). Executable only by `sibillo_owner`, run by the setup command |
 | `remove_passkeys(username text)` | `integer`, the number removed | Deletes every passkey of the user with that username, ignoring case, and fails when there is none such user (AUTH-010, ADR-0094). Executable only by `sibillo_owner`, run by the `remove-passkeys` command |
 
@@ -169,7 +169,7 @@ these are the only policies for that role:
 | `tasks` | `SELECT` | `due_task_triggers`, `waiting_task_firings`, `find_webhook_trigger`, `find_event_subscription` |
 | `task_triggers` | `SELECT` | `due_task_triggers`, `find_webhook_trigger`, `find_event_subscription` |
 | `task_firings` | `SELECT` | `waiting_task_firings`, `account_storage` |
-| `tenant_mcp_settings` | `SELECT` | `due_task_triggers`, `find_event_subscription`, whether the household allows remote MCP servers (AGT-029) |
+| `tenant_mcp_settings` | `SELECT` | `due_task_triggers`, `find_event_subscription`, whether the tenant allows remote MCP servers (AGT-029) |
 
 A webhook trigger's token, and a delivery's signature with its
 subscription's secret, authenticate a request as that trigger: once
@@ -808,13 +808,13 @@ Policies:
 ### `egress_policies`
 
 Data egress policies stricter than `any` (MOD-003, ADR-0091): the
-household's, the one a tenant admin set for a user, and a user's own. No row
+tenant's, the one a tenant admin set for a user, and a user's own. No row
 means `any`.
 
 | Column | Type | Notes |
 |---|---|---|
 | `tenant_id` | uuid | not null, references `tenants` |
-| `user_id` | uuid | null for the household's policy; (`tenant_id`, `user_id`) references `users` on delete cascade |
+| `user_id` | uuid | null for the tenant's policy; (`tenant_id`, `user_id`) references `users` on delete cascade |
 | `set_by` | text | not null; `admin`, or `user` for a user's own choice, which needs `user_id` |
 | `policy` | text | not null; `local_only` |
 | `updated_at` | timestamptz | not null |
@@ -824,7 +824,7 @@ Unique (`tenant_id`, `user_id`, `set_by`), with nulls not distinct.
 Policies:
 - `SELECT` where `tenant_id = app_tenant_id()` and (`user_id` is null or
   `user_id = app_user_id()` or (`set_by = 'admin'` and
-  `app_is_tenant_admin()`)): every user reads the household's policy and
+  `app_is_tenant_admin()`)): every user reads the tenant's policy and
   their own, and tenant admins read what they set, never a user's own choice.
 - `INSERT`, `UPDATE`, `DELETE` where `tenant_id = app_tenant_id()` and
   ((`set_by = 'admin'` and `app_is_tenant_admin()`) or (`set_by = 'user'`
@@ -876,7 +876,7 @@ rewinding a conversation keeps them; they are deleted with their user.
 
 ### `connections`
 
-A household's access to one provider (MOD-008, ADR-0069).
+A tenant's access to one provider (MOD-008, ADR-0069).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -889,8 +889,8 @@ A household's access to one provider (MOD-008, ADR-0069).
 | `api_key_ciphertext` | bytea | the API key, encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY` (ADR-0051); null when the server needs no key |
 | `private_network` | boolean | not null, default false; true when `base_url` was set by a user who is the instance admin (MOD-009) |
 | `default_model` | text | the model of this connection that new conversations start with; at most one connection per tenant has one (MOD-012) |
-| `transcription_model` | text | the model of this connection that transcribes the household's spoken turns; at most one connection per tenant has one (API-006, ADR-0088) |
-| `speech_model` | text | the model of this connection that reads aloud for the household; at most one connection per tenant has one (API-006, ADR-0088) |
+| `transcription_model` | text | the model of this connection that transcribes the tenant's spoken turns; at most one connection per tenant has one (API-006, ADR-0088) |
+| `speech_model` | text | the model of this connection that reads aloud for the tenant; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_voice` | text | the voice of `speech_model`; set exactly when it is |
 | `context_window` | integer | for `openai`, the context window of its models in tokens, at least 512, 8192 unless set; null for `openrouter` (ADR-0073) |
 | `image_models` | text[] | not null, default empty; for `openai`, the models a tenant admin says accept images, at most 200 names of at most 200 characters (MOD-020, ADR-0110) |
@@ -934,8 +934,8 @@ listing the models again replaces the rows of the connection.
 
 ### `tenant_mcp_settings`
 
-Whether a household's users may use remote MCP servers, and its internal
-origins (AGT-029, AGT-041, ADR-0157). A household without a row allows
+Whether a tenant's users may use remote MCP servers, and its internal
+origins (AGT-029, AGT-041, ADR-0157). A tenant without a row allows
 servers and has no internal origins.
 
 | Column | Type | Notes |
@@ -967,7 +967,7 @@ ADR-0157). Tenant admins cannot read them.
 | `generation` | uuid | not null; a new random value whenever `url`, `auth` or the OAuth client changes; credentials and sign-ins of another generation are not used (ADR-0099) |
 | `oauth` | jsonb | for `oauth`, what discovery found and the client (ADR-0100): `{issuer, authorization_endpoint, token_endpoint, iss_parameter_supported, scope, client_id, client_registration, token_endpoint_auth_method}`, where `client_registration` is `given`, `metadata_document` or `dynamic` and `token_endpoint_auth_method` is `none`, `client_secret_basic` or `client_secret_post`; null otherwise |
 | `oauth_client_secret_ciphertext` | bytea | the OAuth client's secret, encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY` with the server's ID as associated data (MOD-002); null when the client has none |
-| `private_network` | boolean | not null, default false; true when `url` was set by a user who is the instance admin, as in `connections`; an address at one of the household's internal origins needs no flag, since the list is read at each connection (AGT-041) |
+| `private_network` | boolean | not null, default false; true when `url` was set by a user who is the instance admin, as in `connections`; an address at one of the tenant's internal origins needs no flag, since the list is read at each connection (AGT-041) |
 | `server_name`, `server_version` | text | what the server said of itself when last listed; null before |
 | `listed_at` | timestamptz | when its tools were last listed |
 | `created_at`, `updated_at` | timestamptz | not null |
@@ -1044,7 +1044,7 @@ sign-in.
 
 The window each model of a recognized Ollama server last said it runs with
 (MOD-019, ADR-0093). The worker records it after a response, for whichever
-user of the household the run is for, so any user of the tenant may write it;
+user of the tenant the run is for, so any user of the tenant may write it;
 it only ever lowers the window Sibillo uses, and the model list itself stays
 with tenant admins.
 

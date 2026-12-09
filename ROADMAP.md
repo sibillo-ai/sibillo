@@ -115,7 +115,7 @@ SBX-026, ADR-0138). It moved here from phase 4: `read_page` returned a few
 words for many pages, and a spike showed that a light browser costs
 nothing to the conversations that do not use it.
 
-**Also:** the household's members and their budgets in the app: adding
+**Also:** the tenant's members and their budgets in the app: adding
 members, disabling them, giving a new initial password and deleting an
 account (AUTH-013, AUTH-014, UX-044), and limits per member on the cost of
 remote models and the tokens of local ones, with each member's usage over
@@ -130,7 +130,7 @@ call approved in the conversation and waiting for the device when it is
 closed (DEV-002, DEV-004 to DEV-006, DEV-008, DEV-011, UX-046, ADR-0147).
 It comes before the device service to try the whole path on a small scale.
 
-**Goal:** the assistant helps with the household's own machines: diagnosing a
+**Goal:** the assistant helps with its users' own machines: diagnosing a
 server, installing updates, checking logs and firewall rules, editing files,
 from any device where the user is signed in.
 
@@ -160,8 +160,8 @@ release engineering to let others run it.
 Includes: connectors over open protocols, as remote MCP servers that each
 user adds for themselves, for their calendar, mail, files or home
 automation, in one dialog that connects their account and reviews the
-tools, while the household allows them, with the internal origins of the
-household's network listed by the instance admin (AGT-019, AGT-028 to
+tools, while the tenant allows them, with the internal origins of the
+local network listed by the instance admin (AGT-019, AGT-028 to
 AGT-031, AGT-041, TSK-008, UX-029, ADR-0157); OpenID Connect (AUTH-003),
 compatibility of the public API (API-005), and upgrade guarantees
 (OPS-005). A debug mode, release gating by evals and a rule on bundled

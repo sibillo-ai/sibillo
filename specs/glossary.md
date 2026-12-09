@@ -10,8 +10,8 @@ new entry here first (ADR-0005).
 |---|---|
 | Instance | One installation of Sibillo, on one server. |
 | Instance admin | The person who operates the instance (host, containers, configuration). Trusted (ADR-0011). |
-| Tenant | An isolated group of users with its own data: typically a household, possibly a small organization. |
-| Tenant admin | A user who manages a tenant's users, shared spaces and tool permissions. |
+| Tenant | An isolated group of users with its own data: typically a household, possibly a small company. Clients do not name it: they say what applies to everyone (ADR-0158). |
+| Tenant admin | A user who manages a tenant's users, shared spaces and tool permissions. Clients call them an admin (ADR-0158). |
 | Tool permission | A tenant admin's setting of one tool, or one capability class, for one user: allowed, asked or denied (AGT-002, ADR-0090). |
 | User | A person with an account in exactly one tenant. |
 | Device session | An authenticated session of one user on one device, identified by an opaque token and revocable by the user (ADR-0025). |
@@ -23,7 +23,7 @@ new entry here first (ADR-0005).
 | Source address | The network address a request comes from: the address of the connecting peer, or the client address reported by a trusted proxy (ADR-0050). |
 | Trusted proxy | A reverse proxy, named by the instance admin in the configuration, whose report of the client address the server believes (ADR-0050). |
 | Private data | Data owned by one user and visible only to that user. The default for all data. |
-| Shared space | A container of data explicitly shared among some or all users of a tenant (e.g. household documents, family calendar, shopping list). The data model has them (TEN-001), but no feature uses them yet (ROADMAP, Later). |
+| Shared space | A container of data explicitly shared among some or all users of a tenant (e.g. shared documents, a calendar, a shopping list). The data model has them (TEN-001), but no feature uses them yet (ROADMAP, Later). |
 
 ## Conversations and agent
 
@@ -52,7 +52,7 @@ new entry here first (ADR-0005).
 | Skill | A reusable package of instructions and files in the open Agent Skills format, loaded by the model when relevant; kept by the control plane and given read-only to the sandbox at `/skills` (AGT-017, ADR-0096). |
 | Built-in skill | A skill that comes with the instance, trusted and the same for every user, such as those that teach the sandbox toolbox (AGT-024). |
 | Untrusted skill | A skill uploaded, imported, or saved by the assistant from untrusted content, until the user marks it trusted; loading it makes the run untrusted (AGT-025). |
-| Context window | The most tokens a model reads at once: listed by the provider, or set on a connection to the household's own server (ADR-0073). |
+| Context window | The most tokens a model reads at once: listed by the provider, or set on a connection to the tenant's own server (ADR-0073). |
 | Compaction | Reducing the history sent to the model when it approaches the context window, without changing the stored conversation (ADR-0041). |
 | Compaction checkpoint | The stored result of a compaction for one path, attached to the run at which it happened (ADR-0041). |
 | Temporary conversation | A conversation that is not listed or searched, does not use memory, and is deleted when the user leaves it or a day after its last activity (CNV-011, ADR-0082). |
@@ -115,7 +115,7 @@ new entry here first (ADR-0005).
 | Server prefix | The short name a remote MCP server's tools carry for the model, as in `<prefix>__<tool>`, chosen when the server is added, unique among its owner's servers, and fixed (AGT-019, ADR-0099, ADR-0157). |
 | Accepted tool | A tool of a remote MCP server that the server's owner accepted as the server listed it; offered only while the server lists its title, description and input schema unchanged (AGT-028, ADR-0099, ADR-0157). |
 | Server credential | A user's own token for a remote MCP server, entered by the user or obtained when they sign in to the service with OAuth; used only for that user, and seen by no one (AGT-030, AGT-031, ADR-0099, ADR-0100). |
-| Internal origin | An origin on the household's network, such as `http://homeassistant.local:8123`, that the instance admin listed for the household, at which any of its users may add a remote MCP server (AGT-041, ADR-0157). |
+| Internal origin | An origin on the local network, such as `http://homeassistant.local:8123`, that the instance admin listed for the tenant, at which any of its users may add a remote MCP server (AGT-041, ADR-0157). |
 
 ## Clients
 
@@ -160,10 +160,10 @@ new entry here first (ADR-0005).
 |---|---|
 | Model gateway | The component through which every model call passes; applies routing, budgets and the data egress policy. |
 | Provider | A source of model inference: a local server or a remote service. |
-| Connection | A household's access to one provider, managed by a tenant admin: OpenRouter, or a server with an OpenAI-compatible API, with its address and credentials. It offers all of the provider's models (ADR-0069). Not to be confused with a connector. |
+| Connection | A tenant's access to one provider, managed by a tenant admin: OpenRouter, or a server with an OpenAI-compatible API, with its address and credentials. It offers all of the provider's models (ADR-0069). Not to be confused with a connector. |
 | Connection test | A check of a connection, step by step, that says which step fails and why (MOD-013). |
-| Default model | The model of one of its connections that a household's new conversations start with, chosen by a tenant admin (MOD-012). |
-| Local model | A model served from inside the instance or the household's network. |
+| Default model | The model of one of its connections that a tenant's new conversations start with, chosen by a tenant admin (MOD-012). |
+| Local model | A model served from inside the instance or the local network. |
 | Remote model | A model served by a third party over the internet. |
 | Cost ledger | The record of every model request made for a user, with tokens and cost but no content (MOD-006, ADR-0042). |
 | Budget | A tenant admin's limits on one user's model requests: a cost limit on remote models and a token limit on local models, each over a period (MOD-004, ADR-0145). |
@@ -171,7 +171,7 @@ new entry here first (ADR-0005).
 | Token limit | The part of a budget that limits the input and output tokens of a user's requests to local models per period (MOD-004). |
 | Budget period | The calendar day, week from Monday or month, in a time zone, over which a limit counts; a new one starts at its first moment (ADR-0145). |
 | Usage | The sums of a user's cost ledger, per day, month and model, which the user and their tenant admins see (MOD-021, ADR-0145). |
-| Data egress policy | The rule that decides whether a user's data may be sent to remote models: any model, or local models only. Set for the household and for each user by a tenant admin, and by each user for themself; the strictest applies (MOD-003, ADR-0091). |
+| Data egress policy | The rule that decides whether a user's data may be sent to remote models: any model, or local models only. Set for the tenant and for each user by a tenant admin, and by each user for themself; the strictest applies (MOD-003, ADR-0091). |
 | Served context window | The context window a model's server actually runs the model with, as an Ollama server reports it; it may be smaller than its connection's (MOD-019, ADR-0093). |
 
 ## Process

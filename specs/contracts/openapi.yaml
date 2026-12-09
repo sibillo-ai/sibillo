@@ -254,7 +254,7 @@ paths:
       operationId: getMyEgressPolicy
       summary: The data egress policies that apply to the user.
       description: |
-        The household's, the one a tenant admin set for the user, the user's
+        The tenant's, the one a tenant admin set for the user, the user's
         own, and the strictest of them, which applies (MOD-003, ADR-0091).
       x-requirements: [MOD-003, UX-024, TEN-006]
       responses:
@@ -271,7 +271,7 @@ paths:
       summary: Choose the user's own data egress policy.
       description: |
         Applies from the user's next model request, also during a run. It
-        cannot loosen the household's policy or the one a tenant admin set
+        cannot loosen the tenant's policy or the one a tenant admin set
         (MOD-003, ADR-0091).
       x-requirements: [MOD-003, UX-024, TEN-006]
       requestBody:
@@ -1663,10 +1663,10 @@ paths:
   /tenant/egress-policy:
     put:
       tags: [administration]
-      operationId: setHouseholdEgressPolicy
-      summary: Set the household's data egress policy (tenant admin only).
+      operationId: setTenantEgressPolicy
+      summary: Set the tenant's data egress policy (tenant admin only).
       description: |
-        Applies to every user of the household from their next model
+        Applies to every user of the tenant from their next model
         request, also during a run. Users read it in `GET /me/egress-policy`
         (MOD-003, ADR-0091).
       x-requirements: [MOD-003, UX-024, TEN-006]
@@ -1677,7 +1677,7 @@ paths:
             schema: { $ref: "#/components/schemas/EgressPolicySetting" }
       responses:
         "200":
-          description: The household's policy.
+          description: The tenant's policy.
           content:
             application/json:
               schema: { $ref: "#/components/schemas/EgressPolicySetting" }
@@ -1829,11 +1829,11 @@ paths:
     get:
       tags: [administration]
       operationId: getMcpSettings
-      summary: Whether the household's users may use remote MCP servers, and its internal origins (tenant admin only).
+      summary: Whether the tenant's users may use remote MCP servers, and its internal origins (tenant admin only).
       x-requirements: [AGT-029, AGT-041, TEN-006]
       responses:
         "200":
-          description: The household's settings.
+          description: The tenant's settings.
           content:
             application/json:
               schema: { $ref: "#/components/schemas/McpSettings" }
@@ -1842,11 +1842,11 @@ paths:
     put:
       tags: [administration]
       operationId: setMcpSettings
-      summary: Replace the household's settings of remote MCP servers (tenant admin only).
+      summary: Replace the tenant's settings of remote MCP servers (tenant admin only).
       description: |
-        While `servers_allowed` is false, no user of the household can add,
+        While `servers_allowed` is false, no user of the tenant can add,
         refresh, sign in to or give a token to a server, and the control
-        plane connects to none of the household's servers: their tools are
+        plane connects to none of the tenant's servers: their tools are
         not offered and their events are not received (AGT-029, ADR-0157).
         A request that changes `internal_origins` is refused with
         `permission.denied`, and nothing changes, unless the requesting user
@@ -1929,7 +1929,7 @@ paths:
     put:
       tags: [speech]
       operationId: setSpeechModels
-      summary: Choose the household's transcription model, and its speech model with a voice (tenant admin only).
+      summary: Choose the tenant's transcription model, and its speech model with a voice (tenant admin only).
       description: |
         A model must be one of the tenant's connections of the matching kind;
         `null` takes it away, and with it spoken turns or reading aloud
@@ -1942,7 +1942,7 @@ paths:
             schema: { $ref: "#/components/schemas/SpeechSettings" }
       responses:
         "200":
-          description: The household's speech models.
+          description: The tenant's speech models.
           content:
             application/json:
               schema: { $ref: "#/components/schemas/SpeechSettings" }
@@ -1957,7 +1957,7 @@ paths:
       operationId: transcribe
       summary: Turn one recorded spoken turn into text.
       description: |
-        With the household's transcription model. The recording is held for
+        With the tenant's transcription model. The recording is held for
         this request only and never kept; its language is detected
         (API-006, ADR-0088). The cost, when the provider reports it, is
         recorded with the purpose `speech`.
@@ -1989,7 +1989,7 @@ paths:
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "409":
           description: |
-            The household has no transcription model (`speech.unavailable`),
+            The tenant has no transcription model (`speech.unavailable`),
             or the user's data egress policy refuses it
             (`model.egress_refused`, MOD-003), or the user's budget for its
             kind of model is used up (`budget.exhausted`, MOD-004).
@@ -2016,7 +2016,7 @@ paths:
       operationId: synthesize
       summary: Read text aloud, as audio.
       description: |
-        With the household's speech model and voice. Clients send an answer
+        With the tenant's speech model and voice. Clients send an answer
         in pieces of at most 4,000 characters, made speakable first
         (ADR-0088). The cost is recorded with the purpose `speech`, as
         OpenRouter reports it for the generation once the audio is sent.
@@ -2041,7 +2041,7 @@ paths:
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
         "409":
           description: |
-            The household has no speech model (`speech.unavailable`), or the
+            The tenant has no speech model (`speech.unavailable`), or the
             user's data egress policy refuses it (`model.egress_refused`,
             MOD-003), or the user's budget for its kind of model is used up
             (`budget.exhausted`, MOD-004).
@@ -2691,9 +2691,9 @@ paths:
         listed at once; a `token` or `oauth` server once the user gives their
         token or signs in. No tool is accepted yet (AGT-028). Only a user who
         is also the instance admin may use a private address or `http`,
-        except at one of the household's internal origins (AGT-041). A user
+        except at one of the tenant's internal origins (AGT-041). A user
         has at most 20 servers. Refused with `permission.denied` while the
-        household does not allow servers, or a tool permission takes them
+        tenant does not allow servers, or a tool permission takes them
         away from the user (AGT-029). Connecting to servers and their
         authorization servers outside runs is limited to 20 times a minute
         per tenant (T-31).
@@ -2724,7 +2724,7 @@ paths:
         last listed and as accepted, for their review, and the state of the
         user's credential. Clients list a switch for each server beside the
         tool switches (AGT-029, CNV-013). `allowed` says whether the
-        household allows servers, and `denied` whether a tool permission
+        tenant allows servers, and `denied` whether a tool permission
         takes them away from the user; while either holds them back, no
         server's tools are offered (AGT-029, ADR-0157). Never a credential
         or a client secret.
@@ -2743,7 +2743,7 @@ paths:
                     items: { $ref: "#/components/schemas/McpServer" }
                   allowed:
                     type: boolean
-                    description: Whether the household allows its users remote MCP servers.
+                    description: Whether the tenant allows its users remote MCP servers.
                   denied:
                     type: boolean
                     description: Whether a tool permission of a capability class takes every server's tools away from the user.
@@ -2776,10 +2776,10 @@ paths:
         adding a server, and starts a new generation of the server: the
         user's credential given before is no longer used (AGT-030). A new
         address clears every accepted tool, and one set by a user who is not
-        the instance admin must be public, or at one of the household's
+        the instance admin must be public, or at one of the tenant's
         internal origins (AGT-019, AGT-028, AGT-041). The prefix never
         changes. A new address, authentication or client is refused with
-        `permission.denied` while the household does not allow servers.
+        `permission.denied` while the tenant does not allow servers.
       x-requirements: [AGT-019, AGT-028, AGT-030, AGT-031, AGT-041, MOD-002, TEN-006, TEN-007]
       requestBody:
         required: true
@@ -2807,7 +2807,7 @@ paths:
         Its tools are no longer offered from the next run, and the user's
         credential for it, its pending sign-ins, and the task grants and
         triggers that name it are removed with it (AGT-019, AGT-030,
-        TSK-004, TSK-008). Allowed also while the household does not allow
+        TSK-004, TSK-008). Allowed also while the tenant does not allow
         servers.
       x-requirements: [AGT-019, AGT-029, AGT-030, TEN-006, TEN-007]
       responses:
@@ -2831,7 +2831,7 @@ paths:
         have none, or `mcp_server.unauthorized` when the server refuses it
         (AGT-030). A server that cannot be reached answers
         `mcp_server.unreachable`. Each keeps the last listing. Refused with
-        `permission.denied` while the household does not allow servers, or
+        `permission.denied` while the tenant does not allow servers, or
         a tool permission takes them away from the user (AGT-029).
       x-requirements: [AGT-028, AGT-029, AGT-030, TSK-008, TEN-006, TEN-007]
       responses:
@@ -2925,7 +2925,7 @@ paths:
         kept, for the user's review (AGT-028, ADR-0157). It replaces the
         user's credential for the server, is used only for the user, and is
         never returned (AGT-030, ADR-0099). A server whose `auth` is not
-        `token` answers `resource.conflict`; while the household does not
+        `token` answers `resource.conflict`; while the tenant does not
         allow servers, or a tool permission takes them away from the user,
         `permission.denied` (AGT-029).
         Counts toward the tenant's limit of connections to servers (T-31).
@@ -2979,7 +2979,7 @@ paths:
         page completes it with `completeMcpSignIn` (AGT-031, ADR-0100,
         ADR-0122). A server
         whose `auth` is not `oauth` answers `resource.conflict`; while the
-        household does not allow servers, or a tool permission takes them
+        tenant does not allow servers, or a tool permission takes them
         away from the user, `permission.denied` (AGT-029).
       x-requirements: [AGT-031, TEN-006, TEN-007]
       responses:
@@ -4618,10 +4618,10 @@ components:
         The data egress policies that apply to the requesting user; `any`
         where none is set. `effective`, the strictest, is the one the model
         gateway enforces (MOD-003, ADR-0091).
-      required: [household, admin, own, effective]
+      required: [tenant, admin, own, effective]
       additionalProperties: false
       properties:
-        household: { $ref: "#/components/schemas/EgressPolicy" }
+        tenant: { $ref: "#/components/schemas/EgressPolicy" }
         admin:
           allOf: [{ $ref: "#/components/schemas/EgressPolicy" }]
           description: The policy a tenant admin set for the user.
@@ -4633,7 +4633,7 @@ components:
     Connection:
       type: object
       description: |
-        A household's access to one provider (ADR-0069). The API key is never
+        A tenant's access to one provider (ADR-0069). The API key is never
         returned; `has_api_key` says whether one is set. `private_network` is
         true when the address was set by a user who is the instance admin,
         which allows a private address (MOD-009).
@@ -4748,7 +4748,7 @@ components:
         model: { type: string, minLength: 1, maxLength: 200 }
     SpeechSettings:
       type: object
-      description: The household's speech models; `null` when it has none (API-006, ADR-0088).
+      description: The tenant's speech models; `null` when it has none (API-006, ADR-0088).
       required: [transcription, speech]
       additionalProperties: false
       properties:
@@ -4902,18 +4902,18 @@ components:
     McpSettings:
       type: object
       description: |
-        A household's settings of remote MCP servers (AGT-029, AGT-041,
+        A tenant's settings of remote MCP servers (AGT-029, AGT-041,
         ADR-0157). Only the instance admin may change `internal_origins`.
       required: [servers_allowed, internal_origins]
       additionalProperties: false
       properties:
         servers_allowed:
           type: boolean
-          description: Whether the household's users may use remote MCP servers; true by default.
+          description: Whether the tenant's users may use remote MCP servers; true by default.
         internal_origins:
           type: array
           description: |
-            Origins on the household's network at which any of its users may
+            Origins on the local network at which any of its users may
             add a server, reached at private or local addresses: `http` or
             `https`, a host name or IP literal and a port, with nothing
             else, such as `http://homeassistant.local:8123`.
@@ -4940,7 +4940,7 @@ components:
         A remote MCP server of the user, private to them (AGT-019, ADR-0099,
         ADR-0157). `private_network` is true when the address was set by a
         user who is the instance admin, which allows a private address; an
-        address at one of the household's internal origins needs no flag
+        address at one of the tenant's internal origins needs no flag
         (AGT-041). `credential` is the state of the user's credential, which
         is never shown, nor is a client secret. A server with tools whose
         `status` is `changed` or `gone` needs the user's review (AGT-028).

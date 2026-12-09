@@ -140,7 +140,7 @@ A user MUST be able to search the titles and message text of the
 conversations they can access. Search results MUST be limited by row-level
 security like any other read (TEN-003).
 
-## CNV-010: Sharing within the household
+## CNV-010: Sharing within the tenant
 
 - **Status:** deprecated
 - **Priority:** MUST
@@ -212,7 +212,7 @@ permitted tools are enabled (AGT-002), each tool on its own or a whole tool
 group at once. Clients MUST list every tool the assistant has, without
 exception, by tool group, each with its label and the name the model knows it
 by (ADR-0087), and MUST show a tool denied to the user by a tool permission
-switched off and locked, saying that the household's admin turned it off
+switched off and locked, saying that a tenant admin turned it off
 (ADR-0090). The change applies from the next run. A user MUST be able to set their own defaults for
 these settings, and a new conversation MUST start with a copy of them. The
 defaults belong to the user alone: until they set one, a new conversation

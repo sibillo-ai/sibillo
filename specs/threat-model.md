@@ -31,7 +31,7 @@ whenever a requirement in the security-relevant areas changes.
 | A1 | Users' private data: conversations, memory items, files, connector data (mail, calendar) |
 | A2 | Shared space data of a tenant |
 | A3 | Secrets: connector tokens, model provider keys, session keys, database credentials |
-| A4 | The household network and its devices (router, NAS, cameras, home automation) |
+| A4 | The local network and its devices (router, NAS, cameras, home automation) |
 | A5 | The host and the other services running on it |
 | A6 | Compute, storage and paid model budgets |
 | A7 | Integrity of the assistant's actions (what it sends, deletes, buys, switches on) |
@@ -88,7 +88,7 @@ beyond keeping them configurable and updatable.
 | T-08 | **Lethal trifecta:** injected instructions make the agent send private data to an attacker (e.g. "forward the last invoices to …") | X1 | AGT-001, AGT-003, AGT-004, AGT-005, AGT-034, SBX-024, EVL-003 |
 | T-09 | Injected instructions trigger irreversible or physical actions (delete files, buy, open the gate) | X1 | AGT-005, AGT-006, AGT-007, AGT-002 |
 | T-10 | A user's actions on their behalf are not visible, so abuse goes unnoticed | X1, X2 | AGT-008 |
-| T-11 | Private data is sent to a remote model against the household's wishes | X1, X2 | MOD-003, MOD-005, MOD-010 |
+| T-11 | Private data is sent to a remote model against the tenant's wishes | X1, X2 | MOD-003, MOD-005, MOD-010 |
 | T-12 | Personal data leaks through logs, traces or telemetry | X4, X5 | OBS-001, OBS-002, OBS-003, OBS-005 |
 | T-13 | A user cannot see or remove what the assistant retained about them | — | MEM-001, MEM-002, MEM-003, MEM-004 |
 | T-14 | Unauthenticated access or account takeover through the exposed endpoint | X4 | AUTH-001, AUTH-002, AUTH-003, AUTH-004, AUTH-005, AUTH-006, AUTH-007, AUTH-010, OPS-003 |
@@ -101,36 +101,36 @@ beyond keeping them configurable and updatable.
 | T-21 | A framework capability fetches URLs, runs commands or reaches MCP servers from the control plane, bypassing the sandbox (SSRF to the LAN or host) | X1 | AGT-013, AGT-019, AGT-020, AGT-021, AGT-041, SBX-009 |
 | T-22 | Active content in an artifact or a workspace file (scripts in a web page or SVG), possibly derived from untrusted content, runs with the user's session and calls the API or reads other data | X1 | ART-003, UX-002, UX-020 |
 | T-23 | Notifications leak conversation content to the push services of browser vendors | — | UX-004 |
-| T-39 | A user saves a notification subscription whose endpoint is an address of the instance or of the household network, so that the server sends requests there | X2 | UX-004, OBS-006 |
+| T-39 | A user saves a notification subscription whose endpoint is an address of the instance or of the local network, so that the server sends requests there | X2 | UX-004, OBS-006 |
 | T-24 | Content the user rewound past, or of a temporary conversation, reaches the model, memory or another conversation | X1 | CNV-002, CNV-004, CNV-011, MEM-007 |
 | T-25 | An imported skill carries injected instructions or malicious scripts | X1 | AGT-003, AGT-004, AGT-017, AGT-025, SBX-022 |
 | T-35 | Injected instructions are stored as memory items and reach later conversations as if the user had written them | X1 | AGT-003, AGT-004, MEM-001, MEM-008 |
 | T-36 | Injected instructions are saved as a skill, or planted in a skill's files, and reach later conversations | X1 | AGT-003, AGT-004, AGT-025, AGT-026, SBX-022 |
 | T-37 | A user's credential for a remote MCP server is used in another user's runs, or read by a tenant admin, so that one person acts on a service as another | X2 | AGT-030, TEN-007 |
-| T-38 | A sign-in to a remote MCP server is subverted: an attacker's authorization is bound to a victim's account, a code is intercepted or replayed, a token is obtained for another server or sent to one, or the server's OAuth metadata leads the control plane to the household's network | X1, X2, X4 | AGT-031, MOD-009 |
+| T-38 | A sign-in to a remote MCP server is subverted: an attacker's authorization is bound to a victim's account, a code is intercepted or replayed, a token is obtained for another server or sent to one, or the server's OAuth metadata leads the control plane to the local network | X1, X2, X4 | AGT-031, MOD-009 |
 | T-40 | Another app, or a web page that posts a form to the app's share address, puts text of its choosing in a new chat and has it sent as the user's own message | X1 | UX-006 |
 | T-41 | A tenant admin signs in as a member with the password the admin chose, or gave as a new initial password, and reads or changes the member's private data | X2 | AUTH-008, AUTH-011, AUTH-012, AUTH-013, TEN-007 |
 | T-42 | Injected instructions in a page or an event read by a task's run, while nobody watches, use the task's grants to send data out or to act | X1 | AGT-003, AGT-004, TSK-004, TSK-005 |
-| T-43 | Forged, replayed or flooded webhook requests or MCP event deliveries start conversations, plant content in them, or spend the household's model budget | X1, X4 | TSK-007, TSK-008, TSK-009 |
+| T-43 | Forged, replayed or flooded webhook requests or MCP event deliveries start conversations, plant content in them, or spend the tenant's model budget | X1, X4 | TSK-007, TSK-008, TSK-009 |
 | T-44 | Injected instructions make the assistant propose a task, so that they run again later, unattended, with standing grants | X1 | TSK-005, TSK-006 |
 | T-45 | Injected instructions read in one conversation reach another, unseen, when the assistant searches or reads the user's earlier conversations | X1 | AGT-003, AGT-004, AGT-032, AGT-033 |
 | T-46 | Injected instructions make the assistant ask for internet access, again and again or at a moment the user expects it, so that what the conversation holds can then be sent out | X1 | AGT-034, SBX-024, UX-022, UX-041 |
 | T-47 | Code in a sandbox reaches the sandbox engine's container runtime or the network guard over the network, and takes over the engine, which is privileged | X3 | SBX-005, SBX-015, SBX-025 |
-| T-48 | A member, or injected instructions in their conversations and tasks, spend the household's money at a provider or keep its own models busy without bound | X1, X2 | MOD-004, MOD-006 |
+| T-48 | A member, or injected instructions in their conversations and tasks, spend the tenant's money at a provider or keep its own models busy without bound | X1, X2 | MOD-004, MOD-006 |
 | T-49 | A tenant admin learns what a member talks about from their usage, or deletes a member's data while the member still uses it | X2 | AUTH-014, MOD-021, TEN-007 |
 | T-48 | Injected instructions read by a delegated run reach the delegating run through its report, or travel from the delegating run into a delegated run through its brief, unseen, and lead it to send data out | X1 | AGT-003, AGT-004, AGT-037 |
 | T-49 | Injected instructions use a delegated run, which nobody watches, to make calls that the delegating run would have had to ask the user for | X1 | AGT-006, AGT-036 |
 | T-50 | Injected instructions in a page make the assistant act on a site through the browser: fill and send its forms, follow its links, or post where no sign-in is needed, with what the conversation holds | X1 | AGT-003, AGT-034, AGT-039, SBX-024, SBX-026 |
 | T-51 | A program of the sandbox image contacts its makers or a third party at run time: telemetry, or a model or service its tools call with a key | X5 | SBX-008, SBX-026, AGT-039 |
 | T-34 | A file operation on a workspace reaches outside it, through a crafted path or a link the agent planted, and reads or overwrites a file of the sandbox image, the host or another workspace | X1, X2 | SBX-014, TEN-008 |
-| T-27 | A tenant admin who is not the instance admin configures a connection that leads the control plane to the household's network or the host, through a private address, DNS rebinding or a redirect | X2 | MOD-009 |
+| T-27 | A tenant admin who is not the instance admin configures a connection that leads the control plane to the local network or the host, through a private address, DNS rebinding or a redirect | X2 | MOD-009 |
 | T-28 | Injected instructions, such as a crafted log line, make the agent run commands or change files on a user's connected device | X1 | AGT-003, AGT-018, DEV-007 |
 | T-29 | A remote MCP server, malicious or compromised, injects instructions through its tool descriptions or results, or changes its tools after they were reviewed | X1, X5 | AGT-003, AGT-018, AGT-019, AGT-028 |
 | T-30 | A stolen device credential, or a stolen device session of the web app, lets an attacker pose as the device, receive its tool calls and return forged results | X4 | AUTH-004, DEV-001, DEV-002, DEV-005, DEV-007, DEV-011 |
 | T-52 | A page of another site opens the device connection with the user's session cookie, poses as one of their devices, receives their device calls, with their arguments, and answers them | X1, X4 | DEV-011, AUTH-005 |
 | T-53 | A device lists tools of its own, or descriptions and schemas that carry instructions, so that the model calls them or follows them | X1, X4 | AGT-003, DEV-004 |
 | T-54 | Injected instructions make the assistant ask for the user's location, a photo or a file of their phone, so that what it holds can be sent out | X1 | AGT-003, AGT-004, AGT-018, MOD-003, UX-046 |
-| T-31 | A tenant admin uses connection tests to probe the household's network, or to read what internal services answer, through the details of failed steps | X2 | MOD-009, MOD-013 |
+| T-31 | A tenant admin uses connection tests to probe the local network, or to read what internal services answer, through the details of failed steps | X2 | MOD-009, MOD-013 |
 | T-32 | A dependency or an asset of the web app contacts a third party at run time, telling it who uses the instance and when, or making the instance depend on it | X5 | OBS-001, OBS-006 |
 | T-33 | Injected instructions plant files or programs in a sandbox that steer or attack later runs, and are carried into backups | X1 | SBX-001, SBX-018, SBX-019, OPS-006, AGT-003, AGT-022 |
 | T-34 | A stranger has a user confirm the pairing code of the stranger's machine, which then receives the user's approved calls and answers them, or guesses a code that someone else's machine shows | X4 | DEV-001, UX-047 |
@@ -140,7 +140,7 @@ beyond keeping them configurable and updatable.
 | T-57 | Whoever holds a user's session or password for a while links an identity of their own at the identity provider, and keeps signing in after the session is revoked or the account reset | X2, X4 | AUTH-003, AUTH-013, AUTH-015, UX-050 |
 | T-58 | An attacker makes a victim's browser complete a sign-in through the identity provider that the attacker started, so that the victim works in the attacker's account and leaves their data there | X4 | AUTH-003, AUTH-005 |
 | T-59 | A stolen or injected authorization code, or a forged or replayed ID token, signs an attacker in as a user with a linked identity | X4 | AUTH-003, AUTH-006 |
-| T-60 | A user adds remote MCP servers at the household's internal origins, or at addresses that resolve to the household's network, to probe its services or the host, or to read what they answer | X2 | AGT-019, AGT-029, AGT-041 |
+| T-60 | A user adds remote MCP servers at the tenant's internal origins, or at addresses that resolve to the local network, to probe its services or the host, or to read what they answer | X2 | AGT-019, AGT-029, AGT-041 |
 
 ## The lethal trifecta in Sibillo
 
@@ -202,10 +202,10 @@ Prompts are never relied upon as a security boundary.
   request came from and warns, but a user who confirms a code a stranger
   dictated pairs the stranger's machine until they revoke it (T-34,
   ADR-0148).
-- **Nothing deletes a household yet.** A tenant admin deletes a disabled
+- **Nothing deletes a tenant yet.** A tenant admin deletes a disabled
   account with everything of its user, their audit events and ledger
   entries included (AUTH-014, ADR-0144); a backup made before keeps them.
-  Deleting a household is future work.
+  Deleting a tenant is future work.
 - **The last request of a budget period.** A request's cost is known only
   once it is answered, so the request that reaches a limit may go over it
   by its own cost, and remote requests whose price is unknown count toward
@@ -213,10 +213,10 @@ Prompts are never relied upon as a security boundary.
 - **Audit events of a reused call ID.** A model server that gives two calls
   of one run the same ID makes them one audit event, with its attempts
   counted (AGT-008, ADR-0132).
-- **What a household can learn of names.** Usernames are unique in the
+- **What a tenant can learn of names.** Usernames are unique in the
   instance, so a tenant admin creating a user learns whether a name is taken
-  in another household; members see the names and roles of their own
-  household's users; an attacker who fails on purpose can keep a known
+  in another tenant; members see the names and roles of their own
+  tenant's users; an attacker who fails on purpose can keep a known
   username from signing in for 15 minutes at a time (ADR-0047, ADR-0131).
 - **One key for every secret.** Connection keys, credentials, client
   secrets and the notification key all come from one key, without a

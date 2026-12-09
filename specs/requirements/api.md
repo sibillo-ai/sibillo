@@ -83,9 +83,9 @@ ignore what they do not know among those additions (ADR-0153).
 
 The API MUST transcribe a recorded spoken turn into text (speech-to-text) and
 synthesize text as audio (text-to-speech), for voice turns (UX-005). Speech
-models MUST come from the household's connections, like its chat models: a
+models MUST come from the tenant's connections, like its chat models: a
 connection lists which of its models transcribe and which speak, with their
-voices, and tenant admins choose the household's transcription model and
+voices, and tenant admins choose the tenant's transcription model and
 speech model with its voice (ADR-0088). Each connection states whether it runs
 locally or remotely (MOD-010), and remote speech is subject to the data egress
 policy (MOD-003). Requests to speech models MUST carry the connection's

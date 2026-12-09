@@ -1,6 +1,6 @@
 # MOD — Models and data egress
 
-How the assistant reaches language models, and what may leave the house.
+How the assistant reaches language models, and what may leave the local network.
 Background: ADR-0017, ADR-0036, ADR-0042, ADR-0057, ADR-0066, ADR-0069, ADR-0091.
 
 ## MOD-001: Provider-agnostic model gateway
@@ -33,7 +33,7 @@ NOT be exposed to sandboxes, clients or logs.
 
 The model gateway MUST enforce a data egress policy, which allows any model
 (`any`) or only models whose inference runs locally (`local_only`, MOD-010).
-A tenant admin MUST be able to set the policy of the household and of each
+A tenant admin MUST be able to set the policy of the tenant and of each
 user, and each user MUST be able to choose `local_only` for themself; the
 policy that applies to a user MUST be the strictest of the three, `any` when
 none is set. A tenant admin MUST NOT be able to read or change a user's own
@@ -101,7 +101,7 @@ Ledger entries MUST NOT contain message content (ADR-0042).
 
 Rationale: journey J12.
 
-## MOD-008: Connections managed by household admins
+## MOD-008: Connections managed by tenant admins
 
 - **Status:** implemented
 - **Priority:** MUST
@@ -129,7 +129,7 @@ is made and not only when the address is saved, and MUST NOT follow
 redirects, unless the connection's address was set by a user who is the
 instance admin. A tenant admin can choose the address, and the request leaves
 from the control plane, so anything else would let them reach the
-household's network (ADR-0061, ADR-0069). Every response MUST be bounded in
+local network (ADR-0061, ADR-0069). Every response MUST be bounded in
 size and in total time, and a connection test MUST show resolved addresses
 and excerpts of an answer only to the instance admin (ADR-0128).
 
@@ -141,12 +141,12 @@ and excerpts of an answer only to the instance admin (ADR-0128).
 - **Verification:** integration
 
 Every connection MUST state whether its inference runs locally, on hardware
-of the household, or remotely, at a provider. Clients MUST show which kind a
+of the tenant, or remotely, at a provider. Clients MUST show which kind a
 conversation uses wherever its model is shown or chosen: a sign beside the
-model's name, a house or a cloud, that is also given in words, to assistive
+model's name, a server or a cloud, that is also given in words, to assistive
 technologies and as a tooltip, with the connection of a remote model. The sign
 of a remote model is the warning that the conversation's data leaves the
-household. The data egress policy (MOD-003) relies on the same statement
+tenant. The data egress policy (MOD-003) relies on the same statement
 (ADR-0066, ADR-0069), so only a connection whose address the instance admin
 set MAY be stated as local (ADR-0128).
 
@@ -262,7 +262,7 @@ or, for `model.context_exceeded`, give the model's server a larger context
 window, such as Ollama's `num_ctx`, or start a new conversation (UX-014).
 
 Rationale: small local models do both, and an internal error sends the
-user, or the household's admin, looking for a fault of the system. Found by
+user, or a tenant admin, looking for a fault of the system. Found by
 the first eval suite (ADR-0092).
 
 ## MOD-018: A cut prompt fails the run

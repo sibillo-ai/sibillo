@@ -76,5 +76,5 @@ download data at run time. The web client MUST load every script, style,
 font, icon and image from the instance itself, never from a CDN or another
 third party.
 
-Rationale: what leaves the household must be what its users and admins chose
+Rationale: what leaves the instance must be what its users and admins chose
 to send, and a short list they can check.

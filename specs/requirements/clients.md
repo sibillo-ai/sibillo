@@ -79,7 +79,7 @@ about them in time.
 - **Phase:** 1
 - **Verification:** e2e, eval
 
-When the household has a transcription model (API-006), a user MUST be able
+When the tenant has a transcription model (API-006), a user MUST be able
 to speak a turn instead of typing it, and when it has a speech model, to have
 any answer read aloud. The user ends a turn explicitly, and starts it
 explicitly except in hands-free mode; pauses MUST NOT end it, and the
@@ -265,18 +265,20 @@ Rationale: personas P2 and P4.
 - **Verification:** e2e
 
 Clients MUST let the user choose the model of a conversation (MOD-012), and
-tenant admins the default model, among every model of their household's
+tenant admins the default model, among every model of their tenant's
 connections, and search them, with the same picker. For each
 model they MUST show its connection, its name, whether it runs locally or
 remotely (MOD-010), its price when it is paid per token, and whether it can
 only chat, without tools (MOD-014).
 
-Clients MUST show the settings of the household, such as its default model
+Clients MUST show the settings of the tenant, such as its default model
 and its connections, only to tenant admins, set apart from the user's own
-settings and named as the household's, and MUST say that they apply to every
-user of the household. Where a user's own setting overrides one of the
-household's, as a user's default model does, clients MUST say so and show
-the household's value that applies when the user sets none.
+settings, and MUST say that they apply to everyone, without a name for the
+tenant (ADR-0158). They MUST call a tenant admin an admin, and say where
+a model runs or what data leaves in terms of the server and the local
+network, never a household or a home. Where a user's own setting overrides one of the
+tenant's, as a user's default model does, clients MUST say so and show
+the tenant's value that applies when the user sets none.
 
 ## UX-016: Testing a connection in the settings
 
@@ -408,12 +410,12 @@ allowances (AGT-006) with its settings, each one withdrawable. They MUST
 offer an Activity page among the user's settings, listing the user's audit
 events, newest first, filterable by conversation and by tool, each linking
 to its conversation while it exists and flagging calls that may have run
-twice. Among the household's settings (UX-015), clients MUST let tenant
+twice. Among the tenant's settings (UX-015), clients MUST let tenant
 admins set each user's tool permissions (AGT-002), per tool and per
 capability class, showing what applies to each tool and why.
 
 Rationale: journey J7; persona P1 checks what the assistant did, and the
-household's admin decides what each member's assistant may do.
+tenant admin decides what each member's assistant may do.
 
 ## UX-024: Local models only
 
@@ -423,19 +425,19 @@ household's admin decides what each member's assistant may do.
 - **Verification:** e2e
 
 Clients MUST let each user choose, among their own settings, to use only
-local models (MOD-003), and say when the household or a tenant admin has
-already chosen it for them. Among the household's settings (UX-015), they
-MUST let tenant admins choose it for the household and for each user.
+local models (MOD-003), and say when the tenant or a tenant admin has
+already chosen it for them. Among the tenant's settings (UX-015), they
+MUST let tenant admins choose it for the tenant and for each user.
 
 When the data egress policy that applies to the user refuses remote models,
 the model picker (UX-015) MUST show remote models as unavailable, saying
 why; a conversation whose model is refused MUST say so before the user
 sends a message, and a run refused with `model.egress_refused` MUST say why
 and let the user choose a local model. Spoken turns and reading aloud MUST
-be shown as unavailable, saying why, when the policy refuses the household's
+be shown as unavailable, saying why, when the policy refuses the tenant's
 speech models (ADR-0091).
 
-Rationale: journey J14; the household decides what may leave the house, and
+Rationale: journey J14; the tenant decides what may leave the local network, and
 each member sees what that means for them.
 
 ## UX-025: Changing a connection in the settings
@@ -445,9 +447,9 @@ each member sees what that means for them.
 - **Phase:** 1
 - **Verification:** e2e
 
-Among the household's settings (UX-015), clients MUST let tenant admins
+Among the tenant's settings (UX-015), clients MUST let tenant admins
 change a connection as the API allows (MOD-008): its name, and for a
-connection to the household's own server its address, where it runs and its
+connection to the tenant's own server its address, where it runs and its
 context window, which they MUST also let admins set when they add one. A new
 API key replaces the old one, which clients MUST NOT show; leaving the key
 empty keeps it, and admins MUST be able to remove the key of a connection to
@@ -475,7 +477,7 @@ passkeys (ADR-0094), clients MUST say so and that the instance admin can
 enable them. At sign-in, after the password of a user who has passkeys,
 clients MUST ask for a passkey, and MUST let the user ask for it again or
 go back to the password when the device's prompt is cancelled or fails.
-Among the household's settings (UX-015), clients MUST show tenant admins
+Among the tenant's settings (UX-015), clients MUST show tenant admins
 how many passkeys each user has, and let them remove them all, after
 confirming that the user will then sign in with their password alone.
 
@@ -552,7 +554,7 @@ the user's settings and in the tool switches. The user's tool switches, in a con
 defaults, MUST show each server as a group with one switch and its accepted
 tools. For a server that needs a credential, clients MUST show whether the
 user's account is connected, and let them enter a token again, sign in
-again and remove their credential (AGT-030, AGT-031). Among the household's
+again and remove their credential (AGT-030, AGT-031). Among the tenant's
 settings, clients MUST let a tenant admin decide whether its users may use
 remote MCP servers (AGT-029), and let the instance admin keep its internal
 origins (AGT-041); while servers are not allowed, or a tool permission takes
@@ -843,7 +845,7 @@ the answer, with labels cut by their arguments and no word of what ran.
 - **Phase:** 3
 - **Verification:** e2e
 
-Among the household's settings (UX-015), clients MUST let tenant admins add
+Among the tenant's settings (UX-015), clients MUST let tenant admins add
 a member with a username, a name, an initial password and a role (AUTH-002,
 AUTH-012), and, for each other member, change their role, disable and
 re-enable their account (AUTH-008), give them a new initial password
@@ -864,7 +866,7 @@ passkeys, so an admin needed a terminal to add a member.
 - **Phase:** 3
 - **Verification:** e2e, unit
 
-Among the household's settings, clients MUST let tenant admins set, change
+Among the tenant's settings, clients MUST let tenant admins set, change
 and remove each member's cost and token limits (MOD-004), and MUST show
 them each member's usage (MOD-021): their totals since their account was
 created, per month, per day over the last 30 days and per model, and, for
@@ -873,7 +875,7 @@ ends. Among their own settings, clients MUST show each user the same of
 their own. Where the user writes a message, clients MUST warn them once a
 limit's current period is 80% used or more, saying when it ends; a run or
 speech refused, or a run failed, with `budget.exhausted` MUST say that the
-budget the household's admin set is used up, and until when (ADR-0145).
+budget a tenant admin set is used up, and until when (ADR-0145).
 
 Rationale: a limit that is reached without warning stops a member in the
 middle of their work, with no word of why.

@@ -248,7 +248,7 @@ the conversation's model summarizes the oldest turns, and the most recent
 ones stay as they are. The summary MUST reach the model as the assistant's
 summary, which may repeat untrusted content, never as the user's words
 (ADR-0127). The context window comes from the provider or, for a
-connection to the household's own server, from the connection, which a
+connection to the tenant's own server, from the connection, which a
 tenant admin can set. Compaction MUST NOT change the stored conversation,
 which the user can still read, rewind and fork in full (ADR-0041, ADR-0073).
 
@@ -314,7 +314,7 @@ in that user's runs, and no other user, a tenant admin included, MAY read,
 list, change or use it. A user MUST NOT have more than 20 servers. A server
 MUST need either no credential or its owner's credential (AGT-030). Only a
 server whose address the instance admin set, or whose origin is one of the
-household's internal origins (AGT-041), MAY use a private or local address,
+tenant's internal origins (AGT-041), MAY use a private or local address,
 for that address's origin only: an address an OAuth flow finds elsewhere
 MUST be checked as any other; every other server MUST use a public `https`
 address, checked at connection time, without following redirects off the
@@ -497,13 +497,13 @@ can change them at any time (T-29).
 - **Phase:** 1
 - **Verification:** integration
 
-A tenant admin MUST be able to decide whether the users of their household
+A tenant admin MUST be able to decide whether the users of their tenant
 may use remote MCP servers; by default they MAY. While they may not, a user
-of the household MUST NOT be able to add a server, refresh one, give it a
+of the tenant MUST NOT be able to add a server, refresh one, give it a
 token or sign in to it; the control plane MUST NOT connect to the
-household's servers, so that their tools are not offered and their events
+tenant's servers, so that their tools are not offered and their events
 are not received (TSK-008); and the run's instructions MUST say that the
-household turned servers off. Each user MUST still be able to see and remove
+tenant turned servers off. Each user MUST still be able to see and remove
 their servers and credentials. A capability class set to `deny` for a user
 MUST take away the tools of every server, as it does for other tools of that
 class (AGT-002), and that user MUST NOT be able to add a server. A user MUST be able to switch each of their
@@ -779,7 +779,7 @@ read as it is, and MUST NOT use or change the state of the browser tools
 Rationale: pages built by JavaScript hold a frame and a script, and
 `read_page` returned a few words for them.
 
-## AGT-041: Internal origins of a household
+## AGT-041: Internal origins of a tenant
 
 - **Status:** implemented
 - **Priority:** MUST
@@ -787,7 +787,7 @@ Rationale: pages built by JavaScript hold a frame and a script, and
 - **Verification:** integration, security
 
 A tenant admin who is also the instance admin MUST be able to keep the
-household's internal origins: at most 20 origins on its network, each an
+tenant's internal origins: at most 20 origins on its network, each an
 `http` or `https` scheme, a host name or IP literal and a port, without
 user, path, query or fragment. No other user MAY change the list; tenant
 admins MAY read it. A remote MCP server whose address has one of these
@@ -797,6 +797,6 @@ OAuth flow finds on another origin MUST be checked as any other. The list
 MUST be read at each connection, so that a server of an origin removed from
 it is refused from its next connection (ADR-0157).
 
-Rationale: household services such as home automation sit on the
-household's network, which only the instance admin may open to the control
+Rationale: services such as home automation sit on the
+local network, which only the instance admin may open to the control
 plane (T-21, T-60).
