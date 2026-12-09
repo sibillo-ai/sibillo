@@ -302,12 +302,8 @@
   },
   "connection": {
     "title": "Cuir nasc leis",
-    "kind": "Cineál naisc",
-    "openrouter": "OpenRouter",
-    "server": "Do fhreastalaí féin",
     "name": "Ainm",
     "address": "Seoladh",
-    "addressHint": "Ollama, llama.cpp, vLLM nó LM Studio, mar shampla http://192.168.1.10:11434/v1. Ní oibríonn seoltaí ar do líonra ach do riarthóir freastalaí.",
     "apiKey": "Eochair API",
     "apiKeyOptional": "Eochair API (roghnach)",
     "where": "Cá ritheann sé",

@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Magdagdag ng koneksyon",
-    "kind": "Uri ng koneksyon",
-    "openrouter": "OpenRouter",
-    "server": "Sarili mong server",
     "name": "Pangalan",
     "address": "Address",
-    "addressHint": "Ollama, llama.cpp, vLLM o LM Studio, tulad ng http://192.168.1.10:11434/v1. Ang mga address sa network mo ay gumagana lang para sa tagapangasiwa ng server.",
     "apiKey": "API key",
     "apiKeyOptional": "API key (opsyonal)",
     "where": "Saan ito tumatakbo",

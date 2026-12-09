@@ -299,12 +299,8 @@
   },
   "connection": {
     "title": "Добавить подключение",
-    "kind": "Тип подключения",
-    "openrouter": "OpenRouter",
-    "server": "Свой сервер",
     "name": "Название",
     "address": "Адрес",
-    "addressHint": "Ollama, llama.cpp, vLLM или LM Studio, например http://192.168.1.10:11434/v1. Адреса в вашей сети доступны только администратору сервера.",
     "apiKey": "Ключ API",
     "apiKeyOptional": "Ключ API (необязательно)",
     "where": "Где работает",

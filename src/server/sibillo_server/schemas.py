@@ -364,8 +364,29 @@ class ModelPricesOut(Response):
     currency: str
 
 
-# A connection reaches OpenRouter or a server with an OpenAI-compatible API (ADR-0057, ADR-0069).
-type ConnectionKind = Literal["openrouter", "openai"]
+# The provider of a connection (MOD-022, ADR-0159).
+type ConnectionKind = Literal[
+    "openrouter",
+    "openai",
+    "anthropic",
+    "google",
+    "mistral",
+    "deepseek",
+    "xai",
+    "groq",
+    "cerebras",
+    "together",
+    "fireworks",
+    "moonshot",
+    "zai",
+    "alibaba",
+    "ollama",
+    "dwarfstar",
+    "lmstudio",
+    "llamacpp",
+    "vllm",
+    "openai_compatible",
+]
 # Where inference runs (MOD-010, ADR-0066).
 type Location = Literal["local", "remote"]
 
@@ -437,6 +458,7 @@ class Connection(Response):
     image_models: list[str]
     model_count: int
     models_refreshed_at: Timestamp | None
+    status: ConnectionStatus
     created_at: Timestamp
     updated_at: Timestamp
 
@@ -445,7 +467,8 @@ class ConnectionList(Response):
     items: list[Connection]
 
 
-type TestStepName = Literal["resolve", "connect", "tls", "authenticate", "list_models"]
+type TestStepName = Literal["resolve", "connect", "tls", "authenticate", "list_models", "request"]
+# Why a test failed, or why a connection fails (MOD-013, MOD-024, MOD-025).
 type TestReason = Literal[
     "name_not_found",
     "connection_refused",
@@ -455,7 +478,18 @@ type TestReason = Literal[
     "http_error",
     "unauthorized",
     "not_a_model_server",
+    "loopback_unreachable",
+    "model_refused",
 ]
+
+
+class ConnectionStatus(Response):
+    """Whether a connection works, as its last test or model request found it (MOD-024, ADR-0159)."""
+
+    state: Literal["working", "failing", "untested"]
+    since: Timestamp | None
+    checked_at: Timestamp | None
+    reason: TestReason | None
 
 
 class ConnectionTestStep(Response):
@@ -472,6 +506,9 @@ class ConnectionTest(Response):
     http_status: int | None
     technical_detail: str | None
     model_count: int | None
+    # The model the request step asked, and whether it called the tool (MOD-025).
+    model: str | None = None
+    called_tool: bool | None = None
 
 
 class ModelChoice(Request):

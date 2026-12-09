@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "کنکشن شامل کریں",
-    "kind": "کنکشن کی قسم",
-    "openrouter": "OpenRouter",
-    "server": "آپ کا اپنا سرور",
     "name": "نام",
     "address": "پتہ",
-    "addressHint": "Ollama، llama.cpp، vLLM یا LM Studio، جیسے http://192.168.1.10:11434/v1۔ آپ کے نیٹ ورک پر پتے صرف سرور کے منتظم کے لیے کام کرتے ہیں۔",
     "apiKey": "API کلید",
     "apiKeyOptional": "API کلید (اختیاری)",
     "where": "یہ کہاں چلتا ہے",

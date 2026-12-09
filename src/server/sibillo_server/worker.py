@@ -99,9 +99,11 @@ from sibillo_server.gateway import (
     PromptCutError,
     RunDeps,
     accepts_images,
+    connection_failure,
     connection_model,
     model_reference,
     readable_text,
+    record_status,
     record_usage,
     store_messages,
 )
@@ -837,6 +839,10 @@ async def _execute(
     ) as error:
         code = _error_code(error)
         logger.warning("run %s failed: %s", run.run_id, code)
+        # A connection that did not answer fails until it answers again (MOD-024, ADR-0159).
+        reason = connection_failure(error)
+        if reason is not None and deps.connection_id is not None:
+            await record_status(_engine(), identity, deps.connection_id, reason)
         await _announce_title(run.run_id)
         followed = await _followed(identity, deps.run_id)
         await _write_error(run.run_id, code, _reason(error))

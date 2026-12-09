@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "Tambah koneksi",
-    "kind": "Jenis koneksi",
-    "openrouter": "OpenRouter",
-    "server": "Server milikmu",
     "name": "Nama",
     "address": "Alamat",
-    "addressHint": "Ollama, llama.cpp, vLLM, atau LM Studio, misalnya http://192.168.1.10:11434/v1. Alamat di jaringanmu hanya berfungsi untuk administrator server.",
     "apiKey": "Kunci API",
     "apiKeyOptional": "Kunci API (opsional)",
     "where": "Di mana dijalankan",

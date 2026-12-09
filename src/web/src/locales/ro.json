@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "Adaugă o conexiune",
-    "kind": "Tip de conexiune",
-    "openrouter": "OpenRouter",
-    "server": "Serverul tău",
     "name": "Nume",
     "address": "Adresă",
-    "addressHint": "Ollama, llama.cpp, vLLM sau LM Studio, de exemplu http://192.168.1.10:11434/v1. Adresele din rețeaua ta funcționează doar pentru administratorul serverului.",
     "apiKey": "Cheie API",
     "apiKeyOptional": "Cheie API (opțional)",
     "where": "Unde rulează",

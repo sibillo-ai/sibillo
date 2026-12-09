@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "הוספת חיבור",
-    "kind": "סוג החיבור",
-    "openrouter": "OpenRouter",
-    "server": "שרת משלך",
     "name": "שם",
     "address": "כתובת",
-    "addressHint": "Ollama, llama.cpp, vLLM או LM Studio, למשל http://192.168.1.10:11434/v1. כתובות ברשת הביתית שלך זמינות רק למנהל השרת.",
     "apiKey": "מפתח API",
     "apiKeyOptional": "מפתח API (אופציונלי)",
     "where": "איפה זה פועל",

@@ -299,12 +299,8 @@
   },
   "connection": {
     "title": "Přidat připojení",
-    "kind": "Druh připojení",
-    "openrouter": "OpenRouter",
-    "server": "Tvůj vlastní server",
     "name": "Název",
     "address": "Adresa",
-    "addressHint": "Ollama, llama.cpp, vLLM nebo LM Studio, například http://192.168.1.10:11434/v1. Adresy ve tvé síti fungují jen pro správce serveru.",
     "apiKey": "API klíč",
     "apiKeyOptional": "API klíč (nepovinný)",
     "where": "Kde běží",

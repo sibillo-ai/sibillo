@@ -301,19 +301,20 @@
     "memory": "Memory",
     "skills": "Skills",
     "tasks": "Tasks",
-    "instance": "Instance"
+    "instance": "Instance",
+    "working": "Working",
+    "failingSince": "Failing since {{when}}",
+    "untested": "Not tested yet",
+    "testAgain": "Test again"
   },
   "connection": {
     "title": "Add a connection",
-    "kind": "Kind of connection",
-    "openrouter": "OpenRouter",
-    "server": "Your own server",
+    "kind": "Choose a provider",
     "name": "Name",
     "address": "Address",
-    "addressHint": "Ollama, llama.cpp, vLLM or LM Studio, such as http://192.168.1.10:11434/v1. Addresses on your network work only for the server's administrator.",
+    "addressHint": "Any server with an OpenAI-compatible API, such as http://192.168.1.10:8000/v1. Addresses on your network work only for the server's administrator.",
     "apiKey": "API key",
     "apiKeyOptional": "API key (optional)",
-    "apiKeyHint": "Create one at openrouter.ai, under Keys. Every OpenRouter model becomes available to everyone, most used first.",
     "where": "Where it runs",
     "ownHardware": "On your own hardware",
     "elsewhere": "At a provider",
@@ -333,7 +334,8 @@
       "connect": "Connect",
       "tls": "Secure connection",
       "authenticate": "Check the key",
-      "list_models": "List the models"
+      "list_models": "List the models",
+      "request": "Ask a model"
     },
     "reasons": {
       "name_not_found": "The name was not found",
@@ -343,7 +345,9 @@
       "address_not_allowed": "This address is not allowed",
       "http_error": "The server answered with an error",
       "unauthorized": "The key was not accepted",
-      "not_a_model_server": "The address answers, but it is not a model server"
+      "not_a_model_server": "The address answers, but it is not a model server",
+      "loopback_unreachable": "Nothing answers at Sibillo's own address",
+      "model_refused": "The model refused the request"
     },
     "fixes": {
       "name_not_found": "This server can't find that name. Use the machine's IP address, or give it a fixed name in your router.",
@@ -353,7 +357,9 @@
       "address_not_allowed": "Only public https addresses are allowed, unless the server's administrator sets the address: requests leave from the server and must not reach your local network.",
       "http_error": "Check the address: most servers expect /v1 at the end, such as http://192.168.1.10:11434/v1.",
       "unauthorized": "Copy the key again. For OpenRouter, keys start with sk-or-, and a deleted or disabled key stops working.",
-      "not_a_model_server": "Check the address: it reaches something else, such as a router's page."
+      "not_a_model_server": "Check the address: it reaches something else, such as a router's page.",
+      "loopback_unreachable": "127.0.0.1 and localhost lead to Sibillo itself, which runs in its own containers. Start the model server so that it listens on the network, and use the address of the computer on your network, such as http://192.168.1.10:8000/v1.",
+      "model_refused": "The provider refused the request: the technical details say why. The account may have no credit left, or the model may not take tools."
     },
     "editTitle": "Change {{name}}",
     "editDescription": "Change this connection. A new address or key is tested before it is saved.",
@@ -367,7 +373,28 @@
     "imageModels": "Models that see images",
     "imageModelsHint": "The names of this server's models that accept images, one per line. Only these are sent the images you attach. An Ollama server says it itself.",
     "save": "Save",
-    "saved": "{{name}} is saved"
+    "saved": "{{name}} is saved",
+    "remoteProviders": "Remote providers",
+    "remoteProvidersHint": "Models that run at the provider. You need an API key, and pay the provider for what you use.",
+    "localProviders": "On your network",
+    "localProvidersHint": "Models that run on a computer of yours. Only the server's administrator can add them.",
+    "other": "Other OpenAI-compatible server",
+    "another": "Choose another provider",
+    "addTitle": "Connect {{name}}",
+    "createKey": "Create an API key at {{site}}",
+    "keyHint": "Paste the key here. Sibillo keeps it encrypted, and sends it only to {{name}}.",
+    "startCommand": "Start {{name}} so that it listens on your network:",
+    "networkAddress": "Give the address of that computer on your network, such as http://192.168.1.10:{{port}}/v1. Not 127.0.0.1 or localhost: Sibillo runs in its own containers, where those lead to Sibillo itself.",
+    "howto": {
+      "ollama": "With the Ollama app, set OLLAMA_HOST to 0.0.0.0 in its environment instead, and restart it.",
+      "dwarfstar": "--ctx sets the context window, which you give below. --batched-session lets several people use it at once.",
+      "lmstudio": "In LM Studio, open the Developer tab, start the server, and turn on Serve on Local Network.",
+      "llamacpp": "--jinja lets models call tools.",
+      "vllm": "Choose the tool parser of your model's family: hermes is for Qwen."
+    },
+    "contextWindowDwarfStar": "The value of --ctx that DwarfStar was started with.",
+    "answeredTool": "{{model}} answered and called a tool.",
+    "answeredText": "{{model}} answered, without calling a tool: it runs without tools."
   },
   "errors": {
     "title": "Something went wrong",

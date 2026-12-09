@@ -305,12 +305,8 @@
   },
   "connection": {
     "title": "إضافة اتصال",
-    "kind": "نوع الاتصال",
-    "openrouter": "OpenRouter",
-    "server": "خادمك الخاص",
     "name": "الاسم",
     "address": "العنوان",
-    "addressHint": "Ollama أو llama.cpp أو vLLM أو LM Studio، مثل http://192.168.1.10:11434/v1. العناوين على شبكتك تعمل لمسؤول الخادم فقط.",
     "apiKey": "مفتاح API",
     "apiKeyOptional": "مفتاح API (اختياري)",
     "where": "أين يعمل",

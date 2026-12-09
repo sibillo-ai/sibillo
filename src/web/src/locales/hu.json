@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Kapcsolat hozzáadása",
-    "kind": "Kapcsolat típusa",
-    "openrouter": "OpenRouter",
-    "server": "Saját szervered",
     "name": "Név",
     "address": "Cím",
-    "addressHint": "Ollama, llama.cpp, vLLM vagy LM Studio, például http://192.168.1.10:11434/v1. A hálózatodon lévő címeket csak a szerver rendszergazdája használhatja.",
     "apiKey": "API-kulcs",
     "apiKeyOptional": "API-kulcs (nem kötelező)",
     "where": "Hol fut",

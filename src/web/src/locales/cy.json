@@ -305,12 +305,8 @@
   },
   "connection": {
     "title": "Ychwanegu cysylltiad",
-    "kind": "Math o gysylltiad",
-    "openrouter": "OpenRouter",
-    "server": "Dy weinydd dy hun",
     "name": "Enw",
     "address": "Cyfeiriad",
-    "addressHint": "Ollama, llama.cpp, vLLM neu LM Studio, fel http://192.168.1.10:11434/v1. Dim ond gweinyddwr y gweinydd sy’n gallu defnyddio cyfeiriadau ar dy rwydwaith.",
     "apiKey": "Allwedd API",
     "apiKeyOptional": "Allwedd API (dewisol)",
     "where": "Lle mae'n rhedeg",

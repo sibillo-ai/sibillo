@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Shto një lidhje",
-    "kind": "Lloji i lidhjes",
-    "openrouter": "OpenRouter",
-    "server": "Serveri yt",
     "name": "Emri",
     "address": "Adresa",
-    "addressHint": "Ollama, llama.cpp, vLLM ose LM Studio, për shembull http://192.168.1.10:11434/v1. Adresat në rrjetin tënd funksionojnë vetëm për Adminin e serverit.",
     "apiKey": "Çelësi API",
     "apiKeyOptional": "Çelësi API (opsional)",
     "where": "Ku funksionon",

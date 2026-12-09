@@ -302,12 +302,8 @@
   },
   "connection": {
     "title": "Żid konnessjoni",
-    "kind": "Tip ta' konnessjoni",
-    "openrouter": "OpenRouter",
-    "server": "Is-server tiegħek",
     "name": "Isem",
     "address": "Indirizz",
-    "addressHint": "Ollama, llama.cpp, vLLM jew LM Studio, bħal http://192.168.1.10:11434/v1. Indirizzi fuq in-netwerk tiegħek jaħdmu biss għall-amministratur tas-server.",
     "apiKey": "Ċavetta API",
     "apiKeyOptional": "Ċavetta API (mhux obbligatorja)",
     "where": "Fejn jaħdem",

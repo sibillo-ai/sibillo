@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "Додај везу",
-    "kind": "Врста везе",
-    "openrouter": "OpenRouter",
-    "server": "Твој сопствени сервер",
     "name": "Назив",
     "address": "Адреса",
-    "addressHint": "Ollama, llama.cpp, vLLM или LM Studio, на пример http://192.168.1.10:11434/v1. Адресе на твојој мрежи раде само за администратора сервера.",
     "apiKey": "API кључ",
     "apiKeyOptional": "API кључ (опционо)",
     "where": "Где ради",

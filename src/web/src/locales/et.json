@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Lisa ühendus",
-    "kind": "Ühenduse liik",
-    "openrouter": "OpenRouter",
-    "server": "Sinu oma server",
     "name": "Nimi",
     "address": "Aadress",
-    "addressHint": "Ollama, llama.cpp, vLLM või LM Studio, näiteks http://192.168.1.10:11434/v1. Sinu võrgus olevad aadressid töötavad ainult serveri administraatoril.",
     "apiKey": "API võti",
     "apiKeyOptional": "API võti (valikuline)",
     "where": "Kus see töötab",

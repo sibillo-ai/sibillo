@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "新增連線",
-    "kind": "連線類型",
-    "openrouter": "OpenRouter",
-    "server": "你自己的伺服器",
     "name": "名稱",
     "address": "位址",
-    "addressHint": "Ollama、llama.cpp、vLLM 或 LM Studio，例如 http://192.168.1.10:11434/v1。你網路上的位址只有伺服器管理員能使用。",
     "apiKey": "API 金鑰",
     "apiKeyOptional": "API 金鑰（選填）",
     "where": "執行位置",

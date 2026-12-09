@@ -1,16 +1,17 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, KeyRound, Minus, Palette, Plug, Plus, RefreshCw, Server, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
-import { type FormEvent, Fragment, type ReactNode, useId, useState, useSyncExternalStore } from "react";
+import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, ChevronLeft, Cloud, Gauge, KeyRound, Palette, Plug, Plus, RefreshCw, Server, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users } from "lucide-react";
+import { type ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
-import { ApiError, api, unwrap, type Connection, type ConnectionTest, type ModelChoice, type Schemas, type User } from "../api/client";
+import { api, unwrap, type Connection, type ConnectionTest, type ModelChoice, type Schemas, type User } from "../api/client";
 import { findModel, MODELS, useModels } from "../models";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { type Theme, useTheme } from "../theme";
-import { Badge, Button, Card, Checkbox, cx, Dialog, EmptyState, FormField, Group, IconButton, Loading, NamedByTopBar, NavItem, NavLabel, Notice, Page, Radio, Row, Select, TextArea, TextInput, Tile, ToggleGroup, TopBar } from "../ui";
+import { Badge, Button, Card, cx, Dialog, EmptyState, Group, IconButton, Loading, NamedByTopBar, NavItem, NavLabel, Notice, Page, Row, Select, TextInput, Tile, ToggleGroup, TopBar } from "../ui";
 import { AssistantSection } from "./AssistantSettings";
+import { ConnectionDialog, FailureNotice, StatusBadge, TestResult } from "./ConnectionDialog";
 import { DevicesSection } from "./DeviceSettings";
 import { ModelSelect } from "./ModelPicker";
 import { TenantEgressSection } from "./EgressSettings";
@@ -31,7 +32,6 @@ type SpeechSettings = Schemas["SpeechSettings"];
 
 const CONNECTIONS = ["connections"] as const;
 // The window of a connection to your own server unless set (ADR-0073).
-const DEFAULT_CONTEXT_WINDOW = 8192;
 
 type Tab = "updates" | "models" | "mcp-servers" | "permissions" | "members" | "assistant" | "tasks" | "memory" | "skills" | "services" | "devices" | "activity" | "usage" | "notifications" | "security" | "appearance";
 
@@ -267,7 +267,7 @@ function ModelsSection() {
           )
         }
       >
-        <Card rows>
+        <Card>
           {connections.isPending && <Loading />}
           {connections.data?.length === 0 && (
             <EmptyState
@@ -283,9 +283,11 @@ function ModelsSection() {
               {t("settings.noConnectionsHint")}
             </EmptyState>
           )}
-          {connections.data?.map((connection) => (
+          {connections.data && connections.data.length > 0 && (
+            <ul aria-label={t("settings.connections")} className="divide-y divide-line">
+          {connections.data.map((connection) => (
+            <li key={connection.id}>
             <Row
-              key={connection.id}
               leading={<Tile>{connection.location === "local" ? <Server /> : <Cloud />}</Tile>}
               title={
                 <>
@@ -296,10 +298,11 @@ function ModelsSection() {
               description={<span className="font-mono break-all">{connection.base_url}</span>}
               below={
                 <>
+                  {!(connection.id in results) && <FailureNotice status={connection.status} />}
                   <ServedWindows connection={connection} models={models.data?.items ?? []} />
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" busy={busy(`test ${connection.id}`)} onClick={() => void run(`test ${connection.id}`, () => test(connection))}>
-                      {t("settings.test")}
+                      {connection.status.state === "failing" ? t("settings.testAgain") : t("settings.test")}
                     </Button>
                     <Button size="sm" aria-label={t("settings.editLabel", { name: connection.name })} onClick={() => setEditing(connection)}>
                       {t("settings.edit")}
@@ -312,12 +315,15 @@ function ModelsSection() {
                 </>
               }
             >
-              <Badge tone="ok">
-                <Check aria-hidden="true" />
-                {t("settings.modelCount", { count: connection.model_count })}
-              </Badge>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <StatusBadge status={connection.status} />
+                <Badge>{t("settings.modelCount", { count: connection.model_count })}</Badge>
+              </div>
             </Row>
+            </li>
           ))}
+            </ul>
+          )}
         </Card>
       </Group>
       {adding && <ConnectionDialog onClose={() => setAdding(false)} onSaved={refresh} existing={connections.data ?? []} />}
@@ -450,266 +456,4 @@ function SpeechSection() {
       </Card>
     </Group>
   );
-}
-
-/** A connection test, step by step, with the reason for a failure and how to fix it (UX-016). */
-function TestResult({ test }: { test: ConnectionTest }) {
-  const { t } = useTranslation();
-  const reason = test.reason;
-  return (
-    <div role={test.passed ? "status" : "alert"} className={cx("flex flex-col gap-3 rounded-md px-4 py-3 text-small", test.passed ? "bg-ok-soft" : "bg-danger-soft")}>
-      <div className={cx("flex items-center gap-2 text-body font-semibold", test.passed ? "text-ok" : "text-danger")}>
-        {test.passed ? <Check className="size-4" aria-hidden="true" /> : <X className="size-4" aria-hidden="true" />}
-        {test.passed ? t("connection.passed") : t(`connection.reasons.${reason ?? "http_error"}`)}
-      </div>
-      <p>
-        {test.passed
-          ? t("connection.passedBody", { count: test.model_count ?? 0 })
-          : t(`connection.fixes.${reason ?? "http_error"}`)}
-      </p>
-      <ol className="flex flex-col gap-2">
-        {test.steps.map((step) => (
-          <li key={step.step} className={cx("flex items-start gap-2", step.outcome === "skipped" && "text-ink-3")}>
-            <span className={cx("mt-px flex-none", step.outcome === "passed" ? "text-ok" : step.outcome === "failed" ? "text-danger" : "")} aria-hidden="true">
-              {step.outcome === "passed" ? <Check className="size-4" /> : step.outcome === "failed" ? <X className="size-4" /> : <Minus className="size-4" />}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className={step.outcome === "skipped" ? "font-medium" : "font-semibold"}>{t(`connection.steps.${step.step}`)}</span>
-              <span className={cx("block font-mono text-caption break-all", step.outcome === "failed" ? "text-danger" : "text-ink-2")}>{step.detail}</span>
-            </span>
-            <span className="flex-none text-caption text-ink-3 tabular-nums">{step.duration_ms === null ? "" : step.duration_ms >= 1000 ? `${Math.round(step.duration_ms / 1000)} s` : `${step.duration_ms} ms`}</span>
-          </li>
-        ))}
-      </ol>
-      {test.technical_detail && (
-        <details>
-          <summary className="cursor-pointer font-semibold text-ink-2">{t("connection.technical")}</summary>
-          <pre className="mt-2 rounded-sm bg-hover p-2 font-mono text-caption break-all whitespace-pre-wrap">{test.technical_detail}</pre>
-        </details>
-      )}
-    </div>
-  );
-}
-
-/** Adds a connection, or changes one (UX-016, UX-025); a change that fails its test is not saved (MOD-013). */
-function ConnectionDialog(props: { onClose: () => void; onSaved: () => Promise<void>; existing: Connection[]; connection?: Connection }) {
-  const { t } = useTranslation();
-  const notify = useNotify();
-  const editing = props.connection;
-  const [chosenKind, setKind] = useState<"openrouter" | "openai">("openrouter");
-  const kind = editing?.kind ?? chosenKind;
-  const [result, setResult] = useState<ConnectionTest | null>(null);
-  const [busy, setBusy] = useState<"test" | "save" | null>(null);
-  // A stored key goes only to the address it was given for: a new address asks for it again (UX-025, ADR-0117).
-  const [moved, setMoved] = useState(false);
-  const [removingKey, setRemovingKey] = useState(false);
-  const keyAgain = Boolean(editing?.has_api_key) && moved && !removingKey;
-
-  /** OpenRouter needs only its key; its name is OpenRouter, numbered when the tenant has one already. */
-  function request(form: HTMLFormElement) {
-    const data = new FormData(form);
-    const field = (name: string) => String(data.get(name) ?? "").trim();
-    if (kind === "openrouter") {
-      const taken = new Set(props.existing.map((connection) => connection.name));
-      let name = t("connection.openrouter");
-      for (let number = 2; taken.has(name); number += 1) name = `${t("connection.openrouter")} ${number}`;
-      return { name, kind, api_key: field("api_key") };
-    }
-    const key = field("api_key");
-    const window = field("context_window");
-    const seeing = named(field("image_models"));
-    return {
-      name: field("name"),
-      kind,
-      base_url: field("base_url"),
-      location: field("location") === "remote" ? ("remote" as const) : ("local" as const),
-      ...(window ? { context_window: Number(window) } : {}),
-      ...(seeing.length > 0 ? { image_models: seeing } : {}),
-      ...(key ? { api_key: key } : {}),
-    };
-  }
-
-  /** Only what the admin changed; an empty key keeps the current one. */
-  function changes(form: HTMLFormElement, connection: Connection): Schemas["UpdateConnectionRequest"] {
-    const data = new FormData(form);
-    const field = (name: string) => String(data.get(name) ?? "").trim();
-    const update: Schemas["UpdateConnectionRequest"] = {};
-    if (field("name") !== connection.name) update.name = field("name");
-    const key = field("api_key");
-    if (data.get("remove_key") === "on") update.api_key = null;
-    else if (key) update.api_key = key;
-    if (connection.kind === "openai") {
-      if (field("base_url") !== connection.base_url) update.base_url = field("base_url");
-      const location = field("location") === "remote" ? "remote" : "local";
-      if (location !== connection.location) update.location = location;
-      const window = Number(field("context_window"));
-      if (field("context_window") && window !== connection.context_window) update.context_window = window;
-      // A recognized server says which of its models see images, and the field is not shown (MOD-020).
-      const seeing = named(field("image_models"));
-      if (data.has("image_models") && seeing.join("\n") !== connection.image_models.join("\n")) update.image_models = seeing;
-    }
-    return update;
-  }
-
-  async function save(event: FormEvent<HTMLFormElement>, connection: Connection) {
-    event.preventDefault();
-    const update = changes(event.currentTarget, connection);
-    if (Object.keys(update).length === 0) {
-      props.onClose();
-      return;
-    }
-    setBusy("save");
-    setResult(null);
-    try {
-      const saved = unwrap(await api.PATCH("/tenant/connections/{connection_id}", { params: { path: { connection_id: connection.id } }, body: update }));
-      await props.onSaved();
-      props.onClose();
-      notify({ kind: "info", title: t("connection.saved", { name: saved.name }) });
-    } catch (error) {
-      failed(error);
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  function failed(error: unknown) {
-    // A connection that fails its test is not saved; its test says why (MOD-013).
-    const test = error instanceof ApiError ? (error.problem.test as ConnectionTest | undefined) : undefined;
-    if (test) setResult(test);
-    else if (error instanceof ApiError && error.problem.title) notify({ kind: "error", title: t("errors.title"), text: String(error.problem.detail ?? error.problem.title) });
-    else notify({ kind: "error", title: t("errors.title"), text: t("errors.internal_error") });
-  }
-
-  async function runTest(form: HTMLFormElement | null) {
-    if (form === null || !form.reportValidity()) return;
-    setBusy("test");
-    setResult(null);
-    try {
-      setResult(unwrap(await api.POST("/tenant/connection-tests", { body: request(form) })));
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  async function connect(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy("save");
-    setResult(null);
-    const body = request(event.currentTarget);
-    try {
-      const connection = unwrap(await api.POST("/tenant/connections", { body }));
-      await props.onSaved();
-      props.onClose();
-      notify({
-        kind: "info",
-        title: t("connection.connected", { name: connection.name }),
-        text: t("connection.connectedBody", { count: connection.model_count }),
-      });
-    } catch (error) {
-      failed(error);
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  const kinds = [
-    { value: "openrouter" as const, label: t("connection.openrouter") },
-    { value: "openai" as const, label: t("connection.server") },
-  ];
-  return (
-    <Dialog
-      onClose={props.onClose}
-      title={editing ? t("connection.editTitle", { name: editing.name }) : t("connection.title")}
-      description={editing ? t("connection.editDescription") : t("connection.kind")}
-      descriptionHidden
-      onSubmit={(event) => void (editing ? save(event, editing) : connect(event))}
-      footerStart={
-        !editing && (
-          <Button busy={busy === "test"} disabled={busy !== null} onClick={(event) => void runTest(event.currentTarget.form)}>
-            {t("connection.test")}
-          </Button>
-        )
-      }
-      footer={
-        <>
-          <Button onClick={props.onClose}>{t("connection.cancel")}</Button>
-          <Button type="submit" variant="primary" busy={busy === "save"} disabled={busy !== null}>
-            {editing ? t("connection.save") : t("connection.connect")}
-          </Button>
-        </>
-      }
-    >
-      {!editing && (
-        <div>
-          <ToggleGroup label={t("connection.kind")} options={kinds} value={kind} onChange={(next) => (setKind(next), setResult(null))} />
-        </div>
-      )}
-      {/* Keyed by the kind, so that changing it empties the fields. */}
-      <Fragment key={kind}>
-        {kind === "openrouter" ? (
-          <>
-            {editing && <FormField label={t("connection.name")}>{(ties) => <TextInput {...ties} name="name" required maxLength={100} defaultValue={editing.name} />}</FormField>}
-            <FormField label={editing ? t("connection.newApiKey") : t("connection.apiKey")} hint={editing ? t("connection.keepKeyHint") : t("connection.apiKeyHint")}>
-              {(ties) => <TextInput {...ties} name="api_key" type="password" autoComplete="off" required={!editing} />}
-            </FormField>
-          </>
-        ) : (
-          <>
-            <FormField label={t("connection.name")}>{(ties) => <TextInput {...ties} name="name" required maxLength={100} defaultValue={editing?.name} />}</FormField>
-            <FormField label={t("connection.address")} hint={t("connection.addressHint")}>
-              {(ties) => (
-                <TextInput
-                  {...ties}
-                  name="base_url"
-                  type="url"
-                  required
-                  defaultValue={editing?.base_url}
-                  onChange={(event) => setMoved(editing !== undefined && event.currentTarget.value.trim().replace(/\/+$/, "") !== editing.base_url)}
-                />
-              )}
-            </FormField>
-            <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-small font-semibold">{t("connection.where")}</legend>
-              <label className="flex items-center gap-2 text-body">
-                <Radio name="location" value="local" defaultChecked={(editing?.location ?? "local") === "local"} />
-                {t("connection.ownHardware")}
-              </label>
-              <label className="flex items-center gap-2 text-body">
-                <Radio name="location" value="remote" defaultChecked={editing?.location === "remote"} />
-                {t("connection.elsewhere")}
-              </label>
-            </fieldset>
-            <FormField label={t("connection.contextWindow")} hint={t("connection.contextWindowHint")}>
-              {(ties) => <TextInput {...ties} name="context_window" type="number" min={512} max={10000000} step={1} required defaultValue={editing?.context_window ?? DEFAULT_CONTEXT_WINDOW} />}
-            </FormField>
-            {!editing?.server && (
-              <FormField label={t("connection.imageModels")} hint={t("connection.imageModelsHint")}>
-                {(ties) => <TextArea {...ties} name="image_models" rows={2} defaultValue={editing?.image_models.join("\n") ?? ""} />}
-              </FormField>
-            )}
-            <FormField label={editing ? t("connection.newApiKeyOptional") : t("connection.apiKeyOptional")} hint={keyAgain ? t("connection.newAddressKeyHint") : editing?.has_api_key ? t("connection.keepKeyHint") : undefined}>
-              {(ties) => <TextInput {...ties} name="api_key" type="password" autoComplete="off" required={keyAgain} />}
-            </FormField>
-            {editing?.has_api_key && (
-              <label className="flex items-center gap-2 text-body">
-                <Checkbox name="remove_key" onChange={(event) => setRemovingKey(event.currentTarget.checked)} />
-                {t("connection.removeKey")}
-              </label>
-            )}
-          </>
-        )}
-      </Fragment>
-      {busy && (
-        <p role="status" className="live-text text-body">
-          {t("connection.testing")}
-        </p>
-      )}
-      {result && <TestResult test={result} />}
-    </Dialog>
-  );
-}
-
-/** The model names of a field, one per line, without repeats (MOD-020). */
-function named(value: string): string[] {
-  return [...new Set(value.split("\n").map((name) => name.trim()).filter(Boolean))];
 }

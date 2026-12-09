@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "연결 추가",
-    "kind": "연결 종류",
-    "openrouter": "OpenRouter",
-    "server": "직접 운영하는 서버",
     "name": "이름",
     "address": "주소",
-    "addressHint": "Ollama, llama.cpp, vLLM, LM Studio 등이며 예: http://192.168.1.10:11434/v1. 같은 네트워크의 주소는 서버 관리자만 사용할 수 있어요.",
     "apiKey": "API 키",
     "apiKeyOptional": "API 키(선택 사항)",
     "where": "실행 위치",

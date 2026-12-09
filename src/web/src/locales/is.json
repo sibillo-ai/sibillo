@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Bæta við tengingu",
-    "kind": "Tegund tengingar",
-    "openrouter": "OpenRouter",
-    "server": "Þinn eigin netþjón",
     "name": "Heiti",
     "address": "Slóð",
-    "addressHint": "Ollama, llama.cpp, vLLM eða LM Studio, til dæmis http://192.168.1.10:11434/v1. Slóðir á þínu neti virka aðeins fyrir netþjónsstjórann.",
     "apiKey": "API-lykill",
     "apiKeyOptional": "API-lykill (valfrjáls)",
     "where": "Hvar það keyrir",

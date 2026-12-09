@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Bağlantı ekle",
-    "kind": "Bağlantı türü",
-    "openrouter": "OpenRouter",
-    "server": "Kendi sunucun",
     "name": "Ad",
     "address": "Adres",
-    "addressHint": "Ollama, llama.cpp, vLLM veya LM Studio, örneğin http://192.168.1.10:11434/v1. Ağındaki adresler yalnızca sunucu yöneticisi için çalışır.",
     "apiKey": "API anahtarı",
     "apiKeyOptional": "API anahtarı (isteğe bağlı)",
     "where": "Nerede çalışır",

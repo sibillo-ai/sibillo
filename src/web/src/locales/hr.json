@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "Dodaj vezu",
-    "kind": "Vrsta veze",
-    "openrouter": "OpenRouter",
-    "server": "Tvoj vlastiti poslužitelj",
     "name": "Naziv",
     "address": "Adresa",
-    "addressHint": "Ollama, llama.cpp, vLLM ili LM Studio, npr. http://192.168.1.10:11434/v1. Adrese na tvojoj mreži rade samo za administratora poslužitelja.",
     "apiKey": "API ključ",
     "apiKeyOptional": "API ključ (neobavezno)",
     "where": "Gdje radi",

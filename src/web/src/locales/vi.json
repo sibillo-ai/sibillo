@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "Thêm kết nối",
-    "kind": "Loại kết nối",
-    "openrouter": "OpenRouter",
-    "server": "Máy chủ của riêng bạn",
     "name": "Tên",
     "address": "Địa chỉ",
-    "addressHint": "Ollama, llama.cpp, vLLM hoặc LM Studio, ví dụ http://192.168.1.10:11434/v1. Địa chỉ trong mạng của bạn chỉ hoạt động với quản trị viên máy chủ.",
     "apiKey": "Khóa API",
     "apiKeyOptional": "Khóa API (không bắt buộc)",
     "where": "Chạy ở đâu",

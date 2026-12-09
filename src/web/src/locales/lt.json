@@ -299,12 +299,8 @@
   },
   "connection": {
     "title": "Pridėti ryšį",
-    "kind": "Ryšio tipas",
-    "openrouter": "OpenRouter",
-    "server": "Tavo serveris",
     "name": "Pavadinimas",
     "address": "Adresas",
-    "addressHint": "Ollama, llama.cpp, vLLM arba LM Studio, pavyzdžiui, http://192.168.1.10:11434/v1. Tavo tinkle esantys adresai veikia tik serverio administratoriui.",
     "apiKey": "API raktas",
     "apiKeyOptional": "API raktas (neprivalomas)",
     "where": "Kur veikia",

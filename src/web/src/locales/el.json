@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Προσθήκη σύνδεσης",
-    "kind": "Τύπος σύνδεσης",
-    "openrouter": "OpenRouter",
-    "server": "Ο δικός σου διακομιστής",
     "name": "Όνομα",
     "address": "Διεύθυνση",
-    "addressHint": "Ollama, llama.cpp, vLLM ή LM Studio, όπως http://192.168.1.10:11434/v1. Οι διευθύνσεις στο δίκτυό σου λειτουργούν μόνο για τον διαχειριστή του διακομιστή.",
     "apiKey": "Κλειδί API",
     "apiKeyOptional": "Κλειδί API (προαιρετικό)",
     "where": "Πού τρέχει",

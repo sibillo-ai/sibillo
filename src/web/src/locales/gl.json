@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Engadir unha conexión",
-    "kind": "Tipo de conexión",
-    "openrouter": "OpenRouter",
-    "server": "O teu propio servidor",
     "name": "Nome",
     "address": "Enderezo",
-    "addressHint": "Ollama, llama.cpp, vLLM ou LM Studio, como http://192.168.1.10:11434/v1. Os enderezos da túa rede só funcionan para o administrador do servidor.",
     "apiKey": "Chave da API",
     "apiKeyOptional": "Clave da API (opcional)",
     "where": "Onde se executa",

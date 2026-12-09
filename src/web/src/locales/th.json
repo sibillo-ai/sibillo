@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "เพิ่มการเชื่อมต่อ",
-    "kind": "ประเภทการเชื่อมต่อ",
-    "openrouter": "OpenRouter",
-    "server": "เซิร์ฟเวอร์ของคุณเอง",
     "name": "ชื่อ",
     "address": "ที่อยู่",
-    "addressHint": "Ollama, llama.cpp, vLLM หรือ LM Studio เช่น http://192.168.1.10:11434/v1 ที่อยู่บนเครือข่ายของคุณจะใช้ได้เฉพาะผู้ดูแลเซิร์ฟเวอร์เท่านั้น",
     "apiKey": "คีย์ API",
     "apiKeyOptional": "คีย์ API (ไม่บังคับ)",
     "where": "ทำงานที่ไหน",

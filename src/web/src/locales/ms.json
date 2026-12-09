@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "Tambah sambungan",
-    "kind": "Jenis sambungan",
-    "openrouter": "OpenRouter",
-    "server": "Pelayan anda sendiri",
     "name": "Nama",
     "address": "Alamat",
-    "addressHint": "Ollama, llama.cpp, vLLM atau LM Studio, seperti http://192.168.1.10:11434/v1. Alamat pada rangkaian anda hanya berfungsi untuk pentadbir pelayan.",
     "apiKey": "Kunci API",
     "apiKeyOptional": "Kunci API (pilihan)",
     "where": "Di mana ia berjalan",

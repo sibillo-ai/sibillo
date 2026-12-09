@@ -290,12 +290,8 @@
   },
   "connection": {
     "title": "接続を追加",
-    "kind": "接続の種類",
-    "openrouter": "OpenRouter",
-    "server": "自分のサーバー",
     "name": "名前",
     "address": "アドレス",
-    "addressHint": "Ollama、llama.cpp、vLLM、LM Studio など。例: http://192.168.1.10:11434/v1。ネットワーク上のアドレスは、サーバー管理者のみが利用できます。",
     "apiKey": "API キー",
     "apiKeyOptional": "APIキー（任意）",
     "where": "動作する場所",

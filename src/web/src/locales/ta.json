@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "இணைப்பைச் சேர்",
-    "kind": "இணைப்பு வகை",
-    "openrouter": "OpenRouter",
-    "server": "உங்கள் சொந்த சர்வர்",
     "name": "பெயர்",
     "address": "முகவரி",
-    "addressHint": "Ollama, llama.cpp, vLLM அல்லது LM Studio, எடுத்துக்காட்டாக http://192.168.1.10:11434/v1. உங்கள் நெட்வொர்க்கில் உள்ள முகவரிகள் சர்வர் நிர்வாகிக்கு மட்டுமே வேலை செய்யும்.",
     "apiKey": "API சாவி",
     "apiKeyOptional": "API விசை (விருப்பத்தேர்வு)",
     "where": "இயங்கும் இடம்",

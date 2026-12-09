@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "افزودن اتصال",
-    "kind": "نوع اتصال",
-    "openrouter": "OpenRouter",
-    "server": "سرور خودت",
     "name": "نام",
     "address": "نشانی",
-    "addressHint": "Ollama، llama.cpp، vLLM یا LM Studio، مثل http://192.168.1.10:11434/v1. نشانی‌های شبکه‌ات فقط برای مدیر سرور کار می‌کنند.",
     "apiKey": "کلید API",
     "apiKeyOptional": "کلید API (اختیاری)",
     "where": "کجا اجرا می‌شود",

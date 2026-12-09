@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "Pievienot savienojumu",
-    "kind": "Savienojuma veids",
-    "openrouter": "OpenRouter",
-    "server": "Tavs serveris",
     "name": "Nosaukums",
     "address": "Adrese",
-    "addressHint": "Ollama, llama.cpp, vLLM vai LM Studio, piemēram, http://192.168.1.10:11434/v1. Adreses tavā tīklā darbojas tikai servera administratoram.",
     "apiKey": "API atslēga",
     "apiKeyOptional": "API atslēga (nav obligāta)",
     "where": "Kur tas darbojas",

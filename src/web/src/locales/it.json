@@ -304,19 +304,20 @@
     "memory": "Memoria",
     "skills": "Competenze",
     "tasks": "Attività",
-    "instance": "Istanza"
+    "instance": "Istanza",
+    "working": "Funziona",
+    "failingSince": "Non funziona dal {{when}}",
+    "untested": "Non ancora provata",
+    "testAgain": "Prova di nuovo"
   },
   "connection": {
     "title": "Aggiungi una connessione",
-    "kind": "Tipo di connessione",
-    "openrouter": "OpenRouter",
-    "server": "Un tuo server",
+    "kind": "Scegli un provider",
     "name": "Nome",
     "address": "Indirizzo",
-    "addressHint": "Ollama, llama.cpp, vLLM o LM Studio, ad esempio http://192.168.1.10:11434/v1. Gli indirizzi sulla tua rete funzionano solo per l'amministratore del server.",
+    "addressHint": "Qualsiasi server con un'API compatibile con OpenAI, come http://192.168.1.10:8000/v1. Gli indirizzi della tua rete funzionano solo per l'amministratore del server.",
     "apiKey": "Chiave API",
     "apiKeyOptional": "Chiave API (facoltativa)",
-    "apiKeyHint": "Creane una su openrouter.ai, sotto Keys. Ogni modello OpenRouter diventa disponibile per tutti, i più usati per primi.",
     "where": "Dove viene eseguito",
     "ownHardware": "Sul tuo hardware",
     "elsewhere": "Presso un provider",
@@ -338,7 +339,8 @@
       "connect": "Connetti",
       "tls": "Connessione sicura",
       "authenticate": "Verifica la chiave",
-      "list_models": "Elenca i modelli"
+      "list_models": "Elenca i modelli",
+      "request": "Chiedi a un modello"
     },
     "reasons": {
       "name_not_found": "Il nome non è stato trovato",
@@ -348,7 +350,9 @@
       "address_not_allowed": "Questo indirizzo non è consentito",
       "http_error": "Il server ha risposto con un errore",
       "unauthorized": "La chiave non è stata accettata",
-      "not_a_model_server": "L'indirizzo risponde, ma non è un server di modelli"
+      "not_a_model_server": "L'indirizzo risponde, ma non è un server di modelli",
+      "loopback_unreachable": "Nessuno risponde all'indirizzo di Sibillo stesso",
+      "model_refused": "Il modello ha rifiutato la richiesta"
     },
     "fixes": {
       "name_not_found": "Questo server non riesce a trovare quel nome. Usa l'indirizzo IP della macchina, oppure assegnale un nome fisso nel tuo router.",
@@ -358,7 +362,9 @@
       "address_not_allowed": "Sono consentiti solo indirizzi https pubblici, a meno che l'amministratore del server non imposti l'indirizzo: le richieste partono dal server e non devono raggiungere la tua rete locale.",
       "http_error": "Controlla l'indirizzo: la maggior parte dei server si aspetta /v1 alla fine, ad esempio http://192.168.1.10:11434/v1.",
       "unauthorized": "Copia di nuovo la chiave. Per OpenRouter, le chiavi iniziano con sk-or- e una chiave eliminata o disattivata smette di funzionare.",
-      "not_a_model_server": "Controlla l'indirizzo: porta a qualcos'altro, ad esempio alla pagina di un router."
+      "not_a_model_server": "Controlla l'indirizzo: porta a qualcos'altro, ad esempio alla pagina di un router.",
+      "loopback_unreachable": "127.0.0.1 e localhost portano a Sibillo stesso, che gira nei suoi container. Avvia il server dei modelli in modo che sia in ascolto sulla rete, e usa l'indirizzo del computer sulla tua rete, come http://192.168.1.10:8000/v1.",
+      "model_refused": "Il provider ha rifiutato la richiesta: i dettagli tecnici dicono perché. L'account potrebbe essere senza credito, o il modello potrebbe non supportare gli strumenti."
     },
     "editTitle": "Modifica {{name}}",
     "editDescription": "Modifica questa connessione. Un nuovo indirizzo o una nuova chiave vengono provati prima di essere salvati.",
@@ -372,7 +378,28 @@
     "imageModels": "Modelli che vedono le immagini",
     "imageModelsHint": "I nomi dei modelli di questo server che accettano immagini, uno per riga. Solo a questi vengono inviate le immagini che alleghi. Un server Ollama lo dichiara da solo.",
     "save": "Salva",
-    "saved": "Salvataggio di {{name}} completato"
+    "saved": "Salvataggio di {{name}} completato",
+    "remoteProviders": "Provider remoti",
+    "remoteProvidersHint": "Modelli che girano presso il provider. Serve una chiave API, e paghi il provider per quello che usi.",
+    "localProviders": "Sulla tua rete",
+    "localProvidersHint": "Modelli che girano su un tuo computer. Solo l'amministratore del server può aggiungerli.",
+    "other": "Altro server compatibile con OpenAI",
+    "another": "Scegli un altro provider",
+    "addTitle": "Collega {{name}}",
+    "createKey": "Crea una chiave API su {{site}}",
+    "keyHint": "Incolla qui la chiave. Sibillo la conserva cifrata, e la invia solo a {{name}}.",
+    "startCommand": "Avvia {{name}} in modo che sia in ascolto sulla tua rete:",
+    "networkAddress": "Indica l'indirizzo di quel computer sulla tua rete, come http://192.168.1.10:{{port}}/v1. Non 127.0.0.1 o localhost: Sibillo gira nei suoi container, dove portano a Sibillo stesso.",
+    "howto": {
+      "ollama": "Con l'app di Ollama, imposta invece OLLAMA_HOST a 0.0.0.0 nel suo ambiente, e riavviala.",
+      "dwarfstar": "--ctx imposta la finestra di contesto, che indichi qui sotto. --batched-session permette a più persone di usarlo insieme.",
+      "lmstudio": "In LM Studio, apri la scheda Developer, avvia il server e attiva Serve on Local Network.",
+      "llamacpp": "--jinja permette ai modelli di usare gli strumenti.",
+      "vllm": "Scegli il parser degli strumenti della famiglia del tuo modello: hermes è per Qwen."
+    },
+    "contextWindowDwarfStar": "Il valore di --ctx con cui è stato avviato DwarfStar.",
+    "answeredTool": "{{model}} ha risposto e ha usato uno strumento.",
+    "answeredText": "{{model}} ha risposto, senza usare strumenti: funziona senza strumenti."
   },
   "errors": {
     "title": "Qualcosa è andato storto",

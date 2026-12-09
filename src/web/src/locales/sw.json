@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Ongeza muunganisho",
-    "kind": "Aina ya muunganisho",
-    "openrouter": "OpenRouter",
-    "server": "Seva yako mwenyewe",
     "name": "Jina",
     "address": "Anwani",
-    "addressHint": "Ollama, llama.cpp, vLLM au LM Studio, kama http://192.168.1.10:11434/v1. Anwani zilizo kwenye mtandao wako hufanya kazi kwa msimamizi wa seva pekee.",
     "apiKey": "Ufunguo wa API",
     "apiKeyOptional": "Ufunguo wa API (hiari)",
     "where": "Inapoendeshwa",

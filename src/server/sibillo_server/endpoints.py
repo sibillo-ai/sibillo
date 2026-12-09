@@ -15,6 +15,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 
 import httpx
+import httpx2
 
 type Address = ipaddress.IPv4Address | ipaddress.IPv6Address
 type Resolver = Callable[[str, int], Awaitable[list[Address]]]
@@ -102,6 +103,83 @@ def bounded_client(
         transport=BoundedTransport(inner, limit=limit, seconds=seconds),
         follow_redirects=False,
         timeout=timeout or MODEL_TIMEOUT,
+    )
+
+
+def _modern(error: httpx.HTTPError, request: httpx2.Request) -> httpx2.HTTPError:
+    """An `httpx` error as its `httpx2` kind, which the clients of the native APIs recognize."""
+    kinds: tuple[tuple[type[httpx.HTTPError], type[httpx2.RequestError]], ...] = (
+        (httpx.ConnectTimeout, httpx2.ConnectTimeout),
+        (httpx.ReadTimeout, httpx2.ReadTimeout),
+        (httpx.WriteTimeout, httpx2.WriteTimeout),
+        (httpx.PoolTimeout, httpx2.PoolTimeout),
+        (httpx.ConnectError, httpx2.ConnectError),
+        (httpx.ReadError, httpx2.ReadError),
+        (httpx.WriteError, httpx2.WriteError),
+        (httpx.RemoteProtocolError, httpx2.RemoteProtocolError),
+    )
+    kind = next((modern for legacy, modern in kinds if isinstance(error, legacy)), httpx2.NetworkError)
+    return kind(str(error), request=request)
+
+
+class _BridgedStream(httpx2.AsyncByteStream):
+    def __init__(self, inner: httpx.AsyncByteStream, request: httpx2.Request) -> None:
+        self._inner, self._request = inner, request
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        try:
+            async for chunk in self._inner:
+                yield chunk
+        except httpx.HTTPError as error:
+            raise _modern(error, self._request) from error
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
+
+
+class Httpx2Bridge(httpx2.AsyncBaseTransport):
+    """Hands each request of an `httpx2` client to a transport of `httpx`, so that the clients of the native APIs
+    connect by the same rules as every other request of a connection (MOD-009, ADR-0128, ADR-0159)."""
+
+    def __init__(self, inner: httpx.AsyncBaseTransport) -> None:
+        self._inner = inner
+
+    async def handle_async_request(self, request: httpx2.Request) -> httpx2.Response:
+        legacy = httpx.Request(
+            request.method,
+            str(request.url),
+            headers=list(request.headers.raw),
+            content=await request.aread(),
+            extensions=dict(request.extensions),
+        )
+        try:
+            response = await self._inner.handle_async_request(legacy)
+        except httpx.HTTPError as error:
+            raise _modern(error, request) from error
+        stream = response.stream
+        if not isinstance(stream, httpx.AsyncByteStream):
+            stream = httpx.ByteStream(await response.aread())
+        return httpx2.Response(
+            response.status_code,
+            headers=list(response.headers.raw),
+            stream=_BridgedStream(stream, request),
+            extensions=dict(response.extensions),
+        )
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
+
+
+def bounded_client2(*, private_network: bool, timeout: httpx2.Timeout | None = None) -> httpx2.AsyncClient:
+    """`bounded_client` for the clients that take an `httpx2` client: the native APIs of ADR-0159."""
+    inner: httpx.AsyncBaseTransport = httpx.AsyncHTTPTransport() if private_network else PublicEndpointTransport()
+    return httpx2.AsyncClient(
+        transport=Httpx2Bridge(BoundedTransport(inner, limit=MODEL_RESPONSE_BYTES, seconds=MODEL_RESPONSE_SECONDS)),
+        follow_redirects=False,
+        timeout=timeout
+        or httpx2.Timeout(
+            connect=MODEL_TIMEOUT.connect, read=MODEL_TIMEOUT.read, write=MODEL_TIMEOUT.write, pool=MODEL_TIMEOUT.pool
+        ),
     )
 
 

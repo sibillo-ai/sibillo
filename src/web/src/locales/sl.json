@@ -299,12 +299,8 @@
   },
   "connection": {
     "title": "Dodaj povezavo",
-    "kind": "Vrsta povezave",
-    "openrouter": "OpenRouter",
-    "server": "Tvoj lastni strežnik",
     "name": "Ime",
     "address": "Naslov",
-    "addressHint": "Ollama, llama.cpp, vLLM ali LM Studio, na primer http://192.168.1.10:11434/v1. Naslove v tvojem omrežju lahko uporablja samo administrator strežnika.",
     "apiKey": "API ključ",
     "apiKeyOptional": "API ključ (neobvezno)",
     "where": "Kje deluje",

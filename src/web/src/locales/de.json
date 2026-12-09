@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Verbindung hinzufügen",
-    "kind": "Art der Verbindung",
-    "openrouter": "OpenRouter",
-    "server": "Dein eigener Server",
     "name": "Name",
     "address": "Adresse",
-    "addressHint": "Ollama, llama.cpp, vLLM oder LM Studio, zum Beispiel http://192.168.1.10:11434/v1. Adressen in deinem Netzwerk funktionieren nur für den Server-Administrator.",
     "apiKey": "API-Schlüssel",
     "apiKeyOptional": "API-Schlüssel (optional)",
     "where": "Wo sie läuft",

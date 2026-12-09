@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Lisää yhteys",
-    "kind": "Yhteyden tyyppi",
-    "openrouter": "OpenRouter",
-    "server": "Oma palvelin",
     "name": "Nimi",
     "address": "Osoite",
-    "addressHint": "Ollama, llama.cpp, vLLM tai LM Studio, esimerkiksi http://192.168.1.10:11434/v1. Verkkosi osoitteet toimivat vain palvelimen ylläpitäjälle.",
     "apiKey": "API-avain",
     "apiKeyOptional": "API-avain (valinnainen)",
     "where": "Missä se toimii",

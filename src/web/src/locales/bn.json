@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "সংযোগ যোগ করুন",
-    "kind": "সংযোগের ধরন",
-    "openrouter": "OpenRouter",
-    "server": "আপনার নিজের সার্ভার",
     "name": "নাম",
     "address": "ঠিকানা",
-    "addressHint": "Ollama, llama.cpp, vLLM বা LM Studio, যেমন http://192.168.1.10:11434/v1। আপনার নেটওয়ার্কের ঠিকানাগুলো কেবল সার্ভার প্রশাসকের জন্যই কাজ করে।",
     "apiKey": "API কী",
     "apiKeyOptional": "API key (ঐচ্ছিক)",
     "where": "এটি কোথায় চলে",

@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Gehitu konexio bat",
-    "kind": "Konexio-mota",
-    "openrouter": "OpenRouter",
-    "server": "Zure zerbitzaria",
     "name": "Izena",
     "address": "Helbidea",
-    "addressHint": "Ollama, llama.cpp, vLLM edo LM Studio, adibidez http://192.168.1.10:11434/v1. Zure sareko helbideak zerbitzariaren administratzailearentzat soilik funtzionatzen dute.",
     "apiKey": "API gakoa",
     "apiKeyOptional": "API gakoa (aukerakoa)",
     "where": "Non dabil",

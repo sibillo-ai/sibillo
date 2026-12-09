@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "कनेक्शन जोड़ें",
-    "kind": "कनेक्शन का प्रकार",
-    "openrouter": "OpenRouter",
-    "server": "आपका अपना सर्वर",
     "name": "नाम",
     "address": "पता",
-    "addressHint": "Ollama, llama.cpp, vLLM या LM Studio, जैसे http://192.168.1.10:11434/v1. आपके नेटवर्क के पते केवल सर्वर एडमिन के लिए काम करते हैं।",
     "apiKey": "API कुंजी",
     "apiKeyOptional": "API कुंजी (वैकल्पिक)",
     "where": "यह कहाँ चलता है",

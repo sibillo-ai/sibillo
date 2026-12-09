@@ -1,8 +1,10 @@
 """The model gateway, as a capability of the agent (MOD-001, MOD-002, MOD-005, MOD-006, MOD-014, ADR-0036).
 
 It turns the model reference of a run, a connection and a model, into a
-model of the connection's API, OpenAI-compatible or OpenRouter (ADR-0057,
-ADR-0069), decrypting the connection's API key only to make the request. It
+model of the connection's provider, in the provider's own protocol (ADR-0057,
+ADR-0069, ADR-0159), decrypting the connection's API key only to make the
+request. It records whether the connection works after each response
+(MOD-024). It
 withholds tools from a model that cannot call them, records every model
 request in the cost ledger, and stores the run's messages as they are
 produced (ADR-0052).
@@ -12,6 +14,8 @@ from __future__ import annotations
 
 import json
 import logging
+import socket
+import ssl
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field, replace
@@ -19,9 +23,13 @@ from decimal import Decimal
 from typing import Any, cast
 
 import httpx
+import httpx2
+from genai_prices import calc_price
+from genai_prices.types import PriceCalculation
 from openai import AsyncOpenAI
 from pydantic_ai import RunContext
 from pydantic_ai.capabilities import AbstractCapability
+from pydantic_ai.exceptions import ModelAPIError, ModelHTTPError
 from pydantic_ai.messages import (
     ModelMessage,
     ModelMessagesTypeAdapter,
@@ -31,33 +39,48 @@ from pydantic_ai.messages import (
     UserPromptPart,
 )
 from pydantic_ai.models import Model, ModelRequestContext, ModelRequestParameters, ModelResolutionContext
-from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.models.anthropic import AnthropicModel
+from pydantic_ai.models.google import GoogleModel
+from pydantic_ai.models.mistral import MistralModel
+from pydantic_ai.models.openai import OpenAIChatModel, OpenAIResponsesModel
 from pydantic_ai.models.openrouter import OpenRouterModel
+from pydantic_ai.profiles import ModelProfile
 from pydantic_ai.profiles.openai import OpenAIModelProfile
+from pydantic_ai.providers.alibaba import AlibabaProvider
+from pydantic_ai.providers.anthropic import AnthropicProvider
+from pydantic_ai.providers.cerebras import CerebrasProvider
+from pydantic_ai.providers.deepseek import DeepSeekProvider
+from pydantic_ai.providers.fireworks import FireworksProvider
+from pydantic_ai.providers.google import GoogleProvider
+from pydantic_ai.providers.mistral import MistralProvider
+from pydantic_ai.providers.moonshotai import MoonshotAIProvider
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.providers.openrouter import OpenRouterProvider
+from pydantic_ai.providers.together import TogetherProvider
+from pydantic_ai.providers.zai import ZaiProvider
 from pydantic_ai.settings import ModelSettings, ThinkingLevel
 from pydantic_ai.tools import ToolDefinition
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from sibillo_server import budgets
 from sibillo_server.costs import amount
 from sibillo_server.database import Identity, transaction
 from sibillo_server.egress import check
 from sibillo_server.encryption import decrypt
-from sibillo_server.endpoints import bounded_client
+from sibillo_server.endpoints import bounded_client, bounded_client2
+from sibillo_server.providers import provider
 from sibillo_server.tool_policy import Allowances, Permissions
 
 logger = logging.getLogger(__name__)
 
 MODEL_PREFIX = "sibillo"
-# Whether a model `m` of a connection `c` accepts images: as its provider says, or, for a server Sibillo does
-# not recognize, true for the models a tenant admin named (MOD-020, ADR-0110).
-IMAGES = (
-    "CASE WHEN c.kind = 'openai' AND c.server_product IS NULL AND m.model = ANY(c.image_models) THEN true"
-    " ELSE m.images END"
-)
+# Whether a model `m` of a connection `c` accepts images: as its provider says, or, where it does not, true for
+# the models a tenant admin named (MOD-020, ADR-0110, ADR-0159).
+IMAGES = "CASE WHEN m.images IS NULL AND m.model = ANY(c.image_models) THEN true ELSE m.images END"
+# The window Sibillo uses for a model `m` of a connection `c`: the provider's, the price catalog's or the one a
+# local server reports, else the connection's (ADR-0073, ADR-0159).
+WINDOW = "coalesce(m.context_window, c.context_window)"
 # The tool that looks at an image, offered only to a model that accepts images (CNV-020, ADR-0110).
 VIEW_IMAGE = "view_image"
 DEFAULT_CONTEXT_WINDOW = 8192
@@ -78,6 +101,22 @@ SUMMARY_PROMPT = (
 )
 # The server needs no key; OpenAI clients refuse an empty one.
 NO_API_KEY = "none"
+# The profiles of the Chat Completions providers whose ways Pydantic AI knows, by kind (ADR-0159).
+PROFILES: dict[str, Callable[[str], ModelProfile | None]] = {
+    "deepseek": DeepSeekProvider.model_profile,
+    "cerebras": CerebrasProvider.model_profile,
+    "together": TogetherProvider.model_profile,
+    "fireworks": FireworksProvider.model_profile,
+    "moonshot": MoonshotAIProvider.model_profile,
+    "zai": ZaiProvider.model_profile,
+    "alibaba": AlibabaProvider.model_profile,
+}
+# How a server that serves DeepSeek's models wants their reasoning back: always, on every tool call (ADR-0159).
+DEEPSEEK_REASONING: OpenAIModelProfile = {
+    "openai_chat_thinking_field": "reasoning_content",
+    "openai_chat_send_back_thinking_parts": "field",
+    "openai_chat_thinking_requires_field_on_tool_calls": True,
+}
 
 
 # How long the gateway waits for an Ollama server to say which window it runs a model with (ADR-0093).
@@ -162,6 +201,9 @@ class RunDeps:
     # The connection of the run's model, its own window, and, for an Ollama server, where to ask which
     # window it runs the model with (MOD-019, ADR-0093).
     connection_id: uuid.UUID | None = None
+    # The connection's provider and address: how it is spoken to, and where its prices are (ADR-0159).
+    connection_kind: str = ""
+    connection_url: str = ""
     connection_window: int = DEFAULT_CONTEXT_WINDOW
     ollama_root: str | None = None
     connection_model: str = ""
@@ -213,7 +255,7 @@ async def connection_model(deps: RunDeps, connection_id: uuid.UUID, model: str) 
                     "SELECT c.id, c.kind, c.base_url, c.location, c.api_key_ciphertext,"  # noqa: S608
                     " c.private_network, m.tools,"
                     f" m.reasoning, c.server_product, {IMAGES} AS images,"
-                    " coalesce(c.context_window, m.context_window) AS context_window,"
+                    f" {WINDOW} AS context_window,"
                     " s.context_window AS served_context_window"
                     " FROM connections c JOIN connection_models m ON m.connection_id = c.id"
                     " LEFT JOIN served_context_windows s ON s.connection_id = m.connection_id AND s.model = m.model"
@@ -237,29 +279,58 @@ async def connection_model(deps: RunDeps, connection_id: uuid.UUID, model: str) 
     # Never a request the user's data egress policy refuses (MOD-003, ADR-0091).
     await check(deps.engine, deps.identity, row.location)
     deps.connection_id = row.id
+    deps.connection_kind = row.kind
+    deps.connection_url = str(row.base_url)
     deps.connection_model = model
     deps.connection_window = row.context_window or DEFAULT_CONTEXT_WINDOW
     deps.context_window = min(deps.connection_window, row.served_context_window or deps.connection_window)
     deps.private_network = row.private_network
     deps.ollama_root = str(row.base_url).rstrip("/").removesuffix("/v1") if row.server_product == "ollama" else None
-    # Addresses not set by the instance admin connect only to checked public addresses; none follows a
-    # redirect, and every answer is bounded (MOD-009, ADR-0061, ADR-0128).
-    http_client = bounded_client(private_network=row.private_network, model=True)
-    if row.kind == "openrouter":
+    return provider_model(row.kind, str(row.base_url), api_key, private_network=row.private_network, model=model)
+
+
+def provider_model(kind: str, base_url: str, api_key: str, *, private_network: bool, model: str) -> Model:
+    """A model of a connection's provider, spoken to in the provider's own protocol (MOD-023, ADR-0159).
+
+    Addresses not set by the instance admin connect only to checked public
+    addresses; none follows a redirect, and every answer is bounded (MOD-009,
+    ADR-0061, ADR-0128).
+    """
+    protocol = provider(kind).protocol
+    if protocol == "anthropic":
+        http2 = bounded_client2(private_network=private_network)
+        return AnthropicModel(model, provider=AnthropicProvider(api_key=api_key, base_url=base_url, http_client=http2))
+    if protocol == "google":
+        http2 = bounded_client2(private_network=private_network)
+        return GoogleModel(model, provider=GoogleProvider(api_key=api_key, base_url=base_url, http_client=http2))
+    if protocol == "mistral":
+        http2 = bounded_client2(private_network=private_network)
+        return MistralModel(model, provider=MistralProvider(api_key=api_key, base_url=base_url, http_client=http2))
+    http_client = bounded_client(private_network=private_network, model=True)
+    if protocol == "openrouter":
         # A client of our own: the provider would add attribution headers from the environment.
         # The SDK's signature names httpx2, and it also accepts a legacy httpx client, as here.
         legacy_client = cast("Any", http_client)
-        client = AsyncOpenAI(base_url=row.base_url, api_key=api_key, http_client=legacy_client)
+        client = AsyncOpenAI(base_url=base_url, api_key=api_key, http_client=legacy_client)
         return OpenRouterModel(model, provider=OpenRouterProvider(openai_client=client))
-    provider = OpenAIProvider(base_url=row.base_url, api_key=api_key, http_client=http_client)
-    # Such servers, Ollama and vLLM among them, take OpenAI's `reasoning_effort`, `none` included (ADR-0081).
+    openai = OpenAIProvider(base_url=base_url, api_key=api_key, http_client=http_client)
+    if protocol == "responses":
+        # OpenAI keeps no response, and sends its reasoning encrypted for the next request (ADR-0159).
+        return OpenAIResponsesModel(model, provider=openai, settings=provider_settings(kind))
+    if kind in PROFILES:
+        known = cast(OpenAIModelProfile, {**(openai.model_profile(model) or {}), **(PROFILES[kind](model) or {})})
+        return OpenAIChatModel(model, provider=openai, profile=known)
+    # Servers of your own, Ollama and vLLM among them, take OpenAI's `reasoning_effort`, `none` included
+    # (ADR-0081); DwarfStar serves DeepSeek's models, and wants their reasoning back as DeepSeek does.
     profile: OpenAIModelProfile = {
-        **(provider.model_profile(model) or {}),
+        **cast(OpenAIModelProfile, openai.model_profile(model) or {}),
         "supports_thinking": True,
         "openai_supports_reasoning": True,
         "openai_supports_reasoning_effort_none": True,
     }
-    return OpenAIChatModel(model, provider=provider, profile=profile)
+    if provider(kind).reasoning == "deepseek":
+        profile.update(DEEPSEEK_REASONING)
+    return OpenAIChatModel(model, provider=openai, profile=profile)
 
 
 # Pydantic AI's unified setting for each reasoning level (CNV-013, ADR-0081).
@@ -267,10 +338,19 @@ THINKING: dict[str, ThinkingLevel] = {"off": False, "on": True, "deep": "high"}
 
 
 def model_settings(ctx: RunContext[RunDeps]) -> ModelSettings:
-    """The run's reasoning level, unless its model is known not to reason."""
-    if ctx.deps.reasons is False:
-        return ModelSettings()
-    return ModelSettings(thinking=THINKING.get(ctx.deps.reasoning, True))
+    """The run's reasoning level, unless its model is known not to reason; never a conversation a provider keeps."""
+    settings = provider_settings(ctx.deps.connection_kind)
+    if ctx.deps.reasons is not False:
+        settings["thinking"] = THINKING.get(ctx.deps.reasoning, True)
+    return settings
+
+
+def provider_settings(kind: str) -> ModelSettings:
+    """What every request to a provider sets: OpenAI keeps no response, and sends its reasoning encrypted so
+    that the next request gives it back (MOD-023, ADR-0159)."""
+    if kind and provider(kind).protocol == "responses":
+        return cast(ModelSettings, {"openai_store": False})
+    return ModelSettings()
 
 
 def readable_text(message: ModelMessage) -> str:
@@ -356,6 +436,9 @@ class Gateway(AbstractCapability[RunDeps]):
         await store_messages(deps, [*ctx.messages[deps.history_length :], response])
         await record_usage(deps, _ledger_id(deps.run_id, ctx.run_step), response)
         await _report_usage(deps, response)
+        if deps.connection_id is not None and response.finish_reason != "content_filter":
+            # The connection answered: it works; a refusal of one request says nothing of it (MOD-024).
+            await record_status(deps.engine, deps.identity, deps.connection_id, None)
         return response
 
 
@@ -500,8 +583,14 @@ async def _report_usage(deps: RunDeps, response: ModelResponse) -> None:
 
 
 def _cost(deps: RunDeps, response: ModelResponse) -> tuple[Decimal | None, str | None, str]:
-    """The cost of a response, its currency and where the price came from (ADR-0042, ADR-0069)."""
-    if deps.location == "local":
+    return cost_of(response, location=deps.location, kind=deps.connection_kind, base_url=deps.connection_url)
+
+
+def cost_of(
+    response: ModelResponse, *, location: str, kind: str, base_url: str
+) -> tuple[Decimal | None, str | None, str]:
+    """The cost of a response, its currency and where the price came from (ADR-0042, ADR-0069, ADR-0159)."""
+    if location == "local":
         # A cost of zero still names a currency; any one will do.
         return Decimal(0), "USD", "free"
     reported = (response.provider_details or {}).get("cost")
@@ -509,11 +598,81 @@ def _cost(deps: RunDeps, response: ModelResponse) -> tuple[Decimal | None, str |
     if isinstance(reported, int | float) and not isinstance(reported, bool) and 0 <= reported < float("inf"):
         # OpenRouter reports the cost in credits of one US dollar each (ADR-0057).
         return Decimal(str(reported)), "USD", "provider"
-    try:
-        estimate = response.cost()
-    except (LookupError, ValueError):
+    if response.usage.unmeasured_requests or not response.model_name:
         return None, None, "unknown"
-    return Decimal(str(estimate.total_price)), "USD", "catalog"
+    # The catalog knows a provider by its address, else by its name (ADR-0042).
+    catalog = (provider(kind).catalog if kind else None) or response.provider_name
+    usage, model, at = response.usage, response.model_name, response.timestamp
+    lookups: list[Callable[[], PriceCalculation]] = []
+    if url := base_url or response.provider_url:
+        lookups.append(lambda: calc_price(usage, model, provider_api_url=url, genai_request_timestamp=at))
+    if catalog:
+        lookups.append(lambda: calc_price(usage, model, provider_id=catalog, genai_request_timestamp=at))
+    for lookup in lookups:
+        try:
+            estimate = lookup()
+        except (LookupError, ValueError):
+            continue
+        return Decimal(str(estimate.total_price)), "USD", "catalog"
+    return None, None, "unknown"
+
+
+async def record_status(engine: AsyncEngine, identity: Identity, connection_id: uuid.UUID, reason: str | None) -> None:
+    """Record that a connection works, or fails for `reason` (MOD-024, ADR-0159)."""
+    async with transaction(engine, identity) as connection:
+        await set_status(connection, identity.tenant_id, connection_id, reason)
+
+
+async def set_status(
+    connection: AsyncConnection, tenant_id: uuid.UUID, connection_id: uuid.UUID, reason: str | None
+) -> None:
+    """Set a connection's status: working, or failing for `reason` (MOD-024, ADR-0159).
+
+    `since` changes only with the state. A working connection is written again
+    at most once a minute, so that a run's every response does not write it.
+    """
+    await connection.execute(
+        text(
+            "INSERT INTO connection_statuses (tenant_id, connection_id, state, since, reason, checked_at)"
+            " VALUES (:tenant_id, :connection_id, :state, clock_timestamp(), :reason, clock_timestamp())"
+            " ON CONFLICT (connection_id) DO UPDATE SET"
+            " since = CASE WHEN connection_statuses.state = excluded.state THEN connection_statuses.since"
+            " ELSE excluded.since END, state = excluded.state, reason = excluded.reason,"
+            " checked_at = excluded.checked_at"
+            " WHERE connection_statuses.state <> excluded.state OR excluded.state = 'failing'"
+            " OR connection_statuses.checked_at < clock_timestamp() - interval '1 minute'"
+        ),
+        {
+            "tenant_id": tenant_id,
+            "connection_id": connection_id,
+            "state": "working" if reason is None else "failing",
+            "reason": reason,
+        },
+    )
+
+
+def connection_failure(error: BaseException) -> str | None:
+    """Why a model request failed when the connection itself failed, else `None`: a model's refusal of one
+    request does not say the connection fails (MOD-024, ADR-0159)."""
+    if isinstance(error, ModelHTTPError):
+        body = json.dumps(error.body) if error.body is not None else ""
+        if error.status_code in (401, 403) or (error.status_code == 400 and "API_KEY_INVALID" in body):
+            return "unauthorized"
+        if error.status_code == 404 or error.status_code >= 500:
+            return "http_error"
+        return None
+    if not isinstance(error, ModelAPIError):
+        return None
+    cause: BaseException | None = error
+    while cause is not None:
+        if isinstance(cause, ssl.SSLCertVerificationError):
+            return "tls_untrusted"
+        if isinstance(cause, socket.gaierror):
+            return "name_not_found"
+        if isinstance(cause, httpx.TimeoutException | httpx2.TimeoutException | TimeoutError):
+            return "timeout"
+        cause = cause.__cause__ or cause.__context__
+    return "connection_refused"
 
 
 async def record_usage(deps: RunDeps, entry_id: uuid.UUID, response: ModelResponse, purpose: str = "run") -> None:

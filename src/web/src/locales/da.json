@@ -293,12 +293,8 @@
   },
   "connection": {
     "title": "Tilføj en forbindelse",
-    "kind": "Forbindelsestype",
-    "openrouter": "OpenRouter",
-    "server": "Din egen server",
     "name": "Navn",
     "address": "Adresse",
-    "addressHint": "Ollama, llama.cpp, vLLM eller LM Studio, f.eks. http://192.168.1.10:11434/v1. Adresser på dit netværk virker kun for serveradministratoren.",
     "apiKey": "API-nøgle",
     "apiKeyOptional": "API-nøgle (valgfri)",
     "where": "Hvor den kører",

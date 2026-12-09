@@ -1,15 +1,18 @@
-"""Connections of a tenant, their models and their tests (MOD-008, MOD-009, MOD-011 to MOD-013, ADR-0069).
+"""Connections of a tenant, their models, tests and status (MOD-008, MOD-009, MOD-011 to MOD-013, MOD-022 to
+MOD-025, ADR-0069, ADR-0159).
 
 A tenant admin manages the connections of their tenant; row-level security
 enforces it, and the role checks here only choose between `403` and trying.
 Every user of the tenant reads the models the connections offer, which the
-server lists from each provider and keeps in `connection_models`.
+server lists from each provider, completes from the price catalog, and keeps
+in `connection_models`.
 """
 
 from __future__ import annotations
 
 import asyncio
 import collections
+import json
 import logging
 import re
 import ssl
@@ -23,6 +26,12 @@ from urllib.parse import urlsplit
 
 import httpx
 from fastapi import APIRouter, Depends, Request, Response, status
+from pydantic_ai.direct import model_request
+from pydantic_ai.exceptions import ModelAPIError, ModelHTTPError, UnexpectedModelBehavior
+from pydantic_ai.messages import ModelRequest, ModelResponse, ToolCallPart
+from pydantic_ai.models import ModelRequestParameters
+from pydantic_ai.settings import ModelSettings
+from pydantic_ai.tools import ToolDefinition
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
@@ -33,18 +42,31 @@ from sibillo_server.credentials import uuid7
 from sibillo_server.database import UNIQUE_VIOLATION, Identity, sqlstate, transaction
 from sibillo_server.encryption import decrypt, encrypt
 from sibillo_server.endpoints import Address, bounded_client, is_public, resolve
-from sibillo_server.gateway import IMAGES
+from sibillo_server.gateway import (
+    IMAGES,
+    NO_API_KEY,
+    WINDOW,
+    connection_failure,
+    cost_of,
+    provider_model,
+    provider_settings,
+    set_status,
+)
+from sibillo_server.providers import Provider, catalog_model, provider
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-OPENROUTER_URL = "https://openrouter.ai/api/v1"
 COLUMNS = (
     "c.id, c.name, c.kind, c.base_url, c.location, c.api_key_ciphertext IS NOT NULL AS has_api_key,"
     " c.private_network, c.context_window, c.image_models, c.models_refreshed_at, c.server_product, c.server_version,"
     " c.created_at, c.updated_at,"
-    " (SELECT count(*) FROM connection_models m WHERE m.connection_id = c.id) AS model_count"
+    " (SELECT count(*) FROM connection_models m WHERE m.connection_id = c.id) AS model_count,"
+    " s.state AS status_state, s.since AS status_since, s.checked_at AS status_checked_at,"
+    " s.reason AS status_reason"
 )
+# The connections with their status, which a connection has from its first test or request (MOD-024).
+FROM_CONNECTIONS = "FROM connections c LEFT JOIN connection_statuses s ON s.connection_id = c.id"
 CONNECT_SECONDS = 10
 READ_SECONDS = 20
 RESOLVE_SECONDS = 5
@@ -57,9 +79,22 @@ TESTS_PER_MINUTE = 20
 # The context window of a server's models until its admin sets it (ADR-0073).
 DEFAULT_CONTEXT_WINDOW = 8192
 TOKENS_PER_PRICE = Decimal(1_000_000)
-# Recognizing an Ollama server, and asking it about its models (MOD-019, ADR-0093).
+# Recognizing an Ollama server, and asking it about its models (MOD-019, ADR-0093); asking a local server
+# about the window and abilities of its models (ADR-0159).
 OLLAMA_SECONDS = 5
 OLLAMA_SHOWS_AT_ONCE = 8
+DETAILS_SECONDS = 5
+# Anthropic's API version, which its model list requires (ADR-0159).
+ANTHROPIC_VERSION = "2023-06-01"
+# A connection test's request: one tool to call, and a few hundred tokens (MOD-025, ADR-0159).
+CHECK_TOOL = ToolDefinition(
+    name="connection_check",
+    description="Confirms that Sibillo reaches the model. Call it, with no arguments.",
+    parameters_json_schema={"type": "object", "properties": {}, "additionalProperties": False},
+)
+CHECK_PROMPT = "This is a connection test from Sibillo. Call the tool connection_check once, then answer: Connected."
+CHECK_TOKENS = 300
+CHECK_SECONDS = 60
 
 
 def secret_key_of(request: Request) -> bytes:
@@ -82,6 +117,12 @@ class Target:
     api_key: str | None
     # Set by the instance admin: any address is allowed (MOD-009).
     private_network: bool
+    # Where its inference runs, which says whether a test's request costs anything (ADR-0069).
+    location: str = "remote"
+
+    @property
+    def provider(self) -> Provider:
+        return provider(self.kind)
 
 
 @dataclass(frozen=True)
@@ -104,6 +145,8 @@ class ListedModel:
 # What an OpenAI-compatible server's model does, by its name: its list does not say (ADR-0088).
 TRANSCRIPTION_NAMES = re.compile(r"whisper|transcri|parakeet|stt|asr", re.IGNORECASE)
 SPEECH_NAMES = re.compile(r"tts|speech|voice|kokoro|piper", re.IGNORECASE)
+# Models that do not answer with text, which are not offered (MOD-022, ADR-0159).
+NOT_TEXT_NAMES = re.compile(r"embed|dall-e|gpt-image|moderation|rerank|sora", re.IGNORECASE)
 # OpenRouter lists each kind by its output modality; text is a chat model.
 OPENROUTER_KINDS: dict[str, schemas.ModelKind] = {"transcription": "transcription", "speech": "speech", "text": "chat"}
 
@@ -120,6 +163,10 @@ class Probe:
 
     steps: list[schemas.ConnectionTestStep] = field(default_factory=list[schemas.ConnectionTestStep])
     models: list[ListedModel] = field(default_factory=list[ListedModel])
+    # The model the request step asked, whether it called the tool, and its response (MOD-025).
+    asked: str | None = None
+    called_tool: bool | None = None
+    response: ModelResponse | None = None
 
 
 class _StepError(Exception):
@@ -161,12 +208,26 @@ def connection_client(target: Target, timeout: httpx.Timeout | None = None) -> h
     return bounded_client(private_network=target.private_network, timeout=limit)
 
 
-async def _get(target: Target, path: str, params: dict[str, str] | None = None) -> httpx.Response:
-    headers = {} if target.api_key is None else {"Authorization": f"Bearer {target.api_key}"}
-    url = target.base_url.rstrip("/") + path
+def _headers(target: Target) -> dict[str, str]:
+    """The key, where the provider takes it (MOD-022): never in the address."""
+    if target.api_key is None:
+        return {}
+    auth = target.provider.auth
+    if auth == "anthropic":
+        return {"x-api-key": target.api_key, "anthropic-version": ANTHROPIC_VERSION}
+    if auth == "google":
+        return {"x-goog-api-key": target.api_key}
+    return {"Authorization": f"Bearer {target.api_key}"}
+
+
+async def _get(
+    target: Target, path: str, params: dict[str, str] | None = None, *, root: bool = False
+) -> httpx.Response:
+    base = server_root(target.base_url) if root else target.base_url.rstrip("/")
+    url = base + path
     try:
         async with connection_client(target) as client:
-            return await client.get(url, params=params, headers=headers)
+            return await client.get(url, params=params, headers=_headers(target))
     except httpx.TimeoutException as error:
         raise _StepError("timeout", f"no answer from {url}", _scrub(repr(error), target.api_key)) from None
     except httpx.HTTPError as error:
@@ -231,8 +292,193 @@ def _openrouter_models(payload: list[Any]) -> list[ListedModel]:
     return models
 
 
-async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedModel]]:
-    """Test a connection step by step, as a request would reach it, and list its models (MOD-013)."""
+def _entries(payload: object, key: str) -> list[dict[str, Any]] | None:
+    found = cast(dict[str, Any], payload).get(key) if isinstance(payload, dict) else None
+    if not isinstance(found, list):
+        return None
+    return [cast(dict[str, Any], item) for item in cast(list[Any], found) if isinstance(item, dict)]
+
+
+def _int(value: object) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
+
+def _listed(target: Target, payload: object) -> list[ListedModel] | None:
+    """The models in a provider's list, as its documentation says it lists them; `None` when it is no list."""
+    listing = target.provider.listing
+    if listing == "openrouter":
+        entries = _entries(payload, "data")
+        return None if entries is None else _openrouter_models(cast(list[Any], entries))
+    if listing == "google":
+        entries = _entries(payload, "models")
+        if entries is None:
+            return None
+        return [
+            ListedModel(
+                model=str(entry["name"]).removeprefix("models/"),
+                name=str(entry.get("displayName") or entry["name"]),
+                context_window=_int(entry.get("inputTokenLimit")),
+            )
+            for entry in entries
+            if isinstance(entry.get("name"), str)
+            and "generateContent" in cast(list[Any], entry.get("supportedGenerationMethods") or [])
+        ]
+    entries = _entries(payload, "data")
+    if entries is None:
+        return None
+    models: list[ListedModel] = []
+    for entry in entries:
+        model = entry.get("id")
+        if not isinstance(model, str) or not model:
+            continue
+        if listing == "anthropic":
+            name = str(entry.get("display_name") or model)
+            models.append(ListedModel(model=model, name=name, context_window=_int(entry.get("max_input_tokens"))))
+        elif listing == "mistral":
+            capabilities = cast(dict[str, Any], entry.get("capabilities") or {})
+            if capabilities.get("completion_chat") is not True:
+                continue
+            models.append(
+                ListedModel(
+                    model=model,
+                    name=model,
+                    context_window=_int(entry.get("max_context_length")),
+                    tools=capabilities.get("function_calling") is True,
+                    images=capabilities.get("vision") is True,
+                )
+            )
+        else:
+            kind = kind_by_name(model) if target.provider.speech else "chat"
+            # vLLM says the window it runs each model with (ADR-0159).
+            models.append(
+                ListedModel(model=model, name=model, kind=kind, context_window=_int(entry.get("max_model_len")))
+            )
+    return [listed for listed in models if not NOT_TEXT_NAMES.search(listed.model)]
+
+
+def _from_catalog(target: Target, models: list[ListedModel]) -> list[ListedModel]:
+    """What a provider's list does not say, from what the provider documents and the price catalog (ADR-0159)."""
+    known = target.provider
+    completed: list[ListedModel] = []
+    for listed in models:
+        if listed.kind != "chat":
+            completed.append(listed)
+            continue
+        listed = replace(
+            listed,
+            tools=listed.tools if listed.tools is not None else known.tools,
+            images=listed.images if listed.images is not None else known.images,
+        )
+        found = catalog_model(known.catalog, listed.model)
+        if found is not None:
+            priced = listed.currency is None and found.input_price is not None and found.output_price is not None
+            listed = replace(
+                listed,
+                context_window=listed.context_window or found.context_window,
+                input_price=found.input_price if priced else listed.input_price,
+                cached_input_price=found.cached_input_price if priced else listed.cached_input_price,
+                output_price=found.output_price if priced else listed.output_price,
+                currency="USD" if priced else listed.currency,
+            )
+        completed.append(listed)
+    return completed
+
+
+async def _details(target: Target, models: list[ListedModel]) -> list[ListedModel]:
+    """What LM Studio and llama.cpp say of their models in their own APIs: the window each runs with, and
+    whether it calls tools and sees images (ADR-0159). Only what they answer in time is used."""
+    listing = target.provider.listing
+    if listing not in ("lmstudio", "llamacpp"):
+        return models
+    limit = httpx.Timeout(DETAILS_SECONDS, connect=DETAILS_SECONDS)
+    root = server_root(target.base_url)
+    try:
+        async with connection_client(target, limit) as client:
+            path = "/api/v1/models" if listing == "lmstudio" else "/props"
+            response = await client.get(root + path, headers=_headers(target))
+            payload: object = response.json() if response.status_code == 200 else None
+    except (httpx.HTTPError, ValueError):
+        return models
+    if listing == "llamacpp":
+        details = cast(dict[str, Any], payload) if isinstance(payload, dict) else {}
+        settings = cast(dict[str, Any], details.get("default_generation_settings") or {})
+        modalities = cast(dict[str, Any], details.get("modalities") or {})
+        window, vision = _int(settings.get("n_ctx")), modalities.get("vision")
+        return [
+            replace(
+                listed,
+                context_window=window or listed.context_window,
+                images=vision if isinstance(vision, bool) else listed.images,
+            )
+            if listed.kind == "chat"
+            else listed
+            for listed in models
+        ]
+    entries = _entries(payload, "models")
+    if entries is None:
+        return models
+    shown = {str(entry.get("key")): entry for entry in entries}
+    detailed: list[ListedModel] = []
+    for listed in models:
+        entry = shown.get(listed.model)
+        if entry is None:
+            detailed.append(listed)
+            continue
+        # LM Studio says what each model is: only its language models answer with text.
+        if entry.get("type") != "llm":
+            continue
+        capabilities = cast(dict[str, Any], entry.get("capabilities") or {})
+        loaded = _entries(entry, "loaded_instances") or []
+        config = cast(dict[str, Any], loaded[0].get("config") or {}) if loaded else {}
+        tools, vision = capabilities.get("trained_for_tool_use"), capabilities.get("vision")
+        detailed.append(
+            replace(
+                listed,
+                kind="chat",
+                name=str(entry.get("display_name") or listed.name),
+                # A loaded model runs with its instance's window; another with the one it is loaded with.
+                context_window=_int(config.get("context_length")) or listed.context_window,
+                tools=tools if isinstance(tools, bool) else listed.tools,
+                images=vision if isinstance(vision, bool) else listed.images,
+            )
+        )
+    return detailed
+
+
+def pick(kind: str, models: list[ListedModel]) -> ListedModel | None:
+    """The model a tenant without a default gets from a connection (MOD-012, ADR-0069).
+
+    For OpenRouter, its most used free model that can call tools, which costs
+    nothing until an admin chooses; for another provider, the first model it lists.
+    """
+    chat = [listed for listed in models if listed.kind == "chat"]
+    if not chat:
+        return None
+    if kind == "openrouter":
+        free = [listed for listed in chat if listed.input_price == 0 and listed.output_price == 0]
+        return next((listed for listed in free if listed.tools), free[0] if free else chat[0])
+    return chat[0]
+
+
+def _request_failure(error: Exception, api_key: str | None) -> _StepError:
+    """Why a test's request failed: the connection itself, or the model's refusal (MOD-025, ADR-0159)."""
+    if isinstance(error, ModelHTTPError):
+        detail = f"HTTP {error.status_code}\n{json.dumps(error.body)[:EXCERPT_CHARS] if error.body else ''}"
+        reason = connection_failure(error) or "model_refused"
+        return _StepError(reason, f"the model answered {error.status_code}", _scrub(detail, api_key), error.status_code)
+    if isinstance(error, ModelAPIError):
+        reason = connection_failure(error) or "connection_refused"
+        return _StepError(reason, "the request did not reach the model", _scrub(str(error), api_key))
+    if isinstance(error, TimeoutError):
+        return _StepError("timeout", "the model did not answer in time", f"no answer in {CHECK_SECONDS} seconds")
+    return _StepError("model_refused", "the model did not answer", _scrub(str(error), api_key))
+
+
+async def probe(
+    target: Target, *, ask: bool = False, preferred: str | None = None
+) -> tuple[schemas.ConnectionTest, list[ListedModel], Probe]:
+    """Test a connection step by step, as a request would reach it, and list its models (MOD-013); with `ask`,
+    end with a request to a model: `preferred` when the connection offers it (MOD-025)."""
     result = Probe()
     parts = urlsplit(target.base_url)
     host = parts.hostname or ""
@@ -273,6 +519,13 @@ async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedMode
                 "timeout", f"no answer from {host}:{port}", f"connect to {addresses[0]}:{port} timed out"
             ) from None
         except OSError as error:
+            if addresses[0].is_loopback:
+                # Sibillo runs in its containers: their loopback address is not the computer's (ADR-0159).
+                raise _StepError(
+                    "loopback_unreachable",
+                    f"{host}:{port} refused the connection: it is Sibillo's own address",
+                    str(error),
+                ) from None
             raise _StepError("connection_refused", f"{host}:{port} refused the connection", str(error)) from None
         writer.close()
         return f"port {port}"
@@ -311,34 +564,74 @@ async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedMode
         return f"GET /key → {response.status_code} {response.reason_phrase}"
 
     async def list_models() -> str:
-        # OpenRouter lists chat models unless asked for the others too (ADR-0088).
-        params = (
-            {"sort": "top-weekly", "output_modalities": "text,transcription,speech"}
-            if target.kind == "openrouter"
-            else None
-        )
-        response = await _get(target, "/models", params)
-        line = f"GET {parts.path.rstrip('/')}/models → {response.status_code} {response.reason_phrase}"
-        if response.status_code in (401, 403):
+        known = target.provider
+        params: dict[str, str] | None = None
+        if known.listing == "openrouter":
+            # OpenRouter lists chat models unless asked for the others too (ADR-0088).
+            params = {"sort": "top-weekly", "output_modalities": "text,transcription,speech"}
+        elif known.listing == "anthropic":
+            params = {"limit": "1000"}
+        elif known.listing == "google":
+            params = {"pageSize": "1000"}
+        response = await _get(target, known.models_path, params)
+        line = f"GET {parts.path.rstrip('/')}{known.models_path} → {response.status_code} {response.reason_phrase}"
+        # Gemini answers 400 to a key it does not know, and says so (ADR-0159).
+        rejected = response.status_code == 400 and "API_KEY_INVALID" in response.text
+        if response.status_code in (401, 403) or rejected:
             raise _StepError("unauthorized", line, _scrub(_excerpt(response), target.api_key), response.status_code)
         if not response.is_success:
             raise _StepError("http_error", line, _scrub(_excerpt(response), target.api_key), response.status_code)
         try:
-            data = response.json().get("data")
-        except (ValueError, AttributeError):
-            data = None
-        if not isinstance(data, list):
+            payload: object = response.json()
+        except ValueError:
+            payload = None
+        models = _listed(target, payload)
+        if models is None:
             raise _StepError(
                 "not_a_model_server", f"{line}, not a model list", _scrub(_excerpt(response), target.api_key)
             )
-        entries = cast(list[Any], data)
-        if target.kind == "openrouter":
-            result.models = _openrouter_models(entries)
-        else:
-            listed = [cast(dict[str, Any], item) for item in entries if isinstance(item, dict)]
-            names = [str(item["id"]) for item in listed if item.get("id")]
-            result.models = [ListedModel(model=name, name=name, kind=kind_by_name(name)) for name in names]
+        result.models = _from_catalog(target, await _details(target, models))
         return f"{line}, {len(result.models)} models"
+
+    async def request() -> str:
+        chat = [listed for listed in result.models if listed.kind == "chat"]
+        chosen = next((listed for listed in chat if listed.model == preferred), None) or pick(target.kind, chat)
+        if chosen is None:
+            raise _StepError("not_a_model_server", "no chat model to ask", "the server lists no chat model")
+        result.asked = chosen.model
+        model = provider_model(
+            target.kind,
+            target.base_url,
+            target.api_key or NO_API_KEY,
+            private_network=target.private_network,
+            model=chosen.model,
+        )
+        settings = provider_settings(target.kind)
+        settings.update(ModelSettings(max_tokens=CHECK_TOKENS, thinking=False, timeout=CHECK_SECONDS))
+        try:
+            async with asyncio.timeout(CHECK_SECONDS):
+                response = await model_request(
+                    model,
+                    [ModelRequest.user_text_prompt(CHECK_PROMPT)],
+                    model_settings=settings,
+                    model_request_parameters=ModelRequestParameters(
+                        function_tools=[CHECK_TOOL], allow_text_output=True
+                    ),
+                )
+        except (ModelAPIError, UnexpectedModelBehavior, TimeoutError) as error:
+            raise _request_failure(error, target.api_key) from None
+        result.response = response
+        result.called_tool = any(
+            isinstance(part, ToolCallPart) and part.tool_name == CHECK_TOOL.name for part in response.parts
+        )
+        # What the provider did not say of the model, the request found (MOD-014, MOD-025).
+        if chosen.tools is None:
+            result.models = [
+                replace(listed, tools=result.called_tool) if listed is chosen else listed for listed in result.models
+            ]
+        if result.called_tool:
+            return f"{chosen.model} answered and called the tool"
+        return f"{chosen.model} answered without calling the tool"
 
     actions: list[tuple[str, Callable[[], Awaitable[str]]]] = [("resolve", find), ("connect", connect)]
     if https:
@@ -346,7 +639,17 @@ async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedMode
     if target.kind == "openrouter":
         actions.append(("authenticate", authenticate))
     actions.append(("list_models", list_models))
+    if ask:
+        actions.append(("request", request))
     for index, (name, action) in enumerate(actions):
+        if name == "request" and not any(listed.kind == "chat" for listed in result.models):
+            # A connection with no chat model has nothing to ask (MOD-025).
+            result.steps.append(
+                schemas.ConnectionTestStep.model_validate(
+                    {"step": name, "outcome": "skipped", "duration_ms": None, "detail": "No chat model to ask"}
+                )
+            )
+            continue
         try:
             await _step(result, name, action)
         except _StepError as failure:
@@ -364,9 +667,11 @@ async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedMode
                     "http_status": failure.http_status,
                     "technical_detail": _scrub(failure.technical or failure.detail, target.api_key),
                     "model_count": None,
+                    "model": result.asked,
+                    "called_tool": None,
                 }
             )
-            return test, []
+            return test, [], result
     test = schemas.ConnectionTest(
         passed=True,
         steps=result.steps,
@@ -374,8 +679,10 @@ async def probe(target: Target) -> tuple[schemas.ConnectionTest, list[ListedMode
         http_status=None,
         technical_detail=None,
         model_count=len(result.models),
+        model=result.asked,
+        called_tool=result.called_tool,
     )
-    return test, result.models
+    return test, result.models, result
 
 
 class _TestLimit:
@@ -413,6 +720,14 @@ def _connection(row: Any) -> schemas.Connection:
         else schemas.Server(product=row.server_product, version=row.server_version),
         model_count=row.model_count,
         models_refreshed_at=row.models_refreshed_at,
+        status=schemas.ConnectionStatus.model_validate(
+            {
+                "state": row.status_state or "untested",
+                "since": row.status_since,
+                "checked_at": row.status_checked_at,
+                "reason": row.status_reason,
+            }
+        ),
         created_at=row.created_at,
         updated_at=row.updated_at,
     )
@@ -444,30 +759,42 @@ def _refused(test: schemas.ConnectionTest, identity: Identity) -> errors.ApiErro
     )
 
 
+def _remote_rules(known: Provider, location: str | None, context_window: int | None) -> None:
+    """A remote provider runs remotely, and says each model's window (MOD-010, MOD-022)."""
+    if not known.remote:
+        return
+    if location == "local":
+        raise errors.invalid("/location", "remote_provider")
+    if context_window is not None:
+        raise errors.invalid("/context_window", "listed_by_provider")
+
+
 def _new_target(body: schemas.CreateConnectionRequest, identity: Identity) -> tuple[Target, str]:
-    """The target of a new connection, and where its inference runs."""
-    if body.kind == "openrouter":
-        if body.location == "local":
-            raise errors.invalid("/location", "openrouter_is_remote")
+    """The target of a new connection, and where its inference runs (MOD-010, MOD-022, ADR-0159)."""
+    known = provider(body.kind)
+    if known.remote:
         if body.api_key is None:
             raise errors.invalid("/api_key", "required")
-        if body.context_window is not None:
-            raise errors.invalid("/context_window", "listed_by_openrouter")
-        if body.image_models is not None:
-            raise errors.invalid("/image_models", "listed_by_openrouter")
-        base_url, location = str(body.base_url or OPENROUTER_URL), "remote"
+        _remote_rules(known, body.location, body.context_window)
+        # Its documented address, unless another is given, for a proxy or a test (ADR-0057).
+        base_url, location = str(body.base_url or known.base_url), "remote"
     else:
         if body.base_url is None:
             raise errors.invalid("/base_url", "required")
-        if body.location is None:
+        # A local server runs locally unless its admin says otherwise; any other server, as they say.
+        location = body.location or ("local" if known.location == "local" else None)
+        if location is None:
             raise errors.invalid("/location", "required")
-        base_url, location = str(body.base_url), body.location
-    return Target(body.kind, base_url.rstrip("/"), body.api_key, identity.instance_admin), location
+        base_url = str(body.base_url)
+    return Target(body.kind, base_url.rstrip("/"), body.api_key, identity.instance_admin, location), location
 
 
-def ollama_root(base_url: str) -> str:
-    """The root of an Ollama server, where its own API is: its address without a final `/v1` (ADR-0093)."""
+def server_root(base_url: str) -> str:
+    """The root of a server, where its own API is: its address without a final `/v1` (ADR-0093, ADR-0159)."""
     return base_url.rstrip("/").removesuffix("/v1")
+
+
+ollama_root = server_root
 
 
 async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.Server | None, list[ListedModel]]:
@@ -476,10 +803,10 @@ async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.
     Only what the server answers in time is used: anything else leaves the
     server unrecognized, or a model's capabilities unknown, as before.
     """
-    if target.kind != "openai":
+    if target.kind not in ("ollama", "openai_compatible"):
         return None, models
     root = ollama_root(target.base_url)
-    headers = {} if target.api_key is None else {"Authorization": f"Bearer {target.api_key}"}
+    headers = _headers(target)
     limit = httpx.Timeout(OLLAMA_SECONDS, connect=OLLAMA_SECONDS)
     try:
         async with connection_client(target, limit) as client:
@@ -516,13 +843,56 @@ async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.
     return schemas.Server(product="ollama", version=version[:100]), shown_models
 
 
-async def listing(target: Target) -> tuple[schemas.ConnectionTest, list[ListedModel], schemas.Server | None]:
-    """Test a connection and list its models, recognizing its server (MOD-013, MOD-019)."""
-    test, models = await probe(target)
+@dataclass(frozen=True)
+class Listing:
+    test: schemas.ConnectionTest
+    models: list[ListedModel]
+    server: schemas.Server | None
+    probe: Probe
+
+
+async def listing(target: Target, *, ask: bool = True, preferred: str | None = None) -> Listing:
+    """Test a connection, list its models, recognizing its server, and, with `ask`, ask one of them (MOD-013,
+    MOD-019, MOD-025)."""
+    test, models, probed = await probe(target, ask=ask, preferred=preferred)
     if not test.passed:
-        return test, models, None
+        return Listing(test, models, None, probed)
     server, models = await recognize(target, models)
-    return test, models, server
+    return Listing(test, models, server, probed)
+
+
+async def record_test(engine: AsyncEngine, identity: Identity, target: Target, probed: Probe) -> None:
+    """Record a test's request in the cost ledger of the admin who asked (MOD-006, MOD-025)."""
+    response = probed.response
+    if response is None or probed.asked is None:
+        return
+    cost, currency, price_source = cost_of(
+        response, location=target.location, kind=target.kind, base_url=target.base_url
+    )
+    usage = response.usage
+    async with transaction(engine, identity) as connection:
+        await connection.execute(
+            text(
+                "INSERT INTO usage_ledger (id, tenant_id, owner_id, purpose, provider, model, input_tokens,"
+                " cached_input_tokens, cache_write_tokens, output_tokens, cost, currency, price_source, created_at)"
+                " VALUES (:id, :tenant_id, :owner_id, 'connection_test', :provider, :model, :input, :cached,"
+                " :cache_write, :output, :cost, :currency, :price_source, now())"
+            ),
+            {
+                "id": uuid7(),
+                "tenant_id": identity.tenant_id,
+                "owner_id": identity.user_id,
+                "provider": target.kind,
+                "model": probed.asked,
+                "input": usage.input_tokens or 0,
+                "cached": usage.cache_read_tokens or 0,
+                "cache_write": usage.cache_write_tokens or 0,
+                "output": usage.output_tokens or 0,
+                "cost": cost,
+                "currency": currency,
+                "price_source": price_source,
+            },
+        )
 
 
 async def store_models(
@@ -532,7 +902,18 @@ async def store_models(
     models: list[ListedModel],
     server: schemas.Server | None = None,
 ) -> None:
-    """Replace the models of a connection with those just listed, and record its server (MOD-019)."""
+    """Replace the models of a connection with those just listed, and record its server (MOD-019).
+
+    Whether a model calls tools, once a test found it, stays known until its
+    provider says otherwise (MOD-025).
+    """
+    learned = {
+        row.model: row.tools
+        for row in await connection.execute(
+            text("SELECT model, tools FROM connection_models WHERE connection_id = :id AND tools IS NOT NULL"),
+            {"id": connection_id},
+        )
+    }
     await connection.execute(text("DELETE FROM connection_models WHERE connection_id = :id"), {"id": connection_id})
     for position, listed in enumerate(models, start=1):
         await connection.execute(
@@ -551,7 +932,7 @@ async def store_models(
                 "name": listed.name,
                 "position": position,
                 "context_window": listed.context_window,
-                "tools": listed.tools,
+                "tools": listed.tools if listed.tools is not None else learned.get(listed.model),
                 "reasoning": listed.reasoning,
                 "images": listed.images,
                 "kind": listed.kind,
@@ -578,26 +959,25 @@ async def store_models(
 async def _default_if_none(
     connection: AsyncConnection, connection_id: uuid.UUID, kind: str, models: list[ListedModel]
 ) -> None:
-    """Give a tenant without a default model one of the connection's models (MOD-012, ADR-0069).
-
-    For OpenRouter, its most used free model that can call tools, which costs
-    nothing until an admin chooses; for another server, the first model it lists.
-    """
-    models = [listed for listed in models if listed.kind == "chat"]
-    if not models or await default_model(connection) is not None:
+    """Give a tenant without a default model one of the connection's models (MOD-012, ADR-0069)."""
+    chosen = pick(kind, models)
+    if chosen is None or await default_model(connection) is not None:
         return
-    pick = models[0]
-    if kind == "openrouter":
-        free = [listed for listed in models if listed.input_price == 0 and listed.output_price == 0]
-        pick = next((listed for listed in free if listed.tools), free[0] if free else models[0])
     await connection.execute(
-        text("UPDATE connections SET default_model = :model WHERE id = :id"), {"model": pick.model, "id": connection_id}
+        text("UPDATE connections SET default_model = :model WHERE id = :id"),
+        {"model": chosen.model, "id": connection_id},
     )
+
+
+async def _preferred(connection: AsyncConnection, connection_id: uuid.UUID | None) -> str | None:
+    """The tenant's default model, when it is the connection's: the model its test asks (MOD-025)."""
+    default = await default_model(connection)
+    return default.model if default is not None and default.connection_id == connection_id else None
 
 
 async def _read(connection: AsyncConnection, connection_id: uuid.UUID) -> schemas.Connection:
     row = (
-        await connection.execute(text(f"SELECT {COLUMNS} FROM connections c WHERE c.id = :id"), {"id": connection_id})  # noqa: S608
+        await connection.execute(text(f"SELECT {COLUMNS} {FROM_CONNECTIONS} WHERE c.id = :id"), {"id": connection_id})
     ).one_or_none()
     if row is None:
         raise errors.not_found()
@@ -619,7 +999,11 @@ async def create_connection(
         raise errors.invalid("/location", "local_needs_instance_admin")
     # Creating tests the connection, which counts toward the limit (T-31, ADR-0128).
     _LIMIT.take(identity.tenant_id)
-    test, models, server = await listing(target)
+    async with transaction(engine, identity) as connection:
+        preferred = await _preferred(connection, None)
+    listed = await listing(target, preferred=preferred)
+    await record_test(engine, identity, target, listed.probe)
+    test, models, server = listed.test, listed.models, listed.server
     if not test.passed:
         raise _refused(test, identity)
     connection_id = uuid7()
@@ -639,10 +1023,9 @@ async def create_connection(
                     "kind": body.kind,
                     "base_url": target.base_url,
                     "location": location,
-                    # The server decides its window; until the admin says, 8192 (ADR-0073).
-                    "context_window": None
-                    if body.kind == "openrouter"
-                    else body.context_window or DEFAULT_CONTEXT_WINDOW,
+                    # A remote provider says each model's window; a server's, until the admin says, is 8192
+                    # where the server does not say (ADR-0073, ADR-0159).
+                    "context_window": None if target.provider.remote else body.context_window or DEFAULT_CONTEXT_WINDOW,
                     "image_models": body.image_models or [],
                     "key": None if body.api_key is None else encrypt(secret, connection_id, body.api_key),
                     "private_network": target.private_network,
@@ -650,6 +1033,7 @@ async def create_connection(
             )
             await store_models(connection, identity.tenant_id, connection_id, models, server)
             await _default_if_none(connection, connection_id, body.kind, models)
+            await set_status(connection, identity.tenant_id, connection_id, None)
             return await _read(connection, connection_id)
     except DBAPIError as error:
         if (refusal := _unique(error)) is not None:
@@ -664,7 +1048,7 @@ async def list_connections(identity: Authenticated, engine: Engine) -> schemas.C
         rows = (
             await connection.execute(
                 # Names sort as people read them, at query time; the database orders by code point (ADR-0156).
-                text(f'SELECT {COLUMNS} FROM connections c ORDER BY c.name COLLATE "und-x-icu", c.id')  # noqa: S608
+                text(f'SELECT {COLUMNS} {FROM_CONNECTIONS} ORDER BY c.name COLLATE "und-x-icu", c.id')
             )
         ).all()
     return schemas.ConnectionList(items=[_connection(row) for row in rows])
@@ -683,7 +1067,7 @@ async def _stored_target(connection: AsyncConnection, connection_id: uuid.UUID, 
     if row is None:
         raise errors.not_found()
     key = None if row.api_key_ciphertext is None else decrypt(secret, row.id, bytes(row.api_key_ciphertext))
-    return row, Target(row.kind, row.base_url, key, row.private_network)
+    return row, Target(row.kind, row.base_url, key, row.private_network, row.location)
 
 
 @router.patch("/tenant/connections/{connection_id}", response_model=schemas.Connection)
@@ -703,12 +1087,7 @@ async def update_connection(
             raise errors.invalid(f"/{name}", "null")
     async with transaction(engine, identity) as connection:
         row, target = await _stored_target(connection, connection_id, secret)
-    if row.kind == "openrouter" and body.location == "local":
-        raise errors.invalid("/location", "openrouter_is_remote")
-    if row.kind == "openrouter" and "context_window" in present:
-        raise errors.invalid("/context_window", "listed_by_openrouter")
-    if row.kind == "openrouter" and "image_models" in present:
-        raise errors.invalid("/image_models", "listed_by_openrouter")
+    _remote_rules(target.provider, body.location, body.context_window if "context_window" in present else None)
     if "base_url" in present and str(body.base_url).rstrip("/") == target.base_url:
         # The same address is no change: the key stays where it was given (ADR-0117).
         present = present - {"base_url"}
@@ -718,20 +1097,27 @@ async def update_connection(
         if target.api_key is not None and "api_key" not in present:
             raise errors.invalid("/api_key", "required_with_new_address")
         # A new address is private only when the instance admin sets it (MOD-009).
-        target = Target(target.kind, str(body.base_url).rstrip("/"), target.api_key, identity.instance_admin)
+        target = replace(target, base_url=str(body.base_url).rstrip("/"), private_network=identity.instance_admin)
     if "api_key" in present:
-        target = Target(target.kind, target.base_url, body.api_key, target.private_network)
+        if body.api_key is None and target.provider.remote:
+            raise errors.invalid("/api_key", "required")
+        target = replace(target, api_key=body.api_key)
     # Only an address the instance admin set may be local (ADR-0128).
     location_after = body.location if "location" in present else row.location
+    target = replace(target, location=location_after)
     if location_after == "local" and not target.private_network:
         raise errors.invalid("/location", "local_needs_instance_admin")
     models: list[ListedModel] | None = None
     server: schemas.Server | None = None
     if "base_url" in present or "api_key" in present:
         _LIMIT.take(identity.tenant_id)
-        test, models, server = await listing(target)
-        if not test.passed:
-            raise _refused(test, identity)
+        async with transaction(engine, identity) as connection:
+            preferred = await _preferred(connection, connection_id)
+        listed = await listing(target, preferred=preferred)
+        await record_test(engine, identity, target, listed.probe)
+        if not listed.test.passed:
+            raise _refused(listed.test, identity)
+        models, server = listed.models, listed.server
     changes: dict[str, object] = {}
     if "name" in present:
         changes["name"] = body.name
@@ -759,6 +1145,7 @@ async def update_connection(
             if models is not None:
                 await store_models(connection, identity.tenant_id, connection_id, models, server)
                 await _default_if_none(connection, connection_id, row.kind, models)
+                await set_status(connection, identity.tenant_id, connection_id, None)
             return await _read(connection, connection_id)
     except DBAPIError as error:
         if (refusal := _unique(error)) is not None:
@@ -783,22 +1170,31 @@ async def test_connection(
     _check_admin(identity)
     async with transaction(engine, identity) as connection:
         _, target = await _stored_target(connection, connection_id, secret)
+        preferred = await _preferred(connection, connection_id)
     _LIMIT.take(identity.tenant_id)
-    test, models, server = await listing(target)
-    if test.passed:
-        async with transaction(engine, identity) as connection:
-            await store_models(connection, identity.tenant_id, connection_id, models, server)
-            await _default_if_none(connection, connection_id, target.kind, models)
-    return shown_to(identity, test)
+    listed = await listing(target, preferred=preferred)
+    await record_test(engine, identity, target, listed.probe)
+    async with transaction(engine, identity) as connection:
+        if listed.test.passed:
+            await store_models(connection, identity.tenant_id, connection_id, listed.models, listed.server)
+            await _default_if_none(connection, connection_id, target.kind, listed.models)
+        # The test says whether the connection works (MOD-024).
+        await set_status(connection, identity.tenant_id, connection_id, listed.test.reason)
+    return shown_to(identity, listed.test)
 
 
 @router.post("/tenant/connection-tests", response_model=schemas.ConnectionTest)
-async def test_new_connection(body: schemas.CreateConnectionRequest, identity: Authenticated) -> schemas.ConnectionTest:
+async def test_new_connection(
+    body: schemas.CreateConnectionRequest, identity: Authenticated, engine: Engine
+) -> schemas.ConnectionTest:
     _check_admin(identity)
     target, _ = _new_target(body, identity)
     _LIMIT.take(identity.tenant_id)
-    test, _ = await probe(target)
-    return shown_to(identity, test)
+    async with transaction(engine, identity) as connection:
+        preferred = await _preferred(connection, None)
+    listed = await listing(target, preferred=preferred)
+    await record_test(engine, identity, target, listed.probe)
+    return shown_to(identity, listed.test)
 
 
 async def offered(connection: AsyncConnection, choice: schemas.ModelChoice, kind: schemas.ModelKind = "chat") -> bool:
@@ -946,12 +1342,13 @@ async def _refresh_stale(engine: AsyncEngine, identity: Identity, secret: bytes)
         ).all()
     for row in stale:
         key = None if row.api_key_ciphertext is None else decrypt(secret, row.id, bytes(row.api_key_ciphertext))
-        test, models, server = await listing(Target(row.kind, row.base_url, key, row.private_network))
-        if not test.passed:
-            logger.info("the models of connection %s could not be listed: %s", row.id, test.reason)
+        # The daily listing asks no model (ADR-0159).
+        listed = await listing(Target(row.kind, row.base_url, key, row.private_network), ask=False)
+        if not listed.test.passed:
+            logger.info("the models of connection %s could not be listed: %s", row.id, listed.test.reason)
             continue
         async with transaction(engine, acting) as connection:
-            await store_models(connection, identity.tenant_id, row.id, models, server)
+            await store_models(connection, identity.tenant_id, row.id, listed.models, listed.server)
 
 
 _REFRESHING: set[asyncio.Task[None]] = set()
@@ -979,8 +1376,8 @@ async def list_models(identity: Authenticated, engine: Engine, secret: SecretKey
             await connection.execute(
                 text(
                     "SELECT m.connection_id, c.name AS connection_name, c.location, m.model, m.name,"  # noqa: S608
-                    # The smaller of the connection's window and the one its server runs the model with (MOD-019).
-                    " least(coalesce(c.context_window, m.context_window), s.context_window) AS context_window,"
+                    # The smaller of the model's window and the one its server runs it with (MOD-019, ADR-0159).
+                    f" least({WINDOW}, s.context_window) AS context_window,"
                     " s.context_window AS served_context_window,"
                     " m.tools, m.reasoning, m.kind, m.voices, m.input_price, m.cached_input_price, m.output_price,"
                     f" m.currency, {IMAGES} AS images,"

@@ -296,12 +296,8 @@
   },
   "connection": {
     "title": "Afegeix una connexió",
-    "kind": "Tipus de connexió",
-    "openrouter": "OpenRouter",
-    "server": "El teu propi servidor",
     "name": "Nom",
     "address": "Adreça",
-    "addressHint": "Ollama, llama.cpp, vLLM o LM Studio, com ara http://192.168.1.10:11434/v1. Les adreces de la teva xarxa només funcionen per a l'administrador del servidor.",
     "apiKey": "Clau API",
     "apiKeyOptional": "Clau de l'API (opcional)",
     "where": "On s'executa",

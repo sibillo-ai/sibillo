@@ -36,6 +36,7 @@ CONTRACT_TABLES = (
     "connections",
     "connection_models",
     "served_context_windows",
+    "connection_statuses",
     "tenant_mcp_settings",
     "mcp_servers",
     "mcp_server_tools",
@@ -416,7 +417,12 @@ TABLES = [
       id uuid PRIMARY KEY,
       tenant_id uuid NOT NULL REFERENCES tenants (id),
       name text NOT NULL CHECK (name <> ''),
-      kind text NOT NULL CHECK (kind IN ('openrouter', 'openai')),
+      -- The provider (MOD-022, ADR-0159).
+      kind text NOT NULL CHECK (kind IN (
+        'openrouter', 'openai', 'anthropic', 'google', 'mistral', 'deepseek', 'xai',
+        'groq', 'cerebras', 'together', 'fireworks', 'moonshot', 'zai', 'alibaba',
+        'ollama', 'dwarfstar', 'lmstudio', 'llamacpp', 'vllm', 'openai_compatible'
+      )),
       base_url text NOT NULL,
       location text NOT NULL CHECK (location IN ('local', 'remote')),
       api_key_ciphertext bytea,
@@ -431,15 +437,19 @@ TABLES = [
       -- The models of a server that a tenant admin says accept images (MOD-020, ADR-0110).
       image_models text[] NOT NULL DEFAULT '{}' CHECK (cardinality(image_models) <= 200),
       models_refreshed_at timestamptz,
-      -- The server behind a connection of kind `openai`, when recognized (MOD-019, ADR-0093).
+      -- The server behind a connection of kind `ollama` or `openai_compatible`, when recognized (MOD-019,
+      -- ADR-0093).
       server_product text CHECK (server_product IN ('ollama')),
       server_version text CHECK (server_version <> ''),
       created_at timestamptz NOT NULL,
       updated_at timestamptz NOT NULL,
       UNIQUE (tenant_id, name),
       UNIQUE (tenant_id, id),
-      -- OpenRouter's inference is always remote (MOD-010).
-      CHECK (kind <> 'openrouter' OR location = 'remote'),
+      -- A remote provider's inference is always remote (MOD-010, ADR-0159).
+      CHECK (location = 'remote' OR kind NOT IN (
+        'openrouter', 'openai', 'anthropic', 'google', 'mistral', 'deepseek', 'xai',
+        'groq', 'cerebras', 'together', 'fireworks', 'moonshot', 'zai', 'alibaba'
+      )),
       CHECK ((speech_model IS NULL) = (speech_voice IS NULL)),
       CHECK ((server_product IS NULL) = (server_version IS NULL))
     )
@@ -484,6 +494,22 @@ TABLES = [
       observed_at timestamptz NOT NULL,
       PRIMARY KEY (connection_id, model),
       FOREIGN KEY (tenant_id, connection_id) REFERENCES connections (tenant_id, id) ON DELETE CASCADE
+    )
+    """,
+    # Whether each connection works, as its last test or model request found it (MOD-024, ADR-0159).
+    """
+    CREATE TABLE connection_statuses (
+      tenant_id uuid NOT NULL,
+      connection_id uuid PRIMARY KEY,
+      state text NOT NULL CHECK (state IN ('working', 'failing')),
+      since timestamptz NOT NULL,
+      reason text CHECK (reason IN (
+        'name_not_found', 'connection_refused', 'timeout', 'tls_untrusted', 'address_not_allowed', 'http_error',
+        'unauthorized', 'not_a_model_server', 'loopback_unreachable', 'model_refused'
+      )),
+      checked_at timestamptz NOT NULL,
+      FOREIGN KEY (tenant_id, connection_id) REFERENCES connections (tenant_id, id) ON DELETE CASCADE,
+      CHECK ((reason IS NOT NULL) = (state = 'failing'))
     )
     """,
     # Whether a household's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041,
@@ -1000,7 +1026,9 @@ TABLES = [
       owner_id uuid NOT NULL,
       conversation_id uuid,
       run_id uuid,
-      purpose text NOT NULL CHECK (purpose IN ('run', 'title', 'compaction', 'speech', 'memory', 'delegation')),
+      purpose text NOT NULL CHECK (
+        purpose IN ('run', 'title', 'compaction', 'speech', 'memory', 'delegation', 'connection_test')
+      ),
       provider text NOT NULL,
       model text NOT NULL,
       input_tokens bigint NOT NULL DEFAULT 0 CHECK (input_tokens >= 0),
@@ -2156,10 +2184,11 @@ APPLICATION_POLICIES = [
             ("DELETE", f"USING ({EGRESS_WRITER})"),
         )
     ),
-    # Any user of the household records what the server said, for their own runs (ADR-0093).
+    # Any user of the household records what the server said, and whether the connection answered, for their
+    # own runs (ADR-0093, ADR-0159).
     *(
-        f"CREATE POLICY served_context_windows_app_{operation.lower()} ON served_context_windows"
-        f" FOR {operation} TO sibillo_app {clause}"
+        f"CREATE POLICY {table}_app_{operation.lower()} ON {table} FOR {operation} TO sibillo_app {clause}"
+        for table in ("served_context_windows", "connection_statuses")
         for operation, clause in (
             ("SELECT", "USING (tenant_id = app_tenant_id())"),
             ("INSERT", "WITH CHECK (tenant_id = app_tenant_id())"),
@@ -2329,7 +2358,7 @@ PRIVILEGES = [
     "GRANT SELECT, INSERT, UPDATE ON tenant_mcp_settings TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON mcp_servers, mcp_server_tools, mcp_credentials TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON mcp_sign_ins TO sibillo_app",
-    "GRANT SELECT, INSERT, UPDATE ON served_context_windows TO sibillo_app",
+    "GRANT SELECT, INSERT, UPDATE ON served_context_windows, connection_statuses TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON mcp_server_events, tasks, task_triggers, task_firings TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON task_grants TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON tool_permissions TO sibillo_app",
