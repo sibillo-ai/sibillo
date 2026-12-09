@@ -21,31 +21,41 @@ unless you say so.
 
 ## What it does
 
-- 👨‍👩‍👧 **One server for everyone.** Your family, your flatmates or your small
-  team: everyone has their own chats, memory, files and budget, kept apart
-  by the database itself.
-- 🧰 **Gets things done.** Searches the web, reads pages, runs code, installs
-  software, and makes documents, PDFs and charts.
-- 📦 **A sandbox for every conversation.** Isolated by gVisor, with no
-  secrets inside, no way into your local network, and the internet only when
-  you allow it.
-- 🛡️ **Hard to turn against you.** It keeps track of what each chat has read,
-  and asks you before anything could leave.
-- ⏰ **Works while you sleep.** Tasks on a schedule, a webhook or an event:
-  a press review every morning, a word when something happens.
-- 🔌 **Connected on your terms.** Home Assistant, GitHub and any MCP service,
-  and your own Linux machines, with approvals you control.
-- 🧠 **Your models.** Ollama, llama.cpp, vLLM, LM Studio or OpenRouter, local
-  and remote side by side.
-- 🎙️ **Talk to it.** Dictate, listen to answers, or go hands-free in the car.
-- 🌍 **Anywhere.** Any browser, on the phone or the computer, in 53
-  languages.
-- 🔒 **Nothing phones home.** No telemetry and no update checks: see
+- 🐳 **Self-hosted with one command.** `docker compose up` on any Linux
+  server with Docker. gVisor comes inside the images: nothing else to
+  install. See the [quick start](#quick-start).
+- 📦 **A sandbox for every conversation.** The assistant installs software
+  and runs code in a sandbox of its own, isolated by gVisor, with no secrets
+  inside, no network until you allow it, and never your local network.
+- 🧠 **Any model, local or remote.** Your own Ollama, llama.cpp, vLLM,
+  LM Studio or any OpenAI-compatible server, or OpenRouter, side by side.
+- 🔎 **Searches the web, privately.** Through its own SearXNG: search
+  engines see your server's address and the query, never who asked. Then it
+  reads and browses the pages it finds.
+- 🔌 **Your services, through MCP.** Home Assistant, GitHub, your mail and
+  calendar, or any MCP server. You choose which tools it may use, and it
+  asks before every call.
+- 🎙️ **Talk to it.** Dictate, listen to answers, or go hands-free in the
+  car. With your own speech server, your voice never leaves your network.
+
+And much more:
+
+- 👨‍👩‍👧 **One server for everyone:** your family, your flatmates or your small
+  team, each with their own chats, memory, files and budget, kept apart by
+  the database itself.
+- ⏰ **Tasks while you sleep,** on a schedule, a webhook or an event.
+- 🖥️ **Your own Linux machines,** with every command approved by you.
+- 📄 **Work you can keep:** documents, PDFs, data and charts.
+- 🛡️ **Hard to turn against you:** it tracks what each chat has read, and
+  asks you before anything could leave.
+- 🌍 **Any browser, 53 languages,** on the phone or the computer.
+- 🔒 **Nothing phones home:** no telemetry and no update checks; see
   [what leaves your server](#what-leaves-your-server). Encrypted backups
   every night.
 
 ## Quick start
 
+Sibillo runs with `docker compose up`; the other commands only prepare it.
 On a Linux server, x86_64 or arm64, with Docker Engine running as root and a
 recent Compose plugin, in an empty directory:
 
