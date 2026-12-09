@@ -11,12 +11,12 @@ Sign in to the web app as the administrator, open **Settings**, then
   most used first.
 - **Your own server**, such as Ollama, llama.cpp, vLLM or LM Studio, needs
   its address, like `http://192.168.1.10:11434/v1`, and brings every model it
-  serves. Addresses on your home network work only for the server's
+  serves. Addresses on your local network work only for the server's
   administrator, the account `setup` created (MOD-009).
 
 The connection is tested step by step before it is saved; if it fails, the
-test says which step failed and why. Then choose the **Default model** that
-new conversations start with. Anyone in the household can switch models in a
+test says which step failed and why. Then choose the **Default model for
+everyone** that new conversations start with. Anyone can switch models in a
 conversation, from the message box. API keys are stored encrypted and never
 shown again, and a key is sent only to the address it was given for: moving
 a server that has a key to a new address asks for the key again, or for its
@@ -46,7 +46,7 @@ is recorded as it is, in US dollars.
 
 Voice turns need a model that transcribes and a model that reads aloud
 (UX-005, ADR-0088). They come from your connections, like chat models: in
-**Settings**, then **Models**, choose the household's **Transcription model**
+**Settings**, then **Models**, choose the **Transcription model**
 and **Speech model**, with its voice. Then the message box offers **Dictate**
 and **Hands-free**, and every answer **Read aloud**. The assistant is told
 when a message was dictated, so it reads past misheard words, and in
@@ -54,9 +54,9 @@ hands-free mode that its answer will be read aloud, so it writes it for
 listening.
 
 - **OpenRouter** lists its transcription and speech models and their voices.
-  Your voice then leaves the household, as the settings and the hands-free
+  Your voice then leaves your network, as the settings and the hands-free
   screen say.
-- **Your own speech server** keeps it at home: any server with
+- **Your own speech server** keeps it on your network: any server with
   OpenAI-compatible `/audio/transcriptions` and `/audio/speech`, such as
   [speaches](https://github.com/speaches-ai/speaches) (Whisper with Piper or
   Kokoro voices) or [LocalAI](https://github.com/mudler/LocalAI). Add it as a

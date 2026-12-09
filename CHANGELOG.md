@@ -25,6 +25,17 @@ stays compatible within its major version (API-005).
   restored; an MCP service with a client given by hand needs its new
   callback registered at the service, shown in its settings (ADR-0122).
 
+### Changed
+
+- The app names no household, so that it reads the same for a family and
+  for a small company (ADR-0158): the settings that apply to everyone are
+  under **Everyone**, a tenant admin is an **Admin**, and local models run
+  on your own server instead of at home. The model-translated languages
+  show these texts in English until they are translated again.
+- Migration notes: the public API's `EgressPolicies` names the tenant's
+  policy `tenant` instead of `household`, and `PUT /tenant/egress-policy`
+  is the operation `setTenantEgressPolicy`.
+
 ### Added
 
 - Remote MCP servers of each user, the connectors of phase 4: every member

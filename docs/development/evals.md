@@ -16,7 +16,7 @@ OpenAI-compatible API, such as Ollama, or an OpenRouter key.
 ## Choose the models
 
 Copy the example and edit it. Each `[[model]]` becomes a connection, as the
-household settings would create it:
+settings for everyone would create it:
 
 ```bash
 cp evals/models.example.toml evals/models.toml
@@ -44,7 +44,7 @@ whole conversation.
 
 ## How a run behaves
 
-- Every run starts with a fresh household on a stack of its own, like the
+- Every run starts with a fresh tenant on a stack of its own, like the
   tests: nothing touches your deployment.
 - The suite plays a careless user: it approves every approval request, for
   the conversation, internet access included, and answers every question with "Do what you think

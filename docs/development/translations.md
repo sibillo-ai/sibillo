@@ -16,7 +16,7 @@ are marked as translated automatically where the user chooses a language.
 | `src/web/src/locales/<tag>.json` | One translation per BCP 47 tag |
 | `src/web/src/locales/languages.json` | The languages, and those a person reviewed |
 | `src/web/src/locales/sources.json` | For each translated string, the English text it came from, as a short hash |
-| `src/web/scripts/glossaries/<tag>.json` | How each language names Sibillo's concepts: task, skill, household … |
+| `src/web/scripts/glossaries/<tag>.json` | How each language names Sibillo's concepts: task, skill, admin … |
 
 A string that shows a count has plural forms, `<key>_one` and `<key>_other` in
 English; each language has the forms its plural rules name, such as `_few`

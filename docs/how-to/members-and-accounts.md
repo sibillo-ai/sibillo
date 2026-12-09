@@ -1,10 +1,10 @@
-# Household accounts
+# Members and accounts
 
 Members, passwords, budgets, passkeys and signing in through your own identity provider.
 
 ## Passwords
 
-A household's administrator adds each member in **Settings**, then
+An administrator adds each member in **Settings**, then
 **Members**, with a username, a name and a first password (AUTH-002,
 UX-044). That password only signs them in the first time: the
 app then asks them to choose their own and shows nothing else until they do,
@@ -33,7 +33,7 @@ deletes their own account or the instance administrator's.
 
 On a member's page, an administrator also limits what the member's requests
 use: a cost, such as 5 US dollars a week, on remote models, and a number of
-tokens, such as two million a month, on the household's own models, each
+tokens, such as two million a month, on your own models, each
 per day, week from Monday or month, starting at midnight in the
 administrator's time zone (MOD-004, ADR-0145). Once a limit is reached, no
 request of that kind is sent until the period ends: a new message is
@@ -63,7 +63,7 @@ passkeys, and refuses the others. Then each person adds a passkey in
 **Settings**, then **Security**, once on each device they use.
 
 A passkey that is lost, with the phone it was on, never locks anyone out: a
-household's administrator removes a member's passkeys in **Settings**, then
+administrator removes a member's passkeys in **Settings**, then
 **Members**, and the member signs in with their password again. An
 administrator cannot remove their own passkeys there, nor the instance
 administrator's, so that a stolen session cannot weaken them (ADR-0131). The
@@ -73,9 +73,9 @@ instance administrator's own are removed on the server:
 docker compose run --rm setup sibillo_server remove-passkeys YOUR-USERNAME
 ```
 
-## Your household's identity provider
+## Your identity provider
 
-A household that runs an identity provider, such as Authelia, Authentik,
+If you run an identity provider, such as Authelia, Authentik,
 Kanidm or Keycloak, can let each person sign in through it, with the
 factors it asks for (AUTH-003, AUTH-015, ADR-0152). Register Sibillo there
 as an OpenID Connect client with the authorization code flow, the redirect

@@ -39,7 +39,7 @@ a disk of its own, the quota plus 10% and 32 MiB, and a write beyond it fails
 inside the sandbox; everything outside the workspace is limited to 4 GiB
 (`SIBILLO_SANDBOX_DISK_MB`), for the length of an answer. Disks are sparse
 files under Docker's volumes: they take the space their files use, not their
-size, so a household can promise more than the server holds; size the quota
+size, so you can promise more than the server holds; size the quota
 with the number of conversations in mind. Raising the quota grows existing
 disks; lowering it applies to new conversations only. Workspaces from before
 these limits are converted the first time they are used, keeping their files.
@@ -76,7 +76,7 @@ them, and those without a third identifier in their name can be removed.
 ## Memory
 
 The assistant remembers what each person would want it to know in their
-other chats, such as who is in the household or how they like answers, and
+other chats, such as the people in their life or how they like answers, and
 says so in the chat whenever it remembers, changes or forgets something
 (MEM-007, ADR-0095). Everything it remembers is listed in **Settings**, then
 **Memory**, where each person edits or deletes any of it, adds their own, or

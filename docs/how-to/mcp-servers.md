@@ -5,7 +5,7 @@ Connect the assistant to your own services: your mail, your calendar, Home Assis
 The assistant can use the tools of services that speak the Model Context
 Protocol over Streamable HTTP (AGT-019, ADR-0157). Each person adds the
 servers they use, for themselves alone: nobody else sees them, uses them or
-reads their account, the household's administrators included.
+reads their account, administrators included.
 
 ## Adding a server
 
@@ -48,7 +48,7 @@ reviewed again, as a tool is.
 ### Signing in with OAuth
 
 Signing in needs `SIBILLO_PUBLIC_ORIGIN` (see
-[Passkeys](household-accounts.md#passkeys)). Sibillo finds the service's
+[Passkeys](members-and-accounts.md#passkeys)). Sibillo finds the service's
 sign-in on its own. A service that reads Client ID Metadata Documents, such
 as Home Assistant, fetches Sibillo's own description of that server's
 client from `SIBILLO_PUBLIC_ORIGIN` followed by `/v1/mcp-client/` and the
@@ -59,17 +59,17 @@ rest, such as GitHub, create an OAuth app at the service, add the server
 with **Sign in to the service** and the app's client ID, then set the app's
 callback to the one Sibillo shows for that server.
 
-## For the household's administrators
+## For administrators
 
 In **Settings**, then **MCP servers**, a tenant administrator decides
-whether the household's members may use MCP servers at all (AGT-029). When
+whether members may use MCP servers at all (AGT-029). When
 off, nobody's servers are used, their events start no task, and none can be
 added; each person still sees and removes their own. To keep one member
 from servers, deny them **External communication** in **Tool permissions**:
 it takes away every server's tools, and adding one.
 
 A server's address is a public `https` one, checked when Sibillo connects,
-unless the instance's administrator added it. Services on the household's
+unless the instance's administrator added it. Services on your local
 network, such as `http://homeassistant.local:8123`, are opened to every
 member by the instance's administrator, who lists their origins under
 **Internal origins** (AGT-041): an origin is `http` or `https`, a host and a

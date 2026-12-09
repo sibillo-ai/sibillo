@@ -4,10 +4,10 @@
 
 # Sibillo
 
-**A private AI assistant for your whole household, on your own server.**
+**The personal AI assistant you can self-host and trust.**
 
 It searches the web, writes documents, runs code and works while you sleep:
-each conversation in a sandbox of its own, and nothing leaves your home
+each conversation in a sandbox of its own, and nothing leaves your network
 unless you say so.
 
 [![CI](https://github.com/sibillo-ai/sibillo/actions/workflows/ci.yml/badge.svg)](https://github.com/sibillo-ai/sibillo/actions/workflows/ci.yml)
@@ -17,16 +17,17 @@ unless you say so.
 
 </div>
 
-<img src="docs/images/hero-dark.png" alt="Sibillo in the browser: a conversation where the assistant analysed a year of electricity bills from an attached file, ran its analysis in the sandbox and made a chart, which is open in the files panel beside the chat. The household's other chats sit in Home and School folders on the left.">
+<img src="docs/images/hero-dark.png" alt="Sibillo in the browser: a conversation where the assistant analysed a year of electricity bills from an attached file, ran its analysis in the sandbox and made a chart, which is open in the files panel beside the chat. The user's other chats sit in Home and School folders on the left.">
 
 ## What it does
 
-- 👨‍👩‍👧 **One server, the whole household.** Everyone has their own chats,
-  memory, files and budget, kept apart by the database itself.
+- 👨‍👩‍👧 **One server for everyone.** Your family, your flatmates or your small
+  team: everyone has their own chats, memory, files and budget, kept apart
+  by the database itself.
 - 🧰 **Gets things done.** Searches the web, reads pages, runs code, installs
   software, and makes documents, PDFs and charts.
 - 📦 **A sandbox for every conversation.** Isolated by gVisor, with no
-  secrets inside, no way into your home network, and the internet only when
+  secrets inside, no way into your local network, and the internet only when
   you allow it.
 - 🛡️ **Hard to turn against you.** It keeps track of what each chat has read,
   and asks you before anything could leave.
@@ -57,7 +58,7 @@ docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibil
 # Download the images and start Sibillo
 docker compose up --detach --wait
 
-# Name your household and create its first administrator
+# Name your tenant, such as your family or your company, and create its first administrator
 docker compose run --rm setup
 ```
 
@@ -169,7 +170,7 @@ A checkout updates with `git pull` and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
-  <img src="docs/images/architecture-light.svg" alt="Every member of the household reaches Sibillo on your server over HTTPS. Sibillo talks to the models you choose and to approved services, and runs code in a gVisor sandbox per conversation; a network guard lets sandboxes reach the internet only when you allow it, and your home network never.">
+  <img src="docs/images/architecture-light.svg" alt="Everyone reaches Sibillo on your server over HTTPS. Sibillo talks to the models you choose and to approved services, and runs code in a gVisor sandbox per conversation; a network guard lets sandboxes reach the internet only when you allow it, and your local network never.">
 </picture>
 
 ## What leaves your server
@@ -179,7 +180,7 @@ update checks. The server connects only to what you chose, and tests check
 that it reaches nothing else:
 
 - 🧠 **The models you connect.** A remote provider receives what its model
-  is sent; models on your own network keep everything at home.
+  is sent; models on your own network keep everything there.
 - 🔎 **Search engines, through your own SearXNG.** They see your server's
   address and the query, never who asked.
 - 🔌 **The services you add**, such as Home Assistant or GitHub, and their
@@ -190,13 +191,13 @@ that it reaches nothing else:
 
 A chat's sandbox has no network at all until you allow internet access.
 Then it reaches the internet, for web pages and packages, but never your
-home network, and resolves names only through one public resolver, Quad9
+local network, and resolves names only through one public resolver, Quad9
 by default. The web app loads nothing from other sites: no CDN, no web
 fonts, no analytics.
 
 ## Security
 
-Sibillo is built to hold a family's private data and to run code a model
+Sibillo is built to hold private data and to run code a model
 wrote after reading the internet. Every user's data is scoped by Postgres
 row-level security; every conversation runs in its own gVisor sandbox,
 behind a firewall it cannot touch; credentials never enter a sandbox; and
@@ -211,7 +212,7 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 |---|---|
 | [Models and voice](docs/how-to/models-and-voice.md) | Ollama, other servers and OpenRouter; transcription and speech |
 | [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
-| [Household accounts](docs/how-to/household-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
+| [Members and accounts](docs/how-to/members-and-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
 | [Using Sibillo](docs/how-to/everyday-use.md) | Internet access, files, memory, skills, search, notifications |
 | [MCP servers](docs/how-to/mcp-servers.md) | Your mail, calendar, Home Assistant and other services |
 | [Tasks](docs/how-to/tasks.md) | Schedules, webhooks, events and grants |

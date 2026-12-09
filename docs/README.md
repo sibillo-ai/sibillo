@@ -10,7 +10,7 @@ backing up and restoring. The guides below cover the rest.
 |---|---|
 | [Models and voice](how-to/models-and-voice.md) | Connecting Ollama, other servers and OpenRouter; transcription and speech |
 | [Reach it from other devices](how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
-| [Household accounts](how-to/household-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
+| [Members and accounts](how-to/members-and-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
 | [Using Sibillo](how-to/everyday-use.md) | Internet access, sandboxes and files, memory, skills, search, delegation, notifications, languages |
 | [MCP servers](how-to/mcp-servers.md) | Your mail, calendar, Home Assistant and other services, each person's own |
 | [Tasks](how-to/tasks.md) | Schedules, webhooks, events and grants |
