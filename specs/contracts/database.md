@@ -770,7 +770,7 @@ It never contains content.
 | `tenant_id`, `owner_id` | uuid | the user the request was made for; (`tenant_id`, `owner_id`) references `users` |
 | `conversation_id` | uuid | null for requests outside a conversation; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
 | `run_id` | uuid | null outside a run; (`tenant_id`, `owner_id`, `run_id`) references `runs` on delete set null (`run_id`) |
-| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory` or `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) |
+| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory`, `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) or `connection_test` (the request of a connection test, for the admin who asked, MOD-025) |
 | `provider`, `model` | text | not null; the host of the connection's address and the model's name (MOD-005) |
 | `input_tokens`, `cached_input_tokens`, `cache_write_tokens`, `output_tokens` | bigint | not null, default 0 |
 | `cost` | numeric(20, 10) | null when the price is unknown |
@@ -876,26 +876,26 @@ rewinding a conversation keeps them; they are deleted with their user.
 
 ### `connections`
 
-A tenant's access to one provider (MOD-008, ADR-0069).
+A tenant's access to one provider (MOD-008, MOD-022, ADR-0069, ADR-0159).
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id` | uuid | not null, references `tenants` |
 | `name` | text | not null; unique within the tenant |
-| `kind` | text | not null; `openrouter` or `openai` |
+| `kind` | text | not null; the provider, one of the API's `ConnectionKind` values (ADR-0159) |
 | `base_url` | text | not null; the address of the API |
-| `location` | text | not null; `local` or `remote`, always `remote` for `openrouter` (MOD-010) |
+| `location` | text | not null; `local` or `remote`, always `remote` for a remote provider (MOD-010) |
 | `api_key_ciphertext` | bytea | the API key, encrypted with AES-256-GCM under `SIBILLO_SECRET_KEY` (ADR-0051); null when the server needs no key |
 | `private_network` | boolean | not null, default false; true when `base_url` was set by a user who is the instance admin (MOD-009) |
 | `default_model` | text | the model of this connection that new conversations start with; at most one connection per tenant has one (MOD-012) |
 | `transcription_model` | text | the model of this connection that transcribes the tenant's spoken turns; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_model` | text | the model of this connection that reads aloud for the tenant; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_voice` | text | the voice of `speech_model`; set exactly when it is |
-| `context_window` | integer | for `openai`, the context window of its models in tokens, at least 512, 8192 unless set; null for `openrouter` (ADR-0073) |
-| `image_models` | text[] | not null, default empty; for `openai`, the models a tenant admin says accept images, at most 200 names of at most 200 characters (MOD-020, ADR-0110) |
+| `context_window` | integer | for a local server or `openai_compatible`, the context window of its models in tokens, at least 512, 8192 unless set; null for a remote provider (ADR-0073) |
+| `image_models` | text[] | not null, default empty; the models a tenant admin says accept images, which count for those whose provider does not say, at most 200 names of at most 200 characters (MOD-020, ADR-0110) |
 | `models_refreshed_at` | timestamptz | when its models were last listed |
-| `server_product` | text | `ollama` when Sibillo recognized the server behind a connection of kind `openai`; else null (MOD-019, ADR-0093) |
+| `server_product` | text | `ollama` when Sibillo recognized the server behind a connection of kind `ollama` or `openai_compatible`; else null (MOD-019, ADR-0093) |
 | `server_version` | text | the recognized server's version; set exactly when `server_product` is |
 | `created_at`, `updated_at` | timestamptz | not null |
 
@@ -920,8 +920,8 @@ ADR-0069).
 | `model` | text | not null; the provider's name for the model |
 | `name` | text | not null; the name to show |
 | `position` | integer | not null; the provider's order, from 1: for OpenRouter, most used in the past week first |
-| `context_window` | integer | null when unknown |
-| `tools` | boolean | whether the model can call tools; null when unknown (MOD-014) |
+| `context_window` | integer | the window from the provider's list or the price catalog, or the one a local server reports it runs the model with, which is used before the connection's (ADR-0159); null when unknown |
+| `tools` | boolean | whether the model can call tools, as its provider or the catalog says, or as a connection test found (MOD-025); null when unknown (MOD-014) |
 | `reasoning` | boolean | whether the model can reason; null when unknown (CNV-013, ADR-0081) |
 | `images` | boolean | whether the model accepts images, as its provider says; null when it does not say: the connection's `image_models` then decides (MOD-020, ADR-0110) |
 | `kind` | text | not null, default `chat`; `chat`, `transcription` or `speech` (ADR-0088) |
@@ -1059,6 +1059,25 @@ with tenant admins.
 Primary key (`connection_id`, `model`). Policies: `SELECT`, `INSERT` and
 `UPDATE` where `tenant_id = app_tenant_id()`; no `DELETE` but through its
 connection.
+
+### `connection_statuses`
+
+Whether each connection works, as its last test or model request found it
+(MOD-024, ADR-0159). A connection without a row is untested. The worker
+writes it after a model request, for whichever user of the tenant the run
+is for, so any user of the tenant may write it.
+
+| Column | Type | Notes |
+|---|---|---|
+| `tenant_id` | uuid | not null |
+| `connection_id` | uuid | primary key; (`tenant_id`, `connection_id`) references `connections` on delete cascade |
+| `state` | text | not null; `working` or `failing` |
+| `since` | timestamptz | not null; when it became `state` |
+| `reason` | text | why it fails, one of the API's `ConnectionFailure` values; set exactly when `state` is `failing` |
+| `checked_at` | timestamptz | not null; the last test or model request that set it |
+
+Policies: `SELECT`, `INSERT` and `UPDATE` where `tenant_id =
+app_tenant_id()`; no `DELETE` but through its connection.
 
 ### `mcp_server_events` (private)
 
@@ -1260,6 +1279,7 @@ keys, not by privileges of `sibillo_app`.
 | `mcp_credentials` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `mcp_sign_ins` | `SELECT`, `INSERT`, `DELETE` |
 | `served_context_windows` | `SELECT`, `INSERT`, `UPDATE` |
+| `connection_statuses` | `SELECT`, `INSERT`, `UPDATE` |
 | `mcp_server_events` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `tasks` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `task_grants` | `SELECT`, `INSERT`, `DELETE` |

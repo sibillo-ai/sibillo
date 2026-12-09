@@ -970,3 +970,42 @@ settings. Without an identity provider, clients MUST show neither
 
 Rationale: a sign-in that fails without a reason, on a page the user did
 not choose, reads as a broken instance.
+
+## UX-051: Choosing a provider in the app
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+When a tenant admin adds a connection, clients MUST first show the
+providers of the list (MOD-022) in two groups, remote providers and servers
+on the local network, each with its name and mark, and offer any other
+OpenAI-compatible server last. For the provider chosen, clients MUST show
+the steps it needs, in a few lines: for a remote provider, where to create
+an API key, with a link; for a local server, how to start it so that the
+server running Sibillo can reach it, with its usual port and the options it
+needs to call tools or serve several people. Clients MUST ask only for what
+that provider needs (UX-016), suggest the usual address of a local server,
+and when its test fails on a loopback address, say to use the host's
+address on the network instead (MOD-025, ADR-0159).
+
+Rationale: journey J16; an admin who follows the steps should have a
+working connection on the first try.
+
+## UX-052: A connection's status in the app
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+Among the tenant's settings, clients MUST show the status of each
+connection (MOD-024) beside its name, in words as well as a sign: working,
+failing with since when, or untested. For a failing connection they MUST
+show the reason and how to fix it, and MUST let the admin test it again
+from there, showing the test step by step (UX-016). A test's result MUST say
+which model answered and whether it called the tool (MOD-025, ADR-0159).
+
+Rationale: an admin should see that a connection works, or why it does not,
+without reading the logs or waiting for a failed run.

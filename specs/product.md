@@ -152,3 +152,11 @@ advance what the task may do without asking, and finds what it was not
 allowed to do waiting for them. Runs a task at once to try it, watches it
 appear as it runs, and asks the assistant how it went or to change it
 (TSK-001 to TSK-013, UX-031 to UX-033).
+
+### J16 — Connect a model (P1)
+
+Picks the provider they already use, a service or a server on their
+network, follows the few steps the app shows for it, and gives a key or an
+address. Sees a model of it answer, and call a tool, before anything is
+saved. Later sees at a glance whether each connection still works, and when
+one does not, why and what to do (MOD-022 to MOD-025, UX-051, UX-052).

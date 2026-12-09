@@ -203,7 +203,45 @@ scripts under `/ollama/v1`, `/ollama/api/version` with a version,
 `thinking` are left out for models whose names say so, and `/ollama/api/ps`
 with every model that has answered a request, loaded with the context window
 the test sets. Outside `/ollama`, `/api/version` is not found, as on any other
-server. It records the headers of each request, so
+server.
+
+Under more prefixes, it answers as the other providers of ADR-0159 do, so
+that tests reach each through its own protocol (MOD-022, MOD-023):
+
+- `/openai/v1`: OpenAI's model list, which names its models only, and its
+  Responses API at `/responses`, streamed or not, with reasoning as
+  reasoning items whose `encrypted_content` it sends when the request's
+  `include` asks for it;
+- `/anthropic`: Anthropic's `/v1/models`, with `display_name` and
+  `max_input_tokens`, and `/v1/messages`, streamed or not, with thinking
+  blocks and their signatures; it takes the key in `x-api-key`, or as a
+  bearer token, as Anthropic's client sends it, and refuses, as Anthropic
+  does, a request with thinking on whose last
+  assistant turn calls a tool without the thinking block it was sent;
+- `/google`: Gemini's `/v1beta/models`, with `inputTokenLimit` and
+  `supportedGenerationMethods`, and `:generateContent` and
+  `:streamGenerateContent`, with thought parts and a `thoughtSignature` on
+  each function call, which it requires back, as Gemini does; it takes the
+  key only in `x-goog-api-key`;
+- `/mistral`: Mistral's `/v1/models`, with `capabilities` and
+  `max_context_length`, and its chat completions, which refuse a
+  `tool_choice` of `required`, as Mistral does;
+- `/deepseek` and `/dwarfstar/v1`: chat completions whose reasoning is in
+  `reasoning_content`, which refuse a request that offers tools and holds an
+  assistant tool call without its `reasoning_content`, as DeepSeek does;
+- `/lmstudio`: LM Studio's `/api/v1/models`, with `max_context_length`,
+  `capabilities` and, for the model a test loads, its loaded instance's
+  `context_length`;
+- `/llamacpp`: llama.cpp's `/props`, with the window it runs its model
+  with, `n_ctx`, and its `modalities`;
+- `/vllm/v1`: a model list whose models are `owned_by` `vllm`, with
+  `max_model_len`.
+
+The native protocols, OpenAI's Responses, Anthropic's and Gemini's, answer
+only some scripts: a text answer, `tool:`, `run:`, `think:`, `think-run:`
+and `fail`. Under every prefix, a request that offers the tool of the
+connection test (MOD-025) calls it, with no arguments, unless its model's
+name says `notools`, which answers in text. It records the headers of each request, so
 tests can check what the gateway sends. A test can also have it wait before
 it answers, so that a client can leave a run before the run ends (ADR-0101),
 or wait only before answering the request for a conversation's title, which
@@ -494,12 +532,12 @@ The models file is TOML, one table per model:
 ```toml
 [[model]]
 name = "small local"                  # how the report names it
-kind = "openai"                       # a connection kind (ADR-0069)
+kind = "ollama"                       # a connection kind (ADR-0159)
 base_url = "http://127.0.0.1:11434/v1"
 location = "local"                    # where inference runs (MOD-010)
 model = "qwen3:8b"                    # the model, as the connection lists it
 api_key_env = "OLLAMA_API_KEY"        # optional: the variable that holds the key
-context_window = 32768                # optional, for `openai`: the connection's context window
+context_window = 32768                # optional, for a local server: the connection's context window
 ```
 
 For each model, the suite adds a connection as the instance admin, so that

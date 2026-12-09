@@ -322,9 +322,10 @@ later evolution, not planned (ROADMAP, Later).
 
 The model gateway SHOULD know, for each model of a connection, whether it
 accepts images: from OpenRouter's `input_modalities`, from an Ollama
-server's capabilities, and, for another OpenAI-compatible server, from what
-a tenant admin says of the model. Clients SHOULD show it where a model is
-chosen (UX-015) (ADR-0110).
+server's capabilities or another provider's model list, and, for a model
+whose provider does not say, from what a tenant admin says of the model.
+Clients SHOULD show it where a model is chosen (UX-015) (ADR-0110,
+ADR-0159).
 
 ## MOD-021: Usage over time
 
@@ -345,3 +346,85 @@ cost ledger nor anything per conversation or per run (TEN-007, ADR-0145).
 
 Rationale: an admin who sets a budget needs to see what a member uses, and
 the member what is left of it.
+
+## MOD-022: Connections to the main providers
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration
+
+A tenant admin MUST be able to add a connection to each provider of a
+documented list, by its kind, giving only what the provider needs: an API
+key for a remote provider, whose address is documented and need not be
+given; an address for a local server; and a context window where the
+server does not report one. The list MUST include OpenRouter, OpenAI,
+Anthropic, Google Gemini, Mistral, DeepSeek, xAI, Groq, Cerebras, Together
+AI, Fireworks AI, Moonshot AI, Z.ai and Alibaba Cloud as remote providers,
+Ollama, DwarfStar, LM Studio, llama.cpp and vLLM as local servers, and any
+other server with an OpenAI-compatible API. A connection to a remote
+provider MUST be remote (MOD-010). Where the provider lists what its models
+can do, the connection MUST take from there each model's context window,
+whether it calls tools and whether it sees images, and otherwise its
+context window from the price catalog Sibillo ships, leaving unknown what
+neither says (MOD-011, MOD-014, MOD-020, ADR-0159).
+
+Rationale: an admin knows which provider they use, not its address, its
+protocol or where it says what its models can do.
+
+## MOD-023: Each provider's own protocol
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration
+
+The model gateway MUST reach OpenAI through its Responses API, Anthropic
+through its Messages API, Google Gemini through the Gemini API and Mistral
+through its own API, and other providers through Chat Completions. It MUST
+send back the reasoning of earlier turns in the form the provider requires,
+such as DeepSeek's `reasoning_content`, and MUST NOT ask a provider to
+store conversations (ADR-0159).
+
+Rationale: thinking, prompt caching and reasoning kept across tool calls
+exist only in the providers' own APIs, and a DeepSeek model refuses a
+request that drops its reasoning.
+
+## MOD-024: The status of a connection
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration
+
+The API MUST give, for each connection, its status: working, failing since
+a time and why, or untested. A connection test MUST set it, and so MUST
+every model request of a run: a response makes the connection working, and
+a failure of the connection itself, as listed for its test (MOD-013), makes
+it failing. A model's refusal of a request (MOD-015) MUST NOT change it
+(ADR-0159).
+
+Rationale: a connection that stopped working should be found by its admin,
+not by the next person whose run fails.
+
+## MOD-025: A connection test asks a model
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration
+
+A connection test (MOD-013) MUST end with a short request to a model of the
+connection that offers it one tool: the tenant's default model when it is
+the connection's, else the model the tenant would get as its default from
+the connection (MOD-012); a connection without chat models skips it. The
+test MUST pass only when the model answers, and its
+result MUST say which model answered, whether it called the tool, and the
+reason the provider gave for a refusal. Where the provider did not say
+whether the model calls tools, the result MUST become what Sibillo knows of
+it (MOD-014). The request MUST be bounded to a few hundred tokens and
+recorded in the cost ledger of the admin who asked (MOD-006). A refused
+connection to a loopback address MUST fail with its own reason (ADR-0159).
+
+Rationale: a connection whose models cannot answer, or cannot call tools,
+used to pass its test and fail every run.

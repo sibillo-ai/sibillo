@@ -159,15 +159,18 @@ release engineering to let others run it.
 
 Includes: connectors over open protocols, as remote MCP servers that each
 user adds for themselves, for their calendar, mail, files or home
-automation, in one dialog that connects their account and reviews the
-tools, while the tenant allows them, with the internal origins of the
-local network listed by the instance admin (AGT-019, AGT-028 to
-AGT-031, AGT-041, TSK-008, UX-029, ADR-0157); OpenID Connect (AUTH-003),
-compatibility of the public API (API-005), and upgrade guarantees
-(OPS-005). A debug mode, release gating by evals and a rule on bundled
-models were dropped (ADR-0151). Multi-step research producing reports was
-dropped too: web search, page reading, the browser in the sandbox,
-delegation and files shown in the conversation already make it.
+automation, in one dialog that connects their account and reviews the tools,
+while the tenant allows them, with the internal origins of the local network
+listed by the instance admin (AGT-019, AGT-028 to AGT-031, AGT-041, TSK-008,
+UX-029, ADR-0157); connections to the main providers, remote and local, each
+in its own protocol, chosen from a list with the steps each needs, tested by
+asking a model and showing whether they still work (MOD-022 to MOD-025,
+UX-051, UX-052, ADR-0159); OpenID Connect (AUTH-003), compatibility of the
+public API (API-005), and upgrade guarantees (OPS-005). A debug mode,
+release gating by evals and a rule on bundled models were dropped
+(ADR-0151). Multi-step research producing reports was dropped too: web
+search, page reading, the browser in the sandbox, delegation and files shown
+in the conversation already make it.
 
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.

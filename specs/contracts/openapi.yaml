@@ -1695,8 +1695,9 @@ paths:
         The connection is tested first (MOD-013); when the test fails it is
         not saved, and the answer is `connection.test_failed` with the test's
         result. Only a user who is also the instance admin may use a private
-        address or `http` (MOD-009, ADR-0069).
-      x-requirements: [MOD-008, MOD-002, MOD-009, MOD-013, TEN-006]
+        address or `http` (MOD-009, ADR-0069). The test ends with a request
+        to a model, which sets the connection's status (MOD-024, MOD-025).
+      x-requirements: [MOD-008, MOD-002, MOD-009, MOD-013, MOD-022, MOD-024, MOD-025, TEN-006]
       requestBody:
         required: true
         content:
@@ -1717,7 +1718,7 @@ paths:
       tags: [models]
       operationId: listConnections
       summary: List the connections of the current tenant (tenant admin only).
-      x-requirements: [MOD-008, MOD-002, TEN-006]
+      x-requirements: [MOD-008, MOD-002, MOD-024, TEN-006]
       responses:
         "200":
           description: Every connection of the tenant, by name.
@@ -1748,7 +1749,7 @@ paths:
         without it the change is refused with `request.validation_failed`
         at `/api_key`, code `required_with_new_address`, and the stored key
         is never sent to the new address (ADR-0117).
-      x-requirements: [MOD-008, MOD-002, MOD-009, MOD-013, TEN-006]
+      x-requirements: [MOD-008, MOD-002, MOD-009, MOD-013, MOD-024, MOD-025, TEN-006]
       requestBody:
         required: true
         content:
@@ -1788,8 +1789,8 @@ paths:
     post:
       tags: [models]
       operationId: testConnection
-      summary: Test a saved connection and refresh its models (tenant admin only).
-      x-requirements: [MOD-009, MOD-011, MOD-013, TEN-006]
+      summary: Test a saved connection, refresh its models and set its status (tenant admin only).
+      x-requirements: [MOD-009, MOD-011, MOD-013, MOD-024, MOD-025, TEN-006]
       responses:
         "200":
           description: The result of the test, passed or failed.
@@ -1806,8 +1807,11 @@ paths:
       tags: [models]
       operationId: testNewConnection
       summary: Test a connection before adding it (tenant admin only).
-      description: Nothing is saved. Tests are limited to 20 a minute per tenant (T-31).
-      x-requirements: [MOD-009, MOD-013]
+      description: |
+        Nothing is saved, but the request to a model is recorded in the
+        admin's cost ledger (MOD-025). Tests are limited to 20 a minute per
+        tenant (T-31).
+      x-requirements: [MOD-009, MOD-013, MOD-022, MOD-025]
       requestBody:
         required: true
         content:
@@ -4590,9 +4594,18 @@ components:
     ConnectionKind:
       type: string
       description: |
-        `openrouter` for OpenRouter; `openai` for a server with an
-        OpenAI-compatible API (ADR-0057, ADR-0069).
-      enum: [openrouter, openai]
+        The provider of a connection (MOD-022, ADR-0159). Remote providers,
+        always `remote`, at a documented address: `openrouter` (OpenRouter),
+        `openai` (OpenAI), `anthropic` (Anthropic), `google` (Google
+        Gemini), `mistral` (Mistral), `deepseek` (DeepSeek), `xai` (xAI),
+        `groq` (Groq), `cerebras` (Cerebras), `together` (Together AI),
+        `fireworks` (Fireworks AI), `moonshot` (Moonshot AI), `zai` (Z.ai),
+        `alibaba` (Alibaba Cloud). Local servers, at an address the admin
+        gives: `ollama` (Ollama), `dwarfstar` (DwarfStar), `lmstudio`
+        (LM Studio), `llamacpp` (llama.cpp), `vllm` (vLLM), and
+        `openai_compatible`, any other server with an OpenAI-compatible API,
+        which may also be remote.
+      enum: [openrouter, openai, anthropic, google, mistral, deepseek, xai, groq, cerebras, together, fireworks, moonshot, zai, alibaba, ollama, dwarfstar, lmstudio, llamacpp, vllm, openai_compatible]
     Location:
       type: string
       description: Where inference runs (MOD-010, ADR-0066).
@@ -4637,15 +4650,15 @@ components:
         returned; `has_api_key` says whether one is set. `private_network` is
         true when the address was set by a user who is the instance admin,
         which allows a private address (MOD-009).
-      required: [id, name, kind, base_url, location, has_api_key, private_network, context_window, image_models, model_count, models_refreshed_at, server, created_at, updated_at]
+      required: [id, name, kind, base_url, location, has_api_key, private_network, context_window, image_models, model_count, models_refreshed_at, server, status, created_at, updated_at]
       properties:
         id: { $ref: "#/components/schemas/Id" }
         name: { type: string }
         kind: { $ref: "#/components/schemas/ConnectionKind" }
         server:
           description: |
-            The server behind a connection of kind `openai`, when Sibillo
-            recognized it; `null` otherwise (MOD-019, ADR-0093).
+            The server behind a connection of kind `openai_compatible`,
+            when Sibillo recognized it; `null` otherwise (MOD-019, ADR-0093).
           oneOf:
             - type: object
               required: [product, version]
@@ -4659,18 +4672,39 @@ components:
         private_network: { type: boolean }
         context_window:
           type: [integer, "null"]
-          description: For a connection to your own server, the context window of its models, in tokens; `null` for OpenRouter, which lists each model's (ADR-0073).
+          description: For `ollama`, `dwarfstar`, `lmstudio`, `llamacpp`, `vllm` and `openai_compatible`, the context window of its models, in tokens, used where the server reports none; `null` for remote providers, which say each model's or are in the catalog (ADR-0073, ADR-0159).
         image_models: { $ref: "#/components/schemas/ImageModels" }
         model_count: { type: integer, minimum: 0 }
         models_refreshed_at: { oneOf: [{ $ref: "#/components/schemas/Timestamp" }, { type: "null" }] }
+        status: { $ref: "#/components/schemas/ConnectionStatus" }
         created_at: { $ref: "#/components/schemas/Timestamp" }
         updated_at: { $ref: "#/components/schemas/Timestamp" }
+    ConnectionStatus:
+      type: object
+      description: |
+        Whether the connection works, as its last test or model request
+        found it (MOD-024, ADR-0159). `since` is when it became `working` or
+        `failing`; `checked_at` the last test or request; `reason` why it
+        fails, from the list of a connection test, `null` unless `failing`.
+        Both times are `null` while it is `untested`.
+      required: [state, since, checked_at, reason]
+      additionalProperties: false
+      properties:
+        state: { type: string, enum: [working, failing, untested] }
+        since: { oneOf: [{ $ref: "#/components/schemas/Timestamp" }, { type: "null" }] }
+        checked_at: { oneOf: [{ $ref: "#/components/schemas/Timestamp" }, { type: "null" }] }
+        reason:
+          oneOf:
+            - { $ref: "#/components/schemas/ConnectionFailure" }
+            - type: "null"
     CreateConnectionRequest:
       type: object
       description: |
-        For `openrouter`, `base_url` defaults to `https://openrouter.ai/api/v1`
-        and `location` is `remote`; an `api_key` is required. For `openai`,
-        `base_url` and `location` are required.
+        For a remote provider, `base_url` defaults to its documented address,
+        such as `https://openrouter.ai/api/v1`, `location` is `remote`, and an
+        `api_key` is required. For `ollama`, `dwarfstar`, `lmstudio`, `llamacpp`, `vllm` and `openai_compatible`, `base_url` is required,
+        `location` defaults to `local`, and `api_key` is optional; for
+        `openai_compatible`, `location` is required too (MOD-022, ADR-0159).
       required: [name, kind]
       additionalProperties: false
       properties:
@@ -4678,7 +4712,7 @@ components:
         kind: { $ref: "#/components/schemas/ConnectionKind" }
         base_url: { type: string, format: uri, maxLength: 2000, description: "Address of the API, such as `http://192.168.1.10:11434/v1`." }
         location: { $ref: "#/components/schemas/Location" }
-        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For `openai` only; 8192 when not given." }
+        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 8192 when not given." }
         image_models: { $ref: "#/components/schemas/ImageModels" }
         api_key: { type: string, minLength: 1, maxLength: 1000, writeOnly: true }
     UpdateConnectionRequest:
@@ -4690,14 +4724,15 @@ components:
         name: { type: string, minLength: 1, maxLength: 100 }
         base_url: { type: string, format: uri, maxLength: 2000 }
         location: { $ref: "#/components/schemas/Location" }
-        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For `openai` only; 8192 when not given." }
+        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 8192 when not given." }
         image_models: { $ref: "#/components/schemas/ImageModels" }
         api_key: { oneOf: [{ type: string, minLength: 1, maxLength: 1000 }, { type: "null" }], writeOnly: true }
     ImageModels:
       type: array
       description: |
-        For `openai` only: the models of the server that a tenant admin says
-        accept images, by the provider's names for them; empty unless set.
+        The models of the connection that a tenant admin says accept images,
+        by the provider's names for them; empty unless set. They count for
+        the models whose provider does not say (MOD-020, ADR-0159).
         A server Sibillo recognizes says it itself, and then the list is not
         used (MOD-020, ADR-0110).
       maxItems: 200
@@ -4712,8 +4747,11 @@ components:
           description: |
             `resolve`: find the address of the host; `connect`: open a
             connection; `tls`: secure it, for `https`; `authenticate`: check
-            the key, for OpenRouter; `list_models`: read the model list.
-          enum: [resolve, connect, tls, authenticate, list_models]
+            the key, where the provider has a way to; `list_models`: read
+            the model list; `request`: ask a model a short question that
+            offers it one tool (MOD-025), skipped when the connection offers
+            no chat model.
+          enum: [resolve, connect, tls, authenticate, list_models, request]
         outcome: { type: string, enum: [passed, failed, skipped] }
         duration_ms: { type: [integer, "null"], minimum: 0, description: "Null for a skipped step." }
         detail: { type: string, maxLength: 500, description: "Such as the address found, or `GET /v1/models → 404 Not Found`." }
@@ -4723,7 +4761,7 @@ components:
         The result of a connection test, step by step (MOD-013). Steps after a
         failure are skipped. `technical_detail` holds the low-level error or
         up to 500 characters of the response; it never contains the API key.
-      required: [passed, steps, reason, http_status, technical_detail, model_count]
+      required: [passed, steps, reason, http_status, technical_detail, model_count, model, called_tool]
       properties:
         passed: { type: boolean }
         steps:
@@ -4732,12 +4770,25 @@ components:
         reason:
           description: Why the test failed; `null` when it passed.
           oneOf:
-            - type: string
-              enum: [name_not_found, connection_refused, timeout, tls_untrusted, address_not_allowed, http_error, unauthorized, not_a_model_server]
+            - { $ref: "#/components/schemas/ConnectionFailure" }
             - type: "null"
         http_status: { type: [integer, "null"], description: "The status of a failed HTTP answer." }
         technical_detail: { type: [string, "null"], maxLength: 2000 }
         model_count: { type: [integer, "null"], minimum: 0, description: "Models found, when the test passed." }
+        model: { type: [string, "null"], description: "The model the `request` step asked, by the provider's name for it; `null` when the test did not reach it." }
+        called_tool: { type: [boolean, "null"], description: "Whether that model called the tool it was offered; `null` when it did not answer." }
+    ConnectionFailure:
+      type: string
+      description: |
+        Why a connection test failed, or why a connection is failing
+        (MOD-013, MOD-024, MOD-025): the name was not found, the connection
+        was refused, the server did not answer in time, its certificate is
+        not trusted, the address is not allowed, the server answered with an
+        HTTP error, the credentials were rejected, the answer is not a model
+        list, the connection to a loopback address was refused, which the
+        server running Sibillo cannot reach on its host, or the model refused
+        the test's request.
+      enum: [name_not_found, connection_refused, timeout, tls_untrusted, address_not_allowed, http_error, unauthorized, not_a_model_server, loopback_unreachable, model_refused]
     ModelChoice:
       type: object
       description: A model, named by its connection and the provider's name for it (ADR-0069).
@@ -4795,9 +4846,10 @@ components:
           type: [integer, "null"]
           minimum: 1
           description: |
-            The window Sibillo uses for the model: from the provider, or the
-            connection's for your own server, or the served window when it
-            is smaller (MOD-019).
+            The window Sibillo uses for the model: from the provider's list,
+            the price catalog or the window a local server reports, else the
+            connection's, or the served window when it is smaller (MOD-019,
+            ADR-0159).
         served_context_window:
           type: [integer, "null"]
           minimum: 1
@@ -4814,10 +4866,10 @@ components:
         images:
           type: [boolean, "null"]
           description: |
-            Whether the model accepts images: from OpenRouter or a recognized
-            Ollama server, or, for another server, true for the models a
-            tenant admin named in the connection's `image_models`; `null`
-            when nobody says. Only a model with `true` is sent images
+            Whether the model accepts images: from its provider's list or a
+            recognized Ollama server, or, where they do not say, true for the
+            models a tenant admin named in the connection's `image_models`;
+            `null` when nobody says. Only a model with `true` is sent images
             (MOD-020, CNV-020, ADR-0110).
 
     Reasoning:

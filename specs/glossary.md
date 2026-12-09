@@ -160,8 +160,10 @@ new entry here first (ADR-0005).
 |---|---|
 | Model gateway | The component through which every model call passes; applies routing, budgets and the data egress policy. |
 | Provider | A source of model inference: a local server or a remote service. |
-| Connection | A tenant's access to one provider, managed by a tenant admin: OpenRouter, or a server with an OpenAI-compatible API, with its address and credentials. It offers all of the provider's models (ADR-0069). Not to be confused with a connector. |
-| Connection test | A check of a connection, step by step, that says which step fails and why (MOD-013). |
+| Connection | A tenant's access to one provider, managed by a tenant admin: a provider of a documented list, such as OpenRouter, Anthropic or Ollama, or any server with an OpenAI-compatible API, with its address and credentials. Its kind names the provider. It offers all of the provider's models (ADR-0069, ADR-0159). Not to be confused with a connector. |
+| Connection test | A check of a connection, step by step, that says which step fails and why, and ends with a short request to one of its models (MOD-013, MOD-025). |
+| Connection status | Whether a connection works: working, failing since a time and why, or untested, as its last test or model request found it (MOD-024, ADR-0159). |
+| Catalog | The price catalog Sibillo ships and updates with its releases: the prices of remote models and the context windows of most of them (ADR-0042, ADR-0159). |
 | Default model | The model of one of its connections that a tenant's new conversations start with, chosen by a tenant admin (MOD-012). |
 | Local model | A model served from inside the instance or the local network. |
 | Remote model | A model served by a third party over the internet. |
