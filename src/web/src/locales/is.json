@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Velkomið aftur",
-    "subtitle": "Skráðu þig inn á heimilið þitt.",
     "username": "Notandanafn",
     "password": "Lykilorð",
     "submit": "Skrá inn",
@@ -158,7 +157,6 @@
     "send": "Senda",
     "stop": "Stöðva",
     "chatOnly": "Þetta líkan getur aðeins spjallað: það getur ekki leitað, lesið eða skrifað skrár, eða keyrt skipanir.",
-    "noModel": "Ekkert líkan er uppsett ennþá. Heimilisstjóri getur bætt einu við í Stillingum.",
     "refused": "Líkan þessa spjalls keyrir fjarlægt, og aðeins staðbundin líkön eru leyfð. Veldu staðbundið líkan til að halda áfram.",
     "chooseModel": "Veldu líkan"
   },
@@ -167,11 +165,7 @@
     "search": "Leita í líkönum",
     "searchPlaceholder_one": "Leita í {{count}} líkani",
     "searchPlaceholder_other": "Leita í öllum {{count}} líkönum",
-    "local": "Keyrir heima",
     "remote": "Fjarlægt",
-    "runsLocally": "Keyrir á netþjóni heimilisins",
-    "runsRemotely": "Keyrir fjarlægt, hjá {{connection}}: orðin þín fara út fyrir heimilið",
-    "free": "Ókeypis · keyrir heima",
     "price": "${{input}} fyrir inntak · ${{output}} fyrir úttak á hverja milljón tákna",
     "unknownPrice": "Verð óþekkt",
     "chatOnly": "Aðeins spjall",
@@ -257,12 +251,8 @@
     "backToSettings": "Til baka í stillingarnar",
     "backToConversations": "Til baka í samtölin",
     "yours": "Þínar",
-    "household": "Heimili",
-    "householdNote": "Þessar stillingar gilda fyrir alla notendur heimilisins. Aðeins heimilisstjórar sjá þær.",
     "models": "Líkön",
     "appearance": "Útlit",
-    "defaultModel": "Sjálfgefið líkan heimilisins",
-    "defaultHint": "Ný samtöl byrja með þessu líkani, nema notandi hafi valið sitt eigið sjálfgefna líkan. Hver sem er á heimilinu getur skipt um líkan í samtali.",
     "noDefault": "Ekkert sjálfgefið líkan",
     "voice": "Rödd",
     "voiceHint": "Hvaða líkön umbreyta töluðu máli í texta og lesa svör upphátt. Án þeirra er röddin óvirk.",
@@ -278,11 +268,9 @@
     "servedWindow": "Netþjóninn keyrir {{model}} með samhengisglugga sem er {{served}} tákn að stærð, minni en {{configured}} hjá þessari tengingu, svo löng samtöl eru þjöppuð fyrr og sumar beiðnir komast ekki fyrir.",
     "servedWindowFix": "Til að gefa því {{configured}} tákn skaltu stilla OLLAMA_CONTEXT_LENGTH={{configured}} á Ollama-netþjóninum og endurræsa hann, eða lækka samhengisglugga þessarar tengingar til að passa við.",
     "noConnections": "Engar tengingar ennþá.",
-    "noConnectionsHint": "Tenging við líkanaveitanda eða líkananetþjón á heimilinu þínu gerir öll sín líkön aðgengileg öllum á heimilinu.",
     "add": "Bæta við tengingu",
     "modelCount_one": "{{count}} líkan",
     "modelCount_other": "{{count}} líkön",
-    "local": "Keyrir heima",
     "remote": "Fjarlægt",
     "test": "Prófa",
     "remove": "Fjarlægja",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM eða LM Studio, til dæmis http://192.168.1.10:11434/v1. Slóðir á þínu neti virka aðeins fyrir netþjónsstjórann.",
     "apiKey": "API-lykill",
     "apiKeyOptional": "API-lykill (valfrjáls)",
-    "apiKeyHint": "Búðu til einn á openrouter.ai, undir Keys. Öll OpenRouter-líkön verða aðgengileg heimilinu, þau mest notuðu fyrst.",
     "where": "Hvar það keyrir",
-    "atHome": "Á vélbúnaði heimilisins",
     "elsewhere": "Hjá veitanda",
     "test": "Prófa tengingu",
     "testing": "Prófa tenginguna…",
@@ -349,8 +335,6 @@
       "name_not_found": "Þessi netþjónn finnur ekki þetta nafn. Notaðu IP-tölu vélarinnar eða gefðu henni fast nafn í beininum þínum.",
       "connection_refused": "Vélin svarar, en ekkert forrit hlustar á því porti. Athugaðu að netþjónn líkansins keyri og hlusti á netinu: Ollama hlustar aðeins á 127.0.0.1 nema OLLAMA_HOST sé stillt á 0.0.0.0.",
       "timeout": "Vélin gæti verið slökkt eða sofandi, eða eldveggur stöðvar tenginguna. Athugaðu að þessi netþjónn nái sambandi við hana.",
-      "tls_untrusted": "Á heimanetinu þínu skaltu nota http:// í staðinn, eða gefa netþjónnum skírteini frá traustum vottunaraðila.",
-      "address_not_allowed": "Aðeins opinberar https-slóðir eru leyfðar, nema netþjónsstjórinn stilli slóðina: beiðnir fara frá netþjónnum og mega ekki ná inn á heimanetið þitt.",
       "http_error": "Athugaðu slóðina: flestir netþjónar búast við /v1 í lokin, til dæmis http://192.168.1.10:11434/v1.",
       "unauthorized": "Afritaðu lykilinn aftur. Hjá OpenRouter byrja lyklar á sk-or-, og eyttur eða óvirkur lykill hættir að virka.",
       "not_a_model_server": "Athugaðu slóðina: hún nær í eitthvað annað, til dæmis síðu beinisins."
@@ -374,7 +358,6 @@
     "notFound": "Þetta samtal er ekki til.",
     "dismiss": "Hunsa",
     "openSettings": "Opna stillingar",
-    "model_unavailable": "Ekki er hægt að nota líkan samtalsins. Veldu annað líkan í skilaboðareitnum eða biddu heimilisstjóra að athuga tengingu þess í stillingum.",
     "model_request_failed": "Líkanið hafnaði beiðninni eða svaraði ekki. Reyndu aftur eða veldu annað líkan í skilaboðareitnum.",
     "model_refused": "Líkanið vildi ekki svara þessari beiðni. Orðaðu skilaboðin öðruvísi eða veldu annað líkan í skilaboðareitnum. Það sagði:",
     "sandbox_unavailable": "Ekki tókst að ræsa vinnusvæðið þitt. Reyndu aftur eftir mínútu; ef það mistekst áfram skaltu segja netþjónsstjóranum.",
@@ -384,9 +367,7 @@
     "network": "Ekki næst samband við netþjóninn. Athugaðu tenginguna þína og reyndu aftur.",
     "model_egress_refused": "Líkan þessa spjalls keyrir fjarlægt og aðeins staðbundin líkön eru leyfð, svo ekkert var sent. Veldu staðbundið líkan í skilaboðareitnum.",
     "model_tool_misuse": "Líkanið notaði eitt af verkfærum sínum á rangan hátt aftur og aftur, svo það gat ekki haldið áfram. Reyndu aftur eða veldu annað líkan í skilaboðareitnum.",
-    "model_context_exceeded": "Líkanið kláraði plássið áður en það gat svarað: samtalið passar ekki lengur í samhengisglugga þess. Byrjaðu nýtt samtal, veldu annað líkan eða biddu heimilisstjóra að gefa netþjóni líkansins stærri samhengisglugga (fyrir Ollama, num_ctx).",
-    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði.",
-    "budget_exhausted": "Fjárhagsáætlunin sem heimilisstjórinn setti fyrir þig er uppurin, svo ekkert var sent. Biddu um hækkun eða bíddu eftir næsta tímabili."
+    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði."
   },
   "update": {
     "ready": "Ný útgáfa af Sibillo er tilbúin",
@@ -400,7 +381,6 @@
     "context": "Samhengi notað",
     "contextValue": "Samhengi {{used}} af {{size}} táknum · {{percent}}%",
     "page": "Notkun",
-    "hint": "Hvað beiðnir þínar hafa notað af líkönunum, og hvað er eftir af fjárhagsáætluninni sem heimilisstjóri setti fyrir þig.",
     "title": "Notkun",
     "noBudget": "Engin fjárhagsáætlun: ekkert er takmarkað.",
     "usedOf": "{{used}} af {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Aðstoðarmaður",
     "hint": "Hvernig ný samtöl þín hefjast. Hvert samtal getur breytt þessu í eigin stillingum.",
     "model": "Sjálfgefið líkan þitt",
-    "modelHint": "Fyrir ný spjall hjá þér gengur það framar sjálfgefna líkani heimilisins, sem gildir þegar þú velur ekkert.",
-    "householdModel": "Sjálfgefið á heimilinu: {{name}}",
-    "noHouseholdModel": "Heimilið er ekki með sjálfgefið líkan",
     "language": "Tungumál",
     "languageHint": "Tungumálið sem aðstoðarmaðurinn svarar á, nema þú skrifir á öðru máli eða biður um það.",
     "languageOfMessages": "Tungumál skilaboðanna þinna",
@@ -602,7 +579,6 @@
     "handsFree": "Handfrjáls",
     "leave": "Fara úr handfrjálsum ham",
     "hint": "Ýttu á hnappinn, eða á „næsta lag“-hnappinn á heyrnartólunum eða í bílnum, til að byrja að tala, og aftur þegar þú hefur talað. Eftir hvert svar hlustar það aftur af sjálfu sér.",
-    "local": "Röddin þín verður heima.",
     "remote": "Röddin þín fer til {{connection}}.",
     "readAloud": "Lesa upphátt",
     "stopReading": "Hætta að lesa",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Aðstoðarmaðurinn hefur lesið efni annars staðar frá í þessu spjalli, svo sem vefsíður eða úttak skipana, sem gæti reynt að stýra honum í að senda gögnin þín út. Athugaðu að þetta sé það sem þú baðst um.",
       "tool_default": "Þetta verkfæri spyr alltaf áður en það keyrir.",
-      "permission": "Heimilisstjórinn þinn vildi að þetta verkfæri spyrji þig áður en það keyrir.",
       "consequential": "Þetta er ekki hægt að afturkalla eða hefur áhrif í raunheiminum, svo það spyr í hvert sinn.",
       "device": "Verkfæraköll á tækin þín og tengdar þjónustur spyrja alltaf.",
       "task_proposal": "Aðstoðarmaðurinn leggur til verkefni, eða breytingu á því, sem keyrir sjálft með þeim köllum sem það má gera án þess að spyrja. Lestu það áður en þú samþykkir.",
@@ -678,7 +653,6 @@
       "approved": "Samþykkt einu sinni",
       "denied": "Hafnað",
       "expired": "Útrunnið",
-      "refused": "Slökkt af heimilisstjóranum þínum",
       "inChat": "Leyft í þessu spjalli",
       "forTurn": "Leyft í þessari umferð",
       "granted": "Heimilað þessu verkefni",
@@ -715,7 +689,6 @@
     "fromTool": "Stillt fyrir þetta verkfæri",
     "fromClass": "Frá: {{name}}",
     "save": "Vista heimildir",
-    "lockedByAdmin": "Slökkt af heimilisstjóranum þínum",
     "settings": {
       "default": "Sjálfgefið",
       "allow": "Leyfa",
@@ -726,18 +699,13 @@
       "reads_private_data": "Les gögnin þín",
       "ingests_untrusted": "Les efni annars staðar frá",
       "external_communication": "Sendir gögn út",
-      "irreversible": "Ekki hægt að afturkalla",
-      "physical": "Framkvæmir í húsinu"
+      "irreversible": "Ekki hægt að afturkalla"
     }
   },
   "egress": {
     "title": "Aðeins staðbundin líkön",
-    "hint": "Staðbundin líkön keyra á eigin vélbúnaði heimilisins: skilaboðin þín fara aldrei út úr húsinu. Fjarlæg líkön keyra hjá þjónustuaðila.",
     "own": "Nota aðeins staðbundin líkön",
     "ownHint": "Fjarlæg líkön verða óaðgengileg fyrir þig, þar á meðal rödd þegar hún keyrir fjarlægt.",
-    "byHousehold": "Heimilið þitt notar aðeins staðbundin líkön.",
-    "byAdmin": "Heimilisstjórinn þinn valdi aðeins staðbundin líkön fyrir þig.",
-    "householdHint": "Þegar þetta er á, getur enginn á heimilinu notað fjarlæg líkön: skilaboð þeirra fara aldrei út úr húsinu.",
     "everyone": "Aðeins staðbundin líkön fyrir alla",
     "forUser": "Aðeins staðbundin líkön",
     "forUserHint": "Þessi notandi getur ekki notað fjarlæg líkön. Hann getur ekki slökkt á þessu; hann getur valið það sjálfur."
@@ -770,7 +738,6 @@
     "continueWith": "Halda áfram með {{name}}",
     "title": "Innskráning með {{name}}",
     "titleWithout": "Auðkennisveita",
-    "hint": "Skráðu þig inn í gegnum {{name}}, reikninginn sem heimilið notar fyrir þjónustur sínar, án þess að slá lykilorðið þitt inn hér.",
     "notLinked": "Ekki tengt",
     "notLinkedHint": "Tengdu {{name}} reikninginn þinn til að skrá þig inn með honum. Lykilorðið þitt og passkey virka áfram.",
     "link": "Tengdu {{name}} reikninginn þinn",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Meðlimir",
-    "hint": "Fólkið á heimilinu. Meðlimur sem missti tækið með passkey sínu getur skráð sig inn aftur þegar þú fjarlægir passkeys viðkomandi.",
     "noPasskeys": "Engin passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Að minnsta kosti 12 stafir. Gefðu það persónulega: því er skipt út við næstu innskráningu.",
     "role": "Hlutverk",
     "roles": {
-      "member": "Meðlimur",
-      "tenant_admin": "Heimilisstjóri"
+      "member": "Meðlimur"
     },
     "manage": "Stjórna {{username}}",
     "open": "Stjórna",
@@ -886,7 +851,6 @@
     "stateDisabled": "Óvirkt: getur ekki skráð sig inn, en gögnin eru geymd.",
     "disable": "Gera aðgang óvirkan",
     "enable": "Virkja aðgang",
-    "lastAdmin": "Heimilið þarf að hafa virkan stjórnanda.",
     "password": "Lykilorð",
     "passwordHint": "Ef lykilorðið gleymist: nýtt er valið við næstu innskráningu og öll tæki eru skráð út.",
     "reset": "Gefa nýtt upphafslykilorð",
@@ -1024,8 +988,6 @@
       "none": "Enginn netþjónn ennþá.",
       "noneHint": "MCP-netþjónn færir aðstoðarmanninum verkfæri þjónustu, svo sem dagatalið þitt, póstinn þinn eða Home Assistant. Bættu við einum, tengdu reikninginn þinn og veldu verkfærin sem hann má nota.",
       "add": "Bæta við netþjóni",
-      "off": "Heimilisstjóri heimilisins þíns hefur slökkt á MCP-netþjónum: netþjónarnir þínir eru ekki notaðir, og ekki er hægt að bæta neinum við.",
-      "denied": "Heimilisstjóri heimilisins þíns tók MCP-netþjóna af þér: netþjónarnir þínir eru ekki notaðir, og ekki er hægt að bæta neinum við.",
       "tools": "Verkfæri: {{tools}}",
       "noTools": "Ekkert verkfæri valið ennþá.",
       "events": "Atburðir: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Slóðin þess talar Streamable HTTP. Næst tengirðu reikninginn þinn, ef hann þarf einn, og velur verkfærin þess.",
       "name": "Nafn",
       "address": "Slóð",
-      "addressHint": "Svo sem https://mcp.example.com/mcp, eða slóð á neti heimilisins þíns sem heimilisstjórinn opnaði, svo sem http://homeassistant.local:8123/api/mcp.",
       "prefix": "Forskeyti",
       "prefixHint": "Tillaga úr nafninu: lágstafir, tölustafir og ein undirstrik. Líkanið sér verkfærin sín sem prefix__tool. Ekki er hægt að breyta því síðar.",
       "signIn": "Innskráning",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Nota valin verkfæri og atburði"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-netþjónar",
       "hint": "Hver meðlimur bætir við netþjónunum sem viðkomandi notar, aðeins fyrir sig: enginn annar sér þá, heimilisstjórar meðtaldir.",
       "allowed": "Meðlimir mega nota MCP-netþjóna",
       "allowedHint": "Þegar slökkt er, eru netþjónar engins notaðir, og ekki er hægt að bæta neinum við.",
       "origins": "Innri upprunar",
-      "originsHint": "Slóðir á neti heimilisins þar sem hver meðlimur má bæta við netþjóni, svo sem Home Assistant. Aðeins netþjónsstjórinn breytir þeim.",
       "noOrigins": "Engir: netþjónar meðlima ná aðeins í opinberar https-slóðir.",
       "origin": "Uppruni",
       "originHint": "Svo sem http://homeassistant.local:8123: http eða https, hýsill og port, og ekkert annað.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Fjárhagsáætlun",
-    "hint": "Takmörk á beiðnir {{name}}: fjarlæg líkön kosta peninga, en staðbundin nota vélbúnað heimilisins, talið í táknum. Tímabil byrjar á miðnætti að tíma þessa tækis, {{zone}}.",
     "cost": "Kostnaðarmörk ({{currency}})",
     "costHint": "Á fjarlægum líkönum. Autt þýðir engin mörk.",
     "costPeriod": "Tímabil kostnaðarmarka",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Byrjar aftur {{until}}.",
-    "warning": "Þú hefur notað {{share}}. Byrjar aftur {{until}}.",
-    "exhausted": "Fjárhagsáætlunin sem heimilisstjóri setti er uppurin: {{share}}. Ekkert meira er sent fyrr en {{until}}."
+    "warning": "Þú hefur notað {{share}}. Byrjar aftur {{until}}."
   },
   "devices": {
     "title": "Tæki",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Hvað hver útgáfa færir, lagfæringar hennar og hvað þarf að gera áður en uppfært er.",
     "releases": "Útgáfur og breytingaskrá",
     "privacyTitle": "Sibillo athugar aldrei með uppfærslur",
-    "privacy": "Sibillo athugar aldrei sjálfkrafa hvort nýjar útgáfur séu til: það sendir ekkert til verkefnisins né til annarra, til að virða friðhelgi heimilisins. Athugunin er í þínum höndum: kíktu reglulega á útgáfurnar, sérstaklega vegna öryggisbóta.",
     "howTitle": "Hvernig uppfært er",
     "how": "Á netþjóninum, í möppu uppsetningarinnar:",
     "newCompose": "Þegar útgáfa þarf nýja Compose-skrá stöðvar Sibillo sig áður en nokkru er breytt og segir frá því. Þessi skipun skrifar nýju skrána og heldur stillingunum þínum; ræstu svo aftur:"

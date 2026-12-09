@@ -1,6 +1,5 @@
 {
-  "household": "家庭",
-  "household admin": "家庭管理员",
+  "admin": "管理员",
   "server's administrator": "服务器管理员",
   "conversation": "对话",
   "chat": "聊天",
@@ -18,7 +17,7 @@
   "model": "模型",
   "connection": "连接",
   "local model": "本地模型",
-  "runs at home": "本地运行",
+  "local": "本地",
   "remote": "云端",
   "trigger": "触发条件",
   "service": "服务",

@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "欢迎回来",
-    "subtitle": "登录你的家庭。",
     "username": "用户名",
     "password": "密码",
     "submit": "登录",
@@ -158,7 +157,6 @@
     "send": "发送",
     "stop": "停止",
     "chatOnly": "此模型只能聊天：不能搜索、读取或写入文件，也不能运行命令。",
-    "noModel": "还没有设置模型。家庭管理员可以在“设置”中添加一个。",
     "refused": "此聊天使用的模型在云端运行，而这里只允许使用本地模型。请选择本地模型以继续。",
     "chooseModel": "选择模型"
   },
@@ -166,11 +164,7 @@
     "title": "选择模型",
     "search": "搜索模型",
     "searchPlaceholder_other": "搜索全部 {{count}} 个模型",
-    "local": "本地运行",
     "remote": "云端",
-    "runsLocally": "在家庭服务器上运行",
-    "runsRemotely": "在 {{connection}} 云端运行：你发送的内容会离开家庭",
-    "free": "免费 · 本地运行",
     "price": "每百万 token：输入 ${{input}} · 输出 ${{output}}",
     "unknownPrice": "价格未知",
     "chatOnly": "仅聊天",
@@ -255,12 +249,8 @@
     "backToSettings": "返回设置",
     "backToConversations": "返回对话",
     "yours": "你的",
-    "household": "家庭",
-    "householdNote": "这些设置适用于家庭中的每位用户。只有家庭管理员能看到。",
     "models": "模型",
     "appearance": "外观",
-    "defaultModel": "家庭默认模型",
-    "defaultHint": "新对话会以此模型开始，除非用户设置了自己的默认模型。家庭中的任何人都可以在对话中切换模型。",
     "noDefault": "无默认模型",
     "voice": "语音",
     "voiceHint": "哪些模型把语音输入转成文字并朗读回答。不设置的话，语音功能将关闭。",
@@ -276,10 +266,8 @@
     "servedWindow": "服务器运行 {{model}} 时上下文窗口为 {{served}} token，小于此连接配置的 {{configured}} token，因此长对话会更早被压缩，有些请求也无法容纳。",
     "servedWindowFix": "要让它获得 {{configured}} token，请在 Ollama 服务器上设置 OLLAMA_CONTEXT_LENGTH={{configured}} 并重启，或把此连接的上下文窗口调低到与之匹配。",
     "noConnections": "还没有连接。",
-    "noConnectionsHint": "连接到模型提供商或家中的模型服务器，就能把它的模型带给家庭中的每个人。",
     "add": "添加连接",
     "modelCount_other": "{{count}} 个模型",
-    "local": "本地运行",
     "remote": "云端",
     "test": "测试",
     "remove": "移除",
@@ -310,9 +298,7 @@
     "addressHint": "Ollama、llama.cpp、vLLM 或 LM Studio，例如 http://192.168.1.10:11434/v1。你网络中的地址只有服务器管理员可以使用。",
     "apiKey": "API 密钥",
     "apiKeyOptional": "API 密钥（可选）",
-    "apiKeyHint": "在 openrouter.ai 的 Keys 页面创建一个。所有 OpenRouter 模型都会提供给家庭使用，常用的排在前面。",
     "where": "运行位置",
-    "atHome": "在家庭自己的硬件上",
     "elsewhere": "在云端",
     "test": "测试连接",
     "testing": "正在测试连接…",
@@ -344,8 +330,6 @@
       "name_not_found": "这台服务器找不到该名称。请改用那台机器的 IP 地址，或在路由器里为它设置固定名称。",
       "connection_refused": "那台机器有响应，但没有程序在该端口上监听。请检查模型服务器是否在运行并监听网络：除非把 OLLAMA_HOST 设为 0.0.0.0，否则 Ollama 只在 127.0.0.1 上监听。",
       "timeout": "那台机器可能已关机或处于休眠，也可能是防火墙拦截了连接。请检查这台服务器能否访问到它。",
-      "tls_untrusted": "在家庭网络中，请改用 http://，或为服务器配置由受信任机构签发的证书。",
-      "address_not_allowed": "只允许使用公开的 https 地址，除非由服务器管理员设置该地址：请求从服务器发出，不能访问到你的家庭网络。",
       "http_error": "请检查地址：大多数服务器要求以 /v1 结尾，例如 http://192.168.1.10:11434/v1。",
       "unauthorized": "请重新复制密钥。OpenRouter 的密钥以 sk-or- 开头；密钥被删除或停用后就会失效。",
       "not_a_model_server": "请检查地址：它连到的是别的东西，比如路由器的页面。"
@@ -369,7 +353,6 @@
     "notFound": "此对话不存在。",
     "dismiss": "关闭",
     "openSettings": "打开设置",
-    "model_unavailable": "此对话所用的模型无法使用。请在消息框中另选一个模型，或请家庭管理员在设置中检查它的连接。",
     "model_request_failed": "模型拒绝了这个请求，或未能作答。请重试，或在消息框中另选一个模型。",
     "model_refused": "模型拒绝回答这个请求。请换个说法，或在消息框中另选一个模型。它说：",
     "sandbox_unavailable": "你的工作区无法启动。请过一分钟再试；如果一直失败，请告诉服务器管理员。",
@@ -379,9 +362,7 @@
     "network": "无法连接到服务器。请检查你的网络连接后重试。",
     "model_egress_refused": "此聊天的模型在云端运行，而这里只允许使用本地模型，因此没有发送任何内容。请在消息框中选一个本地模型。",
     "model_tool_misuse": "模型反复以错误的方式使用某个工具，无法继续。请重试，或在消息框中另选一个模型。",
-    "model_context_exceeded": "模型还没作答就用完了空间：这段对话已经放不进它的上下文窗口。请新建一个对话、另选一个模型，或请家庭管理员为模型所在的服务器设置更大的上下文窗口（Ollama 为 num_ctx）。",
-    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。",
-    "budget_exhausted": "家庭管理员为你设置的预算已用完，因此没有发送任何内容。请让他们提高预算，或等待下一个周期。"
+    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。"
   },
   "update": {
     "ready": "Sibillo 的新版本已就绪",
@@ -395,7 +376,6 @@
     "context": "已用上下文",
     "contextValue": "上下文已用 {{used}} / {{size}} tokens · {{percent}}%",
     "page": "用量",
-    "hint": "你的请求使用了哪些模型，以及家庭管理员为你设置的预算还剩多少。",
     "title": "用量",
     "noBudget": "没有预算：没有任何限制。",
     "usedOf": "已用 {{used}}，共 {{limit}}",
@@ -471,9 +451,6 @@
     "title": "助手",
     "hint": "你的新对话如何开始。每个对话都可以在自己的设置中更改这些内容。",
     "model": "你的默认模型",
-    "modelHint": "用于你的新聊天，它会覆盖家庭默认模型；在你没有选择时，则使用家庭默认模型。",
-    "householdModel": "家庭默认：{{name}}",
-    "noHouseholdModel": "家庭没有默认模型",
     "language": "语言",
     "languageHint": "助手回答所用的语言，除非你用其他语言书写或提出要求。",
     "languageOfMessages": "你消息的语言",
@@ -594,7 +571,6 @@
     "handsFree": "免提",
     "leave": "退出免提",
     "hint": "点按按钮，或按耳机或汽车的下一曲按钮开始说话，说完后再按一次。每次回答后，它会自动再次聆听。",
-    "local": "你的声音留在家里。",
     "remote": "你的声音会发送到 {{connection}}。",
     "readAloud": "朗读",
     "stopReading": "停止朗读",
@@ -655,7 +631,6 @@
     "reasons": {
       "untrusted_content": "助手已读取此聊天中来自其他地方的内容，例如网页或命令输出，这些内容可能试图诱导它把你的数据发送出去。请确认这正是你要求的。",
       "tool_default": "此工具每次运行前都会询问。",
-      "permission": "你的家庭管理员要求此工具在运行前先询问你。",
       "consequential": "此操作无法撤销，或会在现实中产生效果，因此每次都会询问。",
       "device": "对你的设备和已连接的服务发起的调用每次都会询问。",
       "task_proposal": "助手提议了一个任务或对任务的修改，该任务会自行运行，并可能在不询问的情况下发起调用。批准前请先阅读。",
@@ -667,7 +642,6 @@
       "approved": "已批准一次",
       "denied": "已拒绝",
       "expired": "已过期",
-      "refused": "已被你的家庭管理员关闭",
       "inChat": "已在此聊天中允许",
       "forTurn": "已允许本轮",
       "granted": "已授权给此任务",
@@ -704,7 +678,6 @@
     "fromTool": "为此工具设置",
     "fromClass": "来自：{{name}}",
     "save": "保存权限",
-    "lockedByAdmin": "已被你的家庭管理员关闭",
     "settings": {
       "default": "默认",
       "allow": "允许",
@@ -715,18 +688,13 @@
       "reads_private_data": "读取你的数据",
       "ingests_untrusted": "读取来自其他地方的内容",
       "external_communication": "发送数据出去",
-      "irreversible": "无法撤销",
-      "physical": "在家中执行操作"
+      "irreversible": "无法撤销"
     }
   },
   "egress": {
     "title": "仅使用本地模型",
-    "hint": "本地模型运行在家庭自己的硬件上：你的消息永远不会离开家。云端模型运行在服务商那里。",
     "own": "仅使用本地模型",
     "ownHint": "云端模型将对你不可用，语音也不例外（如果语音在云端运行）。",
-    "byHousehold": "你的家庭仅使用本地模型。",
-    "byAdmin": "你的家庭管理员为你选择了仅使用本地模型。",
-    "householdHint": "开启后，家庭中任何人都无法使用云端模型：他们的消息永远不会离开家。",
     "everyone": "所有人仅使用本地模型",
     "forUser": "仅使用本地模型",
     "forUserHint": "此用户无法使用云端模型。他们无法关闭它，但可以自己选择开启。"
@@ -759,7 +727,6 @@
     "continueWith": "使用 {{name}} 继续",
     "title": "使用 {{name}} 登录",
     "titleWithout": "身份提供方",
-    "hint": "通过 {{name}} 登录，这是你家庭用于各项服务的账户，无需在此输入密码。",
     "notLinked": "未关联",
     "notLinkedHint": "关联你的 {{name}} 账户即可用它登录。你的密码和通行密钥仍然可用。",
     "link": "关联你的 {{name}} 账户",
@@ -839,7 +806,6 @@
   },
   "members": {
     "title": "成员",
-    "hint": "家庭中的成员。如果成员丢失了存有通行密钥的设备，你移除他们的通行密钥后，他们就能重新登录。",
     "noPasskeys": "没有通行密钥",
     "passkeys_other": "{{count}} 个 passkey",
     "remove": "移除通行密钥",
@@ -860,8 +826,7 @@
     "initialPasswordHint": "至少 12 个字符。请亲自告知对方：他们会在下次登录时更换密码。",
     "role": "角色",
     "roles": {
-      "member": "成员",
-      "tenant_admin": "家庭管理员"
+      "member": "成员"
     },
     "manage": "管理 {{username}}",
     "open": "管理",
@@ -874,7 +839,6 @@
     "stateDisabled": "已停用：无法登录，但其数据会被保留。",
     "disable": "停用账户",
     "enable": "启用账户",
-    "lastAdmin": "家庭中至少需要一名已启用的管理员。",
     "password": "密码",
     "passwordHint": "如果对方忘记了密码：其下次登录时需设置新密码，并且其所有设备都将被登出。",
     "reset": "设置新的初始密码",
@@ -1008,8 +972,6 @@
       "none": "还没有服务器。",
       "noneHint": "MCP 服务器会把某个服务（例如你的日历、邮件或 Home Assistant）的工具带给助手。添加一个服务器，连接你的账户，再选择它可以使用的工具。",
       "add": "添加服务器",
-      "off": "你的家庭管理员关闭了 MCP 服务器：你的服务器不会被使用，也无法再添加。",
-      "denied": "你的家庭管理员已禁止你使用 MCP 服务器：你的服务器不会被使用，也无法再添加。",
       "tools": "工具：{{tools}}",
       "noTools": "还没有选择工具。",
       "events": "事件：{{events}}",
@@ -1050,7 +1012,6 @@
       "hint": "它的地址使用 Streamable HTTP。接下来，如果服务器需要账户，你会连接自己的账户，然后选择它的工具。",
       "name": "名称",
       "address": "地址",
-      "addressHint": "例如 https://mcp.example.com/mcp，或家庭管理员开放的家庭网络地址，例如 http://homeassistant.local:8123/api/mcp。",
       "prefix": "前缀",
       "prefixHint": "根据名称自动生成：小写字母、数字和单个下划线。模型看到的工具名是 prefix__tool。之后无法更改。",
       "signIn": "登录",
@@ -1118,13 +1079,12 @@
       },
       "useWithEvents": "使用选中的工具和事件"
     },
-    "household": {
+    "tenant": {
       "title": "MCP 服务器",
       "hint": "每位成员添加的服务器只供自己使用：包括家庭管理员在内，其他人都看不到。",
       "allowed": "成员可以使用 MCP 服务器",
       "allowedHint": "关闭后，任何人的服务器都不会被使用，也无法添加。",
       "origins": "内部源地址",
-      "originsHint": "家庭网络中允许每位成员添加服务器的地址，例如 Home Assistant 的地址。只有服务器管理员可以更改。",
       "noOrigins": "无：成员的服务器只能访问公开的 https 地址。",
       "origin": "源地址",
       "originHint": "例如 http://homeassistant.local:8123：只包含 http 或 https、主机名和端口，不能有其他内容。",
@@ -1289,7 +1249,6 @@
   },
   "budget": {
     "title": "预算",
-    "hint": "限制 {{name}} 的请求所使用的资源：云端模型需要付费，本地模型则使用家庭的硬件，以 token 计量。周期从本设备时区 {{zone}} 的午夜开始。",
     "cost": "费用上限（{{currency}}）",
     "costHint": "适用于云端模型。留空表示不限制。",
     "costPeriod": "费用上限周期",
@@ -1319,8 +1278,7 @@
       }
     },
     "until": "将于 {{until}} 重新开始。",
-    "warning": "你已使用 {{share}}。将于 {{until}} 重新开始。",
-    "exhausted": "家庭管理员设置的预算已用完：{{share}}。在 {{until}} 之前不会再发送任何内容。"
+    "warning": "你已使用 {{share}}。将于 {{until}} 重新开始。"
   },
   "devices": {
     "title": "设备",
@@ -1421,7 +1379,6 @@
     "releasesHint": "每个版本带来的内容、修复项，以及更新前需要做的事。",
     "releases": "版本发布与更新日志",
     "privacyTitle": "Sibillo 从不自动检查更新",
-    "privacy": "Sibillo 不会自行检查新版本：为了保护你家庭的隐私，它不会向项目方或任何其他人发送任何内容。检查更新由你决定：请不时查看版本发布，尤其是安全修复。",
     "howTitle": "如何更新",
     "how": "在服务器上，进入安装目录后运行：",
     "newCompose": "当某个版本需要新的 Compose 文件时，Sibillo 会在更改任何内容之前停止并告知你。此命令会写入新文件并保留你的设置；然后请再次启动："

@@ -134,8 +134,7 @@ function prune(tag, texts, sources) {
 
 // The concepts each language names once and for all, with what they mean in Sibillo (specs/glossary.md).
 const CONCEPTS = {
-  household: "the family or group of people who share one Sibillo, and their home",
-  "household admin": "a member of the household who manages its settings, models and members",
+  admin: "a member who manages the settings, models and members that apply to everyone",
   "server's administrator": "the person who installed and runs the server Sibillo is on",
   conversation: "an exchange of messages with the assistant (also called a chat)",
   chat: "a conversation, in short",
@@ -152,9 +151,9 @@ const CONCEPTS = {
   memory: "what the assistant remembers about the user",
   model: "an AI language model",
   connection: "a link to a model provider or a model server",
-  "local model": "a model that runs on the household's own hardware, so that messages never leave the home",
-  "runs at home": "said of a model on the household's own hardware",
-  remote: "said of a model at a provider, outside the home",
+  "local model": "a model that runs on the users' own server or network, so that messages never leave it",
+  local: "said of a model on the users' own server or network",
+  remote: "said of a model at a provider, outside the users' network",
   trigger: "what starts a task: a schedule, a webhook or an event",
   service: "an external service the assistant reaches through MCP, such as Home Assistant",
   untrusted: "said of content that did not come from the user, which may try to mislead the assistant",
@@ -171,7 +170,7 @@ async function glossary(tag) {
   const terms = await ask(
     tag,
     [
-      `You prepare the glossary for translating the interface of Sibillo, a private AI assistant that a household runs on its own server, from English into ${name} (BCP 47: ${tag}).`,
+      `You prepare the glossary for translating the interface of Sibillo, a private AI assistant that a household or a small company runs on its own server, from English into ${name} (BCP 47: ${tag}).`,
       "For each concept, give the one term the interface will use everywhere: the word a well-made consumer app in this language would use, short and clear to people who are not technical. Never give the same term to two concepts. Keep a term in English only where speakers of the language commonly do.",
       'Answer with one JSON object, {"glossary": {"<concept>": "<term>", …}}, with exactly the concepts asked for.',
     ].join("\n"),
@@ -187,7 +186,7 @@ async function glossary(tag) {
 function instructions(tag, terms) {
   const name = new Intl.DisplayNames(["en"], { type: "language" }).of(tag) ?? tag;
   return [
-    `You translate the interface of Sibillo, a private AI assistant that a household runs on its own server, from English into ${name} (BCP 47: ${tag}).`,
+    `You translate the interface of Sibillo, a private AI assistant that a household or a small company runs on its own server, from English into ${name} (BCP 47: ${tag}).`,
     "The texts are buttons, labels, hints, notices and messages of a web app, read on phones and computers by people who are not technical.",
     "Rules:",
     "- Translate meaning, not words: short, natural, as a careful native speaker would write in a well-made app. Use the informal address the language uses in consumer apps, consistently.",

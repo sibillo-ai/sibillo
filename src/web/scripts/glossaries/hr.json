@@ -1,6 +1,5 @@
 {
-  "household": "kućanstvo",
-  "household admin": "administrator kućanstva",
+  "admin": "administrator",
   "server's administrator": "administrator poslužitelja",
   "conversation": "razgovor",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "veza",
   "local model": "lokalni model",
-  "runs at home": "radi kod kuće",
+  "local": "lokalno",
   "remote": "udaljeni",
   "trigger": "okidač",
   "service": "usluga",

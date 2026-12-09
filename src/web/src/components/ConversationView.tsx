@@ -797,7 +797,7 @@ function TurnView(props: {
   );
 }
 
-/** Reading an answer aloud, and stopping it, when the household has a speech model (UX-005). */
+/** Reading an answer aloud, and stopping it, when the tenant has a speech model (UX-005). */
 function ReadAloudButton({ id, text }: { id: string; text: string }) {
   const { t } = useTranslation();
   const voice = useVoice();

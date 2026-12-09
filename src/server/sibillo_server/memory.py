@@ -41,7 +41,7 @@ MEMORY_TOOLS = frozenset({"remember", "update_memory", "forget"})
 MEMORY_INSTRUCTIONS = (
     "You keep a memory of the user across conversations, with remember, update_memory and forget. Remember"
     " lasting facts and preferences that the user would want you to know in other conversations, such as who"
-    " they are, the people of their household, how they like your answers and what they are working on; not"
+    " they are, the people in their life, how they like your answers and what they are working on; not"
     " the details of the task at hand. When the user asks you to remember, change or forget something, do it."
     " Keep each item to one fact, in a short sentence about the user, and change an item rather than adding"
     " one that repeats it. Never remember passwords, keys or other secrets. Each item holds at most"

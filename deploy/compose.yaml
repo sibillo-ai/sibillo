@@ -121,7 +121,7 @@ services:
       SIBILLO_UPLOAD_MAX_MB: ${SIBILLO_UPLOAD_MAX_MB:-1024}
       # The origin users open; without it, passkeys are unavailable (ADR-0094).
       SIBILLO_PUBLIC_ORIGIN: ${SIBILLO_PUBLIC_ORIGIN:-}
-      # The household's identity provider, if any, which needs the origin (ADR-0152).
+      # The tenant's identity provider, if any, which needs the origin (ADR-0152).
       SIBILLO_OIDC_ISSUER: ${SIBILLO_OIDC_ISSUER:-}
       SIBILLO_OIDC_CLIENT_ID: ${SIBILLO_OIDC_CLIENT_ID:-}
       SIBILLO_OIDC_CLIENT_SECRET: ${SIBILLO_OIDC_CLIENT_SECRET:-}

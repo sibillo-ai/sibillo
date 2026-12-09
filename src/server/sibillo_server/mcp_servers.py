@@ -3,9 +3,9 @@
 A server is its owner's own, as a conversation is (ADR-0157): the owner adds,
 changes and removes it, gives their token or signs in with OAuth (ADR-0100),
 and accepts its tools (ADR-0099); row-level security keeps every row of it
-private. A household decides whether its users may use servers, and its
-instance admin lists the household's internal origins, at which any user's
-server may reach the household's network (AGT-029, AGT-041). A new address,
+private. A tenant decides whether its users may use servers, and its
+instance admin lists the tenant's internal origins, at which any user's
+server may reach the local network (AGT-029, AGT-041). A new address,
 authentication or OAuth client starts a new generation of a server, and a
 credential of an older one is not used.
 """
@@ -68,7 +68,7 @@ SERVER_COLUMNS = (
     " s.private_network, s.server_name, s.server_version, s.listed_at, s.created_at, s.updated_at,"
     " coalesce(m.servers_allowed, true) AS allowed, coalesce(m.internal_origins, '{}') AS internal_origins"
 )
-# A server with what its household decided: whether servers are allowed, and the internal origins (ADR-0157).
+# A server with what its tenant decided: whether servers are allowed, and the internal origins (ADR-0157).
 SERVER_FROM = "mcp_servers s LEFT JOIN tenant_mcp_settings m ON m.tenant_id = s.tenant_id"
 
 
@@ -93,7 +93,7 @@ _LIMIT = _ConnectionLimit()
 
 @dataclass(frozen=True)
 class Server:
-    """A row of `mcp_servers`, with what its household decided of servers."""
+    """A row of `mcp_servers`, with what its tenant decided of servers."""
 
     id: uuid.UUID
     name: str
@@ -109,9 +109,9 @@ class Server:
     listed_at: datetime.datetime | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
-    # Whether the household allows its users servers (AGT-029).
+    # Whether the tenant allows its users servers (AGT-029).
     allowed: bool = True
-    # The household's internal origins, read at each connection (AGT-041).
+    # The tenant's internal origins, read at each connection (AGT-041).
     internal_origins: tuple[str, ...] = ()
 
     @property
@@ -183,18 +183,18 @@ async def find_server(connection: AsyncConnection, server_id: uuid.UUID, *, lock
 
 
 @dataclass(frozen=True)
-class HouseholdSettings:
-    """Whether a household's users may use servers, and its internal origins (AGT-029, AGT-041)."""
+class TenantSettings:
+    """Whether a tenant's users may use servers, and its internal origins (AGT-029, AGT-041)."""
 
     servers_allowed: bool = True
     internal_origins: tuple[str, ...] = ()
 
 
-async def household_settings(connection: AsyncConnection) -> HouseholdSettings:
+async def tenant_settings(connection: AsyncConnection) -> TenantSettings:
     row = (
         await connection.execute(text("SELECT servers_allowed, internal_origins FROM tenant_mcp_settings"))
     ).one_or_none()
-    return HouseholdSettings() if row is None else HouseholdSettings(row.servers_allowed, tuple(row.internal_origins))
+    return TenantSettings() if row is None else TenantSettings(row.servers_allowed, tuple(row.internal_origins))
 
 
 # --- Credentials (AGT-030, ADR-0099 point 3) ---
@@ -567,28 +567,28 @@ def _public_origin(request: Request) -> str | None:
     return origin if isinstance(origin, str) and origin else None
 
 
-def _open(url: str, identity: Identity, settings: HouseholdSettings) -> bool:
+def _open(url: str, identity: Identity, settings: TenantSettings) -> bool:
     """Whether an address the user sets may reach private networks: the instance admin's, or at an internal
-    origin of the household (ADR-0099, point 4, AGT-041)."""
+    origin of the tenant (ADR-0099, point 4, AGT-041)."""
     return identity.instance_admin or origin_of(url) in settings.internal_origins
 
 
-def _check_address(url: str, identity: Identity, settings: HouseholdSettings) -> None:
+def _check_address(url: str, identity: Identity, settings: TenantSettings) -> None:
     """Any other address is `https` (ADR-0099, point 4)."""
     if not _open(url, identity, settings) and urlsplit(url).scheme != "https":
         raise errors.invalid("/url", "https_required")
 
 
 async def servers_usable(connection: AsyncConnection, identity: Identity) -> bool:
-    """Whether the household allows servers and no tool permission takes them away from the user (AGT-029)."""
-    settings = await household_settings(connection)
+    """Whether the tenant allows servers and no tool permission takes them away from the user (AGT-029)."""
+    settings = await tenant_settings(connection)
     return settings.servers_allowed and not (await permissions_of(connection, identity.user_id)).denies_servers()
 
 
-async def _may_connect(connection: AsyncConnection, identity: Identity) -> HouseholdSettings:
-    """The household's settings, when the user may connect to their servers: the household allows servers, and no
+async def _may_connect(connection: AsyncConnection, identity: Identity) -> TenantSettings:
+    """The tenant's settings, when the user may connect to their servers: the tenant allows servers, and no
     tool permission takes them away from the user (AGT-029)."""
-    settings = await household_settings(connection)
+    settings = await tenant_settings(connection)
     if not settings.servers_allowed or (await permissions_of(connection, identity.user_id)).denies_servers():
         raise errors.permission_denied()
     return settings
@@ -741,7 +741,7 @@ async def create_mcp_server(
 async def list_mcp_servers(request: Request, identity: Authenticated, engine: Engine) -> schemas.McpServerList:
     origin = _public_origin(request)
     async with transaction(engine, identity) as connection:
-        settings = await household_settings(connection)
+        settings = await tenant_settings(connection)
         permissions = await permissions_of(connection, identity.user_id)
         return schemas.McpServerList(
             items=[await _view(connection, server, origin) for server in await servers_of(connection)],
@@ -794,7 +794,7 @@ async def update_mcp_server(
     private_network = server.private_network
     target = server.target
     if new_generation:
-        # Connecting to the server again needs the household to allow servers (AGT-029).
+        # Connecting to the server again needs the tenant to allow servers (AGT-029).
         async with transaction(engine, identity) as connection:
             settings = await _may_connect(connection, identity)
         if moved:
@@ -1025,7 +1025,7 @@ async def set_accepted_mcp_event_types(
 
 
 async def _usable(connection: AsyncConnection, identity: Identity, server_id: uuid.UUID, auth: str) -> Server:
-    """A server of the user's they may connect to: the household allows servers, a tool permission does not take
+    """A server of the user's they may connect to: the tenant allows servers, a tool permission does not take
     them away, and it has that authentication."""
     server = await find_server(connection, server_id)
     await _may_connect(connection, identity)
@@ -1149,7 +1149,7 @@ async def complete_mcp_sign_in(
     if server.generation != found.server_generation or server.oauth is None or origin is None:
         raise _sign_in_failed("the server changed since the sign-in started")
     if not server.allowed:
-        raise _sign_in_failed("the household turned remote MCP servers off")
+        raise _sign_in_failed("an admin turned remote MCP servers off")
     if body.error is not None or body.code is None:
         raise _sign_in_failed(f"the service answered {body.error or 'without a code'}")
     if (body.iss is not None or server.oauth.iss_parameter_supported) and not same_address(
@@ -1186,10 +1186,10 @@ async def complete_mcp_sign_in(
         return await _view(connection, await find_server(connection, server.id), origin)
 
 
-# --- The household's settings of servers, for tenant admins (AGT-029, AGT-041) ---
+# --- The tenant's settings of servers, for tenant admins (AGT-029, AGT-041) ---
 
 
-def _settings_out(settings: HouseholdSettings) -> schemas.McpSettingsOut:
+def _settings_out(settings: TenantSettings) -> schemas.McpSettingsOut:
     return schemas.McpSettingsOut(
         servers_allowed=settings.servers_allowed, internal_origins=list(settings.internal_origins)
     )
@@ -1200,11 +1200,11 @@ async def get_mcp_settings(identity: Authenticated, engine: Engine) -> schemas.M
     if not identity.tenant_admin:
         raise errors.permission_denied()
     async with transaction(engine, identity) as connection:
-        return _settings_out(await household_settings(connection))
+        return _settings_out(await tenant_settings(connection))
 
 
 def _normalized_origin(origin: str, index: int) -> str:
-    """An origin as the household keeps it: lowercase, with a port Sibillo can reach (AGT-041)."""
+    """An origin as the tenant keeps it: lowercase, with a port Sibillo can reach (AGT-041)."""
     parts = urlsplit(origin.lower())
     try:
         port = parts.port
@@ -1225,8 +1225,8 @@ async def set_mcp_settings(
     if len(set(origins)) != len(origins):
         raise errors.invalid("/internal_origins", "an item is listed twice")
     async with transaction(engine, identity) as connection:
-        current = await household_settings(connection)
-        # Only the instance admin opens the household's network to every user's servers (AGT-041).
+        current = await tenant_settings(connection)
+        # Only the instance admin opens the local network to every user's servers (AGT-041).
         if tuple(origins) != current.internal_origins and not identity.instance_admin:
             raise errors.permission_denied()
         await connection.execute(
@@ -1238,4 +1238,4 @@ async def set_mcp_settings(
             ),
             {"tenant": identity.tenant_id, "allowed": body.servers_allowed, "origins": origins},
         )
-        return _settings_out(await household_settings(connection))
+        return _settings_out(await tenant_settings(connection))

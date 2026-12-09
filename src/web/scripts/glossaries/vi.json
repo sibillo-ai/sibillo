@@ -1,6 +1,5 @@
 {
-  "household": "Hộ gia đình",
-  "household admin": "Quản trị viên hộ gia đình",
+  "admin": "Quản trị viên",
   "server's administrator": "Quản trị viên máy chủ",
   "conversation": "Cuộc trò chuyện",
   "chat": "Chat",
@@ -18,7 +17,7 @@
   "model": "Mô hình",
   "connection": "Kết nối",
   "local model": "Mô hình cục bộ",
-  "runs at home": "Chạy tại nhà",
+  "local": "Cục bộ",
   "remote": "Từ xa",
   "trigger": "Trình kích hoạt",
   "service": "Dịch vụ",

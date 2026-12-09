@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, House, KeyRound, Minus, Palette, Plug, Plus, RefreshCw, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
+import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, Check, ChevronLeft, Cloud, Gauge, KeyRound, Minus, Palette, Plug, Plus, RefreshCw, Server, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users, X } from "lucide-react";
 import { type FormEvent, Fragment, type ReactNode, useId, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
@@ -13,7 +13,7 @@ import { Badge, Button, Card, Checkbox, cx, Dialog, EmptyState, FormField, Group
 import { AssistantSection } from "./AssistantSettings";
 import { DevicesSection } from "./DeviceSettings";
 import { ModelSelect } from "./ModelPicker";
-import { HouseholdEgressSection } from "./EgressSettings";
+import { TenantEgressSection } from "./EgressSettings";
 import { McpServersSection, ServicesSection } from "./McpSettings";
 import { MemorySection } from "./MemorySettings";
 import { NotificationsSection } from "./NotificationSettings";
@@ -51,7 +51,7 @@ interface TabItem {
 
 /**
  * The settings: for everyone their assistant (CNV-013, CNV-014), their tasks (UX-031), their memory (UX-027), notifications on this device
- * (UX-004), their passkeys (UX-026) and the theme (UX-011), and, set apart for its admins, the household's models (UX-015, UX-016) and members.
+ * (UX-004), their passkeys (UX-026) and the theme (UX-011), and, set apart for its admins, the tenant's models (UX-015, UX-016) and members.
  * One column of the form width beside the sections; on a phone the sections are a list the user enters, one page at a time (ADR-0111).
  */
 export function Settings({ me }: { me: User }) {
@@ -70,10 +70,10 @@ export function Settings({ me }: { me: User }) {
     { id: "security", label: t("settings.security"), icon: <KeyRound aria-hidden="true" /> },
     { id: "appearance", label: t("settings.appearance"), icon: <Palette aria-hidden="true" /> },
   ];
-  const household: TabItem[] = admin
+  const tenant: TabItem[] = admin
     ? [
         { id: "models", label: t("settings.models"), icon: <Plug aria-hidden="true" /> },
-        { id: "mcp-servers", label: t("mcp.household.title"), icon: <Blocks aria-hidden="true" /> },
+        { id: "mcp-servers", label: t("mcp.tenant.title"), icon: <Blocks aria-hidden="true" /> },
         { id: "permissions", label: t("permissions.title"), icon: <ShieldCheck aria-hidden="true" /> },
         { id: "members", label: t("settings.members"), icon: <UserRound aria-hidden="true" /> },
       ]
@@ -86,7 +86,7 @@ export function Settings({ me }: { me: User }) {
   const location = useLocation();
   const navigate = useNavigate();
   const openMenu = useOpenMenu();
-  const entered = [...yours, ...household, ...instance].find((item) => item.id === search.get("section"))?.id;
+  const entered = [...yours, ...tenant, ...instance].find((item) => item.id === search.get("section"))?.id;
   const tab = entered ?? (admin ? "models" : "assistant");
   // On a phone no section is open until the user enters one, so none is marked as the current one.
   const beside = useSyncExternalStore(watchWidth, () => WIDE.matches);
@@ -103,7 +103,7 @@ export function Settings({ me }: { me: User }) {
     } else if (from?.fromMenu) void navigate(-1);
     else openMenu();
   }
-  const title = [...yours, ...household, ...instance].find((item) => item.id === entered)?.label ?? t("settings.title");
+  const title = [...yours, ...tenant, ...instance].find((item) => item.id === entered)?.label ?? t("settings.title");
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* On a phone the top bar names the open page and leads back (UX-039). */}
@@ -123,7 +123,7 @@ export function Settings({ me }: { me: User }) {
           <nav aria-label={t("settings.sections")} className={cx("flex flex-none flex-col gap-px md:sticky md:top-8 md:w-52 md:self-start", entered && "max-md:hidden")}>
             <h1 className="sr-only">{t("settings.title")}</h1>
             <TabGroup title={t("settings.yours")} items={yours} tab={shown} onChoose={setTab} />
-            {household.length > 0 && <TabGroup title={t("settings.household")} items={household} tab={shown} onChoose={setTab} />}
+            {tenant.length > 0 && <TabGroup title={t("settings.tenant")} items={tenant} tab={shown} onChoose={setTab} />}
             {instance.length > 0 && <TabGroup title={t("settings.instance")} items={instance} tab={shown} onChoose={setTab} />}
           </nav>
           <div className={cx("flex w-full min-w-0 max-w-form flex-col gap-8", !entered && "max-md:hidden")}>
@@ -173,7 +173,7 @@ export function Settings({ me }: { me: User }) {
   );
 }
 
-/** The sections of one kind of settings: the user's own, or the household's (UX-015). */
+/** The sections of one kind of settings: the user's own, or the tenant's (UX-015). */
 function TabGroup({ title, items, tab, onChoose }: { title: string; items: TabItem[]; tab: Tab | null; onChoose: (tab: Tab) => void }) {
   const heading = useId();
   return (
@@ -246,14 +246,14 @@ function ModelsSection() {
   return (
     <Page title={t("settings.models")}>
       <Notice role="note" icon={<Users aria-hidden="true" />}>
-        {t("settings.householdNote")}
+        {t("settings.tenantNote")}
       </Notice>
       <Card rows>
         <Row wide title={t("settings.defaultModel")} description={t("settings.defaultHint")}>
-          <ModelSelect value={current ?? null} onChange={(choice) => void chooseDefault(choice)} label={t("settings.defaultModel")} placeholder={t("settings.noDefault")} policy="household" />
+          <ModelSelect value={current ?? null} onChange={(choice) => void chooseDefault(choice)} label={t("settings.defaultModel")} placeholder={t("settings.noDefault")} policy="tenant" />
         </Row>
       </Card>
-      <HouseholdEgressSection />
+      <TenantEgressSection />
       <SpeechSection />
       <Group
         title={t("settings.connections")}
@@ -286,7 +286,7 @@ function ModelsSection() {
           {connections.data?.map((connection) => (
             <Row
               key={connection.id}
-              leading={<Tile>{connection.location === "local" ? <House /> : <Cloud />}</Tile>}
+              leading={<Tile>{connection.location === "local" ? <Server /> : <Cloud />}</Tile>}
               title={
                 <>
                   {connection.name}
@@ -364,7 +364,7 @@ function ServedWindows({ connection, models }: { connection: Connection; models:
   );
 }
 
-/** The household's speech models: one that transcribes spoken turns, one that reads aloud with a voice (API-006, ADR-0088). */
+/** The tenant's speech models: one that transcribes spoken turns, one that reads aloud with a voice (API-006, ADR-0088). */
 function SpeechSection() {
   const { t } = useTranslation();
   const queries = useQueryClient();
@@ -505,7 +505,7 @@ function ConnectionDialog(props: { onClose: () => void; onSaved: () => Promise<v
   const [removingKey, setRemovingKey] = useState(false);
   const keyAgain = Boolean(editing?.has_api_key) && moved && !removingKey;
 
-  /** OpenRouter needs only its key; its name is OpenRouter, numbered when the household has one already. */
+  /** OpenRouter needs only its key; its name is OpenRouter, numbered when the tenant has one already. */
   function request(form: HTMLFormElement) {
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
@@ -672,7 +672,7 @@ function ConnectionDialog(props: { onClose: () => void; onSaved: () => Promise<v
               <legend className="mb-2 text-small font-semibold">{t("connection.where")}</legend>
               <label className="flex items-center gap-2 text-body">
                 <Radio name="location" value="local" defaultChecked={(editing?.location ?? "local") === "local"} />
-                {t("connection.atHome")}
+                {t("connection.ownHardware")}
               </label>
               <label className="flex items-center gap-2 text-body">
                 <Radio name="location" value="remote" defaultChecked={editing?.location === "remote"} />

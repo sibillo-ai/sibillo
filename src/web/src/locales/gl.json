@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "De novo por aquí",
-    "subtitle": "Inicia sesión no teu fogar.",
     "username": "Nome de usuario",
     "password": "Contrasinal",
     "submit": "Iniciar sesión",
@@ -158,7 +157,6 @@
     "send": "Enviar",
     "stop": "Deter",
     "chatOnly": "Este modelo só pode conversar: non pode buscar, ler nin escribir ficheiros, nin executar comandos.",
-    "noModel": "Aínda non hai ningún modelo configurado. Un administrador do fogar pode engadir un nos axustes.",
     "refused": "O modelo deste chat é remoto e só se permiten modelos locais. Escolle un modelo local para continuar.",
     "chooseModel": "Escoller un modelo"
   },
@@ -167,11 +165,7 @@
     "search": "Buscar modelos",
     "searchPlaceholder_one": "Buscar no {{count}} modelo",
     "searchPlaceholder_other": "Buscar nos {{count}} modelos",
-    "local": "Na casa",
     "remote": "Remoto",
-    "runsLocally": "Execútase no servidor da túa casa",
-    "runsRemotely": "Execútase de forma remota, en {{connection}}: as túas palabras saen do fogar",
-    "free": "Gratuíto · na casa",
     "price": "${{input}} de entrada · ${{output}} de saída por millón de tokens",
     "unknownPrice": "Prezo descoñecido",
     "chatOnly": "Só chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Volver aos axustes",
     "backToConversations": "Volver ás conversas",
     "yours": "Os teus",
-    "household": "Fogar",
-    "householdNote": "Estes axustes aplícanse a todos os usuarios do fogar. Só os ven os seus administradores.",
     "models": "Modelos",
     "appearance": "Aparencia",
-    "defaultModel": "Modelo predeterminado do fogar",
-    "defaultHint": "As conversas novas comezan con este modelo, agás que un usuario escollese un predeterminado propio. Calquera persoa do fogar pode cambiar de modelo nunha conversa.",
     "noDefault": "Sen modelo predeterminado",
     "voice": "Voz",
     "voiceHint": "Que modelos converten as quendas faladas en texto e len as respostas en voz alta. Sen eles, a voz está desactivada.",
@@ -278,11 +268,9 @@
     "servedWindow": "O servidor executa {{model}} cunha xanela de contexto de {{served}} tokens, menor que os {{configured}} desta conexión, polo que as conversas longas compáctanse antes e algunhas solicitudes non caben.",
     "servedWindowFix": "Para darlle {{configured}} tokens, define OLLAMA_CONTEXT_LENGTH={{configured}} no servidor Ollama e reiníciao, ou baixa a xanela de contexto desta conexión para que coincida.",
     "noConnections": "Aínda non hai conexións.",
-    "noConnectionsHint": "Unha conexión cun provedor de modelos, ou cun servidor de modelos na túa casa, trae os seus modelos a todas as persoas do fogar.",
     "add": "Engadir unha conexión",
     "modelCount_one": "{{count}} modelo",
     "modelCount_other": "{{count}} modelos",
-    "local": "Na casa",
     "remote": "Remoto",
     "test": "Probar",
     "remove": "Eliminar",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM ou LM Studio, como http://192.168.1.10:11434/v1. Os enderezos da túa rede só funcionan para o administrador do servidor.",
     "apiKey": "Chave da API",
     "apiKeyOptional": "Clave da API (opcional)",
-    "apiKeyHint": "Crea unha en openrouter.ai, na sección Keys. Todos os modelos de OpenRouter quedan dispoñibles para o fogar, cos máis usados primeiro.",
     "where": "Onde se executa",
-    "atHome": "No equipo do fogar",
     "elsewhere": "Nun provedor",
     "test": "Probar a conexión",
     "testing": "Probando a conexión…",
@@ -349,8 +335,6 @@
       "name_not_found": "Este servidor non atopa ese nome. Usa o enderezo IP da máquina ou dálle un nome fixo no teu router.",
       "connection_refused": "A máquina responde, pero ningún programa escoita nese porto. Comproba que o servidor de modelos está en execución e escoita na rede: Ollama só escoita en 127.0.0.1 a menos que OLLAMA_HOST estea definido como 0.0.0.0.",
       "timeout": "Pode que a máquina estea apagada ou durmida, ou que unha devasa descarte a conexión. Comproba que este servidor poida chegar a ela.",
-      "tls_untrusted": "Na túa rede doméstica, usa http:// no seu lugar, ou dálle ao servidor un certificado dunha autoridade de confianza.",
-      "address_not_allowed": "Só se permiten enderezos https públicos, a menos que o administrador do servidor configure o enderezo: as peticións saen do servidor e non deben chegar á túa rede doméstica.",
       "http_error": "Comproba o enderezo: a maioría dos servidores esperan /v1 ao final, como http://192.168.1.10:11434/v1.",
       "unauthorized": "Copia a clave de novo. En OpenRouter, as claves comezan por sk-or-, e unha clave borrada ou desactivada deixa de funcionar.",
       "not_a_model_server": "Comproba o enderezo: chega a outra cousa, como a páxina dun router."
@@ -374,7 +358,6 @@
     "notFound": "Esta conversa non existe.",
     "dismiss": "Descartar",
     "openSettings": "Abrir a configuración",
-    "model_unavailable": "Non se pode usar o modelo da conversa. Escolle outro modelo na caixa de mensaxe ou píde lle a un administrador do fogar que comprobe a súa conexión na configuración.",
     "model_request_failed": "O modelo rexeitou a petición ou non foi quen de responder. Téntao de novo ou escolle outro modelo na caixa de mensaxe.",
     "model_refused": "O modelo preferiu non responder a esta petición. Reformula a mensaxe ou escolle outro modelo na caixa de mensaxe. Dixo:",
     "sandbox_unavailable": "Non se puido iniciar o teu espazo de traballo. Téntao de novo dentro dun minuto; se segue a fallar, avisa o administrador do servidor.",
@@ -384,9 +367,7 @@
     "network": "Non se pode chegar ao servidor. Comproba a túa conexión e téntao de novo.",
     "model_egress_refused": "O modelo deste chat é remoto e só se permiten modelos locais, así que non se enviou nada. Escolle un modelo local na caixa de mensaxe.",
     "model_tool_misuse": "O modelo insistiu en usar mal unha das súas ferramentas e non puido continuar. Téntao de novo ou escolle outro modelo na caixa de mensaxe.",
-    "model_context_exceeded": "Ao modelo quedoulle sen espazo antes de poder responder: a conversa xa non cabe na súa ventá de contexto. Comeza unha conversa nova, escolle outro modelo ou píde lle a un administrador do fogar que lle dea ao servidor do modelo unha ventá de contexto maior (en Ollama, num_ctx).",
-    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou.",
-    "budget_exhausted": "O orzamento que o administrador do teu fogar fixou para ti esgotouse, así que non se enviou nada. Pídelle que o aumente ou agarda ao seguinte período."
+    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou."
   },
   "update": {
     "ready": "Xa está lista unha nova versión de Sibillo",
@@ -400,7 +381,6 @@
     "context": "Contexto usado",
     "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%",
     "page": "Uso",
-    "hint": "O que consumiron as túas peticións aos modelos e o que queda do orzamento que fixou o administrador do fogar.",
     "title": "Uso",
     "noBudget": "Sen orzamento: non hai ningún límite.",
     "usedOf": "{{used}} de {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Asistente",
     "hint": "Como comezan as túas conversas novas. Cada conversa pode cambiar estes valores nos seus propios axustes.",
     "model": "O teu modelo predeterminado",
-    "modelHint": "Para os teus chats novos, substitúe o modelo predeterminado do fogar, que se aplica cando non escolliches ningún.",
-    "householdModel": "Modelo predeterminado do fogar: {{name}}",
-    "noHouseholdModel": "O fogar non ten un modelo predeterminado",
     "language": "Idioma",
     "languageHint": "O idioma en que responde o asistente, a non ser que escribas noutro ou o pidas.",
     "languageOfMessages": "O idioma das túas mensaxes",
@@ -602,7 +579,6 @@
     "handsFree": "Mans libres",
     "leave": "Saír de mans libres",
     "hint": "Toca o botón, ou preme o botón de seguinte pista dos auriculares ou do coche, para comezar a falar, e outra vez cando remates. Despois de cada resposta, volve escoitar por si só.",
-    "local": "A túa voz queda na casa.",
     "remote": "A túa voz vai a {{connection}}.",
     "readAloud": "Ler en voz alta",
     "stopReading": "Parar de ler",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "O asistente leu contido doutros lugares neste chat, como páxinas web ou a saída de comandos, que podería estar tentando inducilo a enviar os teus datos fóra. Comproba que isto é o que pediches.",
       "tool_default": "Esta ferramenta sempre pregunta antes de executarse.",
-      "permission": "O administrador do teu fogar pediu que esta ferramenta che pregunte antes de executarse.",
       "consequential": "Isto non se pode desfacer, ou actúa no mundo real, así que pregunta cada vez.",
       "device": "As chamadas aos teus dispositivos e servizos conectados sempre preguntan.",
       "task_proposal": "O asistente propón unha tarefa, ou un cambio nunha, que se executa por si mesma coas chamadas que pode facer sen preguntar. Le isto antes de aprobar.",
@@ -678,7 +653,6 @@
       "approved": "Aprobado unha vez",
       "denied": "Denegado",
       "expired": "Caducado",
-      "refused": "Desactivado polo administrador do teu fogar",
       "inChat": "Permitido neste chat",
       "forTurn": "Permitido nesta quenda",
       "granted": "Concedido a esta tarefa",
@@ -715,7 +689,6 @@
     "fromTool": "Configurado para esta ferramenta",
     "fromClass": "De: {{name}}",
     "save": "Gardar permisos",
-    "lockedByAdmin": "Desactivado polo administrador do teu fogar",
     "settings": {
       "default": "Predeterminado",
       "allow": "Permitir",
@@ -726,18 +699,13 @@
       "reads_private_data": "Le os teus datos",
       "ingests_untrusted": "Le contido doutros lugares",
       "external_communication": "Envía datos fóra",
-      "irreversible": "Non se pode desfacer",
-      "physical": "Actúa na casa"
+      "irreversible": "Non se pode desfacer"
     }
   },
   "egress": {
     "title": "Só modelos locais",
-    "hint": "Os modelos locais execútanse no hardware do propio fogar: as túas mensaxes nunca saen da casa. Os modelos remotos execútanse nun provedor.",
     "own": "Usar só modelos locais",
     "ownHint": "Os modelos remotos quedan indispoñibles para ti, incluída a voz cando se executa en remoto.",
-    "byHousehold": "O teu fogar usa só modelos locais.",
-    "byAdmin": "O administrador do teu fogar escolleu só modelos locais para ti.",
-    "householdHint": "Cando está activado, ninguén no fogar pode usar modelos remotos: as súas mensaxes nunca saen da casa.",
     "everyone": "Só modelos locais para todos",
     "forUser": "Só modelos locais",
     "forUserHint": "Este usuario non pode usar modelos remotos. Non pode desactivalo; pode escollelo por si."
@@ -770,7 +738,6 @@
     "continueWith": "Continuar con {{name}}",
     "title": "Iniciar sesión con {{name}}",
     "titleWithout": "Provedor de identidade",
-    "hint": "Inicia sesión a través de {{name}}, a conta que o teu fogar usa para os seus servizos, sen escribir aquí o contrasinal.",
     "notLinked": "Sen vincular",
     "notLinkedHint": "Vincula a túa conta de {{name}} para iniciar sesión con ela. O contrasinal e as passkeys seguen funcionando.",
     "link": "Vincular a túa conta de {{name}}",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Membros",
-    "hint": "As persoas do fogar. Un membro que perdeu o dispositivo coa súa passkey pode iniciar sesión de novo cando lle retires as passkeys.",
     "noPasskeys": "Sen passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeys",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Polo menos 12 caracteres. Entrégallo ti mesmo: cambiarao no seu próximo inicio de sesión.",
     "role": "Función",
     "roles": {
-      "member": "Membro",
-      "tenant_admin": "Administrador do fogar"
+      "member": "Membro"
     },
     "manage": "Xestionar a {{username}}",
     "open": "Xestionar",
@@ -886,7 +851,6 @@
     "stateDisabled": "Desactivada: non pode iniciar sesión, e os seus datos consérvanse.",
     "disable": "Desactivar a conta",
     "enable": "Activar a conta",
-    "lastAdmin": "O fogar necesita un administrador activo.",
     "password": "Contrasinal",
     "passwordHint": "Se o esqueceu: escolle un novo no seu próximo inicio de sesión, e pecharase a sesión en todos os seus dispositivos.",
     "reset": "Dar un novo contrasinal inicial",
@@ -1024,8 +988,6 @@
       "none": "Aínda non hai ningún servidor.",
       "noneHint": "Un servidor MCP achega ao asistente as ferramentas dun servizo, como o teu calendario, o teu correo ou Home Assistant. Engade un, conecta a túa conta e escolle as ferramentas que pode usar.",
       "add": "Engadir un servidor",
-      "off": "O administrador do teu fogar desactivou os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
-      "denied": "O administrador do teu fogar retirouche os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
       "tools": "Ferramentas: {{tools}}",
       "noTools": "Aínda non hai ningunha ferramenta escollida.",
       "events": "Eventos: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "O seu enderezo fala Streamable HTTP. A continuación, conecta a túa conta, se precisa unha, e escolle as súas ferramentas.",
       "name": "Nome",
       "address": "Enderezo",
-      "addressHint": "Como https://mcp.example.com/mcp, ou un enderezo da rede do teu fogar que o seu administrador abriu, como http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefixo",
       "prefixHint": "Propónse a partir do nome: letras minúsculas, díxitos e guións baixos individuais. O modelo ve as súas ferramentas como prefix__tool. Non se pode cambiar despois.",
       "signIn": "Iniciar sesión",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Usar as ferramentas e os eventos escollidos"
     },
-    "household": {
+    "tenant": {
       "title": "Servidores MCP",
       "hint": "Cada membro engade os servidores que usa, só para si: ninguén máis os ve, administradores incluídos.",
       "allowed": "Os membros poden usar servidores MCP",
       "allowedHint": "Cando está desactivado, non se usan os servidores de ninguén e non se pode engadir ningún.",
       "origins": "Orixes internas",
-      "originsHint": "Enderezos da rede do fogar nos que cada membro pode engadir un servidor, como o de Home Assistant. Só o administrador do servidor os cambia.",
       "noOrigins": "Ningunha: os servidores dos membros só acceden a enderezos https públicos.",
       "origin": "Orixe",
       "originHint": "Como http://homeassistant.local:8123: http ou https, un host e un porto, e nada máis.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Orzamento",
-    "hint": "Límites para o que usan as peticións de {{name}}: os modelos remotos cústan diñeiro, e os locais usan o hardware do fogar, contado en tokens. Un período comeza á medianoite na zona horaria deste dispositivo, {{zone}}.",
     "cost": "Límite de custo ({{currency}})",
     "costHint": "Nos modelos remotos. Baleiro para non ter límite.",
     "costPeriod": "Período do límite de custo",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Volverá comezar o {{until}}.",
-    "warning": "Usaches {{share}}. Volverá comezar o {{until}}.",
-    "exhausted": "Esgotouse o orzamento que fixo o administrador do fogar: {{share}}. Non se envía nada máis ata o {{until}}."
+    "warning": "Usaches {{share}}. Volverá comezar o {{until}}."
   },
   "devices": {
     "title": "Dispositivos",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Que trae cada versión, as súas correccións e o que hai que facer antes de actualizar.",
     "releases": "Publicacións e rexistro de cambios",
     "privacyTitle": "Sibillo nunca comproba as actualizacións",
-    "privacy": "Sibillo nunca comproba por si mesmo se hai novas versións: non envía nada ao proxecto nin a ninguén, para respectar a privacidade do teu fogar. Comprobalo depende de ti: mira as publicacións de cando en vez, sobre todo as correccións de seguridade.",
     "howTitle": "Como actualizar",
     "how": "No servidor, na carpeta da instalación:",
     "newCompose": "Cando unha publicación necesita un novo ficheiro Compose, Sibillo para antes de cambiar nada e di isto. Este comando escribe o ficheiro novo e conserva os teus axustes; despois arrinca de novo:"

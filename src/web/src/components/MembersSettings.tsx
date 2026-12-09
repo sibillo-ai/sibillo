@@ -1,4 +1,4 @@
-// The household's members for its admins: adding them, their account, their budget and usage (UX-044, UX-045,
+// The tenant's members for its admins: adding them, their account, their budget and usage (UX-044, UX-045,
 // UX-026, AUTH-002, AUTH-008, AUTH-013, AUTH-014, MOD-004, MOD-021, ADR-0144, ADR-0145).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, UserPlus } from "lucide-react";
@@ -34,7 +34,7 @@ function mayChange(me: User, user: User): boolean {
   return user.id !== me.id && (!user.instance_admin || me.instance_admin);
 }
 
-/** The household's members, and the page of the one the address names. */
+/** The tenant's members, and the page of the one the address names. */
 export function MembersSection({ me }: { me: User }) {
   const { t } = useTranslation();
   const [search, setSearch] = useSearchParams();

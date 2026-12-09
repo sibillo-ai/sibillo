@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Welkom terug",
-    "subtitle": "Log in bij je huishouden.",
     "username": "Gebruikersnaam",
     "password": "Wachtwoord",
     "submit": "Inloggen",
@@ -158,7 +157,6 @@
     "send": "Versturen",
     "stop": "Stoppen",
     "chatOnly": "Dit model kan alleen chatten: het kan niet zoeken, bestanden lezen of schrijven, of commando's uitvoeren.",
-    "noModel": "Er is nog geen model ingesteld. Een huishoudbeheerder kan er een toevoegen in Instellingen.",
     "refused": "Het model van deze chat draait extern, en alleen lokale modellen zijn toegestaan. Kies een lokaal model om verder te gaan.",
     "chooseModel": "Een model kiezen"
   },
@@ -167,11 +165,7 @@
     "search": "Modellen zoeken",
     "searchPlaceholder_one": "Zoek in het {{count}} model",
     "searchPlaceholder_other": "Zoek in alle {{count}} modellen",
-    "local": "Draait thuis",
     "remote": "Extern",
-    "runsLocally": "Draait op je eigen server thuis",
-    "runsRemotely": "Draait extern, bij {{connection}}: je woorden verlaten het huishouden",
-    "free": "Gratis · draait thuis",
     "price": "${{input}} in · ${{output}} uit per miljoen tokens",
     "unknownPrice": "Prijs onbekend",
     "chatOnly": "Alleen chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Terug naar de instellingen",
     "backToConversations": "Terug naar de gesprekken",
     "yours": "Van jou",
-    "household": "Huishouden",
-    "householdNote": "Deze instellingen gelden voor elke gebruiker van het huishouden. Alleen de huishoudbeheerders zien ze.",
     "models": "Modellen",
     "appearance": "Weergave",
-    "defaultModel": "Standaardmodel van het huishouden",
-    "defaultHint": "Nieuwe gesprekken beginnen met dit model, tenzij een gebruiker een eigen standaard heeft gekozen. Iedereen in het huishouden kan in een gesprek van model wisselen.",
     "noDefault": "Geen standaardmodel",
     "voice": "Spraak",
     "voiceHint": "Welke modellen gesproken beurten omzetten in tekst en antwoorden voorlezen. Zonder deze staat spraak uit.",
@@ -278,11 +268,9 @@
     "servedWindow": "De server draait {{model}} met een contextvenster van {{served}} tokens, kleiner dan de {{configured}} van deze verbinding, waardoor lange gesprekken eerder worden ingekort en sommige verzoeken niet passen.",
     "servedWindowFix": "Om het {{configured}} tokens te geven, stel je OLLAMA_CONTEXT_LENGTH={{configured}} in op de Ollama-server en herstart je die, of verlaag je het contextvenster van deze verbinding zodat het overeenkomt.",
     "noConnections": "Nog geen verbindingen.",
-    "noConnectionsHint": "Een verbinding met een modelprovider, of met een modelserver bij je thuis, brengt zijn modellen naar iedereen in het huishouden.",
     "add": "Een verbinding toevoegen",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} modellen",
-    "local": "Draait thuis",
     "remote": "Extern",
     "test": "Testen",
     "remove": "Verwijderen",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM of LM Studio, zoals http://192.168.1.10:11434/v1. Adressen op je netwerk werken alleen voor de serverbeheerder.",
     "apiKey": "API-sleutel",
     "apiKeyOptional": "API-sleutel (optioneel)",
-    "apiKeyHint": "Maak er een aan op openrouter.ai, onder Keys. Elk OpenRouter-model komt beschikbaar voor het huishouden, de meest gebruikte eerst.",
     "where": "Waar het draait",
-    "atHome": "Op de hardware van het huishouden",
     "elsewhere": "Bij een aanbieder",
     "test": "Verbinding testen",
     "testing": "De verbinding wordt getest…",
@@ -349,8 +335,6 @@
       "name_not_found": "Deze server kan die naam niet vinden. Gebruik het IP-adres van de machine, of geef die een vaste naam in je router.",
       "connection_refused": "De machine antwoordt, maar er luistert geen programma op die poort. Controleer of de modelserver draait en op het netwerk luistert: Ollama luistert alleen op 127.0.0.1, tenzij OLLAMA_HOST op 0.0.0.0 staat.",
       "timeout": "De machine staat misschien uit of slaapt, of een firewall blokkeert de verbinding. Controleer of deze server hem kan bereiken.",
-      "tls_untrusted": "Gebruik op je thuisnetwerk in plaats daarvan http://, of geef de server een certificaat van een vertrouwde instantie.",
-      "address_not_allowed": "Alleen openbare https-adressen zijn toegestaan, tenzij de serverbeheerder het adres instelt: verzoeken vertrekken vanaf de server en mogen je thuisnetwerk niet bereiken.",
       "http_error": "Controleer het adres: de meeste servers verwachten /v1 aan het eind, zoals http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopieer de sleutel opnieuw. Bij OpenRouter beginnen sleutels met sk-or-, en een verwijderde of uitgeschakelde sleutel werkt niet meer.",
       "not_a_model_server": "Controleer het adres: het bereikt iets anders, bijvoorbeeld de pagina van een router."
@@ -374,7 +358,6 @@
     "notFound": "Dit gesprek bestaat niet.",
     "dismiss": "Sluiten",
     "openSettings": "Instellingen openen",
-    "model_unavailable": "Het model van dit gesprek kan niet worden gebruikt. Kies een ander model in het berichtvak, of vraag een huishoudbeheerder om de verbinding na te kijken in Instellingen.",
     "model_request_failed": "Het model weigerde het verzoek of gaf geen antwoord. Probeer het opnieuw, of kies een ander model in het berichtvak.",
     "model_refused": "Het model wilde dit verzoek niet beantwoorden. Formuleer je bericht anders, of kies een ander model in het berichtvak. Het zei:",
     "sandbox_unavailable": "Je werkruimte kon niet worden gestart. Probeer het over een minuut opnieuw; als het blijft mislukken, zeg het tegen de serverbeheerder.",
@@ -384,9 +367,7 @@
     "network": "De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
     "model_egress_refused": "Het model van deze chat draait extern, en alleen lokale modellen zijn toegestaan, dus er is niets verstuurd. Kies een lokaal model in het berichtvak.",
     "model_tool_misuse": "Het model gebruikte een van zijn hulpmiddelen steeds verkeerd, waardoor het niet verder kon. Probeer het opnieuw, of kies een ander model in het berichtvak.",
-    "model_context_exceeded": "Het model had geen ruimte meer voordat het kon antwoorden: het gesprek past niet meer in zijn contextvenster. Begin een nieuw gesprek, kies een ander model, of vraag een huishoudbeheerder om de server van het model een groter contextvenster te geven (bij Ollama: num_ctx).",
-    "run_step_limit": "De assistent stopte na veel stappen, voordat het klaar was. Vraag het om verder te gaan, en het gaat verder waar het gebleven was.",
-    "budget_exhausted": "Het budget dat de huishoudbeheerder voor je heeft ingesteld, is op, dus er is niets verstuurd. Vraag hen het te verhogen, of wacht tot de volgende periode."
+    "run_step_limit": "De assistent stopte na veel stappen, voordat het klaar was. Vraag het om verder te gaan, en het gaat verder waar het gebleven was."
   },
   "update": {
     "ready": "Er staat een nieuwe versie van Sibillo klaar",
@@ -400,7 +381,6 @@
     "context": "Gebruikte context",
     "contextValue": "Context {{used}} van {{size}} tokens · {{percent}}%",
     "page": "Gebruik",
-    "hint": "Wat je verzoeken aan de modellen hebben gebruikt, en wat er over is van het budget dat een huishoudbeheerder voor je heeft ingesteld.",
     "title": "Gebruik",
     "noBudget": "Geen budget: niets is beperkt.",
     "usedOf": "{{used}} van {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistent",
     "hint": "Zo beginnen je nieuwe gesprekken. Elk gesprek kan dit in zijn eigen instellingen aanpassen.",
     "model": "Je standaardmodel",
-    "modelHint": "Voor je nieuwe chats heeft dit voorrang op het standaardmodel van het huishouden, dat geldt zolang je zelf niets kiest.",
-    "householdModel": "Standaard van het huishouden: {{name}}",
-    "noHouseholdModel": "Het huishouden heeft geen standaardmodel",
     "language": "Taal",
     "languageHint": "De taal waarin de assistent antwoordt, tenzij je in een andere taal schrijft of erom vraagt.",
     "languageOfMessages": "De taal van je berichten",
@@ -602,7 +579,6 @@
     "handsFree": "Handsfree",
     "leave": "Handsfree verlaten",
     "hint": "Tik op de knop, of druk op de volgende-nummerknop van je headset of auto, om te beginnen met praten en nog eens als je klaar bent. Na elk antwoord luistert het vanzelf weer.",
-    "local": "Je stem blijft thuis.",
     "remote": "Je stem gaat naar {{connection}}.",
     "readAloud": "Voorlezen",
     "stopReading": "Stop met voorlezen",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "De assistent heeft in deze chat inhoud van elders gelezen, zoals webpagina's of uitvoer van opdrachten, die kan proberen de assistent ertoe te bewegen je gegevens naar buiten te sturen. Controleer of dit is wat je hebt gevraagd.",
       "tool_default": "Dit hulpmiddel vraagt altijd eerst om toestemming.",
-      "permission": "Je huishoudbeheerder heeft gevraagd dat dit hulpmiddel het eerst aan je vraagt.",
       "consequential": "Dit kan niet ongedaan worden gemaakt of grijpt in in de echte wereld, dus er wordt elke keer om toestemming gevraagd.",
       "device": "Aanroepen naar je apparaten en gekoppelde diensten vragen altijd om toestemming.",
       "task_proposal": "De assistent stelt een taak voor, of een wijziging aan een taak, die zelfstandig draait met de aanroepen die die zonder toestemming mag doen. Lees het voordat je goedkeurt.",
@@ -678,7 +653,6 @@
       "approved": "Eenmalig goedgekeurd",
       "denied": "Geweigerd",
       "expired": "Verlopen",
-      "refused": "Uitgezet door je huishoudbeheerder",
       "inChat": "Toegestaan in deze chat",
       "forTurn": "Toegestaan voor deze beurt",
       "granted": "Machtiging verleend aan deze taak",
@@ -715,7 +689,6 @@
     "fromTool": "Ingesteld voor dit hulpmiddel",
     "fromClass": "Van: {{name}}",
     "save": "Rechten opslaan",
-    "lockedByAdmin": "Uitgezet door je huishoudbeheerder",
     "settings": {
       "default": "Standaard",
       "allow": "Toestaan",
@@ -726,18 +699,13 @@
       "reads_private_data": "Leest je gegevens",
       "ingests_untrusted": "Leest inhoud van elders",
       "external_communication": "Verstuurt gegevens naar buiten",
-      "irreversible": "Kan niet ongedaan worden gemaakt",
-      "physical": "Handelt in huis"
+      "irreversible": "Kan niet ongedaan worden gemaakt"
     }
   },
   "egress": {
     "title": "Alleen lokale modellen",
-    "hint": "Lokale modellen draaien thuis op de eigen hardware van het huishouden: je berichten verlaten het huis nooit. Externe modellen draaien bij een provider.",
     "own": "Alleen lokale modellen gebruiken",
     "ownHint": "Externe modellen zijn voor jou niet beschikbaar, ook spraak niet als dat extern draait.",
-    "byHousehold": "Je huishouden gebruikt alleen lokale modellen.",
-    "byAdmin": "Je huishoudbeheerder heeft voor jou alleen lokale modellen gekozen.",
-    "householdHint": "Als dit aan staat, kan niemand in het huishouden externe modellen gebruiken: jullie berichten verlaten het huis nooit.",
     "everyone": "Alleen lokale modellen voor iedereen",
     "forUser": "Alleen lokale modellen",
     "forUserHint": "Deze gebruiker kan geen externe modellen gebruiken. Die kan de instelling niet uitzetten, maar wel zelf kiezen."
@@ -770,7 +738,6 @@
     "continueWith": "Doorgaan met {{name}}",
     "title": "Inloggen met {{name}}",
     "titleWithout": "Identiteitsprovider",
-    "hint": "Log in via {{name}}, het account dat je huishouden voor zijn diensten gebruikt, zonder hier je wachtwoord in te typen.",
     "notLinked": "Niet gekoppeld",
     "notLinkedHint": "Koppel je {{name}}-account om ermee in te loggen. Je wachtwoord en passkeys blijven werken.",
     "link": "Koppel je {{name}}-account",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Leden",
-    "hint": "De mensen van het huishouden. Een lid dat het apparaat met de passkey kwijt is, kan weer inloggen zodra je hun passkeys verwijdert.",
     "noPasskeys": "Geen passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeys",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Minstens 12 tekens. Geef het zelf aan hen: ze vervangen het bij hun volgende inloggen.",
     "role": "Rol",
     "roles": {
-      "member": "Lid",
-      "tenant_admin": "Huishoudbeheerder"
+      "member": "Lid"
     },
     "manage": "{{username}} beheren",
     "open": "Beheren",
@@ -886,7 +851,6 @@
     "stateDisabled": "Uitgeschakeld: kan niet inloggen, en hun gegevens blijven bewaard.",
     "disable": "Account uitschakelen",
     "enable": "Account inschakelen",
-    "lastAdmin": "Het huishouden heeft een ingeschakelde beheerder nodig.",
     "password": "Wachtwoord",
     "passwordHint": "Als ze het zijn vergeten: ze kiezen bij hun volgende inloggen een nieuw wachtwoord, en al hun apparaten worden uitgelogd.",
     "reset": "Een nieuw beginwachtwoord geven",
@@ -1024,8 +988,6 @@
       "none": "Nog geen server.",
       "noneHint": "Een MCP-server brengt de hulpmiddelen van een dienst, zoals je agenda, je mail of Home Assistant, naar de assistent. Voeg er een toe, verbind je account en kies welke hulpmiddelen hij mag gebruiken.",
       "add": "Een server toevoegen",
-      "off": "Je huishoudbeheerder heeft MCP-servers uitgeschakeld: je servers worden niet gebruikt en er kan geen enkele worden toegevoegd.",
-      "denied": "Je huishoudbeheerder heeft je MCP-servers afgenomen: je servers worden niet gebruikt en er kan geen enkele worden toegevoegd.",
       "tools": "Hulpmiddelen: {{tools}}",
       "noTools": "Nog geen hulpmiddel gekozen.",
       "events": "Gebeurtenissen: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Het adres werkt met Streamable HTTP. Daarna verbind je je account, als dat nodig is, en kies je de hulpmiddelen.",
       "name": "Naam",
       "address": "Adres",
-      "addressHint": "Zoals https://mcp.example.com/mcp, of een adres van het netwerk van je huishouden dat je huishoudbeheerder heeft opengesteld, zoals http://homeassistant.local:8123/api/mcp.",
       "prefix": "Voorvoegsel",
       "prefixHint": "Voorgesteld op basis van de naam: kleine letters, cijfers en enkele underscores. Het model ziet de hulpmiddelen als prefix__tool. Het kan later niet meer worden gewijzigd.",
       "signIn": "Inloggen",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "De gekozen hulpmiddelen en gebeurtenissen gebruiken"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-servers",
       "hint": "Elk lid voegt de servers toe die het zelf gebruikt, alleen voor zichzelf: niemand anders ziet ze, ook huishoudbeheerders niet.",
       "allowed": "Leden mogen MCP-servers gebruiken",
       "allowedHint": "Als dit uit staat, worden de servers van niemand gebruikt en kan er geen enkele worden toegevoegd.",
       "origins": "Interne origins",
-      "originsHint": "Adressen van het netwerk van het huishouden waarop elk lid een server mag toevoegen, zoals die van Home Assistant. Alleen de serverbeheerder wijzigt ze.",
       "noOrigins": "Geen: servers van leden kunnen alleen openbare https-adressen bereiken.",
       "origin": "Origin",
       "originHint": "Zoals http://homeassistant.local:8123: http of https, een host en een poort, en niets anders.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budget",
-    "hint": "Limieten voor wat de verzoeken van {{name}} gebruiken: externe modellen kosten geld, lokale modellen gebruiken de hardware van het huishouden, geteld in tokens. Een periode begint om middernacht in de tijdzone van dit apparaat, {{zone}}.",
     "cost": "Kostenlimiet ({{currency}})",
     "costHint": "Voor externe modellen. Leeg voor geen limiet.",
     "costPeriod": "Periode kostenlimiet",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Het begint opnieuw op {{until}}.",
-    "warning": "Je hebt {{share}} gebruikt. Het begint opnieuw op {{until}}.",
-    "exhausted": "Het budget dat de huishoudbeheerder heeft ingesteld is op: {{share}}. Er wordt niets meer verstuurd tot {{until}}."
+    "warning": "Je hebt {{share}} gebruikt. Het begint opnieuw op {{until}}."
   },
   "devices": {
     "title": "Apparaten",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Wat elke versie brengt, de oplossingen en wat je moet doen voordat je bijwerkt.",
     "releases": "Releases en changelog",
     "privacyTitle": "Sibillo controleert nooit op updates",
-    "privacy": "Sibillo controleert zelf nooit op nieuwe versies: het stuurt niets naar het project of naar iemand anders, om de privacy van je huishouden te respecteren. Controleren is aan jou: kijk af en toe naar de releases, vooral voor beveiligingsoplossingen.",
     "howTitle": "Zo werk je bij",
     "how": "Op de server, in de map van de installatie:",
     "newCompose": "Wanneer een release een nieuw Compose-bestand nodig heeft, stopt Sibillo voordat er iets verandert en laat het dat weten. Deze opdracht schrijft het nieuwe bestand en behoudt je instellingen; start het daarna opnieuw:"

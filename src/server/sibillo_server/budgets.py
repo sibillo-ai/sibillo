@@ -146,7 +146,7 @@ async def refuse(connection: AsyncConnection, location: str) -> None:
         raise exhausted()
 
 
-# --- Budgets of the household's users (MOD-004) ---
+# --- Budgets of the tenant's users (MOD-004) ---
 
 
 def _budget(limits: Iterable[Limit]) -> schemas.Budget:

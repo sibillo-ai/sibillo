@@ -1,6 +1,5 @@
 {
-  "household": "Casa",
-  "household admin": "Administrador da casa",
+  "admin": "Administrador",
   "server's administrator": "Administrador do servidor",
   "conversation": "Conversa",
   "chat": "Chat",
@@ -18,7 +17,7 @@
   "model": "Modelo",
   "connection": "Conexão",
   "local model": "Modelo local",
-  "runs at home": "Executa em casa",
+  "local": "Local",
   "remote": "Remoto",
   "trigger": "Gatilho",
   "service": "Serviço",

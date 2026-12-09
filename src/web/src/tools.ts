@@ -11,7 +11,7 @@ export function useTools() {
   return useQuery({ queryKey: TOOLS, queryFn: async () => unwrap(await api.GET("/tools")).items });
 }
 
-/** The tools the user's household admin turned off: switched off and locked (CNV-013). */
+/** The tools a tenant admin turned off: switched off and locked (CNV-013). */
 export function useLockedTools(): Set<ToolName> {
   const tools = useTools();
   return new Set((tools.data ?? []).filter((tool) => tool.effective === "deny").map((tool) => tool.name));

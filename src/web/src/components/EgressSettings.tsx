@@ -1,4 +1,4 @@
-// Local models only: the user's own choice, a household admin's for the household and for each user (UX-024,
+// Local models only: the user's own choice, a tenant admin's for the tenant and for each user (UX-024,
 // MOD-003, ADR-0091).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState } from "react";
@@ -63,18 +63,18 @@ function SavingSwitch(props: {
   );
 }
 
-/** The user's own choice, locked on when the household or an admin already chose it for them: a row of a card. */
+/** The user's own choice, locked on when the tenant or an admin already chose it for them: a row of a card. */
 export function OwnEgressSwitch() {
   const { t } = useTranslation();
   const models = useModels();
   const queries = useQueryClient();
   const egress = models.data?.egress;
   if (!egress) return null;
-  const chosenBy = egress.household === "local_only" ? "household" : egress.admin === "local_only" ? "admin" : null;
+  const chosenBy = egress.tenant === "local_only" ? "tenant" : egress.admin === "local_only" ? "admin" : null;
   return (
     <SavingSwitch
       label={t("egress.own")}
-      description={chosenBy === "household" ? t("egress.byHousehold") : chosenBy === "admin" ? t("egress.byAdmin") : t("egress.ownHint")}
+      description={chosenBy === "tenant" ? t("egress.byTenant") : chosenBy === "admin" ? t("egress.byAdmin") : t("egress.ownHint")}
       value={egress.own}
       locked={chosenBy !== null}
       save={async (policy) => {
@@ -86,8 +86,8 @@ export function OwnEgressSwitch() {
   );
 }
 
-/** The household's policy, among its models. */
-export function HouseholdEgressSection() {
+/** The tenant's policy, among its models. */
+export function TenantEgressSection() {
   const { t } = useTranslation();
   const models = useModels();
   const queries = useQueryClient();
@@ -98,8 +98,8 @@ export function HouseholdEgressSection() {
       <Card rows>
         <SavingSwitch
           label={t("egress.everyone")}
-          description={t("egress.householdHint")}
-          value={egress.household}
+          description={t("egress.tenantHint")}
+          value={egress.tenant}
           save={async (policy) => {
             const stored = unwrap(await api.PUT("/tenant/egress-policy", { body: { policy } }));
             await queries.invalidateQueries({ queryKey: MODELS });
@@ -111,7 +111,7 @@ export function HouseholdEgressSection() {
   );
 }
 
-/** A household admin's choice for one user, with that user's tool permissions: a row of a card. */
+/** A tenant admin's choice for one user, with that user's tool permissions: a row of a card. */
 export function UserEgressSwitch({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const queries = useQueryClient();

@@ -1,6 +1,5 @@
 {
-  "household": "kotitalous",
-  "household admin": "kotitalouden pääkäyttäjä",
+  "admin": "pääkäyttäjä",
   "server's administrator": "palvelimen ylläpitäjä",
   "conversation": "keskustelu",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "malli",
   "connection": "yhteys",
   "local model": "paikallinen malli",
-  "runs at home": "kotona",
+  "local": "paikallinen",
   "remote": "etänä",
   "trigger": "liipaisin",
   "service": "palvelu",

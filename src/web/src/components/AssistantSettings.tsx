@@ -142,8 +142,8 @@ export function Switch({
 
 /**
  * Every tool, by group with its name, each with a switch, and a switch for each group (CNV-013, ADR-0087).
- * A tool the household's admin denied is off and locked, and says why (ADR-0090).
- * After them, what else is switched with the tools: the household's servers (AGT-029).
+ * A tool a tenant admin denied is off and locked, and says why (ADR-0090).
+ * After them, what else is switched with the tools: the tenant's servers (AGT-029).
  */
 function ToolSwitches({ disabled, onChange, children }: { disabled: ToolName[]; onChange: (disabled: ToolName[]) => void; children?: React.ReactNode }) {
   const { t } = useTranslation();
@@ -187,7 +187,7 @@ function ToolSwitches({ disabled, onChange, children }: { disabled: ToolName[]; 
   );
 }
 
-/** The switches of the household's servers, in a card of their own; nothing without a server (AGT-029). */
+/** The switches of the tenant's servers, in a card of their own; nothing without a server (AGT-029). */
 function Servers({ off, onChange }: { off: string[]; onChange: (off: string[]) => void }) {
   const { t } = useTranslation();
   const servers = useMcpServers();
@@ -251,7 +251,7 @@ export function AssistantSection() {
 function AssistantForm({ view }: { view: UserSettingsView }) {
   const { t } = useTranslation();
   const models = useModels();
-  const householdModel = findModel(models.data?.items, models.data?.default);
+  const tenantModel = findModel(models.data?.items, models.data?.default);
   const queries = useQueryClient();
   const notify = useNotify();
   const { built_in_base_instructions: builtIn, ...stored } = view;
@@ -289,7 +289,7 @@ function AssistantForm({ view }: { view: UserSettingsView }) {
             value={settings.model}
             onChange={(model) => void save({ model })}
             label={t("assistant.model")}
-            placeholder={householdModel ? t("assistant.householdModel", { name: householdModel.name }) : t("assistant.noHouseholdModel")}
+            placeholder={tenantModel ? t("assistant.tenantModel", { name: tenantModel.name }) : t("assistant.noTenantModel")}
           />
         </Row>
         <OwnEgressSwitch />

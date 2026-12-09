@@ -1,6 +1,6 @@
-"""Speech through the household's connections: spoken turns and reading aloud (API-006, UX-005, ADR-0088).
+"""Speech through the tenant's connections: spoken turns and reading aloud (API-006, UX-005, ADR-0088).
 
-The household's transcription and speech models are models of its
+The tenant's transcription and speech models are models of its
 connections, reached with the connection's credentials, which never leave the
 control plane. A recording is held for its request only.
 """
@@ -47,7 +47,7 @@ _COSTING: set[asyncio.Task[None]] = set()
 
 @dataclass(frozen=True)
 class _Speaker:
-    """The connection of one of the household's speech models, and the model."""
+    """The connection of one of the tenant's speech models, and the model."""
 
     target: Target
     model: str
@@ -57,7 +57,7 @@ class _Speaker:
 
 
 def _unavailable() -> errors.ApiError:
-    return errors.ApiError(409, "speech.unavailable", "The household has no model for this")
+    return errors.ApiError(409, "speech.unavailable", "No model is set up for this")
 
 
 def _failed(detail: str = "The speech model answered with something that is not speech.") -> errors.ApiError:
@@ -65,7 +65,7 @@ def _failed(detail: str = "The speech model answered with something that is not 
     return errors.ApiError(502, "model.request_failed", "The speech model failed", detail=detail)
 
 
-# The household's model of each use, and the connection that offers it.
+# The tenant's model of each use, and the connection that offers it.
 QUERIES = {
     "transcription": "SELECT id, kind, base_url, location, api_key_ciphertext, private_network,"
     " transcription_model AS model, NULL AS voice FROM connections WHERE transcription_model IS NOT NULL",
@@ -75,7 +75,7 @@ QUERIES = {
 
 
 async def _speaker(engine: Any, identity: Identity, secret: bytes, use: Literal["transcription", "speech"]) -> _Speaker:
-    """The household's model for `use`; row-level security scopes the lookup to the user's tenant."""
+    """The tenant's model for `use`; row-level security scopes the lookup to the user's tenant."""
     async with transaction(engine, identity) as connection:
         row = (await connection.execute(text(QUERIES[use]))).one_or_none()
         # Remote speech goes only where the user's data egress policy allows (MOD-003, ADR-0091), and while
@@ -214,7 +214,7 @@ async def _recording(request: Request) -> tuple[bytes, str]:
 async def transcribe(
     request: Request, identity: Authenticated, engine: Engine, secret: SecretKey
 ) -> schemas.Transcription:
-    """Turn one recorded spoken turn into text, with the household's transcription model (API-006)."""
+    """Turn one recorded spoken turn into text, with the tenant's transcription model (API-006)."""
     speaker = await _speaker(engine, identity, secret, "transcription")
     audio, extension = await _recording(request)
     response = await _post(
@@ -241,7 +241,7 @@ async def transcribe(
 async def synthesize(
     body: schemas.SynthesisRequest, identity: Authenticated, engine: Engine, secret: SecretKey
 ) -> Response:
-    """Read text aloud, as audio, with the household's speech model and voice (API-006)."""
+    """Read text aloud, as audio, with the tenant's speech model and voice (API-006)."""
     speaker = await _speaker(engine, identity, secret, "speech")
     response = await _post(
         speaker.target,

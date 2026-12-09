@@ -1,6 +1,5 @@
 {
-  "household": "Fogar",
-  "household admin": "Administrador do fogar",
+  "admin": "Administrador",
   "server's administrator": "Administrador do servidor",
   "conversation": "Conversa",
   "chat": "Chat",
@@ -18,7 +17,7 @@
   "model": "Modelo",
   "connection": "Conexión",
   "local model": "Modelo local",
-  "runs at home": "Na casa",
+  "local": "Local",
   "remote": "Remoto",
   "trigger": "Disparador",
   "service": "Servizo",

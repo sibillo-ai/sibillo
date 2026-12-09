@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Merħba lura",
-    "subtitle": "Idħol fid-dar tiegħek.",
     "username": "Isem l-utent",
     "password": "Kelma sigrieta",
     "submit": "Idħol",
@@ -158,7 +157,6 @@
     "send": "Ibgħat",
     "stop": "Ieqaf",
     "chatOnly": "Dan il-mudell jista' biss jagħmel chat: ma jistax ifittex, jaqra jew jikteb fajls, jew iwettaq kmandi.",
-    "noModel": "Għad m'hemmx mudell konfigurat. Admin tad-dar jista' jżid wieħed fl-Impostazzjonijiet.",
     "refused": "Il-mudell ta' dan il-chat jaħdem remot, u jistgħu jintużaw biss mudelli lokali. Agħżel mudell lokali biex tkompli.",
     "chooseModel": "Agħżel mudell"
   },
@@ -170,11 +168,7 @@
     "searchPlaceholder_few": "Fittex fil-{{count}} mudelli",
     "searchPlaceholder_many": "Fittex fil-{{count}} mudell",
     "searchPlaceholder_other": "Fittex fil-{{count}} mudell",
-    "local": "Jaħdem id-dar",
     "remote": "Remot",
-    "runsLocally": "Jaħdem fuq is-server tad-dar tiegħek",
-    "runsRemotely": "Jaħdem remotament, fuq {{connection}}: kliemek joħroġ mid-dar",
-    "free": "B'xejn · jaħdem id-dar",
     "price": "${{input}} input · ${{output}} output għal kull miljun token",
     "unknownPrice": "Prezz mhux magħruf",
     "chatOnly": "Chat biss",
@@ -263,12 +257,8 @@
     "backToSettings": "Lura għall-impostazzjonijiet",
     "backToConversations": "Lura għall-konversazzjonijiet",
     "yours": "Tiegħek",
-    "household": "Dar",
-    "householdNote": "Dawn l-impostazzjonijiet japplikaw għal kull utent tad-dar. Jarawhom biss l-admins tad-dar.",
     "models": "Mudelli",
     "appearance": "Dehra",
-    "defaultModel": "Mudell predefinit tad-dar",
-    "defaultHint": "Konversazzjonijiet ġodda jibdew b'dan il-mudell, sakemm utent ma jkunx għażel predefinit tiegħu. Kull min hu fid-dar jista' jbiddel il-mudelli f'konversazzjoni.",
     "noDefault": "L-ebda mudell predefinit",
     "voice": "Vuċi",
     "voiceHint": "Liema mudelli jibdlu l-kliem mitkellem f'test u jaqraw it-tweġibiet b'leħen għoli. Mingħajrhom, il-vuċi tkun mitfija.",
@@ -284,14 +274,12 @@
     "servedWindow": "Is-server iħaddem {{model}} b'tieqa tal-kuntest ta' {{served}} token, iżgħar minn {{configured}} ta' din il-konnessjoni, għalhekk konversazzjonijiet twal jiġu kkompattjati qabel u xi talbiet ma jidħlux.",
     "servedWindowFix": "Biex tagħtih {{configured}} token, issettja OLLAMA_CONTEXT_LENGTH={{configured}} fuq is-server Ollama u erġa' ibdih, jew naqqas it-tieqa tal-kuntest ta' din il-konnessjoni biex taqbel.",
     "noConnections": "Għad m'hemmx konnessjonijiet.",
-    "noConnectionsHint": "Konnessjoni ma' fornitur ta' mudelli, jew ma' server tal-mudelli fid-dar tiegħek, ġġib il-mudelli tagħha lil kulħadd fid-dar.",
     "add": "Żid konnessjoni",
     "modelCount_one": "{{count}} mudell",
     "modelCount_two": "{{count}} mudelli",
     "modelCount_few": "{{count}} mudelli",
     "modelCount_many": "{{count}} mudell",
     "modelCount_other": "{{count}} mudell",
-    "local": "Jaħdem id-dar",
     "remote": "Remot",
     "test": "Ittestja",
     "remove": "Neħħi",
@@ -322,9 +310,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM jew LM Studio, bħal http://192.168.1.10:11434/v1. Indirizzi fuq in-netwerk tiegħek jaħdmu biss għall-amministratur tas-server.",
     "apiKey": "Ċavetta API",
     "apiKeyOptional": "Ċavetta API (mhux obbligatorja)",
-    "apiKeyHint": "Oħloq waħda fuq openrouter.ai, taħt Keys. Kull mudell OpenRouter isir disponibbli għad-dar, dawk l-aktar użati l-ewwel.",
     "where": "Fejn jaħdem",
-    "atHome": "Fuq il-ħardwer tad-dar",
     "elsewhere": "Għand fornitur",
     "test": "Ittestja l-konnessjoni",
     "testing": "Qed nittestja l-konnessjoni…",
@@ -364,8 +350,6 @@
       "name_not_found": "Dan is-server ma jsibx dak l-isem. Uża l-indirizz IP tal-magna, jew agħtiha isem fiss fir-router tiegħek.",
       "connection_refused": "Il-magna twieġeb, iżda ebda programm ma jisma' fuq dak il-port. Iċċekkja li s-server tal-mudelli jaħdem u jisma' fuq in-netwerk: Ollama jisma' biss fuq 127.0.0.1 sakemm OLLAMA_HOST ma jkunx issettjat għal 0.0.0.0.",
       "timeout": "Il-magna tista' tkun mitfija jew rieqda, jew firewall iwaqqa' l-konnessjoni. Iċċekkja li dan is-server jista' jilħaqha.",
-      "tls_untrusted": "Fuq in-netwerk tad-dar tiegħek, uża http:// minflok, jew agħti lis-server ċertifikat minn awtorità fiduta.",
-      "address_not_allowed": "Jitħallew biss indirizzi https pubbliċi, sakemm l-amministratur tas-server ma jissettjax l-indirizz: it-talbiet joħorġu mis-server u m'għandhomx jilħqu n-netwerk tad-dar tiegħek.",
       "http_error": "Iċċekkja l-indirizz: ħafna servers jistennew /v1 fl-aħħar, bħal http://192.168.1.10:11434/v1.",
       "unauthorized": "Ikkopja ċ-ċavetta mill-ġdid. Għal OpenRouter, iċ-ċwievet jibdew b'sk-or-, u ċavetta mħassra jew diżattivata ma tibqax taħdem.",
       "not_a_model_server": "Iċċekkja l-indirizz: qed jilħaq xi ħaġa oħra, bħall-paġna ta' router."
@@ -389,7 +373,6 @@
     "notFound": "Din il-konversazzjoni ma teżistix.",
     "dismiss": "Warrab",
     "openSettings": "Iftaħ l-impostazzjonijiet",
-    "model_unavailable": "Il-mudell tal-konversazzjoni ma jistax jintuża. Agħżel mudell ieħor fil-kaxxa tal-messaġġ, jew staqsi lill-admin tad-dar biex jiċċekkja l-konnessjoni tiegħu fl-impostazzjonijiet.",
     "model_request_failed": "Il-mudell irrifjuta t-talba jew ma rnexxilux iwieġeb. Erġa' pprova, jew agħżel mudell ieħor fil-kaxxa tal-messaġġ.",
     "model_refused": "Il-mudell ma riedx iwieġeb din it-talba. Erġa' ifformula l-messaġġ tiegħek, jew agħżel mudell ieħor fil-kaxxa tal-messaġġ. Qal:",
     "sandbox_unavailable": "L-ispazju tax-xogħol tiegħek ma setax jinbeda. Erġa' pprova wara minuta; jekk ikompli jonqos, għid lill-amministratur tas-server.",
@@ -399,9 +382,7 @@
     "network": "Is-server ma jistax jintlaħaq. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.",
     "model_egress_refused": "Il-mudell ta' dan iċ-chat jaħdem remot, u jitħallew biss mudelli lokali, għalhekk ma ntbagħat xejn. Agħżel mudell lokali fil-kaxxa tal-messaġġ.",
     "model_tool_misuse": "Il-mudell baqa' juża waħda mill-għodod tiegħu b'mod żbaljat, u għalhekk ma setax ikompli. Erġa' pprova, jew agħżel mudell ieħor fil-kaxxa tal-messaġġ.",
-    "model_context_exceeded": "Il-mudell spiċċa l-post qabel ma seta' jwieġeb: il-konversazzjoni ma baqgħetx tidħol fit-tieqa tal-kuntest tiegħu. Ibda konversazzjoni ġdida, agħżel mudell ieħor, jew staqsi lill-admin tad-dar biex jagħti lis-server tal-mudell tieqa tal-kuntest akbar (għal Ollama, num_ctx).",
-    "run_step_limit": "L-assistent waqaf wara ħafna passi, qabel ma temm. Itolbu jkompli, u jkompli minn fejn waqaf.",
-    "budget_exhausted": "Il-budget li l-admin tad-dar tiegħek issettja għalik intuża kollu, allura xejn ma nbagħat. Itlobhom biex jgħolluh, jew stenna l-perjodu li jmiss."
+    "run_step_limit": "L-assistent waqaf wara ħafna passi, qabel ma temm. Itolbu jkompli, u jkompli minn fejn waqaf."
   },
   "update": {
     "ready": "Verżjoni ġdida ta' Sibillo hija lesta",
@@ -415,7 +396,6 @@
     "context": "Kuntest użat",
     "contextValue": "Kuntest {{used}} minn {{size}} tokens · {{percent}}%",
     "page": "Użu",
-    "hint": "Dak li t-talbiet tiegħek lill-mudelli użaw, u dak li fadal mill-budget li l-admin tad-dar issettja għalik.",
     "title": "Użu",
     "noBudget": "Ebda budget: xejn ma huwa limitat.",
     "usedOf": "{{used}} minn {{limit}}",
@@ -503,9 +483,6 @@
     "title": "Assistent",
     "hint": "Kif jibdew il-konversazzjonijiet ġodda tiegħek. Kull konversazzjoni tista' tibdel dawn fl-issettjar tagħha.",
     "model": "Il-mudell default tiegħek",
-    "modelHint": "Għall-chats ġodda tiegħek, dan jissostitwixxi l-mudell default tad-dar, li japplika sakemm ma tagħżel xejn.",
-    "householdModel": "Default tad-dar: {{name}}",
-    "noHouseholdModel": "Id-dar m'għandhiex mudell default",
     "language": "Lingwa",
     "languageHint": "Il-lingwa li biha jwieġeb l-assistent, sakemm ma tikteb b'lingwa oħra jew titlobha.",
     "languageOfMessages": "Il-lingwa tal-messaġġi tiegħek",
@@ -626,7 +603,6 @@
     "handsFree": "Bla idejn",
     "leave": "Oħroġ mill-bla idejn",
     "hint": "Agħfas il-buttuna, jew agħfas il-buttuna tal-kanzunetta li jmiss tal-headset jew tal-karozza tiegħek, biex tibda titkellem u għal darb'oħra meta tispiċċa. Wara kull tweġiba, terġa' tisma' waħedha.",
-    "local": "Leħnek jibqa' d-dar.",
     "remote": "Leħnek imur għand {{connection}}.",
     "readAloud": "Aqra b'leħen għoli",
     "stopReading": "Waqqaf il-qari",
@@ -699,7 +675,6 @@
     "reasons": {
       "untrusted_content": "L-assistent qara kontenut minn x'imkien ieħor f'dan iċ-chat, bħal paġni tal-web jew output ta' kmandi, li jista' jkun qed jipprova jmexxih biex jibgħat id-dejta tiegħek barra. Iċċekkja li dan huwa dak li tlabt.",
       "tool_default": "Din l-għodda dejjem tistaqsi qabel ma taħdem.",
-      "permission": "L-admin tad-dar tiegħek talab li din l-għodda tistaqsik qabel ma taħdem.",
       "consequential": "Dan ma jistax jitreġġa' lura, jew jaġixxi fid-dinja reali, għalhekk jistaqsi kull darba.",
       "device": "Sejħiet lill-apparati tiegħek u lis-servizzi konnessi dejjem jistaqsu.",
       "task_proposal": "L-assistent qed jipproponi kompitu, jew bidla f'wieħed, li jaħdem waħdu bis-sejħiet li jista' jagħmel mingħajr ma jistaqsi. Aqrah qabel ma tapprova.",
@@ -711,7 +686,6 @@
       "approved": "Approvat darba",
       "denied": "Miċħud",
       "expired": "Skadut",
-      "refused": "Mitfi mill-admin tad-dar tiegħek",
       "inChat": "Ippermettut f'dan iċ-chat",
       "forTurn": "Ippermettut għal din id-dawra",
       "granted": "Ingħata permess lil dan il-kompitu",
@@ -748,7 +722,6 @@
     "fromTool": "Issettjat għal din l-għodda",
     "fromClass": "Minn: {{name}}",
     "save": "Salva l-permessi",
-    "lockedByAdmin": "Mitfi mill-admin tad-dar tiegħek",
     "settings": {
       "default": "Prestabbilit",
       "allow": "Ippermetti",
@@ -759,18 +732,13 @@
       "reads_private_data": "Jaqra d-dejta tiegħek",
       "ingests_untrusted": "Jaqra kontenut minn x'imkien ieħor",
       "external_communication": "Jibgħat id-dejta barra",
-      "irreversible": "Ma jistax jitreġġa' lura",
-      "physical": "Jaġixxi fid-dar"
+      "irreversible": "Ma jistax jitreġġa' lura"
     }
   },
   "egress": {
     "title": "Mudelli lokali biss",
-    "hint": "Il-mudelli lokali jaħdmu fuq il-ħardwer tad-dar stess: il-messaġġi tiegħek qatt ma joħorġu mid-dar. Il-mudelli remoti jaħdmu għand fornitur.",
     "own": "Uża biss mudelli lokali",
     "ownHint": "Il-mudelli remoti ma jibqgħux disponibbli għalik, inkluża l-vuċi meta taħdem b'mod remot.",
-    "byHousehold": "Id-dar tiegħek tuża biss mudelli lokali.",
-    "byAdmin": "L-admin tad-dar tiegħek għażel mudelli lokali biss għalik.",
-    "householdHint": "Meta jkun mixgħul, ħadd fid-dar ma jista' juża mudelli remoti: il-messaġġi tagħhom qatt ma joħorġu mid-dar.",
     "everyone": "Mudelli lokali biss għal kulħadd",
     "forUser": "Mudelli lokali biss",
     "forUserHint": "Dan l-utent ma jistax juża mudelli remoti. Ma jistax jitfi din l-għażla; l-utent jista' jagħżelha stess."
@@ -803,7 +771,6 @@
     "continueWith": "Kompli b'{{name}}",
     "title": "Idħol b'{{name}}",
     "titleWithout": "Provditur tal-identità",
-    "hint": "Idħol permezz ta' {{name}}, il-kont li d-dar tiegħek tuża għas-servizzi tagħha, mingħajr ma tikteb il-password hawn.",
     "notLinked": "Mhux marbut",
     "notLinkedHint": "Orbot il-kont tiegħek ta' {{name}} biex tidħol bih. Il-password u l-passkeys tiegħek jibqgħu jaħdmu.",
     "link": "Orbot il-kont tiegħek ta' {{name}}",
@@ -883,7 +850,6 @@
   },
   "members": {
     "title": "Membri",
-    "hint": "In-nies tad-dar. Membru li tilef l-apparat bil-passkey tagħhom jista' jerġa' jidħol ladarba tneħħi l-passkeys tagħhom.",
     "noPasskeys": "Ebda passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_two": "{{count}} passkeys",
@@ -908,8 +874,7 @@
     "initialPasswordHint": "Mill-inqas 12-il karattru. Agħtihom int stess: huma jibdluha meta jidħlu l-ewwel darba.",
     "role": "Rwol",
     "roles": {
-      "member": "Membru",
-      "tenant_admin": "Admin tad-dar"
+      "member": "Membru"
     },
     "manage": "Immaniġġja {{username}}",
     "open": "Immaniġġja",
@@ -922,7 +887,6 @@
     "stateDisabled": "Mdisattiv: ma jistax jidħol, u d-dejta tiegħu tinżamm.",
     "disable": "Iddisattiva l-kont",
     "enable": "Attiva l-kont",
-    "lastAdmin": "Id-dar teħtieġ admin attiv.",
     "password": "Password",
     "passwordHint": "Jekk ma jiftakarhiex: jagħżel waħda ġdida meta jidħol l-ewwel darba, u kull apparat tiegħu jiġi diżconnettjat.",
     "reset": "Agħti password inizjali ġdida",
@@ -1072,8 +1036,6 @@
       "none": "Għad m'hemmx server.",
       "noneHint": "Server MCP iġib l-għodod ta' servizz, bħall-kalendarju tiegħek, il-posta tiegħek jew Home Assistant, lill-assistent. Żid wieħed, qabbad il-kont tiegħek u agħżel l-għodod li jista' juża.",
       "add": "Żid server",
-      "off": "L-admin tad-dar tiegħek tifi s-servers MCP: is-servers tiegħek mhumiex użati, u ma jistax jiżdied wieħed.",
-      "denied": "L-admin tad-dar tiegħek ħadlek is-servers MCP: is-servers tiegħek mhumiex użati, u ma jistax jiżdied wieħed.",
       "tools": "Għodod: {{tools}}",
       "noTools": "Għadha ma ntgħażlet l-ebda għodda.",
       "events": "Avvenimenti: {{events}}",
@@ -1114,7 +1076,6 @@
       "hint": "L-indirizz tiegħu juża Streamable HTTP. Imbagħad tgħaqqad il-kont tiegħek, jekk ikun jeħtieġ wieħed, u tagħżel l-għodod tiegħu.",
       "name": "Isem",
       "address": "Indirizz",
-      "addressHint": "Bħal https://mcp.example.com/mcp, jew indirizz tan-netwerk tad-dar tiegħek li fetaħ l-admin tagħha, bħal http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiss",
       "prefixHint": "Propust mill-isem: ittri żgħar, ċifri u underscores singoli. Il-mudell jara l-għodod tiegħu bħala prefix__tool. Ma jistax jinbidel aktar tard.",
       "signIn": "Dħul",
@@ -1182,13 +1143,12 @@
       },
       "useWithEvents": "Uża l-għodod u l-avvenimenti magħżula"
     },
-    "household": {
+    "tenant": {
       "title": "Servers MCP",
       "hint": "Kull membru jżid is-servers li juża, għalih biss: ħadd ieħor ma jarahom, l-admins inklużi.",
       "allowed": "Il-membri jistgħu jużaw servers MCP",
       "allowedHint": "Meta mitfi, is-servers ta' ħadd ma jintużaw, u ma jistax jiżdied wieħed.",
       "origins": "Oriġini interni",
-      "originsHint": "Indirizzi tan-netwerk tad-dar li fihom kull membru jista' jżid server, bħal dak ta' Home Assistant. L-amministratur tas-server biss jibdilhom.",
       "noOrigins": "Xejn: is-servers tal-membri jilħqu biss indirizzi https pubbliċi.",
       "origin": "Oriġini",
       "originHint": "Bħal http://homeassistant.local:8123: http jew https, host u port, u xejn aktar.",
@@ -1393,7 +1353,6 @@
   },
   "budget": {
     "title": "Budget",
-    "hint": "Limiti fuq dak li jużaw it-talbiet ta' {{name}}: mudelli remoti jiswew flus, dawk lokali jużaw il-hardware tad-dar, imkejjel f'token. Perjodu jibda f'nofsillejl fiż-żona tal-ħin ta' dan l-apparat, {{zone}}.",
     "cost": "Limitu tal-ispiża ({{currency}})",
     "costHint": "Għal mudelli remoti. Ħalli vojt għal ebda limitu.",
     "costPeriod": "Perjodu tal-limitu tal-ispiża",
@@ -1423,8 +1382,7 @@
       }
     },
     "until": "Jerġa' jibda fis-{{until}}.",
-    "warning": "Int użajt {{share}}. Jerġa' jibda fis-{{until}}.",
-    "exhausted": "Il-budget li l-admin tad-dar tiegħek issettja intuża kollu: {{share}}. Ma jintbagħat aktar xejn sa {{until}}."
+    "warning": "Int użajt {{share}}. Jerġa' jibda fis-{{until}}."
   },
   "devices": {
     "title": "Apparati",
@@ -1529,7 +1487,6 @@
     "releasesHint": "X'iġib kull verżjoni, il-korrezzjonijiet tagħha u x'għandek tagħmel qabel taġġorna.",
     "releases": "Rilaxxi u changelog",
     "privacyTitle": "Sibillo qatt ma jiċċekkja għall-aġġornamenti",
-    "privacy": "Sibillo qatt ma jiċċekkja waħdu għal verżjonijiet ġodda: ma jibgħat xejn lill-proġett jew lil ħadd ieħor, biex jirrispetta l-privatezza tad-dar tiegħek. Iċċekkjar huwa responsabbiltà tiegħek: ara r-rilaxxi minn żmien għal żmien, b'mod partikolari għall-korrezzjonijiet tas-sigurtà.",
     "howTitle": "Kif taġġorna",
     "how": "Fuq is-server, fil-folder tal-installazzjoni:",
     "newCompose": "Meta rilaxx ikun jeħtieġ fajl Compose ġdid, Sibillo jieqaf qabel ibiddel xejn u jgħidilek dan. Dan il-kmand jikteb il-fajl il-ġdid u jżomm is-settings tiegħek; imbagħad erġa' ibdih:"

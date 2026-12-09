@@ -22,7 +22,7 @@ export interface UsableServer {
   host: string;
   auth: McpServerAuth;
   credential: McpServer["credential"];
-  /** The household turned servers off, or a tool permission takes them away from the user (AGT-029). */
+  /** The tenant turned servers off, or a tool permission takes them away from the user (AGT-029). */
   denied: boolean;
   tools: { model_name: string; title: string | null; description: string | null }[];
   event_types: { name: string; description: string | null; input_schema: Record<string, unknown>; payload_schema: Record<string, unknown> | null }[];
@@ -62,7 +62,7 @@ function usable(server: McpServer, denied: boolean): UsableServer {
   };
 }
 
-/** The user's servers, with every tool and event type for their review, and what the household decided. */
+/** The user's servers, with every tool and event type for their review, and what the tenant decided. */
 export function useMcpServerList() {
   return useQuery({ queryKey: MCP_SERVERS, queryFn: async () => unwrap(await api.GET("/mcp-servers")) });
 }
@@ -76,7 +76,7 @@ export function useMcpServers() {
   });
 }
 
-/** Whether the household's users may use servers, and its internal origins, for its admins (AGT-029, AGT-041). */
+/** Whether the tenant's users may use servers, and its internal origins, for its admins (AGT-029, AGT-041). */
 export function useMcpSettings() {
   return useQuery({ queryKey: MCP_SETTINGS, queryFn: async () => unwrap(await api.GET("/tenant/mcp-settings")) });
 }

@@ -1,4 +1,4 @@
-// Remote MCP servers in the app: each user's own, added, connected and reviewed in one path, and the household's
+// Remote MCP servers in the app: each user's own, added, connected and reviewed in one path, and the tenant's
 // settings of servers (UX-029, ADR-0099, ADR-0100, ADR-0157).
 import { useQueryClient } from "@tanstack/react-query";
 import { Plug, Plus, X } from "lucide-react";
@@ -694,9 +694,9 @@ export function McpSignIn() {
   );
 }
 
-// --- The household's settings of servers (AGT-029, AGT-041) ---
+// --- The tenant's settings of servers (AGT-029, AGT-041) ---
 
-/** Whether the household's members may use servers, and the internal origins, which only the instance admin changes. */
+/** Whether the tenant's members may use servers, and the internal origins, which only the instance admin changes. */
 export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean }) {
   const { t } = useTranslation();
   const settings = useMcpSettings();
@@ -716,7 +716,7 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
       setAdding(false);
       setOrigin("");
     } catch (error) {
-      notify({ kind: "error", title: t("mcp.household.notSaved"), text: problemText(error, t("errors.title")) });
+      notify({ kind: "error", title: t("mcp.tenant.notSaved"), text: problemText(error, t("errors.title")) });
     }
     await queries.invalidateQueries({ queryKey: MCP_SETTINGS });
     await queries.invalidateQueries({ queryKey: MCP_SERVERS });
@@ -726,7 +726,7 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
   const origins = draft ?? current?.internal_origins ?? [];
   const pending = origin.trim() ? [...origins, origin.trim()] : origins;
   return (
-    <Page title={t("mcp.household.title")} description={t("mcp.household.hint")}>
+    <Page title={t("mcp.tenant.title")} description={t("mcp.tenant.hint")}>
       {settings.isPending && (
         <Card>
           <Loading />
@@ -736,8 +736,8 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
         <>
           <Card rows>
             <Switch
-              label={t("mcp.household.allowed")}
-              description={t("mcp.household.allowedHint")}
+              label={t("mcp.tenant.allowed")}
+              description={t("mcp.tenant.allowedHint")}
               checked={allowed ?? current.servers_allowed}
               onChange={(on) => {
                 setAllowed(on);
@@ -748,13 +748,13 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
               }}
             />
           </Card>
-          <Group title={t("mcp.household.origins")} description={t("mcp.household.originsHint")}>
+          <Group title={t("mcp.tenant.origins")} description={t("mcp.tenant.originsHint")}>
             <Card rows>
-              {origins.length === 0 && <Row title={t("mcp.household.noOrigins")} />}
+              {origins.length === 0 && <Row title={t("mcp.tenant.noOrigins")} />}
               {origins.map((item) => (
                 <Row key={item} title={<code className="font-mono font-normal">{item}</code>}>
                   {instanceAdmin && (
-                    <IconButton label={t("mcp.household.removeOrigin", { origin: item })} onClick={() => setDraft(origins.filter((other) => other !== item))}>
+                    <IconButton label={t("mcp.tenant.removeOrigin", { origin: item })} onClick={() => setDraft(origins.filter((other) => other !== item))}>
                       <X />
                     </IconButton>
                   )}
@@ -765,19 +765,19 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
               <div className="flex flex-col items-start gap-3">
                 {adding ? (
                   <div className="w-full">
-                    <FormField label={t("mcp.household.origin")} hint={t("mcp.household.originHint")}>
+                    <FormField label={t("mcp.tenant.origin")} hint={t("mcp.tenant.originHint")}>
                       {(ties) => <TextInput {...ties} value={origin} autoComplete="off" mono onChange={(event) => setOrigin(event.target.value)} />}
                     </FormField>
                   </div>
                 ) : (
                   <Button size="sm" onClick={() => setAdding(true)}>
                     <Plus aria-hidden="true" />
-                    {t("mcp.household.addOrigin")}
+                    {t("mcp.tenant.addOrigin")}
                   </Button>
                 )}
                 {(draft !== null || origin.trim() !== "") && (
                   <Button variant="primary" busy={busy("origins")} onClick={() => void run("origins", () => store({ servers_allowed: current.servers_allowed, internal_origins: pending }))}>
-                    {t("mcp.household.saveOrigins")}
+                    {t("mcp.tenant.saveOrigins")}
                   </Button>
                 )}
               </div>
@@ -793,7 +793,7 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
 
 /**
  * One switch per server of the user's, with its accepted tools: rows for the card that holds them, beside the tool switches.
- * Servers taken away from the user, by the household or a tool permission, are off and locked (ADR-0157).
+ * Servers taken away from the user, by the tenant or a tool permission, are off and locked (ADR-0157).
  */
 export function ServerSwitches({ off, onChange }: { off: string[]; onChange: (off: string[]) => void }) {
   const { t } = useTranslation();

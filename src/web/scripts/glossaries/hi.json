@@ -1,6 +1,5 @@
 {
-  "household": "घर",
-  "household admin": "घर एडमिन",
+  "admin": "एडमिन",
   "server's administrator": "सर्वर एडमिन",
   "conversation": "बातचीत",
   "chat": "चैट",
@@ -18,7 +17,7 @@
   "model": "मॉडल",
   "connection": "कनेक्शन",
   "local model": "स्थानीय मॉडल",
-  "runs at home": "घर पर चलता है",
+  "local": "लोकल",
   "remote": "दूरस्थ",
   "trigger": "ट्रिगर",
   "service": "सेवा",

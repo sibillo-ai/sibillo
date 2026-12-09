@@ -1,6 +1,5 @@
 {
-  "household": "aelwyd",
-  "household admin": "gweinyddwr yr aelwyd",
+  "admin": "gweinyddwr",
   "server's administrator": "gweinyddwr y gweinydd",
   "conversation": "ymddiddan",
   "chat": "sgwrs",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "cysylltiad",
   "local model": "model lleol",
-  "runs at home": "yn rhedeg gartref",
+  "local": "lleol",
   "remote": "pell",
   "trigger": "sbardun",
   "service": "gwasanaeth",

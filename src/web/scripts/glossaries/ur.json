@@ -1,6 +1,5 @@
 {
-  "household": "گھرانہ",
-  "household admin": "گھرانے کا ایڈمن",
+  "admin": "ایڈمن",
   "server's administrator": "سرور کا منتظم",
   "conversation": "گفتگو",
   "chat": "چیٹ",
@@ -18,7 +17,7 @@
   "model": "ماڈل",
   "connection": "کنکشن",
   "local model": "مقامی ماڈل",
-  "runs at home": "گھر پر چلتا ہے",
+  "local": "مقامی",
   "remote": "ریموٹ",
   "trigger": "محرک",
   "service": "سروس",

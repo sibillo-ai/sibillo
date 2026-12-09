@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Välkommen tillbaka",
-    "subtitle": "Logga in på ditt hushåll.",
     "username": "Användarnamn",
     "password": "Lösenord",
     "submit": "Logga in",
@@ -158,7 +157,6 @@
     "send": "Skicka",
     "stop": "Stopp",
     "chatOnly": "Den här modellen kan bara chatta: den kan inte söka, läsa eller skriva filer eller köra kommandon.",
-    "noModel": "Ingen modell är inställd ännu. En hushållsadministratör kan lägga till en i Inställningar.",
     "refused": "Modellen i den här chatten körs externt, och bara lokala modeller är tillåtna. Välj en lokal modell för att fortsätta.",
     "chooseModel": "Välj en modell"
   },
@@ -167,11 +165,7 @@
     "search": "Sök modeller",
     "searchPlaceholder_one": "Sök bland {{count}} modell",
     "searchPlaceholder_other": "Sök bland alla {{count}} modeller",
-    "local": "Körs hemma",
     "remote": "Extern",
-    "runsLocally": "Körs på din hemserver",
-    "runsRemotely": "Körs externt hos {{connection}}: dina ord lämnar hushållet",
-    "free": "Gratis · körs hemma",
     "price": "${{input}} in · ${{output}} ut per miljon tokens",
     "unknownPrice": "Priset är okänt",
     "chatOnly": "Endast chatt",
@@ -257,12 +251,8 @@
     "backToSettings": "Tillbaka till inställningarna",
     "backToConversations": "Tillbaka till konversationerna",
     "yours": "Dina",
-    "household": "Hushåll",
-    "householdNote": "De här inställningarna gäller alla användare i hushållet. Endast hushållsadministratörerna ser dem.",
     "models": "Modeller",
     "appearance": "Utseende",
-    "defaultModel": "Hushållets standardmodell",
-    "defaultHint": "Nya konversationer startar med den här modellen, om inte en användare har valt en egen standard. Alla i hushållet kan byta modell i en konversation.",
     "noDefault": "Ingen standardmodell",
     "voice": "Röst",
     "voiceHint": "Vilka modeller som omvandlar talade turer till text och läser svaren högt. Utan dem är rösten avstängd.",
@@ -278,11 +268,9 @@
     "servedWindow": "Servern kör {{model}} med ett kontextfönster på {{served}} tokens, mindre än den här anslutningens {{configured}}, så långa konversationer komprimeras tidigare och vissa förfrågningar får inte plats.",
     "servedWindowFix": "För att ge den {{configured}} tokens, ställ in OLLAMA_CONTEXT_LENGTH={{configured}} på Ollama-servern och starta om den, eller sänk den här anslutningens kontextfönster så att det matchar.",
     "noConnections": "Inga anslutningar ännu.",
-    "noConnectionsHint": "En anslutning till en modellleverantör, eller till en modellserver i ditt hem, ger alla i hushållet tillgång till sina modeller.",
     "add": "Lägg till en anslutning",
     "modelCount_one": "{{count}} modell",
     "modelCount_other": "{{count}} modeller",
-    "local": "Körs hemma",
     "remote": "Extern",
     "test": "Testa",
     "remove": "Ta bort",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM eller LM Studio, till exempel http://192.168.1.10:11434/v1. Adresser i ditt nätverk fungerar bara för serveradministratören.",
     "apiKey": "API-nyckel",
     "apiKeyOptional": "API-nyckel (valfritt)",
-    "apiKeyHint": "Skapa en på openrouter.ai, under Keys. Alla OpenRouter-modeller blir tillgängliga för hushållet, de mest använda först.",
     "where": "Var den körs",
-    "atHome": "På hushållets hårdvara",
     "elsewhere": "Hos en leverantör",
     "test": "Testa anslutningen",
     "testing": "Testar anslutningen…",
@@ -349,8 +335,6 @@
       "name_not_found": "Den här servern kan inte hitta det namnet. Använd maskinens IP-adress, eller ge den ett fast namn i din router.",
       "connection_refused": "Maskinen svarar, men inget program lyssnar på den porten. Kontrollera att modellservern körs och lyssnar på nätverket: Ollama lyssnar bara på 127.0.0.1 om inte OLLAMA_HOST är satt till 0.0.0.0.",
       "timeout": "Maskinen kan vara avstängd eller i viloläge, eller så blockerar en brandvägg anslutningen. Kontrollera att den här servern kan nå den.",
-      "tls_untrusted": "Använd http:// i stället på ditt hemnätverk, eller ge servern ett certifikat från en betrodd certifikatutfärdare.",
-      "address_not_allowed": "Endast offentliga https-adresser tillåts, om inte serveradministratören anger adressen: förfrågningar lämnar servern och får inte nå ditt hemnätverk.",
       "http_error": "Kontrollera adressen: de flesta servrar förväntar sig /v1 i slutet, till exempel http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiera nyckeln igen. För OpenRouter börjar nycklar med sk-or-, och en borttagen eller inaktiverad nyckel slutar fungera.",
       "not_a_model_server": "Kontrollera adressen: den når något annat, till exempel en routers sida."
@@ -374,7 +358,6 @@
     "notFound": "Den här konversationen finns inte.",
     "dismiss": "Stäng",
     "openSettings": "Öppna inställningar",
-    "model_unavailable": "Konversationens modell kan inte användas. Välj en annan modell i meddelanderutan, eller be en hushållsadministratör kontrollera anslutningen i Inställningar.",
     "model_request_failed": "Modellen avvisade begäran eller kunde inte svara. Försök igen, eller välj en annan modell i meddelanderutan.",
     "model_refused": "Modellen avböjde att svara på den här begäran. Formulera om ditt meddelande, eller välj en annan modell i meddelanderutan. Den sa:",
     "sandbox_unavailable": "Din arbetsyta kunde inte startas. Försök igen om en minut; om det fortsätter misslyckas, säg till serveradministratören.",
@@ -384,9 +367,7 @@
     "network": "Servern kan inte nås. Kontrollera din anslutning och försök igen.",
     "model_egress_refused": "Den här chattens modell körs externt, och bara lokala modeller är tillåtna, så inget skickades. Välj en lokal modell i meddelanderutan.",
     "model_tool_misuse": "Modellen fortsatte använda ett av sina verktyg på fel sätt, så den kunde inte fortsätta. Försök igen, eller välj en annan modell i meddelanderutan.",
-    "model_context_exceeded": "Modellen fick slut på plats innan den kunde svara: konversationen får inte längre plats i dess kontextfönster. Starta en ny konversation, välj en annan modell, eller be en hushållsadministratör ge modellens server ett större kontextfönster (för Ollama, num_ctx).",
-    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade.",
-    "budget_exhausted": "Budgeten som ditt hushålls administratör har satt för dig är slut, så inget skickades. Be dem höja den eller vänta till nästa period."
+    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade."
   },
   "update": {
     "ready": "En ny version av Sibillo är klar",
@@ -400,7 +381,6 @@
     "context": "Använd kontext",
     "contextValue": "Kontext {{used}} av {{size}} tokens · {{percent}} %",
     "page": "Användning",
-    "hint": "Vad dina förfrågningar till modellerna har använt, och vad som återstår av den budget som en hushållsadministratör har satt för dig.",
     "title": "Användning",
     "noBudget": "Ingen budget: inget är begränsat.",
     "usedOf": "{{used}} av {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistent",
     "hint": "Hur dina nya konversationer börjar. Varje konversation kan ändra detta i sina egna inställningar.",
     "model": "Din standardmodell",
-    "modelHint": "För dina nya chattar åsidosätter den hushållets standardmodell, som gäller när du inte väljer någon.",
-    "householdModel": "Hushållets standardmodell: {{name}}",
-    "noHouseholdModel": "Hushållet har ingen standardmodell",
     "language": "Språk",
     "languageHint": "Språket som assistenten svarar på, om du inte skriver på ett annat eller ber om det.",
     "languageOfMessages": "Språket i dina meddelanden",
@@ -602,7 +579,6 @@
     "handsFree": "Handsfree",
     "leave": "Lämna handsfree",
     "hint": "Tryck på knappen, eller på knappen för nästa spår på headsetet eller i bilen, för att börja tala och igen när du är klar. Efter varje svar lyssnar den igen av sig själv.",
-    "local": "Din röst stannar hemma.",
     "remote": "Din röst skickas till {{connection}}.",
     "readAloud": "Läs högt",
     "stopReading": "Sluta läsa",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Assistenten har läst innehåll från annat håll i den här chatten, till exempel webbsidor eller kommandoutdata, som kan försöka styra den till att skicka ut dina data. Kontrollera att det här är vad du bad om.",
       "tool_default": "Det här verktyget frågar alltid innan det körs.",
-      "permission": "Din hushållsadministratör har begärt att det här verktyget ska fråga dig innan det körs.",
       "consequential": "Det här kan inte ångras, eller påverkar den verkliga världen, så det frågar varje gång.",
       "device": "Anrop till dina enheter och anslutna tjänster frågar alltid.",
       "task_proposal": "Assistenten föreslår en uppgift, eller en ändring av en, som körs på egen hand med de anrop den får göra utan att fråga. Läs igenom den innan du godkänner.",
@@ -678,7 +653,6 @@
       "approved": "Godkänt en gång",
       "denied": "Nekat",
       "expired": "Utgånget",
-      "refused": "Avstängt av din hushållsadministratör",
       "inChat": "Tillåtet i den här chatten",
       "forTurn": "Tillåtet för den här omgången",
       "granted": "Tillstånd beviljat till den här uppgiften",
@@ -715,7 +689,6 @@
     "fromTool": "Inställt för det här verktyget",
     "fromClass": "Från: {{name}}",
     "save": "Spara behörigheter",
-    "lockedByAdmin": "Avstängt av din hushållsadministratör",
     "settings": {
       "default": "Standard",
       "allow": "Tillåt",
@@ -726,18 +699,13 @@
       "reads_private_data": "Läser dina data",
       "ingests_untrusted": "Läser innehåll från annat håll",
       "external_communication": "Skickar ut data",
-      "irreversible": "Kan inte ångras",
-      "physical": "Agerar i hemmet"
+      "irreversible": "Kan inte ångras"
     }
   },
   "egress": {
     "title": "Endast lokala modeller",
-    "hint": "Lokala modeller körs på hushållets egen hårdvara: dina meddelanden lämnar aldrig hemmet. Externa modeller körs hos en leverantör.",
     "own": "Använd endast lokala modeller",
     "ownHint": "Externa modeller blir otillgängliga för dig, även rösten när den körs externt.",
-    "byHousehold": "Ditt hushåll använder endast lokala modeller.",
-    "byAdmin": "Din hushållsadministratör har valt endast lokala modeller för dig.",
-    "householdHint": "När det är på kan ingen i hushållet använda externa modeller: deras meddelanden lämnar aldrig hemmet.",
     "everyone": "Endast lokala modeller för alla",
     "forUser": "Endast lokala modeller",
     "forUserHint": "Den här användaren kan inte använda externa modeller. Det går inte att stänga av; användaren kan välja det själv."
@@ -770,7 +738,6 @@
     "continueWith": "Fortsätt med {{name}}",
     "title": "Logga in med {{name}}",
     "titleWithout": "Identitetsleverantör",
-    "hint": "Logga in via {{name}}, kontot som ditt hushåll använder för sina tjänster, utan att skriva ditt lösenord här.",
     "notLinked": "Inte kopplat",
     "notLinkedHint": "Koppla ditt {{name}}-konto för att logga in med det. Ditt lösenord och dina passkeys fortsätter att fungera.",
     "link": "Koppla ditt {{name}}-konto",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Medlemmar",
-    "hint": "Personerna i hushållet. En medlem som har tappat bort enheten med sin passnyckel kan logga in igen när du tar bort medlemmens passnycklar.",
     "noPasskeys": "Inga passnycklar",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeys",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Minst 12 tecken. Ge det till dem personligen: de byter det vid sin nästa inloggning.",
     "role": "Roll",
     "roles": {
-      "member": "Medlem",
-      "tenant_admin": "Hushållsadministratör"
+      "member": "Medlem"
     },
     "manage": "Hantera {{username}}",
     "open": "Hantera",
@@ -886,7 +851,6 @@
     "stateDisabled": "Inaktiverad: kan inte logga in, och deras data sparas.",
     "disable": "Inaktivera konto",
     "enable": "Aktivera konto",
-    "lastAdmin": "Hushållet behöver en aktiverad administratör.",
     "password": "Lösenord",
     "passwordHint": "Om de har glömt det: de väljer ett nytt vid nästa inloggning, och alla deras enheter loggas ut.",
     "reset": "Ge ett nytt startlösenord",
@@ -1024,8 +988,6 @@
       "none": "Ingen server ännu.",
       "noneHint": "En MCP-server ger assistenten verktygen från en tjänst, till exempel din kalender, din e-post eller Home Assistant. Lägg till en, anslut ditt konto och välj vilka verktyg den får använda.",
       "add": "Lägg till en server",
-      "off": "Din hushållsadministratör har stängt av MCP-servrar: dina servrar används inte och inga kan läggas till.",
-      "denied": "Din hushållsadministratör har tagit bort MCP-servrar från dig: dina servrar används inte och inga kan läggas till.",
       "tools": "Verktyg: {{tools}}",
       "noTools": "Inget verktyg valt ännu.",
       "events": "Händelser: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Dess adress använder Streamable HTTP. Sedan ansluter du ditt konto, om det behövs, och väljer dess verktyg.",
       "name": "Namn",
       "address": "Adress",
-      "addressHint": "Till exempel https://mcp.example.com/mcp, eller en adress i ditt hushålls nätverk som hushållsadministratören har öppnat, till exempel http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Föreslås utifrån namnet: små bokstäver, siffror och enstaka understreck. Modellen ser dess verktyg som prefix__tool. Det kan inte ändras senare.",
       "signIn": "Inloggning",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Använd de valda verktygen och händelserna"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-servrar",
       "hint": "Varje medlem lägger till de servrar de använder, bara för sig själva: ingen annan ser dem, inte ens hushållsadministratörerna.",
       "allowed": "Medlemmar får använda MCP-servrar",
       "allowedHint": "När det är av används ingens servrar och inga kan läggas till.",
       "origins": "Interna ursprung",
-      "originsHint": "Adresser i hushållets nätverk där varje medlem får lägga till en server, till exempel Home Assistants. Endast serveradministratören ändrar dem.",
       "noOrigins": "Inga: medlemmarnas servrar når bara publika https-adresser.",
       "origin": "Ursprung",
       "originHint": "Till exempel http://homeassistant.local:8123: http eller https, en värd och en port, inget annat.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budget",
-    "hint": "Gränser för vad förfrågningar från {{name}} använder: externa modeller kostar pengar, lokala använder hushållets maskinvara, räknat i tokens. En period börjar vid midnatt i enhetens tidszon, {{zone}}.",
     "cost": "Kostnadsgräns ({{currency}})",
     "costHint": "För externa modeller. Tomt för ingen gräns.",
     "costPeriod": "Period för kostnadsgräns",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Det börjar om den {{until}}.",
-    "warning": "Du har använt {{share}}. Det börjar om den {{until}}.",
-    "exhausted": "Budgeten som hushållets administratör har satt är slut: {{share}}. Inget mer skickas förrän {{until}}."
+    "warning": "Du har använt {{share}}. Det börjar om den {{until}}."
   },
   "devices": {
     "title": "Enheter",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Vad varje version innebär, dess rättelser och vad du ska göra innan du uppdaterar.",
     "releases": "Utgåvor och ändringslogg",
     "privacyTitle": "Sibillo kontrollerar aldrig efter uppdateringar",
-    "privacy": "Sibillo kontrollerar aldrig av sig själv efter nya versioner: det skickar ingenting till projektet eller till någon annan, för att respektera ditt hushålls integritet. Att kontrollera är upp till dig: titta på utgåvorna då och då, framför allt för säkerhetsrättelser.",
     "howTitle": "Så uppdaterar du",
     "how": "På servern, i installationens mapp:",
     "newCompose": "När en utgåva kräver en ny Compose-fil stoppar Sibillo innan något ändras och säger till om det. Det här kommandot skriver den nya filen och behåller dina inställningar; starta sedan om den:"

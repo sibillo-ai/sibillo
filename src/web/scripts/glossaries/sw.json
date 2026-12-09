@@ -1,6 +1,5 @@
 {
-  "household": "kaya",
-  "household admin": "msimamizi wa kaya",
+  "admin": "msimamizi",
   "server's administrator": "msimamizi wa seva",
   "conversation": "mazungumzo",
   "chat": "soga",
@@ -18,7 +17,7 @@
   "model": "modeli",
   "connection": "muunganisho",
   "local model": "modeli ya ndani",
-  "runs at home": "inaendeshwa nyumbani",
+  "local": "ya ndani",
   "remote": "mbali",
   "trigger": "kichocheo",
   "service": "huduma",

@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Velkommen tilbake",
-    "subtitle": "Logg inn på husstanden din.",
     "username": "Brukernavn",
     "password": "Passord",
     "submit": "Logg inn",
@@ -158,7 +157,6 @@
     "send": "Send",
     "stop": "Stopp",
     "chatOnly": "Denne modellen kan bare chatte: den kan ikke søke, lese eller skrive filer eller kjøre kommandoer.",
-    "noModel": "Ingen modell er satt opp ennå. En husstandsadministrator kan legge til en i Innstillinger.",
     "refused": "Modellen i denne chatten kjører eksternt, og bare lokale modeller er tillatt. Velg en lokal modell for å fortsette.",
     "chooseModel": "Velg en modell"
   },
@@ -167,11 +165,7 @@
     "search": "Søk etter modeller",
     "searchPlaceholder_one": "Søk i {{count}} modell",
     "searchPlaceholder_other": "Søk i alle {{count}} modellene",
-    "local": "Kjører hjemme",
     "remote": "Ekstern",
-    "runsLocally": "Kjører på hjemmeserveren din",
-    "runsRemotely": "Kjører eksternt, hos {{connection}}: ordene dine forlater husstanden",
-    "free": "Gratis · kjører hjemme",
     "price": "${{input}} inn · ${{output}} ut per million tokens",
     "unknownPrice": "Prisen er ukjent",
     "chatOnly": "Bare chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Tilbake til innstillingene",
     "backToConversations": "Tilbake til samtalene",
     "yours": "Dine",
-    "household": "Husstand",
-    "householdNote": "Disse innstillingene gjelder for alle i husstanden. Bare husstandsadministratorene ser dem.",
     "models": "Modeller",
     "appearance": "Utseende",
-    "defaultModel": "Husstandens standardmodell",
-    "defaultHint": "Nye samtaler starter med denne modellen, med mindre en bruker har valgt sin egen standard. Alle i husstanden kan bytte modell i en samtale.",
     "noDefault": "Ingen standardmodell",
     "voice": "Stemme",
     "voiceHint": "Hvilke modeller som gjør tale om til tekst og leser svar høyt. Uten dem er stemme avslått.",
@@ -278,11 +268,9 @@
     "servedWindow": "Serveren kjører {{model}} med et kontekstvindu på {{served}} tokens, som er mindre enn tilkoblingens {{configured}}, så lange samtaler komprimeres tidligere, og noen forespørsler får ikke plass.",
     "servedWindowFix": "For å gi den {{configured}} tokens, sett OLLAMA_CONTEXT_LENGTH={{configured}} på Ollama-serveren og start den på nytt, eller senk kontekstvinduet til denne tilkoblingen til det samme.",
     "noConnections": "Ingen tilkoblinger ennå.",
-    "noConnectionsHint": "En tilkobling til en modellleverandør, eller til en modellserver hjemme hos deg, gir alle i husstanden tilgang til modellene.",
     "add": "Legg til en tilkobling",
     "modelCount_one": "{{count}} modell",
     "modelCount_other": "{{count}} modeller",
-    "local": "Kjører hjemme",
     "remote": "Ekstern",
     "test": "Test",
     "remove": "Fjern",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM eller LM Studio, for eksempel http://192.168.1.10:11434/v1. Adresser på nettverket ditt fungerer bare for serveradministratoren.",
     "apiKey": "API-nøkkel",
     "apiKeyOptional": "API-nøkkel (valgfritt)",
-    "apiKeyHint": "Lag en på openrouter.ai, under Keys. Alle OpenRouter-modeller blir tilgjengelige for husstanden, de mest brukte først.",
     "where": "Hvor den kjører",
-    "atHome": "På husstandens maskinvare",
     "elsewhere": "Hos en leverandør",
     "test": "Test tilkoblingen",
     "testing": "Tester tilkoblingen…",
@@ -349,8 +335,6 @@
       "name_not_found": "Denne serveren finner ikke det navnet. Bruk IP-adressen til maskinen, eller gi den et fast navn i ruteren.",
       "connection_refused": "Maskinen svarer, men ingen programmer lytter på den porten. Sjekk at modellserveren kjører og lytter på nettverket: Ollama lytter bare på 127.0.0.1 med mindre OLLAMA_HOST er satt til 0.0.0.0.",
       "timeout": "Maskinen kan være av eller i dvale, eller en brannmur blokkerer tilkoblingen. Sjekk at denne serveren kan nå den.",
-      "tls_untrusted": "På hjemmenettverket kan du bruke http:// i stedet, eller gi serveren et sertifikat fra en klarert sertifikatutsteder.",
-      "address_not_allowed": "Bare offentlige https-adresser er tillatt, med mindre serveradministratoren angir adressen: forespørslene går ut fra serveren og må ikke nå hjemmenettverket ditt.",
       "http_error": "Sjekk adressen: de fleste servere forventer /v1 på slutten, for eksempel http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopier nøkkelen på nytt. Hos OpenRouter begynner nøkler med sk-or-, og en slettet eller deaktivert nøkkel slutter å virke.",
       "not_a_model_server": "Sjekk adressen: den når noe annet, for eksempel nettsiden til en ruter."
@@ -374,7 +358,6 @@
     "notFound": "Denne samtalen finnes ikke.",
     "dismiss": "Lukk",
     "openSettings": "Åpne innstillinger",
-    "model_unavailable": "Modellen til samtalen kan ikke brukes. Velg en annen modell i meldingsfeltet, eller be en husstandsadministrator sjekke tilkoblingen i Innstillinger.",
     "model_request_failed": "Modellen avviste forespørselen eller svarte ikke. Prøv igjen, eller velg en annen modell i meldingsfeltet.",
     "model_refused": "Modellen ville ikke svare på denne forespørselen. Omformuler meldingen, eller velg en annen modell i meldingsfeltet. Den sa:",
     "sandbox_unavailable": "Arbeidsområdet ditt kunne ikke startes. Prøv igjen om et minutt; hvis det fortsetter å feile, si fra til serveradministratoren.",
@@ -384,9 +367,7 @@
     "network": "Får ikke kontakt med serveren. Sjekk tilkoblingen din og prøv igjen.",
     "model_egress_refused": "Modellen i denne chatten kjører eksternt, og bare lokale modeller er tillatt, så ingenting ble sendt. Velg en lokal modell i meldingsfeltet.",
     "model_tool_misuse": "Modellen fortsatte å bruke ett av verktøyene sine på feil måte, og kom ikke videre. Prøv igjen, eller velg en annen modell i meldingsfeltet.",
-    "model_context_exceeded": "Modellen gikk tom for plass før den kunne svare: samtalen passer ikke lenger i kontekstvinduet. Start en ny samtale, velg en annen modell, eller be en husstandsadministrator gi modellserveren et større kontekstvindu (for Ollama: num_ctx).",
-    "run_step_limit": "Assistenten stoppet etter mange steg, før den var ferdig. Be den fortsette, så går den videre der den slapp.",
-    "budget_exhausted": "Budsjettet husstandsadministratoren har satt for deg er brukt opp, så ingenting ble sendt. Be om å få det økt, eller vent til neste periode."
+    "run_step_limit": "Assistenten stoppet etter mange steg, før den var ferdig. Be den fortsette, så går den videre der den slapp."
   },
   "update": {
     "ready": "En ny versjon av Sibillo er klar",
@@ -400,7 +381,6 @@
     "context": "Kontekst brukt",
     "contextValue": "Kontekst {{used}} av {{size}} tokens · {{percent}} %",
     "page": "Bruk",
-    "hint": "Hva forespørslene dine til modellene har brukt, og hva som er igjen av budsjettet husstandsadministratoren har satt for deg.",
     "title": "Bruk",
     "noBudget": "Ingen budsjett: ingenting er begrenset.",
     "usedOf": "{{used}} av {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistent",
     "hint": "Slik starter nye samtaler. Hver samtale kan endre dette i sine egne innstillinger.",
     "model": "Standardmodellen din",
-    "modelHint": "For nye chatter overstyrer den husstandens standardmodell, som gjelder så lenge du ikke velger noen selv.",
-    "householdModel": "Husstandens standard: {{name}}",
-    "noHouseholdModel": "Husstanden har ingen standardmodell",
     "language": "Språk",
     "languageHint": "Språket assistenten svarer på, med mindre du skriver på et annet eller ber om det.",
     "languageOfMessages": "Språket i meldingene dine",
@@ -602,7 +579,6 @@
     "handsFree": "Håndfri",
     "leave": "Avslutt håndfri",
     "hint": "Trykk på knappen, eller på neste spor-knappen på headsettet eller i bilen, for å begynne å snakke – og en gang til når du er ferdig. Etter hvert svar lytter den videre av seg selv.",
-    "local": "Stemmen din blir hjemme.",
     "remote": "Stemmen din sendes til {{connection}}.",
     "readAloud": "Les høyt",
     "stopReading": "Stopp lesingen",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Assistenten har lest innhold fra andre steder i denne chatten, for eksempel nettsider eller utdata fra kommandoer, som kan prøve å få den til å sende ut dataene dine. Sjekk at dette er det du ba om.",
       "tool_default": "Dette verktøyet spør alltid før det kjøres.",
-      "permission": "Husstandsadministratoren din har bedt om at dette verktøyet spør deg før det kjøres.",
       "consequential": "Dette kan ikke angres, eller utfører handlinger i den virkelige verden, så det spør hver gang.",
       "device": "Kall til enhetene dine og tilkoblede tjenester spør alltid.",
       "task_proposal": "Assistenten foreslår en oppgave, eller en endring i en oppgave, som kjører på egen hånd med kallene den får gjøre uten å spørre. Les den før du godkjenner.",
@@ -678,7 +653,6 @@
       "approved": "Godkjent én gang",
       "denied": "Avslått",
       "expired": "Utløpt",
-      "refused": "Husstandsadministratoren din har slått det av",
       "inChat": "Tillatt i denne chatten",
       "forTurn": "Tillatt for denne runden",
       "granted": "Tillatelse gitt til denne oppgaven",
@@ -715,7 +689,6 @@
     "fromTool": "Satt for dette verktøyet",
     "fromClass": "Fra: {{name}}",
     "save": "Lagre rettigheter",
-    "lockedByAdmin": "Husstandsadministratoren din har slått det av",
     "settings": {
       "default": "Standard",
       "allow": "Tillat",
@@ -726,18 +699,13 @@
       "reads_private_data": "Leser dataene dine",
       "ingests_untrusted": "Leser innhold fra andre steder",
       "external_communication": "Sender data ut",
-      "irreversible": "Kan ikke angres",
-      "physical": "Utfører handlinger i huset"
+      "irreversible": "Kan ikke angres"
     }
   },
   "egress": {
     "title": "Bare lokale modeller",
-    "hint": "Lokale modeller kjører hjemme på husstandens egen maskinvare: meldingene dine forlater aldri huset. Eksterne modeller kjører hos en leverandør.",
     "own": "Bruk bare lokale modeller",
     "ownHint": "Eksterne modeller blir utilgjengelige for deg, også tale når den kjører eksternt.",
-    "byHousehold": "Husstanden din bruker bare lokale modeller.",
-    "byAdmin": "Husstandsadministratoren din har valgt at du bare skal bruke lokale modeller.",
-    "householdHint": "Når dette er på, kan ingen i husstanden bruke eksterne modeller: meldingene deres forlater aldri huset.",
     "everyone": "Bare lokale modeller for alle",
     "forUser": "Bare lokale modeller",
     "forUserHint": "Denne brukeren kan ikke bruke eksterne modeller. Brukeren kan ikke slå av dette, men kan velge det selv."
@@ -770,7 +738,6 @@
     "continueWith": "Fortsett med {{name}}",
     "title": "Logg inn med {{name}}",
     "titleWithout": "Identitetsleverandør",
-    "hint": "Logg inn via {{name}}, kontoen husstanden din bruker til tjenestene sine, uten å skrive passordet ditt her.",
     "notLinked": "Ikke koblet",
     "notLinkedHint": "Koble til {{name}}-kontoen din for å logge inn med den. Passordet og passnøklene dine fungerer fortsatt.",
     "link": "Koble til {{name}}-kontoen din",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Medlemmer",
-    "hint": "Personene i husstanden. Et medlem som har mistet enheten med passnøkkelen sin, kan logge inn igjen når du fjerner passnøklene deres.",
     "noPasskeys": "Ingen passnøkler",
     "passkeys_one": "{{count}} passnøkkel",
     "passkeys_other": "{{count}} passnøkler",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Minst 12 tegn. Gi det selv til dem: de erstatter det ved neste innlogging.",
     "role": "Rolle",
     "roles": {
-      "member": "Medlem",
-      "tenant_admin": "Husstandsadministrator"
+      "member": "Medlem"
     },
     "manage": "Administrer {{username}}",
     "open": "Administrer",
@@ -886,7 +851,6 @@
     "stateDisabled": "Deaktivert: kan ikke logge inn, og dataene deres beholdes.",
     "disable": "Deaktiver konto",
     "enable": "Aktiver konto",
-    "lastAdmin": "Husstanden trenger en aktivert administrator.",
     "password": "Passord",
     "passwordHint": "Hvis de har glemt det: de velger et nytt ved neste innlogging, og alle enhetene deres logges ut.",
     "reset": "Gi et nytt startpassord",
@@ -1024,8 +988,6 @@
       "none": "Ingen server ennå.",
       "noneHint": "En MCP-server gir assistenten verktøyene til en tjeneste, som kalenderen din, e-posten din eller Home Assistant. Legg til en, koble til kontoen din og velg hvilke verktøy den kan bruke.",
       "add": "Legg til en server",
-      "off": "Husstandsadministratoren din har slått av MCP-servere: serverne dine brukes ikke, og ingen kan legges til.",
-      "denied": "Husstandsadministratoren din har tatt MCP-servere fra deg: serverne dine brukes ikke, og ingen kan legges til.",
       "tools": "Verktøy: {{tools}}",
       "noTools": "Ingen verktøy valgt ennå.",
       "events": "Hendelser: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Adressen bruker Streamable HTTP. Deretter kobler du til kontoen din, hvis den trenger en, og velger verktøyene.",
       "name": "Navn",
       "address": "Adresse",
-      "addressHint": "For eksempel https://mcp.example.com/mcp, eller en adresse i husstandens nettverk som administratoren har åpnet, som http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Foreslått fra navnet: små bokstaver, sifre og enkle understreker. Modellen ser verktøyene sine som prefiks__verktøy. Det kan ikke endres senere.",
       "signIn": "Innlogging",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Bruk de valgte verktøyene og hendelsene"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-servere",
       "hint": "Hvert medlem legger til serverne de bruker, kun for seg selv: ingen andre ser dem, administratorer inkludert.",
       "allowed": "Medlemmer kan bruke MCP-servere",
       "allowedHint": "Når den er av, brukes ingen servere, og ingen kan legges til.",
       "origins": "Interne opphav",
-      "originsHint": "Adresser i husstandens nettverk der hvert medlem kan legge til en server, som Home Assistants. Bare serveradministratoren endrer dem.",
       "noOrigins": "Ingen: medlemmenes servere kan bare nå offentlige https-adresser.",
       "origin": "Opphav",
       "originHint": "For eksempel http://homeassistant.local:8123: http eller https, en vert og en port, og ingenting annet.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budsjett",
-    "hint": "Grenser for hva forespørslene til {{name}} bruker: eksterne modeller koster penger, lokale bruker husstandens maskinvare, målt i tokens. En periode starter ved midnatt i denne enhetens tidssone, {{zone}}.",
     "cost": "Kostnadsgrense ({{currency}})",
     "costHint": "For eksterne modeller. Tomt for ingen grense.",
     "costPeriod": "Periode for kostnadsgrensen",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Den starter på nytt {{until}}.",
-    "warning": "Du har brukt {{share}}. Den starter på nytt {{until}}.",
-    "exhausted": "Budsjettet husstandsadministratoren satte er brukt opp: {{share}}. Ingenting mer sendes før {{until}}."
+    "warning": "Du har brukt {{share}}. Den starter på nytt {{until}}."
   },
   "devices": {
     "title": "Enheter",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Hva hver versjon tilfører, rettelsene og hva du bør gjøre før du oppdaterer.",
     "releases": "Utgivelser og endringslogg",
     "privacyTitle": "Sibillo sjekker aldri etter oppdateringer",
-    "privacy": "Sibillo sjekker aldri selv etter nye versjoner: den sender ingenting til prosjektet eller noen andre, for å respektere husstandens personvern. Å sjekke er opp til deg: se på utgivelsene av og til, og særlig for sikkerhetsrettelser.",
     "howTitle": "Slik oppdaterer du",
     "how": "På serveren, i mappen for installasjonen:",
     "newCompose": "Når en utgivelse trenger en ny Compose-fil, stopper Sibillo før den endrer noe, og sier fra om det. Denne kommandoen skriver den nye filen og beholder innstillingene dine; start den deretter på nytt:"

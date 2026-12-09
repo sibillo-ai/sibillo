@@ -1,6 +1,5 @@
 {
-  "household": "בית",
-  "household admin": "מנהל הבית",
+  "admin": "מנהל",
   "server's administrator": "מנהל השרת",
   "conversation": "שיחה",
   "chat": "צ'אט",
@@ -18,7 +17,7 @@
   "model": "מודל",
   "connection": "חיבור",
   "local model": "מודל מקומי",
-  "runs at home": "פועל בבית",
+  "local": "מקומי",
   "remote": "מרוחק",
   "trigger": "טריגר",
   "service": "שירות",

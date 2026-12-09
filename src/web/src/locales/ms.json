@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Selamat kembali",
-    "subtitle": "Log masuk ke rumah tangga anda.",
     "username": "Nama pengguna",
     "password": "Kata laluan",
     "submit": "Log masuk",
@@ -158,7 +157,6 @@
     "send": "Hantar",
     "stop": "Hentikan",
     "chatOnly": "Model ini hanya boleh bersembang: ia tidak boleh mencari, membaca atau menulis fail, atau menjalankan arahan.",
-    "noModel": "Belum ada model disediakan. Pentadbir rumah tangga boleh menambah satu dalam Tetapan.",
     "refused": "Model sembang ini berjalan jauh, dan hanya model setempat dibenarkan. Pilih model setempat untuk teruskan.",
     "chooseModel": "Pilih model"
   },
@@ -166,11 +164,7 @@
     "title": "Pilih model",
     "search": "Cari model",
     "searchPlaceholder_other": "Cari semua {{count}} model",
-    "local": "Berjalan di rumah",
     "remote": "Jauh",
-    "runsLocally": "Berjalan pada pelayan rumah anda",
-    "runsRemotely": "Berjalan jauh, di {{connection}}: kata-kata anda meninggalkan rumah tangga",
-    "free": "Percuma · berjalan di rumah",
     "price": "${{input}} masuk · ${{output}} keluar setiap juta token",
     "unknownPrice": "Harga tidak diketahui",
     "chatOnly": "Sembang sahaja",
@@ -255,12 +249,8 @@
     "backToSettings": "Kembali ke tetapan",
     "backToConversations": "Kembali ke perbualan",
     "yours": "Milik anda",
-    "household": "Rumah tangga",
-    "householdNote": "Tetapan ini terpakai kepada setiap pengguna rumah tangga. Hanya pentadbir rumah tangga dapat melihatnya.",
     "models": "Model",
     "appearance": "Penampilan",
-    "defaultModel": "Model lalai rumah tangga",
-    "defaultHint": "Perbualan baharu bermula dengan model ini, melainkan pengguna memilih model lalai sendiri. Sesiapa dalam rumah tangga boleh menukar model dalam perbualan.",
     "noDefault": "Tiada model lalai",
     "voice": "Suara",
     "voiceHint": "Model yang menukar giliran bersuara menjadi teks dan membaca jawapan dengan kuat. Tanpanya, suara dimatikan.",
@@ -276,10 +266,8 @@
     "servedWindow": "Pelayan menjalankan {{model}} dengan tetingkap konteks {{served}} token, lebih kecil daripada {{configured}} sambungan ini, jadi perbualan panjang dipadatkan lebih awal dan sesetengah permintaan tidak dapat dimuatkan.",
     "servedWindowFix": "Untuk memberikannya {{configured}} token, tetapkan OLLAMA_CONTEXT_LENGTH={{configured}} pada pelayan Ollama dan mulakannya semula, atau turunkan tetingkap konteks sambungan ini supaya sepadan.",
     "noConnections": "Tiada sambungan lagi.",
-    "noConnectionsHint": "Sambungan kepada penyedia model, atau kepada pelayan model di rumah anda, membawa modelnya kepada semua orang dalam rumah tangga.",
     "add": "Tambah sambungan",
     "modelCount_other": "{{count}} model",
-    "local": "Berjalan di rumah",
     "remote": "Jauh",
     "test": "Uji",
     "remove": "Buang",
@@ -310,9 +298,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM atau LM Studio, seperti http://192.168.1.10:11434/v1. Alamat pada rangkaian anda hanya berfungsi untuk pentadbir pelayan.",
     "apiKey": "Kunci API",
     "apiKeyOptional": "Kunci API (pilihan)",
-    "apiKeyHint": "Cipta satu di openrouter.ai, di bawah Keys. Semua model OpenRouter akan tersedia untuk rumah tangga, yang paling banyak digunakan dahulu.",
     "where": "Di mana ia berjalan",
-    "atHome": "Pada perkakasan rumah tangga",
     "elsewhere": "Di penyedia",
     "test": "Uji sambungan",
     "testing": "Menguji sambungan…",
@@ -344,8 +330,6 @@
       "name_not_found": "Pelayan ini tidak dapat menemui nama itu. Gunakan alamat IP mesin, atau berikan nama tetap dalam penghala anda.",
       "connection_refused": "Mesin itu menjawab, tetapi tiada program mendengar pada port itu. Pastikan pelayan model berjalan dan mendengar pada rangkaian: Ollama hanya mendengar pada 127.0.0.1 melainkan OLLAMA_HOST ditetapkan kepada 0.0.0.0.",
       "timeout": "Mesin itu mungkin dimatikan atau dalam mod tidur, atau tembok api menggugurkan sambungan. Pastikan pelayan ini dapat mencapainya.",
-      "tls_untrusted": "Pada rangkaian rumah anda, gunakan http:// sebaliknya, atau berikan pelayan sijil daripada pihak berkuasa yang dipercayai.",
-      "address_not_allowed": "Hanya alamat https awam dibenarkan, melainkan pentadbir pelayan menetapkan alamat itu: permintaan keluar dari pelayan dan tidak boleh sampai ke rangkaian rumah anda.",
       "http_error": "Semak alamat: kebanyakan pelayan menjangka /v1 di hujungnya, seperti http://192.168.1.10:11434/v1.",
       "unauthorized": "Salin semula kunci itu. Untuk OpenRouter, kunci bermula dengan sk-or-, dan kunci yang dipadam atau dilumpuhkan tidak lagi berfungsi.",
       "not_a_model_server": "Semak alamat: ia sampai ke sesuatu yang lain, seperti halaman penghala."
@@ -369,7 +353,6 @@
     "notFound": "Perbualan ini tidak wujud.",
     "dismiss": "Tutup",
     "openSettings": "Buka tetapan",
-    "model_unavailable": "Model perbualan ini tidak dapat digunakan. Pilih model lain dalam kotak mesej, atau minta pentadbir rumah tangga menyemak sambungannya dalam Tetapan.",
     "model_request_failed": "Model menolak permintaan itu atau gagal menjawab. Cuba lagi, atau pilih model lain dalam kotak mesej.",
     "model_refused": "Model enggan menjawab permintaan ini. Susun semula mesej anda, atau pilih model lain dalam kotak mesej. Ia berkata:",
     "sandbox_unavailable": "Ruang kerja anda tidak dapat dimulakan. Cuba lagi sebentar lagi; jika masih gagal, beritahu pentadbir pelayan.",
@@ -379,9 +362,7 @@
     "network": "Pelayan tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
     "model_egress_refused": "Model sembang ini berjalan jauh, dan hanya model setempat dibenarkan, jadi tiada apa-apa dihantar. Pilih model setempat dalam kotak mesej.",
     "model_tool_misuse": "Model terus menggunakan salah satu alatnya dengan cara yang salah, jadi ia tidak dapat meneruskan. Cuba lagi, atau pilih model lain dalam kotak mesej.",
-    "model_context_exceeded": "Model kehabisan ruang sebelum dapat menjawab: perbualan ini tidak lagi muat dalam tetingkap konteksnya. Mulakan perbualan baharu, pilih model lain, atau minta pentadbir rumah tangga memberikan pelayan model itu tetingkap konteks yang lebih besar (untuk Ollama, num_ctx).",
-    "run_step_limit": "Pembantu berhenti selepas banyak langkah, sebelum selesai. Minta ia meneruskan, dan ia akan menyambung dari tempat ia berhenti.",
-    "budget_exhausted": "Bajet yang ditetapkan oleh pentadbir rumah tangga anda telah habis, jadi tiada apa-apa dihantar. Minta mereka menaikkannya, atau tunggu tempoh seterusnya."
+    "run_step_limit": "Pembantu berhenti selepas banyak langkah, sebelum selesai. Minta ia meneruskan, dan ia akan menyambung dari tempat ia berhenti."
   },
   "update": {
     "ready": "Versi baharu Sibillo sudah sedia",
@@ -395,7 +376,6 @@
     "context": "Konteks digunakan",
     "contextValue": "Konteks {{used}} daripada {{size}} token · {{percent}}%",
     "page": "Penggunaan",
-    "hint": "Apa yang dihantar oleh permintaan anda kepada model, dan baki bajet yang ditetapkan oleh pentadbir rumah tangga untuk anda.",
     "title": "Penggunaan",
     "noBudget": "Tiada bajet: tiada had dikenakan.",
     "usedOf": "{{used}} daripada {{limit}}",
@@ -471,9 +451,6 @@
     "title": "Pembantu",
     "hint": "Cara perbualan baharu anda bermula. Setiap perbualan boleh mengubahnya dalam tetapannya sendiri.",
     "model": "Model lalai anda",
-    "modelHint": "Untuk sembang baharu anda, ia mengatasi model lalai rumah tangga, yang terpakai selagi anda tidak memilih mana-mana.",
-    "householdModel": "Lalai rumah tangga: {{name}}",
-    "noHouseholdModel": "Rumah tangga tiada model lalai",
     "language": "Bahasa",
     "languageHint": "Bahasa yang digunakan pembantu untuk menjawab, melainkan anda menulis dalam bahasa lain atau memintanya.",
     "languageOfMessages": "Bahasa mesej anda",
@@ -594,7 +571,6 @@
     "handsFree": "Bebas tangan",
     "leave": "Keluar mod bebas tangan",
     "hint": "Ketik butang, atau tekan butang trek seterusnya pada fon telinga atau kereta anda, untuk mula bercakap dan sekali lagi apabila selesai. Selepas setiap jawapan, ia mendengar semula dengan sendirinya.",
-    "local": "Suara anda kekal di rumah.",
     "remote": "Suara anda dihantar ke {{connection}}.",
     "readAloud": "Baca dengan kuat",
     "stopReading": "Berhenti membaca",
@@ -655,7 +631,6 @@
     "reasons": {
       "untrusted_content": "Pembantu telah membaca kandungan dari tempat lain dalam sembang ini, seperti halaman web atau output arahan, yang mungkin cuba mengarahkannya untuk menghantar data anda keluar. Pastikan ini yang anda minta.",
       "tool_default": "Alat ini sentiasa bertanya sebelum ia berjalan.",
-      "permission": "Pentadbir rumah tangga anda meminta agar alat ini bertanya kepada anda sebelum ia berjalan.",
       "consequential": "Ini tidak boleh dibatalkan, atau bertindak dalam dunia nyata, jadi ia bertanya setiap kali.",
       "device": "Panggilan ke peranti anda dan perkhidmatan yang disambungkan sentiasa bertanya.",
       "task_proposal": "Pembantu mencadangkan tugasan, atau perubahan kepada satu, yang berjalan sendiri dengan panggilan yang mungkin dibuatnya tanpa bertanya. Baca sebelum anda meluluskan.",
@@ -667,7 +642,6 @@
       "approved": "Diluluskan sekali",
       "denied": "Ditolak",
       "expired": "Tamat tempoh",
-      "refused": "Dimatikan oleh pentadbir rumah tangga anda",
       "inChat": "Dibenarkan dalam sembang ini",
       "forTurn": "Dibenarkan untuk giliran ini",
       "granted": "Diberikan izin kepada tugasan ini",
@@ -704,7 +678,6 @@
     "fromTool": "Ditetapkan untuk alat ini",
     "fromClass": "Dari: {{name}}",
     "save": "Simpan kebenaran",
-    "lockedByAdmin": "Dimatikan oleh pentadbir rumah tangga anda",
     "settings": {
       "default": "Lalai",
       "allow": "Benarkan",
@@ -715,18 +688,13 @@
       "reads_private_data": "Membaca data anda",
       "ingests_untrusted": "Membaca kandungan dari tempat lain",
       "external_communication": "Hantar data keluar",
-      "irreversible": "Tidak boleh dibatalkan",
-      "physical": "Bertindak di dalam rumah"
+      "irreversible": "Tidak boleh dibatalkan"
     }
   },
   "egress": {
     "title": "Model setempat sahaja",
-    "hint": "Model setempat berjalan pada perkakasan rumah tangga sendiri: mesej anda tidak pernah meninggalkan rumah. Model jauh berjalan di penyedia.",
     "own": "Gunakan model setempat sahaja",
     "ownHint": "Model jauh menjadi tidak tersedia untuk anda, termasuk suara apabila ia berjalan jauh.",
-    "byHousehold": "Rumah tangga anda menggunakan model setempat sahaja.",
-    "byAdmin": "Pentadbir rumah tangga anda memilih model setempat sahaja untuk anda.",
-    "householdHint": "Apabila dihidupkan, tiada sesiapa dalam rumah tangga boleh menggunakan model jauh: mesej mereka tidak pernah meninggalkan rumah.",
     "everyone": "Model setempat sahaja untuk semua",
     "forUser": "Model setempat sahaja",
     "forUserHint": "Pengguna ini tidak boleh menggunakan model jauh. Mereka tidak boleh mematikannya; mereka boleh memilihnya sendiri."
@@ -759,7 +727,6 @@
     "continueWith": "Teruskan dengan {{name}}",
     "title": "Log masuk dengan {{name}}",
     "titleWithout": "Pembekal identiti",
-    "hint": "Log masuk melalui {{name}}, akaun yang digunakan rumah tangga anda untuk perkhidmatannya, tanpa menaip kata laluan di sini.",
     "notLinked": "Tidak dipautkan",
     "notLinkedHint": "Pautkan akaun {{name}} anda untuk log masuk dengan akaun itu. Kata laluan dan passkey anda terus berfungsi.",
     "link": "Pautkan akaun {{name}} anda",
@@ -839,7 +806,6 @@
   },
   "members": {
     "title": "Ahli",
-    "hint": "Orang-orang dalam rumah tangga ini. Ahli yang kehilangan peranti yang menyimpan passkey mereka boleh log masuk semula sebaik sahaja anda mengalih keluar passkey mereka.",
     "noPasskeys": "Tiada passkey",
     "passkeys_other": "{{count}} passkey",
     "remove": "Alih keluar passkey",
@@ -860,8 +826,7 @@
     "initialPasswordHint": "Sekurang-kurangnya 12 aksara. Berikannya sendiri kepada mereka: mereka akan menggantikannya pada log masuk seterusnya.",
     "role": "Peranan",
     "roles": {
-      "member": "Ahli",
-      "tenant_admin": "Pentadbir rumah tangga"
+      "member": "Ahli"
     },
     "manage": "Urus {{username}}",
     "open": "Urus",
@@ -874,7 +839,6 @@
     "stateDisabled": "Dilumpuhkan: tidak boleh log masuk, dan data mereka disimpan.",
     "disable": "Lumpuhkan akaun",
     "enable": "Dayakan akaun",
-    "lastAdmin": "Rumah tangga memerlukan pentadbir yang diaktifkan.",
     "password": "Kata laluan",
     "passwordHint": "Jika mereka terlupa: mereka memilih yang baharu pada log masuk seterusnya, dan setiap peranti mereka akan dilog keluar.",
     "reset": "Beri kata laluan awal baharu",
@@ -1008,8 +972,6 @@
       "none": "Belum ada pelayan.",
       "noneHint": "Pelayan MCP membawa alat sesuatu perkhidmatan, seperti kalendar, mel atau Home Assistant anda, kepada pembantu. Tambah satu, sambungkan akaun anda dan pilih alat yang boleh digunakannya.",
       "add": "Tambah pelayan",
-      "off": "Pentadbir rumah tangga anda mematikan pelayan MCP: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
-      "denied": "Pentadbir rumah tangga anda menarik balik pelayan MCP daripada anda: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
       "tools": "Alat: {{tools}}",
       "noTools": "Belum ada alat dipilih.",
       "events": "Peristiwa: {{events}}",
@@ -1050,7 +1012,6 @@
       "hint": "Alamatnya menggunakan Streamable HTTP. Selepas itu anda sambungkan akaun anda, jika perlu, dan pilih alatnya.",
       "name": "Nama",
       "address": "Alamat",
-      "addressHint": "Contohnya https://mcp.example.com/mcp, atau alamat dalam rangkaian rumah tangga anda yang dibuka oleh pentadbirnya, seperti http://homeassistant.local:8123/api/mcp.",
       "prefix": "Awalan",
       "prefixHint": "Dicadangkan daripada nama: huruf kecil, digit dan garis bawah tunggal. Model melihat alatnya sebagai prefix__tool. Ia tidak boleh diubah kemudian.",
       "signIn": "Log masuk",
@@ -1118,13 +1079,12 @@
       },
       "useWithEvents": "Guna alat dan peristiwa yang dipilih"
     },
-    "household": {
+    "tenant": {
       "title": "Pelayan MCP",
       "hint": "Setiap ahli menambah pelayan yang mereka gunakan, untuk diri mereka sendiri sahaja: tiada sesiapa lain melihatnya, termasuk pentadbir.",
       "allowed": "Ahli boleh menggunakan pelayan MCP",
       "allowedHint": "Apabila dimatikan, tiada pelayan sesiapa digunakan, dan tiada yang boleh ditambah.",
       "origins": "Origin dalaman",
-      "originsHint": "Alamat dalam rangkaian rumah tangga yang membolehkan setiap ahli menambah pelayan, seperti alamat Home Assistant. Hanya pentadbir pelayan boleh mengubahnya.",
       "noOrigins": "Tiada: pelayan ahli hanya mencapai alamat https awam.",
       "origin": "Origin",
       "originHint": "Contohnya http://homeassistant.local:8123: http atau https, hos dan port, dan tiada yang lain.",
@@ -1289,7 +1249,6 @@
   },
   "budget": {
     "title": "Bajet",
-    "hint": "Had ke atas penggunaan permintaan {{name}}: model jauh menelan kos, manakala model setempat menggunakan perkakasan rumah tangga, dikira dalam token. Tempoh bermula pada tengah malam mengikut zon masa peranti ini, {{zone}}.",
     "cost": "Had kos ({{currency}})",
     "costHint": "Untuk model jauh. Kosongkan untuk tiada had.",
     "costPeriod": "Tempoh had kos",
@@ -1319,8 +1278,7 @@
       }
     },
     "until": "Ia akan dimulakan semula pada {{until}}.",
-    "warning": "Anda telah menggunakan {{share}}. Ia akan dimulakan semula pada {{until}}.",
-    "exhausted": "Bajet yang ditetapkan oleh pentadbir rumah tangga anda telah habis: {{share}}. Tiada lagi yang dihantar sehingga {{until}}."
+    "warning": "Anda telah menggunakan {{share}}. Ia akan dimulakan semula pada {{until}}."
   },
   "devices": {
     "title": "Peranti",
@@ -1421,7 +1379,6 @@
     "releasesHint": "Apa yang dibawa oleh setiap versi, pembetulannya, dan apa yang perlu dilakukan sebelum mengemas kini.",
     "releases": "Keluaran dan log perubahan",
     "privacyTitle": "Sibillo tidak pernah menyemak kemas kini",
-    "privacy": "Sibillo tidak pernah menyemak versi baharu dengan sendirinya: ia tidak menghantar apa-apa kepada projek atau sesiapa pun, untuk menghormati privasi rumah tangga anda. Menyemak adalah tanggungjawab anda: lihat keluaran dari semasa ke semasa, terutamanya untuk pembetulan keselamatan.",
     "howTitle": "Cara mengemas kini",
     "how": "Di pelayan, dalam folder pemasangan:",
     "newCompose": "Apabila keluaran memerlukan fail Compose baharu, Sibillo berhenti sebelum mengubah apa-apa dan memberitahu anda. Arahan ini menulis fail baharu dan mengekalkan tetapan anda; kemudian mulakan semula:"

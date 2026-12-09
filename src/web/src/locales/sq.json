@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Mirë se u ktheve",
-    "subtitle": "Hyr në Shtëpinë tënde.",
     "username": "Emri i përdoruesit",
     "password": "Fjalëkalimi",
     "submit": "Hyr",
@@ -158,7 +157,6 @@
     "send": "Dërgo",
     "stop": "Ndalo",
     "chatOnly": "Ky model mund vetëm të bisedojë: nuk mund të kërkojë në internet, të lexojë ose të shkruajë skedarë, as të ekzekutojë komanda.",
-    "noModel": "Nuk është konfiguruar ende asnjë model. Një admin i shtëpisë mund të shtojë një te Cilësimet.",
     "refused": "Modeli i këtij chat-i është i largët dhe lejohen vetëm modelet lokale. Zgjidh një model lokal për të vazhduar.",
     "chooseModel": "Zgjidh një model"
   },
@@ -167,11 +165,7 @@
     "search": "Kërko modele",
     "searchPlaceholder_one": "Kërko në {{count}} model",
     "searchPlaceholder_other": "Kërko në të gjithë {{count}} modelet",
-    "local": "Në shtëpi",
     "remote": "I largët",
-    "runsLocally": "Funksionon në serverin tënd në shtëpi",
-    "runsRemotely": "Funksionon në distancë, te {{connection}}: fjalët e tua dalin nga Shtëpia",
-    "free": "Falas · në shtëpi",
     "price": "{{input}} $ në hyrje · {{output}} $ në dalje për milion tokenë",
     "unknownPrice": "Çmimi nuk dihet",
     "chatOnly": "Vetëm chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Kthehu te cilësimet",
     "backToConversations": "Kthehu te bisedat",
     "yours": "Të tuajat",
-    "household": "Shtëpia",
-    "householdNote": "Këto cilësime vlejnë për çdo përdorues të Shtëpisë. Vetëm adminët e saj i shohin.",
     "models": "Modelet",
     "appearance": "Pamja",
-    "defaultModel": "Modeli parazgjedhur i Shtëpisë",
-    "defaultHint": "Bisedat e reja nisin me këtë model, përveç nëse një përdorues ka zgjedhur një parazgjedhur të vetin. Kushdo në Shtëpi mund të ndryshojë modelin në një bisedë.",
     "noDefault": "Nuk ka model parazgjedhur",
     "voice": "Zëri",
     "voiceHint": "Cilët modele i shndërrojnë kthesat e folura në tekst dhe i lexojnë përgjigjet me zë. Pa ata, zëri është i fikur.",
@@ -278,11 +268,9 @@
     "servedWindow": "Serveri e ekzekuton {{model}} me një dritare konteksti prej {{served}} tokenësh, më të vogël se {{configured}} e kësaj lidhjeje, kështu që bisedat e gjata kompaktohen më shpejt dhe disa kërkesa nuk përshtaten.",
     "servedWindowFix": "Për t'i dhënë {{configured}} tokenë, vendos OLLAMA_CONTEXT_LENGTH={{configured}} në serverin Ollama dhe rindiz atë, ose ul dritaren e kontekstit të kësaj lidhjeje që të përputhet.",
     "noConnections": "Nuk ka ende lidhje.",
-    "noConnectionsHint": "Një lidhje me një ofrues modelesh, ose me një server modelesh në shtëpinë tënde, ua sjell modelet e saj të gjithëve në Shtëpi.",
     "add": "Shto një lidhje",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} modele",
-    "local": "Në shtëpi",
     "remote": "I largët",
     "test": "Testo",
     "remove": "Hiq",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM ose LM Studio, për shembull http://192.168.1.10:11434/v1. Adresat në rrjetin tënd funksionojnë vetëm për Adminin e serverit.",
     "apiKey": "Çelësi API",
     "apiKeyOptional": "Çelësi API (opsional)",
-    "apiKeyHint": "Krijo një te openrouter.ai, te Keys. Çdo model i OpenRouter bëhet i disponueshëm për Shtëpinë, duke filluar nga më të përdorurit.",
     "where": "Ku funksionon",
-    "atHome": "Në pajisjet e Shtëpisë",
     "elsewhere": "Te një ofrues",
     "test": "Testo lidhjen",
     "testing": "Po testohet lidhja…",
@@ -349,8 +335,6 @@
       "name_not_found": "Ky server nuk e gjen atë emër. Përdor adresën IP të makinës, ose jepi një emër të fiksuar në router.",
       "connection_refused": "Makina përgjigjet, por asnjë program nuk dëgjon në atë portë. Kontrollo që serveri i modeleve funksionon dhe dëgjon në rrjet: Ollama dëgjon vetëm në 127.0.0.1, përveç nëse OLLAMA_HOST është vendosur në 0.0.0.0.",
       "timeout": "Makina mund të jetë e fikur ose në gjumë, ose një firewall e hedh poshtë lidhjen. Kontrollo që ky server mund ta arrijë.",
-      "tls_untrusted": "Në rrjetin e shtëpisë përdor http:// në vend të kësaj, ose jepi serverit një certifikatë nga një autoritet i besuar.",
-      "address_not_allowed": "Lejohen vetëm adresa publike https, përveç nëse Admini i serverit e vendos adresën: kërkesat nisen nga serveri dhe nuk duhet të arrijnë në rrjetin e shtëpisë.",
       "http_error": "Kontrollo adresën: shumica e serverëve presin /v1 në fund, si p.sh. http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopjo përsëri çelësin. Për OpenRouter, çelësat fillojnë me sk-or-, dhe një çelës i fshirë ose i çaktivizuar nuk funksionon më.",
       "not_a_model_server": "Kontrollo adresën: ajo arrin diçka tjetër, si faqja e një router."
@@ -374,7 +358,6 @@
     "notFound": "Kjo bisedë nuk ekziston.",
     "dismiss": "Mbyll",
     "openSettings": "Hap cilësimet",
-    "model_unavailable": "Modeli i bisedës nuk mund të përdoret. Zgjidh një model tjetër në kutinë e mesazhit, ose kërko nga një Admin i shtëpisë të kontrollojë lidhjen e tij te Cilësimet.",
     "model_request_failed": "Modeli e refuzoi kërkesën ose nuk arriti të përgjigjet. Provo përsëri, ose zgjidh një model tjetër në kutinë e mesazhit.",
     "model_refused": "Modeli nuk pranoi t'i përgjigjet kësaj kërkese. Riformulo mesazhin, ose zgjidh një model tjetër në kutinë e mesazhit. Tha:",
     "sandbox_unavailable": "Hapësira e punës nuk mund të nisej. Provo përsëri pas një minute; nëse vazhdon të dështojë, njofto Adminin e serverit.",
@@ -384,9 +367,7 @@
     "network": "Serveri nuk arrihet. Kontrollo lidhjen dhe provo përsëri.",
     "model_egress_refused": "Modeli i këtij chat-i është i largët dhe lejohen vetëm modelet lokale, prandaj asgjë nuk u dërgua. Zgjidh një model lokal në kutinë e mesazhit.",
     "model_tool_misuse": "Modeli vazhdoi ta përdorte një nga mjetet e tij në mënyrë të gabuar, prandaj nuk mundi të vazhdonte. Provo përsëri, ose zgjidh një model tjetër në kutinë e mesazhit.",
-    "model_context_exceeded": "Modelit i mbaroi hapësira përpara se të përgjigjej: biseda nuk futet më në dritaren e tij të kontekstit. Nis një bisedë të re, zgjidh një model tjetër, ose kërko nga një Admin i shtëpisë t'i japë serverit të modelit një dritare konteksti më të madhe (për Ollama, num_ctx).",
-    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal.",
-    "budget_exhausted": "Buxheti që të ka caktuar administratori i shtëpisë është shfrytëzuar plotësisht, prandaj asgjë nuk u dërgua. Kërko që ta rritë, ose prit periudhën e ardhshme."
+    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal."
   },
   "update": {
     "ready": "Një version i ri i Sibillo është gati",
@@ -400,7 +381,6 @@
     "context": "Konteksti i përdorur",
     "contextValue": "Konteksti {{used}} nga {{size}} tokenë · {{percent}}%",
     "page": "Përdorimi",
-    "hint": "Çfarë kanë përdorur kërkesat e tua te modelet dhe sa ka mbetur nga buxheti që të ka caktuar administratori i shtëpisë.",
     "title": "Përdorimi",
     "noBudget": "Pa buxhet: asgjë nuk është e kufizuar.",
     "usedOf": "{{used}} nga {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Asistenti",
     "hint": "Si nisin bisedat e tua të reja. Çdo bisedë mund t'i ndryshojë këto në cilësimet e veta.",
     "model": "Modeli yt i parazgjedhur",
-    "modelHint": "Për chatet e tua të reja, ai zëvendëson modelin e parazgjedhur të shtëpisë, i cili zbatohet kur nuk zgjedh asnjë.",
-    "householdModel": "Modeli i parazgjedhur i shtëpisë: {{name}}",
-    "noHouseholdModel": "Shtëpia nuk ka model të parazgjedhur",
     "language": "Gjuha",
     "languageHint": "Gjuha në të cilën përgjigjet asistenti, përveç kur shkruan në një gjuhë tjetër ose e kërkon.",
     "languageOfMessages": "Gjuha e mesazheve të tua",
@@ -602,7 +579,6 @@
     "handsFree": "Duar lirë",
     "leave": "Dil nga duar lirë",
     "hint": "Prek butonin, ose shtyp butonin e këngës tjetër të kufjeve ose të makinës, për të filluar të flasësh dhe përsëri kur të mbarosh. Pas çdo përgjigjeje, dëgjon përsëri vetë.",
-    "local": "Zëri yt qëndron në shtëpi.",
     "remote": "Zëri yt shkon te {{connection}}.",
     "readAloud": "Lexo me zë të lartë",
     "stopReading": "Ndalo leximin",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Asistenti ka lexuar përmbajtje nga diku tjetër në këtë chat, si faqe web ose rezultate komandash, që mund të përpiqen ta drejtojnë të dërgojë të dhënat e tua jashtë. Kontrollo që kjo është ajo që kërkove.",
       "tool_default": "Ky mjet pyet gjithmonë përpara se të ekzekutohet.",
-      "permission": "Admini i shtëpisë tënde kërkoi që ky mjet të kërkojë miratimin tënd përpara se të ekzekutohet.",
       "consequential": "Kjo nuk mund të zhbëhet, ose vepron në botën reale, prandaj kërkon miratim çdo herë.",
       "device": "Thirrjet te pajisjet e tua dhe shërbimet e lidhura kërkojnë gjithmonë miratim.",
       "task_proposal": "Asistenti propozon një detyrë, ose një ndryshim në një detyrë, që ekzekutohet vetë me thirrjet që mund të bëjë pa pyetur. Lexoje përpara se ta miratosh.",
@@ -678,7 +653,6 @@
       "approved": "Miratuar një herë",
       "denied": "Refuzuar",
       "expired": "Skaduar",
-      "refused": "Çaktivizuar nga admini i shtëpisë tënde",
       "inChat": "Lejuar në këtë chat",
       "forTurn": "Lejuar për këtë kthesë",
       "granted": "Leje për këtë detyrë",
@@ -715,7 +689,6 @@
     "fromTool": "Vendosur për këtë mjet",
     "fromClass": "Nga: {{name}}",
     "save": "Ruaj lejet",
-    "lockedByAdmin": "Çaktivizuar nga admini i shtëpisë tënde",
     "settings": {
       "default": "Parazgjedhje",
       "allow": "Lejo",
@@ -726,18 +699,13 @@
       "reads_private_data": "Lexon të dhënat e tua",
       "ingests_untrusted": "Lexon përmbajtje nga diku tjetër",
       "external_communication": "Dërgon të dhëna jashtë",
-      "irreversible": "Nuk mund të zhbëhet",
-      "physical": "Vepron në shtëpi"
+      "irreversible": "Nuk mund të zhbëhet"
     }
   },
   "egress": {
     "title": "Vetëm modele lokale",
-    "hint": "Modelet lokale ekzekutohen në harduerin e vetë shtëpisë: mesazhet e tua nuk dalin kurrë nga shtëpia. Modelet e largëta ekzekutohen te një ofrues.",
     "own": "Përdor vetëm modele lokale",
     "ownHint": "Modelet e largëta nuk do të jenë të disponueshme për ty, përfshirë zërin kur funksionon në distancë.",
-    "byHousehold": "Shtëpia jote përdor vetëm modele lokale.",
-    "byAdmin": "Admini i shtëpisë tënde zgjodhi vetëm modele lokale për ty.",
-    "householdHint": "Kur është aktiv, askush në shtëpi nuk mund të përdorë modele të largëta: mesazhet e tyre nuk dalin kurrë nga shtëpia.",
     "everyone": "Vetëm modele lokale për të gjithë",
     "forUser": "Vetëm modele lokale",
     "forUserHint": "Ky përdorues nuk mund të përdorë modele të largëta. Nuk mund ta fikë; mund ta zgjedhë vetë."
@@ -770,7 +738,6 @@
     "continueWith": "Vazhdo me {{name}}",
     "title": "Hyrja me {{name}}",
     "titleWithout": "Ofruesi i identitetit",
-    "hint": "Hyr me {{name}}. Kjo është llogaria që shtëpia jote përdor për shërbimet e saj, pa shkruar fjalëkalimin këtu.",
     "notLinked": "Jo i lidhur",
     "notLinkedHint": "Lidh llogarinë tënde me {{name}}. Fjalëkalimi dhe passkey-t vazhdojnë të funksionojnë.",
     "link": "Lidh llogarinë tënde me {{name}}",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Anëtarët",
-    "hint": "Njerëzit e Shtëpisë. Një anëtar që ka humbur pajisjen me passkey-n e vet mund të hyjë përsëri pasi t'i heqësh passkey-t.",
     "noPasskeys": "Pa passkey-t",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Të paktën 12 karaktere. Jepja vetë: në hyrjen e ardhshme e ndryshojnë.",
     "role": "Roli",
     "roles": {
-      "member": "Anëtar",
-      "tenant_admin": "Admin i shtëpisë"
+      "member": "Anëtar"
     },
     "manage": "Menaxho {{username}}",
     "open": "Menaxho",
@@ -886,7 +851,6 @@
     "stateDisabled": "I çaktivizuar: nuk mund të hyjë, por të dhënat ruhen.",
     "disable": "Çaktivizo llogarinë",
     "enable": "Aktivizo llogarinë",
-    "lastAdmin": "Shtëpia duhet të ketë të paktën një admin të aktivizuar.",
     "password": "Fjalëkalimi",
     "passwordHint": "Nëse e harron: në hyrjen e ardhshme zgjedh një të ri, dhe të gjitha pajisjet e tij dalin nga llogaria.",
     "reset": "Jep një fjalëkalim të ri fillestar",
@@ -1024,8 +988,6 @@
       "none": "Ende asnjë server.",
       "noneHint": "Një server MCP i sjell asistentit mjetet e një shërbimi, si kalendari yt, posta jote ose Home Assistant. Shto një të tillë, lidh llogarinë tënde dhe zgjidh mjetet që mund të përdorë.",
       "add": "Shto një server",
-      "off": "Admin i shtëpisë i ka fikur serverët MCP: serverët e tu nuk përdoren dhe asnjë nuk mund të shtohet.",
-      "denied": "Admin i shtëpisë të ka hequr serverët MCP: serverët e tu nuk përdoren dhe asnjë nuk mund të shtohet.",
       "tools": "Mjetet: {{tools}}",
       "noTools": "Ende asnjë mjet i zgjedhur.",
       "events": "Ngjarjet: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Adresa e tij flet Streamable HTTP. Më pas lidh llogarinë tënde, nëse i duhet një e tillë, dhe zgjidh mjetet e tij.",
       "name": "Emri",
       "address": "Adresa",
-      "addressHint": "Si https://mcp.example.com/mcp, ose një adresë e rrjetit të shtëpisë që e ka hapur admin i saj, si http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Propozohet nga emri: shkronja të vogla, shifra dhe nënviza të vetme. Modeli i sheh mjetet e tij si prefix__tool. Nuk mund të ndryshohet më vonë.",
       "signIn": "Hyrja",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Përdor mjetet dhe ngjarjet e zgjedhura"
     },
-    "household": {
+    "tenant": {
       "title": "Serverët MCP",
       "hint": "Secili anëtar shton serverët që përdor, vetëm për vete: askush tjetër nuk i sheh, përfshirë adminët.",
       "allowed": "Anëtarët mund të përdorin serverë MCP",
       "allowedHint": "Kur është fikur, serverët e askujt nuk përdoren dhe asnjë nuk mund të shtohet.",
       "origins": "Origjinat e brendshme",
-      "originsHint": "Adresa të rrjetit të shtëpisë në të cilat çdo anëtar mund të shtojë një server, si ai i Home Assistant. Vetëm admin i serverit i ndryshon ato.",
       "noOrigins": "Asnjë: serverët e anëtarëve arrijnë vetëm adresa publike https.",
       "origin": "Origjina",
       "originHint": "Si http://homeassistant.local:8123: http ose https, një host dhe një portë, dhe asgjë tjetër.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Buxheti",
-    "hint": "Kufijtë për kërkesat e {{name}}: modelet e largëta kushtojnë para, ndërsa ato lokale përdorin harduerin e shtëpisë, dhe matet në tokenë. Një periudhë fillon në mesnatë sipas orës së kësaj pajisjeje, {{zone}}.",
     "cost": "Kufiri i kostos ({{currency}})",
     "costHint": "Për modelet e largëta. Bosh do të thotë pa kufi.",
     "costPeriod": "Periudha e kufirit të kostos",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Fillon përsëri më {{until}}.",
-    "warning": "Është përdorur {{share}}. Fillon përsëri më {{until}}.",
-    "exhausted": "Buxheti që ka caktuar administratori i shtëpisë është shfrytëzuar: {{share}}. Asgjë tjetër nuk dërgohet deri më {{until}}."
+    "warning": "Është përdorur {{share}}. Fillon përsëri më {{until}}."
   },
   "devices": {
     "title": "Pajisjet",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Çfarë sjell çdo version, rregullimet e tij dhe çfarë të bësh para përditësimit.",
     "releases": "Lëshimet dhe ndryshimet",
     "privacyTitle": "Sibillo nuk kontrollon kurrë për përditësime",
-    "privacy": "Sibillo vetë nuk kontrollon kurrë për versione të reja dhe nuk dërgon asgjë te projekti apo te askush tjetër, për të respektuar privatësinë e shtëpisë sate. Kontrollimi është në dorën tënde: shiko herë pas here lëshimet, sidomos për rregullimet e sigurisë.",
     "howTitle": "Si të përditësosh",
     "how": "Në server, në dosjen e instalimit:",
     "newCompose": "Kur një lëshim ka nevojë për një skedar të ri Compose, Sibillo ndalet përpara se të ndryshojë ndonjë gjë dhe e thotë këtë. Kjo komandë shkruan skedarin e ri dhe ruan cilësimet e tua; pastaj nise përsëri:"

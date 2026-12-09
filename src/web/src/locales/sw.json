@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Karibu tena",
-    "subtitle": "Ingia katika kaya yako.",
     "username": "Jina la mtumiaji",
     "password": "Nenosiri",
     "submit": "Ingia",
@@ -158,7 +157,6 @@
     "send": "Tuma",
     "stop": "Simama",
     "chatOnly": "Modeli hii inaweza kusoga tu: haiwezi kutafuta, kusoma au kuandika faili, wala kuendesha amri.",
-    "noModel": "Hakuna modeli iliyowekwa bado. Msimamizi wa kaya anaweza kuongeza moja kwenye Mipangilio.",
     "refused": "Modeli ya soga hii inaendeshwa mbali, na modeli za ndani tu zinaruhusiwa. Chagua modeli ya ndani ili kuendelea.",
     "chooseModel": "Chagua modeli"
   },
@@ -167,11 +165,7 @@
     "search": "Tafuta modeli",
     "searchPlaceholder_one": "Tafuta modeli {{count}}",
     "searchPlaceholder_other": "Tafuta modeli zote {{count}}",
-    "local": "Inaendeshwa nyumbani",
     "remote": "Mbali",
-    "runsLocally": "Inaendeshwa kwenye seva yako ya nyumbani",
-    "runsRemotely": "Inaendeshwa mbali, kwa {{connection}}: maneno yako yanatoka kwenye kaya",
-    "free": "Bure · inaendeshwa nyumbani",
     "price": "${{input}} ndani · ${{output}} nje kwa milioni moja ya tokeni",
     "unknownPrice": "Bei haijulikani",
     "chatOnly": "Soga pekee",
@@ -257,12 +251,8 @@
     "backToSettings": "Rudi kwenye mipangilio",
     "backToConversations": "Rudi kwenye mazungumzo",
     "yours": "Yako",
-    "household": "Kaya",
-    "householdNote": "Mipangilio hii inatumika kwa kila mtumiaji wa kaya. Ni wasimamizi wake pekee wanaiona.",
     "models": "Modeli",
     "appearance": "Muonekano",
-    "defaultModel": "Modeli chaguo-msingi ya kaya",
-    "defaultHint": "Mazungumzo mapya huanza na modeli hii, isipokuwa mtumiaji amechagua chaguo-msingi lake mwenyewe. Yeyote kwenye kaya anaweza kubadilisha modeli kwenye mazungumzo.",
     "noDefault": "Hakuna modeli chaguo-msingi",
     "voice": "Sauti",
     "voiceHint": "Modeli zipi zinazobadilisha zamu za kusema kuwa maandishi na kusoma majibu kwa sauti. Bila hizo, sauti imezimwa.",
@@ -278,11 +268,9 @@
     "servedWindow": "Seva inaendesha {{model}} na dirisha la muktadha la tokeni {{served}}, dogo kuliko {{configured}} ya muunganisho huu, hivyo mazungumzo marefu hufinyangwa mapema na baadhi ya maombi hayawezi kutoshea.",
     "servedWindowFix": "Ili kuipa tokeni {{configured}}, weka OLLAMA_CONTEXT_LENGTH={{configured}} kwenye seva ya Ollama na uianzishe upya, au punguza dirisha la muktadha la muunganisho huu ili lilingane.",
     "noConnections": "Hakuna miunganisho bado.",
-    "noConnectionsHint": "Muunganisho kwa mtoa modeli, au kwa seva ya modeli nyumbani kwako, huleta modeli zake kwa kila mtu kwenye kaya.",
     "add": "Ongeza muunganisho",
     "modelCount_one": "modeli {{count}}",
     "modelCount_other": "modeli {{count}}",
-    "local": "Inaendeshwa nyumbani",
     "remote": "Mbali",
     "test": "Jaribu",
     "remove": "Ondoa",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM au LM Studio, kama http://192.168.1.10:11434/v1. Anwani zilizo kwenye mtandao wako hufanya kazi kwa msimamizi wa seva pekee.",
     "apiKey": "Ufunguo wa API",
     "apiKeyOptional": "Ufunguo wa API (hiari)",
-    "apiKeyHint": "Tengeneza mmoja kwenye openrouter.ai, chini ya Keys. Kila modeli ya OpenRouter inapatikana kwa kaya, zinazotumika zaidi kwanza.",
     "where": "Inapoendeshwa",
-    "atHome": "Kwenye maunzi ya kaya",
     "elsewhere": "Kwa mtoa huduma",
     "test": "Jaribu muunganisho",
     "testing": "Inajaribu muunganisho…",
@@ -349,8 +335,6 @@
       "name_not_found": "Seva hii haiwezi kupata jina hilo. Tumia anwani ya IP ya mashine, au ipe jina la kudumu kwenye router yako.",
       "connection_refused": "Mashine inajibu, lakini hakuna programu inayosikiliza kwenye mlango huo. Hakikisha kuwa seva ya modeli inaendeshwa na inasikiliza kwenye mtandao: Ollama inasikiliza tu kwenye 127.0.0.1 isipokuwa OLLAMA_HOST imewekwa kuwa 0.0.0.0.",
       "timeout": "Mashine inaweza kuwa imezimwa au imelala, au firewall inakatisha muunganisho. Hakikisha kuwa seva hii inaweza kuifikia.",
-      "tls_untrusted": "Kwenye mtandao wako wa nyumbani, tumia http:// badala yake, au ipe seva cheti kutoka mamlaka inayoaminika.",
-      "address_not_allowed": "Anwani za https za umma tu zinaruhusiwa, isipokuwa msimamizi wa seva aweke anwani: maombi yanatoka kwenye seva na hayapaswi kufikia mtandao wako wa nyumbani.",
       "http_error": "Angalia anwani: seva nyingi zinatarajia /v1 mwishoni, kama http://192.168.1.10:11434/v1.",
       "unauthorized": "Nakili ufunguo tena. Kwa OpenRouter, funguo huanza na sk-or-, na ufunguo uliofutwa au uliozimwa huacha kufanya kazi.",
       "not_a_model_server": "Angalia anwani: inafikia kitu kingine, kama ukurasa wa router."
@@ -374,7 +358,6 @@
     "notFound": "Mazungumzo haya hayapo.",
     "dismiss": "Ondoa",
     "openSettings": "Fungua mipangilio",
-    "model_unavailable": "Modeli ya mazungumzo haiwezi kutumika. Chagua modeli nyingine kwenye kisanduku cha ujumbe, au mwombe msimamizi wa kaya akague muunganisho wake kwenye Mipangilio.",
     "model_request_failed": "Modeli ilikataa ombi au ilishindwa kujibu. Jaribu tena, au chagua modeli nyingine kwenye kisanduku cha ujumbe.",
     "model_refused": "Modeli ilikataa kujibu ombi hili. Andika ujumbe wako kwa njia nyingine, au chagua modeli nyingine kwenye kisanduku cha ujumbe. Ilisema:",
     "sandbox_unavailable": "Eneo lako la kazi halikuweza kuanzishwa. Jaribu tena baada ya dakika moja; kama linaendelea kushindwa, mwambie msimamizi wa seva.",
@@ -384,9 +367,7 @@
     "network": "Seva haifikiki. Angalia muunganisho wako na ujaribu tena.",
     "model_egress_refused": "Modeli ya soga hii inaendeshwa mbali, na modeli za ndani tu zinaruhusiwa, kwa hivyo hakuna kilichotumwa. Chagua modeli ya ndani kwenye kisanduku cha ujumbe.",
     "model_tool_misuse": "Modeli iliendelea kutumia moja ya zana zake vibaya, kwa hivyo haikuweza kuendelea. Jaribu tena, au chagua modeli nyingine kwenye kisanduku cha ujumbe.",
-    "model_context_exceeded": "Modeli ilikosa nafasi kabla ya kujibu: mazungumzo hayatoshei tena kwenye dirisha lake la muktadha. Anzisha mazungumzo mapya, chagua modeli nyingine, au mwombe msimamizi wa kaya aipe seva ya modeli dirisha kubwa la muktadha (kwa Ollama, num_ctx).",
-    "run_step_limit": "Msaidizi alisimama baada ya hatua nyingi, kabla ya kumaliza. Mwombe aendelee, naye ataendelea kutoka alipoacha.",
-    "budget_exhausted": "Bajeti ambayo msimamizi wa kaya yako amekuwekea imeisha, kwa hiyo hakuna kilichotumwa. Muombe aiongeze, au subiri kipindi kijacho."
+    "run_step_limit": "Msaidizi alisimama baada ya hatua nyingi, kabla ya kumaliza. Mwombe aendelee, naye ataendelea kutoka alipoacha."
   },
   "update": {
     "ready": "Toleo jipya la Sibillo liko tayari",
@@ -400,7 +381,6 @@
     "context": "Muktadha uliotumika",
     "contextValue": "Muktadha {{used}} kati ya {{size}} tokeni · {{percent}}%",
     "page": "Matumizi",
-    "hint": "Maombi yako kwa miundo yalitumia nini, na kilichobaki kwenye bajeti ambayo msimamizi wa kaya amekuwekea.",
     "title": "Matumizi",
     "noBudget": "Hakuna bajeti: hakuna kitu kilichowekewa kikomo.",
     "usedOf": "{{used}} kati ya {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Msaidizi",
     "hint": "Jinsi mazungumzo yako mapya yanavyoanza. Kila mazungumzo yanaweza kubadilisha haya katika mipangilio yake.",
     "model": "Modeli yako chaguo-msingi",
-    "modelHint": "Kwa soga zako mpya, inachukua nafasi ya modeli chaguo-msingi ya kaya, ambayo hutumika usipochagua yoyote.",
-    "householdModel": "Chaguo-msingi cha kaya: {{name}}",
-    "noHouseholdModel": "Kaya haina modeli chaguo-msingi",
     "language": "Lugha",
     "languageHint": "Lugha ambayo msaidizi hujibu kwayo, isipokuwa uandike kwa lugha nyingine au uombe hivyo.",
     "languageOfMessages": "Lugha ya ujumbe wako",
@@ -602,7 +579,6 @@
     "handsFree": "Bila mikono",
     "leave": "Toka bila mikono",
     "hint": "Gusa kitufe, au bonyeza kitufe cha wimbo unaofuata cha kichwa chako cha sauti au gari, ili kuanza kuongea na tena ukimaliza. Baada ya kila jibu, husikiliza yenyewe tena.",
-    "local": "Sauti yako inabaki nyumbani.",
     "remote": "Sauti yako inakwenda kwa {{connection}}.",
     "readAloud": "Soma kwa sauti",
     "stopReading": "Acha kusoma",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Msaidizi amesoma maudhui yasiyoaminika kutoka mahali pengine katika soga hii, kama vile kurasa za wavuti au matokeo ya amri, ambayo yanaweza kuwa yanajaribu kumuelekeza kutuma data yako nje. Hakikisha kuwa hivi ndivyo ulivyoomba.",
       "tool_default": "Zana hii huuliza kila mara kabla ya kuendeshwa.",
-      "permission": "Msimamizi wa kaya yako aliomba zana hii ikuulize kabla ya kuendeshwa.",
       "consequential": "Hili haliwezi kutenduliwa, au hufanya kitu katika ulimwengu halisi, kwa hivyo huuliza kila mara.",
       "device": "Mawito kwa vifaa vyako na huduma zilizounganishwa huuliza kila mara.",
       "task_proposal": "Msaidizi anapendekeza kazi, au mabadiliko ya kazi, inayojiendesha yenyewe na mawito inayoweza kufanya bila kuuliza. Soma kabla ya kuidhinisha.",
@@ -678,7 +653,6 @@
       "approved": "Imeidhinishwa mara moja",
       "denied": "Imekataliwa",
       "expired": "Imeisha muda",
-      "refused": "Imezimwa na msimamizi wa kaya yako",
       "inChat": "Imeruhusiwa katika soga hii",
       "forTurn": "Imeruhusiwa kwa zamu hii",
       "granted": "Imepewa ruhusa kwa kazi hii",
@@ -715,7 +689,6 @@
     "fromTool": "Imewekwa kwa zana hii",
     "fromClass": "Kutoka: {{name}}",
     "save": "Hifadhi ruhusa",
-    "lockedByAdmin": "Imezimwa na msimamizi wa kaya yako",
     "settings": {
       "default": "Chaguo-msingi",
       "allow": "Ruhusu",
@@ -726,18 +699,13 @@
       "reads_private_data": "Husoma data yako",
       "ingests_untrusted": "Husoma maudhui kutoka mahali pengine",
       "external_communication": "Hutuma data nje",
-      "irreversible": "Haiwezi kutenduliwa",
-      "physical": "Hutenda nyumbani"
+      "irreversible": "Haiwezi kutenduliwa"
     }
   },
   "egress": {
     "title": "Modeli za ndani pekee",
-    "hint": "Modeli za ndani zinaendeshwa kwenye maunzi ya kaya yako: ujumbe wako hauondoki nyumbani. Modeli za mbali zinaendeshwa kwa mtoa huduma.",
     "own": "Tumia modeli za ndani pekee",
     "ownHint": "Modeli za mbali hazitapatikana kwako, ikiwemo sauti inapotumika kwa mbali.",
-    "byHousehold": "Kaya yako inatumia modeli za ndani pekee.",
-    "byAdmin": "Msimamizi wa kaya yako alichagua modeli za ndani pekee kwa ajili yako.",
-    "householdHint": "Ikiwashwa, hakuna mtu katika kaya anayeweza kutumia modeli za mbali: ujumbe wao hauondoki nyumbani.",
     "everyone": "Modeli za ndani pekee kwa kila mtu",
     "forUser": "Modeli za ndani pekee",
     "forUserHint": "Mtumiaji huyu hawezi kutumia modeli za mbali. Hawezi kuzima; anaweza kuchagua mwenyewe."
@@ -770,7 +738,6 @@
     "continueWith": "Endelea na {{name}}",
     "title": "Ingia kwa {{name}}",
     "titleWithout": "Mtoa huduma wa utambulisho",
-    "hint": "Ingia kupitia {{name}}, akaunti ambayo kaya yako hutumia kwa huduma zake, bila kuandika nenosiri lako hapa.",
     "notLinked": "Haijaunganishwa",
     "notLinkedHint": "Unganisha akaunti yako ya {{name}} ili uingie nayo. Nenosiri lako na passkey zako zitaendelea kufanya kazi.",
     "link": "Unganisha akaunti yako ya {{name}}",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Wanachama",
-    "hint": "Watu wa kaya. Mwanachama aliyepoteza kifaa chenye passkey yake anaweza kuingia tena mara tu unapoondoa passkey zake.",
     "noPasskeys": "Hakuna passkey",
     "passkeys_one": "passkey {{count}}",
     "passkeys_other": "passkey {{count}}",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Angalau herufi 12. Wakabidhi mwenyewe: watalibadilisha wakati wa kuingia kwao kwa mara ya kwanza.",
     "role": "Jukumu",
     "roles": {
-      "member": "Mwanachama",
-      "tenant_admin": "Msimamizi wa kaya"
+      "member": "Mwanachama"
     },
     "manage": "Simamia {{username}}",
     "open": "Simamia",
@@ -886,7 +851,6 @@
     "stateDisabled": "Imezimwa: haiwezi kuingia, na data yake inahifadhiwa.",
     "disable": "Zima akaunti",
     "enable": "Washa akaunti",
-    "lastAdmin": "Kaya inahitaji msimamizi aliyewashwa.",
     "password": "Nenosiri",
     "passwordHint": "Akisahau: atachagua jipya wakati wa kuingia kwake ijayo, na vifaa vyake vyote vitatolewa kwenye akaunti.",
     "reset": "Weka nenosiri jipya la awali",
@@ -1024,8 +988,6 @@
       "none": "Hakuna seva bado.",
       "noneHint": "Seva ya MCP huleta zana za huduma, kama kalenda yako, barua pepe yako au Home Assistant, kwa msaidizi. Ongeza seva moja, unganisha akaunti yako na uchague zana anazoweza kutumia.",
       "add": "Ongeza seva",
-      "off": "Msimamizi wa kaya yako amezima seva za MCP: seva zako hazitumiki, na hakuna inayoweza kuongezwa.",
-      "denied": "Msimamizi wa kaya yako amekuzuia kutumia seva za MCP: seva zako hazitumiki, na hakuna inayoweza kuongezwa.",
       "tools": "Zana: {{tools}}",
       "noTools": "Hakuna zana iliyochaguliwa bado.",
       "events": "Matukio: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Anwani yake inatumia Streamable HTTP. Kisha unganisha akaunti yako, ikiwa inahitaji moja, na uchague zana zake.",
       "name": "Jina",
       "address": "Anwani",
-      "addressHint": "Kama https://mcp.example.com/mcp, au anwani ya mtandao wa kaya yako ambayo msimamizi wake ameifungua, kama http://homeassistant.local:8123/api/mcp.",
       "prefix": "Kiambishi awali",
       "prefixHint": "Hupendekezwa kutoka kwa jina: herufi ndogo, tarakimu na alama za chini moja moja. Modeli huona zana zake kama prefix__tool. Hakiwezi kubadilishwa baadaye.",
       "signIn": "Kuingia",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Tumia zana na matukio uliyochagua"
     },
-    "household": {
+    "tenant": {
       "title": "Seva za MCP",
       "hint": "Kila mwanakaya huongeza seva anazotumia, kwa ajili yake mwenyewe peke yake: hakuna mtu mwingine anaziona, hata wasimamizi.",
       "allowed": "Wanakaya wanaweza kutumia seva za MCP",
       "allowedHint": "Ikiwa imezimwa, seva za mtu yeyote hazitumiki, na hakuna inayoweza kuongezwa.",
       "origins": "Vyanzo vya ndani",
-      "originsHint": "Anwani za mtandao wa kaya ambazo kila mwanakaya anaweza kuongeza seva, kama ile ya Home Assistant. Msimamizi wa seva peke yake ndiye hubadilisha hizi.",
       "noOrigins": "Hakuna: seva za wanakaya hufikia anwani za https za umma peke yake.",
       "origin": "Chanzo",
       "originHint": "Kama http://homeassistant.local:8123: http au https, host na port, na hakuna kingine.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Bajeti",
-    "hint": "Vikomo vya maombi ya {{name}}: miundo ya mbali inagharimu pesa, ya ndani hutumia vifaa vya kaya, ikihesabiwa kwa tokeni. Kipindi huanza saa sita usiku kwa saa za kifaa hiki, {{zone}}.",
     "cost": "Kikomo cha gharama ({{currency}})",
     "costHint": "Kwenye miundo ya mbali. Acha tupu kwa hakuna kikomo.",
     "costPeriod": "Kipindi cha kikomo cha gharama",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Itaanza tena tarehe {{until}}.",
-    "warning": "Umetumia {{share}}. Itaanza tena tarehe {{until}}.",
-    "exhausted": "Bajeti ambayo msimamizi wa kaya amekuwekea imeisha: {{share}}. Hakuna kingine kitakachotumwa hadi {{until}}."
+    "warning": "Umetumia {{share}}. Itaanza tena tarehe {{until}}."
   },
   "devices": {
     "title": "Vifaa",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Kila toleo linaleta nini, marekebisho yake, na cha kufanya kabla ya kusasisha.",
     "releases": "Matoleo na orodha ya mabadiliko",
     "privacyTitle": "Sibillo haikagui masasisho kamwe",
-    "privacy": "Sibillo haikagui matoleo mapya yenyewe kamwe: haitumi chochote kwa mradi au kwa mtu mwingine yeyote, ili kuheshimu faragha ya kaya yako. Kukagua ni juu yako: tazama matoleo mara kwa mara, hasa marekebisho ya usalama.",
     "howTitle": "Jinsi ya kusasisha",
     "how": "Kwenye seva, kwenye folda ya usakinishaji:",
     "newCompose": "Toleo likihitaji faili mpya ya Compose, Sibillo husimama kabla ya kubadilisha chochote na kusema hivyo. Amri hii huandika faili mpya na kuhifadhi mipangilio yako; kisha iwashe tena:"

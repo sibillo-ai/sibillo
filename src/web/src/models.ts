@@ -1,4 +1,4 @@
-// The models of the household and the model of a conversation (MOD-010 to MOD-012, MOD-014, UX-015).
+// The models of the tenant and the model of a conversation (MOD-010 to MOD-012, MOD-014, UX-015).
 import { useQuery } from "@tanstack/react-query";
 
 import { api, unwrap, type EgressPolicy, type ModelChoice, type ModelOption } from "./api/client";

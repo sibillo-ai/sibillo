@@ -1,6 +1,5 @@
 {
-  "household": "வீட்டார்",
-  "household admin": "வீட்டு நிர்வாகி",
+  "admin": "நிர்வாகி",
   "server's administrator": "சர்வர் நிர்வாகி",
   "conversation": "உரையாடல்",
   "chat": "அரட்டை",
@@ -18,7 +17,7 @@
   "model": "மாடல்",
   "connection": "இணைப்பு",
   "local model": "உள்ளூர் மாடல்",
-  "runs at home": "வீட்டில் இயங்கும்",
+  "local": "உள்ளூர்",
   "remote": "தொலைதூர",
   "trigger": "தூண்டுதல்",
   "service": "சேவை",

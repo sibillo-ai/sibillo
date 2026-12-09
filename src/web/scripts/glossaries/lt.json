@@ -1,6 +1,5 @@
 {
-  "household": "namų ūkis",
-  "household admin": "namų ūkio administratorius",
+  "admin": "administratorius",
   "server's administrator": "serverio administratorius",
   "conversation": "pokalbis",
   "chat": "čatas",
@@ -18,7 +17,7 @@
   "model": "modelis",
   "connection": "ryšys",
   "local model": "vietinis modelis",
-  "runs at home": "veikia namuose",
+  "local": "vietinis",
   "remote": "nuotolinis",
   "trigger": "paleidiklis",
   "service": "paslauga",

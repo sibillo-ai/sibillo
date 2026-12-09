@@ -1,6 +1,5 @@
 {
-  "household": "gospodinjstvo",
-  "household admin": "skrbnik gospodinjstva",
+  "admin": "skrbnik",
   "server's administrator": "administrator strežnika",
   "conversation": "pogovor",
   "chat": "klepet",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "povezava",
   "local model": "lokalni model",
-  "runs at home": "deluje doma",
+  "local": "lokalno",
   "remote": "oddaljen",
   "trigger": "sprožilec",
   "service": "storitev",

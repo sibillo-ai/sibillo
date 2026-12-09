@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Maligayang pagbabalik",
-    "subtitle": "Mag-sign in sa iyong sambahayan.",
     "username": "Username",
     "password": "Password",
     "submit": "Mag-sign in",
@@ -158,7 +157,6 @@
     "send": "Ipadala",
     "stop": "Itigil",
     "chatOnly": "Ang model na ito ay maaari lamang makipag-chat: hindi ito makakapaghanap, makakabasa o makakasulat ng mga file, o makakapagpatakbo ng mga command.",
-    "noModel": "Wala pang naka-set up na model. Ang isang tagapamahala ng sambahayan ay makakapagdagdag ng isa sa Mga Setting.",
     "refused": "Ang model ng chat na ito ay tumatakbo nang remote, at mga lokal na model lamang ang pinapayagan. Pumili ng lokal na model upang magpatuloy.",
     "chooseModel": "Pumili ng model"
   },
@@ -167,11 +165,7 @@
     "search": "Maghanap ng model",
     "searchPlaceholder_one": "Hanapin sa {{count}} model",
     "searchPlaceholder_other": "Hanapin sa lahat ng {{count}} model",
-    "local": "Tumatakbo sa bahay",
     "remote": "Remote",
-    "runsLocally": "Tumatakbo sa server mo sa bahay",
-    "runsRemotely": "Tumatakbo nang remote, sa {{connection}}: lumalabas ang mga salita mo sa sambahayan",
-    "free": "Libre · tumatakbo sa bahay",
     "price": "${{input}} ang papasok · ${{output}} ang palabas kada milyong token",
     "unknownPrice": "Hindi alam ang presyo",
     "chatOnly": "Chat lang",
@@ -257,12 +251,8 @@
     "backToSettings": "Bumalik sa mga setting",
     "backToConversations": "Bumalik sa mga usapan",
     "yours": "Sa iyo",
-    "household": "Sambahayan",
-    "householdNote": "Naaangkop ang mga setting na ito sa lahat ng user ng sambahayan. Tanging mga tagapamahala ng sambahayan ang nakakakita nito.",
     "models": "Mga model",
     "appearance": "Itsura",
-    "defaultModel": "Default na model ng sambahayan",
-    "defaultHint": "Ang mga bagong usapan ay nagsisimula sa model na ito, maliban kung may user na pumili ng sarili nitong default. Sinuman sa sambahayan ay puwedeng magpalit ng model sa isang usapan.",
     "noDefault": "Walang default na model",
     "voice": "Boses",
     "voiceHint": "Kung aling mga model ang gumagawa ng teksto mula sa pagsasalita at nagbabasa ng mga sagot nang malakas. Kung wala ang mga ito, patay ang boses.",
@@ -278,11 +268,9 @@
     "servedWindow": "Ang server ay nagpapatakbo ng {{model}} na may context window na {{served}} token, mas maliit kaysa {{configured}} ng koneksyong ito, kaya mas mabilis ma-compact ang mahahabang usapan at may mga request na hindi kasya.",
     "servedWindowFix": "Para bigyan ito ng {{configured}} token, itakda ang OLLAMA_CONTEXT_LENGTH={{configured}} sa Ollama server at i-restart ito, o ibaba ang context window ng koneksyong ito para tumugma.",
     "noConnections": "Wala pang koneksyon.",
-    "noConnectionsHint": "Ang koneksyon sa isang model provider, o sa isang model server sa bahay mo, ay nagdadala ng mga model nito sa lahat ng tao sa sambahayan.",
     "add": "Magdagdag ng koneksyon",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} model",
-    "local": "Tumatakbo sa bahay",
     "remote": "Remote",
     "test": "Subukan",
     "remove": "Alisin",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM o LM Studio, tulad ng http://192.168.1.10:11434/v1. Ang mga address sa network mo ay gumagana lang para sa tagapangasiwa ng server.",
     "apiKey": "API key",
     "apiKeyOptional": "API key (opsyonal)",
-    "apiKeyHint": "Gumawa ng isa sa openrouter.ai, sa ilalim ng Keys. Magiging available sa sambahayan ang lahat ng model ng OpenRouter, na nauuna ang pinakamadalas gamitin.",
     "where": "Saan ito tumatakbo",
-    "atHome": "Sa hardware ng sambahayan",
     "elsewhere": "Sa isang provider",
     "test": "Subukan ang koneksyon",
     "testing": "Sinusubukan ang koneksyon…",
@@ -349,8 +335,6 @@
       "name_not_found": "Hindi mahanap ng server na ito ang pangalang iyon. Gamitin ang IP address ng machine, o bigyan ito ng fixed na pangalan sa iyong router.",
       "connection_refused": "Sumasagot ang machine, pero walang programang nakikinig sa port na iyon. Siguraduhing tumatakbo ang model server at nakikinig ito sa network: nakikinig lang ang Ollama sa 127.0.0.1 maliban kung nakatakda ang OLLAMA_HOST sa 0.0.0.0.",
       "timeout": "Baka naka-off o nakatulog ang machine, o may firewall na pumipigil sa koneksyon. Siguraduhing naaabot ito ng server na ito.",
-      "tls_untrusted": "Sa iyong home network, gumamit na lang ng http://, o bigyan ang server ng certificate mula sa pinagkakatiwalaang authority.",
-      "address_not_allowed": "Pinapayagan lang ang mga pampublikong https address, maliban kung itatakda ng tagapangasiwa ng server ang address: galing sa server ang mga request at hindi dapat umabot sa iyong home network.",
       "http_error": "Suriin ang address: karamihan ng server ay nangangailangan ng /v1 sa dulo, tulad ng http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopyahin muli ang key. Para sa OpenRouter, nagsisimula sa sk-or- ang mga key, at hindi na gumagana ang nabura o na-disable na key.",
       "not_a_model_server": "Suriin ang address: may ibang naaabot ito, tulad ng page ng router."
@@ -374,7 +358,6 @@
     "notFound": "Wala ang usapan na ito.",
     "dismiss": "Isara",
     "openSettings": "Buksan ang settings",
-    "model_unavailable": "Hindi magamit ang model ng usapan. Pumili ng ibang model sa message box, o hilingin sa tagapamahala ng sambahayan na suriin ang koneksyon nito sa Settings.",
     "model_request_failed": "Tinanggihan ng model ang request o hindi ito sumagot. Subukan muli, o pumili ng ibang model sa message box.",
     "model_refused": "Ayaw sagutin ng model ang request na ito. Baguhin ang pagkakasabi ng mensahe mo, o pumili ng ibang model sa message box. Ganito ang sinabi nito:",
     "sandbox_unavailable": "Hindi na-start ang folder ng usapan mo. Subukan muli pagkalipas ng isang minuto; kung paulit-ulit na ganito, sabihin sa tagapangasiwa ng server.",
@@ -384,9 +367,7 @@
     "network": "Hindi maabot ang server. Suriin ang koneksyon mo at subukan muli.",
     "model_egress_refused": "Remote ang model ng chat na ito, at lokal na model lang ang pinapayagan, kaya walang naipadala. Pumili ng lokal na model sa message box.",
     "model_tool_misuse": "Paulit-ulit na mali ang paggamit ng model sa isa sa mga kasangkapan nito, kaya hindi ito makapagpatuloy. Subukan muli, o pumili ng ibang model sa message box.",
-    "model_context_exceeded": "Naubusan ng espasyo ang model bago pa ito makasagot: hindi na kasya ang usapan sa context window nito. Magsimula ng bagong usapan, pumili ng ibang model, o hilingin sa tagapamahala ng sambahayan na bigyan ng mas malaking context window ang server ng model (para sa Ollama, num_ctx).",
-    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito.",
-    "budget_exhausted": "Naubos na ang budget na itinakda ng tagapamahala ng iyong sambahayan para sa iyo, kaya walang naipadala. Hilingin sa kanilang itaas ito, o maghintay para sa susunod na panahon."
+    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito."
   },
   "update": {
     "ready": "Handa na ang bagong bersyon ng Sibillo",
@@ -400,7 +381,6 @@
     "context": "Nagamit na context",
     "contextValue": "Context {{used}} sa {{size}} token · {{percent}}%",
     "page": "Paggamit",
-    "hint": "Ang mga kahilingan mo sa mga model, at kung ano pa ang natitira sa budget na itinakda ng tagapamahala ng sambahayan para sa iyo.",
     "title": "Paggamit",
     "noBudget": "Walang budget: walang limitasyon.",
     "usedOf": "{{used}} sa {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistant",
     "hint": "Paano nagsisimula ang mga bago mong usapan. Maaaring baguhin ang mga ito sa sariling setting ng bawat usapan.",
     "model": "Ang default mong model",
-    "modelHint": "Para sa mga bago mong chat, pinapalitan nito ang default na model ng sambahayan, na siyang ginagamit habang wala kang pinipili.",
-    "householdModel": "Default ng sambahayan: {{name}}",
-    "noHouseholdModel": "Walang default na model ang sambahayan",
     "language": "Wika",
     "languageHint": "Ang wikang ginagamit ng assistant sa pagsagot, maliban kung magsulat ka sa ibang wika o hilingin mo ito.",
     "languageOfMessages": "Ang wika ng mga mensahe mo",
@@ -602,7 +579,6 @@
     "handsFree": "Hands-free",
     "leave": "Umalis sa hands-free",
     "hint": "I-tap ang button, o pindutin ang next-track na button ng headset o sasakyan mo, para magsimulang magsalita at muli kapag tapos ka na. Pagkatapos ng bawat sagot, kusa itong nakikinig muli.",
-    "local": "Nananatili sa bahay ang boses mo.",
     "remote": "Napupunta sa {{connection}} ang boses mo.",
     "readAloud": "Basahin nang malakas",
     "stopReading": "Ihinto ang pagbasa",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "May nabasa ang assistant na nilalaman mula sa ibang lugar sa chat na ito, tulad ng mga web page o resulta ng command, na maaaring sinusubukang iligaw ito para ipadala ang iyong data sa labas. Tiyakin na ito ang hiniling mo.",
       "tool_default": "Laging nagtatanong ang kasangkapang ito bago ito tumakbo.",
-      "permission": "Hiniling ng tagapamahala ng iyong sambahayan na magtanong sa iyo ang kasangkapang ito bago ito tumakbo.",
       "consequential": "Hindi na ito maibabalik, o kumikilos ito sa totoong mundo, kaya nagtatanong ito sa bawat pagkakataon.",
       "device": "Laging nagtatanong ang mga pagtawag sa iyong mga device at konektadong serbisyo.",
       "task_proposal": "May iminumungkahi ang assistant na gawain, o pagbabago sa isang gawain, na tumatakbo nang mag-isa kasama ang mga paggamit ng kasangkapan na maaari nitong gawin nang hindi nagtatanong. Basahin ito bago ka pumayag.",
@@ -678,7 +653,6 @@
       "approved": "Pinayagan nang isang beses",
       "denied": "Tinanggihan",
       "expired": "Nag-expire",
-      "refused": "Pinatay ng tagapamahala ng iyong sambahayan",
       "inChat": "Pinayagan sa chat na ito",
       "forTurn": "Pinayagan sa turn na ito",
       "granted": "Binigyan ng awtomatikong pahintulot ang gawaing ito",
@@ -715,7 +689,6 @@
     "fromTool": "Itinakda para sa kasangkapang ito",
     "fromClass": "Mula sa: {{name}}",
     "save": "I-save ang mga pahintulot",
-    "lockedByAdmin": "Pinatay ng tagapamahala ng iyong sambahayan",
     "settings": {
       "default": "Default",
       "allow": "Payagan",
@@ -726,18 +699,13 @@
       "reads_private_data": "Nagbabasa ng iyong data",
       "ingests_untrusted": "Nagbabasa ng nilalaman mula sa ibang lugar",
       "external_communication": "Nagpapadala ng data sa labas",
-      "irreversible": "Hindi maibabalik",
-      "physical": "Kumikilos sa bahay"
+      "irreversible": "Hindi maibabalik"
     }
   },
   "egress": {
     "title": "Mga lokal na model lamang",
-    "hint": "Ang mga lokal na model ay tumatakbo sa sariling hardware ng sambahayan: hindi kailanman lumalabas ng bahay ang iyong mga mensahe. Ang mga remote na model ay tumatakbo sa isang provider.",
     "own": "Gumamit lamang ng mga lokal na model",
     "ownHint": "Hindi na magagamit sa iyo ang mga remote na model, kasama ang boses kapag remote itong tumatakbo.",
-    "byHousehold": "Mga lokal na model lamang ang ginagamit ng iyong sambahayan.",
-    "byAdmin": "Pinili ng tagapamahala ng iyong sambahayan ang mga lokal na model lamang para sa iyo.",
-    "householdHint": "Kapag naka-on, walang sinuman sa sambahayan ang makakagamit ng mga remote na model: hindi kailanman lumalabas ng bahay ang kanilang mga mensahe.",
     "everyone": "Mga lokal na model lamang para sa lahat",
     "forUser": "Mga lokal na model lamang",
     "forUserHint": "Hindi makakagamit ng mga remote na model ang gumagamit na ito. Hindi nila ito maaaring i-off; maaari nilang piliin ito para sa kanilang sarili."
@@ -770,7 +738,6 @@
     "continueWith": "Magpatuloy gamit ang {{name}}",
     "title": "Mag-sign in gamit ang {{name}}",
     "titleWithout": "Identity provider",
-    "hint": "Mag-sign in sa pamamagitan ng {{name}}, ang account na ginagamit ng iyong sambahayan para sa mga serbisyo nito, nang hindi tinatype dito ang iyong password.",
     "notLinked": "Hindi naka-link",
     "notLinkedHint": "I-link ang iyong {{name}} account para makapag-sign in gamit ito. Patuloy na gagana ang iyong password at mga passkey.",
     "link": "I-link ang iyong {{name}} account",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Mga miyembro",
-    "hint": "Ang mga tao sa sambahayan. Ang miyembrong nawalan ng aparatong may passkey nila ay makakapag-sign in muli kapag inalis mo na ang mga passkey nila.",
     "noPasskeys": "Walang passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Hindi bababa sa 12 karakter. Ibigay mo ito sa kanila mismo: papalitan nila ito sa susunod nilang pag-sign in.",
     "role": "Tungkulin",
     "roles": {
-      "member": "Miyembro",
-      "tenant_admin": "Tagapamahala ng sambahayan"
+      "member": "Miyembro"
     },
     "manage": "Pamahalaan si {{username}}",
     "open": "Pamahalaan",
@@ -886,7 +851,6 @@
     "stateDisabled": "Naka-disable: hindi makapag-sign in, at nananatili ang kanilang datos.",
     "disable": "I-disable ang account",
     "enable": "I-enable ang account",
-    "lastAdmin": "Kailangan ng sambahayan ng isang naka-enable na admin.",
     "password": "Password",
     "passwordHint": "Kung nakalimutan nila ito: pipili sila ng bago sa susunod nilang pag-sign in, at mao-sign out ang lahat ng device nila.",
     "reset": "Magbigay ng bagong paunang password",
@@ -1024,8 +988,6 @@
       "none": "Wala pang server.",
       "noneHint": "Dinadala ng MCP server sa assistant ang mga kasangkapan ng isang serbisyo, tulad ng iyong kalendaryo, mail o Home Assistant. Magdagdag ng isa, ikonekta ang iyong account at piliin ang mga kasangkapang maaari nitong gamitin.",
       "add": "Magdagdag ng server",
-      "off": "Pinatay ng tagapamahala ng sambahayan mo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
-      "denied": "Inalis sa iyo ng tagapamahala ng sambahayan mo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
       "tools": "Mga kasangkapan: {{tools}}",
       "noTools": "Wala pang napiling kasangkapan.",
       "events": "Mga event: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Gumagamit ng Streamable HTTP ang address nito. Susunod, ikokonekta mo ang iyong account, kung kailangan nito, at pipiliin ang mga kasangkapan nito.",
       "name": "Pangalan",
       "address": "Address",
-      "addressHint": "Tulad ng https://mcp.example.com/mcp, o isang address sa network ng sambahayan mo na binuksan ng tagapamahala nito, tulad ng http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Iminumungkahi mula sa pangalan: maliliit na titik, mga digit at isahang underscore. Nakikita ng model ang mga kasangkapan nito bilang prefix__tool. Hindi na ito mababago mamaya.",
       "signIn": "Pag-sign in",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Gamitin ang mga napiling kasangkapan at event"
     },
-    "household": {
+    "tenant": {
       "title": "Mga MCP server",
       "hint": "Bawat miyembro ay nagdadagdag ng mga server na ginagamit nila, para sa sarili lang nila: walang ibang nakakakita sa mga ito, kahit ang mga tagapamahala.",
       "allowed": "Maaaring gumamit ng mga MCP server ang mga miyembro",
       "allowedHint": "Kapag patay ito, walang server na ginagamit, at walang maidaragdag.",
       "origins": "Mga panloob na origin",
-      "originsHint": "Mga address sa network ng sambahayan kung saan maaaring magdagdag ng server ang bawat miyembro, tulad ng sa Home Assistant. Ang tagapangasiwa ng server lang ang nagbabago sa mga ito.",
       "noOrigins": "Wala: ang mga server ng mga miyembro ay nakakaabot lang sa mga pampublikong https address.",
       "origin": "Origin",
       "originHint": "Tulad ng http://homeassistant.local:8123: http o https, isang host at isang port, at wala nang iba.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budget",
-    "hint": "Mga limitasyon sa ginagamit ng mga kahilingan ni {{name}}: may bayad ang mga remote na model, habang ang mga lokal na model ay gumagamit ng hardware ng sambahayan, at binibilang ito sa mga token. Nagsisimula ang bawat panahon sa hatinggabi ayon sa time zone ng device na ito, {{zone}}.",
     "cost": "Limitasyon sa gastos ({{currency}})",
     "costHint": "Para sa mga remote na model. Iwanang walang laman para walang limitasyon.",
     "costPeriod": "Panahon ng limitasyon sa gastos",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Magsisimula itong muli sa {{until}}.",
-    "warning": "Nagamit mo na ang {{share}}. Magsisimula itong muli sa {{until}}.",
-    "exhausted": "Naubos na ang budget na itinakda ng tagapamahala ng sambahayan: {{share}}. Walang karagdagang ipapadala hanggang {{until}}."
+    "warning": "Nagamit mo na ang {{share}}. Magsisimula itong muli sa {{until}}."
   },
   "devices": {
     "title": "Mga device",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Ang dala ng bawat bersyon, ang mga pag-aayos nito, at ang dapat gawin bago mag-update.",
     "releases": "Mga release at changelog",
     "privacyTitle": "Hindi kailanman tumitingin ang Sibillo ng mga update",
-    "privacy": "Hindi kailanman tumitingin ang Sibillo ng mga bagong bersyon nang mag-isa: wala itong ipinapadala sa proyekto o kahit kanino, para mapangalagaan ang privacy ng sambahayan mo. Ikaw ang bahala sa pagtingin: silipin paminsan-minsan ang mga release, lalo na para sa mga pag-aayos sa seguridad.",
     "howTitle": "Paano mag-update",
     "how": "Sa server, sa folder ng installation:",
     "newCompose": "Kapag ang isang release ay nangangailangan ng bagong Compose file, hihinto ang Sibillo bago magbago ng anuman at sasabihin ito. Isinusulat ng command na ito ang bagong file at pinananatili ang iyong mga setting; pagkatapos, simulan ulit ito:"

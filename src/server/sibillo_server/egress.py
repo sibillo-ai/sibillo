@@ -1,8 +1,8 @@
-"""The data egress policy: local models only, for the household, a member or oneself (MOD-003, ADR-0091).
+"""The data egress policy: local models only, for the tenant, a member or oneself (MOD-003, ADR-0091).
 
 A row of `egress_policies` holds a policy stricter than `any`: the
-household's, the one a tenant admin set for a user, or a user's own choice.
-The strictest applies. Row-level security shows a user the household's and
+tenant's, the one a tenant admin set for a user, or a user's own choice.
+The strictest applies. Row-level security shows a user the tenant's and
 their own, and an admin what admins set, never a user's own choice.
 
 The model gateway checks the policy just before each model request it makes
@@ -46,18 +46,18 @@ async def policies(connection: AsyncConnection) -> schemas.EgressPolicies:
             text("SELECT user_id, set_by, policy FROM egress_policies WHERE user_id IS NULL OR user_id = app_user_id()")
         )
     ).all()
-    household: schemas.EgressPolicy = "any"
+    tenant: schemas.EgressPolicy = "any"
     admin: schemas.EgressPolicy = "any"
     own: schemas.EgressPolicy = "any"
     for row in rows:
         if row.user_id is None:
-            household = row.policy
+            tenant = row.policy
         elif row.set_by == "admin":
             admin = row.policy
         else:
             own = row.policy
-    effective: schemas.EgressPolicy = "local_only" if "local_only" in (household, admin, own) else "any"
-    return schemas.EgressPolicies(household=household, admin=admin, own=own, effective=effective)
+    effective: schemas.EgressPolicy = "local_only" if "local_only" in (tenant, admin, own) else "any"
+    return schemas.EgressPolicies(tenant=tenant, admin=admin, own=own, effective=effective)
 
 
 async def allows(connection: AsyncConnection, location: str) -> bool:
@@ -132,7 +132,7 @@ async def set_my_policy(
 
 
 @router.put("/tenant/egress-policy", response_model=schemas.EgressPolicySetting)
-async def set_household_policy(
+async def set_tenant_policy(
     body: schemas.EgressPolicySetting, identity: Authenticated, engine: Engine
 ) -> schemas.EgressPolicySetting:
     if not identity.tenant_admin:

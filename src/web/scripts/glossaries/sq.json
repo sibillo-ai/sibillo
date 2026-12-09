@@ -1,6 +1,5 @@
 {
-  "household": "Shtëpia",
-  "household admin": "Admin i shtëpisë",
+  "admin": "Admin",
   "server's administrator": "Admin i serverit",
   "conversation": "Bisedë",
   "chat": "Chat",
@@ -18,7 +17,7 @@
   "model": "Model",
   "connection": "Lidhje",
   "local model": "Model lokal",
-  "runs at home": "Në shtëpi",
+  "local": "Lokal",
   "remote": "I largët",
   "trigger": "Shkaktar",
   "service": "Shërbim",

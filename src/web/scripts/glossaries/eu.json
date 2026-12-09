@@ -1,6 +1,5 @@
 {
-  "household": "etxea",
-  "household admin": "etxeko administratzailea",
+  "admin": "administratzailea",
   "server's administrator": "zerbitzariaren administratzailea",
   "conversation": "elkarrizketa",
   "chat": "txata",
@@ -18,7 +17,7 @@
   "model": "modeloa",
   "connection": "konexioa",
   "local model": "tokiko modeloa",
-  "runs at home": "etxean dabil",
+  "local": "lokala",
   "remote": "urrunekoa",
   "trigger": "abiarazlea",
   "service": "zerbitzua",

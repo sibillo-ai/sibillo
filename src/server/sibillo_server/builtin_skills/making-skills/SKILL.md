@@ -19,7 +19,7 @@ when it is useful, so a skill can be long without costing anything until it is u
    ```markdown
    ---
    name: monthly-budget
-   description: Use when the user asks to update or explain the household's monthly budget from bank exports.
+   description: Use when the user asks to update or explain the family's monthly budget from bank exports.
    ---
 
    # Monthly budget

@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Ongi etorri berriro",
-    "subtitle": "Hasi saioa zure etxean.",
     "username": "Erabiltzaile-izena",
     "password": "Pasahitza",
     "submit": "Hasi saioa",
@@ -158,7 +157,6 @@
     "send": "Bidali",
     "stop": "Gelditu",
     "chatOnly": "Modelo honek txateatu besterik ezin du: ezin ditu fitxategiak bilatu, irakurri edo idatzi, ezta komandoak exekutatu ere.",
-    "noModel": "Oraindik ez dago modelorik ezarrita. Etxeko administratzaile batek bat gehi dezake Ezarpenetan.",
     "refused": "Txat honen modeloa urrunekoa da, eta tokiko modeloak soilik onartzen dira. Aukeratu tokiko modelo bat jarraitzeko.",
     "chooseModel": "Aukeratu modelo bat"
   },
@@ -167,11 +165,7 @@
     "search": "Bilatu modeloak",
     "searchPlaceholder_one": "Bilatu model bakarra",
     "searchPlaceholder_other": "Bilatu {{count}} modelo guztiak",
-    "local": "Etxean dabil",
     "remote": "Urrunekoa",
-    "runsLocally": "Zure etxeko zerbitzarian dabil",
-    "runsRemotely": "Urrunetik dabil, {{connection}} konexioan: zure hitzak etxetik ateratzen dira.",
-    "free": "Doan · etxean dabil",
     "price": "Sarrera: ${{input}} · Irteera: ${{output}} milioi tokeneko",
     "unknownPrice": "Prezioa ezezaguna",
     "chatOnly": "Txata soilik",
@@ -257,12 +251,8 @@
     "backToSettings": "Itzuli ezarpenetara",
     "backToConversations": "Itzuli elkarrizketetara",
     "yours": "Zureak",
-    "household": "Etxea",
-    "householdNote": "Ezarpen hauek etxeko erabiltzaile guztiei aplikatzen zaizkie. Bere administratzaileek soilik ikusten dituzte.",
     "models": "Modeloak",
     "appearance": "Itxura",
-    "defaultModel": "Etxeko modelo lehenetsia",
-    "defaultHint": "Elkarrizketa berriak modelo honekin hasten dira, erabiltzaile batek bere lehenetsia aukeratu ez badu behintzat. Etxeko edonork alda dezake modeloa elkarrizketa batean.",
     "noDefault": "Ez dago modelo lehenetsirik",
     "voice": "Ahotsa",
     "voiceHint": "Zein modelok bihurtzen duten ahotsa testu eta irakurtzen dituzten erantzunak ozenki. Haiek gabe, ahotsa itzalita dago.",
@@ -278,11 +268,9 @@
     "servedWindow": "Zerbitzariak {{model}} exekutatzen du {{served}} tokeneko testuinguru-leihoarekin, konexio honen {{configured}} baino txikiagoa; beraz, elkarrizketa luzeak lehenago trinkotzen dira eta zenbait eskaerek ez dute sartzen.",
     "servedWindowFix": "{{configured}} token eman nahi badizkiozu, ezarri OLLAMA_CONTEXT_LENGTH={{configured}} Ollama zerbitzarian eta berrabiarazi, edo jaitsi konexio honen testuinguru-leihoa bat etor dadin.",
     "noConnections": "Oraindik ez dago konexiorik.",
-    "noConnectionsHint": "Modelo-hornitzaile baterako konexio batek, edo zure etxeko modelo-zerbitzari baterakoak, bere modeloak etxeko guztiei ekartzen dizkie.",
     "add": "Gehitu konexio bat",
     "modelCount_one": "modelo bat",
     "modelCount_other": "{{count}} modelo",
-    "local": "Etxean dabil",
     "remote": "Urrunekoa",
     "test": "Probatu",
     "remove": "Kendu",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM edo LM Studio, adibidez http://192.168.1.10:11434/v1. Zure sareko helbideak zerbitzariaren administratzailearentzat soilik funtzionatzen dute.",
     "apiKey": "API gakoa",
     "apiKeyOptional": "API gakoa (aukerakoa)",
-    "apiKeyHint": "Sortu bat openrouter.ai-n, Keys atalean. OpenRouterreko modelo guztiak etxerako eskuragarri egongo dira, erabilienak lehenengo.",
     "where": "Non dabil",
-    "atHome": "Etxeko hardwarean",
     "elsewhere": "Hornitzaile batean",
     "test": "Probatu konexioa",
     "testing": "Konexioa probatzen…",
@@ -349,8 +335,6 @@
       "name_not_found": "Zerbitzari honek ezin du izen hori aurkitu. Erabili makinaren IP helbidea, edo ezarri izen finko bat routerrean.",
       "connection_refused": "Makinak erantzuten du, baina ez dago programarik portu horretan entzuten. Egiaztatu modelo-zerbitzaria martxan dagoela eta sarean entzuten duela: Ollamak 127.0.0.1-en bakarrik entzuten du, OLLAMA_HOST 0.0.0.0 gisa ezarri ezean.",
       "timeout": "Makina itzalita edo lo egon daiteke, edo suebaki batek konexioa botatzen du. Egiaztatu zerbitzari honek hura atzitu dezakeela.",
-      "tls_untrusted": "Zure etxeko sarean, erabili http:// horren ordez, edo eman zerbitzariari autoritate fidagarri baten ziurtagiria.",
-      "address_not_allowed": "Helbide publiko https soilik onartzen dira, zerbitzariaren administratzaileak helbidea ezartzen ez badu behintzat: eskaerak zerbitzaritik ateratzen dira eta ez dute zure etxeko sarea atzitu behar.",
       "http_error": "Egiaztatu helbidea: zerbitzari gehienek /v1 espero dute amaieran, adibidez http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiatu gakoa berriro. OpenRouterren, gakoak sk-or- aurrizkiarekin hasten dira, eta ezabatutako edo desgaitutako gako batek funtzionatzeari uzten dio.",
       "not_a_model_server": "Egiaztatu helbidea: beste zerbait atzitzen du, adibidez router baten orria."
@@ -374,7 +358,6 @@
     "notFound": "Elkarrizketa hau ez da existitzen.",
     "dismiss": "Baztertu",
     "openSettings": "Ireki ezarpenak",
-    "model_unavailable": "Elkarrizketaren modeloa ezin da erabili. Aukeratu beste modelo bat mezu-koadroan, edo eskatu etxeko administratzaileari bere konexioa Ezarpenetan egiaztatzeko.",
     "model_request_failed": "Modeloak eskaera baztertu du edo ez du erantzun. Saiatu berriro, edo aukeratu beste modelo bat mezu-koadroan.",
     "model_refused": "Modeloak ez du eskaera honi erantzun nahi izan. Berridatzi zure mezua, edo aukeratu beste modelo bat mezu-koadroan. Hau esan du:",
     "sandbox_unavailable": "Zure lan-eremua ezin izan da abiarazi. Saiatu berriro minutu batean; huts egiten jarraitzen badu, esan zerbitzariaren administratzaileari.",
@@ -384,9 +367,7 @@
     "network": "Zerbitzaria ezin da atzitu. Egiaztatu zure konexioa eta saiatu berriro.",
     "model_egress_refused": "Txat honen modeloa urrunekoa da, eta tokiko modeloak soilik onartzen dira, beraz, ez da ezer bidali. Aukeratu tokiko modelo bat mezu-koadroan.",
     "model_tool_misuse": "Modeloak bere tresnetako bat gaizki erabiltzen jarraitu zuen, eta ezin izan zuen jarraitu. Saiatu berriro, edo aukeratu beste modelo bat mezu-koadroan.",
-    "model_context_exceeded": "Modeloak ez zuen lekurik izan erantzun aurretik: elkarrizketa ez da bere testuinguru-leihoan sartzen. Hasi elkarrizketa berri bat, aukeratu beste modelo bat, edo eskatu etxeko administratzaileari modeloaren zerbitzariari testuinguru-leiho handiagoa jartzeko (Ollaman, num_ctx).",
-    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du.",
-    "budget_exhausted": "Etxeko administratzaileak zuretzat ezarritako aurrekontua agortu da, beraz ez da ezer bidali. Eskatu igotzeko, edo itxaron hurrengo aldira arte."
+    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du."
   },
   "update": {
     "ready": "Sibilloren bertsio berri bat prest dago",
@@ -400,7 +381,6 @@
     "context": "Erabilitako testuingurua",
     "contextValue": "Testuingurua: {{used}} {{size}} tokenetatik · %{{percent}}",
     "page": "Erabilera",
-    "hint": "Zure eskaerek ereduetan zer erabili duten, eta etxeko administratzaileak zuretzat ezarritako aurrekontuatik zer geratzen den.",
     "title": "Erabilera",
     "noBudget": "Aurrekonturik ez: ezer ez dago mugatuta.",
     "usedOf": "{{used}} / {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Laguntzailea",
     "hint": "Zure elkarrizketa berriak nola hasten diren. Elkarrizketa bakoitzak bere ezarpenetan alda ditzake.",
     "model": "Zure modelo lehenetsia",
-    "modelHint": "Zure txata berrietarako, etxearen modelo lehenetsia gainidazten du; hura aplikatzen da zuk bat aukeratzen ez duzun bitartean.",
-    "householdModel": "Etxearen lehenetsia: {{name}}",
-    "noHouseholdModel": "Etxeak ez du modelo lehenetsirik",
     "language": "Hizkuntza",
     "languageHint": "Laguntzaileak erantzuteko hizkuntza, zuk beste batean idazten ez baduzu edo hura eskatzen ez baduzu.",
     "languageOfMessages": "Zure mezuen hizkuntza",
@@ -602,7 +579,6 @@
     "handsFree": "Esku libre",
     "leave": "Irten esku libre modutik",
     "hint": "Sakatu botoia —edo entzungailuko edo autoaren hurrengo pistarako botoia— hitz egiten hasteko, eta berriro amaitu duzunean. Erantzun bakoitzaren ondoren, berriz entzuten du bere kabuz.",
-    "local": "Zure ahotsa etxean geratzen da.",
     "remote": "Zure ahotsa hona joaten da: {{connection}}.",
     "readAloud": "Irakurri ozen",
     "stopReading": "Utzi irakurtzeari",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Laguntzaileak txat honetan beste nonbaitetik datorren edukia irakurri du, hala nola web orriak edo komandoen irteera, eta horrek zure datuak kanpora bidaltzera bideratu nahi izan dezake. Egiaztatu hau eskatu duzuna dela.",
       "tool_default": "Tresna honek beti galdetzen du exekutatu aurretik.",
-      "permission": "Zure etxeko administratzaileak eskatu du tresna honek exekutatu aurretik zuri galdetzea.",
       "consequential": "Hau ezin da desegin, edo mundu errealean jarduten du, beraz, beti galdetzen du.",
       "device": "Zure gailuetara eta konektatutako zerbitzuetara egindako deiek beti galdetzen dute.",
       "task_proposal": "Laguntzaileak zeregina proposatzen du, edo zeregin baten aldaketa, bere kabuz exekutatzen dena, galdetu gabe egin ditzakeen deiekin. Irakurri onartu aurretik.",
@@ -678,7 +653,6 @@
       "approved": "Behin onartuta",
       "denied": "Ukatuta",
       "expired": "Iraungita",
-      "refused": "Zure etxeko administratzaileak desaktibatuta",
       "inChat": "Txat honetan baimenduta",
       "forTurn": "Txanda honetarako baimenduta",
       "granted": "Zeregin honi baimenduta",
@@ -715,7 +689,6 @@
     "fromTool": "Tresna honetarako ezarrita",
     "fromClass": "Hemendik: {{name}}",
     "save": "Gorde baimenak",
-    "lockedByAdmin": "Zure etxeko administratzaileak desaktibatuta",
     "settings": {
       "default": "Lehenetsia",
       "allow": "Baimendu",
@@ -726,18 +699,13 @@
       "reads_private_data": "Zure datuak irakurtzen ditu",
       "ingests_untrusted": "Beste nonbaitetik datorren edukia irakurtzen du",
       "external_communication": "Datuak kanpora bidaltzen ditu",
-      "irreversible": "Ezin da desegin",
-      "physical": "Etxean jarduten du"
+      "irreversible": "Ezin da desegin"
     }
   },
   "egress": {
     "title": "Tokiko modeloak soilik",
-    "hint": "Tokiko modeloak etxeko hardwarean dabiltza: zure mezuak ez dira inoiz etxetik ateratzen. Urruneko modeloak hornitzaile batean dabiltza.",
     "own": "Erabili tokiko modeloak soilik",
     "ownHint": "Urruneko modeloak ez zaizkizu erabilgarri egongo, ahotsa barne, urrunetik dabilenean.",
-    "byHousehold": "Zure etxeak tokiko modeloak soilik erabiltzen ditu.",
-    "byAdmin": "Zure etxeko administratzaileak tokiko modeloak soilik aukeratu ditu zuretzat.",
-    "householdHint": "Aktibatuta dagoenean, etxeko inork ezin ditu urruneko modeloak erabili: haien mezuak ez dira inoiz etxetik ateratzen.",
     "everyone": "Denontzat tokiko modeloak soilik",
     "forUser": "Tokiko modeloak soilik",
     "forUserHint": "Erabiltzaile honek ezin ditu urruneko modeloak erabili. Ezin du desaktibatu; berak aukera dezake."
@@ -770,7 +738,6 @@
     "continueWith": "Jarraitu {{name}} bidez",
     "title": "Saioa hasi {{name}} bidez",
     "titleWithout": "Identitate-hornitzailea",
-    "hint": "Hasi saioa {{name}} bidez, zure etxeak zerbitzuetarako erabiltzen duen kontua, hemen pasahitza idatzi gabe.",
     "notLinked": "Lotu gabe",
     "notLinkedHint": "Lotu zure {{name}} kontua horrekin saioa hasteko. Zure pasahitza eta passkeyak lanean jarraituko dute.",
     "link": "Lotu zure {{name}} kontua",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Kideak",
-    "hint": "Etxeko pertsonak. Passkeya zuen gailua galdu duen kideak berriro hasi ahal izango du saioa, haren passkeyak kendu ondoren.",
     "noPasskeys": "Passkeyik ez",
     "passkeys_one": "passkey bat",
     "passkeys_other": "{{count}} passkey",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Gutxienez 12 karaktere. Zuk eman behar diozu: hurrengo saioa hasterakoan aldatuko du.",
     "role": "Rola",
     "roles": {
-      "member": "Kidea",
-      "tenant_admin": "Etxeko administratzailea"
+      "member": "Kidea"
     },
     "manage": "Kudeatu {{username}}",
     "open": "Kudeatu",
@@ -886,7 +851,6 @@
     "stateDisabled": "Desaktibatuta: ezin du saioa hasi, baina bere datuak gordeta daude.",
     "disable": "Desaktibatu kontua",
     "enable": "Aktibatu kontua",
-    "lastAdmin": "Etxeak administratzaile aktibo bat behar du.",
     "password": "Pasahitza",
     "passwordHint": "Ahaztu badu: hurrengo saioan pasahitz berri bat aukeratuko du, eta bere gailu guztietatik irten egingo da.",
     "reset": "Hasierako pasahitz berri bat eman",
@@ -1024,8 +988,6 @@
       "none": "Oraindik ez dago zerbitzaririk.",
       "noneHint": "MCP zerbitzari batek zerbitzu baten tresnak ekartzen dizkio laguntzaileari, hala nola zure egutegia, zure posta edo Home Assistant. Gehitu bat, konektatu zure kontua eta aukeratu erabil ditzakeen tresnak.",
       "add": "Gehitu zerbitzari bat",
-      "off": "Zure etxeko administratzaileak MCP zerbitzariak desaktibatu ditu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
-      "denied": "Zure etxeko administratzaileak MCP zerbitzariak kendu dizkizu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
       "tools": "Tresnak: {{tools}}",
       "noTools": "Oraindik ez da tresnarik aukeratu.",
       "events": "Gertaerak: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Bere helbideak Streamable HTTP erabiltzen du. Ondoren zure kontua konektatzen duzu, behar badu, eta bere tresnak aukeratzen dituzu.",
       "name": "Izena",
       "address": "Helbidea",
-      "addressHint": "Adibidez, https://mcp.example.com/mcp, edo zure etxeko sareko helbide bat, administratzaileak irekia, hala nola http://homeassistant.local:8123/api/mcp.",
       "prefix": "Aurrizkia",
       "prefixHint": "Izenetik proposatua: letra xeheak, digituak eta azpimarra bakarrak. Modeloak prefix__tool gisa ikusten ditu bere tresnak. Ezin da geroago aldatu.",
       "signIn": "Saio-hasiera",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Erabili aukeratutako tresnak eta gertaerak"
     },
-    "household": {
+    "tenant": {
       "title": "MCP zerbitzariak",
       "hint": "Kide bakoitzak berak erabiltzen dituen zerbitzariak gehitzen ditu, bere bururako bakarrik: beste inork ez ditu ikusten, administratzaileek ere ez.",
       "allowed": "Kideek MCP zerbitzariak erabil ditzakete",
       "allowedHint": "Desaktibatuta, inoren zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
       "origins": "Barne-jatorriak",
-      "originsHint": "Etxeko sareko helbideak, kide bakoitzak zerbitzari bat gehitu ahal izateko, hala nola Home Assistantena. Zerbitzariaren administratzaileak bakarrik aldatzen ditu.",
       "noOrigins": "Bat ere ez: kideen zerbitzariek https helbide publikoak soilik atzitzen dituzte.",
       "origin": "Jatorria",
       "originHint": "Adibidez, http://homeassistant.local:8123: http edo https, ostalari bat eta ataka bat, eta besterik ez.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Aurrekontua",
-    "hint": "{{name}}-ren eskaerek zer erabiltzen duten mugatzen da: urrutiko ereduek dirua kostatzen dute, tokikoek etxeko ekipoa erabiltzen dute, eta tokenetan zenbatzen dira. Aldi bat gauerdian hasten da, gailu honen ordu-eremuan: {{zone}}.",
     "cost": "Kostu-muga ({{currency}})",
     "costHint": "Urrutiko ereduetan. Hutsik mugarik gabe.",
     "costPeriod": "Kostu-mugaren aldia",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "{{until}}-n berriro hasiko da.",
-    "warning": "{{share}} erabili duzu. {{until}}-n berriro hasiko da.",
-    "exhausted": "Etxeko administratzaileak ezarritako aurrekontua agortu da: {{share}}. Ez da gehiago bidaliko {{until}} arte."
+    "warning": "{{share}} erabili duzu. {{until}}-n berriro hasiko da."
   },
   "devices": {
     "title": "Gailuak",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Bertsio bakoitzak zer dakarren, bere konponketak eta eguneratu aurretik zer egin behar den.",
     "releases": "Argitalpenak eta aldaketen zerrenda",
     "privacyTitle": "Sibillok ez du inoiz eguneraketarik egiaztatzen",
-    "privacy": "Sibillok ez du bere kabuz bertsio berririk egiaztatzen: ez du ezer bidaltzen proiektura ez inori, etxeko pribatutasuna errespetatzeko. Egiaztatzea zure esku dago: begiratu argitalpenei noizean behin, batez ere segurtasun-konponketen bila.",
     "howTitle": "Nola eguneratu",
     "how": "Zerbitzarian, instalazioaren karpetan:",
     "newCompose": "Argitalpen batek Compose fitxategi berria behar duenean, Sibillok ezer aldatu aurretik gelditzen da eta horren berri ematen du. Agindu honek fitxategi berria idazten du eta zure ezarpenak mantentzen ditu; ondoren, berriro abiarazi:"

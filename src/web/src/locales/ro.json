@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Bine ai revenit",
-    "subtitle": "Conectează-te la gospodăria ta.",
     "username": "Nume de utilizator",
     "password": "Parolă",
     "submit": "Conectează-te",
@@ -158,7 +157,6 @@
     "send": "Trimite",
     "stop": "Oprește",
     "chatOnly": "Acest model poate doar să converseze: nu poate căuta, citi sau scrie fișiere și nu poate rula comenzi.",
-    "noModel": "Nu este configurat încă niciun model. Un administrator gospodărie poate adăuga unul în Setări.",
     "refused": "Modelul acestui chat rulează la distanță și sunt permise doar modelele locale. Alege un model local pentru a continua.",
     "chooseModel": "Alege un model"
   },
@@ -168,11 +166,7 @@
     "searchPlaceholder_one": "Caută în {{count}} model",
     "searchPlaceholder_few": "Caută în toate {{count}} modele",
     "searchPlaceholder_other": "Caută în toate {{count}} de modele",
-    "local": "Rulează acasă",
     "remote": "La distanță",
-    "runsLocally": "Rulează pe serverul tău de acasă",
-    "runsRemotely": "Rulează la distanță, la {{connection}}: cuvintele tale părăsesc gospodăria",
-    "free": "Gratuit · rulează acasă",
     "price": "${{input}} intrare · ${{output}} ieșire la milion de tokenuri",
     "unknownPrice": "Preț necunoscut",
     "chatOnly": "Doar chat",
@@ -259,12 +253,8 @@
     "backToSettings": "Înapoi la setări",
     "backToConversations": "Înapoi la conversații",
     "yours": "Ale tale",
-    "household": "Gospodărie",
-    "householdNote": "Aceste setări se aplică fiecărui utilizator al gospodăriei. Doar administratorii gospodăriei le văd.",
     "models": "Modele",
     "appearance": "Aspect",
-    "defaultModel": "Modelul implicit al gospodăriei",
-    "defaultHint": "Conversațiile noi încep cu acest model, cu excepția cazului în care un utilizator și-a ales propriul implicit. Oricine din gospodărie poate schimba modelul într-o conversație.",
     "noDefault": "Niciun model implicit",
     "voice": "Voce",
     "voiceHint": "Ce modele transformă replicile vorbite în text și citesc răspunsurile cu voce tare. Fără ele, vocea este oprită.",
@@ -280,12 +270,10 @@
     "servedWindow": "Serverul rulează {{model}} cu o fereastră de context de {{served}} tokenuri, mai mică decât cea de {{configured}} a acestei conexiuni, așa că conversațiile lungi sunt compactate mai repede și unele cereri nu încap.",
     "servedWindowFix": "Pentru a-i da {{configured}} tokenuri, setează OLLAMA_CONTEXT_LENGTH={{configured}} pe serverul Ollama și repornește-l, sau micșorează fereastra de context a acestei conexiuni ca să corespundă.",
     "noConnections": "Încă nicio conexiune.",
-    "noConnectionsHint": "O conexiune la un furnizor de modele sau la un server de modele din casa ta aduce modelele sale tuturor din gospodărie.",
     "add": "Adaugă o conexiune",
     "modelCount_one": "{{count}} model",
     "modelCount_few": "{{count}} modele",
     "modelCount_other": "{{count}} de modele",
-    "local": "Rulează acasă",
     "remote": "La distanță",
     "test": "Testează",
     "remove": "Elimină",
@@ -316,9 +304,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM sau LM Studio, de exemplu http://192.168.1.10:11434/v1. Adresele din rețeaua ta funcționează doar pentru administratorul serverului.",
     "apiKey": "Cheie API",
     "apiKeyOptional": "Cheie API (opțional)",
-    "apiKeyHint": "Creează una pe openrouter.ai, la secțiunea Keys. Toate modelele OpenRouter devin disponibile gospodăriei, cele mai folosite primele.",
     "where": "Unde rulează",
-    "atHome": "Pe hardware-ul gospodăriei",
     "elsewhere": "La un furnizor",
     "test": "Testează conexiunea",
     "testing": "Se testează conexiunea…",
@@ -354,8 +340,6 @@
       "name_not_found": "Acest server nu poate găsi acel nume. Folosește adresa IP a mașinii sau dă-i un nume fix în routerul tău.",
       "connection_refused": "Mașina răspunde, dar niciun program nu ascultă pe acel port. Verifică dacă serverul de modele rulează și ascultă în rețea: Ollama ascultă doar pe 127.0.0.1 dacă OLLAMA_HOST nu este setat la 0.0.0.0.",
       "timeout": "Mașina poate fi oprită sau adormită, ori un firewall blochează conexiunea. Verifică dacă acest server poate ajunge la ea.",
-      "tls_untrusted": "În rețeaua ta de acasă, folosește în schimb http:// sau dă serverului un certificat de la o autoritate de încredere.",
-      "address_not_allowed": "Sunt permise doar adrese https publice, cu excepția cazului în care administratorul serverului setează adresa: cererile pleacă de pe server și nu trebuie să ajungă în rețeaua ta de acasă.",
       "http_error": "Verifică adresa: majoritatea serverelor așteaptă /v1 la final, de exemplu http://192.168.1.10:11434/v1.",
       "unauthorized": "Copiază cheia din nou. Pentru OpenRouter, cheile încep cu sk-or-, iar o cheie ștearsă sau dezactivată nu mai funcționează.",
       "not_a_model_server": "Verifică adresa: ajunge la altceva, de exemplu la pagina unui router."
@@ -379,7 +363,6 @@
     "notFound": "Această conversație nu există.",
     "dismiss": "Închide",
     "openSettings": "Deschide setările",
-    "model_unavailable": "Modelul conversației nu poate fi folosit. Alege alt model în caseta de mesaj sau cere unui administrator gospodărie să verifice conexiunea lui în Setări.",
     "model_request_failed": "Modelul a refuzat cererea sau nu a reușit să răspundă. Încearcă din nou sau alege alt model în caseta de mesaj.",
     "model_refused": "Modelul a refuzat să răspundă la această cerere. Reformulează mesajul sau alege alt model în caseta de mesaj. A spus:",
     "sandbox_unavailable": "Spațiul tău de lucru nu a putut fi pornit. Încearcă din nou într-un minut; dacă eșuează în continuare, spune-i administratorului server.",
@@ -389,9 +372,7 @@
     "network": "Serverul nu poate fi contactat. Verifică-ți conexiunea și încearcă din nou.",
     "model_egress_refused": "Modelul acestui chat rulează la distanță și sunt permise doar modele locale, așa că nu s-a trimis nimic. Alege un model local în caseta de mesaj.",
     "model_tool_misuse": "Modelul a folosit în mod greșit unul dintre instrumentele sale, așa că nu a putut continua. Încearcă din nou sau alege alt model în caseta de mesaj.",
-    "model_context_exceeded": "Modelul a rămas fără spațiu înainte să poată răspunde: conversația nu mai încape în fereastra sa de context. Începe o conversație nouă, alege alt model sau cere unui administrator gospodărie să mărească fereastra de context a serverului modelului (pentru Ollama, num_ctx).",
-    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit.",
-    "budget_exhausted": "Bugetul stabilit de administratorul gospodăriei tale a fost epuizat, așa că nimic nu a fost trimis. Cere-i să îl mărească sau așteaptă perioada următoare."
+    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit."
   },
   "update": {
     "ready": "O nouă versiune de Sibillo este gata",
@@ -405,7 +386,6 @@
     "context": "Context folosit",
     "contextValue": "Context {{used}} din {{size}} tokenuri · {{percent}}%",
     "page": "Utilizare",
-    "hint": "Ce au consumat cererile tale către modele și cât mai rămâne din bugetul stabilit pentru tine de administratorul gospodăriei.",
     "title": "Utilizare",
     "noBudget": "Fără buget: nimic nu este limitat.",
     "usedOf": "{{used}} din {{limit}}",
@@ -487,9 +467,6 @@
     "title": "Asistent",
     "hint": "Cum încep conversațiile tale noi. Fiecare conversație le poate schimba în propriile setări.",
     "model": "Modelul tău implicit",
-    "modelHint": "Pentru chat-urile tale noi, acesta înlocuiește modelul implicit al gospodăriei, care se aplică atunci când nu alegi niciunul.",
-    "householdModel": "Implicitul gospodăriei: {{name}}",
-    "noHouseholdModel": "Gospodăria nu are un model implicit",
     "language": "Limbă",
     "languageHint": "Limba în care răspunde asistentul, dacă nu scrii într-o altă limbă sau nu ceri altfel.",
     "languageOfMessages": "Limba mesajelor tale",
@@ -610,7 +587,6 @@
     "handsFree": "Hands-free",
     "leave": "Ieși din Hands-free",
     "hint": "Atinge butonul, sau apasă butonul de piesă următoare de pe căști sau din mașină, ca să începi să vorbești, și încă o dată când ai terminat. După fiecare răspuns, reia ascultarea automat.",
-    "local": "Vocea ta rămâne acasă.",
     "remote": "Vocea ta merge la {{connection}}.",
     "readAloud": "Citește cu voce tare",
     "stopReading": "Oprește citirea",
@@ -677,7 +653,6 @@
     "reasons": {
       "untrusted_content": "Asistentul a citit conținut nesigur din altă parte în acest chat, cum ar fi pagini web sau rezultate ale comenzilor, care ar putea încerca să îl determine să îți trimită datele în afară. Verifică dacă asta ai cerut.",
       "tool_default": "Acest instrument întreabă mereu înainte de a rula.",
-      "permission": "Administratorul gospodăriei tale a cerut ca acest instrument să te întrebe înainte de a rula.",
       "consequential": "Nu poate fi anulat sau acționează în lumea reală, așa că întreabă de fiecare dată.",
       "device": "Apelurile către dispozitivele tale și serviciile conectate întreabă mereu.",
       "task_proposal": "Asistentul propune o sarcină, sau o modificare a uneia, care rulează singură cu apelurile pe care le poate face fără să întrebe. Citește-o înainte de a aproba.",
@@ -689,7 +664,6 @@
       "approved": "Aprobat o dată",
       "denied": "Refuzat",
       "expired": "Expirat",
-      "refused": "Dezactivat de administratorul gospodăriei tale",
       "inChat": "Permis în acest chat",
       "forTurn": "Permis pentru această rundă",
       "granted": "Autorizat pentru această sarcină",
@@ -726,7 +700,6 @@
     "fromTool": "Setat pentru acest instrument",
     "fromClass": "De la: {{name}}",
     "save": "Salvează permisiunile",
-    "lockedByAdmin": "Dezactivat de administratorul gospodăriei tale",
     "settings": {
       "default": "Implicit",
       "allow": "Permite",
@@ -737,18 +710,13 @@
       "reads_private_data": "Citește datele tale",
       "ingests_untrusted": "Citește conținut nesigur",
       "external_communication": "Trimite date în afară",
-      "irreversible": "Nu poate fi anulat",
-      "physical": "Acționează în casă"
+      "irreversible": "Nu poate fi anulat"
     }
   },
   "egress": {
     "title": "Doar modele locale",
-    "hint": "Modelele locale rulează pe hardware-ul gospodăriei tale: mesajele tale nu părăsesc niciodată casa. Modelele la distanță rulează la un furnizor.",
     "own": "Folosește doar modele locale",
     "ownHint": "Modelele la distanță devin indisponibile pentru tine, inclusiv vocea când rulează la distanță.",
-    "byHousehold": "Gospodăria ta folosește doar modele locale.",
-    "byAdmin": "Administratorul gospodăriei tale a ales doar modele locale pentru tine.",
-    "householdHint": "Când este activ, nimeni din gospodărie nu poate folosi modele la distanță: mesajele lor nu părăsesc niciodată casa.",
     "everyone": "Doar modele locale pentru toți",
     "forUser": "Doar modele locale",
     "forUserHint": "Acest utilizator nu poate folosi modele la distanță. Nu poate dezactiva această setare; o poate alege."
@@ -781,7 +749,6 @@
     "continueWith": "Continuă cu {{name}}",
     "title": "Conectare cu {{name}}",
     "titleWithout": "Furnizor de identitate",
-    "hint": "Conectează-te prin {{name}}, contul pe care gospodăria ta îl folosește pentru serviciile sale, fără să scrii aici parola.",
     "notLinked": "Nelegat",
     "notLinkedHint": "Leagă-ți contul {{name}} ca să te conectezi cu el. Parola și passkey-urile tale continuă să funcționeze.",
     "link": "Leagă-ți contul {{name}}",
@@ -861,7 +828,6 @@
   },
   "members": {
     "title": "Membri",
-    "hint": "Oamenii din gospodărie. Un membru care a pierdut dispozitivul cu passkey-ul său se poate conecta din nou după ce îi elimini passkey-urile.",
     "noPasskeys": "Fără passkey-uri",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey-uri",
@@ -884,8 +850,7 @@
     "initialPasswordHint": "Cel puțin 12 caractere. Predă-o personal: va fi înlocuită la următoarea conectare.",
     "role": "Rol",
     "roles": {
-      "member": "Membru",
-      "tenant_admin": "Administrator gospodărie"
+      "member": "Membru"
     },
     "manage": "Gestionează {{username}}",
     "open": "Gestionează",
@@ -898,7 +863,6 @@
     "stateDisabled": "Dezactivat: nu se poate conecta, iar datele sunt păstrate.",
     "disable": "Dezactivează contul",
     "enable": "Activează contul",
-    "lastAdmin": "Gospodăria are nevoie de un administrator activ.",
     "password": "Parolă",
     "passwordHint": "Dacă parola este uitată: se alege una nouă la următoarea conectare, iar toate dispozitivele persoanei sunt deconectate.",
     "reset": "Stabilește o nouă parolă inițială",
@@ -1040,8 +1004,6 @@
       "none": "Niciun server încă.",
       "noneHint": "Un server MCP aduce la asistent instrumentele unui serviciu, cum ar fi calendarul tău, poșta ta sau Home Assistant. Adaugă unul, conectează-ți contul și alege instrumentele pe care le poate folosi.",
       "add": "Adaugă un server",
-      "off": "Administratorul gospodăriei tale a dezactivat serverele MCP: serverele tale nu sunt folosite și nu poate fi adăugat niciunul.",
-      "denied": "Administratorul gospodăriei tale ți-a retras accesul la serverele MCP: serverele tale nu sunt folosite și nu poate fi adăugat niciunul.",
       "tools": "Instrumente: {{tools}}",
       "noTools": "Niciun instrument ales încă.",
       "events": "Evenimente: {{events}}",
@@ -1082,7 +1044,6 @@
       "hint": "Adresa lui vorbește Streamable HTTP. Apoi îți conectezi contul, dacă este nevoie de unul, și alegi instrumentele lui.",
       "name": "Nume",
       "address": "Adresă",
-      "addressHint": "De exemplu https://mcp.example.com/mcp sau o adresă din rețeaua gospodăriei tale pe care a deschis-o administratorul acesteia, cum ar fi http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Propus din nume: litere mici, cifre și câte un singur underscore. Modelul vede instrumentele lui ca prefix__tool. Nu poate fi schimbat mai târziu.",
       "signIn": "Conectare",
@@ -1150,13 +1111,12 @@
       },
       "useWithEvents": "Folosește instrumentele și evenimentele alese"
     },
-    "household": {
+    "tenant": {
       "title": "Servere MCP",
       "hint": "Fiecare membru își adaugă serverele pe care le folosește, doar pentru el: nimeni altcineva nu le vede, nici administratorii.",
       "allowed": "Membrii pot folosi servere MCP",
       "allowedHint": "Când este dezactivat, serverele nimănui nu sunt folosite și nu poate fi adăugat niciunul.",
       "origins": "Origini interne",
-      "originsHint": "Adrese din rețeaua gospodăriei la care fiecare membru poate adăuga un server, cum ar fi cea a Home Assistant. Doar administratorul serverului le schimbă.",
       "noOrigins": "Niciuna: serverele membrilor ajung doar la adrese https publice.",
       "origin": "Origine",
       "originHint": "De exemplu http://homeassistant.local:8123: http sau https, un host și un port, nimic altceva.",
@@ -1341,7 +1301,6 @@
   },
   "budget": {
     "title": "Buget",
-    "hint": "Limite pentru ce consumă cererile lui {{name}}: modelele la distanță costă bani, iar cele locale folosesc hardware-ul gospodăriei, numărat în tokeni. O perioadă începe la miezul nopții, după ora acestui dispozitiv, în fusul orar {{zone}}.",
     "cost": "Limită de cost ({{currency}})",
     "costHint": "Pentru modelele la distanță. Gol pentru fără limită.",
     "costPeriod": "Perioada limitei de cost",
@@ -1371,8 +1330,7 @@
       }
     },
     "until": "Începe din nou pe {{until}}.",
-    "warning": "Ai folosit {{share}}. Începe din nou pe {{until}}.",
-    "exhausted": "Bugetul stabilit de administratorul gospodăriei este epuizat: {{share}}. Nimic nu mai este trimis până pe {{until}}."
+    "warning": "Ai folosit {{share}}. Începe din nou pe {{until}}."
   },
   "devices": {
     "title": "Dispozitive",
@@ -1475,7 +1433,6 @@
     "releasesHint": "Ce aduce fiecare versiune, corecturile și ce trebuie făcut înainte de actualizare.",
     "releases": "Lansări și jurnalul modificărilor",
     "privacyTitle": "Sibillo nu verifică niciodată actualizările",
-    "privacy": "Sibillo nu verifică de la sine versiunile noi: nu trimite nimic proiectului sau altcuiva, pentru a respecta confidențialitatea gospodăriei. Verificarea ține de tine: uită-te din când în când la lansări, mai ales la corecturile de securitate.",
     "howTitle": "Cum actualizezi",
     "how": "Pe server, în directorul instalării:",
     "newCompose": "Când o lansare cere un fișier Compose nou, Sibillo se oprește înainte să schimbe ceva și anunță. Această comandă scrie fișierul nou și păstrează setările tale; apoi pornește-l din nou:"

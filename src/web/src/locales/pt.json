@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Que bom te ver de novo",
-    "subtitle": "Entre na sua Casa.",
     "username": "Nome de usuário",
     "password": "Senha",
     "submit": "Entrar",
@@ -158,7 +157,6 @@
     "send": "Enviar",
     "stop": "Parar",
     "chatOnly": "Este modelo só pode conversar: não pode buscar, ler ou escrever arquivos, nem executar comandos.",
-    "noModel": "Nenhum modelo configurado ainda. Um Administrador da casa pode adicionar um em Configurações.",
     "refused": "O modelo deste chat é Remoto, e apenas Modelos locais são permitidos. Escolha um Modelo local para continuar.",
     "chooseModel": "Escolher um modelo"
   },
@@ -168,11 +166,7 @@
     "searchPlaceholder_one": "Pesquisar no {{count}} modelo",
     "searchPlaceholder_many": "Pesquisar em todos os {{count}} modelos",
     "searchPlaceholder_other": "Pesquisar em todos os {{count}} modelos",
-    "local": "Executa em casa",
     "remote": "Remoto",
-    "runsLocally": "Executa no servidor da sua casa",
-    "runsRemotely": "Executa remotamente, em {{connection}}: suas palavras saem da casa",
-    "free": "Grátis · executa em casa",
     "price": "${{input}} de entrada · ${{output}} de saída por milhão de tokens",
     "unknownPrice": "Preço desconhecido",
     "chatOnly": "Somente chat",
@@ -259,12 +253,8 @@
     "backToSettings": "Voltar às configurações",
     "backToConversations": "Voltar às conversas",
     "yours": "Suas",
-    "household": "Casa",
-    "householdNote": "Estas configurações valem para todos os usuários da casa. Só os administradores da casa as veem.",
     "models": "Modelos",
     "appearance": "Aparência",
-    "defaultModel": "Modelo padrão da casa",
-    "defaultHint": "As novas conversas começam com este modelo, a menos que o usuário tenha escolhido um padrão próprio. Qualquer pessoa da casa pode trocar de modelo em uma conversa.",
     "noDefault": "Nenhum modelo padrão",
     "voice": "Voz",
     "voiceHint": "Quais modelos transformam a fala em texto e leem as respostas em voz alta. Sem eles, a voz fica desativada.",
@@ -280,12 +270,10 @@
     "servedWindow": "O servidor executa {{model}} com uma janela de contexto de {{served}} tokens, menor que os {{configured}} desta conexão, então conversas longas são compactadas mais cedo e alguns pedidos não cabem.",
     "servedWindowFix": "Para dar a ele {{configured}} tokens, defina OLLAMA_CONTEXT_LENGTH={{configured}} no servidor Ollama e reinicie-o, ou reduza a janela de contexto desta conexão para igualar.",
     "noConnections": "Nenhuma conexão ainda.",
-    "noConnectionsHint": "Uma conexão com um provedor de modelos, ou com um servidor de modelos na sua casa, traz os modelos dela para todos na casa.",
     "add": "Adicionar uma conexão",
     "modelCount_one": "{{count}} modelo",
     "modelCount_many": "{{count}} modelos",
     "modelCount_other": "{{count}} modelos",
-    "local": "Executa em casa",
     "remote": "Remoto",
     "test": "Testar",
     "remove": "Remover",
@@ -316,9 +304,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM ou LM Studio, como http://192.168.1.10:11434/v1. Endereços na sua rede funcionam apenas para o administrador do servidor.",
     "apiKey": "Chave de API",
     "apiKeyOptional": "Chave de API (opcional)",
-    "apiKeyHint": "Crie uma em openrouter.ai, em Keys. Todos os modelos do OpenRouter ficam disponíveis para a casa, os mais usados primeiro.",
     "where": "Onde executa",
-    "atHome": "No hardware da casa",
     "elsewhere": "Em um provedor",
     "test": "Testar conexão",
     "testing": "Testando a conexão…",
@@ -354,8 +340,6 @@
       "name_not_found": "Este servidor não encontra esse nome. Use o endereço IP da máquina ou defina um nome fixo para ela no seu roteador.",
       "connection_refused": "A máquina responde, mas nenhum programa escuta nessa porta. Verifique se o servidor de modelos está rodando e escutando na rede: o Ollama escuta somente em 127.0.0.1, a menos que OLLAMA_HOST seja definido como 0.0.0.0.",
       "timeout": "A máquina pode estar desligada ou suspensa, ou um firewall pode estar bloqueando a conexão. Verifique se este servidor consegue alcançá-la.",
-      "tls_untrusted": "Na sua rede doméstica, use http:// em vez disso, ou dê ao servidor um certificado de uma autoridade confiável.",
-      "address_not_allowed": "Só são permitidos endereços https públicos, a menos que o administrador do servidor defina o endereço: as requisições partem do servidor e não devem alcançar a sua rede doméstica.",
       "http_error": "Verifique o endereço: a maioria dos servidores espera /v1 no final, como http://192.168.1.10:11434/v1.",
       "unauthorized": "Copie a chave novamente. No OpenRouter, as chaves começam com sk-or-, e uma chave excluída ou desativada para de funcionar.",
       "not_a_model_server": "Verifique o endereço: ele chega a outra coisa, como a página de um roteador."
@@ -379,7 +363,6 @@
     "notFound": "Esta conversa não existe.",
     "dismiss": "Dispensar",
     "openSettings": "Abrir configurações",
-    "model_unavailable": "O modelo desta conversa não pode ser usado. Escolha outro modelo na caixa de mensagem ou peça a um administrador da casa que verifique a conexão dele nas Configurações.",
     "model_request_failed": "O modelo recusou a solicitação ou não conseguiu responder. Tente novamente ou escolha outro modelo na caixa de mensagem.",
     "model_refused": "O modelo se recusou a responder a esta solicitação. Reformule sua mensagem ou escolha outro modelo na caixa de mensagem. Ele disse:",
     "sandbox_unavailable": "Não foi possível iniciar seu espaço de trabalho. Tente novamente em um minuto; se continuar falhando, avise o administrador do servidor.",
@@ -389,9 +372,7 @@
     "network": "Não é possível alcançar o servidor. Verifique sua conexão e tente novamente.",
     "model_egress_refused": "O modelo deste chat é remoto e só modelos locais são permitidos, então nada foi enviado. Escolha um modelo local na caixa de mensagem.",
     "model_tool_misuse": "O modelo continuou usando uma de suas ferramentas de forma errada e não conseguiu prosseguir. Tente novamente ou escolha outro modelo na caixa de mensagem.",
-    "model_context_exceeded": "O modelo ficou sem espaço antes de conseguir responder: a conversa não cabe mais na janela de contexto dele. Inicie uma nova conversa, escolha outro modelo ou peça a um administrador da casa que aumente a janela de contexto do servidor do modelo (no Ollama, num_ctx).",
-    "run_step_limit": "O assistente parou depois de muitas etapas, antes de terminar. Peça para continuar, e ele segue de onde parou.",
-    "budget_exhausted": "O orçamento definido pelo administrador da casa esgotou-se, por isso nada foi enviado. Pede-lhe que o aumente ou aguarda pelo período seguinte."
+    "run_step_limit": "O assistente parou depois de muitas etapas, antes de terminar. Peça para continuar, e ele segue de onde parou."
   },
   "update": {
     "ready": "Uma nova versão do Sibillo está pronta",
@@ -405,7 +386,6 @@
     "context": "Contexto usado",
     "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%",
     "page": "Utilização",
-    "hint": "O que os teus pedidos aos modelos usaram e o que resta do orçamento que um administrador da casa definiu para ti.",
     "title": "Utilização",
     "noBudget": "Sem orçamento: nada está limitado.",
     "usedOf": "{{used}} de {{limit}}",
@@ -487,9 +467,6 @@
     "title": "Assistente",
     "hint": "Como as suas novas conversas começam. Cada conversa pode alterar essas opções nas próprias configurações.",
     "model": "Seu modelo padrão",
-    "modelHint": "Para seus novos chats, ele substitui o modelo padrão da Casa, que se aplica enquanto você não escolher nenhum.",
-    "householdModel": "Padrão da Casa: {{name}}",
-    "noHouseholdModel": "A Casa não tem modelo padrão",
     "language": "Idioma",
     "languageHint": "O idioma em que o assistente responde, a menos que você escreva em outro ou peça isso.",
     "languageOfMessages": "O idioma das suas mensagens",
@@ -610,7 +587,6 @@
     "handsFree": "Mãos livres",
     "leave": "Sair do modo mãos livres",
     "hint": "Toque no botão, ou pressione o botão de próxima faixa do seu fone ou do carro, para começar a falar e toque de novo quando terminar. Depois de cada resposta, ele volta a ouvir sozinho.",
-    "local": "Sua voz fica em casa.",
     "remote": "Sua voz vai para {{connection}}.",
     "readAloud": "Ler em voz alta",
     "stopReading": "Parar de ler",
@@ -677,7 +653,6 @@
     "reasons": {
       "untrusted_content": "O assistente leu conteúdo não confiável de outro local neste chat, como páginas web ou resultados de comandos, que pode estar a tentar induzir o assistente a enviar os seus dados para fora. Verifique se é isto que pediu.",
       "tool_default": "Esta ferramenta pergunta sempre antes de ser executada.",
-      "permission": "O administrador da sua casa pediu que esta ferramenta lhe pergunte antes de ser executada.",
       "consequential": "Isto não pode ser desfeito, ou atua no mundo real, por isso pergunta sempre.",
       "device": "As chamadas de ferramentas aos seus dispositivos e serviços conectados perguntam sempre.",
       "task_proposal": "O assistente propõe uma tarefa, ou uma alteração a uma, que é executada por si própria com as chamadas de ferramentas que pode fazer sem perguntar. Leia antes de aprovar.",
@@ -689,7 +664,6 @@
       "approved": "Aprovado uma vez",
       "denied": "Negado",
       "expired": "Expirado",
-      "refused": "Desativado pelo administrador da sua casa",
       "inChat": "Permitido neste chat",
       "forTurn": "Permitido neste turno",
       "granted": "Autorizado para esta tarefa",
@@ -726,7 +700,6 @@
     "fromTool": "Definido para esta ferramenta",
     "fromClass": "De: {{name}}",
     "save": "Guardar permissões",
-    "lockedByAdmin": "Desativado pelo administrador da sua casa",
     "settings": {
       "default": "Predefinição",
       "allow": "Permitir",
@@ -737,18 +710,13 @@
       "reads_private_data": "Lê os seus dados",
       "ingests_untrusted": "Lê conteúdo de outro local",
       "external_communication": "Envia dados para fora",
-      "irreversible": "Não pode ser desfeito",
-      "physical": "Atua na casa"
+      "irreversible": "Não pode ser desfeito"
     }
   },
   "egress": {
     "title": "Apenas modelos locais",
-    "hint": "Os modelos locais executam em casa: as suas mensagens nunca saem de casa. Os modelos remotos executam num fornecedor.",
     "own": "Usar apenas modelos locais",
     "ownHint": "Os modelos remotos ficam indisponíveis para si, incluindo a voz quando é executada remotamente.",
-    "byHousehold": "A sua casa usa apenas modelos locais.",
-    "byAdmin": "O administrador da sua casa escolheu apenas modelos locais para si.",
-    "householdHint": "Quando está ativo, ninguém na casa pode usar modelos remotos: as suas mensagens nunca saem de casa.",
     "everyone": "Apenas modelos locais para todos",
     "forUser": "Apenas modelos locais",
     "forUserHint": "Este utilizador não pode usar modelos remotos. Não pode desativar isto; pode escolhê-lo por si."
@@ -781,7 +749,6 @@
     "continueWith": "Continuar com {{name}}",
     "title": "Entrar com {{name}}",
     "titleWithout": "Provedor de identidade",
-    "hint": "Entre por meio de {{name}}, a conta que sua Casa usa para os seus serviços, sem digitar sua senha aqui.",
     "notLinked": "Não vinculado",
     "notLinkedHint": "Vincule sua conta de {{name}} para entrar com ela. Sua senha e suas passkeys continuam funcionando.",
     "link": "Vincule sua conta de {{name}}",
@@ -861,7 +828,6 @@
   },
   "members": {
     "title": "Membros",
-    "hint": "As pessoas da casa. Um membro que perdeu o dispositivo com a passkey pode entrar de novo depois que você remover as passkeys dele.",
     "noPasskeys": "Sem passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_many": "{{count}} passkeys",
@@ -884,8 +850,7 @@
     "initialPasswordHint": "Pelo menos 12 caracteres. Entregue-a pessoalmente: será substituída no próximo início de sessão.",
     "role": "Função",
     "roles": {
-      "member": "Membro",
-      "tenant_admin": "Administrador da casa"
+      "member": "Membro"
     },
     "manage": "Gerir {{username}}",
     "open": "Gerir",
@@ -898,7 +863,6 @@
     "stateDisabled": "Desativado: não pode iniciar sessão, e os dados são mantidos.",
     "disable": "Desativar conta",
     "enable": "Ativar conta",
-    "lastAdmin": "A casa precisa de um administrador ativo.",
     "password": "Palavra-passe",
     "passwordHint": "Se a palavra-passe for esquecida: a nova escolhe-se no próximo início de sessão, e todos os dispositivos da pessoa são desligados.",
     "reset": "Definir nova palavra-passe inicial",
@@ -1040,8 +1004,6 @@
       "none": "Nenhum servidor ainda.",
       "noneHint": "Um servidor MCP traz ao assistente as ferramentas de um serviço, como a sua agenda, o seu e-mail ou o Home Assistant. Adicione um, conecte a sua conta e escolha as ferramentas que ele pode usar.",
       "add": "Adicionar um servidor",
-      "off": "O administrador da casa desativou os servidores MCP: os seus servidores não são usados, e nenhum pode ser adicionado.",
-      "denied": "O administrador da casa tirou os servidores MCP de você: os seus servidores não são usados, e nenhum pode ser adicionado.",
       "tools": "Ferramentas: {{tools}}",
       "noTools": "Nenhuma ferramenta escolhida ainda.",
       "events": "Eventos: {{events}}",
@@ -1082,7 +1044,6 @@
       "hint": "O endereço dele fala Streamable HTTP. Em seguida, você conecta a sua conta, se ele precisar de uma, e escolhe as ferramentas dele.",
       "name": "Nome",
       "address": "Endereço",
-      "addressHint": "Como https://mcp.example.com/mcp, ou um endereço da rede da casa que o administrador da casa liberou, como http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefixo",
       "prefixHint": "Proposto a partir do nome: letras minúsculas, dígitos e sublinhados simples. O modelo vê as ferramentas dele como prefixo__ferramenta. Não pode ser alterado depois.",
       "signIn": "Entrar",
@@ -1150,13 +1111,12 @@
       },
       "useWithEvents": "Usar as ferramentas e os eventos escolhidos"
     },
-    "household": {
+    "tenant": {
       "title": "Servidores MCP",
       "hint": "Cada membro adiciona os servidores que usa, só para si: mais ninguém os vê, nem os administradores.",
       "allowed": "Os membros podem usar servidores MCP",
       "allowedHint": "Quando desativado, os servidores de ninguém são usados, e nenhum pode ser adicionado.",
       "origins": "Origens internas",
-      "originsHint": "Endereços da rede da casa em que qualquer membro pode adicionar um servidor, como o do Home Assistant. Só o administrador do servidor os altera.",
       "noOrigins": "Nenhuma: os servidores dos membros alcançam apenas endereços https públicos.",
       "origin": "Origem",
       "originHint": "Como http://homeassistant.local:8123: http ou https, um host e uma porta, e nada mais.",
@@ -1341,7 +1301,6 @@
   },
   "budget": {
     "title": "Orçamento",
-    "hint": "Limites para o que os pedidos de {{name}} usam: os modelos remotos custam dinheiro, os locais usam o hardware da casa, contado em tokens. Um período começa à meia-noite, na hora deste dispositivo, no fuso {{zone}}.",
     "cost": "Limite de custo ({{currency}})",
     "costHint": "Nos modelos remotos. Vazio para não haver limite.",
     "costPeriod": "Período do limite de custo",
@@ -1371,8 +1330,7 @@
       }
     },
     "until": "Recomeça a {{until}}.",
-    "warning": "Já foram usados {{share}}. Recomeça a {{until}}.",
-    "exhausted": "O orçamento definido pelo administrador da casa esgotou-se: {{share}}. Até {{until}} não é enviado mais nada."
+    "warning": "Já foram usados {{share}}. Recomeça a {{until}}."
   },
   "devices": {
     "title": "Dispositivos",
@@ -1475,7 +1433,6 @@
     "releasesHint": "O que traz cada versão, as suas correções e o que fazer antes de atualizar.",
     "releases": "Versões e registo de alterações",
     "privacyTitle": "O Sibillo nunca procura atualizações",
-    "privacy": "O Sibillo nunca procura novas versões por iniciativa própria: não envia nada ao projeto nem a ninguém, para respeitar a privacidade da casa. Verificar cabe-te a ti: consulta as versões de vez em quando, sobretudo para correções de segurança.",
     "howTitle": "Como atualizar",
     "how": "No servidor, na pasta da instalação:",
     "newCompose": "Quando uma versão precisa de um novo ficheiro Compose, o Sibillo para antes de alterar o que quer que seja e avisa. Este comando escreve o novo ficheiro e mantém as tuas definições; depois, volta a iniciar:"

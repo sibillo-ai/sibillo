@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Chào mừng trở lại",
-    "subtitle": "Đăng nhập vào hộ gia đình của bạn.",
     "username": "Tên đăng nhập",
     "password": "Mật khẩu",
     "submit": "Đăng nhập",
@@ -158,7 +157,6 @@
     "send": "Gửi",
     "stop": "Dừng",
     "chatOnly": "Mô hình này chỉ có thể chat: nó không thể tìm kiếm, đọc hay ghi tệp, hoặc chạy lệnh.",
-    "noModel": "Chưa có mô hình nào được thiết lập. Quản trị viên hộ gia đình có thể thêm một mô hình trong Cài đặt.",
     "refused": "Mô hình của chat này chạy từ xa, và chỉ cho phép mô hình cục bộ. Hãy chọn một mô hình cục bộ để tiếp tục.",
     "chooseModel": "Chọn mô hình"
   },
@@ -166,11 +164,7 @@
     "title": "Chọn mô hình",
     "search": "Tìm mô hình",
     "searchPlaceholder_other": "Tìm kiếm tất cả {{count}} mô hình",
-    "local": "Chạy tại nhà",
     "remote": "Từ xa",
-    "runsLocally": "Chạy trên máy chủ tại nhà của bạn",
-    "runsRemotely": "Chạy từ xa, tại {{connection}}: nội dung bạn gửi sẽ rời khỏi hộ gia đình",
-    "free": "Miễn phí · chạy tại nhà",
     "price": "${{input}} đầu vào · ${{output}} đầu ra mỗi triệu token",
     "unknownPrice": "Chưa biết giá",
     "chatOnly": "Chỉ chat",
@@ -255,12 +249,8 @@
     "backToSettings": "Quay lại cài đặt",
     "backToConversations": "Quay lại các cuộc trò chuyện",
     "yours": "Của bạn",
-    "household": "Hộ gia đình",
-    "householdNote": "Các cài đặt này áp dụng cho mọi người dùng trong hộ gia đình. Chỉ quản trị viên hộ gia đình mới thấy chúng.",
     "models": "Mô hình",
     "appearance": "Giao diện",
-    "defaultModel": "Mô hình mặc định của hộ gia đình",
-    "defaultHint": "Các cuộc trò chuyện mới sẽ bắt đầu với mô hình này, trừ khi người dùng đã chọn mặc định riêng. Mọi người trong hộ gia đình đều có thể đổi mô hình trong một cuộc trò chuyện.",
     "noDefault": "Không có mô hình mặc định",
     "voice": "Giọng nói",
     "voiceHint": "Mô hình nào chuyển lượt nói thành văn bản và đọc to câu trả lời. Nếu không có, giọng nói sẽ tắt.",
@@ -276,10 +266,8 @@
     "servedWindow": "Máy chủ chạy {{model}} với cửa sổ ngữ cảnh {{served}} token, nhỏ hơn {{configured}} của kết nối này, nên các cuộc trò chuyện dài bị nén sớm hơn và một số yêu cầu không vừa.",
     "servedWindowFix": "Để cấp cho nó {{configured}} token, hãy đặt OLLAMA_CONTEXT_LENGTH={{configured}} trên máy chủ Ollama và khởi động lại, hoặc giảm cửa sổ ngữ cảnh của kết nối này cho khớp.",
     "noConnections": "Chưa có kết nối nào.",
-    "noConnectionsHint": "Kết nối đến nhà cung cấp mô hình, hoặc đến máy chủ mô hình trong nhà bạn, sẽ mang các mô hình của nó đến cho mọi người trong hộ gia đình.",
     "add": "Thêm kết nối",
     "modelCount_other": "{{count}} mô hình",
-    "local": "Chạy tại nhà",
     "remote": "Từ xa",
     "test": "Kiểm tra",
     "remove": "Gỡ",
@@ -310,9 +298,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM hoặc LM Studio, ví dụ http://192.168.1.10:11434/v1. Địa chỉ trong mạng của bạn chỉ hoạt động với quản trị viên máy chủ.",
     "apiKey": "Khóa API",
     "apiKeyOptional": "Khóa API (không bắt buộc)",
-    "apiKeyHint": "Tạo một khóa tại openrouter.ai, trong mục Keys. Mọi mô hình của OpenRouter sẽ có sẵn cho hộ gia đình, những mô hình dùng nhiều nhất xếp trước.",
     "where": "Chạy ở đâu",
-    "atHome": "Trên phần cứng của hộ gia đình",
     "elsewhere": "Tại nhà cung cấp",
     "test": "Kiểm tra kết nối",
     "testing": "Đang kiểm tra kết nối…",
@@ -344,8 +330,6 @@
       "name_not_found": "Máy chủ này không tìm thấy tên đó. Hãy dùng địa chỉ IP của máy, hoặc đặt cho nó một tên cố định trong router của bạn.",
       "connection_refused": "Máy có phản hồi, nhưng không có chương trình nào lắng nghe trên cổng đó. Hãy kiểm tra xem máy chủ mô hình có đang chạy và lắng nghe trên mạng không: Ollama chỉ lắng nghe trên 127.0.0.1 trừ khi OLLAMA_HOST được đặt thành 0.0.0.0.",
       "timeout": "Máy có thể đang tắt hoặc đang ngủ, hoặc tường lửa đang chặn kết nối. Hãy kiểm tra xem máy chủ này có kết nối được tới nó không.",
-      "tls_untrusted": "Trong mạng nhà bạn, hãy dùng http:// thay thế, hoặc cấp cho máy chủ một chứng chỉ từ tổ chức được tin cậy.",
-      "address_not_allowed": "Chỉ cho phép các địa chỉ https công khai, trừ khi quản trị viên máy chủ đặt địa chỉ: các yêu cầu xuất phát từ máy chủ và không được đi vào mạng nhà bạn.",
       "http_error": "Hãy kiểm tra địa chỉ: hầu hết máy chủ yêu cầu có /v1 ở cuối, ví dụ http://192.168.1.10:11434/v1.",
       "unauthorized": "Hãy sao chép lại khóa. Với OpenRouter, khóa bắt đầu bằng sk-or-, và khóa đã xóa hoặc bị vô hiệu sẽ không còn dùng được.",
       "not_a_model_server": "Hãy kiểm tra địa chỉ: nó kết nối tới thứ khác, chẳng hạn trang quản trị của router."
@@ -369,7 +353,6 @@
     "notFound": "Cuộc trò chuyện này không tồn tại.",
     "dismiss": "Bỏ qua",
     "openSettings": "Mở cài đặt",
-    "model_unavailable": "Không dùng được mô hình của cuộc trò chuyện này. Hãy chọn mô hình khác trong ô soạn tin nhắn, hoặc nhờ quản trị viên hộ gia đình kiểm tra kết nối của nó trong phần Cài đặt.",
     "model_request_failed": "Mô hình đã từ chối yêu cầu hoặc không trả lời được. Hãy thử lại, hoặc chọn mô hình khác trong ô soạn tin nhắn.",
     "model_refused": "Mô hình từ chối trả lời yêu cầu này. Hãy diễn đạt lại tin nhắn, hoặc chọn mô hình khác trong ô soạn tin nhắn. Nó cho biết:",
     "sandbox_unavailable": "Không khởi động được thư mục làm việc của bạn. Hãy thử lại sau một phút; nếu vẫn lỗi, hãy báo cho quản trị viên máy chủ.",
@@ -379,9 +362,7 @@
     "network": "Không kết nối được tới máy chủ. Hãy kiểm tra kết nối của bạn rồi thử lại.",
     "model_egress_refused": "Mô hình của chat này chạy từ xa, mà chỉ cho phép dùng mô hình cục bộ, nên không có gì được gửi đi. Hãy chọn một mô hình cục bộ trong ô soạn tin nhắn.",
     "model_tool_misuse": "Mô hình liên tục dùng sai một trong các công cụ của nó nên không thể tiếp tục. Hãy thử lại, hoặc chọn mô hình khác trong ô soạn tin nhắn.",
-    "model_context_exceeded": "Mô hình hết chỗ trước khi kịp trả lời: cuộc trò chuyện không còn vừa với cửa sổ ngữ cảnh của nó. Hãy bắt đầu cuộc trò chuyện mới, chọn mô hình khác, hoặc nhờ quản trị viên hộ gia đình tăng cửa sổ ngữ cảnh cho máy chủ của mô hình (với Ollama là num_ctx).",
-    "run_step_limit": "Trợ lý đã dừng sau nhiều bước, khi chưa làm xong. Hãy bảo nó tiếp tục, nó sẽ làm tiếp từ chỗ đã dừng.",
-    "budget_exhausted": "Ngân sách mà quản trị viên hộ gia đình đặt cho bạn đã hết, nên không có gì được gửi đi. Hãy nhờ họ tăng ngân sách, hoặc đợi đến kỳ tiếp theo."
+    "run_step_limit": "Trợ lý đã dừng sau nhiều bước, khi chưa làm xong. Hãy bảo nó tiếp tục, nó sẽ làm tiếp từ chỗ đã dừng."
   },
   "update": {
     "ready": "Đã có phiên bản mới của Sibillo",
@@ -395,7 +376,6 @@
     "context": "Ngữ cảnh đã dùng",
     "contextValue": "Ngữ cảnh {{used}} trên {{size}} token · {{percent}}%",
     "page": "Mức sử dụng",
-    "hint": "Các yêu cầu của bạn tới những mô hình đã dùng, và phần ngân sách còn lại do quản trị viên hộ gia đình đặt cho bạn.",
     "title": "Mức sử dụng",
     "noBudget": "Không có ngân sách: không có giới hạn nào.",
     "usedOf": "{{used}} trên {{limit}}",
@@ -471,9 +451,6 @@
     "title": "Trợ lý",
     "hint": "Cách những cuộc trò chuyện mới của bạn bắt đầu. Mỗi cuộc trò chuyện có thể thay đổi những điều này trong cài đặt riêng.",
     "model": "Mô hình mặc định của bạn",
-    "modelHint": "Với các chat mới của bạn, mô hình này thay thế mô hình mặc định của hộ gia đình, vốn được dùng khi bạn không chọn mô hình nào.",
-    "householdModel": "Mặc định của hộ gia đình: {{name}}",
-    "noHouseholdModel": "Hộ gia đình chưa có mô hình mặc định",
     "language": "Ngôn ngữ",
     "languageHint": "Ngôn ngữ trợ lý dùng để trả lời, trừ khi bạn viết bằng ngôn ngữ khác hoặc yêu cầu điều đó.",
     "languageOfMessages": "Ngôn ngữ trong tin nhắn của bạn",
@@ -594,7 +571,6 @@
     "handsFree": "Rảnh tay",
     "leave": "Thoát chế độ rảnh tay",
     "hint": "Nhấn nút, hoặc bấm nút chuyển bài tiếp theo trên tai nghe hay trên xe, để bắt đầu nói, và bấm lần nữa khi bạn nói xong. Sau mỗi câu trả lời, ứng dụng tự lắng nghe trở lại.",
-    "local": "Giọng nói của bạn ở lại trong nhà.",
     "remote": "Giọng nói của bạn được gửi tới {{connection}}.",
     "readAloud": "Đọc thành tiếng",
     "stopReading": "Dừng đọc",
@@ -655,7 +631,6 @@
     "reasons": {
       "untrusted_content": "Trợ lý đã đọc nội dung từ nơi khác trong chat này, như trang web hoặc kết quả lệnh, có thể đang cố dụ dỗ nó gửi dữ liệu của bạn ra ngoài. Hãy kiểm tra xem đây có phải là điều bạn yêu cầu không.",
       "tool_default": "Công cụ này luôn hỏi trước khi chạy.",
-      "permission": "Quản trị viên hộ gia đình của bạn yêu cầu công cụ này hỏi bạn trước khi chạy.",
       "consequential": "Việc này không thể hoàn tác, hoặc tác động đến thế giới thực, nên nó hỏi mỗi lần.",
       "device": "Các lượt gọi đến thiết bị và dịch vụ đã kết nối của bạn luôn hỏi.",
       "task_proposal": "Trợ lý đề xuất một tác vụ, hoặc thay đổi một tác vụ, sẽ tự chạy với các lượt gọi mà nó có thể thực hiện mà không hỏi. Hãy đọc trước khi bạn phê duyệt.",
@@ -667,7 +642,6 @@
       "approved": "Đã phê duyệt một lần",
       "denied": "Bị từ chối",
       "expired": "Hết hạn",
-      "refused": "Bị quản trị viên hộ gia đình của bạn tắt",
       "inChat": "Được phép trong chat này",
       "forTurn": "Được phép trong lượt này",
       "granted": "Đã cấp phép cho tác vụ này",
@@ -704,7 +678,6 @@
     "fromTool": "Đặt cho công cụ này",
     "fromClass": "Từ: {{name}}",
     "save": "Lưu quyền",
-    "lockedByAdmin": "Bị quản trị viên hộ gia đình của bạn tắt",
     "settings": {
       "default": "Mặc định",
       "allow": "Cho phép",
@@ -715,18 +688,13 @@
       "reads_private_data": "Đọc dữ liệu của bạn",
       "ingests_untrusted": "Đọc nội dung từ nơi khác",
       "external_communication": "Gửi dữ liệu ra ngoài",
-      "irreversible": "Không thể hoàn tác",
-      "physical": "Tác động trong nhà"
+      "irreversible": "Không thể hoàn tác"
     }
   },
   "egress": {
     "title": "Chỉ mô hình cục bộ",
-    "hint": "Mô hình cục bộ chạy trên phần cứng của hộ gia đình: tin nhắn của bạn không bao giờ rời khỏi nhà. Mô hình từ xa chạy tại nhà cung cấp.",
     "own": "Chỉ dùng mô hình cục bộ",
     "ownHint": "Mô hình từ xa sẽ không khả dụng cho bạn, bao gồm cả giọng nói khi nó chạy từ xa.",
-    "byHousehold": "Hộ gia đình của bạn chỉ dùng mô hình cục bộ.",
-    "byAdmin": "Quản trị viên hộ gia đình của bạn đã chọn chỉ dùng mô hình cục bộ cho bạn.",
-    "householdHint": "Khi bật, không ai trong hộ gia đình có thể dùng mô hình từ xa: tin nhắn của họ không bao giờ rời khỏi nhà.",
     "everyone": "Chỉ mô hình cục bộ cho mọi người",
     "forUser": "Chỉ mô hình cục bộ",
     "forUserHint": "Người dùng này không thể dùng mô hình từ xa. Họ không thể tắt nó; họ có thể tự chọn."
@@ -759,7 +727,6 @@
     "continueWith": "Tiếp tục với {{name}}",
     "title": "Đăng nhập bằng {{name}}",
     "titleWithout": "Nhà cung cấp danh tính",
-    "hint": "Đăng nhập qua {{name}}, tài khoản mà hộ gia đình bạn dùng cho các dịch vụ, mà không cần nhập mật khẩu ở đây.",
     "notLinked": "Chưa liên kết",
     "notLinkedHint": "Liên kết tài khoản {{name}} của bạn để đăng nhập bằng tài khoản đó. Mật khẩu và passkey của bạn vẫn hoạt động.",
     "link": "Liên kết tài khoản {{name}} của bạn",
@@ -839,7 +806,6 @@
   },
   "members": {
     "title": "Thành viên",
-    "hint": "Những người trong hộ gia đình. Thành viên bị mất thiết bị chứa passkey có thể đăng nhập lại sau khi bạn xóa passkey của họ.",
     "noPasskeys": "Không có passkey",
     "passkeys_other": "{{count}} passkey",
     "remove": "Xóa passkey",
@@ -860,8 +826,7 @@
     "initialPasswordHint": "Ít nhất 12 ký tự. Hãy tự đưa cho họ: họ sẽ thay đổi mật khẩu này ở lần đăng nhập tiếp theo.",
     "role": "Vai trò",
     "roles": {
-      "member": "Thành viên",
-      "tenant_admin": "Quản trị viên hộ gia đình"
+      "member": "Thành viên"
     },
     "manage": "Quản lý {{username}}",
     "open": "Quản lý",
@@ -874,7 +839,6 @@
     "stateDisabled": "Đã vô hiệu hóa: không thể đăng nhập, và dữ liệu của họ vẫn được giữ lại.",
     "disable": "Vô hiệu hóa tài khoản",
     "enable": "Kích hoạt tài khoản",
-    "lastAdmin": "Hộ gia đình cần ít nhất một quản trị viên đang hoạt động.",
     "password": "Mật khẩu",
     "passwordHint": "Nếu họ quên: họ sẽ chọn mật khẩu mới ở lần đăng nhập tiếp theo, và mọi thiết bị của họ sẽ bị đăng xuất.",
     "reset": "Đặt mật khẩu ban đầu mới",
@@ -1008,8 +972,6 @@
       "none": "Chưa có máy chủ nào.",
       "noneHint": "Một máy chủ MCP mang công cụ của một dịch vụ, như lịch, thư hay Home Assistant, đến cho trợ lý. Hãy thêm một máy chủ, kết nối tài khoản của bạn rồi chọn những công cụ mà nó được dùng.",
       "add": "Thêm máy chủ",
-      "off": "Quản trị viên hộ gia đình đã tắt máy chủ MCP: các máy chủ của bạn không được dùng và không thể thêm máy chủ nào.",
-      "denied": "Quản trị viên hộ gia đình đã lấy đi quyền dùng máy chủ MCP của bạn: các máy chủ của bạn không được dùng và không thể thêm máy chủ nào.",
       "tools": "Công cụ: {{tools}}",
       "noTools": "Chưa chọn công cụ nào.",
       "events": "Sự kiện: {{events}}",
@@ -1050,7 +1012,6 @@
       "hint": "Địa chỉ của nó dùng Streamable HTTP. Sau đó bạn kết nối tài khoản, nếu dịch vụ cần, rồi chọn công cụ của nó.",
       "name": "Tên",
       "address": "Địa chỉ",
-      "addressHint": "Ví dụ https://mcp.example.com/mcp, hoặc một địa chỉ trong mạng của hộ gia đình mà quản trị viên máy chủ đã mở, như http://homeassistant.local:8123/api/mcp.",
       "prefix": "Tiền tố",
       "prefixHint": "Được gợi ý từ tên: chữ thường, chữ số và dấu gạch dưới đơn. Mô hình thấy các công cụ của nó dưới dạng prefix__tool. Sau đó không thể đổi được.",
       "signIn": "Đăng nhập",
@@ -1118,13 +1079,12 @@
       },
       "useWithEvents": "Dùng các công cụ và sự kiện đã chọn"
     },
-    "household": {
+    "tenant": {
       "title": "Máy chủ MCP",
       "hint": "Mỗi thành viên tự thêm những máy chủ mình dùng, chỉ cho riêng mình: không ai khác thấy chúng, kể cả quản trị viên.",
       "allowed": "Thành viên được dùng máy chủ MCP",
       "allowedHint": "Khi tắt, không máy chủ của ai được dùng và không thể thêm máy chủ nào.",
       "origins": "Origin nội bộ",
-      "originsHint": "Những địa chỉ trong mạng của hộ gia đình mà mọi thành viên có thể thêm máy chủ, như của Home Assistant. Chỉ quản trị viên máy chủ thay đổi chúng.",
       "noOrigins": "Không có: máy chủ của các thành viên chỉ kết nối được tới các địa chỉ https công khai.",
       "origin": "Origin",
       "originHint": "Ví dụ http://homeassistant.local:8123: http hoặc https, một host và một cổng, không gì khác.",
@@ -1289,7 +1249,6 @@
   },
   "budget": {
     "title": "Ngân sách",
-    "hint": "Giới hạn cho các yêu cầu của {{name}}: mô hình từ xa tốn tiền, còn mô hình cục bộ dùng phần cứng của hộ gia đình, và được tính bằng token. Kỳ mới bắt đầu lúc nửa đêm theo múi giờ của thiết bị này, {{zone}}.",
     "cost": "Giới hạn chi phí ({{currency}})",
     "costHint": "Áp dụng cho mô hình từ xa. Để trống nếu không giới hạn.",
     "costPeriod": "Kỳ giới hạn chi phí",
@@ -1319,8 +1278,7 @@
       }
     },
     "until": "Sẽ bắt đầu lại vào {{until}}.",
-    "warning": "Bạn đã dùng {{share}}. Sẽ bắt đầu lại vào {{until}}.",
-    "exhausted": "Ngân sách do quản trị viên hộ gia đình đặt đã hết: {{share}}. Sẽ không gửi thêm gì cho đến {{until}}."
+    "warning": "Bạn đã dùng {{share}}. Sẽ bắt đầu lại vào {{until}}."
   },
   "devices": {
     "title": "Thiết bị",
@@ -1421,7 +1379,6 @@
     "releasesHint": "Mỗi phiên bản mang lại gì, các bản sửa lỗi và những việc cần làm trước khi cập nhật.",
     "releases": "Bản phát hành và nhật ký thay đổi",
     "privacyTitle": "Sibillo không bao giờ tự kiểm tra cập nhật",
-    "privacy": "Sibillo không tự kiểm tra phiên bản mới: nó không gửi gì tới dự án hay bất kỳ ai khác, để tôn trọng quyền riêng tư của hộ gia đình bạn. Việc kiểm tra là do bạn: thỉnh thoảng hãy xem các bản phát hành, đặc biệt là các bản sửa lỗi bảo mật.",
     "howTitle": "Cách cập nhật",
     "how": "Trên máy chủ, trong thư mục cài đặt:",
     "newCompose": "Khi một bản phát hành cần tệp Compose mới, Sibillo sẽ dừng lại trước khi thay đổi bất cứ thứ gì và thông báo điều đó. Lệnh này sẽ ghi tệp mới và giữ nguyên cài đặt của bạn; sau đó hãy khởi động lại:"

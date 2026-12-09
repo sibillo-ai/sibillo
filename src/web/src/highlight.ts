@@ -1,6 +1,6 @@
 // Code highlighting with Shiki's core and its JavaScript regex engine: no
 // WebAssembly, which the Content Security Policy does not allow, and only the
-// languages a household's conversations use, each loaded when first needed.
+// languages a tenant's conversations use, each loaded when first needed.
 import type { HighlighterCore, LanguageInput } from "shiki/core";
 
 const LANGUAGES: Record<string, () => LanguageInput> = {

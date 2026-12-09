@@ -1,6 +1,5 @@
 {
-  "household": "huishouden",
-  "household admin": "huishoudbeheerder",
+  "admin": "beheerder",
   "server's administrator": "serverbeheerder",
   "conversation": "gesprek",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "verbinding",
   "local model": "lokaal model",
-  "runs at home": "draait thuis",
+  "local": "lokaal",
   "remote": "extern",
   "trigger": "trigger",
   "service": "dienst",

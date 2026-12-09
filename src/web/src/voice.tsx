@@ -48,7 +48,7 @@ type Sender = (text: string, voice: VoiceMode) => void;
 interface Voice {
   transcription: ModelOption | undefined;
   speech: ModelOption | undefined;
-  /** Whether the user's data egress policy refuses the household's speech models (MOD-003, UX-024). */
+  /** Whether the user's data egress policy refuses the tenant's speech models (MOD-003, UX-024). */
   transcriptionRefused: boolean;
   speechRefused: boolean;
   handsFree: boolean;

@@ -515,7 +515,7 @@ class SpeechChoice(Request):
 
 
 class SpeechSettings(Request):
-    """The household's speech models; null when it has none (API-006, ADR-0088)."""
+    """The tenant's speech models; null when it has none (API-006, ADR-0088)."""
 
     transcription: ModelChoice | None
     speech: SpeechChoice | None
@@ -532,7 +532,7 @@ class EgressPolicySetting(Request):
 class EgressPolicies(Response):
     """The policies that apply to a user, and the strictest of them, which the gateway enforces."""
 
-    household: EgressPolicy
+    tenant: EgressPolicy
     admin: EgressPolicy
     own: EgressPolicy
     effective: EgressPolicy
@@ -1201,12 +1201,12 @@ class McpServer(Response):
 
 class McpServerList(Response):
     items: list[McpServer]
-    # Whether the household allows servers, and whether a tool permission takes them away from the user (AGT-029).
+    # Whether the tenant allows servers, and whether a tool permission takes them away from the user (AGT-029).
     allowed: bool
     denied: bool
 
 
-# An origin of the household's network: `http` or `https`, a host and a port, and nothing else (AGT-041).
+# An origin of the local network: `http` or `https`, a host and a port, and nothing else (AGT-041).
 type InternalOrigin = Annotated[
     str, Field(max_length=300, pattern=r"^https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):[0-9]{1,5}$")
 ]

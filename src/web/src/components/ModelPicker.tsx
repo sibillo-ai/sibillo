@@ -1,4 +1,4 @@
-import { ChevronDown, Cloud, House } from "lucide-react";
+import { ChevronDown, Cloud, Server } from "lucide-react";
 import { type CSSProperties, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ const HEIGHT = 480;
 
 /**
  * A button showing a model, which opens the model picker: in the message box
- * (`compact`) and for the household's default model in the settings (UX-015).
+ * (`compact`) and for the tenant's default model in the settings (UX-015).
  */
 export function ModelSelect(props: {
   value: ModelChoice | null;
@@ -24,9 +24,9 @@ export function ModelSelect(props: {
   placeholder?: string;
   // Which models to offer: chat models unless said otherwise (ADR-0088).
   kind?: ModelOption["kind"];
-  // Whose data egress policy marks remote models unavailable: the user's, or the household's for its
+  // Whose data egress policy marks remote models unavailable: the user's, or the tenant's for its
   // defaults (MOD-003, ADR-0091).
-  policy?: "effective" | "household";
+  policy?: "effective" | "tenant";
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -37,8 +37,8 @@ export function ModelSelect(props: {
   if (props.compact && !chosen && !props.placeholder) return null;
   const local = chosen?.location === "local";
   const shown = chosen ? (props.compact ? chosen.name : `${chosen.name} · ${chosen.connection_name}`) : props.placeholder;
-  const icon = chosen && (local ? <House aria-hidden="true" /> : <Cloud aria-hidden="true" />);
-  // Where the model runs, in words beside its sign: the warning that a remote model's data leaves the household (MOD-010).
+  const icon = chosen && (local ? <Server aria-hidden="true" /> : <Cloud aria-hidden="true" />);
+  // Where the model runs, in words beside its sign: the warning that a remote model's data leaves the local network (MOD-010).
   const where = chosen && (local ? t("picker.runsLocally") : t("picker.runsRemotely", { connection: chosen.connection_name }));
   const named = [props.label ? `${props.label}: ${shown ?? ""}` : shown, where].filter(Boolean).join(", ");
   const trigger = {
@@ -91,7 +91,7 @@ function placement(anchor: HTMLElement): CSSProperties {
   return { left, width, top: box.bottom + GAP, maxHeight: Math.min(HEIGHT, below) };
 }
 
-/** Every model of the household's connections, searchable, grouped by connection (UX-015). */
+/** Every model of the tenant's connections, searchable, grouped by connection (UX-015). */
 function ModelPicker(props: {
   anchor: RefObject<HTMLElement | null>;
   options: ModelOption[];
@@ -153,7 +153,7 @@ function ModelPicker(props: {
         return (
           <PickerGroup
             key={first.connection_id}
-            icon={first.location === "local" ? <House aria-hidden="true" /> : <Cloud aria-hidden="true" />}
+            icon={first.location === "local" ? <Server aria-hidden="true" /> : <Cloud aria-hidden="true" />}
             title={first.connection_name}
             end={first.location === "local" ? t("picker.local") : t("picker.remote")}
             note={refusedBy(props.policy, first) && t("picker.refused")}

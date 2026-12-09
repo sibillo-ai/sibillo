@@ -1,6 +1,5 @@
 {
-  "household": "가정",
-  "household admin": "가정 관리자",
+  "admin": "관리자",
   "server's administrator": "서버 관리자",
   "conversation": "대화",
   "chat": "채팅",
@@ -18,7 +17,7 @@
   "model": "모델",
   "connection": "연결",
   "local model": "로컬 모델",
-  "runs at home": "집에서 실행",
+  "local": "로컬",
   "remote": "원격",
   "trigger": "시작 조건",
   "service": "서비스",

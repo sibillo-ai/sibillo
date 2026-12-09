@@ -159,15 +159,15 @@ async def _run_model(connection: AsyncConnection, conversation: Any, *, budget: 
     """The connection and model that answer the conversation's next run (MOD-012, ADR-0069).
 
     A conversation created before there was a default model takes the user's
-    or the household's default now (CNV-013). A model no longer offered is
+    or the tenant's default now (CNV-013). A model no longer offered is
     never replaced by another one.
     """
     if conversation.connection_id is None and conversation.model is None:
         default = (await new_conversation(connection)).model
         if default is None:
-            # The household's default, refused by the user's data egress policy, says why (MOD-003, ADR-0091).
-            household = await default_model(connection)
-            if household is not None and not await allowed(connection, household):
+            # The tenant's default, refused by the user's data egress policy, says why (MOD-003, ADR-0091).
+            tenant_default = await default_model(connection)
+            if tenant_default is not None and not await allowed(connection, tenant_default):
                 raise egress.refused()
             raise errors.ApiError(409, "model.unavailable", "No default model")
         await connection.execute(

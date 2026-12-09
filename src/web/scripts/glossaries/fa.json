@@ -1,6 +1,5 @@
 {
-  "household": "خانوار",
-  "household admin": "مدیر خانوار",
+  "admin": "مدیر",
   "server's administrator": "مدیر سرور",
   "conversation": "گفتگو",
   "chat": "چت",
@@ -18,7 +17,7 @@
   "model": "مدل",
   "connection": "اتصال",
   "local model": "مدل محلی",
-  "runs at home": "در خانه",
+  "local": "محلی",
   "remote": "از راه دور",
   "trigger": "محرک",
   "service": "سرویس",

@@ -1,6 +1,5 @@
 {
-  "household": "Hane",
-  "household admin": "Hane yöneticisi",
+  "admin": "Yönetici",
   "server's administrator": "Sunucu yöneticisi",
   "conversation": "Konuşma",
   "chat": "Sohbet",
@@ -18,7 +17,7 @@
   "model": "Model",
   "connection": "Bağlantı",
   "local model": "Yerel model",
-  "runs at home": "Evde çalışır",
+  "local": "Yerel",
   "remote": "Uzak",
   "trigger": "Tetikleyici",
   "service": "Servis",

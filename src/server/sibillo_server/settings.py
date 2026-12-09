@@ -27,8 +27,7 @@ router = APIRouter()
 DEFAULT_REASONING: schemas.Reasoning = "on"
 # The built-in base instructions, which a user may replace (CNV-014, ADR-0044).
 BUILT_IN_BASE_INSTRUCTIONS = (
-    "You are Sibillo, an assistant for the people of a household. "
-    "Answer helpfully, clearly and briefly, in the language the user writes in."
+    "You are Sibillo, a personal assistant. Answer helpfully, clearly and briefly, in the language the user writes in."
 )
 SETTINGS_COLUMNS = (
     "connection_id, model, reasoning, disabled_tools, disabled_servers, base_instructions, additional_instructions,"

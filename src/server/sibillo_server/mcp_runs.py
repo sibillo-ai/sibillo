@@ -30,9 +30,9 @@ from sibillo_server.mcp_client import ServerError, call_tool, list_tools, proble
 from sibillo_server.mcp_servers import (
     Server,
     credential_state,
-    household_settings,
     servers_of,
     store_listing,
+    tenant_settings,
     token_for,
 )
 from sibillo_server.tool_policy import Permissions
@@ -82,10 +82,8 @@ def _changed_note(server: Server) -> str:
     )
 
 
-# What the model is told when the household turned servers off (AGT-029, ADR-0157).
-HOUSEHOLD_OFF = (
-    "The household's admin turned remote MCP servers off, so the user's servers and their tools are not available."
-)
+# What the model is told when the tenant turned servers off (AGT-029, ADR-0157).
+TENANT_OFF = "An admin turned remote MCP servers off, so the user's servers and their tools are not available."
 
 
 def _unreachable_note(server: Server) -> str:
@@ -170,14 +168,14 @@ async def prepare(
     engine: AsyncEngine, identity: Identity, key: bytes, disabled: frozenset[str], permissions: Permissions
 ) -> RunServers:
     """The servers' tools this run offers: of the user's servers switched on, with accepted tools, while the
-    household allows servers and no tool permission takes them away (ADR-0099, ADR-0157)."""
+    tenant allows servers and no tool permission takes them away (ADR-0099, ADR-0157)."""
     if permissions.denies_servers():
         return RunServers()
     async with transaction(engine, identity) as connection:
         servers = await servers_of(connection)
-        settings = await household_settings(connection)
+        settings = await tenant_settings(connection)
     if not settings.servers_allowed:
-        return RunServers(notes=(HOUSEHOLD_OFF,) if servers else ())
+        return RunServers(notes=(TENANT_OFF,) if servers else ())
     accepted = await _accepted(engine, identity)
     usable = [server for server in servers if str(server.id) not in disabled and accepted.get(server.id)]
     results = await asyncio.gather(*(_offer(engine, identity, key, server, accepted[server.id]) for server in usable))
@@ -246,7 +244,7 @@ class _Offered(AbstractCapability[RunDeps]):
 
 
 class McpServers(AbstractCapability[RunDeps]):
-    """Offers the accepted tools of the household's remote MCP servers that the worker found for the run."""
+    """Offers the accepted tools of the tenant's remote MCP servers that the worker found for the run."""
 
     async def for_run(self, ctx: RunContext[RunDeps]) -> AbstractCapability[RunDeps]:
         servers = ctx.deps.mcp

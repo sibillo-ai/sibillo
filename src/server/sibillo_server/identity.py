@@ -1,4 +1,4 @@
-"""Signing in through the household's identity provider, and linking an identity to an account (AUTH-003, AUTH-015).
+"""Signing in through the tenant's identity provider, and linking an identity to an account (AUTH-003, AUTH-015).
 
 As ADR-0152 decides: one OpenID Connect provider per instance, set by the
 instance admin; the authorization code flow with PKCE (`S256`), a nonce and a

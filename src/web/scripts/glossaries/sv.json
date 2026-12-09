@@ -1,6 +1,5 @@
 {
-  "household": "Hushåll",
-  "household admin": "Hushållsadministratör",
+  "admin": "Administratör",
   "server's administrator": "Serveradministratör",
   "conversation": "Konversation",
   "chat": "Chatt",
@@ -18,7 +17,7 @@
   "model": "Modell",
   "connection": "Anslutning",
   "local model": "Lokal modell",
-  "runs at home": "Körs hemma",
+  "local": "Lokal",
   "remote": "Extern",
   "trigger": "Utlösare",
   "service": "Tjänst",

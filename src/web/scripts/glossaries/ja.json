@@ -1,6 +1,5 @@
 {
-  "household": "世帯",
-  "household admin": "世帯管理者",
+  "admin": "管理者",
   "server's administrator": "サーバー管理者",
   "conversation": "会話",
   "chat": "チャット",
@@ -18,7 +17,7 @@
   "model": "モデル",
   "connection": "接続",
   "local model": "ローカルモデル",
-  "runs at home": "自宅で動作",
+  "local": "ローカル",
   "remote": "リモート",
   "trigger": "トリガー",
   "service": "サービス",

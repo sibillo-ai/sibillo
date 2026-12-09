@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Witaj ponownie",
-    "subtitle": "Zaloguj się do swojego gospodarstwa domowego.",
     "username": "Nazwa użytkownika",
     "password": "Hasło",
     "submit": "Zaloguj się",
@@ -158,7 +157,6 @@
     "send": "Wyślij",
     "stop": "Zatrzymaj",
     "chatOnly": "Ten model potrafi tylko rozmawiać: nie wyszukuje, nie czyta ani nie zapisuje plików i nie uruchamia poleceń.",
-    "noModel": "Nie skonfigurowano jeszcze żadnego modelu. Administrator domu może dodać go w Ustawieniach.",
     "refused": "Model tej rozmowy działa zdalnie, a dozwolone są tylko modele lokalne. Wybierz model lokalny, aby kontynuować.",
     "chooseModel": "Wybierz model"
   },
@@ -169,11 +167,7 @@
     "searchPlaceholder_few": "Szukaj wśród wszystkich {{count}} modeli",
     "searchPlaceholder_many": "Szukaj wśród wszystkich {{count}} modeli",
     "searchPlaceholder_other": "Szukaj wśród wszystkich {{count}} modeli",
-    "local": "Działa w domu",
     "remote": "Zdalny",
-    "runsLocally": "Działa na twoim serwerze domowym",
-    "runsRemotely": "Działa zdalnie, przez {{connection}}: twoje słowa opuszczają gospodarstwo domowe",
-    "free": "Darmowy · działa w domu",
     "price": "${{input}} za milion tokenów na wejściu · ${{output}} za milion tokenów na wyjściu",
     "unknownPrice": "Cena nieznana",
     "chatOnly": "Tylko czat",
@@ -261,12 +255,8 @@
     "backToSettings": "Wróć do ustawień",
     "backToConversations": "Wróć do rozmów",
     "yours": "Twoje",
-    "household": "Gospodarstwo domowe",
-    "householdNote": "Te ustawienia dotyczą wszystkich użytkowników gospodarstwa domowego. Widzą je tylko administratorzy domu.",
     "models": "Modele",
     "appearance": "Wygląd",
-    "defaultModel": "Domyślny model gospodarstwa domowego",
-    "defaultHint": "Nowe rozmowy zaczynają się od tego modelu, chyba że ktoś ma własny model domyślny. Każdy członek gospodarstwa domowego może zmienić model w rozmowie.",
     "noDefault": "Brak domyślnego modelu",
     "voice": "Głos",
     "voiceHint": "Które modele zamieniają wypowiedzi na tekst i czytają odpowiedzi na głos. Bez nich tryb głosowy jest wyłączony.",
@@ -282,13 +272,11 @@
     "servedWindow": "Serwer uruchamia {{model}} z oknem kontekstu {{served}} tokenów, mniejszym niż {{configured}} tokenów w tym połączeniu, więc długie rozmowy są wcześniej skracane, a niektóre żądania się nie mieszczą.",
     "servedWindowFix": "Aby uzyskać {{configured}} tokenów, ustaw OLLAMA_CONTEXT_LENGTH={{configured}} na serwerze Ollama i uruchom go ponownie albo zmniejsz okno kontekstu tego połączenia, aby je dopasować.",
     "noConnections": "Nie ma jeszcze połączeń.",
-    "noConnectionsHint": "Połączenie z dostawcą modeli lub z serwerem modeli w domu udostępnia swoje modele wszystkim w gospodarstwie domowym.",
     "add": "Dodaj połączenie",
     "modelCount_one": "{{count}} model",
     "modelCount_few": "{{count}} modele",
     "modelCount_many": "{{count}} modeli",
     "modelCount_other": "{{count}} modelu",
-    "local": "Działa w domu",
     "remote": "Zdalny",
     "test": "Testuj",
     "remove": "Usuń",
@@ -319,9 +307,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM lub LM Studio, na przykład http://192.168.1.10:11434/v1. Adresy w twojej sieci są dostępne tylko administratorowi serwera.",
     "apiKey": "Klucz API",
     "apiKeyOptional": "Klucz API (opcjonalnie)",
-    "apiKeyHint": "Utwórz go na openrouter.ai, w sekcji Keys. Wszystkie modele OpenRouter staną się dostępne dla gospodarstwa domowego, a najczęściej używane pojawią się na początku.",
     "where": "Gdzie działa",
-    "atHome": "Na sprzęcie gospodarstwa domowego",
     "elsewhere": "U dostawcy",
     "test": "Testuj połączenie",
     "testing": "Testowanie połączenia…",
@@ -359,8 +345,6 @@
       "name_not_found": "Ten serwer nie potrafi znaleźć tej nazwy. Użyj adresu IP tego komputera albo przypisz mu stałą nazwę w routerze.",
       "connection_refused": "Komputer odpowiada, ale żaden program nie nasłuchuje na tym porcie. Sprawdź, czy serwer modeli działa i nasłuchuje w sieci: Ollama nasłuchuje tylko na 127.0.0.1, o ile OLLAMA_HOST nie jest ustawione na 0.0.0.0.",
       "timeout": "Komputer może być wyłączony lub uśpiony, albo zapora odrzuca połączenie. Sprawdź, czy ten serwer może się z nim połączyć.",
-      "tls_untrusted": "W swojej sieci domowej użyj zamiast tego http:// albo daj serwerowi certyfikat od zaufanego wystawcy.",
-      "address_not_allowed": "Dozwolone są tylko publiczne adresy https, chyba że administrator serwera ustawi adres: żądania wychodzą z serwera i nie mogą trafiać do twojej sieci domowej.",
       "http_error": "Sprawdź adres: większość serwerów oczekuje /v1 na końcu, na przykład http://192.168.1.10:11434/v1.",
       "unauthorized": "Skopiuj klucz jeszcze raz. W OpenRouter klucze zaczynają się od sk-or-, a usunięty lub wyłączony klucz przestaje działać.",
       "not_a_model_server": "Sprawdź adres: prowadzi do czegoś innego, na przykład do strony routera."
@@ -384,7 +368,6 @@
     "notFound": "Ta rozmowa nie istnieje.",
     "dismiss": "Zamknij",
     "openSettings": "Otwórz ustawienia",
-    "model_unavailable": "Model tej rozmowy nie może zostać użyty. Wybierz inny model w polu wiadomości albo poproś administratora domu o sprawdzenie jego połączenia w Ustawieniach.",
     "model_request_failed": "Model odrzucił żądanie albo nie zdołał odpowiedzieć. Spróbuj ponownie lub wybierz inny model w polu wiadomości.",
     "model_refused": "Model odmówił odpowiedzi na to żądanie. Przeformułuj wiadomość albo wybierz inny model w polu wiadomości. Powiedział:",
     "sandbox_unavailable": "Nie udało się uruchomić twojego obszaru roboczego. Spróbuj ponownie za minutę; jeśli nadal się nie udaje, powiedz o tym administratorowi serwera.",
@@ -394,9 +377,7 @@
     "network": "Nie można połączyć się z serwerem. Sprawdź swoje połączenie i spróbuj ponownie.",
     "model_egress_refused": "Model tego czatu działa zdalnie, a dozwolone są tylko modele lokalne, więc nic nie zostało wysłane. Wybierz model lokalny w polu wiadomości.",
     "model_tool_misuse": "Model uparcie używał jednego ze swoich narzędzi w niewłaściwy sposób, więc nie mógł kontynuować. Spróbuj ponownie lub wybierz inny model w polu wiadomości.",
-    "model_context_exceeded": "Modelowi zabrakło miejsca, zanim zdążył odpowiedzieć: rozmowa nie mieści się już w jego oknie kontekstu. Zacznij nową rozmowę, wybierz inny model albo poproś administratora domu o zwiększenie okna kontekstu serwera modelu (w Ollama: num_ctx).",
-    "run_step_limit": "Asystent zatrzymał się po wielu krokach, zanim skończył. Poproś go o kontynuację, a pójdzie dalej od miejsca, w którym się zatrzymał.",
-    "budget_exhausted": "Budżet ustawiony przez administratora gospodarstwa domowego został wyczerpany, więc nic nie wysłano. Poproś go o podwyższenie budżetu albo poczekaj na następny okres."
+    "run_step_limit": "Asystent zatrzymał się po wielu krokach, zanim skończył. Poproś go o kontynuację, a pójdzie dalej od miejsca, w którym się zatrzymał."
   },
   "update": {
     "ready": "Nowa wersja Sibillo jest gotowa",
@@ -410,7 +391,6 @@
     "context": "Użyty kontekst",
     "contextValue": "Kontekst: {{used}} z {{size}} tokenów · {{percent}}%",
     "page": "Zużycie",
-    "hint": "Ile zużyły twoje zapytania do modeli i ile zostało z budżetu ustawionego dla ciebie przez administratora domu.",
     "title": "Zużycie",
     "noBudget": "Brak budżetu: nic nie jest ograniczone.",
     "usedOf": "{{used}} z {{limit}}",
@@ -495,9 +475,6 @@
     "title": "Asystent",
     "hint": "Jak zaczynają się twoje nowe rozmowy. Każda rozmowa może zmienić je we własnych ustawieniach.",
     "model": "Twój domyślny model",
-    "modelHint": "Dla twoich nowych czatów zastępuje domyślny model gospodarstwa domowego, który obowiązuje, dopóki niczego nie wybierzesz.",
-    "householdModel": "Domyślny model gospodarstwa domowego: {{name}}",
-    "noHouseholdModel": "Gospodarstwo domowe nie ma domyślnego modelu",
     "language": "Język",
     "languageHint": "Język, w którym odpowiada asystent, chyba że napiszesz w innym albo o niego poprosisz.",
     "languageOfMessages": "Język twoich wiadomości",
@@ -618,7 +595,6 @@
     "handsFree": "Bez rąk",
     "leave": "Wyłącz tryb bez rąk",
     "hint": "Dotknij przycisku albo naciśnij przycisk następnego utworu w zestawie słuchawkowym lub w samochodzie, żeby zacząć mówić, i ponownie, gdy skończysz. Po każdej odpowiedzi znów słucha samo.",
-    "local": "Twój głos zostaje w domu.",
     "remote": "Twój głos trafia do {{connection}}.",
     "readAloud": "Czytaj na głos",
     "stopReading": "Zakończ czytanie",
@@ -688,7 +664,6 @@
     "reasons": {
       "untrusted_content": "Asystent przeczytał w tym czacie treści z zewnątrz, na przykład strony internetowe lub wynik polecenia, które mogą próbować nakłonić go do wysłania twoich danych na zewnątrz. Sprawdź, czy o to właśnie prosisz.",
       "tool_default": "To narzędzie zawsze pyta przed uruchomieniem.",
-      "permission": "Administrator domu poprosił, aby to narzędzie pytało cię przed uruchomieniem.",
       "consequential": "Tego nie da się cofnąć albo działa w realnym świecie, więc pyta za każdym razem.",
       "device": "Wywołania twoich urządzeń i połączonych usług zawsze pytają o zgodę.",
       "task_proposal": "Asystent proponuje zadanie lub zmianę w zadaniu, które będzie działać samodzielnie, z wywołaniami, na które nie będzie pytać. Przeczytaj je przed zatwierdzeniem.",
@@ -700,7 +675,6 @@
       "approved": "Zatwierdzone raz",
       "denied": "Odmówione",
       "expired": "Wygasło",
-      "refused": "Wyłączone przez administratora domu",
       "inChat": "Dozwolone w tym czacie",
       "forTurn": "Dozwolone na tę turę",
       "granted": "Zezwolono temu zadaniu",
@@ -737,7 +711,6 @@
     "fromTool": "Ustawione dla tego narzędzia",
     "fromClass": "Z: {{name}}",
     "save": "Zapisz uprawnienia",
-    "lockedByAdmin": "Wyłączone przez administratora domu",
     "settings": {
       "default": "Domyślne",
       "allow": "Zezwalaj",
@@ -748,18 +721,13 @@
       "reads_private_data": "Czyta twoje dane",
       "ingests_untrusted": "Czyta treści z zewnątrz",
       "external_communication": "Wysyła dane na zewnątrz",
-      "irreversible": "Nie do cofnięcia",
-      "physical": "Działa w domu"
+      "irreversible": "Nie do cofnięcia"
     }
   },
   "egress": {
     "title": "Tylko modele lokalne",
-    "hint": "Modele lokalne działają na sprzęcie gospodarstwa domowego: twoje wiadomości nigdy nie opuszczają domu. Modele zdalne działają u dostawcy.",
     "own": "Używaj tylko modeli lokalnych",
     "ownHint": "Modele zdalne staną się dla ciebie niedostępne, w tym głos, jeśli działa zdalnie.",
-    "byHousehold": "Twoje gospodarstwo domowe używa tylko modeli lokalnych.",
-    "byAdmin": "Administrator domu wybrał dla ciebie tylko modele lokalne.",
-    "householdHint": "Po włączeniu nikt w gospodarstwie domowym nie może używać modeli zdalnych: wiadomości nie opuszczają domu.",
     "everyone": "Tylko modele lokalne dla wszystkich",
     "forUser": "Tylko modele lokalne",
     "forUserHint": "Ten użytkownik nie może używać modeli zdalnych. Nie może tego wyłączyć; może wybrać to samodzielnie."
@@ -792,7 +760,6 @@
     "continueWith": "Kontynuuj z {{name}}",
     "title": "Logowanie przez {{name}}",
     "titleWithout": "Dostawca tożsamości",
-    "hint": "Zaloguj się przez {{name}}, konto, którego twoje gospodarstwo domowe używa do swoich usług, bez wpisywania tutaj hasła.",
     "notLinked": "Niepowiązane",
     "notLinkedHint": "Powiąż swoje konto {{name}}, aby logować się nim. Hasło i klucze dostępu nadal będą działać.",
     "link": "Powiąż swoje konto {{name}}",
@@ -872,7 +839,6 @@
   },
   "members": {
     "title": "Członkowie",
-    "hint": "Osoby w gospodarstwie domowym. Członek, który zgubił urządzenie z passkey, może znowu się zalogować, gdy usuniesz jego passkey.",
     "noPasskeys": "Brak passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey",
@@ -896,8 +862,7 @@
     "initialPasswordHint": "Co najmniej 12 znaków. Przekaż je osobiście: zmienią je przy następnym logowaniu.",
     "role": "Rola",
     "roles": {
-      "member": "Członek",
-      "tenant_admin": "Administrator domu"
+      "member": "Członek"
     },
     "manage": "Zarządzaj: {{username}}",
     "open": "Zarządzaj",
@@ -910,7 +875,6 @@
     "stateDisabled": "Wyłączone: nie może się logować, a dane są zachowane.",
     "disable": "Wyłącz konto",
     "enable": "Włącz konto",
-    "lastAdmin": "Gospodarstwo domowe potrzebuje włączonego administratora.",
     "password": "Hasło",
     "passwordHint": "Gdy hasło zostanie zapomniane: nowe ustawia się przy następnym logowaniu, a wszystkie urządzenia użytkownika zostają wylogowane.",
     "reset": "Nadaj nowe początkowe hasło",
@@ -1056,8 +1020,6 @@
       "none": "Nie masz jeszcze żadnego serwera.",
       "noneHint": "Serwer MCP udostępnia asystentowi narzędzia usługi, takie jak Twój kalendarz, Twoja poczta czy Home Assistant. Dodaj serwer, połącz swoje konto i wybierz narzędzia, z których może korzystać.",
       "add": "Dodaj serwer",
-      "off": "Administrator domu wyłączył serwery MCP: Twoje serwery nie są używane i nie można dodać żadnego.",
-      "denied": "Administrator domu odebrał Ci dostęp do serwerów MCP: Twoje serwery nie są używane i nie można dodać żadnego.",
       "tools": "Narzędzia: {{tools}}",
       "noTools": "Nie wybrano jeszcze żadnego narzędzia.",
       "events": "Zdarzenia: {{events}}",
@@ -1098,7 +1060,6 @@
       "hint": "Jego adres obsługuje Streamable HTTP. Następnie połącz swoje konto, jeśli jest potrzebne, i wybierz jego narzędzia.",
       "name": "Nazwa",
       "address": "Adres",
-      "addressHint": "Na przykład https://mcp.example.com/mcp albo adres w sieci Twojego gospodarstwa domowego, który otworzył administrator domu, taki jak http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Proponowany na podstawie nazwy: małe litery, cyfry i pojedyncze podkreślenia. Model widzi jego narzędzia jako prefix__tool. Nie można go później zmienić.",
       "signIn": "Logowanie",
@@ -1166,13 +1127,12 @@
       },
       "useWithEvents": "Użyj wybranych narzędzi i zdarzeń"
     },
-    "household": {
+    "tenant": {
       "title": "Serwery MCP",
       "hint": "Każdy członek dodaje serwery, których używa, tylko dla siebie: nikt inny ich nie widzi, łącznie z administratorami.",
       "allowed": "Członkowie mogą używać serwerów MCP",
       "allowedHint": "Po wyłączeniu serwery nikogo nie są używane i nie można dodać żadnego.",
       "origins": "Wewnętrzne źródła",
-      "originsHint": "Adresy w sieci gospodarstwa domowego, pod którymi każdy członek może dodać serwer, na przykład adres Home Assistant. Zmienia je tylko administrator serwera.",
       "noOrigins": "Brak: serwery członków mają dostęp tylko do publicznych adresów https.",
       "origin": "Źródło",
       "originHint": "Na przykład http://homeassistant.local:8123: http lub https, host i port, i nic więcej.",
@@ -1367,7 +1327,6 @@
   },
   "budget": {
     "title": "Budżet",
-    "hint": "Ograniczenia zużycia przez zapytania użytkownika {{name}}: modele zdalne kosztują pieniądze, a lokalne obciążają sprzęt gospodarstwa domowego, mierzony w tokenach. Okres zaczyna się o północy według czasu tego urządzenia, w strefie {{zone}}.",
     "cost": "Limit kosztów ({{currency}})",
     "costHint": "Dotyczy modeli zdalnych. Puste pole oznacza brak limitu.",
     "costPeriod": "Okres limitu kosztów",
@@ -1397,8 +1356,7 @@
       }
     },
     "until": "Zacznie się od nowa {{until}}.",
-    "warning": "Wykorzystano {{share}}. Zacznie się od nowa {{until}}.",
-    "exhausted": "Budżet ustawiony przez administratora domu został wyczerpany: {{share}}. Do {{until}} nic więcej nie zostanie wysłane."
+    "warning": "Wykorzystano {{share}}. Zacznie się od nowa {{until}}."
   },
   "devices": {
     "title": "Urządzenia",
@@ -1502,7 +1460,6 @@
     "releasesHint": "Co przynosi każda wersja, jakie poprawki zawiera i co zrobić przed aktualizacją.",
     "releases": "Wydania i lista zmian",
     "privacyTitle": "Sibillo nigdy nie sprawdza aktualizacji",
-    "privacy": "Sibillo sam z siebie nigdy nie sprawdza nowych wersji: nie wysyła niczego do projektu ani do nikogo innego, aby chronić prywatność gospodarstwa domowego. Sprawdzanie zależy od ciebie: od czasu do czasu zerkaj na wydania, zwłaszcza na poprawki bezpieczeństwa.",
     "howTitle": "Jak zaktualizować",
     "how": "Na serwerze, w katalogu instalacji:",
     "newCompose": "Gdy wydanie wymaga nowego pliku Compose, Sibillo zatrzyma się, zanim cokolwiek zmieni, i poinformuje o tym. To polecenie zapisuje nowy plik i zachowuje twoje ustawienia; następnie uruchom ponownie:"

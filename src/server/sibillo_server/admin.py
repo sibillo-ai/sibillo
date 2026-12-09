@@ -141,7 +141,7 @@ async def update_user(
                 ),
                 {"id": user_id, "role": body.role, "disabled": body.disabled},
             )
-            # The household keeps an administrator (ADR-0131).
+            # The tenant keeps an administrator (ADR-0131).
             admins = (
                 await connection.execute(
                     text("SELECT count(*) FROM users WHERE role = 'tenant_admin' AND disabled_at IS NULL")

@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Croeso'n ôl",
-    "subtitle": "Mewngofnoda i'th aelwyd.",
     "username": "Enw defnyddiwr",
     "password": "Cyfrinair",
     "submit": "Mewngofnodi",
@@ -158,7 +157,6 @@
     "send": "Anfon",
     "stop": "Stopio",
     "chatOnly": "Dim ond sgwrsio y gall y model hwn: ni all chwilio, darllen na ysgrifennu ffeiliau, na rhedeg gorchmynion.",
-    "noModel": "Nid oes model wedi'i osod eto. Gall gweinyddwr yr aelwyd ychwanegu un yn y Gosodiadau.",
     "refused": "Mae model y sgwrs hon yn rhedeg o bell, a dim ond modelau lleol sy'n cael eu caniatáu. Dewisa fodel lleol i barhau.",
     "chooseModel": "Dewisa fodel"
   },
@@ -171,11 +169,7 @@
     "searchPlaceholder_few": "Chwilio'r {{count}} model",
     "searchPlaceholder_many": "Chwilio'r {{count}} model",
     "searchPlaceholder_other": "Chwilio'r holl {{count}} model",
-    "local": "Yn rhedeg gartref",
     "remote": "Pell",
-    "runsLocally": "Yn rhedeg ar dy weinydd cartref",
-    "runsRemotely": "Yn rhedeg o bell, ar {{connection}}: mae dy eiriau’n gadael yr aelwyd",
-    "free": "Am ddim · yn rhedeg gartref",
     "price": "${{input}} i mewn · ${{output}} allan am bob miliwn o docynnau",
     "unknownPrice": "Pris heb ei wybod",
     "chatOnly": "Sgwrs yn unig",
@@ -265,12 +259,8 @@
     "backToSettings": "Yn ôl i’r gosodiadau",
     "backToConversations": "Yn ôl i’r ymddiddanion",
     "yours": "Eiddot ti",
-    "household": "Aelwyd",
-    "householdNote": "Mae’r gosodiadau hyn yn berthnasol i bob defnyddiwr ar yr aelwyd. Dim ond gweinyddwyr yr aelwyd sy’n eu gweld.",
     "models": "Modelau",
     "appearance": "Ymddangosiad",
-    "defaultModel": "Model rhagosodedig yr aelwyd",
-    "defaultHint": "Mae ymddiddanion newydd yn dechrau gyda’r model hwn, oni bai bod defnyddiwr wedi dewis rhagosodiad ei hun. Gall unrhyw un ar yr aelwyd newid modelau mewn ymddiddan.",
     "noDefault": "Dim model rhagosodedig",
     "voice": "Llais",
     "voiceHint": "Pa fodelau sy’n troi troeon llafar yn destun ac yn darllen atebion yn uchel. Heb y rhain, mae’r llais i ffwrdd.",
@@ -286,7 +276,6 @@
     "servedWindow": "Mae’r gweinydd yn rhedeg {{model}} gyda ffenestr gyd-destun o {{served}} tocyn, sy’n llai na {{configured}} tocyn y cysylltiad hwn, felly bydd ymddiddanion hir yn cael eu cywasgu’n gynt ac ni fydd lle i rai ceisiadau.",
     "servedWindowFix": "I roi {{configured}} tocyn iddo, gosod OLLAMA_CONTEXT_LENGTH={{configured}} ar weinydd Ollama ac ailgychwyn ef, neu ostwng ffenestr gyd-destun y cysylltiad hwn i gyd-fynd.",
     "noConnections": "Dim cysylltiadau eto.",
-    "noConnectionsHint": "Mae cysylltiad â darparwr model, neu â gweinydd model yn dy gartref, yn dod â’i fodelau i bawb ar yr aelwyd.",
     "add": "Ychwanegu cysylltiad",
     "modelCount_zero": "{{count}} model",
     "modelCount_one": "{{count}} model",
@@ -294,7 +283,6 @@
     "modelCount_few": "{{count}} model",
     "modelCount_many": "{{count}} model",
     "modelCount_other": "{{count}} model",
-    "local": "Yn rhedeg gartref",
     "remote": "Pell",
     "test": "Profi",
     "remove": "Tynnu",
@@ -325,9 +313,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM neu LM Studio, fel http://192.168.1.10:11434/v1. Dim ond gweinyddwr y gweinydd sy’n gallu defnyddio cyfeiriadau ar dy rwydwaith.",
     "apiKey": "Allwedd API",
     "apiKeyOptional": "Allwedd API (dewisol)",
-    "apiKeyHint": "Crëa un ar openrouter.ai, o dan Allweddi. Bydd pob model OpenRouter ar gael i'r aelwyd, y rhai a ddefnyddir amlaf yn gyntaf.",
     "where": "Lle mae'n rhedeg",
-    "atHome": "Ar galedwedd yr aelwyd",
     "elsewhere": "Gan ddarparwr",
     "test": "Profi'r cysylltiad",
     "testing": "Yn profi'r cysylltiad…",
@@ -369,8 +355,6 @@
       "name_not_found": "Ni all y gweinydd hwn ddod o hyd i'r enw hwnnw. Defnyddia gyfeiriad IP y peiriant, neu rho enw sefydlog iddo yn dy router.",
       "connection_refused": "Mae'r peiriant yn ateb, ond nid oes rhaglen yn gwrando ar y porth hwnnw. Gwiria fod y gweinydd model yn rhedeg ac yn gwrando ar y rhwydwaith: mae Ollama yn gwrando ar 127.0.0.1 yn unig oni bai bod OLLAMA_HOST wedi'i osod i 0.0.0.0.",
       "timeout": "Mae'n bosibl bod y peiriant wedi'i ddiffodd neu'n cysgu, neu fod firewall yn gollwng y cysylltiad. Gwiria fod y gweinydd hwn yn gallu ei gyrraedd.",
-      "tls_untrusted": "Ar dy rwydwaith cartref, defnyddia http:// yn lle hynny, neu rho dystysgrif i'r gweinydd gan awdurdod dibynadwy.",
-      "address_not_allowed": "Dim ond cyfeiriadau https cyhoeddus sy'n cael eu caniatáu, oni bai bod gweinyddwr y gweinydd yn gosod y cyfeiriad: mae ceisiadau'n gadael o'r gweinydd ac ni ddylent gyrraedd dy rwydwaith cartref.",
       "http_error": "Gwiria'r cyfeiriad: mae'r rhan fwyaf o weinyddion yn disgwyl /v1 ar y diwedd, fel http://192.168.1.10:11434/v1.",
       "unauthorized": "Copïa'r allwedd eto. Ar gyfer OpenRouter, mae allweddi'n dechrau gyda sk-or-, ac mae allwedd wedi'i dileu neu wedi'i hanalluogi yn peidio â gweithio.",
       "not_a_model_server": "Gwiria'r cyfeiriad: mae'n cyrraedd rhywbeth arall, fel tudalen router."
@@ -394,7 +378,6 @@
     "notFound": "Nid yw'r ymddiddan hwn yn bodoli.",
     "dismiss": "Cau",
     "openSettings": "Agor gosodiadau",
-    "model_unavailable": "Ni ellir defnyddio model yr ymddiddan. Dewisa fodel arall yn y blwch neges, neu ofyn i weinyddwr yr aelwyd wirio ei gysylltiad yn y Gosodiadau.",
     "model_request_failed": "Gwrthododd y model y cais neu methodd ag ateb. Ceisia eto, neu dewisa fodel arall yn y blwch neges.",
     "model_refused": "Gwrthododd y model ateb y cais hwn. Ail-eiria dy neges, neu dewisa fodel arall yn y blwch neges. Dywedodd:",
     "sandbox_unavailable": "Ni ellid cychwyn dy weithle. Ceisia eto mewn munud; os bydd yn parhau i fethu, dywed wrth weinyddwr y gweinydd.",
@@ -404,9 +387,7 @@
     "network": "Ni ellir cyrraedd y gweinydd. Gwiria dy gysylltiad a cheisia eto.",
     "model_egress_refused": "Mae model y sgwrs hon yn rhedeg o bell, a dim ond modelau lleol sy'n cael eu caniatáu, felly ni anfonwyd dim. Dewisa fodel lleol yn y blwch neges.",
     "model_tool_misuse": "Parhaodd y model i ddefnyddio un o'i offerynnau yn anghywir, felly ni allai fynd ymlaen. Ceisia eto, neu dewisa fodel arall yn y blwch neges.",
-    "model_context_exceeded": "Rhedodd y model allan o le cyn iddo allu ateb: nid yw'r ymddiddan yn ffitio yn ei ffenestr gyd-destun mwyach. Dechraua ymddiddan newydd, dewisa fodel arall, neu gofyn i weinyddwr yr aelwyd roi ffenestr gyd-destun fwy i weinydd y model (ar gyfer Ollama, num_ctx).",
-    "run_step_limit": "Stopiodd y cynorthwyydd ar ôl llawer o gamau, cyn iddo orffen. Gofynna iddo barhau, ac mae'n mynd ymlaen o'r lle y stopiodd.",
-    "budget_exhausted": "Mae'r gyllideb a osododd gweinyddwr yr aelwyd ar dy gyfer wedi'i defnyddio i gyd, felly ni anfonwyd dim. Gofyn iddyn nhw ei chynyddu, neu aros tan y cyfnod nesaf."
+    "run_step_limit": "Stopiodd y cynorthwyydd ar ôl llawer o gamau, cyn iddo orffen. Gofynna iddo barhau, ac mae'n mynd ymlaen o'r lle y stopiodd."
   },
   "update": {
     "ready": "Mae fersiwn newydd o Sibillo yn barod",
@@ -420,7 +401,6 @@
     "context": "Cyd-destun a ddefnyddiwyd",
     "contextValue": "Cyd-destun {{used}} o {{size}} tocyn · {{percent}}%",
     "page": "Defnydd",
-    "hint": "Beth mae dy geisiadau i'r modelau wedi'i ddefnyddio, a faint sydd ar ôl o'r gyllideb a osododd gweinyddwr yr aelwyd ar dy gyfer.",
     "title": "Defnydd",
     "noBudget": "Dim cyllideb: does dim byd wedi'i gyfyngu.",
     "usedOf": "{{used}} o {{limit}}",
@@ -511,9 +491,6 @@
     "title": "Cynorthwyydd",
     "hint": "Sut mae dy ymddiddanion newydd yn dechrau. Gall pob ymddiddan newid y rhain yn ei osodiadau ei hun.",
     "model": "Dy fodel diofyn",
-    "modelHint": "Ar gyfer dy sgyrsiau newydd, mae'n cymryd lle model diofyn yr aelwyd, sy'n gymwys pan na fyddi'n dewis un.",
-    "householdModel": "Diofyn yr aelwyd: {{name}}",
-    "noHouseholdModel": "Nid oes gan yr aelwyd fodel diofyn",
     "language": "Iaith",
     "languageHint": "Yr iaith y mae'r cynorthwyydd yn ateb ynddi, oni bai dy fod yn ysgrifennu mewn un arall neu'n gofyn amdani.",
     "languageOfMessages": "Iaith dy negeseuon",
@@ -634,7 +611,6 @@
     "handsFree": "Dwylo rhydd",
     "leave": "Gadael dwylo rhydd",
     "hint": "Tapia'r botwm, neu gwasga fotwm trac nesaf dy glustffonau neu dy gar, i ddechrau siarad, ac eto pan fyddi'n gorffen. Ar ôl pob ateb, mae'n gwrando eto ar ei ben ei hun.",
-    "local": "Mae dy lais yn aros gartref.",
     "remote": "Mae dy lais yn mynd i {{connection}}.",
     "readAloud": "Darllen yn uchel",
     "stopReading": "Stopio darllen",
@@ -710,7 +686,6 @@
     "reasons": {
       "untrusted_content": "Mae'r cynorthwyydd wedi darllen cynnwys o rywle arall yn y sgwrs hon, fel tudalennau gwe neu allbwn gorchmynion, a allai fod yn ceisio ei ddwyn i anfon eich data allan. Gwiriwch mai hyn a ofynnoch amdano.",
       "tool_default": "Mae'r offeryn hwn bob amser yn gofyn cyn iddo redeg.",
-      "permission": "Gofynnodd gweinyddwr eich aelwyd fod yr offeryn hwn yn gofyn i chi cyn iddo redeg.",
       "consequential": "Ni ellir dadwneud hyn, neu mae'n gweithredu yn y byd go iawn, felly mae'n gofyn bob tro.",
       "device": "Mae galwadau at eich dyfeisiau a'ch gwasanaethau cysylltiedig bob amser yn gofyn.",
       "task_proposal": "Mae'r cynorthwyydd yn cynnig tasg, neu newid i dasg, sy'n rhedeg ar ei phen ei hun gyda'r galwadau y caiff eu gwneud heb ofyn. Darllenwch hi cyn cymeradwyo.",
@@ -722,7 +697,6 @@
       "approved": "Cymeradwywyd unwaith",
       "denied": "Gwrthodwyd",
       "expired": "Wedi dod i ben",
-      "refused": "Wedi'i ddiffodd gan weinyddwr eich aelwyd",
       "inChat": "Wedi caniatáu yn y sgwrs hon",
       "forTurn": "Wedi caniatáu ar gyfer y tro hwn",
       "granted": "Wedi'i ganiatáu i'r dasg hon",
@@ -759,7 +733,6 @@
     "fromTool": "Wedi'i osod ar gyfer yr offeryn hwn",
     "fromClass": "O: {{name}}",
     "save": "Cadw caniatadau",
-    "lockedByAdmin": "Wedi'i ddiffodd gan weinyddwr eich aelwyd",
     "settings": {
       "default": "Rhagosodiad",
       "allow": "Caniatáu",
@@ -770,18 +743,13 @@
       "reads_private_data": "Yn darllen eich data",
       "ingests_untrusted": "Yn darllen cynnwys o rywle arall",
       "external_communication": "Yn anfon data allan",
-      "irreversible": "Ni ellir ei ddadwneud",
-      "physical": "Yn gweithredu yn y tŷ"
+      "irreversible": "Ni ellir ei ddadwneud"
     }
   },
   "egress": {
     "title": "Modelau lleol yn unig",
-    "hint": "Mae modelau lleol yn rhedeg ar galedwedd yr aelwyd ei hun: nid yw eich negeseuon byth yn gadael y tŷ. Mae modelau pell yn rhedeg gyda darparwr.",
     "own": "Defnyddio fodelau lleol yn unig",
     "ownHint": "Bydd modelau pell yn dod yn anarferadwy i chi, gan gynnwys llais pan fo'n rhedeg o bell.",
-    "byHousehold": "Mae eich aelwyd yn defnyddio fodelau lleol yn unig.",
-    "byAdmin": "Mae gweinyddwr eich aelwyd wedi dewis modelau lleol yn unig i chi.",
-    "householdHint": "Pan fo hyn ymlaen, ni all neb yn yr aelwyd ddefnyddio modelau pell: nid yw eu negeseuon byth yn gadael y tŷ.",
     "everyone": "Modelau lleol yn unig i bawb",
     "forUser": "Modelau lleol yn unig",
     "forUserHint": "Ni all y defnyddiwr hwn ddefnyddio modelau pell. Ni all ei ddiffodd; gall ei ddewis ei hun."
@@ -814,7 +782,6 @@
     "continueWith": "Parhau gyda {{name}}",
     "title": "Mewngofnodi gyda {{name}}",
     "titleWithout": "Darparwr hunaniaeth",
-    "hint": "Mewngofnoda drwy {{name}}, y cyfrif y mae dy aelwyd yn ei ddefnyddio ar gyfer ei wasanaethau, heb deipio dy gyfrinair yma.",
     "notLinked": "Heb ei gysylltu",
     "notLinkedHint": "Cysyllta dy gyfrif {{name}} i fewngofnodi gyda fo. Mae dy gyfrinair a'th passkeys yn parhau i weithio.",
     "link": "Cysylltu dy gyfrif {{name}}",
@@ -894,7 +861,6 @@
   },
   "members": {
     "title": "Aelodau",
-    "hint": "Pobl yr aelwyd. Gall aelod sydd wedi colli'r ddyfais gyda'r passkey fewngofnodi eto ar ôl i ti dynnu eu passkeys.",
     "noPasskeys": "Dim passkeys",
     "passkeys_zero": "{{count}} passkey",
     "passkeys_one": "{{count}} passkey",
@@ -920,8 +886,7 @@
     "initialPasswordHint": "O leiaf 12 nod. Rho fe iddyn nhw dy hun: byddan nhw'n ei newid y tro nesaf maen nhw'n mewngofnodi.",
     "role": "Rôl",
     "roles": {
-      "member": "Aelod",
-      "tenant_admin": "Gweinyddwr yr aelwyd"
+      "member": "Aelod"
     },
     "manage": "Rheoli {{username}}",
     "open": "Rheoli",
@@ -934,7 +899,6 @@
     "stateDisabled": "Wedi'i analluogi: ni all fewngofnodi, ac mae eu data'n cael ei gadw.",
     "disable": "Analluogi'r cyfrif",
     "enable": "Galluogi'r cyfrif",
-    "lastAdmin": "Mae angen gweinyddwr gweithredol ar yr aelwyd.",
     "password": "Cyfrinair",
     "passwordHint": "Os ydyn nhw wedi anghofio: maen nhw'n dewis un newydd y tro nesaf maen nhw'n mewngofnodi, ac mae pob dyfais o'u heiddo'n cael ei hallgofnodi.",
     "reset": "Rhoi cyfrinair cychwynnol newydd",
@@ -1088,8 +1052,6 @@
       "none": "Dim gweinydd eto.",
       "noneHint": "Mae gweinydd MCP yn dod ag offerynnau gwasanaeth — fel dy galendr, dy e-bost neu Home Assistant — at y cynorthwyydd. Ychwanega un, cysyllta dy gyfrif a dewisa'r offerynnau y caiff y cynorthwyydd eu defnyddio.",
       "add": "Ychwanegu gweinydd",
-      "off": "Mae gweinyddwr dy aelwyd wedi diffodd gweinyddwyr MCP: ni ddefnyddir dy weinyddwyr, ac ni ellir ychwanegu'r un.",
-      "denied": "Mae gweinyddwr dy aelwyd wedi tynnu gweinyddwyr MCP oddi arnat: ni ddefnyddir dy weinyddwyr, ac ni ellir ychwanegu'r un.",
       "tools": "Offerynnau: {{tools}}",
       "noTools": "Dim offeryn wedi'i ddewis eto.",
       "events": "Digwyddiadau: {{events}}",
@@ -1130,7 +1092,6 @@
       "hint": "Mae ei gyfeiriad yn defnyddio Streamable HTTP. Nesaf, cysyllta dy gyfrif, os oes angen un, a dewisa ei offerynnau.",
       "name": "Enw",
       "address": "Cyfeiriad",
-      "addressHint": "Fel https://mcp.example.com/mcp, neu gyfeiriad ar rwydwaith dy aelwyd y mae ei gweinyddwr wedi'i agor, fel http://homeassistant.local:8123/api/mcp.",
       "prefix": "Rhagddodiad",
       "prefixHint": "Cynigir o'r enw: llythrennau bach, digidau a thanlinellau sengl. Mae'r model yn gweld ei offerynnau fel prefix__tool. Ni ellir ei newid yn nes ymlaen.",
       "signIn": "Mewngofnodi",
@@ -1198,13 +1159,12 @@
       },
       "useWithEvents": "Defnyddio'r offerynnau a'r digwyddiadau a ddewiswyd"
     },
-    "household": {
+    "tenant": {
       "title": "Gweinyddwyr MCP",
       "hint": "Mae pob aelod yn ychwanegu'r gweinyddwyr y mae'n eu defnyddio, ar ei gyfer ei hun yn unig: does neb arall yn eu gweld, gan gynnwys gweinyddwyr yr aelwyd.",
       "allowed": "Caiff aelodau ddefnyddio gweinyddwyr MCP",
       "allowedHint": "Pan gaiff ei ddiffodd, ni ddefnyddir gweinyddwyr neb, ac ni ellir ychwanegu'r un.",
       "origins": "Tarddiadau mewnol",
-      "originsHint": "Cyfeiriadau ar rwydwaith yr aelwyd lle caiff pob aelod ychwanegu gweinydd, fel un Home Assistant. Dim ond gweinyddwr y gweinydd sy'n eu newid.",
       "noOrigins": "Dim un: dim ond cyfeiriadau https cyhoeddus y mae gweinyddwyr aelodau'n eu cyrraedd.",
       "origin": "Tarddiad",
       "originHint": "Fel http://homeassistant.local:8123: http neu https, gwesteiwr a phorth, a dim byd arall.",
@@ -1419,7 +1379,6 @@
   },
   "budget": {
     "title": "Cyllideb",
-    "hint": "Cyfyngiadau ar yr hyn y mae ceisiadau {{name}} yn ei ddefnyddio: mae modelau pell yn costio arian, a chaledwedd yr aelwyd yn rhedeg y rhai lleol, wedi'i gyfrif mewn tocynnau. Mae cyfnod yn dechrau am hanner nos ym parth amser y ddyfais hon, {{zone}}.",
     "cost": "Terfyn cost ({{currency}})",
     "costHint": "Ar fodelau pell. Gwag am ddim terfyn.",
     "costPeriod": "Cyfnod y terfyn cost",
@@ -1449,8 +1408,7 @@
       }
     },
     "until": "Mae'n ailddechrau ar {{until}}.",
-    "warning": "Rwyt ti wedi defnyddio {{share}}. Mae'n ailddechrau ar {{until}}.",
-    "exhausted": "Mae'r gyllideb a osododd gweinyddwr yr aelwyd wedi'i defnyddio i gyd: {{share}}. Ni anfonir rhagor tan {{until}}."
+    "warning": "Rwyt ti wedi defnyddio {{share}}. Mae'n ailddechrau ar {{until}}."
   },
   "devices": {
     "title": "Dyfeisiau",
@@ -1556,7 +1514,6 @@
     "releasesHint": "Beth mae pob fersiwn yn ei gynnig, ei atgyweiriadau a beth i'w wneud cyn diweddaru.",
     "releases": "Datganiadau a'r log newidiadau",
     "privacyTitle": "Dydy Sibillo byth yn chwilio am ddiweddariadau",
-    "privacy": "Dydy Sibillo byth yn chwilio am fersiynau newydd ar ei ben ei hun: nid yw'n anfon dim at y prosiect nac at neb arall, er mwyn parchu preifatrwydd yr aelwyd. Ti sydd i wirio: edrych ar y datganiadau o bryd i'w gilydd, yn enwedig am atgyweiriadau diogelwch.",
     "howTitle": "Sut i ddiweddaru",
     "how": "Ar y gweinydd, yn ffolder y gosodiad:",
     "newCompose": "Pan fydd datganiad angen ffeil Compose newydd, mae Sibillo yn stopio cyn newid dim ac yn dweud hynny. Mae'r gorchymyn hwn yn ysgrifennu'r ffeil newydd ac yn cadw dy osodiadau; yna dechreua eto:"

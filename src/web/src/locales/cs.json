@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Vítej zpět",
-    "subtitle": "Přihlas se do své domácnosti.",
     "username": "Uživatelské jméno",
     "password": "Heslo",
     "submit": "Přihlásit se",
@@ -158,7 +157,6 @@
     "send": "Odeslat",
     "stop": "Zastavit",
     "chatOnly": "Tento model umí jen chatovat: neumí hledat, číst ani zapisovat soubory ani spouštět příkazy.",
-    "noModel": "Zatím není nastavený žádný model. Správce domácnosti může nějaký přidat v Nastavení.",
     "refused": "Model tohoto chatu běží vzdáleně, ale povolené jsou jen lokální modely. Pokračuj výběrem lokálního modelu.",
     "chooseModel": "Vybrat model"
   },
@@ -169,11 +167,7 @@
     "searchPlaceholder_few": "Hledat ve všech {{count}} modelech",
     "searchPlaceholder_many": "Hledat v {{count}} modelu",
     "searchPlaceholder_other": "Hledat ve všech {{count}} modelech",
-    "local": "Běží doma",
     "remote": "Vzdálený",
-    "runsLocally": "Běží na tvém domácím serveru",
-    "runsRemotely": "Běží vzdáleně, u {{connection}}: tvá slova opouštějí domácnost",
-    "free": "Zdarma · běží doma",
     "price": "Vstup {{input}} $ · výstup {{output}} $ za milion tokenů",
     "unknownPrice": "Cena není známa",
     "chatOnly": "Jen chat",
@@ -261,12 +255,8 @@
     "backToSettings": "Zpět do nastavení",
     "backToConversations": "Zpět do konverzací",
     "yours": "Tvoje",
-    "household": "Domácnost",
-    "householdNote": "Tato nastavení platí pro všechny uživatele domácnosti. Vidí je jen její správci.",
     "models": "Modely",
     "appearance": "Vzhled",
-    "defaultModel": "Výchozí model domácnosti",
-    "defaultHint": "Nové konverzace začínají s tímto modelem, pokud si uživatel nezvolil vlastní výchozí model. Kdokoli v domácnosti může v konverzaci přepnout model.",
     "noDefault": "Žádný výchozí model",
     "voice": "Hlas",
     "voiceHint": "Které modely převádějí mluvené vstupy na text a předčítají odpovědi. Bez nich je hlas vypnutý.",
@@ -282,13 +272,11 @@
     "servedWindow": "Server spouští {{model}} s kontextovým oknem {{served}} tokenů, menším než je {{configured}} tohoto připojení, takže dlouhé konverzace se dříve zkracují a některé požadavky se nevejdou.",
     "servedWindowFix": "Chceš-li mu dát {{configured}} tokenů, nastav na serveru Ollama OLLAMA_CONTEXT_LENGTH={{configured}} a restartuj ho, nebo sniž kontextové okno tohoto připojení, aby odpovídalo.",
     "noConnections": "Zatím žádná připojení.",
-    "noConnectionsHint": "Připojení k poskytovateli modelů nebo k modelovému serveru u tebe doma přináší jeho modely všem v domácnosti.",
     "add": "Přidat připojení",
     "modelCount_one": "{{count}} model",
     "modelCount_few": "{{count}} modely",
     "modelCount_many": "{{count}} modelu",
     "modelCount_other": "{{count}} modelů",
-    "local": "Běží doma",
     "remote": "Vzdálený",
     "test": "Otestovat",
     "remove": "Odebrat",
@@ -319,9 +307,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM nebo LM Studio, například http://192.168.1.10:11434/v1. Adresy ve tvé síti fungují jen pro správce serveru.",
     "apiKey": "API klíč",
     "apiKeyOptional": "API klíč (nepovinný)",
-    "apiKeyHint": "Vytvoř si ho na openrouter.ai v sekci Keys. Všechny modely OpenRouter budou domácnosti k dispozici, nejpoužívanější první.",
     "where": "Kde běží",
-    "atHome": "Na hardwaru domácnosti",
     "elsewhere": "U poskytovatele",
     "test": "Otestovat připojení",
     "testing": "Testuji připojení…",
@@ -359,8 +345,6 @@
       "name_not_found": "Tento server ten název nenajde. Použij IP adresu stroje, nebo mu v routeru přiřaď pevné jméno.",
       "connection_refused": "Stroj odpovídá, ale na tom portu nic neposlouchá. Zkontroluj, že server s modely běží a poslouchá na síti: Ollama poslouchá jen na 127.0.0.1, pokud není OLLAMA_HOST nastaven na 0.0.0.0.",
       "timeout": "Stroj může být vypnutý nebo spí, nebo firewall zahazuje spojení. Zkontroluj, že se na něj tento server dostane.",
-      "tls_untrusted": "Ve své domácí síti použij raději http://, nebo serveru dej certifikát od důvěryhodné autority.",
-      "address_not_allowed": "Povoleny jsou jen veřejné https adresy, pokud adresu nenastaví správce serveru: požadavky odcházejí ze serveru a nesmí se dostat do tvé domácí sítě.",
       "http_error": "Zkontroluj adresu: většina serverů očekává na konci /v1, například http://192.168.1.10:11434/v1.",
       "unauthorized": "Zkopíruj klíč znovu. U OpenRouteru začínají klíče na sk-or- a smazaný nebo zakázaný klíč přestane fungovat.",
       "not_a_model_server": "Zkontroluj adresu: dostaneš se na něco jiného, třeba na stránku routeru."
@@ -384,7 +368,6 @@
     "notFound": "Tato konverzace neexistuje.",
     "dismiss": "Zavřít",
     "openSettings": "Otevřít nastavení",
-    "model_unavailable": "Model této konverzace nelze použít. Vyber v poli pro zprávu jiný model, nebo požádej správce domácnosti, aby zkontroloval jeho připojení v Nastavení.",
     "model_request_failed": "Model požadavek odmítl nebo neodpověděl. Zkus to znovu, nebo v poli pro zprávu vyber jiný model.",
     "model_refused": "Model odmítl na tento požadavek odpovědět. Přeformuluj zprávu, nebo v poli pro zprávu vyber jiný model. Řekl:",
     "sandbox_unavailable": "Tvůj pracovní prostor se nepodařilo spustit. Zkus to znovu za minutu; pokud to bude selhávat dál, řekni to správci serveru.",
@@ -394,9 +377,7 @@
     "network": "Na server se nedá dostat. Zkontroluj připojení a zkus to znovu.",
     "model_egress_refused": "Model tohoto chatu běží vzdáleně a povoleny jsou jen lokální modely, takže se nic neodeslalo. V poli pro zprávu vyber lokální model.",
     "model_tool_misuse": "Model stále používal jeden ze svých nástrojů špatně, a tak nemohl pokračovat. Zkus to znovu, nebo v poli pro zprávu vyber jiný model.",
-    "model_context_exceeded": "Modelu došlo místo, než mohl odpovědět: konverzace se už nevejde do jeho kontextového okna. Začni novou konverzaci, vyber jiný model, nebo požádej správce domácnosti, aby serveru modelu zvětšil kontextové okno (u Ollamy num_ctx).",
-    "run_step_limit": "Asistent se zastavil po mnoha krocích, ještě než dokončil práci. Požádej ho, aby pokračoval, a on naváže tam, kde přestal.",
-    "budget_exhausted": "Rozpočet, který pro tebe nastavil správce domácnosti, je vyčerpán, takže nic nebylo odesláno. Požádej ho, ať ho zvýší, nebo počkej na další období."
+    "run_step_limit": "Asistent se zastavil po mnoha krocích, ještě než dokončil práci. Požádej ho, aby pokračoval, a on naváže tam, kde přestal."
   },
   "update": {
     "ready": "Je připravena nová verze Sibillo",
@@ -410,7 +391,6 @@
     "context": "Využitý kontext",
     "contextValue": "Kontext {{used}} z {{size}} tokenů · {{percent}} %",
     "page": "Využití",
-    "hint": "Co tvoje žádosti spotřebovaly z modelů a kolik zbývá z rozpočtu, který pro tebe nastavil správce domácnosti.",
     "title": "Využití",
     "noBudget": "Bez rozpočtu: nic není omezeno.",
     "usedOf": "{{used}} z {{limit}}",
@@ -495,9 +475,6 @@
     "title": "Asistent",
     "hint": "Jak začínají tvé nové konverzace. Každá konverzace si je může upravit ve vlastním nastavení.",
     "model": "Tvůj výchozí model",
-    "modelHint": "Pro tvé nové chaty přebíjí výchozí model domácnosti, který platí, dokud si žádný nezvolíš.",
-    "householdModel": "Výchozí model domácnosti: {{name}}",
-    "noHouseholdModel": "Domácnost nemá výchozí model",
     "language": "Jazyk",
     "languageHint": "Jazyk, kterým asistent odpovídá, pokud mu nepíšeš jiným nebo o jiný nepožádáš.",
     "languageOfMessages": "Jazyk tvých zpráv",
@@ -618,7 +595,6 @@
     "handsFree": "Hlasový režim",
     "leave": "Opustit hlasový režim",
     "hint": "Klepni na tlačítko, nebo stiskni tlačítko další skladby na sluchátkách či v autě, a začneš mluvit; až skončíš, stiskni ho znovu. Po každé odpovědi začne samo znovu poslouchat.",
-    "local": "Tvůj hlas zůstává doma.",
     "remote": "Tvůj hlas jde do {{connection}}.",
     "readAloud": "Přečíst nahlas",
     "stopReading": "Zastavit čtení",
@@ -688,7 +664,6 @@
     "reasons": {
       "untrusted_content": "Asistent v tomto chatu načetl obsah odjinud, třeba webové stránky nebo výstup z příkazu, a ten se ho může snažit navést k tomu, aby tvá data poslal ven. Zkontroluj, že to odpovídá tvému zadání.",
       "tool_default": "Tento nástroj se před spuštěním vždy nejdřív zeptá.",
-      "permission": "Správce tvé domácnosti nastavil, aby se tě tento nástroj před spuštěním zeptal.",
       "consequential": "Tohle se nedá vrátit zpět nebo to působí v reálném světě, a tak se ptá pokaždé.",
       "device": "Volání na tvá zařízení a připojené služby se ptají vždy.",
       "task_proposal": "Asistent navrhuje úlohu nebo její změnu, která poběží sama s voláními, jež může dělat bez ptaní. Přečti si ji, než ji schválíš.",
@@ -700,7 +675,6 @@
       "approved": "Schváleno jednou",
       "denied": "Zamítnuto",
       "expired": "Vypršelo",
-      "refused": "Vypnuto správcem tvé domácnosti",
       "inChat": "Povoleno v tomto chatu",
       "forTurn": "Povoleno pro tento tah",
       "granted": "Povoleno této úloze",
@@ -737,7 +711,6 @@
     "fromTool": "Nastaveno pro tento nástroj",
     "fromClass": "Z: {{name}}",
     "save": "Uložit oprávnění",
-    "lockedByAdmin": "Vypnuto správcem tvé domácnosti",
     "settings": {
       "default": "Výchozí",
       "allow": "Povolit",
@@ -748,18 +721,13 @@
       "reads_private_data": "Čte tvá data",
       "ingests_untrusted": "Čte obsah odjinud",
       "external_communication": "Posílá data ven",
-      "irreversible": "Nedá se vrátit zpět",
-      "physical": "Působí v domě"
+      "irreversible": "Nedá se vrátit zpět"
     }
   },
   "egress": {
     "title": "Jen lokální modely",
-    "hint": "Lokální modely běží na vlastním hardwaru domácnosti: tvé zprávy nikdy neopustí dům. Vzdálené modely běží u poskytovatele.",
     "own": "Používat jen lokální modely",
     "ownHint": "Vzdálené modely pro tebe budou nedostupné, včetně hlasu, pokud běží vzdáleně.",
-    "byHousehold": "Tvá domácnost používá jen lokální modely.",
-    "byAdmin": "Správce tvé domácnosti pro tebe zvolil jen lokální modely.",
-    "householdHint": "Když je zapnuto, nikdo v domácnosti nemůže používat vzdálené modely: jeho zprávy nikdy neopustí dům.",
     "everyone": "Jen lokální modely pro všechny",
     "forUser": "Jen lokální modely",
     "forUserHint": "Tento uživatel nemůže používat vzdálené modely. Nemůže to vypnout, ale může si to zvolit i dobrovolně."
@@ -792,7 +760,6 @@
     "continueWith": "Pokračovat přes {{name}}",
     "title": "Přihlášení přes {{name}}",
     "titleWithout": "Poskytovatel identity",
-    "hint": "Přihlas se přes {{name}}, účet, který tvoje domácnost používá pro své služby, aniž bys sem psal heslo.",
     "notLinked": "Nepropojeno",
     "notLinkedHint": "Propoj svůj účet {{name}}, abys se jím mohl přihlásit. Heslo a passkey dál fungují.",
     "link": "Propojit účet {{name}}",
@@ -872,7 +839,6 @@
   },
   "members": {
     "title": "Členové",
-    "hint": "Lidé v domácnosti. Člen, který ztratil zařízení s passkey, se může znovu přihlásit, jakmile mu odstraníš všechny passkey.",
     "noPasskeys": "Bez passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey",
@@ -896,8 +862,7 @@
     "initialPasswordHint": "Alespoň 12 znaků. Předej ho osobně: při příštím přihlášení si ho změní.",
     "role": "Role",
     "roles": {
-      "member": "Člen",
-      "tenant_admin": "Správce domácnosti"
+      "member": "Člen"
     },
     "manage": "Spravovat {{username}}",
     "open": "Spravovat",
@@ -910,7 +875,6 @@
     "stateDisabled": "Zablokován: nemůže se přihlásit, jeho data se uchovávají.",
     "disable": "Zablokovat účet",
     "enable": "Odblokovat účet",
-    "lastAdmin": "Domácnost potřebuje aspoň jednoho aktivního správce.",
     "password": "Heslo",
     "passwordHint": "Pokud si ho nepamatuje: při příštím přihlášení si zvolí nové a všechna jeho zařízení budou odhlášena.",
     "reset": "Nastavit nové počáteční heslo",
@@ -1056,8 +1020,6 @@
       "none": "Zatím žádný server.",
       "noneHint": "MCP server přináší asistentovi nástroje služby, jako je tvůj kalendář, e-mail nebo Home Assistant. Přidej ho, připoj svůj účet a vyber nástroje, které smí používat.",
       "add": "Přidat server",
-      "off": "Správce domácnosti vypnul MCP servery: tvoje servery se nepoužívají a žádné nelze přidat.",
-      "denied": "Správce domácnosti ti odebral MCP servery: tvoje servery se nepoužívají a žádné nelze přidat.",
       "tools": "Nástroje: {{tools}}",
       "noTools": "Zatím není vybrán žádný nástroj.",
       "events": "Události: {{events}}",
@@ -1098,7 +1060,6 @@
       "hint": "Jeho adresa komunikuje přes Streamable HTTP. Potom připojíš svůj účet, pokud ho vyžaduje, a vybereš jeho nástroje.",
       "name": "Název",
       "address": "Adresa",
-      "addressHint": "Například https://mcp.example.com/mcp, nebo adresa v síti tvé domácnosti, kterou otevřel správce domácnosti, například http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Navrženo z názvu: malá písmena, číslice a jednotlivá podtržítka. Model vidí jeho nástroje jako prefix__tool. Později se nedá změnit.",
       "signIn": "Přihlášení",
@@ -1166,13 +1127,12 @@
       },
       "useWithEvents": "Použít vybrané nástroje a události"
     },
-    "household": {
+    "tenant": {
       "title": "MCP servery",
       "hint": "Každý člen si přidává servery, které používá, jen pro sebe: nikdo jiný je nevidí, ani správci domácnosti.",
       "allowed": "Členové mohou používat MCP servery",
       "allowedHint": "Když je vypnuto, nepoužívají se žádné servery a žádné nelze přidat.",
       "origins": "Interní původy",
-      "originsHint": "Adresy v síti domácnosti, na kterých může každý člen přidat server, například adresu Home Assistantu. Mění je jen správce serveru.",
       "noOrigins": "Žádné: servery členů mohou sahat jen na veřejné https adresy.",
       "origin": "Původ",
       "originHint": "Například http://homeassistant.local:8123: http nebo https, hostitel a port, a nic jiného.",
@@ -1367,7 +1327,6 @@
   },
   "budget": {
     "title": "Rozpočet",
-    "hint": "Omezení toho, co spotřebovávají žádosti uživatele {{name}}: vzdálené modely stojí peníze, lokální využívají hardware domácnosti a počítají se v tokenech. Období začíná o půlnoci v časovém pásmu tohoto zařízení, {{zone}}.",
     "cost": "Limit nákladů ({{currency}})",
     "costHint": "Pro vzdálené modely. Prázdné znamená bez limitu.",
     "costPeriod": "Období limitu nákladů",
@@ -1397,8 +1356,7 @@
       }
     },
     "until": "Začne znovu {{until}}.",
-    "warning": "Využil jsi {{share}}. Začne znovu {{until}}.",
-    "exhausted": "Rozpočet, který nastavil správce domácnosti, je vyčerpán: {{share}}. Nic dalšího se neodešle do {{until}}."
+    "warning": "Využil jsi {{share}}. Začne znovu {{until}}."
   },
   "devices": {
     "title": "Zařízení",
@@ -1502,7 +1460,6 @@
     "releasesHint": "Co přináší každá verze, její opravy a co je třeba udělat před aktualizací.",
     "releases": "Vydání a seznam změn",
     "privacyTitle": "Sibillo nikdy nekontroluje aktualizace",
-    "privacy": "Sibillo sám nikdy nekontroluje nové verze: nikam neodesílá nic, ani projektu, ani nikomu jinému, aby bylo chráněno soukromí tvé domácnosti. Kontrola je na tobě: občas se podívej na vydání, hlavně kvůli bezpečnostním opravám.",
     "howTitle": "Jak aktualizovat",
     "how": "Na serveru, ve složce instalace:",
     "newCompose": "Když vydání potřebuje nový soubor Compose, Sibillo se zastaví dřív, než něco změní, a řekne to. Tento příkaz zapíše nový soubor a tvoje nastavení zachová; potom ho spusť znovu:"

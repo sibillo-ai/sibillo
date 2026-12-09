@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Tervetuloa takaisin",
-    "subtitle": "Kirjaudu sisään kotitalouteesi.",
     "username": "Käyttäjätunnus",
     "password": "Salasana",
     "submit": "Kirjaudu sisään",
@@ -158,7 +157,6 @@
     "send": "Lähetä",
     "stop": "Pysäytä",
     "chatOnly": "Tämä malli osaa vain keskustella: se ei voi hakea, lukea tai kirjoittaa tiedostoja eikä suorittaa komentoja.",
-    "noModel": "Yhtään mallia ei ole vielä käytössä. Kotitalouden pääkäyttäjä voi lisätä sellaisen asetuksissa.",
     "refused": "Tämän chatin malli toimii etänä, ja vain paikalliset mallit ovat sallittuja. Valitse paikallinen malli jatkaaksesi.",
     "chooseModel": "Valitse malli"
   },
@@ -167,11 +165,7 @@
     "search": "Hae malleja",
     "searchPlaceholder_one": "Hae {{count}} mallista",
     "searchPlaceholder_other": "Hae kaikista {{count}} mallista",
-    "local": "Kotona",
     "remote": "Etänä",
-    "runsLocally": "Toimii kotisi palvelimella",
-    "runsRemotely": "Toimii etänä yhteyden {{connection}} kautta: sanasi lähtevät kotitaloudesta",
-    "free": "Maksuton · kotona",
     "price": "${{input}} sisään · ${{output}} ulos miljoonaa tokenia kohti",
     "unknownPrice": "Hintaa ei tiedetä.",
     "chatOnly": "Vain chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Takaisin asetuksiin",
     "backToConversations": "Takaisin keskusteluihin",
     "yours": "Omat",
-    "household": "Kotitalous",
-    "householdNote": "Nämä asetukset koskevat kotitalouden kaikkia käyttäjiä. Vain sen pääkäyttäjät näkevät ne.",
     "models": "Mallit",
     "appearance": "Ulkoasu",
-    "defaultModel": "Kotitalouden oletusmalli",
-    "defaultHint": "Uudet keskustelut alkavat tällä mallilla, ellei käyttäjä ole valinnut omaa oletustaan. Kuka tahansa kotitaloudessa voi vaihtaa mallia keskustelussa.",
     "noDefault": "Ei oletusmallia",
     "voice": "Ääni",
     "voiceHint": "Mitkä mallit muuttavat puhutut vuorot tekstiksi ja lukevat vastaukset ääneen. Ilman niitä ääni on pois päältä.",
@@ -278,11 +268,9 @@
     "servedWindow": "Palvelin ajaa mallia {{model}} {{served}} tokenin konteksti-ikkunalla, joka on pienempi kuin tämän yhteyden {{configured}}, joten pitkät keskustelut tiivistetään aiemmin eivätkä kaikki pyynnöt mahdu mukaan.",
     "servedWindowFix": "Jotta malli saisi {{configured}} tokenia, aseta OLLAMA_CONTEXT_LENGTH={{configured}} Ollama-palvelimella ja käynnistä se uudelleen, tai pienennä tämän yhteyden konteksti-ikkuna vastaamaan sitä.",
     "noConnections": "Ei vielä yhteyksiä.",
-    "noConnectionsHint": "Yhteys mallintarjoajaan tai kodin mallipalvelimeen tuo mallinsa kaikkien kotitaloudessa käyttöön.",
     "add": "Lisää yhteys",
     "modelCount_one": "{{count}} malli",
     "modelCount_other": "{{count}} mallia",
-    "local": "Kotona",
     "remote": "Etänä",
     "test": "Testaa",
     "remove": "Poista",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM tai LM Studio, esimerkiksi http://192.168.1.10:11434/v1. Verkkosi osoitteet toimivat vain palvelimen ylläpitäjälle.",
     "apiKey": "API-avain",
     "apiKeyOptional": "API-avain (valinnainen)",
-    "apiKeyHint": "Luo sellainen osoitteessa openrouter.ai kohdassa Keys. Jokainen OpenRouter-malli tulee kotitalouden käyttöön, käytetyimmät ensin.",
     "where": "Missä se toimii",
-    "atHome": "Kotitalouden laitteistolla",
     "elsewhere": "Palveluntarjoajalla",
     "test": "Testaa yhteys",
     "testing": "Testataan yhteyttä…",
@@ -349,8 +335,6 @@
       "name_not_found": "Tämä palvelin ei löydä sitä nimeä. Käytä koneen IP-osoitetta tai anna sille kiinteä nimi reitittimessäsi.",
       "connection_refused": "Kone vastaa, mutta mikään ohjelma ei kuuntele siinä portissa. Tarkista, että mallipalvelin on käynnissä ja kuuntelee verkossa: Ollama kuuntelee vain osoitteessa 127.0.0.1, ellei OLLAMA_HOST-ympäristömuuttujaa ole asetettu arvoon 0.0.0.0.",
       "timeout": "Kone voi olla sammutettu tai lepotilassa, tai palomuuri estää yhteyden. Tarkista, että tämä palvelin tavoittaa sen.",
-      "tls_untrusted": "Kotiverkossasi käytä sen sijaan http://-osoitetta tai anna palvelimelle luotetun tahon varmenne.",
-      "address_not_allowed": "Vain julkiset https-osoitteet ovat sallittuja, ellei palvelimen ylläpitäjä määritä osoitetta: pyynnöt lähtevät palvelimelta eivätkä saa tavoittaa kotiverkkoasi.",
       "http_error": "Tarkista osoite: useimmat palvelimet odottavat loppuun /v1, esimerkiksi http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopioi avain uudelleen. OpenRouterissa avaimet alkavat sk-or-, ja poistettu tai käytöstä poistettu avain lakkaa toimimasta.",
       "not_a_model_server": "Tarkista osoite: se tavoittaa jotain muuta, kuten reitittimen sivun."
@@ -374,7 +358,6 @@
     "notFound": "Tätä keskustelua ei ole olemassa.",
     "dismiss": "Sulje",
     "openSettings": "Avaa asetukset",
-    "model_unavailable": "Keskustelun mallia ei voi käyttää. Valitse toinen malli viestikentästä tai pyydä kotitalouden pääkäyttäjää tarkistamaan sen yhteys asetuksista.",
     "model_request_failed": "Malli kieltäytyi pyynnöstä tai ei vastannut. Yritä uudelleen tai valitse toinen malli viestikentästä.",
     "model_refused": "Malli kieltäytyi vastaamasta tähän pyyntöön. Muotoile viestisi uudelleen tai valitse toinen malli viestikentästä. Se sanoi:",
     "sandbox_unavailable": "Työtilaasi ei voitu käynnistää. Yritä uudelleen minuutin kuluttua; jos se ei edelleenkään onnistu, kerro siitä palvelimen ylläpitäjälle.",
@@ -384,9 +367,7 @@
     "network": "Palvelimeen ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
     "model_egress_refused": "Tämän chatin malli toimii etänä, ja vain paikalliset mallit ovat sallittuja, joten mitään ei lähetetty. Valitse paikallinen malli viestikentästä.",
     "model_tool_misuse": "Malli käytti yhtä työkaluaan jatkuvasti väärin, joten se ei voinut jatkaa. Yritä uudelleen tai valitse toinen malli viestikentästä.",
-    "model_context_exceeded": "Mallilta loppui tila ennen kuin se ehti vastata: keskustelu ei enää mahdu sen konteksti-ikkunaan. Aloita uusi keskustelu, valitse toinen malli tai pyydä kotitalouden pääkäyttäjää suurentamaan mallin palvelimen konteksti-ikkunaa (Ollamassa num_ctx).",
-    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi.",
-    "budget_exhausted": "Kotitalouden pääkäyttäjän sinulle asettama budjetti on käytetty loppuun, joten mitään ei lähetetty. Pyydä häntä nostamaan rajaa tai odota seuraavaa jaksoa."
+    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi."
   },
   "update": {
     "ready": "Uusi Sibillo-versio on valmis",
@@ -400,7 +381,6 @@
     "context": "Käytetty konteksti",
     "contextValue": "Konteksti {{used}} / {{size}} tokenia · {{percent}} %",
     "page": "Käyttö",
-    "hint": "Mitä pyyntösi malleille ovat käyttäneet ja paljonko on jäljellä kotitalouden pääkäyttäjän asettamasta budjetista.",
     "title": "Käyttö",
     "noBudget": "Ei budjettia: mitään ei rajoiteta.",
     "usedOf": "{{used}} / {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Avustaja",
     "hint": "Näin uudet keskustelusi alkavat. Jokainen keskustelu voi muuttaa näitä omissa asetuksissaan.",
     "model": "Oletusmallisi",
-    "modelHint": "Uusissa chateissasi se ohittaa kotitalouden oletusmallin, jota käytetään, jos et valitse mitään.",
-    "householdModel": "Kotitalouden oletus: {{name}}",
-    "noHouseholdModel": "Kotitaloudella ei ole oletusmallia",
     "language": "Kieli",
     "languageHint": "Kieli, jolla avustaja vastaa, ellet kirjoita toisella kielellä tai pyydä sitä.",
     "languageOfMessages": "Viestiesi kieli",
@@ -602,7 +579,6 @@
     "handsFree": "Käsivapaa",
     "leave": "Poistu käsivapaasta",
     "hint": "Napauta painiketta tai paina kuulokkeidesi tai autosi seuraava kappale -painiketta aloittaaksesi puhumisen, ja paina uudelleen, kun olet valmis. Jokaisen vastauksen jälkeen se kuuntelee taas itsestään.",
-    "local": "Äänesi pysyy kotona.",
     "remote": "Äänesi lähetetään yhteyteen {{connection}}.",
     "readAloud": "Lue ääneen",
     "stopReading": "Lopeta lukeminen",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Avustaja on lukenut tässä chatissa sisältöä muualta, esimerkiksi verkkosivuja tai komentojen tulosteita, joka voi yrittää ohjata sitä lähettämään tietojasi ulos. Tarkista, että tämä on se, mitä pyysit.",
       "tool_default": "Tämä työkalu kysyy aina ennen suorittamista.",
-      "permission": "Kotitaloutesi pääkäyttäjä on pyytänyt, että tämä työkalu kysyy sinulta ennen suorittamista.",
       "consequential": "Tätä ei voi perua, tai se vaikuttaa oikeassa maailmassa, joten se kysyy joka kerta.",
       "device": "Laitteisiisi ja yhdistettyihin palveluihin kohdistuvat kutsut kysyvät aina.",
       "task_proposal": "Avustaja ehdottaa tehtävää tai muutosta siihen, joka toimii itsenäisesti ja saa tehdä kutsuja kysymättä. Lue se ennen kuin hyväksyt.",
@@ -678,7 +653,6 @@
       "approved": "Hyväksytty kerran",
       "denied": "Kielletty",
       "expired": "Vanhentunut",
-      "refused": "Kotitaloutesi pääkäyttäjä on poistanut käytöstä",
       "inChat": "Sallittu tässä chatissa",
       "forTurn": "Sallittu tämän vuoron ajan",
       "granted": "Myönnetty tälle tehtävälle",
@@ -715,7 +689,6 @@
     "fromTool": "Asetettu tälle työkalulle",
     "fromClass": "Lajista: {{name}}",
     "save": "Tallenna käyttöoikeudet",
-    "lockedByAdmin": "Kotitaloutesi pääkäyttäjä on poistanut käytöstä",
     "settings": {
       "default": "Oletus",
       "allow": "Salli",
@@ -726,18 +699,13 @@
       "reads_private_data": "Lukee tietojasi",
       "ingests_untrusted": "Lukee sisältöä muualta",
       "external_communication": "Lähettää tietoja ulos",
-      "irreversible": "Ei voi perua",
-      "physical": "Toimii talossa"
+      "irreversible": "Ei voi perua"
     }
   },
   "egress": {
     "title": "Vain paikalliset mallit",
-    "hint": "Paikalliset mallit toimivat kotitalouden omalla laitteistolla, joten viestisi eivät koskaan lähde kotoa. Etänä olevat mallit toimivat palveluntarjoajalla.",
     "own": "Käytä vain paikallisia malleja",
     "ownHint": "Etämallit eivät ole enää käytettävissäsi, myöskään ääni, jos se toimii etänä.",
-    "byHousehold": "Kotitaloutesi käyttää vain paikallisia malleja.",
-    "byAdmin": "Kotitaloutesi pääkäyttäjä on valinnut sinulle vain paikalliset mallit.",
-    "householdHint": "Kun tämä on päällä, kukaan kotitaloudessa ei voi käyttää etämalleja: viestit eivät koskaan lähde kotoa.",
     "everyone": "Vain paikalliset mallit kaikille",
     "forUser": "Vain paikalliset mallit",
     "forUserHint": "Tämä käyttäjä ei voi käyttää etämalleja. Hän ei voi kytkeä tätä pois, mutta voi valita sen itse."
@@ -770,7 +738,6 @@
     "continueWith": "Jatka palvelulla {{name}}",
     "title": "Kirjautuminen palvelulla {{name}}",
     "titleWithout": "Identiteettipalveluntarjoaja",
-    "hint": "Kirjaudu palvelun {{name}} kautta, eli tilillä, jota kotitaloutesi käyttää palveluissaan, kirjoittamatta salasanaasi tähän.",
     "notLinked": "Ei yhdistetty",
     "notLinkedHint": "Yhdistä {{name}}-tilisi, jotta voit kirjautua sillä. Salasanasi ja passkeysisi toimivat edelleen.",
     "link": "Yhdistä {{name}}-tilisi",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Jäsenet",
-    "hint": "Kotitalouden ihmiset. Jäsen, joka on kadottanut laitteen, jossa hänen passkeynsä on, voi kirjautua uudelleen sisään, kun poistat hänen passkeynsä.",
     "noPasskeys": "Ei passkeyita",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeyta",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Vähintään 12 merkkiä. Anna se itse: he vaihtavat sen seuraavalla kirjautumiskerrallaan.",
     "role": "Rooli",
     "roles": {
-      "member": "Jäsen",
-      "tenant_admin": "Kotitalouden pääkäyttäjä"
+      "member": "Jäsen"
     },
     "manage": "Hallitse käyttäjää {{username}}",
     "open": "Hallitse",
@@ -886,7 +851,6 @@
     "stateDisabled": "Pois käytöstä: ei voi kirjautua sisään, ja tiedot säilytetään.",
     "disable": "Poista tili käytöstä",
     "enable": "Ota tili käyttöön",
-    "lastAdmin": "Kotitaloudella on oltava käytössä oleva pääkäyttäjä.",
     "password": "Salasana",
     "passwordHint": "Jos he unohtivat salasanansa: he valitsevat uuden seuraavalla kirjautumiskerrallaan, ja kaikki heidän laitteensa kirjataan ulos.",
     "reset": "Anna uusi alkusalasana",
@@ -1024,8 +988,6 @@
       "none": "Ei vielä palvelinta.",
       "noneHint": "MCP-palvelin tuo avustajalle palvelun työkalut, kuten kalenterisi, sähköpostisi tai Home Assistantin. Lisää sellainen, yhdistä tilisi ja valitse työkalut, joita se saa käyttää.",
       "add": "Lisää palvelin",
-      "off": "Kotitaloutesi pääkäyttäjä on poistanut MCP-palvelimet käytöstä: palvelimiasi ei käytetä, eikä uusia voi lisätä.",
-      "denied": "Kotitaloutesi pääkäyttäjä on ottanut MCP-palvelimet sinulta pois: palvelimiasi ei käytetä, eikä uusia voi lisätä.",
       "tools": "Työkalut: {{tools}}",
       "noTools": "Ei vielä valittua työkalua.",
       "events": "Tapahtumat: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Sen osoite käyttää Streamable HTTP:tä. Seuraavaksi yhdistät tilisi, jos se tarvitsee sellaisen, ja valitset sen työkalut.",
       "name": "Nimi",
       "address": "Osoite",
-      "addressHint": "Esimerkiksi https://mcp.example.com/mcp tai kotitaloutesi verkon osoite, jonka sen pääkäyttäjä on avannut, kuten http://homeassistant.local:8123/api/mcp.",
       "prefix": "Etuliite",
       "prefixHint": "Ehdotetaan nimestä: pieniä kirjaimia, numeroita ja yksittäisiä alaviivoja. Malli näkee sen työkalut muodossa etuliite__työkalu. Sitä ei voi muuttaa myöhemmin.",
       "signIn": "Kirjautuminen",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Käytä valittuja työkaluja ja tapahtumia"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-palvelimet",
       "hint": "Jokainen jäsen lisää itse käyttämänsä palvelimet, vain itselleen: kukaan muu ei näe niitä, ei edes pääkäyttäjät.",
       "allowed": "Jäsenet voivat käyttää MCP-palvelimia",
       "allowedHint": "Kun tämä on pois päältä, kenenkään palvelimia ei käytetä, eikä uusia voi lisätä.",
       "origins": "Sisäiset originit",
-      "originsHint": "Kotitalouden verkon osoitteet, joihin jokainen jäsen saa lisätä palvelimen, kuten Home Assistantin. Vain palvelimen ylläpitäjä muuttaa niitä.",
       "noOrigins": "Ei mitään: jäsenten palvelimet tavoittavat vain julkisia https-osoitteita.",
       "origin": "Origin",
       "originHint": "Esimerkiksi http://homeassistant.local:8123: http tai https, isäntänimi ja portti, ei muuta.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budjetti",
-    "hint": "Rajat sille, mitä käyttäjän {{name}} pyynnöt kuluttavat: etämallit maksavat, paikalliset mallit käyttävät kotitalouden laitteistoa, ja ne lasketaan tokeneina. Jakso alkaa keskiyöllä tämän laitteen aikavyöhykkeen mukaan: {{zone}}.",
     "cost": "Kustannusraja ({{currency}})",
     "costHint": "Etämalleille. Jätä tyhjäksi, jos rajaa ei ole.",
     "costPeriod": "Kustannusrajan jakso",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Se alkaa taas {{until}}.",
-    "warning": "Olet käyttänyt {{share}}. Se alkaa taas {{until}}.",
-    "exhausted": "Kotitalouden pääkäyttäjän asettama budjetti on käytetty: {{share}}. Lisää ei lähetetä ennen kuin {{until}}."
+    "warning": "Olet käyttänyt {{share}}. Se alkaa taas {{until}}."
   },
   "devices": {
     "title": "Laitteet",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Mitä kukin versio tuo mukanaan, sen korjaukset ja mitä tehdä ennen päivittämistä.",
     "releases": "Julkaisut ja muutosloki",
     "privacyTitle": "Sibillo ei koskaan tarkista päivityksiä",
-    "privacy": "Sibillo ei tarkista uusia versioita itsestään: se ei lähetä mitään projektille eikä kenellekään muulle, jotta kotitaloutesi yksityisyys säilyy. Tarkistaminen on sinun vastuullasi: katso julkaisut silloin tällöin, erityisesti tietoturvakorjausten vuoksi.",
     "howTitle": "Näin päivität",
     "how": "Palvelimella asennuskansiossa:",
     "newCompose": "Kun julkaisu tarvitsee uuden Compose-tiedoston, Sibillo pysähtyy ennen kuin muuttaa mitään ja kertoo tästä. Tämä komento kirjoittaa uuden tiedoston ja säilyttää asetuksesi; käynnistä sen jälkeen uudelleen:"

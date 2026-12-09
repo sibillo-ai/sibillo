@@ -1,6 +1,5 @@
 {
-  "household": "domácnosť",
-  "household admin": "správca domácnosti",
+  "admin": "správca",
   "server's administrator": "správca servera",
   "conversation": "konverzácia",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "pripojenie",
   "local model": "lokálny model",
-  "runs at home": "beží doma",
+  "local": "lokálne",
   "remote": "vzdialený",
   "trigger": "spúšťač",
   "service": "služba",

@@ -1,7 +1,7 @@
 """The instance's health (OPS-002, ADR-0054).
 
 `unavailable` when the database is unreachable or the sandbox driver
-refuses sandboxes, `degraded` when no household has a default model (ADR-0069)
+refuses sandboxes, `degraded` when no tenant has a default model (ADR-0069)
 or when backups fail (OPS-011), `ok` otherwise. Anonymous callers and members see only the status; instance
 admins see every check.
 """

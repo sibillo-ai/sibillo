@@ -1,6 +1,5 @@
 {
-  "household": "Haushalt",
-  "household admin": "Haushalts-Admin",
+  "admin": "Admin",
   "server's administrator": "Server-Administrator",
   "conversation": "Unterhaltung",
   "chat": "Chat",
@@ -18,7 +17,7 @@
   "model": "Modell",
   "connection": "Verbindung",
   "local model": "Lokales Modell",
-  "runs at home": "Läuft zu Hause",
+  "local": "Lokal",
   "remote": "Extern",
   "trigger": "Auslöser",
   "service": "Dienst",

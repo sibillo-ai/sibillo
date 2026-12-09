@@ -1,4 +1,4 @@
-// The household's identity provider (AUTH-003, AUTH-015, UX-050, ADR-0152).
+// The tenant's identity provider (AUTH-003, AUTH-015, UX-050, ADR-0152).
 import { useQuery } from "@tanstack/react-query";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";

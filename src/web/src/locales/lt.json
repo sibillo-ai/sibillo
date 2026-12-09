@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Sugrįžai!",
-    "subtitle": "Prisijunk prie savo namų ūkio.",
     "username": "Vartotojo vardas",
     "password": "Slaptažodis",
     "submit": "Prisijungti",
@@ -158,7 +157,6 @@
     "send": "Siųsti",
     "stop": "Stabdyti",
     "chatOnly": "Šis modelis gali tik kalbėtis: jis negali ieškoti, skaityti ar rašyti failų, vykdyti komandų.",
-    "noModel": "Kol kas nėra nustatyto modelio. Namų ūkio administratorius gali jį pridėti nustatymuose.",
     "refused": "Šio čato modelis yra nuotolinis, o leidžiami tik vietiniai modeliai. Kad tęstum, pasirink vietinį modelį.",
     "chooseModel": "Pasirink modelį"
   },
@@ -169,11 +167,7 @@
     "searchPlaceholder_few": "Ieškoti visų {{count}} modelių",
     "searchPlaceholder_many": "Ieškoti visų {{count}} modelių",
     "searchPlaceholder_other": "Ieškoti visų {{count}} modelių",
-    "local": "Veikia namuose",
     "remote": "Nuotolinis",
-    "runsLocally": "Veikia tavo namų serveryje",
-    "runsRemotely": "Veikia nuotoliniu būdu, per {{connection}}: tavo žodžiai palieka namų ūkį",
-    "free": "Nemokamas · veikia namuose",
     "price": "${{input}} įvestis · ${{output}} išvestis už milijoną žetonų",
     "unknownPrice": "Kaina nežinoma",
     "chatOnly": "Tik čatui",
@@ -261,12 +255,8 @@
     "backToSettings": "Atgal į nustatymus",
     "backToConversations": "Atgal į pokalbius",
     "yours": "Tavo",
-    "household": "Namų ūkis",
-    "householdNote": "Šie nustatymai taikomi visiems namų ūkio naudotojams. Juos mato tik namų ūkio administratoriai.",
     "models": "Modeliai",
     "appearance": "Išvaizda",
-    "defaultModel": "Numatytasis namų ūkio modelis",
-    "defaultHint": "Nauji pokalbiai pradedami su šiuo modeliu, nebent naudotojas pasirinko savo numatytąjį. Bet kas namų ūkyje gali perjungti modelius pokalbio metu.",
     "noDefault": "Nėra numatytojo modelio",
     "voice": "Balsas",
     "voiceHint": "Kurie modeliai balsu pasakytas replikas paverčia tekstu ir garsiai perskaito atsakymus. Be jų balsas išjungtas.",
@@ -282,13 +272,11 @@
     "servedWindow": "Serveris vykdo {{model}} su {{served}} žetonų konteksto langu, mažesniu nei šio ryšio {{configured}}, todėl ilgi pokalbiai suspaudžiami anksčiau, o kai kurios užklausos netelpa.",
     "servedWindowFix": "Kad jam suteiktum {{configured}} žetonų, Ollama serveriuje nustatyk OLLAMA_CONTEXT_LENGTH={{configured}} ir paleisk jį iš naujo, arba sumažink šio ryšio konteksto langą, kad atitiktų.",
     "noConnections": "Kol kas nėra ryšių.",
-    "noConnectionsHint": "Ryšys su modelių teikėju arba su modelių serveriu tavo namuose suteikia jo modelius visiems namų ūkio nariams.",
     "add": "Pridėti ryšį",
     "modelCount_one": "{{count}} modelis",
     "modelCount_few": "{{count}} modeliai",
     "modelCount_many": "{{count}} modelių",
     "modelCount_other": "{{count}} modelio",
-    "local": "Veikia namuose",
     "remote": "Nuotolinis",
     "test": "Tikrinti",
     "remove": "Pašalinti",
@@ -319,9 +307,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM arba LM Studio, pavyzdžiui, http://192.168.1.10:11434/v1. Tavo tinkle esantys adresai veikia tik serverio administratoriui.",
     "apiKey": "API raktas",
     "apiKeyOptional": "API raktas (neprivalomas)",
-    "apiKeyHint": "Sukurk jį openrouter.ai svetainėje, skiltyje Keys. Tada namų ūkiui bus prieinami visi OpenRouter modeliai, dažniausiai naudojami – pirmieji.",
     "where": "Kur veikia",
-    "atHome": "Namų ūkio techninėje įrangoje",
     "elsewhere": "Pas teikėją",
     "test": "Tikrinti ryšį",
     "testing": "Tikrinamas ryšys…",
@@ -359,8 +345,6 @@
       "name_not_found": "Šis serveris neranda tokio pavadinimo. Naudok įrenginio IP adresą arba priskirk jam nuolatinį pavadinimą savo maršrutizatoriuje.",
       "connection_refused": "Įrenginys atsako, bet tame prievade neklauso jokia programa. Patikrink, ar modelių serveris veikia ir klausosi tinkle: Ollama klausosi tik 127.0.0.1, nebent OLLAMA_HOST nustatytas į 0.0.0.0.",
       "timeout": "Įrenginys gali būti išjungtas arba miegoti, arba ugniasienė nutraukia ryšį. Patikrink, ar šis serveris gali jį pasiekti.",
-      "tls_untrusted": "Namų tinkle naudok http://, arba suteik serveriui patikimos įstaigos sertifikatą.",
-      "address_not_allowed": "Leidžiami tik vieši https adresai, nebent adresą nustato serverio administratorius: užklausos išeina iš serverio ir neturi pasiekti tavo namų tinklo.",
       "http_error": "Patikrink adresą: dauguma serverių tikisi /v1 pabaigoje, pavyzdžiui, http://192.168.1.10:11434/v1.",
       "unauthorized": "Nukopijuok raktą dar kartą. OpenRouter raktai prasideda sk-or-, o ištrintas ar išjungtas raktas nustoja veikti.",
       "not_a_model_server": "Patikrink adresą: jis pasiekia ką kita, pavyzdžiui, maršrutizatoriaus puslapį."
@@ -384,7 +368,6 @@
     "notFound": "Šis pokalbis neegzistuoja.",
     "dismiss": "Užverti",
     "openSettings": "Atverti nustatymus",
-    "model_unavailable": "Pokalbio modelio naudoti negalima. Pasirink kitą modelį žinučių lauke arba paprašyk namų ūkio administratoriaus patikrinti jo ryšį nustatymuose.",
     "model_request_failed": "Modelis atmetė užklausą arba neatsakė. Bandyk dar kartą arba pasirink kitą modelį žinučių lauke.",
     "model_refused": "Modelis atsisakė atsakyti į šią užklausą. Performuluok žinutę arba pasirink kitą modelį žinučių lauke. Jis pasakė:",
     "sandbox_unavailable": "Tavo darbo srities nepavyko paleisti. Bandyk dar kartą po minutės; jei vis nepavyksta, pasakyk serverio administratoriui.",
@@ -394,9 +377,7 @@
     "network": "Serverio pasiekti nepavyksta. Patikrink ryšį ir bandyk dar kartą.",
     "model_egress_refused": "Šio čato modelis yra nuotolinis, o leidžiami tik vietiniai modeliai, todėl nieko neišsiųsta. Pasirink vietinį modelį žinučių lauke.",
     "model_tool_misuse": "Modelis nuolat netinkamai naudojo vieną iš įrankių, todėl negalėjo tęsti. Bandyk dar kartą arba pasirink kitą modelį žinučių lauke.",
-    "model_context_exceeded": "Modeliui pritrūko vietos, kol jis spėjo atsakyti: pokalbis nebetelpa į jo konteksto langą. Pradėk naują pokalbį, pasirink kitą modelį arba paprašyk namų ūkio administratoriaus padidinti modelio serverio konteksto langą (Ollama atveju – num_ctx).",
-    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo.",
-    "budget_exhausted": "Namų ūkio administratoriaus tau nustatytas biudžetas jau išnaudotas, todėl nieko nebuvo išsiųsta. Paprašyk jo padidinti limitą arba palauk kito laikotarpio."
+    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo."
   },
   "update": {
     "ready": "Paruošta nauja Sibillo versija",
@@ -410,7 +391,6 @@
     "context": "Panaudotas kontekstas",
     "contextValue": "Kontekstas: {{used}} iš {{size}} žetonų · {{percent}}%",
     "page": "Naudojimas",
-    "hint": "Tavo užklausos modeliams ir tai, kiek liko namų ūkio administratoriaus tau nustatyto biudžeto.",
     "title": "Naudojimas",
     "noBudget": "Biudžeto nėra: nieko neribojama.",
     "usedOf": "{{used}} iš {{limit}}",
@@ -495,9 +475,6 @@
     "title": "Asistentas",
     "hint": "Kaip prasideda tavo nauji pokalbiai. Kiekvienas pokalbis gali tai pakeisti savo nustatymuose.",
     "model": "Tavo numatytasis modelis",
-    "modelHint": "Naujiems tavo čatams jis pakeičia namų ūkio numatytąjį modelį, kuris galioja tol, kol nepasirenki jokio.",
-    "householdModel": "Namų ūkio numatytasis: {{name}}",
-    "noHouseholdModel": "Namų ūkis neturi numatytojo modelio",
     "language": "Kalba",
     "languageHint": "Kalba, kuria asistentas atsako, nebent rašai kita kalba arba paprašai kitos.",
     "languageOfMessages": "Tavo žinučių kalba",
@@ -618,7 +595,6 @@
     "handsFree": "Laisvų rankų",
     "leave": "Išeiti iš laisvų rankų režimo",
     "hint": "Bakstelėk mygtuką arba paspausk ausinių ar automobilio mygtuką „kitas takelis“, kad pradėtum kalbėti, ir dar kartą, kai baigsi. Po kiekvieno atsakymo jis vėl klausosi pats.",
-    "local": "Tavo balsas lieka namuose.",
     "remote": "Tavo balsas siunčiamas per {{connection}}.",
     "readAloud": "Skaityti garsiai",
     "stopReading": "Nustoti skaityti",
@@ -688,7 +664,6 @@
     "reasons": {
       "untrusted_content": "Asistentas perskaitė nepatikimą turinį iš kitur šiame čate, pavyzdžiui, tinklalapius ar komandų išvestį, kuris gali bandyti jį nukreipti išsiųsti tavo duomenis. Patikrink, ar tai, ko prašei.",
       "tool_default": "Šis įrankis visada klausia prieš paleisdamas.",
-      "permission": "Tavo namų ūkio administratorius paprašė, kad šis įrankis prieš paleisdamas tavęs paklaustų.",
       "consequential": "To negalima atšaukti arba tai veikia realiame pasaulyje, todėl klausiama kiekvieną kartą.",
       "device": "Iškvietimai į tavo įrenginius ir prijungtas paslaugas visada prašo patvirtinimo.",
       "task_proposal": "Asistentas siūlo užduotį arba jos pakeitimą, kuri vykdoma savarankiškai su iškvietimais, kuriuos gali atlikti neprašydama leidimo. Perskaityk ją prieš patvirtinimą.",
@@ -700,7 +675,6 @@
       "approved": "Patvirtinta vieną kartą",
       "denied": "Neleista",
       "expired": "Nebegalioja",
-      "refused": "Tavo namų ūkio administratorius išjungė",
       "inChat": "Leista šiame čate",
       "forTurn": "Leista šiam ėjimui",
       "granted": "Suteiktas leidimas šiai užduočiai",
@@ -737,7 +711,6 @@
     "fromTool": "Nustatyta šiam įrankiui",
     "fromClass": "Iš: {{name}}",
     "save": "Išsaugoti leidimus",
-    "lockedByAdmin": "Tavo namų ūkio administratorius išjungė",
     "settings": {
       "default": "Numatytasis",
       "allow": "Leisti",
@@ -748,18 +721,13 @@
       "reads_private_data": "Skaito tavo duomenis",
       "ingests_untrusted": "Skaito nepatikimą turinį",
       "external_communication": "Siunčia duomenis",
-      "irreversible": "Negalima atšaukti",
-      "physical": "Atlieka veiksmus namuose"
+      "irreversible": "Negalima atšaukti"
     }
   },
   "egress": {
     "title": "Tik vietiniai modeliai",
-    "hint": "Vietiniai modeliai veikia namuose esančioje įrangoje: tavo žinutės niekada neišeina iš namų. Nuotoliniai modeliai veikia pas teikėją.",
     "own": "Naudoti tik vietinius modelius",
     "ownHint": "Nuotoliniai modeliai tau tampa neprieinami, įskaitant balsą, kai jis veikia nuotoliniu būdu.",
-    "byHousehold": "Tavo namų ūkis naudoja tik vietinius modelius.",
-    "byAdmin": "Tavo namų ūkio administratorius tau parinko tik vietinius modelius.",
-    "householdHint": "Kai įjungta, niekas namų ūkyje negali naudoti nuotolinių modelių: jų žinutės niekada neišeina iš namų.",
     "everyone": "Tik vietiniai modeliai visiems",
     "forUser": "Tik vietiniai modeliai",
     "forUserHint": "Šis naudotojas negali naudoti nuotolinių modelių. To negalima išjungti; naudotojas gali tai pasirinkti savarankiškai."
@@ -792,7 +760,6 @@
     "continueWith": "Tęsti su {{name}}",
     "title": "Prisijungimas per {{name}}",
     "titleWithout": "Tapatybės teikėjas",
-    "hint": "Prisijunk per {{name}} – paskyrą, kurią tavo namų ūkis naudoja savo paslaugoms, neįvedant čia slaptažodžio.",
     "notLinked": "Nesusieta",
     "notLinkedHint": "Susiek savo {{name}} paskyrą, kad galėtum prisijungti ja. Slaptažodis ir prieigos raktai ir toliau veiks.",
     "link": "Susieti savo {{name}} paskyrą",
@@ -872,7 +839,6 @@
   },
   "members": {
     "title": "Nariai",
-    "hint": "Namų ūkio žmonės. Narys, kuris pametė įrenginį su savo passkey, vėl galės prisijungti, kai pašalinsi to nario passkey.",
     "noPasskeys": "Nėra passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey",
@@ -896,8 +862,7 @@
     "initialPasswordHint": "Bent 12 simbolių. Perduok jam pats: jis pakeis slaptažodį kitą kartą prisijungdamas.",
     "role": "Vaidmuo",
     "roles": {
-      "member": "Narys",
-      "tenant_admin": "Namų ūkio administratorius"
+      "member": "Narys"
     },
     "manage": "Tvarkyti {{username}}",
     "open": "Tvarkyti",
@@ -910,7 +875,6 @@
     "stateDisabled": "Išjungta: prisijungti negali, o jų duomenys išsaugomi.",
     "disable": "Išjungti paskyrą",
     "enable": "Įjungti paskyrą",
-    "lastAdmin": "Namų ūkiui reikalingas bent vienas įjungtas administratorius.",
     "password": "Slaptažodis",
     "passwordHint": "Jei pamiršo: kitą kartą prisijungdamas jis pasirenka naują slaptažodį, o visi jo įrenginiai atjungiami.",
     "reset": "Suteikti naują pradinį slaptažodį",
@@ -1056,8 +1020,6 @@
       "none": "Kol kas nėra serverio.",
       "noneHint": "MCP serveris suteikia asistentui paslaugos įrankius, pavyzdžiui, tavo kalendorių, paštą ar Home Assistant. Pridėk vieną, prijunk savo paskyrą ir pasirink, kuriuos įrankius jis gali naudoti.",
       "add": "Pridėti serverį",
-      "off": "Tavo namų ūkio administratorius išjungė MCP serverius: tavo serveriai nenaudojami ir jų negalima pridėti.",
-      "denied": "Tavo namų ūkio administratorius atėmė iš tavęs MCP serverius: tavo serveriai nenaudojami ir jų negalima pridėti.",
       "tools": "Įrankiai: {{tools}}",
       "noTools": "Kol kas nepasirinktas nė vienas įrankis.",
       "events": "Įvykiai: {{events}}",
@@ -1098,7 +1060,6 @@
       "hint": "Jo adresas kalba Streamable HTTP protokolu. Toliau prijungi savo paskyrą, jei jos reikia, ir pasirenki jo įrankius.",
       "name": "Pavadinimas",
       "address": "Adresas",
-      "addressHint": "Pavyzdžiui, https://mcp.example.com/mcp arba tavo namų ūkio tinklo adresas, kurį atidarė jo administratorius, pavyzdžiui, http://homeassistant.local:8123/api/mcp.",
       "prefix": "Priešdėlis",
       "prefixHint": "Pasiūlytas pagal pavadinimą: mažosios raidės, skaitmenys ir pavieniai pabraukimo ženklai. Modelis mato jo įrankius kaip prefix__tool. Vėliau jo pakeisti negalima.",
       "signIn": "Prisijungimas",
@@ -1166,13 +1127,12 @@
       },
       "useWithEvents": "Naudoti pasirinktus įrankius ir įvykius"
     },
-    "household": {
+    "tenant": {
       "title": "MCP serveriai",
       "hint": "Kiekvienas narys prideda serverius, kuriuos naudoja, tik sau: niekas kitas jų nemato, įskaitant administratorius.",
       "allowed": "Nariai gali naudoti MCP serverius",
       "allowedHint": "Išjungus, niekieno serveriai nenaudojami ir jų negalima pridėti.",
       "origins": "Vidiniai šaltiniai",
-      "originsHint": "Namų ūkio tinklo adresai, kuriuose kiekvienas narys gali pridėti serverį, pavyzdžiui, Home Assistant. Juos keičia tik serverio administratorius.",
       "noOrigins": "Nė vieno: narių serveriai pasiekia tik viešus https adresus.",
       "origin": "Šaltinis",
       "originHint": "Pavyzdžiui, http://homeassistant.local:8123: http arba https, serverio vardas ir prievadas, ir nieko daugiau.",
@@ -1367,7 +1327,6 @@
   },
   "budget": {
     "title": "Biudžetas",
-    "hint": "Ribos, kiek gali naudoti {{name}} užklausos: nuotoliniai modeliai kainuoja pinigus, vietiniai naudoja namų ūkio įrangą, skaičiuojama žetonais. Laikotarpis prasideda vidurnaktį pagal šio įrenginio laiko juostą – {{zone}}.",
     "cost": "Išlaidų riba ({{currency}})",
     "costHint": "Taikoma nuotoliniams modeliams. Tuščia – be ribos.",
     "costPeriod": "Išlaidų ribos laikotarpis",
@@ -1397,8 +1356,7 @@
       }
     },
     "until": "Iš naujo prasidės {{until}}.",
-    "warning": "Išnaudojai {{share}}. Iš naujo prasidės {{until}}.",
-    "exhausted": "Namų ūkio administratoriaus nustatytas biudžetas išnaudotas: {{share}}. Daugiau nieko nebus siunčiama iki {{until}}."
+    "warning": "Išnaudojai {{share}}. Iš naujo prasidės {{until}}."
   },
   "devices": {
     "title": "Įrenginiai",
@@ -1502,7 +1460,6 @@
     "releasesHint": "Ką atneša kiekviena versija, jos pataisymai ir ką reikia padaryti prieš atnaujinant.",
     "releases": "Leidimai ir pakeitimų žurnalas",
     "privacyTitle": "Sibillo niekada nebetikrina atnaujinimų",
-    "privacy": "Sibillo pati niekada netikrina naujų versijų: nieko nesiunčia projektui ar kam nors kitam, kad būtų gerbiama tavo namų ūkio privatumas. Tikrinimas priklauso nuo tavęs: retkarčiais pažiūrėk leidimus, ypač dėl saugumo pataisymų.",
     "howTitle": "Kaip atnaujinti",
     "how": "Serveryje, diegimo kataloge:",
     "newCompose": "Kai leidimui reikia naujo Compose failo, Sibillo prieš ką nors keisdama sustoja ir apie tai praneša. Ši komanda įrašo naują failą ir išlaiko tavo nustatymus; tada paleisk iš naujo:"

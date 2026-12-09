@@ -87,7 +87,7 @@ export function SignIn() {
     setError(result.response.status === 401 ? t("signIn.passkeyRefused") : failure(result.response.status));
   }
 
-  /** Through the household's identity provider, which brings the browser back to sign it in (UX-050). */
+  /** Through the tenant's identity provider, which brings the browser back to sign it in (UX-050). */
   async function signInWithProvider(name: string) {
     setBusy(true);
     setError(null);

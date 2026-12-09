@@ -1,6 +1,5 @@
 {
-  "household": "teaghlach",
-  "household admin": "riarthóir teaghlaigh",
+  "admin": "riarthóir",
   "server's administrator": "riarthóir freastalaí",
   "conversation": "comhrá",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "múnla",
   "connection": "nasc",
   "local model": "múnla áitiúil",
-  "runs at home": "sa bhaile",
+  "local": "áitiúil",
   "remote": "cianda",
   "trigger": "spreagadh",
   "service": "seirbhís",

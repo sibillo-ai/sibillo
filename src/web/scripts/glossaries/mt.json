@@ -1,6 +1,5 @@
 {
-  "household": "dar",
-  "household admin": "admin tad-dar",
+  "admin": "admin",
   "server's administrator": "amministratur tas-server",
   "conversation": "konversazzjoni",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "mudell",
   "connection": "konnessjoni",
   "local model": "mudell lokali",
-  "runs at home": "jaħdem id-dar",
+  "local": "lokali",
   "remote": "remot",
   "trigger": "skattatur",
   "service": "servizz",

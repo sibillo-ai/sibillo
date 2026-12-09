@@ -412,7 +412,7 @@ def describe(tool: str, arguments: Mapping[str, Any]) -> tuple[str, str, str]:
         return (
             "Search the web",
             str(arguments.get("query", "")),
-            "The household's search service, which asks public search engines",
+            "Sibillo's search service, which asks public search engines",
         )
     if tool == "read_page":
         address = str(arguments.get("url", ""))

@@ -1,5 +1,5 @@
 // A user's usage over time and the state of their budget: for themself among their settings and where they write,
-// and for the household's admins on a member's page (UX-045, MOD-004, MOD-021, ADR-0145).
+// and for tenant admins on a member's page (UX-045, MOD-004, MOD-021, ADR-0145).
 import { TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

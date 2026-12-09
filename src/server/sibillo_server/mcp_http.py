@@ -112,7 +112,7 @@ class _ServerTransport(httpx2.AsyncBaseTransport):
 
 
 def origin_of(url: str) -> str:
-    """The origin of an address, with its port, lowercase: as a household lists its internal origins (AGT-041)."""
+    """The origin of an address, with its port, lowercase: as a tenant lists its internal origins (AGT-041)."""
     parts = urlsplit(url)
     port = parts.port or (443 if parts.scheme == "https" else 80)
     return f"{parts.scheme.lower()}://{(parts.hostname or '').lower()}:{port}"
@@ -130,7 +130,7 @@ def mcp_http_client(
 ) -> httpx2.AsyncClient:
     """The client that reaches a server's address, and its authorization server's, by the server's rules.
 
-    When the instance admin set the server's address, or it is at one of the household's internal origins,
+    When the instance admin set the server's address, or it is at one of the tenant's internal origins,
     `server_url`'s origin may be any address (ADR-0064, point 4, ADR-0157); every other origin, such as an
     authorization server elsewhere, is checked (ADR-0128).
     """

@@ -1,6 +1,5 @@
 {
-  "household": "Rumah tangga",
-  "household admin": "Pentadbir rumah tangga",
+  "admin": "Pentadbir",
   "server's administrator": "Pentadbir pelayan",
   "conversation": "Perbualan",
   "chat": "Sembang",
@@ -18,7 +17,7 @@
   "model": "Model",
   "connection": "Sambungan",
   "local model": "Model setempat",
-  "runs at home": "Berjalan di rumah",
+  "local": "Tempatan",
   "remote": "Jauh",
   "trigger": "Pencetus",
   "service": "Perkhidmatan",

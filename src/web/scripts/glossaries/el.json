@@ -1,6 +1,5 @@
 {
-  "household": "Σπίτι",
-  "household admin": "Διαχειριστής σπιτιού",
+  "admin": "Διαχειριστής",
   "server's administrator": "Διαχειριστής διακομιστή",
   "conversation": "Συνομιλία",
   "chat": "Συζήτηση",
@@ -18,7 +17,7 @@
   "model": "Μοντέλο",
   "connection": "Σύνδεση",
   "local model": "Τοπικό μοντέλο",
-  "runs at home": "Τρέχει στο σπίτι",
+  "local": "Τοπικό",
   "remote": "Απομακρυσμένο",
   "trigger": "Έναυσμα",
   "service": "Υπηρεσία",

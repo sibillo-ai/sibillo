@@ -211,7 +211,7 @@ function Gallery() {
 
       <Group title="Notices and empty states">
         <div className="flex flex-col gap-3">
-          <Notice icon={<Users />}>These settings apply to everyone in the household.</Notice>
+          <Notice icon={<Users />}>These settings apply to everyone.</Notice>
           <Notice tone="warn" icon={<Bell />} title="Notifications are off." action={<Button size="sm">Turn on</Button>}>
             Allow them in the browser's site settings.
           </Notice>

@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Hola de nou",
-    "subtitle": "Inicia sessió a la teva llar.",
     "username": "Usuari",
     "password": "Contrasenya",
     "submit": "Inicia sessió",
@@ -158,7 +157,6 @@
     "send": "Envia",
     "stop": "Atura",
     "chatOnly": "Aquest model només pot xatejar: no pot cercar, llegir ni escriure fitxers, ni executar ordres.",
-    "noModel": "Encara no s'ha configurat cap model. Un administrador de la llar pot afegir-ne un a Configuració.",
     "refused": "El model d'aquest xat és remot i només es permeten models locals. Tria un model local per continuar.",
     "chooseModel": "Tria un model"
   },
@@ -168,11 +166,7 @@
     "searchPlaceholder_one": "Cerca el model {{count}}",
     "searchPlaceholder_many": "Cerca tots els {{count}} models",
     "searchPlaceholder_other": "Cerca tots els {{count}} models",
-    "local": "S'executa a casa",
     "remote": "Remot",
-    "runsLocally": "S'executa al teu servidor de casa",
-    "runsRemotely": "S'executa de manera remota, a {{connection}}: les teves paraules surten de la llar",
-    "free": "Gratuït · s'executa a casa",
     "price": "${{input}} d'entrada · ${{output}} de sortida per milió de tokens",
     "unknownPrice": "Preu desconegut",
     "chatOnly": "Només xat",
@@ -259,12 +253,8 @@
     "backToSettings": "Torna a la configuració",
     "backToConversations": "Torna a les converses",
     "yours": "Teves",
-    "household": "Llar",
-    "householdNote": "Aquesta configuració s'aplica a tots els usuaris de la llar. Només la veuen els administradors de la llar.",
     "models": "Models",
     "appearance": "Aparença",
-    "defaultModel": "Model predeterminat de la llar",
-    "defaultHint": "Les converses noves comencen amb aquest model, tret que un usuari hagi triat un model predeterminat propi. Qualsevol membre de la llar pot canviar de model en una conversa.",
     "noDefault": "Sense model predeterminat",
     "voice": "Veu",
     "voiceHint": "Quins models converteixen els torns parlats en text i llegeixen les respostes en veu alta. Sense ells, la veu està desactivada.",
@@ -280,12 +270,10 @@
     "servedWindow": "El servidor executa {{model}} amb una finestra de context de {{served}} tokens, més petita que la d'aquesta connexió, de {{configured}} tokens, de manera que les converses llargues es compacten abans i algunes sol·licituds no hi caben.",
     "servedWindowFix": "Per donar-li {{configured}} tokens, estableix OLLAMA_CONTEXT_LENGTH={{configured}} al servidor Ollama i reinicia'l, o baixa la finestra de context d'aquesta connexió perquè coincideixi.",
     "noConnections": "Encara no hi ha connexions.",
-    "noConnectionsHint": "Una connexió a un proveïdor de models, o a un servidor de models a casa teva, porta els seus models a tothom de la llar.",
     "add": "Afegeix una connexió",
     "modelCount_one": "{{count}} model",
     "modelCount_many": "{{count}} models",
     "modelCount_other": "{{count}} models",
-    "local": "S'executa a casa",
     "remote": "Remot",
     "test": "Prova",
     "remove": "Elimina",
@@ -316,9 +304,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM o LM Studio, com ara http://192.168.1.10:11434/v1. Les adreces de la teva xarxa només funcionen per a l'administrador del servidor.",
     "apiKey": "Clau API",
     "apiKeyOptional": "Clau de l'API (opcional)",
-    "apiKeyHint": "Crea'n una a openrouter.ai, a l'apartat Keys. Tots els models d'OpenRouter quedaran disponibles per a la llar, els més usats primer.",
     "where": "On s'executa",
-    "atHome": "Al maquinari de la llar",
     "elsewhere": "A un proveïdor",
     "test": "Prova la connexió",
     "testing": "S'està provant la connexió…",
@@ -354,8 +340,6 @@
       "name_not_found": "Aquest servidor no troba aquest nom. Fes servir l'adreça IP de la màquina o dona-li un nom fix al router.",
       "connection_refused": "La màquina respon, però cap programa no escolta en aquest port. Comprova que el servidor de models s'executa i escolta a la xarxa: Ollama només escolta a 127.0.0.1 tret que OLLAMA_HOST sigui 0.0.0.0.",
       "timeout": "Pot ser que la màquina estigui apagada o adormida, o que un tallafoc bloqui la connexió. Comprova que aquest servidor la pugui assolir.",
-      "tls_untrusted": "A la teva xarxa de casa, fes servir http:// en lloc d'https, o dona al servidor un certificat d'una autoritat de confiança.",
-      "address_not_allowed": "Només s'admeten adreces https públiques, tret que l'administrador del servidor estableixi l'adreça: les peticions surten del servidor i no han d'arribar a la teva xarxa de casa.",
       "http_error": "Comprova l'adreça: la majoria de servidors esperen /v1 al final, com ara http://192.168.1.10:11434/v1.",
       "unauthorized": "Torna a copiar la clau. A OpenRouter, les claus comencen per sk-or-, i una clau esborrada o desactivada deixa de funcionar.",
       "not_a_model_server": "Comprova l'adreça: arriba a una altra cosa, com ara la pàgina d'un router."
@@ -379,7 +363,6 @@
     "notFound": "Aquesta conversa no existeix.",
     "dismiss": "Tanca",
     "openSettings": "Obre la configuració",
-    "model_unavailable": "El model de la conversa no es pot fer servir. Tria'n un altre al quadre de missatge o demana a un administrador de la llar que comprovi la seva connexió a la configuració.",
     "model_request_failed": "El model ha rebutjat la petició o no ha pogut respondre. Torna-ho a provar o tria un altre model al quadre de missatge.",
     "model_refused": "El model s'ha negat a respondre aquesta petició. Reformula el missatge o tria un altre model al quadre de missatge. Ha dit:",
     "sandbox_unavailable": "No s'ha pogut engegar el teu espai de treball. Torna-ho a provar d'aquí a un minut; si continua fallant, avisa l'administrador del servidor.",
@@ -389,9 +372,7 @@
     "network": "No es pot contactar amb el servidor. Comprova la teva connexió i torna-ho a provar.",
     "model_egress_refused": "El model d'aquest xat s'executa de manera remota i només s'admeten models locals, així que no s'ha enviat res. Tria un model local al quadre de missatge.",
     "model_tool_misuse": "El model ha continuat fent servir una de les seves eines de manera incorrecta i no ha pogut continuar. Torna-ho a provar o tria un altre model al quadre de missatge.",
-    "model_context_exceeded": "El model s'ha quedat sense espai abans de poder respondre: la conversa ja no cap a la seva finestra de context. Comença una conversa nova, tria un altre model o demana a un administrador de la llar que doni al servidor del model una finestra de context més gran (a Ollama, num_ctx).",
-    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat.",
-    "budget_exhausted": "S'ha esgotat el pressupost que l'administrador de la llar t'ha assignat, així que no s'ha enviat res. Demana-li que l'augmenti o espera el següent període."
+    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat."
   },
   "update": {
     "ready": "Hi ha una versió nova de Sibillo a punt",
@@ -405,7 +386,6 @@
     "context": "Context utilitzat",
     "contextValue": "Context {{used}} de {{size}} tokens · {{percent}}%",
     "page": "Ús",
-    "hint": "Què han consumit les teves peticions als models, i què queda del pressupost que un administrador de la llar t'ha assignat.",
     "title": "Ús",
     "noBudget": "Sense pressupost: no hi ha cap límit.",
     "usedOf": "{{used}} de {{limit}}",
@@ -487,9 +467,6 @@
     "title": "Assistent",
     "hint": "Com comencen les teves converses noves. Cada conversa pot canviar aquests ajustos a la seva configuració.",
     "model": "El teu model per defecte",
-    "modelHint": "Per als teus xats nous, substitueix el model per defecte de la llar, que s'aplica mentre no triïs cap model.",
-    "householdModel": "Per defecte de la llar: {{name}}",
-    "noHouseholdModel": "La llar no té cap model per defecte",
     "language": "Idioma",
     "languageHint": "L'idioma en què respon l'assistent, tret que escriguis en un altre o ho demanis.",
     "languageOfMessages": "L'idioma dels teus missatges",
@@ -610,7 +587,6 @@
     "handsFree": "Mans lliures",
     "leave": "Surt de mans lliures",
     "hint": "Toca el botó, o prem el botó de pista següent dels auriculars o del cotxe, per començar a parlar, i torna a prémer'l quan hagis acabat. Després de cada resposta, torna a escoltar tot sol.",
-    "local": "La teva veu es queda a casa.",
     "remote": "La teva veu va a {{connection}}.",
     "readAloud": "Llegeix en veu alta",
     "stopReading": "Atura la lectura",
@@ -677,7 +653,6 @@
     "reasons": {
       "untrusted_content": "L'assistent ha llegit contingut de fora en aquest xat, com ara pàgines web o la sortida d'ordres, que podria estar intentant induir-lo a enviar les teves dades a fora. Comprova que això és el que li has demanat.",
       "tool_default": "Aquesta eina sempre demana abans d'executar-se.",
-      "permission": "L'administrador de la llar ha demanat que aquesta eina et demani aprovació abans d'executar-se.",
       "consequential": "No es pot desfer, o actua al món real, per això demana sempre.",
       "device": "Les crides als teus dispositius i als serveis connectats sempre demanen aprovació.",
       "task_proposal": "L'assistent proposa una tasca, o un canvi en una tasca, que s'executa pel seu compte amb els usos d'eina que pot fer sense demanar. Llegeix-la abans d'aprovar-la.",
@@ -689,7 +664,6 @@
       "approved": "Aprovat un cop",
       "denied": "Denegat",
       "expired": "Caducat",
-      "refused": "Desactivat per l'administrador de la llar",
       "inChat": "Permès en aquest xat",
       "forTurn": "Permès durant aquest torn",
       "granted": "Permís concedit a aquesta tasca",
@@ -726,7 +700,6 @@
     "fromTool": "Definit per a aquesta eina",
     "fromClass": "De: {{name}}",
     "save": "Desa les autoritzacions",
-    "lockedByAdmin": "Desactivat per l'administrador de la llar",
     "settings": {
       "default": "Per defecte",
       "allow": "Permet",
@@ -737,18 +710,13 @@
       "reads_private_data": "Llegeix les teves dades",
       "ingests_untrusted": "Llegeix contingut de fora",
       "external_communication": "Envia dades a fora",
-      "irreversible": "No es pot desfer",
-      "physical": "Actua a la casa"
+      "irreversible": "No es pot desfer"
     }
   },
   "egress": {
     "title": "Només models locals",
-    "hint": "Els models locals s'executen al maquinari de la llar: els teus missatges no surten mai de casa. Els models remots s'executen en un proveïdor.",
     "own": "Fes servir només models locals",
     "ownHint": "Els models remots deixaran d'estar disponibles per a tu, inclosa la veu quan s'executa en remot.",
-    "byHousehold": "La teva llar fa servir només models locals.",
-    "byAdmin": "L'administrador de la llar ha triat només models locals per a tu.",
-    "householdHint": "Quan està activat, ningú de la llar no pot fer servir models remots: els seus missatges no surten mai de casa.",
     "everyone": "Només models locals per a tothom",
     "forUser": "Només models locals",
     "forUserHint": "Aquest usuari no pot fer servir models remots. No ho pot desactivar; ho pot triar pel seu compte."
@@ -781,7 +749,6 @@
     "continueWith": "Continua amb {{name}}",
     "title": "Inicia sessió amb {{name}}",
     "titleWithout": "Proveïdor d'identitat",
-    "hint": "Inicia sessió amb {{name}}, el compte que la teva llar fa servir per als seus serveis, sense escriure aquí la contrasenya.",
     "notLinked": "No vinculat",
     "notLinkedHint": "Vincula el teu compte amb {{name}} per poder-hi iniciar sessió. La contrasenya i les passkeys continuen funcionant.",
     "link": "Vincula el teu compte amb {{name}}",
@@ -861,7 +828,6 @@
   },
   "members": {
     "title": "Membres",
-    "hint": "Les persones de la llar. Un membre que ha perdut el dispositiu amb la seva clau d'accés pot tornar a iniciar sessió quan li eliminis les claus d'accés.",
     "noPasskeys": "Sense claus d'accés",
     "passkeys_one": "{{count}} passkey",
     "passkeys_many": "{{count}} passkeys",
@@ -884,8 +850,7 @@
     "initialPasswordHint": "Almenys 12 caràcters. Dona-la tu mateix: la canviaran en el seu següent inici de sessió.",
     "role": "Rol",
     "roles": {
-      "member": "Membre",
-      "tenant_admin": "Administrador de la llar"
+      "member": "Membre"
     },
     "manage": "Gestiona {{username}}",
     "open": "Gestiona",
@@ -898,7 +863,6 @@
     "stateDisabled": "Desactivat: no pot iniciar sessió, i les seves dades es conserven.",
     "disable": "Desactiva el compte",
     "enable": "Activa el compte",
-    "lastAdmin": "La llar necessita un administrador actiu.",
     "password": "Contrasenya",
     "passwordHint": "Si l'ha oblidada: en el seu següent inici de sessió en triarà una de nova, i tots els seus dispositius tancaran la sessió.",
     "reset": "Dona una nova contrasenya inicial",
@@ -1040,8 +1004,6 @@
       "none": "Encara no hi ha cap servidor.",
       "noneHint": "Un servidor MCP porta a l'assistent les eines d'un servei, com el teu calendari, el teu correu o Home Assistant. Afegeix-ne un, connecta el teu compte i tria les eines que pot fer servir.",
       "add": "Afegeix un servidor",
-      "off": "L'administrador de la llar ha desactivat els servidors MCP: els teus servidors no es fan servir i no se'n pot afegir cap.",
-      "denied": "L'administrador de la llar t'ha tret els servidors MCP: els teus servidors no es fan servir i no se'n pot afegir cap.",
       "tools": "Eines: {{tools}}",
       "noTools": "Encara no has triat cap eina.",
       "events": "Esdeveniments: {{events}}",
@@ -1082,7 +1044,6 @@
       "hint": "La seva adreça parla Streamable HTTP. Després connectes el teu compte, si en necessita un, i tries les seves eines.",
       "name": "Nom",
       "address": "Adreça",
-      "addressHint": "Com ara https://mcp.example.com/mcp, o una adreça de la xarxa de la teva llar que hagi obert l'administrador de la llar, com http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Proposat a partir del nom: lletres minúscules, dígits i guions baixos individuals. El model veu les seves eines com a prefix__tool. No es pot canviar després.",
       "signIn": "Inici de sessió",
@@ -1150,13 +1111,12 @@
       },
       "useWithEvents": "Fes servir les eines i els esdeveniments triats"
     },
-    "household": {
+    "tenant": {
       "title": "Servidors MCP",
       "hint": "Cada membre afegeix els servidors que fa servir, només per a ús propi: ningú més no els veu, ni els administradors de la llar.",
       "allowed": "Els membres poden fer servir servidors MCP",
       "allowedHint": "Quan està desactivat, no es fa servir cap servidor de ningú i no se'n pot afegir cap.",
       "origins": "Orígens interns",
-      "originsHint": "Adreces de la xarxa de la llar on cada membre pot afegir un servidor, com el de Home Assistant. Només les canvia l'administrador del servidor.",
       "noOrigins": "Cap: els servidors dels membres només arriben a adreces https públiques.",
       "origin": "Origen",
       "originHint": "Com ara http://homeassistant.local:8123: http o https, un amfitrió i un port, i res més.",
@@ -1341,7 +1301,6 @@
   },
   "budget": {
     "title": "Pressupost",
-    "hint": "Límits per a l'ús de les peticions de {{name}}: els models remots tenen cost econòmic, els locals usen el maquinari de la llar, i es compten en tokens. Un període comença a mitjanit a l'hora del dispositiu, {{zone}}.",
     "cost": "Límit de cost ({{currency}})",
     "costHint": "Per a models remots. Buit per no posar cap límit.",
     "costPeriod": "Període del límit de cost",
@@ -1371,8 +1330,7 @@
       }
     },
     "until": "Torna a començar el {{until}}.",
-    "warning": "Has usat {{share}}. Torna a començar el {{until}}.",
-    "exhausted": "S'ha esgotat el pressupost que ha establert l'administrador de la llar: {{share}}. No s'enviarà res més fins al {{until}}."
+    "warning": "Has usat {{share}}. Torna a començar el {{until}}."
   },
   "devices": {
     "title": "Dispositius",
@@ -1475,7 +1433,6 @@
     "releasesHint": "Què porta cada versió, les seves correccions i què cal fer abans d'actualitzar.",
     "releases": "Versions i registre de canvis",
     "privacyTitle": "Sibillo no busca actualitzacions mai",
-    "privacy": "Sibillo no busca noves versions per si mateix: no envia res al projecte ni a ningú més, per respectar la privadesa de la llar. Comprovar-ho depèn de tu: mira les versions de tant en tant, sobretot per a les correccions de seguretat.",
     "howTitle": "Com actualitzar",
     "how": "Al servidor, a la carpeta de la instal·lació:",
     "newCompose": "Quan una versió necessita un fitxer Compose nou, Sibillo s'atura abans de canviar res i ho diu. Aquesta ordre escriu el fitxer nou i conserva la teva configuració; després torna a iniciar-lo:"

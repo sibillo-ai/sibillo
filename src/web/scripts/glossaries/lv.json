@@ -1,6 +1,5 @@
 {
-  "household": "mājsaimniecība",
-  "household admin": "mājsaimniecības administrators",
+  "admin": "administrators",
   "server's administrator": "servera administrators",
   "conversation": "saruna",
   "chat": "čats",
@@ -18,7 +17,7 @@
   "model": "modelis",
   "connection": "savienojums",
   "local model": "vietējais modelis",
-  "runs at home": "darbojas mājās",
+  "local": "lokāls",
   "remote": "attālināts",
   "trigger": "palaidējs",
   "service": "pakalpojums",

@@ -1,6 +1,5 @@
 {
-  "household": "háztartás",
-  "household admin": "háztartás-admin",
+  "admin": "admin",
   "server's administrator": "rendszergazda",
   "conversation": "beszélgetés",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "modell",
   "connection": "kapcsolat",
   "local model": "helyi modell",
-  "runs at home": "otthon fut",
+  "local": "helyi",
   "remote": "távoli",
   "trigger": "indító",
   "service": "szolgáltatás",

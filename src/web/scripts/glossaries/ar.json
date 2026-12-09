@@ -1,6 +1,5 @@
 {
-  "household": "المنزل",
-  "household admin": "مسؤول المنزل",
+  "admin": "المسؤول",
   "server's administrator": "مسؤول الخادم",
   "conversation": "محادثة",
   "chat": "دردشة",
@@ -18,7 +17,7 @@
   "model": "النموذج",
   "connection": "اتصال",
   "local model": "نموذج محلي",
-  "runs at home": "يعمل في المنزل",
+  "local": "محلي",
   "remote": "عن بُعد",
   "trigger": "المشغّل",
   "service": "خدمة خارجية",

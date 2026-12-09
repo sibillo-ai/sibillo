@@ -1,6 +1,5 @@
 {
-  "household": "Домогосподарство",
-  "household admin": "Адміністратор домогосподарства",
+  "admin": "Адміністратор",
   "server's administrator": "Адміністратор сервера",
   "conversation": "Розмова",
   "chat": "Чат",
@@ -18,7 +17,7 @@
   "model": "Модель",
   "connection": "Підключення",
   "local model": "Локальна модель",
-  "runs at home": "Працює вдома",
+  "local": "Локально",
   "remote": "Віддалена",
   "trigger": "Умова запуску",
   "service": "Сервіс",

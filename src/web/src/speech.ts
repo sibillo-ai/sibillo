@@ -112,7 +112,7 @@ async function problemOf(response: Response): Promise<ApiError> {
   return new ApiError(response.status, problem.code ?? "internal.error", problem);
 }
 
-/** The text of a recorded turn, from the household's transcription model. */
+/** The text of a recorded turn, from the tenant's transcription model. */
 export async function transcribe(recording: Blob): Promise<string> {
   const form = new FormData();
   const extension = recording.type.includes("ogg") ? "ogg" : recording.type.includes("mp4") ? "mp4" : "webm";
@@ -122,7 +122,7 @@ export async function transcribe(recording: Blob): Promise<string> {
   return ((await response.json()) as { text: string }).text;
 }
 
-/** One piece of text as audio, from the household's speech model. */
+/** One piece of text as audio, from the tenant's speech model. */
 export async function synthesize(text: string, signal?: AbortSignal): Promise<Blob> {
   const response = await fetch(`${API_BASE}/speech/synthesis`, {
     method: "POST",

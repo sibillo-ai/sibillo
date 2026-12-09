@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Willkommen zurück",
-    "subtitle": "Melde dich in deinem Haushalt an.",
     "username": "Benutzername",
     "password": "Passwort",
     "submit": "Anmelden",
@@ -158,7 +157,6 @@
     "send": "Senden",
     "stop": "Stopp",
     "chatOnly": "Dieses Modell kann nur chatten: Es kann nicht suchen, keine Dateien lesen oder schreiben und keine Befehle ausführen.",
-    "noModel": "Es ist noch kein Modell eingerichtet. Ein Haushalts-Admin kann in den Einstellungen eines hinzufügen.",
     "refused": "Das Modell dieses Chats läuft extern, und es sind nur lokale Modelle erlaubt. Wähle ein lokales Modell, um fortzufahren.",
     "chooseModel": "Modell wählen"
   },
@@ -167,11 +165,7 @@
     "search": "Modelle suchen",
     "searchPlaceholder_one": "Das {{count}} Modell durchsuchen",
     "searchPlaceholder_other": "Alle {{count}} Modelle durchsuchen",
-    "local": "Läuft zu Hause",
     "remote": "Extern",
-    "runsLocally": "Läuft auf deinem Server zu Hause",
-    "runsRemotely": "Läuft extern, bei {{connection}}: deine Worte verlassen den Haushalt",
-    "free": "Kostenlos · läuft zu Hause",
     "price": "{{input}} $ ein · {{output}} $ aus pro Million Tokens",
     "unknownPrice": "Preis unbekannt",
     "chatOnly": "Nur Chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Zurück zu den Einstellungen",
     "backToConversations": "Zurück zu den Unterhaltungen",
     "yours": "Für dich",
-    "household": "Haushalt",
-    "householdNote": "Diese Einstellungen gelten für alle im Haushalt. Nur die Haushalts-Admins sehen sie.",
     "models": "Modelle",
     "appearance": "Darstellung",
-    "defaultModel": "Standardmodell des Haushalts",
-    "defaultHint": "Neue Unterhaltungen starten mit diesem Modell, es sei denn, jemand hat ein eigenes Standardmodell gewählt. Alle im Haushalt können das Modell in einer Unterhaltung wechseln.",
     "noDefault": "Kein Standardmodell",
     "voice": "Stimme",
     "voiceHint": "Welche Modelle gesprochene Beiträge in Text umwandeln und Antworten vorlesen. Ohne sie ist die Stimme aus.",
@@ -278,11 +268,9 @@
     "servedWindow": "Der Server betreibt {{model}} mit einem Kontextfenster von {{served}} Tokens – kleiner als die {{configured}} dieser Verbindung. Dadurch werden lange Unterhaltungen früher zusammengefasst, und manche Anfragen passen nicht hinein.",
     "servedWindowFix": "Um {{configured}} Tokens zu erhalten, setze OLLAMA_CONTEXT_LENGTH={{configured}} auf dem Ollama-Server und starte ihn neu – oder senke das Kontextfenster dieser Verbindung entsprechend.",
     "noConnections": "Noch keine Verbindungen.",
-    "noConnectionsHint": "Eine Verbindung zu einem Modellanbieter oder zu einem Modellserver bei dir zu Hause bringt ihre Modelle für alle im Haushalt.",
     "add": "Verbindung hinzufügen",
     "modelCount_one": "{{count}} Modell",
     "modelCount_other": "{{count}} Modelle",
-    "local": "Läuft zu Hause",
     "remote": "Extern",
     "test": "Testen",
     "remove": "Entfernen",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM oder LM Studio, zum Beispiel http://192.168.1.10:11434/v1. Adressen in deinem Netzwerk funktionieren nur für den Server-Administrator.",
     "apiKey": "API-Schlüssel",
     "apiKeyOptional": "API-Schlüssel (optional)",
-    "apiKeyHint": "Erstelle einen auf openrouter.ai unter „Keys“. Dann stehen dem Haushalt alle OpenRouter-Modelle zur Verfügung, die meistgenutzten zuerst.",
     "where": "Wo sie läuft",
-    "atHome": "Auf der Hardware des Haushalts",
     "elsewhere": "Bei einem Anbieter",
     "test": "Verbindung testen",
     "testing": "Verbindung wird getestet…",
@@ -349,8 +335,6 @@
       "name_not_found": "Dieser Server findet den Namen nicht. Nutze die IP-Adresse des Rechners, oder gib ihm im Router einen festen Namen.",
       "connection_refused": "Der Rechner antwortet, aber auf diesem Port hört kein Programm. Prüfe, ob der Modellserver läuft und im Netzwerk lauscht: Ollama lauscht nur auf 127.0.0.1, solange OLLAMA_HOST nicht auf 0.0.0.0 gesetzt ist.",
       "timeout": "Der Rechner ist vielleicht aus oder im Ruhezustand, oder eine Firewall blockiert die Verbindung. Prüfe, ob dieser Server ihn erreichen kann.",
-      "tls_untrusted": "Nutze im Heimnetz stattdessen http://, oder gib dem Server ein Zertifikat von einer vertrauenswürdigen Stelle.",
-      "address_not_allowed": "Erlaubt sind nur öffentliche https-Adressen, es sei denn, der Server-Administrator legt die Adresse fest: Anfragen gehen vom Server aus und dürfen dein Heimnetz nicht erreichen.",
       "http_error": "Prüfe die Adresse: Die meisten Server erwarten /v1 am Ende, zum Beispiel http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiere den Schlüssel noch einmal. Bei OpenRouter beginnen Schlüssel mit sk-or-, und ein gelöschter oder deaktivierter Schlüssel funktioniert nicht mehr.",
       "not_a_model_server": "Prüfe die Adresse: Sie erreicht etwas anderes, etwa die Seite eines Routers."
@@ -374,7 +358,6 @@
     "notFound": "Diese Unterhaltung gibt es nicht.",
     "dismiss": "Schließen",
     "openSettings": "Einstellungen öffnen",
-    "model_unavailable": "Das Modell dieser Unterhaltung lässt sich nicht verwenden. Wähle im Eingabefeld ein anderes Modell, oder bitte einen Haushalts-Admin, die Verbindung in den Einstellungen zu prüfen.",
     "model_request_failed": "Das Modell hat die Anfrage abgelehnt oder nicht geantwortet. Versuche es erneut, oder wähle im Eingabefeld ein anderes Modell.",
     "model_refused": "Das Modell wollte diese Anfrage nicht beantworten. Formuliere deine Nachricht anders, oder wähle im Eingabefeld ein anderes Modell. Es sagte:",
     "sandbox_unavailable": "Dein Arbeitsbereich konnte nicht gestartet werden. Versuche es in einer Minute erneut; wenn es weiterhin fehlschlägt, sag es dem Server-Administrator.",
@@ -384,9 +367,7 @@
     "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "model_egress_refused": "Das Modell dieses Chats läuft extern, und es sind nur lokale Modelle erlaubt, deshalb wurde nichts gesendet. Wähle im Eingabefeld ein lokales Modell.",
     "model_tool_misuse": "Das Modell hat eines seiner Werkzeuge immer wieder falsch benutzt und konnte deshalb nicht weitermachen. Versuche es erneut, oder wähle im Eingabefeld ein anderes Modell.",
-    "model_context_exceeded": "Dem Modell ging der Platz aus, bevor es antworten konnte: Die Unterhaltung passt nicht mehr in sein Kontextfenster. Starte eine neue Unterhaltung, wähle ein anderes Modell, oder bitte einen Haushalts-Admin, dem Server des Modells ein größeres Kontextfenster zu geben (bei Ollama num_ctx).",
-    "run_step_limit": "Der Assistent hat nach vielen Schritten aufgehört, bevor er fertig war. Bitte ihn weiterzumachen, dann macht er dort weiter, wo er aufgehört hat.",
-    "budget_exhausted": "Das Budget, das der Haushalts-Admin für dich festgelegt hat, ist aufgebraucht, daher wurde nichts gesendet. Bitte den Haushalts-Admin, es zu erhöhen, oder warte auf den nächsten Zeitraum."
+    "run_step_limit": "Der Assistent hat nach vielen Schritten aufgehört, bevor er fertig war. Bitte ihn weiterzumachen, dann macht er dort weiter, wo er aufgehört hat."
   },
   "update": {
     "ready": "Eine neue Version von Sibillo ist bereit",
@@ -400,7 +381,6 @@
     "context": "Verwendeter Kontext",
     "contextValue": "Kontext {{used}} von {{size}} Tokens · {{percent}} %",
     "page": "Nutzung",
-    "hint": "Was deine Anfragen an die Modelle verbraucht haben und wie viel vom Budget übrig ist, das ein Haushalts-Admin für dich festgelegt hat.",
     "title": "Nutzung",
     "noBudget": "Kein Budget: Nichts ist begrenzt.",
     "usedOf": "{{used}} von {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistent",
     "hint": "Wie deine neuen Unterhaltungen beginnen. Jede Unterhaltung kann das in ihren eigenen Einstellungen ändern.",
     "model": "Dein Standardmodell",
-    "modelHint": "Für deine neuen Chats überschreibt es das Standardmodell des Haushalts; dieses gilt, solange du keines auswählst.",
-    "householdModel": "Standard des Haushalts: {{name}}",
-    "noHouseholdModel": "Der Haushalt hat kein Standardmodell",
     "language": "Sprache",
     "languageHint": "Die Sprache, in der der Assistent antwortet – es sei denn, du schreibst in einer anderen oder bittest um eine andere.",
     "languageOfMessages": "Die Sprache deiner Nachrichten",
@@ -602,7 +579,6 @@
     "handsFree": "Freihändig",
     "leave": "Freihändig beenden",
     "hint": "Tippe auf die Schaltfläche oder drücke die Nächster-Titel-Taste deines Headsets oder Autos, um zu sprechen – und noch einmal, wenn du fertig bist. Nach jeder Antwort hört es von selbst wieder zu.",
-    "local": "Deine Stimme bleibt zu Hause.",
     "remote": "Deine Stimme geht an {{connection}}.",
     "readAloud": "Vorlesen",
     "stopReading": "Vorlesen beenden",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Der Assistent hat in diesem Chat Inhalte von anderswo gelesen, etwa Webseiten oder Befehlsausgaben, die versuchen könnten, ihn dazu zu bringen, deine Daten nach außen zu senden. Prüfe, ob du das wirklich wolltest.",
       "tool_default": "Dieses Werkzeug fragt immer, bevor es ausgeführt wird.",
-      "permission": "Dein Haushalts-Admin hat festgelegt, dass dieses Werkzeug dich fragt, bevor es ausgeführt wird.",
       "consequential": "Das lässt sich nicht rückgängig machen oder wirkt in der echten Welt, deshalb wird jedes Mal gefragt.",
       "device": "Aufrufe an deine Geräte und verbundenen Dienste fragen immer nach.",
       "task_proposal": "Der Assistent schlägt eine Aufgabe vor oder eine Änderung an einer, die von selbst läuft, mit den Aufrufen, die sie ohne Nachfrage machen darf. Lies sie, bevor du zustimmst.",
@@ -678,7 +653,6 @@
       "approved": "Einmal zugestimmt",
       "denied": "Abgelehnt",
       "expired": "Abgelaufen",
-      "refused": "Vom Haushalts-Admin abgeschaltet",
       "inChat": "In diesem Chat erlaubt",
       "forTurn": "Für diesen Durchgang erlaubt",
       "granted": "Dieser Aufgabe freigegeben",
@@ -715,7 +689,6 @@
     "fromTool": "Für dieses Werkzeug festgelegt",
     "fromClass": "Aus: {{name}}",
     "save": "Berechtigungen speichern",
-    "lockedByAdmin": "Vom Haushalts-Admin abgeschaltet",
     "settings": {
       "default": "Standard",
       "allow": "Erlauben",
@@ -726,18 +699,13 @@
       "reads_private_data": "Liest deine Daten",
       "ingests_untrusted": "Liest Inhalte von anderswo",
       "external_communication": "Sendet Daten nach außen",
-      "irreversible": "Nicht rückgängig zu machen",
-      "physical": "Wirkt im Haus"
+      "irreversible": "Nicht rückgängig zu machen"
     }
   },
   "egress": {
     "title": "Nur lokale Modelle",
-    "hint": "Lokale Modelle laufen auf der eigenen Hardware des Haushalts: deine Nachrichten verlassen das Haus nie. Externe Modelle laufen bei einem Anbieter.",
     "own": "Nur lokale Modelle verwenden",
     "ownHint": "Externe Modelle stehen dir dann nicht zur Verfügung, auch die Stimme nicht, wenn sie extern läuft.",
-    "byHousehold": "Dein Haushalt verwendet nur lokale Modelle.",
-    "byAdmin": "Dein Haushalts-Admin hat für dich nur lokale Modelle gewählt.",
-    "householdHint": "Wenn an, kann niemand im Haushalt externe Modelle verwenden: die Nachrichten verlassen das Haus nie.",
     "everyone": "Nur lokale Modelle für alle",
     "forUser": "Nur lokale Modelle",
     "forUserHint": "Diese Person kann keine externen Modelle verwenden. Sie kann es nicht abschalten, aber selbst einschalten."
@@ -770,7 +738,6 @@
     "continueWith": "Mit {{name}} fortfahren",
     "title": "Anmeldung mit {{name}}",
     "titleWithout": "Identitätsanbieter",
-    "hint": "Melde dich über {{name}} an, das Konto, das dein Haushalt für seine Dienste nutzt, ohne hier dein Passwort einzugeben.",
     "notLinked": "Nicht verknüpft",
     "notLinkedHint": "Verknüpfe dein {{name}}-Konto, um dich damit anzumelden. Dein Passwort und deine Passkeys funktionieren weiterhin.",
     "link": "Dein {{name}}-Konto verknüpfen",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Mitglieder",
-    "hint": "Die Personen im Haushalt. Wer das Gerät mit seinem Passkey verloren hat, kann sich wieder anmelden, sobald du seine Passkeys entfernst.",
     "noPasskeys": "Keine Passkeys",
     "passkeys_one": "{{count}} Passkey",
     "passkeys_other": "{{count}} Passkeys",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Mindestens 12 Zeichen. Gib es der Person selbst: Sie ersetzt es bei der nächsten Anmeldung.",
     "role": "Rolle",
     "roles": {
-      "member": "Mitglied",
-      "tenant_admin": "Haushalts-Admin"
+      "member": "Mitglied"
     },
     "manage": "{{username}} verwalten",
     "open": "Verwalten",
@@ -886,7 +851,6 @@
     "stateDisabled": "Deaktiviert: kann sich nicht anmelden, und die Daten bleiben erhalten.",
     "disable": "Konto deaktivieren",
     "enable": "Konto aktivieren",
-    "lastAdmin": "Der Haushalt braucht einen aktivierten Admin.",
     "password": "Passwort",
     "passwordHint": "Wenn die Person es vergessen hat: Sie wählt bei der nächsten Anmeldung ein neues, und alle ihre Geräte werden abgemeldet.",
     "reset": "Neues Anfangspasswort vergeben",
@@ -1024,8 +988,6 @@
       "none": "Noch kein Server.",
       "noneHint": "Ein MCP-Server bringt die Werkzeuge eines Dienstes zum Assistenten, etwa deinen Kalender, deine E-Mails oder Home Assistant. Füge einen hinzu, verbinde dein Konto und wähle die Werkzeuge aus, die er nutzen darf.",
       "add": "Server hinzufügen",
-      "off": "Der Haushalts-Admin hat MCP-Server abgeschaltet: Deine Server werden nicht genutzt, und es können keine hinzugefügt werden.",
-      "denied": "Der Haushalts-Admin hat dir MCP-Server entzogen: Deine Server werden nicht genutzt, und es können keine hinzugefügt werden.",
       "tools": "Werkzeuge: {{tools}}",
       "noTools": "Noch kein Werkzeug ausgewählt.",
       "events": "Ereignisse: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Seine Adresse spricht Streamable HTTP. Danach verbindest du dein Konto, falls es eines braucht, und wählst seine Werkzeuge aus.",
       "name": "Name",
       "address": "Adresse",
-      "addressHint": "Zum Beispiel https://mcp.example.com/mcp oder eine Adresse aus dem Netzwerk deines Haushalts, die sein Admin freigegeben hat, etwa http://homeassistant.local:8123/api/mcp.",
       "prefix": "Präfix",
       "prefixHint": "Aus dem Namen vorgeschlagen: Kleinbuchstaben, Ziffern und einzelne Unterstriche. Das Modell sieht seine Werkzeuge als prefix__tool. Später lässt es sich nicht mehr ändern.",
       "signIn": "Anmeldung",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Ausgewählte Werkzeuge und Ereignisse verwenden"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-Server",
       "hint": "Jedes Mitglied fügt die Server hinzu, die es nutzt – nur für sich: Niemand sonst sieht sie, auch Admins nicht.",
       "allowed": "Mitglieder dürfen MCP-Server nutzen",
       "allowedHint": "Wenn aus, wird kein Server genutzt, und es kann keiner hinzugefügt werden.",
       "origins": "Interne Origins",
-      "originsHint": "Adressen aus dem Netzwerk des Haushalts, unter denen jedes Mitglied einen Server hinzufügen darf, etwa den von Home Assistant. Nur der Server-Administrator ändert sie.",
       "noOrigins": "Keine: Server von Mitgliedern erreichen nur öffentliche https-Adressen.",
       "origin": "Origin",
       "originHint": "Zum Beispiel http://homeassistant.local:8123: http oder https, ein Host und ein Port, sonst nichts.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Budget",
-    "hint": "Grenzen für das, was die Anfragen von {{name}} verbrauchen: Externe Modelle kosten Geld, lokale laufen auf der Hardware des Haushalts und werden in Tokens gezählt. Ein Zeitraum beginnt um Mitternacht in der Zeitzone dieses Geräts, {{zone}}.",
     "cost": "Kostengrenze ({{currency}})",
     "costHint": "Für externe Modelle. Leer lassen für keine Grenze.",
     "costPeriod": "Zeitraum der Kostengrenze",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "Es beginnt wieder am {{until}}.",
-    "warning": "Du hast {{share}} verbraucht. Es beginnt wieder am {{until}}.",
-    "exhausted": "Das Budget, das der Haushalts-Admin festgelegt hat, ist aufgebraucht: {{share}}. Bis {{until}} wird nichts mehr gesendet."
+    "warning": "Du hast {{share}} verbraucht. Es beginnt wieder am {{until}}."
   },
   "devices": {
     "title": "Geräte",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Was jede Version bringt, ihre Korrekturen und was du vor dem Update tun solltest.",
     "releases": "Veröffentlichungen und Changelog",
     "privacyTitle": "Sibillo prüft nie auf Updates",
-    "privacy": "Sibillo sucht von sich aus nie nach neuen Versionen: Es sendet nichts an das Projekt oder an sonst jemanden, um die Privatsphäre deines Haushalts zu wahren. Das Prüfen liegt bei dir: Schau ab und zu nach den Veröffentlichungen, vor allem nach Sicherheitskorrekturen.",
     "howTitle": "So aktualisierst du",
     "how": "Auf dem Server, im Ordner der Installation:",
     "newCompose": "Wenn eine Veröffentlichung eine neue Compose-Datei braucht, hält Sibillo an, bevor es etwas ändert, und sagt es dir. Dieser Befehl schreibt die neue Datei und behält deine Einstellungen; starte danach erneut:"

@@ -1,6 +1,5 @@
 {
-  "household": "heimili",
-  "household admin": "heimilisstjóri",
+  "admin": "stjórnandi",
   "server's administrator": "netþjónsstjóri",
   "conversation": "samtal",
   "chat": "spjall",
@@ -18,7 +17,7 @@
   "model": "líkan",
   "connection": "tenging",
   "local model": "staðbundið líkan",
-  "runs at home": "keyrir heima",
+  "local": "staðbundið",
   "remote": "fjarlægt",
   "trigger": "kveikja",
   "service": "þjónusta",

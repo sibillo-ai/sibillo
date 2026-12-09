@@ -1,4 +1,4 @@
-"""Connections of a household, their models and their tests (MOD-008, MOD-009, MOD-011 to MOD-013, ADR-0069).
+"""Connections of a tenant, their models and their tests (MOD-008, MOD-009, MOD-011 to MOD-013, ADR-0069).
 
 A tenant admin manages the connections of their tenant; row-level security
 enforces it, and the role checks here only choose between `403` and trying.
@@ -428,7 +428,7 @@ _ADDRESS = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[0-9a-fA-F]{0,4}(?::[0-9a-
 
 def shown_to(identity: Identity, test: schemas.ConnectionTest) -> schemas.ConnectionTest:
     """A test as the caller may see it: addresses and excerpts of an answer only for the instance admin, whose
-    connections may reach the household's network (MOD-013, ADR-0128)."""
+    connections may reach the local network (MOD-013, ADR-0128)."""
     if identity.instance_admin:
         return test
     steps = [step.model_copy(update={"detail": _ADDRESS.sub("an address", step.detail)}) for step in test.steps]
@@ -578,7 +578,7 @@ async def store_models(
 async def _default_if_none(
     connection: AsyncConnection, connection_id: uuid.UUID, kind: str, models: list[ListedModel]
 ) -> None:
-    """Give a household without a default model one of the connection's models (MOD-012, ADR-0069).
+    """Give a tenant without a default model one of the connection's models (MOD-012, ADR-0069).
 
     For OpenRouter, its most used free model that can call tools, which costs
     nothing until an admin chooses; for another server, the first model it lists.
@@ -830,7 +830,7 @@ async def default_model(connection: AsyncConnection) -> schemas.ModelChoiceOut |
 
 
 async def speech_settings(connection: AsyncConnection) -> schemas.SpeechSettings:
-    """The household's speech models (API-006, ADR-0088)."""
+    """The tenant's speech models (API-006, ADR-0088)."""
     transcription = (
         await connection.execute(
             text("SELECT id, transcription_model FROM connections WHERE transcription_model IS NOT NULL")
@@ -855,7 +855,7 @@ async def speech_settings(connection: AsyncConnection) -> schemas.SpeechSettings
 async def set_speech_settings(
     body: schemas.SpeechSettings, identity: Authenticated, engine: Engine
 ) -> schemas.SpeechSettings:
-    """Choose the household's transcription model, and its speech model with a voice (API-006, ADR-0088)."""
+    """Choose the tenant's transcription model, and its speech model with a voice (API-006, ADR-0088)."""
     _check_admin(identity)
     async with transaction(engine, identity) as connection:
         if body.transcription is not None and not await offered(connection, body.transcription, "transcription"):

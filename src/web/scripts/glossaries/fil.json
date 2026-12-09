@@ -1,6 +1,5 @@
 {
-  "household": "sambahayan",
-  "household admin": "tagapamahala ng sambahayan",
+  "admin": "tagapamahala",
   "server's administrator": "tagapangasiwa ng server",
   "conversation": "usapan",
   "chat": "chat",
@@ -18,7 +17,7 @@
   "model": "model",
   "connection": "koneksyon",
   "local model": "lokal na model",
-  "runs at home": "tumatakbo sa bahay",
+  "local": "lokal",
   "remote": "remote",
   "trigger": "pagsisimula",
   "service": "serbisyo",

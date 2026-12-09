@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Tekrar hoş geldin",
-    "subtitle": "Hanene giriş yap.",
     "username": "Kullanıcı adı",
     "password": "Şifre",
     "submit": "Giriş yap",
@@ -158,7 +157,6 @@
     "send": "Gönder",
     "stop": "Durdur",
     "chatOnly": "Bu model yalnızca sohbet edebilir: arama yapamaz, dosya okuyup yazamaz, komut çalıştıramaz.",
-    "noModel": "Henüz bir model ayarlanmadı. Hane yöneticisi Ayarlar'dan bir model ekleyebilir.",
     "refused": "Bu sohbetin modeli uzaktan çalışıyor ve yalnızca yerel modellere izin veriliyor. Devam etmek için yerel bir model seç.",
     "chooseModel": "Model seç"
   },
@@ -167,11 +165,7 @@
     "search": "Model ara",
     "searchPlaceholder_one": "{{count}} modelde ara",
     "searchPlaceholder_other": "Tüm {{count}} modelde ara",
-    "local": "Evde çalışır",
     "remote": "Uzak",
-    "runsLocally": "Ev sunucunda çalışır",
-    "runsRemotely": "{{connection}} üzerinden uzaktan çalışır: sözlerin haneden çıkar",
-    "free": "Ücretsiz · evde çalışır",
     "price": "Milyon token başına ${{input}} giriş · ${{output}} çıkış",
     "unknownPrice": "Fiyat bilinmiyor",
     "chatOnly": "Yalnızca sohbet",
@@ -257,12 +251,8 @@
     "backToSettings": "Ayarlara dön",
     "backToConversations": "Konuşmalara dön",
     "yours": "Senin",
-    "household": "Hane",
-    "householdNote": "Bu ayarlar hanedeki her kullanıcı için geçerlidir. Bunları yalnızca hane yöneticileri görür.",
     "models": "Modeller",
     "appearance": "Görünüm",
-    "defaultModel": "Hane varsayılan modeli",
-    "defaultHint": "Yeni konuşmalar, bir kullanıcı kendi varsayılanını seçmediyse bu modelle başlar. Hanedeki herkes bir konuşmada model değiştirebilir.",
     "noDefault": "Varsayılan model yok",
     "voice": "Ses",
     "voiceHint": "Konuşulan turları metne çeviren ve yanıtları sesli okuyan modeller. Bunlar olmadan ses kapalıdır.",
@@ -278,11 +268,9 @@
     "servedWindow": "Sunucu {{model}} modelini {{served}} token bağlam penceresiyle çalıştırıyor; bu, bu bağlantının {{configured}} değerinden küçük olduğu için uzun konuşmalar daha erken sıkıştırılır ve bazı istekler sığmaz.",
     "servedWindowFix": "Ona {{configured}} token vermek için Ollama sunucusunda OLLAMA_CONTEXT_LENGTH={{configured}} ayarını yapıp yeniden başlat ya da bu bağlantının bağlam penceresini buna uyacak şekilde düşür.",
     "noConnections": "Henüz bağlantı yok.",
-    "noConnectionsHint": "Bir model sağlayıcısına ya da evindeki bir model sunucusuna bağlantı, modellerini hanedeki herkese sunar.",
     "add": "Bağlantı ekle",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} model",
-    "local": "Evde çalışır",
     "remote": "Uzak",
     "test": "Test et",
     "remove": "Kaldır",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM veya LM Studio, örneğin http://192.168.1.10:11434/v1. Ağındaki adresler yalnızca sunucu yöneticisi için çalışır.",
     "apiKey": "API anahtarı",
     "apiKeyOptional": "API anahtarı (isteğe bağlı)",
-    "apiKeyHint": "openrouter.ai üzerinde, Keys bölümünden bir tane oluştur. OpenRouter'daki tüm modeller hanenin kullanımına açılır; en çok kullanılanlar önce gelir.",
     "where": "Nerede çalışır",
-    "atHome": "Hanenin donanımında",
     "elsewhere": "Bir sağlayıcıda",
     "test": "Bağlantıyı test et",
     "testing": "Bağlantı test ediliyor…",
@@ -349,8 +335,6 @@
       "name_not_found": "Bu sunucu o adı bulamıyor. Makinenin IP adresini kullan ya da yönlendiricide ona sabit bir ad ver.",
       "connection_refused": "Makine yanıt veriyor ama o portta dinleyen bir program yok. Model sunucusunun çalıştığını ve ağda dinlediğini kontrol et: Ollama, OLLAMA_HOST 0.0.0.0 olarak ayarlanmadıkça yalnızca 127.0.0.1 üzerinde dinler.",
       "timeout": "Makine kapalı ya da uykuda olabilir veya bir güvenlik duvarı bağlantıyı düşürüyor olabilir. Bu sunucunun ona ulaşabildiğini kontrol et.",
-      "tls_untrusted": "Ev ağındaysan bunun yerine http:// kullan ya da sunucuya güvenilir bir otoriteden sertifika ver.",
-      "address_not_allowed": "Sunucu yöneticisi adresi belirlemedikçe yalnızca herkese açık https adreslerine izin verilir: istekler sunucudan çıkar ve ev ağına ulaşmamalıdır.",
       "http_error": "Adresi kontrol et: çoğu sunucu sonunda /v1 bekler, örneğin http://192.168.1.10:11434/v1.",
       "unauthorized": "Anahtarı yeniden kopyala. OpenRouter'da anahtarlar sk-or- ile başlar; silinen veya devre dışı bırakılan bir anahtar artık çalışmaz.",
       "not_a_model_server": "Adresi kontrol et: başka bir şeye ulaşıyor, örneğin bir yönlendiricinin sayfasına."
@@ -374,7 +358,6 @@
     "notFound": "Bu konuşma yok.",
     "dismiss": "Kapat",
     "openSettings": "Ayarları aç",
-    "model_unavailable": "Konuşmanın modeli kullanılamıyor. Mesaj kutusundan başka bir model seç ya da bir hane yöneticisinden Ayarlar'da modelin bağlantısını kontrol etmesini iste.",
     "model_request_failed": "Model isteği reddetti ya da yanıt veremedi. Yeniden dene ya da mesaj kutusundan başka bir model seç.",
     "model_refused": "Model bu isteği yanıtlamayı reddetti. Mesajını yeniden ifade et ya da mesaj kutusundan başka bir model seç. Şöyle dedi:",
     "sandbox_unavailable": "Çalışma alanın başlatılamadı. Bir dakika sonra yeniden dene; sorun sürerse sunucu yöneticisine söyle.",
@@ -384,9 +367,7 @@
     "network": "Sunucuya ulaşılamıyor. Bağlantını kontrol et ve yeniden dene.",
     "model_egress_refused": "Bu sohbetin modeli uzakta çalışıyor ve yalnızca yerel modellere izin veriliyor; bu yüzden hiçbir şey gönderilmedi. Mesaj kutusundan yerel bir model seç.",
     "model_tool_misuse": "Model araçlarından birini sürekli yanlış kullandı ve devam edemedi. Yeniden dene ya da mesaj kutusundan başka bir model seç.",
-    "model_context_exceeded": "Model yanıtlamadan önce yeri doldu: konuşma artık bağlam penceresine sığmıyor. Yeni bir konuşma başlat, başka bir model seç ya da bir hane yöneticisinden modelin sunucusuna daha büyük bir bağlam penceresi vermesini iste (Ollama için num_ctx).",
-    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder.",
-    "budget_exhausted": "Hane yöneticinizin sizin için belirlediği bütçe tükendi, bu yüzden hiçbir şey gönderilmedi. Yöneticinizden bütçeyi artırmasını isteyin veya bir sonraki döneme kadar bekleyin."
+    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder."
   },
   "update": {
     "ready": "Sibillo'nun yeni bir sürümü hazır",
@@ -400,7 +381,6 @@
     "context": "Kullanılan bağlam",
     "contextValue": "Bağlam: {{used}} / {{size}} token · %{{percent}}",
     "page": "Kullanım",
-    "hint": "Modellere yaptığınız isteklerin ve hane yöneticinizin sizin için belirlediği bütçeden ne kaldığının durumu.",
     "title": "Kullanım",
     "noBudget": "Bütçe yok: hiçbir şey sınırlandırılmıyor.",
     "usedOf": "{{limit}} içinden {{used}}",
@@ -479,9 +459,6 @@
     "title": "Asistan",
     "hint": "Yeni konuşmalarının nasıl başlayacağı. Her konuşma bunları kendi ayarlarında değiştirebilir.",
     "model": "Varsayılan modelin",
-    "modelHint": "Yeni sohbetlerinde, sen bir model seçmediğinde geçerli olan hanenin varsayılan modelinin yerine geçer.",
-    "householdModel": "Hane varsayılanı: {{name}}",
-    "noHouseholdModel": "Hanenin varsayılan modeli yok",
     "language": "Dil",
     "languageHint": "Asistanın yanıt verdiği dil; başka bir dilde yazmadığın veya istemediğin sürece.",
     "languageOfMessages": "Mesajlarının dili",
@@ -602,7 +579,6 @@
     "handsFree": "Eller serbest",
     "leave": "Eller serbestten çık",
     "hint": "Konuşmaya başlamak için düğmeye dokun ya da kulaklığının veya arabanın sonraki parça düğmesine bas; bitince yine aynısını yap. Her yanıttan sonra kendiliğinden yeniden dinler.",
-    "local": "Sesin evde kalır.",
     "remote": "Sesin {{connection}} bağlantısına gider.",
     "readAloud": "Sesli oku",
     "stopReading": "Okumayı durdur",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Asistan bu sohbette başka yerlerden, örneğin web sayfalarından veya komut çıktılarından içerik okudu; bu içerik onu verilerini dışarı göndermeye yönlendirmeye çalışıyor olabilir. Bunun istediğin şey olduğundan emin ol.",
       "tool_default": "Bu araç çalışmadan önce her zaman sorar.",
-      "permission": "Hane yöneticin bu aracın çalışmadan önce sana sormasını istedi.",
       "consequential": "Bu geri alınamaz veya gerçek dünyada işlem yapar, bu yüzden her seferinde sorar.",
       "device": "Cihazlarına ve bağlı servislere yapılan çağrılar her zaman sorar.",
       "task_proposal": "Asistan, kendi kendine çalışan ve izin almadan yapabileceği çağrılarla yürüyen bir görev veya bir görev değişikliği öneriyor. Onaylamadan önce oku.",
@@ -678,7 +653,6 @@
       "approved": "Bir kez onaylandı",
       "denied": "Reddedildi",
       "expired": "Süresi doldu",
-      "refused": "Hane yöneticin tarafından kapatıldı",
       "inChat": "Bu sohbette izin verildi",
       "forTurn": "Bu tur için izin verildi",
       "granted": "Bu göreve izin verildi",
@@ -715,7 +689,6 @@
     "fromTool": "Bu araç için ayarlandı",
     "fromClass": "Kaynak: {{name}}",
     "save": "İzinleri kaydet",
-    "lockedByAdmin": "Hane yöneticin tarafından kapatıldı",
     "settings": {
       "default": "Varsayılan",
       "allow": "İzin ver",
@@ -726,18 +699,13 @@
       "reads_private_data": "Verilerini okur",
       "ingests_untrusted": "Başka yerlerden içerik okur",
       "external_communication": "Veri gönderir",
-      "irreversible": "Geri alınamaz",
-      "physical": "Evde işlem yapar"
+      "irreversible": "Geri alınamaz"
     }
   },
   "egress": {
     "title": "Yalnızca yerel modeller",
-    "hint": "Yerel modeller hanenin kendi donanımında çalışır: mesajların evden hiç çıkmaz. Uzak modeller bir sağlayıcıda çalışır.",
     "own": "Yalnızca yerel modelleri kullan",
     "ownHint": "Uzak modeller senin için kullanılamaz hale gelir; ses uzaktan çalışıyorsa ses de dahil.",
-    "byHousehold": "Hanen yalnızca yerel modeller kullanıyor.",
-    "byAdmin": "Hane yöneticin senin için yalnızca yerel modelleri seçti.",
-    "householdHint": "Açıkken hanedeki hiç kimse uzak modelleri kullanamaz: mesajları evden hiç çıkmaz.",
     "everyone": "Herkes için yalnızca yerel modeller",
     "forUser": "Yalnızca yerel modeller",
     "forUserHint": "Bu kullanıcı uzak modelleri kullanamaz. Bunu kapatamaz; kendisi seçebilir."
@@ -770,7 +738,6 @@
     "continueWith": "{{name}} ile devam et",
     "title": "{{name}} ile giriş",
     "titleWithout": "Kimlik sağlayıcı",
-    "hint": "{{name}} üzerinden giriş yap; hanenin hizmetleri için kullandığı hesap bu. Şifreni buraya yazmana gerek yok.",
     "notLinked": "Bağlı değil",
     "notLinkedHint": "Hesabını {{name}} ile bağlayarak onunla giriş yapabilirsin. Şifren ve passkey'lerin çalışmaya devam eder.",
     "link": "{{name}} hesabını bağla",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Üyeler",
-    "hint": "Hanedeki kişiler. Passkey'inin bulunduğu cihazı kaybeden bir üye, sen onun passkey'lerini kaldırdığında yeniden giriş yapabilir.",
     "noPasskeys": "Passkey yok",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "En az 12 karakter. Parolayı kendiniz verin: bir sonraki girişlerinde değiştirirler.",
     "role": "Rol",
     "roles": {
-      "member": "Üye",
-      "tenant_admin": "Hane yöneticisi"
+      "member": "Üye"
     },
     "manage": "{{username}} kullanıcısını yönet",
     "open": "Yönet",
@@ -886,7 +851,6 @@
     "stateDisabled": "Devre dışı: giriş yapamaz ve verileri saklanır.",
     "disable": "Hesabı devre dışı bırak",
     "enable": "Hesabı etkinleştir",
-    "lastAdmin": "Hanenin etkin bir yöneticiye ihtiyacı var.",
     "password": "Parola",
     "passwordHint": "Unuttuysa: bir sonraki girişte yeni bir parola seçer ve tüm cihazlarındaki oturumları kapatılır.",
     "reset": "Yeni bir ilk parola ver",
@@ -1024,8 +988,6 @@
       "none": "Henüz sunucu yok.",
       "noneHint": "Bir MCP sunucusu, takvimin, e-postan veya Home Assistant gibi bir servisin araçlarını asistana kazandırır. Bir tane ekle, hesabını bağla ve kullanabileceği araçları seç.",
       "add": "Sunucu ekle",
-      "off": "Hane yöneticisi MCP sunucularını kapattı: sunucuların kullanılmıyor ve yeni sunucu eklenemiyor.",
-      "denied": "Hane yöneticisi MCP sunucularını senden aldı: sunucuların kullanılmıyor ve yeni sunucu eklenemiyor.",
       "tools": "Araçlar: {{tools}}",
       "noTools": "Henüz araç seçilmedi.",
       "events": "Olaylar: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Adresi Streamable HTTP konuşur. Ardından, gerekiyorsa hesabını bağlar ve araçlarını seçersin.",
       "name": "Ad",
       "address": "Adres",
-      "addressHint": "Örneğin https://mcp.example.com/mcp ya da hane ağının yöneticisi tarafından açılmış bir adres: http://homeassistant.local:8123/api/mcp.",
       "prefix": "Ön ek",
       "prefixHint": "Addan önerilir: küçük harfler, rakamlar ve tek alt çizgiler. Model, araçlarını prefix__tool olarak görür. Sonradan değiştirilemez.",
       "signIn": "Giriş",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Seçilen araçları ve olayları kullan"
     },
-    "household": {
+    "tenant": {
       "title": "MCP sunucuları",
       "hint": "Her üye kullandığı sunucuları yalnızca kendisi için ekler: yöneticiler dahil, başka kimse onları görmez.",
       "allowed": "Üyeler MCP sunucularını kullanabilir",
       "allowedHint": "Kapalıyken kimsenin sunucusu kullanılmaz ve yeni sunucu eklenemez.",
       "origins": "Dahili origin'ler",
-      "originsHint": "Her üyenin sunucu ekleyebileceği hane ağı adresleri; örneğin Home Assistant'ınki. Bunları yalnızca sunucu yöneticisi değiştirir.",
       "noOrigins": "Yok: üyelerin sunucuları yalnızca herkese açık https adreslerine erişebilir.",
       "origin": "Origin",
       "originHint": "Örneğin http://homeassistant.local:8123: http ya da https, bir ana makine ve bir port; başka bir şey değil.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Bütçe",
-    "hint": "{{name}} kullanıcısının isteklerinin kullanımına sınırlar: uzak modeller para harcar, yerel modeller ise hanenin donanımını kullanır ve belirteç sayısıyla ölçülür. Bir dönem, bu cihazın saat diliminde ({{zone}}) gece yarısı başlar.",
     "cost": "Maliyet sınırı ({{currency}})",
     "costHint": "Uzak modellerde. Sınır yoksa boş bırakın.",
     "costPeriod": "Maliyet sınırı dönemi",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "{{until}} tarihinde yeniden başlar.",
-    "warning": "{{share}} kullandınız. {{until}} tarihinde yeniden başlar.",
-    "exhausted": "Hane yöneticisinin belirlediği bütçe tükendi: {{share}}. {{until}} tarihine kadar başka bir istek gönderilmez."
+    "warning": "{{share}} kullandınız. {{until}} tarihinde yeniden başlar."
   },
   "devices": {
     "title": "Cihazlar",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Her sürümün getirdikleri, düzeltmeleri ve güncellemeden önce yapılması gerekenler.",
     "releases": "Sürümler ve değişiklik günlüğü",
     "privacyTitle": "Sibillo güncellemeleri hiçbir zaman kendiliğinden kontrol etmez",
-    "privacy": "Sibillo yeni sürümleri kendiliğinden kontrol etmez; proje veya başka kimseye hiçbir şey göndermez, böylece hanenizin gizliliğine saygı gösterilir. Kontrol etmek size kalmıştır: özellikle güvenlik düzeltmeleri için arada sırada sürümlere bakın.",
     "howTitle": "Nasıl güncellenir",
     "how": "Sunucuda, kurulumun klasöründe:",
     "newCompose": "Bir sürüm yeni bir Compose dosyası gerektirdiğinde Sibillo hiçbir şeyi değiştirmeden durur ve bunu bildirir. Bu komut yeni dosyayı yazar ve ayarlarınızı korur; ardından yeniden başlatın:"

@@ -448,7 +448,7 @@ agent = Agent[RunDeps, str | DeferredToolRequests](
         RunSkills(),
         # The browser of the sandbox, loaded by the model when a site needs it (AGT-039, ADR-0138).
         Browser(),
-        # The accepted tools of the household's remote MCP servers, each call asked (AGT-018, ADR-0099).
+        # The accepted tools of the tenant's remote MCP servers, each call asked (AGT-018, ADR-0099).
         McpServers(),
         # The tools of the user's connected devices, each call asked, then waiting for its device (DEV-004,
         # DEV-005, ADR-0147).
@@ -535,7 +535,7 @@ def _error_code(error: BaseException) -> str:
         return "sandbox.unavailable"
     if isinstance(error, EgressRefusedError):
         return "model.egress_refused"
-    # The household's admin set the limit: not a fault of Sibillo, nor of the model (MOD-004, ADR-0145).
+    # A tenant admin set the limit: not a fault of Sibillo, nor of the model (MOD-004, ADR-0145).
     if isinstance(error, BudgetExhaustedError):
         return "budget.exhausted"
     # A model that cannot go on is not a fault of Sibillo (MOD-017). Pydantic AI raises the same class for

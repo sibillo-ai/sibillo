@@ -130,7 +130,7 @@ def _write_secrets(output: Path) -> int:
 def _answers() -> tuple[str, str, str, str]:
     """The tenant's name, the username, the display name and the password."""
     if sys.stdin.isatty():
-        tenant = input("Name of the household (tenant): ").strip()
+        tenant = input("Name of the tenant, such as your family or your company: ").strip()
         username = input("Username of the first administrator: ").strip()
         display_name = input("Their display name: ").strip()
         password = getpass.getpass("Password: ")

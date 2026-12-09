@@ -4,7 +4,6 @@
   },
   "signIn": {
     "title": "Tere tulemast tagasi",
-    "subtitle": "Logi sisse oma majapidamisse.",
     "username": "Kasutajanimi",
     "password": "Parool",
     "submit": "Logi sisse",
@@ -158,7 +157,6 @@
     "send": "Saada",
     "stop": "Peata",
     "chatOnly": "See mudel oskab ainult vestelda: ta ei saa otsida, faile lugeda ega kirjutada ega käske käivitada.",
-    "noModel": "Ühtegi mudelit pole veel seadistatud. Majapidamise admin saab selle lisada seadetes.",
     "refused": "Selle chati mudel töötab kaugelt ja lubatud on ainult kohalikud mudelid. Jätkamiseks vali kohalik mudel.",
     "chooseModel": "Vali mudel"
   },
@@ -167,11 +165,7 @@
     "search": "Otsi mudeleid",
     "searchPlaceholder_one": "Otsi {{count}} mudelist",
     "searchPlaceholder_other": "Otsi kõigist {{count}} mudelist",
-    "local": "Kodus",
     "remote": "Kaug",
-    "runsLocally": "Töötab sinu koduses serveris",
-    "runsRemotely": "Töötab kaugel, ühenduses {{connection}}: sinu sõnad väljuvad majapidamisest",
-    "free": "Tasuta · töötab kodus",
     "price": "Sisend ${{input}} · väljund ${{output}} miljoni tokeni kohta",
     "unknownPrice": "Hind pole teada",
     "chatOnly": "Ainult chat",
@@ -257,12 +251,8 @@
     "backToSettings": "Tagasi seadetesse",
     "backToConversations": "Tagasi vestlustesse",
     "yours": "Sinu",
-    "household": "Majapidamine",
-    "householdNote": "Need seaded kehtivad kõigile majapidamise kasutajatele. Neid näevad ainult selle adminid.",
     "models": "Mudelid",
     "appearance": "Välimus",
-    "defaultModel": "Majapidamise vaikimisi mudel",
-    "defaultHint": "Uued vestlused algavad selle mudeliga, kui kasutaja pole valinud endale vaikimisi mudelit. Igaüks majapidamisest saab vestluses mudelit vahetada.",
     "noDefault": "Vaikimisi mudel puudub",
     "voice": "Hääl",
     "voiceHint": "Millised mudelid muudavad kõne tekstiks ja loevad vastuseid ette. Ilma nendeta on hääl väljas.",
@@ -278,11 +268,9 @@
     "servedWindow": "Server käitab mudelit {{model}} kontekstiaknaga {{served}} tokenit, mis on väiksem kui selle ühenduse {{configured}}, seega pikad vestlused tihendatakse varem ja mõned päringud ei mahu ära.",
     "servedWindowFix": "Et anda sellele {{configured}} tokenit, määra Ollama serveris OLLAMA_CONTEXT_LENGTH={{configured}} ja taaskäivita see, või vähenda selle ühenduse kontekstiakent vastavaks.",
     "noConnections": "Ühendusi veel pole.",
-    "noConnectionsHint": "Ühendus mudelipakkujaga või sinu kodus oleva mudeliserveriga toob selle mudelid kõigile majapidamises.",
     "add": "Lisa ühendus",
     "modelCount_one": "{{count}} mudel",
     "modelCount_other": "{{count}} mudelit",
-    "local": "Kodus",
     "remote": "Kaug",
     "test": "Testi",
     "remove": "Eemalda",
@@ -313,9 +301,7 @@
     "addressHint": "Ollama, llama.cpp, vLLM või LM Studio, näiteks http://192.168.1.10:11434/v1. Sinu võrgus olevad aadressid töötavad ainult serveri administraatoril.",
     "apiKey": "API võti",
     "apiKeyOptional": "API võti (valikuline)",
-    "apiKeyHint": "Loo see saidil openrouter.ai jaotises Keys. Kõik OpenRouteri mudelid muutuvad majapidamisele kättesaadavaks, enim kasutatud ees.",
     "where": "Kus see töötab",
-    "atHome": "Majapidamise riistvaral",
     "elsewhere": "Teenusepakkuja juures",
     "test": "Testi ühendust",
     "testing": "Ühenduse testimine…",
@@ -349,8 +335,6 @@
       "name_not_found": "See server ei leia seda nime. Kasuta masina IP-aadressi või anna sellele ruuteris püsiv nimi.",
       "connection_refused": "Masin vastab, kuid sellel pordil ei kuula ükski programm. Kontrolli, kas mudeliserver töötab ja kuulab võrgus: Ollama kuulab ainult aadressil 127.0.0.1, kui OLLAMA_HOST ei ole seatud väärtusele 0.0.0.0.",
       "timeout": "Masin võib olla välja lülitatud või unerežiimis või tulemüür katkestab ühenduse. Kontrolli, kas see server pääseb sellele ligi.",
-      "tls_untrusted": "Koduvõrgus kasuta hoopis http:// aadressi või paigalda serverile usaldatud sertifitseerimisasutuse sertifikaat.",
-      "address_not_allowed": "Lubatud on ainult avalikud https-aadressid, kui serveri administraator ei ole aadressi seadnud: päringud väljuvad serverist ega tohi jõuda sinu koduvõrku.",
       "http_error": "Kontrolli aadressi: enamik servereid ootab lõpus /v1, näiteks http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopeeri võti uuesti. OpenRouteri võtmed algavad tähega sk-or-, ja kustutatud või keelatud võti lakkab töötamast.",
       "not_a_model_server": "Kontrolli aadressi: see jõuab millegi muu juurde, näiteks ruuteri lehele."
@@ -374,7 +358,6 @@
     "notFound": "Seda vestlust ei ole olemas.",
     "dismiss": "Sulge",
     "openSettings": "Ava seaded",
-    "model_unavailable": "Vestluse mudelit ei saa kasutada. Vali sõnumikastis teine mudel või palu majapidamise adminil selle ühendust seadetes kontrollida.",
     "model_request_failed": "Mudel keeldus päringust või ei suutnud vastata. Proovi uuesti või vali sõnumikastis teine mudel.",
     "model_refused": "Mudel keeldus sellele päringule vastamast. Sõnasta sõnum teisiti või vali sõnumikastis teine mudel. See ütles:",
     "sandbox_unavailable": "Sinu tööruumi ei õnnestunud käivitada. Proovi minuti pärast uuesti; kui viga kordub, ütle sellest serveri administraatorile.",
@@ -384,9 +367,7 @@
     "network": "Serverile ei õnnestu ligi pääseda. Kontrolli oma võrguühendust ja proovi uuesti.",
     "model_egress_refused": "Selle chati mudel töötab kaugelt ja lubatud on ainult kohalikud mudelid, seega ei saadetud midagi. Vali sõnumikastis kohalik mudel.",
     "model_tool_misuse": "Mudel kasutas ühte oma tööriista korduvalt valesti, mistõttu ei saanud see jätkata. Proovi uuesti või vali sõnumikastis teine mudel.",
-    "model_context_exceeded": "Mudelil sai enne vastamist ruum otsa: vestlus ei mahu enam selle kontekstiaknasse. Alusta uut vestlust, vali teine mudel või palu majapidamise adminil anda mudeli serverile suurem kontekstiaken (Ollama puhul num_ctx).",
-    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi.",
-    "budget_exhausted": "Sinu majapidamise admini seatud eelarve on otsas, seega midagi ei saadetud. Palu tal see suurendada või oota järgmist perioodi."
+    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi."
   },
   "update": {
     "ready": "Sibillo uus versioon on valmis",
@@ -400,7 +381,6 @@
     "context": "Kasutatud kontekst",
     "contextValue": "Kontekst {{used}} / {{size}} tokenit · {{percent}}%",
     "page": "Kasutus",
-    "hint": "Mida sinu päringud mudelitele kasutasid ja mis on majapidamise admini sulle seatud eelarvest alles.",
     "title": "Kasutus",
     "noBudget": "Eelarvet pole: midagi ei ole piiratud.",
     "usedOf": "{{used}} / {{limit}}",
@@ -479,9 +459,6 @@
     "title": "Assistent",
     "hint": "Kuidas sinu uued vestlused algavad. Iga vestlus saab neid oma seadetes muuta.",
     "model": "Sinu vaikemudel",
-    "modelHint": "Sinu uutes chat'ides asendab see majapidamise vaikemudelit, mis kehtib seni, kuni sa ühtegi ei vali.",
-    "householdModel": "Majapidamise vaikimisi: {{name}}",
-    "noHouseholdModel": "Majapidamisel pole vaikemudelit",
     "language": "Keel",
     "languageHint": "Keel, milles assistent vastab, kui sa ei kirjuta muus keeles ega küsi teist keelt.",
     "languageOfMessages": "Sinu sõnumite keel",
@@ -602,7 +579,6 @@
     "handsFree": "Käed-vabad",
     "leave": "Välju käed-vabad režiimist",
     "hint": "Rääkimise alustamiseks puuduta nuppu või vajuta kõrvaklappide või auto järgmise loo nuppu, ja vajuta uuesti, kui oled lõpetanud. Pärast iga vastust hakkab see ise uuesti kuulama.",
-    "local": "Sinu hääl jääb koju.",
     "remote": "Sinu hääl läheb {{connection}} juurde.",
     "readAloud": "Loe ette",
     "stopReading": "Lõpeta lugemine",
@@ -666,7 +642,6 @@
     "reasons": {
       "untrusted_content": "Assistent on selles chatis lugenud mujalt pärinevat sisu, näiteks veebilehti või käsu väljundit, mis võib püüda teda suunata sinu andmeid välja saatma. Kontrolli, et see on see, mida sa palusid.",
       "tool_default": "See tööriist küsib alati enne käivitamist.",
-      "permission": "Sinu majapidamise admin palus, et see tööriist küsiks sinult enne käivitamist.",
       "consequential": "Seda ei saa tagasi võtta või see tegutseb päris maailmas, seega küsib see iga kord.",
       "device": "Kutsed sinu seadmetele ja ühendatud teenustele küsivad alati.",
       "task_proposal": "Assistent pakub ülesannet või muudatust selles, mis töötab iseseisvalt ja teeb kutseid, mida ta võib teha ilma küsimata. Loe see enne kinnitamist läbi.",
@@ -678,7 +653,6 @@
       "approved": "Kinnitatud üks kord",
       "denied": "Keelatud",
       "expired": "Aegunud",
-      "refused": "Sinu majapidamise admin on selle välja lülitanud.",
       "inChat": "Lubatud selles chatis",
       "forTurn": "Lubatud selle vooru jaoks",
       "granted": "Sellele ülesandele lubatud",
@@ -715,7 +689,6 @@
     "fromTool": "Sellele tööriistale seatud",
     "fromClass": "Allikas: {{name}}",
     "save": "Salvesta õigused",
-    "lockedByAdmin": "Sinu majapidamise admin on selle välja lülitanud.",
     "settings": {
       "default": "Vaikeväärtus",
       "allow": "Luba",
@@ -726,18 +699,13 @@
       "reads_private_data": "Loeb sinu andmeid",
       "ingests_untrusted": "Loeb mujalt pärinevat sisu",
       "external_communication": "Saadab andmeid välja",
-      "irreversible": "Ei saa tagasi võtta",
-      "physical": "Tegutseb majas"
+      "irreversible": "Ei saa tagasi võtta"
     }
   },
   "egress": {
     "title": "Ainult kohalikud mudelid",
-    "hint": "Kohalikud mudelid töötavad majapidamise enda riistvaral: sinu sõnumid ei lahku kunagi kodust. Kaugmudelid töötavad teenusepakkuja juures.",
     "own": "Kasuta ainult kohalikke mudeleid",
     "ownHint": "Kaugmudelid muutuvad sinu jaoks kättesaamatuks, sealhulgas hääl, kui see töötab kaugelt.",
-    "byHousehold": "Sinu majapidamine kasutab ainult kohalikke mudeleid.",
-    "byAdmin": "Sinu majapidamise admin valis sinu jaoks ainult kohalikud mudelid.",
-    "householdHint": "Kui see on sees, ei saa keegi majapidamises kaugmudeleid kasutada: nende sõnumid ei lahku kunagi kodust.",
     "everyone": "Ainult kohalikud mudelid kõigile",
     "forUser": "Ainult kohalikud mudelid",
     "forUserHint": "See kasutaja ei saa kaugmudeleid kasutada. Ta ei saa seda välja lülitada; ta saab selle ise valida."
@@ -770,7 +738,6 @@
     "continueWith": "Jätka teenusega {{name}}",
     "title": "Sisselogimine teenusega {{name}}",
     "titleWithout": "Identiteedipakkuja",
-    "hint": "Logi sisse teenuse {{name}} kaudu, see on konto, mida su majapidamine oma teenuste jaoks kasutab, ilma siia parooli sisestamata.",
     "notLinked": "Pole seotud",
     "notLinkedHint": "Seo oma {{name}} konto, et sellega sisse logida. Su parool ja pääsuvõtmed jäävad tööle.",
     "link": "Seo oma {{name}} konto",
@@ -850,7 +817,6 @@
   },
   "members": {
     "title": "Liikmed",
-    "hint": "Majapidamise inimesed. Liige, kes kaotas oma passkeyga seadme, saab uuesti sisse logida, kui eemaldate tema passkeyd.",
     "noPasskeys": "Passkeyd puuduvad",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeyd",
@@ -872,8 +838,7 @@
     "initialPasswordHint": "Vähemalt 12 märki. Anna see ise edasi: nad vahetavad selle oma järgmisel sisselogimisel.",
     "role": "Roll",
     "roles": {
-      "member": "Liige",
-      "tenant_admin": "Majapidamise admin"
+      "member": "Liige"
     },
     "manage": "Halda: {{username}}",
     "open": "Halda",
@@ -886,7 +851,6 @@
     "stateDisabled": "Keelatud: sisse logida ei saa, kuid nende andmed säilivad.",
     "disable": "Keela konto",
     "enable": "Luba konto",
-    "lastAdmin": "Majapidamisel peab olema vähemalt üks lubatud admin.",
     "password": "Parool",
     "passwordHint": "Kui nad on parooli unustanud: nad valivad järgmisel sisselogimisel uue ja kõik nende seadmed logitakse välja.",
     "reset": "Anna uus algparool",
@@ -1024,8 +988,6 @@
       "none": "Ühtegi serverit veel pole.",
       "noneHint": "MCP-server toob assistendile teenuse tööriistad, näiteks sinu kalendri, e-posti või Home Assistanti omad. Lisa üks, ühenda oma konto ja vali tööriistad, mida see tohib kasutada.",
       "add": "Lisa server",
-      "off": "Sinu majapidamise admin lülitas MCP-serverid välja: sinu servereid ei kasutata ja ühtegi ei saa lisada.",
-      "denied": "Sinu majapidamise admin võttis MCP-serverid sinult ära: sinu servereid ei kasutata ja ühtegi ei saa lisada.",
       "tools": "Tööriistad: {{tools}}",
       "noTools": "Ühtegi tööriista pole veel valitud.",
       "events": "Sündmused: {{events}}",
@@ -1066,7 +1028,6 @@
       "hint": "Selle aadress kasutab Streamable HTTP-d. Järgmisena ühendad oma konto, kui seda vaja on, ja valid selle tööriistad.",
       "name": "Nimi",
       "address": "Aadress",
-      "addressHint": "Näiteks https://mcp.example.com/mcp või sinu majapidamise võrgu aadress, mille majapidamise admin avas, näiteks http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Nime põhjal pakutud: väiketähed, numbrid ja üksikud alakriipsud. Mudel näeb selle tööriistu kujul prefix__tool. Seda ei saa hiljem muuta.",
       "signIn": "Sisselogimine",
@@ -1134,13 +1095,12 @@
       },
       "useWithEvents": "Kasuta valitud tööriistu ja sündmusi"
     },
-    "household": {
+    "tenant": {
       "title": "MCP-serverid",
       "hint": "Iga liige lisab serverid, mida ta kasutab, ainult endale: keegi teine neid ei näe, ka adminid mitte.",
       "allowed": "Liikmed võivad MCP-serverid kasutada",
       "allowedHint": "Kui see on välja lülitatud, ei kasutata kellegi servereid ja ühtegi ei saa lisada.",
       "origins": "Sisemised päritolud",
-      "originsHint": "Majapidamise võrgu aadressid, kus iga liige võib serveri lisada, näiteks Home Assistanti omad. Neid muudab ainult serveri administraator.",
       "noOrigins": "Ühtegi pole: liikmete serverid pääsevad ainult avalikele https-aadressidele.",
       "origin": "Päritolu",
       "originHint": "Näiteks http://homeassistant.local:8123: http või https, host ja port, mitte midagi muud.",
@@ -1315,7 +1275,6 @@
   },
   "budget": {
     "title": "Eelarve",
-    "hint": "Piirangud kasutaja {{name}} päringute kulule: kaugmudelid maksavad raha, kohalikud kasutavad majapidamise riistvara, ja need arvestatakse tokenites. Periood algab keskööl selle seadme ajavööndi järgi: {{zone}}.",
     "cost": "Kulupiirang ({{currency}})",
     "costHint": "Kaugmudelite puhul. Tühi tähendab piiranguta.",
     "costPeriod": "Kulupiirangu periood",
@@ -1345,8 +1304,7 @@
       }
     },
     "until": "See algab uuesti {{until}}.",
-    "warning": "Oled kasutanud {{share}}. See algab uuesti {{until}}.",
-    "exhausted": "Majapidamise admini määratud eelarve on otsas: {{share}}. Rohkem ei saadeta enne {{until}}."
+    "warning": "Oled kasutanud {{share}}. See algab uuesti {{until}}."
   },
   "devices": {
     "title": "Seadmed",
@@ -1448,7 +1406,6 @@
     "releasesHint": "Mida iga versioon toob, selle parandused ja mida teha enne uuendamist.",
     "releases": "Väljaanded ja muudatuste loend",
     "privacyTitle": "Sibillo ei kontrolli kunagi uuendusi",
-    "privacy": "Sibillo ei kontrolli uusi versioone iseseisvalt: ta ei saada projektile ega kellelegi teisele midagi, et austada sinu majapidamise privaatsust. Kontrollimine on sinu ülesanne: vaata aeg-ajalt väljaandeid, eelkõige turvaparanduste pärast.",
     "howTitle": "Kuidas uuendada",
     "how": "Serveris paigalduskausta sees:",
     "newCompose": "Kui väljaanne vajab uut Compose-faili, peatub Sibillo enne, kui midagi muudab, ja teatab sellest. See käsk kirjutab uue faili ja jätab sinu seaded alles; seejärel käivita see uuesti:"

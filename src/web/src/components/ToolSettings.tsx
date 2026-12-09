@@ -1,4 +1,4 @@
-// The user's tool activity, and each user's tool permissions for the household's admins (UX-023, AGT-002, AGT-008, ADR-0090).
+// The user's tool activity, and each user's tool permissions for tenant admins (UX-023, AGT-002, AGT-008, ADR-0090).
 import { useQuery } from "@tanstack/react-query";
 import { Activity } from "lucide-react";
 import { useId, useState } from "react";
@@ -99,7 +99,7 @@ function applied(tool: ToolInfo, permissions: ToolPermissions): { setting: Permi
   return found ?? { setting: tool.approval_default, from: null };
 }
 
-/** Each user's tool permissions, per tool and per capability class, for the household's admins (UX-023, AGT-002). */
+/** Each user's tool permissions, per tool and per capability class, for tenant admins (UX-023, AGT-002). */
 export function ToolPermissionsSection() {
   const { t } = useTranslation();
   const userField = useId();

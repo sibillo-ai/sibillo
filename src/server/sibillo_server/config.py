@@ -78,7 +78,7 @@ class ConfigurationError(Exception):
 
 @dataclass(frozen=True)
 class IdentityProviderConfiguration:
-    """The household's OpenID Connect provider (AUTH-003, ADR-0152)."""
+    """The tenant's OpenID Connect provider (AUTH-003, ADR-0152)."""
 
     issuer: str
     client_id: str

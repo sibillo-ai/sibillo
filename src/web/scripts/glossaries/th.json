@@ -1,6 +1,5 @@
 {
-  "household": "ครัวเรือน",
-  "household admin": "ผู้ดูแลครัวเรือน",
+  "admin": "ผู้ดูแล",
   "server's administrator": "ผู้ดูแลเซิร์ฟเวอร์",
   "conversation": "บทสนทนา",
   "chat": "แชต",
@@ -18,7 +17,7 @@
   "model": "โมเดล",
   "connection": "การเชื่อมต่อ",
   "local model": "โมเดลในบ้าน",
-  "runs at home": "ทำงานในบ้าน",
+  "local": "ในเครื่อง",
   "remote": "ระยะไกล",
   "trigger": "ตัวเริ่มงาน",
   "service": "บริการ",
