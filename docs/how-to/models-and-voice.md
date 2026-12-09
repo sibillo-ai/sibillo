@@ -5,22 +5,37 @@ Sibillo answers with the models you connect: local servers on your network, remo
 ## Connect a model
 
 Sign in to the web app as the administrator, open **Settings**, then
-**Models**, and choose **Add a connection** (MOD-008):
+**Models**, and choose **Add a connection** (MOD-008). Then choose the
+provider (MOD-022, UX-051):
 
-- **OpenRouter** needs only its API key, and brings every OpenRouter model,
-  most used first.
-- **Your own server**, such as Ollama, llama.cpp, vLLM or LM Studio, needs
-  its address, like `http://192.168.1.10:11434/v1`, and brings every model it
-  serves. Addresses on your local network work only for the server's
-  administrator, the account `setup` created (MOD-009).
+- **Remote providers**: OpenRouter, OpenAI, Anthropic, Google Gemini,
+  Mistral, DeepSeek, xAI, Groq, Cerebras, Together AI, Fireworks AI,
+  Moonshot AI, Z.ai and Alibaba Cloud. Each needs only its API key; the
+  dialog links to the page where you create it. Sibillo speaks to each in
+  its own API, and knows each model's context window and price from the
+  provider or from the price catalog it ships.
+- **On your network**: Ollama, DwarfStar, LM Studio, llama.cpp and vLLM.
+  Each needs the address of the computer it runs on, like
+  `http://192.168.1.10:11434/v1`, and the dialog says how to start the server
+  so that it listens on your network, with the options it needs.
+  Addresses on your local network work only for the server's administrator,
+  the account `setup` created (MOD-009). Use the computer's address on your
+  network, not `127.0.0.1` or `localhost`: Sibillo runs in its own
+  containers, where those addresses lead to Sibillo itself.
+- **Other OpenAI-compatible server**: any other server with an
+  OpenAI-compatible API, with its address and, if it needs one, its key.
 
-The connection is tested step by step before it is saved; if it fails, the
-test says which step failed and why. Then choose the **Default model for
-everyone** that new conversations start with. Anyone can switch models in a
-conversation, from the message box. API keys are stored encrypted and never
-shown again, and a key is sent only to the address it was given for: moving
-a server that has a key to a new address asks for the key again, or for its
-removal (ADR-0117).
+The connection is tested step by step before it is saved, ending with a
+short request to one of its models (MOD-025); if it fails, the test says
+which step failed and why. Then choose the **Default model for everyone**
+that new conversations start with. Anyone can switch models in a
+conversation, from the message box. Each connection shows whether it works:
+**Working**, **Failing since** a time, with the reason and how to fix it, or
+**Not tested yet**; its runs keep it current, and **Test again** checks it
+(MOD-024, UX-052). API keys are stored encrypted and never shown again, and
+a key is sent only to the address it was given for: moving a server that
+has a key to a new address asks for the key again, or for its removal
+(ADR-0117).
 
 The same can be done through the API. With Ollama on your network:
 
@@ -31,16 +46,18 @@ TOKEN=$(curl -s http://127.0.0.1:8080/v1/auth/login \
   | python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])')
 CONNECTION=$(curl -s http://127.0.0.1:8080/v1/tenant/connections \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"name": "Home server", "kind": "openai", "base_url": "http://192.168.1.10:11434/v1", "location": "local"}' \
+  -d '{"name": "Home server", "kind": "ollama", "base_url": "http://192.168.1.10:11434/v1"}' \
   | python3 -c 'import json, sys; print(json.load(sys.stdin)["id"])')
 curl -s -X PUT http://127.0.0.1:8080/v1/tenant/default-model \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d "{\"connection_id\": \"$CONNECTION\", \"model\": \"llama3.2\"}"
 ```
 
-For OpenRouter, send `{"name": "OpenRouter", "kind": "openrouter",
-"api_key": "sk-or-..."}` instead; it reports the cost of each answer, which
-is recorded as it is, in US dollars.
+For a remote provider, send its kind and key instead, such as
+`{"name": "Anthropic", "kind": "anthropic", "api_key": "sk-ant-..."}`.
+OpenRouter reports the cost of each answer, which is recorded as it is, in
+US dollars; the cost of other providers' answers comes from the price
+catalog.
 
 ## Turn on voice
 
