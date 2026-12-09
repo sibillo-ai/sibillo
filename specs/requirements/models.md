@@ -349,7 +349,7 @@ the member what is left of it.
 
 ## MOD-022: Connections to the main providers
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration
@@ -374,7 +374,7 @@ protocol or where it says what its models can do.
 
 ## MOD-023: Each provider's own protocol
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration
@@ -392,7 +392,7 @@ request that drops its reasoning.
 
 ## MOD-024: The status of a connection
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration
@@ -409,7 +409,7 @@ not by the next person whose run fails.
 
 ## MOD-025: A connection test asks a model
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration

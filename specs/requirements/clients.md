@@ -973,7 +973,7 @@ not choose, reads as a broken instance.
 
 ## UX-051: Choosing a provider in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
@@ -995,7 +995,7 @@ working connection on the first try.
 
 ## UX-052: A connection's status in the app
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
