@@ -136,14 +136,16 @@ readable by root alone, whatever the account (ADR-0148).
 
 ## DEV-008: The web app as a device
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 3
-- **Verification:** e2e
+- **Verification:** e2e, unit
 
 Each device session of the web app SHOULD be a connected device of its user,
 without pairing, named by the session's device name, which the user can
-change, and removed with the session. While open in the foreground, the web
+change, and removed with the session. The web app SHOULD name its session
+by the browser and the operating system, such as "Chrome on Linux", in the
+interface language, never by the browser's whole user agent. While open in the foreground, the web
 app SHOULD keep its device connection open, report its status and offer the
 tools `current_location`, `take_photo` and `pick_file`, each subject to the
 browser's own permissions; it SHOULD close the connection when hidden. A

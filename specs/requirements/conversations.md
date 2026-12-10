@@ -112,7 +112,7 @@ Rationale: journey J3.
 
 ## CNV-008: Conversation list
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
@@ -127,7 +127,14 @@ The API and clients MUST present a single list of conversations and folders:
 - folders can be collapsed and expanded, and the choice is kept for the user
   on every device (ADR-0073).
 
-Rationale: journey J3.
+Clients SHOULD head the entries that are not pinned by when their most
+recent message was, in the user's time zone: today, yesterday, the previous
+7 days, the previous 30 days, then each earlier month, named by the platform
+in the interface language (I18N-006). A heading with no entry under it
+SHOULD NOT be shown.
+
+Rationale: journey J3; a long list with no sign of time is read title by
+title to find last week's conversation.
 
 ## CNV-009: Search
 

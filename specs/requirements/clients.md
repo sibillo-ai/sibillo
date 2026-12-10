@@ -717,7 +717,7 @@ Rationale: persona P4; an empty page reads as a broken one.
 
 ## UX-039: The top bar and the way back
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 2
 - **Verification:** e2e
@@ -736,6 +736,8 @@ parent, and the name of the page that is open. In the settings, Back SHOULD
 lead from a section to the list of sections, and from that list to the
 conversation list. The device's own Back SHOULD lead to the same place as
 the bar's, and SHOULD close the conversation list when it is open. A
+settings section the user opens SHOULD show from its top, wherever the
+section open before it was scrolled to. A
 conversation's bar SHOULD keep the model's name and the cost readable: on a
 phone it MAY take a second line for them, where the cost is an amount alone.
 
@@ -815,16 +817,17 @@ hands-free mode above all.
 
 ## UX-043: A run's steps in compact lines
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
-- **Verification:** e2e, integration, review
+- **Verification:** e2e, integration, review, unit
 
 Clients MUST show an answer's consecutive tool calls and pieces of reasoning
 as one block of steps, a line each, without space between them. A step's
 line MUST show its label in full, never cut, and in the room left a preview
 of the argument that tells the call apart; a script MUST NOT be shown there.
-How a call needing approval was decided MUST be an icon on its line, with its
+The line of a call to a device MUST name the device by its name, never by
+its ID. How a call needing approval was decided MUST be an icon on its line, with its
 words as its accessible name. An opened step MUST show its tool's own name,
 untranslated, its arguments, its result and, when known, how long it took.
 The history MUST give, for each tool result, how long its call took, as the
@@ -861,7 +864,7 @@ passkeys, so an admin needed a terminal to add a member.
 
 ## UX-045: Budgets and usage in the app
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 3
 - **Verification:** e2e, unit
@@ -871,7 +874,8 @@ and remove each member's cost and token limits (MOD-004), and MUST show
 them each member's usage (MOD-021): their totals since their account was
 created, per month, per day over the last 30 days and per model, and, for
 each limit, its share used in the current period and when the period
-ends. Among their own settings, clients MUST show each user the same of
+ends. A chart of the last 30 days MUST show every day, with usage or not,
+and say under it the dates of its first and its last day. Among their own settings, clients MUST show each user the same of
 their own. Where the user writes a message, clients MUST warn them once a
 limit's current period is 80% used or more, saying when it ends; a run or
 speech refused, or a run failed, with `budget.exhausted` MUST say that the
