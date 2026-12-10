@@ -291,6 +291,9 @@ def test_each_piece_of_reasoning_is_shown_where_it_happened(page: Page, member: 
     mark = uuid4().hex[:8]
     _send(page, f"think-run:echo seen-{mark}")
     _answer(page, f"Tool said: [stdout] seen-{mark}")
+    # Ended and shown from the history, so that the live answer, which it replaces, is not the one measured and
+    # opened: the swap would move its lines and close the opened one (ADR-0085).
+    expect(page.get_by_role("main").get_by_role("button", name="Fork from here").last).to_be_visible(timeout=30_000)
 
     def check() -> None:
         main = page.get_by_role("main")

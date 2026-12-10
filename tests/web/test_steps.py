@@ -30,7 +30,12 @@ def _send(page: Page, text: str) -> None:
 
 
 def _answered(page: Page) -> None:
-    expect(page.get_by_role("main")).to_contain_text("Tool said:", timeout=30_000)
+    """The answer has ended and shows from the history: the live answer it replaces is never measured or opened,
+    since the swap would move its lines and close an opened one (ADR-0085)."""
+    main = page.get_by_role("main")
+    expect(main).to_contain_text("Tool said:", timeout=30_000)
+    # The actions of an answer, which the history's last turn always shows and the live one has not.
+    expect(main.get_by_role("button", name="Fork from here").last).to_be_visible(timeout=30_000)
 
 
 @pytest.mark.spec("UX-043")
