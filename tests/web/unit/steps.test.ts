@@ -32,6 +32,22 @@ describe("previewOf", () => {
     expect(previewOf("garden__plant", { count: 3, crop: "basil" })).toBe("basil");
     expect(previewOf("garden__water", { litres: 2 })).toBe("");
   });
+  it("names a call's device by its name, never by its ID", () => {
+    const tablet = "01a22732-4419-769f-aee3-44cef6b7e7b1";
+    const laptop = "01a22732-5555-769f-aee3-44cef6b7e7b2";
+    const names = new Map([
+      [tablet, "Hall tablet"],
+      [laptop, "Work laptop"],
+    ]);
+    const nameOf = (id: string) => names.get(id);
+    expect(previewOf("current_location", { device: tablet }, nameOf)).toBe("Hall tablet");
+    expect(previewOf("take_photo", { device: tablet }, nameOf)).toBe("Hall tablet");
+    expect(previewOf("device_read_file", { device: laptop, path: "/etc/hosts" }, nameOf)).toBe("Work laptop · /etc/hosts");
+    expect(previewOf("device_run_command", { device: laptop, command: "uptime\nwho" }, nameOf)).toBe("Work laptop · uptime");
+    // A device the user no longer has: its ID is not shown.
+    expect(previewOf("current_location", { device: "01a22732-0000-769f-aee3-44cef6b7e7b3" }, nameOf)).toBe("");
+    expect(previewOf("device_list_directory", { device: "01a22732-0000-769f-aee3-44cef6b7e7b3", path: "/home" })).toBe("/home");
+  });
 });
 
 describe("folded", () => {

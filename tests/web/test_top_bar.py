@@ -199,3 +199,22 @@ def test_settings_opened_by_their_address_lead_back_to_the_list(phone: Page, mem
     expect(phone.get_by_role("navigation", name="Settings sections")).to_be_visible()
     phone.get_by_role("button", name="Back to the conversations").click()
     expect(phone.get_by_role("link", name="New chat")).to_be_visible()
+
+
+@pytest.mark.spec("UX-039")
+def test_a_settings_section_opens_at_its_top(browser: Browser, web_origin: str, member: Account) -> None:
+    # A short screen, so that both sections are longer than it.
+    context = browser.new_context(base_url=web_origin, viewport={"width": 1024, "height": 360})
+    try:
+        page = context.new_page()
+        sign_in(page, member)
+        page.goto("/settings?section=assistant")
+        assistant = page.get_by_role("heading", name="Assistant", exact=True, level=1)
+        expect(assistant).to_be_in_viewport()
+        page.mouse.move(700, 200)
+        page.mouse.wheel(0, 5_000)
+        expect(assistant).not_to_be_in_viewport()
+        page.get_by_role("navigation", name="Settings sections").get_by_role("button", name="Security").click()
+        expect(page.get_by_role("heading", name="Security", exact=True, level=1).first).to_be_in_viewport()
+    finally:
+        context.close()

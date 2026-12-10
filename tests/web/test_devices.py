@@ -10,6 +10,7 @@ tests serve calls a device's tool when a message is `tool:<name> <arguments>`
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Iterator
 from typing import Any
@@ -108,7 +109,7 @@ def test_the_settings_show_this_device_online_and_rename_it(device_page: Page, m
     assert accessibility_violations(device_page) == []
 
 
-@pytest.mark.spec("DEV-008", "UX-046")
+@pytest.mark.spec("DEV-008", "UX-046", "UX-043")
 def test_the_assistant_learns_where_this_device_is_after_one_approval(device_page: Page, member: Account) -> None:
     sign_in(device_page, member)
     device = _this_device(device_page)
@@ -118,8 +119,22 @@ def test_the_assistant_learns_where_this_device_is_after_one_approval(device_pag
     expect(approval).to_contain_text("location")
     expect(approval.get_by_role("button")).to_have_text(["Deny", "Allow once"])
     approval.get_by_role("button", name="Allow once").click()
-    expect(device_page.get_by_role("main")).to_contain_text(str(LATITUDE), timeout=30_000)
+    main = device_page.get_by_role("main")
+    expect(main).to_contain_text(str(LATITUDE), timeout=30_000)
     expect(device_page.get_by_label("Message")).to_be_visible()
+    # The call's line names the device, never by its ID (UX-043).
+    lines = main.locator("summary")
+    expect(lines.filter(has_text="browser test")).to_have_count(1)
+    expect(lines.filter(has_text=device["id"])).to_have_count(0)
+
+
+@pytest.mark.spec("DEV-008", "UX-046")
+def test_signing_in_names_this_device_by_its_browser_and_system(device_page: Page, member: Account) -> None:
+    sign_in(device_page, member, form=True)
+    device = _this_device(device_page)
+    assert re.fullmatch(r"Chrome on \w+", device["name"]), device["name"]
+    device_page.goto("/settings?section=devices")
+    expect(device_page.get_by_role("region", name=device["name"])).to_contain_text("This device")
 
 
 @pytest.mark.spec("DEV-008", "UX-046")

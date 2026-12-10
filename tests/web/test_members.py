@@ -147,3 +147,22 @@ def test_a_member_is_warned_near_their_limit_and_told_when_it_is_used_up(
     page.get_by_role("link", name="Settings").click()
     page.get_by_role("navigation", name="Settings sections").get_by_role("button", name="Usage").click()
     expect(page.get_by_role("group", name="Usage")).to_contain_text("100% of today's token limit")
+
+
+@pytest.mark.spec("UX-045", "MOD-021", "I18N-006")
+def test_the_chart_of_the_last_days_shows_every_day_and_dates_its_ends(
+    page: Page, database: Database, member: Account
+) -> None:
+    _spent(database, member, cost="0.5")
+    sign_in(page, member)
+    page.goto("/settings?section=usage")
+    chart = page.get_by_role("figure")
+    days = chart.get_by_role("list", name="Last 30 days").get_by_role("listitem")
+    expect(days).to_have_count(30)
+    # Each day's title starts with its date, as the platform writes it, then says its usage.
+    first = (days.first.get_attribute("title") or "").split(":")[0]
+    last = (days.last.get_attribute("title") or "").split(":")[0]
+    assert first
+    assert last != first
+    expect(chart).to_contain_text(first, use_inner_text=True)
+    expect(chart).to_contain_text(last, use_inner_text=True)
