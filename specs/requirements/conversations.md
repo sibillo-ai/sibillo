@@ -112,7 +112,7 @@ Rationale: journey J3.
 
 ## CNV-008: Conversation list
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e

@@ -136,7 +136,7 @@ readable by root alone, whatever the account (ADR-0148).
 
 ## DEV-008: The web app as a device
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 3
 - **Verification:** e2e, unit
