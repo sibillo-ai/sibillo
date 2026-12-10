@@ -354,7 +354,7 @@ export function ConnectionDialog(props: { onClose: () => void; onSaved: () => Pr
               </fieldset>
             )}
             {(provider.window || editing) && (
-              <FormField label={t("connection.contextWindow")} hint={t(provider.kind === "dwarfstar" ? "connection.contextWindowDwarfStar" : "connection.contextWindowHint")}>
+              <FormField label={t("connection.contextWindow")} hint={t("connection.contextWindowHint")}>
                 {(ties) => <TextInput {...ties} name="context_window" type="number" min={512} max={10000000} step={1} required defaultValue={editing?.context_window ?? DEFAULT_CONTEXT_WINDOW} />}
               </FormField>
             )}

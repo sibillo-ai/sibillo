@@ -17,7 +17,9 @@ from genai_prices import data_snapshot
 
 type Protocol = Literal["chat", "openrouter", "responses", "anthropic", "google", "mistral"]
 type Auth = Literal["bearer", "anthropic", "google"]
-type Listing = Literal["openai", "openrouter", "anthropic", "google", "mistral", "lmstudio", "llamacpp", "vllm"]
+type Listing = Literal[
+    "openai", "openrouter", "anthropic", "google", "mistral", "dwarfstar", "lmstudio", "llamacpp", "vllm"
+]
 # How a Chat Completions provider wants the reasoning of earlier turns back: as OpenAI-compatible servers take
 # it, or always in `reasoning_content`, as DeepSeek requires on every request with tools.
 type Reasoning = Literal["auto", "deepseek"]
@@ -98,7 +100,7 @@ _ALL = (
     Provider("zai", "remote", "chat", "https://api.z.ai/api/paas/v4", catalog="zai"),
     Provider("alibaba", "remote", "chat", "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"),
     Provider("ollama", "local", "chat"),
-    Provider("dwarfstar", "local", "chat", reasoning="deepseek"),
+    Provider("dwarfstar", "local", "chat", listing="dwarfstar", reasoning="deepseek"),
     Provider("lmstudio", "local", "chat", listing="lmstudio"),
     Provider("llamacpp", "local", "chat", listing="llamacpp"),
     Provider("vllm", "local", "chat", listing="vllm"),

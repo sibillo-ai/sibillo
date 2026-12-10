@@ -36,7 +36,7 @@ export const PROVIDERS: ProviderInfo[] = [
   { kind: "zai", name: "Z.ai", mark: "Z", group: "remote", keys: "https://z.ai/manage-apikey/apikey-list" },
   { kind: "alibaba", name: "Alibaba Cloud", mark: "Al", group: "remote", keys: "https://modelstudio.console.alibabacloud.com/" },
   { kind: "ollama", name: "Ollama", mark: "Ol", group: "local", port: 11434, command: "OLLAMA_HOST=0.0.0.0 ollama serve", window: true },
-  { kind: "dwarfstar", name: "DwarfStar", mark: "Dw", group: "local", port: 8000, command: "ds4-server --host 0.0.0.0 --port 8000 --ctx 65536 --batched-session", window: true },
+  { kind: "dwarfstar", name: "DwarfStar", mark: "Dw", group: "local", port: 8000, command: "ds4-server --host 0.0.0.0 --port 8000 --ctx 65536 --batched-session" },
   { kind: "lmstudio", name: "LM Studio", mark: "LM", group: "local", port: 1234 },
   { kind: "llamacpp", name: "llama.cpp", mark: "ll", group: "local", port: 8080, command: "llama-server -m model.gguf --host 0.0.0.0 --port 8080 --jinja" },
   { kind: "vllm", name: "vLLM", mark: "vL", group: "local", port: 8000, command: "vllm serve Qwen/Qwen3-8B --host 0.0.0.0 --enable-auto-tool-choice --tool-call-parser hermes" },

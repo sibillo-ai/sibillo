@@ -334,6 +334,20 @@ def _listed(target: Target, payload: object) -> list[ListedModel] | None:
         if listing == "anthropic":
             name = str(entry.get("display_name") or model)
             models.append(ListedModel(model=model, name=name, context_window=_int(entry.get("max_input_tokens"))))
+        elif listing == "dwarfstar":
+            # As ds4-server lists them: the window it runs with, and what the model takes (ADR-0159).
+            architecture = cast(dict[str, Any], entry.get("architecture") or {})
+            inputs = cast(list[Any], architecture.get("input_modalities") or [])
+            parameters = cast(list[Any], entry.get("supported_parameters") or [])
+            models.append(
+                ListedModel(
+                    model=model,
+                    name=model,
+                    context_window=_int(entry.get("context_length")),
+                    tools="tools" in parameters,
+                    images="image" in inputs,
+                )
+            )
         elif listing == "mistral":
             capabilities = cast(dict[str, Any], entry.get("capabilities") or {})
             if capabilities.get("completion_chat") is not True:

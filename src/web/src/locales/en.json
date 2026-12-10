@@ -387,12 +387,11 @@
     "networkAddress": "Give the address of that computer on your network, such as http://192.168.1.10:{{port}}/v1. Not 127.0.0.1 or localhost: Sibillo runs in its own containers, where those lead to Sibillo itself.",
     "howto": {
       "ollama": "With the Ollama app, set OLLAMA_HOST to 0.0.0.0 in its environment instead, and restart it.",
-      "dwarfstar": "--ctx sets the context window, which you give below. --batched-session lets several people use it at once.",
+      "dwarfstar": "--ctx sets the context window, which Sibillo reads from it. --batched-session lets several people use it at once.",
       "lmstudio": "In LM Studio, open the Developer tab, start the server, and turn on Serve on Local Network.",
       "llamacpp": "--jinja lets models call tools.",
       "vllm": "Choose the tool parser of your model's family: hermes is for Qwen."
     },
-    "contextWindowDwarfStar": "The value of --ctx that DwarfStar was started with.",
     "answeredTool": "{{model}} answered and called a tool.",
     "answeredText": "{{model}} answered, without calling a tool: it runs without tools."
   },
