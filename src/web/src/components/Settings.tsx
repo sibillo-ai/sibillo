@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, Bell, Blocks, Bot, Brain, Cable, CalendarClock, ChevronLeft, Cloud, Gauge, KeyRound, Palette, Plug, Plus, RefreshCw, Server, ShieldCheck, Smartphone, Sparkles, TriangleAlert, UserRound, Users } from "lucide-react";
-import { type ReactNode, useId, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
@@ -104,6 +104,11 @@ export function Settings({ me }: { me: User }) {
     else openMenu();
   }
   const title = [...yours, ...tenant, ...instance].find((item) => item.id === entered)?.label ?? t("settings.title");
+  // A section opens at its top, wherever the one before it was scrolled to (UX-039).
+  const scroller = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = 0;
+  }, [shown]);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* On a phone the top bar names the open page and leads back (UX-039). */}
@@ -117,7 +122,7 @@ export function Settings({ me }: { me: User }) {
           </IconButton>
         }
       />
-      <div className="relative min-h-0 flex-1 overflow-y-auto">
+      <div ref={scroller} className="relative min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 pt-6 pb-12 md:flex-row md:justify-center md:gap-12 md:px-6 md:pt-8">
           {/* On a phone: the list of sections until one is entered, then the section alone. */}
           <nav aria-label={t("settings.sections")} className={cx("flex flex-none flex-col gap-px md:sticky md:top-8 md:w-52 md:self-start", entered && "max-md:hidden")}>

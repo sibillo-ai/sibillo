@@ -38,7 +38,6 @@
     "folderName": "Nombre de la carpeta",
     "createFolder": "Crear",
     "pinned": "Fijadas",
-    "recent": "Recientes",
     "dropToPin": "Suelta aquí para fijar",
     "resizeList": "Cambiar el ancho de la lista de conversaciones",
     "byTask": "Tarea: {{name}}",

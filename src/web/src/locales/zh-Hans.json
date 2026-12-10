@@ -38,7 +38,6 @@
     "folderName": "文件夹名称",
     "createFolder": "创建",
     "pinned": "置顶",
-    "recent": "最近",
     "dropToPin": "拖到此处置顶",
     "resizeList": "调整对话列表大小",
     "byTask": "任务：{{name}}",

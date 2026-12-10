@@ -1,6 +1,7 @@
 // Where the identity provider redirects, to sign in or to link an identity (UX-050, AUTH-003, AUTH-015, ADR-0152).
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -8,10 +9,12 @@ import { api, unwrap, type Schemas, type User } from "../api/client";
 import { MY_IDENTITY, identityProblem, useProviderName } from "../identity";
 import { useNotify } from "../notices";
 import { ME } from "../session";
+import { sessionName } from "../platform";
 import { Button, Notice } from "../ui";
 import { Frame } from "./SignIn";
 
-const DEVICE_NAME = () => navigator.userAgent.slice(0, 100) || "browser";
+// The session is named by the browser and the system, such as "Chrome on Linux" (DEV-008).
+const deviceName = (t: TFunction) => sessionName(t, navigator.userAgent).slice(0, 100);
 
 /**
  * Sends what the redirect carried to the API, once: a sign-in opens a cookie session and shows the app, a link
@@ -35,7 +38,7 @@ export function IdentitySignIn({ signedIn }: { signedIn: boolean }) {
       try {
         const body: Schemas["CompleteIdentitySignInRequest"] = {
           state: search.get("state") ?? "-",
-          device_name: DEVICE_NAME(),
+          device_name: deviceName(t),
           session_delivery: "cookie",
         };
         for (const key of ["code", "iss", "error", "error_description"] as const) {

@@ -38,7 +38,6 @@
     "folderName": "Nom du dossier",
     "createFolder": "Créer",
     "pinned": "Épinglées",
-    "recent": "Récentes",
     "dropToPin": "Déposez ici pour épingler",
     "resizeList": "Redimensionner la liste des conversations",
     "byTask": "Tâche : {{name}}",

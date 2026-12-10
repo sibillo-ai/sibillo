@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Money, Schemas } from "../api/client";
 import { formatMoney } from "../costs";
-import { Card, Group, Loading, Notice, Page, Row } from "../ui";
+import { Card, cx, Group, Loading, Notice, Page, Row } from "../ui";
 import { deviceTimeZone, lastDays, limitsToWarn, limitText, todayIn, untilText, useOwnUsage } from "../usage";
 
 type UsageOverview = Schemas["UsageOverview"];
@@ -44,6 +44,7 @@ export function UsageView({ overview }: { overview: UsageOverview }) {
   const since = new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(new Date(overview.since));
   const days = lastDays(overview.days, todayIn(overview.time_zone));
   const busiest = Math.max(1, ...days.map((day) => day.local_tokens + day.remote_tokens));
+  const dayText = (day: string) => new Intl.DateTimeFormat(language, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
   const totals = (sums: UsageTotals) =>
     [sums.cost.some((item) => Number(item.amount) !== 0) ? money(sums.cost) : null, sums.local_tokens ? t("usage.local", { tokens: tokens(sums.local_tokens) }) : null, sums.remote_tokens ? t("usage.remote", { tokens: tokens(sums.remote_tokens) }) : null]
       .filter(Boolean)
@@ -73,15 +74,23 @@ export function UsageView({ overview }: { overview: UsageOverview }) {
         <ol aria-label={t("usage.lastDays")} className="flex h-24 items-end gap-px rounded-md border border-line bg-surface p-2">
           {days.map((day) => {
             const used = day.local_tokens + day.remote_tokens;
-            const label = `${new Intl.DateTimeFormat(language, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day.day}T00:00:00Z`))}: ${totals(day)}`;
+            const label = `${dayText(day.day)}: ${totals(day)}`;
             return (
               <li key={day.day} title={label} className="flex h-full min-w-0 flex-1 items-end">
                 <span className="sr-only">{label}</span>
-                <span aria-hidden="true" className="w-full rounded-t-sm bg-accent" style={{ height: `${used === 0 ? 0 : Math.max(4, Math.round((used / busiest) * 100))}%` }} />
+                {/* A day without usage is a mark on the base line, so that every day of the 30 shows (UX-045). */}
+                <span aria-hidden="true" className={cx("w-full rounded-t-sm", used === 0 ? "h-0.5 bg-line-strong" : "bg-accent")} style={used === 0 ? undefined : { height: `${Math.max(4, Math.round((used / busiest) * 100))}%` }} />
               </li>
             );
           })}
         </ol>
+        {/* The dates of the first and the last day, under the chart; each day's own is in its label. */}
+        {days.length > 1 && (
+          <div aria-hidden="true" className="flex justify-between px-2 text-caption text-ink-2 tabular-nums">
+            <span>{dayText(days[0]?.day ?? "")}</span>
+            <span>{dayText(days[days.length - 1]?.day ?? "")}</span>
+          </div>
+        )}
       </figure>
       {overview.months.length > 0 && (
         <Group title={t("usage.byMonth")}>

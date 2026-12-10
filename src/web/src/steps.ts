@@ -24,8 +24,21 @@ const LONG_ADDRESS = 60;
 /** How many of a block's steps show while the run works. */
 const LAST_STEPS = 3;
 
-/** What a step's line shows of its call's arguments, after its label. */
-export function previewOf(name: string, args: Record<string, unknown>): string {
+/** The tools of devices, whose `device` argument is the device's ID (DEV-004): commands among them show their first line. */
+const DEVICE_TOOLS = new Set(["current_location", "take_photo", "pick_file", "device_read_file", "device_write_file", "device_edit_file", "device_list_directory", "device_find_files", "device_search_text"]);
+const DEVICE_COMMANDS = new Set(["device_run_command"]);
+
+/**
+ * What a step's line shows of its call's arguments, after its label. A call to a device shows the device by its
+ * name, which `deviceName` gives for an ID, and never its ID.
+ */
+export function previewOf(name: string, args: Record<string, unknown>, deviceName?: (id: string) => string | undefined): string {
+  if (DEVICE_TOOLS.has(name) || DEVICE_COMMANDS.has(name)) {
+    const { device, ...rest } = args;
+    const named = typeof device === "string" ? deviceName?.(device) : undefined;
+    const value = previewOf(DEVICE_COMMANDS.has(name) ? "run_command" : "", rest);
+    return [named, value].filter(Boolean).join(" · ");
+  }
   if (UNSHOWN.has(name)) return "";
   if (COMMANDS.has(name)) return typeof args.command === "string" ? (args.command.split("\n")[0] ?? "") : "";
   const named = TELLING[name];

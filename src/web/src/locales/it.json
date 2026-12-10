@@ -39,7 +39,12 @@
     "folderName": "Nome della cartella",
     "createFolder": "Crea",
     "pinned": "Fissate",
-    "recent": "Recenti",
+    "when": {
+      "today": "Oggi",
+      "yesterday": "Ieri",
+      "week": "Ultimi 7 giorni",
+      "month": "Ultimi 30 giorni"
+    },
     "dropToPin": "Trascina qui per fissare",
     "resizeList": "Ridimensiona l'elenco delle conversazioni",
     "byTask": "Attività: {{name}}",
@@ -1411,6 +1416,7 @@
     "lastSeen": "Visto l'ultima volta {{date}}",
     "neverConnected": "Non ancora connesso",
     "browserOn": "{{browser}} su {{os}}",
+    "someBrowser": "Browser",
     "battery": "Batteria {{level}}%",
     "batteryCharging": "Batteria {{level}}%, in carica",
     "rename": "Rinomina",

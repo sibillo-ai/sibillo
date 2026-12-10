@@ -11,6 +11,7 @@ import { formatMoney, isPaid, USAGE } from "../costs";
 import { BudgetUntil } from "./UsageSettings";
 import { MEMORY_SECTION, type MemoryChange, memoryChangeOf } from "../memory";
 import { useServerTool } from "../mcp";
+import { useDevices } from "../device";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { BROWSER, loadedSkillOf, savedSkillOf, SKILLS_SECTION } from "../skills";
@@ -1076,7 +1077,9 @@ function ToolCall({
   const labelOf = useStepLabel();
   const label = serverTool ? t("activity.usedOf", { name: serverTool.title, server: serverTool.server }) : labelOf(part);
   const args = argumentsOf(part.args);
-  const preview = previewOf(part.name, args);
+  // A call to a device names it, never by its ID (UX-043).
+  const devices = useDevices().data;
+  const preview = previewOf(part.name, args, (id) => devices?.find((device) => device.id === id)?.name);
   // A call that never ran, denied or refused, is not done: its outcome says what became of it (UX-023).
   const refused = decision !== undefined && ["denied", "expired", "refused", "not_granted"].includes(decision.outcome);
   const done = part.result !== undefined && !refused;

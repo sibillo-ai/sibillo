@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { API_BASE, api, unwrap, type Schemas } from "./api/client";
+import { platformOf } from "./platform";
 
 type Device = Schemas["Device"];
 type Tool = "current_location" | "take_photo" | "pick_file";
@@ -153,23 +154,14 @@ function locate(): Promise<ToolResult> {
   });
 }
 
-/** The operating system and the browser, as the user agent tells them. */
-function platform(): { os: string; browser: string } {
-  const agent = navigator.userAgent;
-  const os = /Android/.test(agent) ? "Android" : /iPhone|iPad|iPod/.test(agent) ? "iOS" : /Windows/.test(agent) ? "Windows" : /Mac OS X/.test(agent) ? "macOS" : /CrOS/.test(agent) ? "ChromeOS" : /Linux/.test(agent) ? "Linux" : "";
-  const found = /(Edg|OPR|Firefox|Chrome|Version)\/(\d+)/.exec(agent);
-  const names: Record<string, string> = { Edg: "Edge", OPR: "Opera", Version: "Safari" };
-  const browser = found ? `${names[found[1] ?? ""] ?? found[1]} ${found[2]}` : "";
-  return { os, browser };
-}
-
 interface BatteryManager {
   level: number;
   charging: boolean;
 }
 
 async function status(): Promise<Record<string, unknown>> {
-  const { os, browser } = platform();
+  const { os, browser: name, version } = platformOf(navigator.userAgent);
+  const browser = [name, version].filter(Boolean).join(" ");
   const reported: Record<string, unknown> = { kind: KIND, version: VERSION, os, browser, visible: document.visibilityState === "visible" };
   const getBattery = (navigator as Navigator & { getBattery?: () => Promise<BatteryManager> }).getBattery;
   if (getBattery) {

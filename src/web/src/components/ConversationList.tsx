@@ -8,6 +8,7 @@ import { api, unwrap, type Conversation, type Folder, type ListEntry } from "../
 import { useBusy } from "../busy";
 import { useRunning } from "../changes";
 import { CONVERSATIONS, createFolder, updateConversation, updateFolder, useConversationList } from "../conversations";
+import { byTime, timeGroupTitle } from "../timeGroups";
 import { Badge, Button, buttonClass, cx, Dialog, EmptyState, FormField, IconButton, Loading, NavItem, NavLabel, SearchInput, TextInput } from "../ui";
 import { DROP_TARGET, NavEntry } from "../ui/Sidebar";
 import { ConversationMenu } from "./ConversationMenu";
@@ -48,9 +49,14 @@ function useDropTarget(move: Partial<Move>) {
   };
 }
 
-/** Folders and conversations, pinned first, then newest; a search over them all (CNV-007 to CNV-009). */
+/** When an entry's most recent message was; a folder that holds none, when it was made. */
+function timeOf(entry: ListEntry): string {
+  return entry.kind === "folder" ? (entry.folder.last_message_at ?? entry.folder.created_at) : entry.conversation.last_message_at;
+}
+
+/** Folders and conversations, pinned first, then newest under headings by time; a search over them all (CNV-007 to CNV-009). */
 export function ConversationList() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const list = useConversationList();
   const queries = useQueryClient();
   const [query, setQuery] = useState("");
@@ -97,7 +103,10 @@ export function ConversationList() {
             )}
             {pinned.length > 0 && <Group title={t("shell.pinned")} entries={pinned} folders={folders} move={{ pinned: true, folder_id: null }} />}
             {pinned.length === 0 && dragged !== null && <PinHere />}
-            {others.length > 0 && <Group title={pinned.length > 0 ? t("shell.recent") : null} entries={others} folders={folders} move={{ pinned: false, folder_id: null }} />}
+            {/* The others, headed by when their most recent message was (CNV-008). */}
+            {byTime(others, timeOf, new Date()).map(({ group, entries: items }) => (
+              <Group key={group} title={timeGroupTitle(t, i18n.language, group)} entries={items} folders={folders} move={{ pinned: false, folder_id: null }} />
+            ))}
           </Dragging.Provider>
         )}
       </div>

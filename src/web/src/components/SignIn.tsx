@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 import { api, unwrap, type User } from "../api/client";
@@ -7,10 +8,12 @@ import { hasKeyboard } from "../focus";
 import { identityProblem, openProvider, useIdentityProvider } from "../identity";
 import { getPasskey } from "../passkeys";
 import { ME } from "../session";
+import { sessionName } from "../platform";
 import { Button, FormField, Notice, TextInput } from "../ui";
 import { Sprite } from "./Sprite";
 
-const DEVICE_NAME = () => navigator.userAgent.slice(0, 100) || "browser";
+// The session is named by the browser and the system, such as "Chrome on Linux" (DEV-008).
+const deviceName = (t: TFunction) => sessionName(t, navigator.userAgent).slice(0, 100);
 
 /** A sign-in waiting for a passkey, after the password (AUTH-010, ADR-0094). */
 interface PasskeyStep {
@@ -49,7 +52,7 @@ export function SignIn() {
       body: {
         username: String(form.get("username") ?? ""),
         password: String(form.get("password") ?? ""),
-        device_name: DEVICE_NAME(),
+        device_name: deviceName(t),
         session_delivery: "cookie",
       },
     });
@@ -75,7 +78,7 @@ export function SignIn() {
       return;
     }
     const result = await api.POST("/auth/login/passkey", {
-      body: { sign_in_token: current.token, credential, device_name: DEVICE_NAME(), session_delivery: "cookie" },
+      body: { sign_in_token: current.token, credential, device_name: deviceName(t), session_delivery: "cookie" },
     });
     setBusy(false);
     if (result.data !== undefined) {

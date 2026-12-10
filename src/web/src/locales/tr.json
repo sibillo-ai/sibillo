@@ -38,7 +38,6 @@
     "folderName": "Klasör adı",
     "createFolder": "Oluştur",
     "pinned": "Sabitlenenler",
-    "recent": "Son kullanılanlar",
     "dropToPin": "Sabitlemek için buraya bırak",
     "resizeList": "Konuşma listesini yeniden boyutlandır",
     "byTask": "Görev: {{name}}",

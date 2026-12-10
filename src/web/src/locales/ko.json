@@ -38,7 +38,6 @@
     "folderName": "폴더 이름",
     "createFolder": "만들기",
     "pinned": "고정됨",
-    "recent": "최근",
     "dropToPin": "여기에 놓으면 고정돼요",
     "resizeList": "대화 목록 너비 조절",
     "byTask": "작업: {{name}}",

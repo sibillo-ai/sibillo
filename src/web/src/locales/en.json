@@ -39,7 +39,12 @@
     "folderName": "Folder name",
     "createFolder": "Create",
     "pinned": "Pinned",
-    "recent": "Recent",
+    "when": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Previous 7 days",
+      "month": "Previous 30 days"
+    },
     "dropToPin": "Drop here to pin",
     "resizeList": "Resize the conversation list",
     "byTask": "Task: {{name}}",
@@ -1385,6 +1390,7 @@
     "lastSeen": "Last seen {{date}}",
     "neverConnected": "Not connected yet",
     "browserOn": "{{browser}} on {{os}}",
+    "someBrowser": "Browser",
     "battery": "Battery {{level}}%",
     "batteryCharging": "Battery {{level}}%, charging",
     "rename": "Rename",
