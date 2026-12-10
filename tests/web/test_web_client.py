@@ -665,8 +665,8 @@ def test_dragging_a_conversation_into_a_folder_and_to_pin_it(page: Page, member:
     pinned = nav.get_by_role("region", name="Pinned")
     expect(pinned.locator(link)).to_be_visible()
     expect(in_folder.locator(link)).to_have_count(0)
-    # Onto the other entries: unpinned.
-    _drag(page, dragged, lambda: nav.get_by_role("region", name="Recent"))
+    # Onto the other entries, under today's heading: unpinned (CNV-008).
+    _drag(page, dragged, lambda: nav.get_by_role("region", name="Today"))
     expect(pinned).to_have_count(0)
     expect(dragged).to_be_visible()
     expect(in_folder.locator(link)).to_have_count(0)
