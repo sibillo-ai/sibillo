@@ -64,7 +64,7 @@ profiles for the reasoning of DeepSeek and others.
    | `deepseek` | DeepSeek | Chat Completions, DeepSeek's reasoning | the catalog |
    | `xai`, `groq`, `cerebras`, `together`, `fireworks`, `moonshot`, `zai`, `alibaba` | xAI, Groq, Cerebras, Together AI, Fireworks AI, Moonshot AI, Z.ai, Alibaba Cloud | Chat Completions | their model lists where they say, and the catalog |
    | `ollama` | Ollama | Chat Completions | `/api/show` and `/api/ps` (ADR-0093) |
-   | `dwarfstar` | DwarfStar | Chat Completions, DeepSeek's reasoning | the admin: it reports no window |
+   | `dwarfstar` | DwarfStar | Chat Completions, DeepSeek's reasoning | its model list: `context_length`, the `--ctx` it runs with, `input_modalities` and `supported_parameters`, as OpenRouter's |
    | `lmstudio` | LM Studio | Chat Completions | `/api/v1/models` |
    | `llamacpp` | llama.cpp | Chat Completions | `/props` |
    | `vllm` | vLLM | Chat Completions | `max_model_len` in its model list |
@@ -174,7 +174,7 @@ and point 7, whose test gains a request to a model.
   Anthropic and Gemini, and would not know where to read context windows.
 - **Recognizing every local server.** Probing `/props`, `/api/v1/models`
   and `owned_by` could tell llama.cpp, LM Studio and vLLM apart without the
-  admin saying; DwarfStar answers like any other server. The admin knows
+  admin saying; DwarfStar names itself only in `owned_by`. The admin knows
   what they installed, and choosing it is also how they get the steps to
   start it; recognition stays for Ollama behind `openai_compatible`.
 - **Azure OpenAI and Amazon Bedrock now.** Small companies use them, but

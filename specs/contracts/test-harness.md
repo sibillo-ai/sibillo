@@ -229,6 +229,9 @@ that tests reach each through its own protocol (MOD-022, MOD-023):
 - `/deepseek` and `/dwarfstar/v1`: chat completions whose reasoning is in
   `reasoning_content`, which refuse a request that offers tools and holds an
   assistant tool call without its `reasoning_content`, as DeepSeek does;
+  `/dwarfstar/v1` lists its models as `ds4-server` does: the model it was
+  started with under each of its names, with `context_length`,
+  `architecture.input_modalities` and `supported_parameters`;
 - `/lmstudio`: LM Studio's `/api/v1/models`, with `max_context_length`,
   `capabilities` and, for the model a test loads, its loaded instance's
   `context_length`;
