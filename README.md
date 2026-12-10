@@ -27,8 +27,9 @@ unless you say so.
 - 📦 **A sandbox for every conversation.** The assistant installs software
   and runs code in a sandbox of its own, isolated by gVisor, with no secrets
   inside, no network until you allow it, and never your local network.
-- 🧠 **Any model, local or remote.** Your own Ollama, llama.cpp, vLLM,
-  LM Studio or any OpenAI-compatible server, or OpenRouter, side by side.
+- 🧠 **Any model, local or remote.** Your own Ollama, DwarfStar, LM Studio,
+  llama.cpp or vLLM, or OpenAI, Anthropic, Gemini, Mistral, DeepSeek,
+  OpenRouter and more, side by side, each showing whether it works.
 - 🔎 **Searches the web, privately.** Through its own SearXNG: search
   engines see your server's address and the query, never who asked. Then it
   reads and browses the pages it finds.
@@ -73,8 +74,9 @@ docker compose run --rm setup
 ```
 
 Open `http://127.0.0.1:8080/`, sign in, and in **Settings**, then **Models**,
-add a connection: your own Ollama or other OpenAI-compatible server, or an
-OpenRouter API key, and choose the default model. That's it.
+add a connection: choose a provider, a server on your network such as
+Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another,
+and choose the default model. That's it.
 
 Keep `.env` private: it is never overwritten, and there are no default
 passwords anywhere. To use Sibillo from your phone, put it behind your HTTPS
@@ -220,7 +222,7 @@ Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 | Guide | What it covers |
 |---|---|
-| [Models and voice](docs/how-to/models-and-voice.md) | Ollama, other servers and OpenRouter; transcription and speech |
+| [Models and voice](docs/how-to/models-and-voice.md) | Local servers and remote providers; transcription and speech |
 | [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
 | [Members and accounts](docs/how-to/members-and-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
 | [Using Sibillo](docs/how-to/everyday-use.md) | Internet access, files, memory, skills, search, notifications |
