@@ -106,16 +106,17 @@ def test_adding_a_dwarfstar_server_by_its_steps(
     address = dialog.get_by_label("Address")
     expect(address).to_have_attribute("placeholder", re.compile(r":8000/v1$"))
     expect(dialog.get_by_label("API key")).to_have_count(0)
+    # It says the window it runs with, set by `--ctx`.
+    expect(dialog.get_by_label("Context window")).to_have_count(0)
     assert accessibility_violations(page) == []
     address.fill(default_model.endpoint.at("/dwarfstar/v1"))
-    dialog.get_by_label("Context window").fill("65536")
     dialog.get_by_role("button", name="Test connection").click()
     result = dialog.get_by_role("status").filter(has_text="answered")
     expect(result).to_contain_text("deepseek-v4-flash answered and called a tool", timeout=30_000)
     dialog.get_by_role("button", name="Connect", exact=True).click()
     expect(dialog).to_be_hidden(timeout=30_000)
     added = _connections(server, admin)["DwarfStar"]
-    assert (added["kind"], added["location"], added["context_window"]) == ("dwarfstar", "local", 65536)
+    assert (added["kind"], added["location"]) == ("dwarfstar", "local")
     row = page.get_by_role("main").get_by_role("listitem").filter(has_text="DwarfStar")
     expect(row).to_contain_text("Working")
 

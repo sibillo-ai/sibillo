@@ -52,8 +52,9 @@ MISTRAL_MODELS = (
 MISTRAL_CHAT_MODELS = ("mistral-small-latest", "open-mistral-notools")
 # DeepSeek's models; `deepseek-chat` is in the price catalog, with its window.
 DEEPSEEK_MODELS = ("deepseek-chat", "deepseek-reasoner")
-# The model a DwarfStar server was started with.
-DWARFSTAR_MODELS = ("deepseek-v4-flash",)
+# The model a DwarfStar server was started with, under each name `ds4-server` lists it by, and its `--ctx`.
+DWARFSTAR_MODELS = ("deepseek-v4-flash", "deepseek-v4-pro")
+DWARFSTAR_CONTEXT = 32768
 # LM Studio's models: (key, display name, type, largest window, loaded window, tools, images).
 LMSTUDIO_MODELS = (
     ("qwen/qwen3-4b", "Qwen3 4B", "llm", 32768, 8192, True, False),
@@ -116,7 +117,7 @@ def model_list(prefix: str, path: str) -> dict[str, Any] | None:
             ],
         },
         ("/deepseek", "/models"): _openai_list(DEEPSEEK_MODELS, "deepseek"),
-        ("/dwarfstar", "/v1/models"): _openai_list(DWARFSTAR_MODELS, "ds4"),
+        ("/dwarfstar", "/v1/models"): {"object": "list", "data": [_ds4_model(name) for name in DWARFSTAR_MODELS]},
         ("/lmstudio", "/v1/models"): _openai_list(tuple(entry[0] for entry in LMSTUDIO_MODELS), "organization_owner"),
         ("/lmstudio", "/api/v1/models"): {
             "models": [
@@ -147,6 +148,35 @@ def model_list(prefix: str, path: str) -> dict[str, Any] | None:
         },
     }
     return lists.get((prefix, path))
+
+
+def _ds4_model(model_id: str) -> dict[str, Any]:
+    """A model as `ds4-server` lists it (`append_model_json_values` in ds4_server.c), without vision."""
+    return {
+        "id": model_id,
+        "object": "model",
+        "created": 1767225600,
+        "owned_by": "ds4.c",
+        "name": "DeepSeek V4 Flash",
+        "context_length": DWARFSTAR_CONTEXT,
+        "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+        "top_provider": {"context_length": DWARFSTAR_CONTEXT, "max_completion_tokens": 8192, "is_moderated": False},
+        "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "top_k",
+            "presence_penalty",
+            "min_p",
+            "ignore_eos",
+            "stop",
+            "seed",
+            "stream",
+            "reasoning_effort",
+        ],
+    }
 
 
 def _openai_list(names: tuple[str, ...], owner: str) -> dict[str, Any]:

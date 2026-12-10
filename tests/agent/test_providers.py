@@ -22,6 +22,7 @@ from tests.support.model import REJECTED_KEY, ModelServer
 from tests.support.providers import (
     ANTHROPIC_MODELS,
     DEEPSEEK_MODELS,
+    DWARFSTAR_CONTEXT,
     DWARFSTAR_MODELS,
     GOOGLE_CHAT_MODELS,
     LLAMACPP_CONTEXT,
@@ -85,7 +86,11 @@ PROVIDERS: dict[str, tuple[str, dict[str, tuple[str, int | None, bool | None, bo
             "deepseek-reasoner": ("deepseek-reasoner", 64000, None, None),
         },
     ),
-    "dwarfstar": ("/dwarfstar/v1", {"deepseek-v4-flash": ("deepseek-v4-flash", CONNECTION_WINDOW, None, None)}),
+    # DwarfStar says the window it runs with, which is used before the connection's, and that its models call tools.
+    "dwarfstar": (
+        "/dwarfstar/v1",
+        {name: (name, DWARFSTAR_CONTEXT, True, False) for name in DWARFSTAR_MODELS},
+    ),
     "lmstudio": (
         "/lmstudio/v1",
         {
