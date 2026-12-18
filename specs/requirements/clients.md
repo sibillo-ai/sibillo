@@ -384,7 +384,8 @@ Clients MUST show a pending approval request (AGT-007) at the end of the
 thread, as they show questions (UX-009), also when the conversation is
 opened later, with the time left before it is denied. The prompt MUST show
 first what the call does in plain words; for a call to a device, the device
-by its name, standing out; for a command, the command in full, and for
+by its name, and for a tool of a remote MCP server, where the call goes,
+standing out (UX-029); for a command, the command in full, and for
 another tool its main argument, in a monospaced font and wrapped, so that
 it needs no scrolling sideways nor inside the prompt; and why it needs
 approval in one line. When the reason is untrusted content, it MUST say

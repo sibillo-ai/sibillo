@@ -67,7 +67,8 @@ with the conversation screen:
 
 4. **A request says what matters first.** An approval request shows, in
    this order: what the call does in plain words; for a call to a device,
-   the device by its name, large enough to stand out; for a command, the
+   the device by its name, large enough to stand out, and for a tool of a
+   remote MCP server, where the call goes, as UX-029 asks; for a command, the
    command in full, in a monospaced font, wrapped so that it never needs
    scrolling sideways nor inside the request; for another tool, its main
    argument the same way; why it needs approval, in one line, with the
