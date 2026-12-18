@@ -149,7 +149,8 @@ def test_on_a_phone_the_task_list_and_a_question_scroll_away_and_the_message_box
         for _ in range(30):
             page.mouse.move(195, 250)
             page.mouse.wheel(0, -1500)
-        expect(page.get_by_text(f"Echo: Opening line {mark}.", exact=False)).to_be_in_viewport()
+        # The top of the thread: the user's own long message, before the answer that echoes it.
+        expect(page.get_by_text(first, exact=True)).to_be_in_viewport()
         expect(asks).not_to_be_in_viewport()
         expect(page.get_by_role("list", name="Task list")).not_to_be_in_viewport()
         expect(message_box).to_be_in_viewport()
