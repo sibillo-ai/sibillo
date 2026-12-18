@@ -175,7 +175,9 @@ in the conversation already make it.
 **Also:** what daily use showed in the conversation screen: a column that
 widens on a wide screen, a message box that is always there, with the task
 list and the requests scrolling in the thread, and a message that answers
-what waits for the user (UX-009, UX-022, UX-053, CNV-021, ADR-0160).
+what waits for the user (UX-009, UX-022, UX-053, CNV-021, ADR-0160);
+messages written while the assistant works, which wait in a queue or stop
+the answer to be sent at once (UX-054, ADR-0161).
 
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.

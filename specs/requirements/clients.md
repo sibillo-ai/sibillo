@@ -1043,3 +1043,25 @@ keeps its own screen (UX-041) (ADR-0160).
 Rationale: on a phone, a task list and a request that did not scroll filled
 the screen, and the assistant's earlier answer could hardly be read; while
 a request was pending, the user could not ask why it was made.
+
+## UX-054: Messages wait while the assistant works
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+While a run of the conversation goes on, clients MUST let the user send a
+message, with its attachments, which waits in a queue shown above the
+message box, in the order the messages were written; each queued message
+MUST offer to remove it and to send it now, and the run MUST stay one press
+from being stopped. When the run completes, clients MUST send the queued
+messages at once as one message, their texts in order separated by a blank
+line, with their attachments. When the run is stopped, fails or ends with a
+pending request, clients MUST leave the queue as it is. "Send now" MUST stop
+the run (CNV-003) and, once it has stopped, send the queued messages as one.
+The queue MUST be kept for each conversation on the device, also when the
+app is reloaded, until its messages are sent or removed (ADR-0161).
+
+Rationale: a user who thinks of something while the assistant works had to
+keep it in mind until the answer ended, or stop the answer to say it.
