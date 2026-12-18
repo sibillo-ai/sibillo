@@ -4,6 +4,8 @@ See specs/contracts/test-harness.md ("Models"). Answers are scripted by the
 last user message:
 
 - `slow:N` streams `N` pieces of text, half a second apart;
+- `sentences:N` streams `N` sentences, `Sentence <n> of the answer.`, half a
+  second apart, as an answer read aloud while it is written (ADR-0162);
 - `fail` answers with a server error;
 - `status:429` answers "too many requests", with `Retry-After`;
 - `drop:N` streams `N` pieces of text, then closes the connection mid-answer;
@@ -394,6 +396,9 @@ def _pieces(text: str) -> list[tuple[str, float]]:
     if text.startswith("slow:"):
         count = int(text.removeprefix("slow:") or "1")
         return [(f"piece {index} ", SLOW_PIECE_SECONDS) for index in range(count)]
+    if text.startswith("sentences:"):
+        count = int(text.removeprefix("sentences:") or "1")
+        return [(f"Sentence {index} of the answer. ", SLOW_PIECE_SECONDS) for index in range(count)]
     reply = f"Echo: {text}"
     third = max(1, len(reply) // 3)
     return [(reply[:third], 0.0), (reply[third : 2 * third], 0.0), (reply[2 * third :], 0.0)]

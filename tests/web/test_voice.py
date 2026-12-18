@@ -403,3 +403,38 @@ def test_another_request_says_that_a_request_waits_on_the_screen_with_the_tools_
     assert spoken == ["A request waits on the screen: Propose a task."], spoken
     request.get_by_role("button", name="Deny").click()
     expect(page.locator("[data-voice-state]")).to_have_attribute("data-voice-state", "reading", timeout=30_000)
+
+
+@pytest.mark.spec("UX-005")
+def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
+    page: Page, server: Server, member: Account, default_model: HarnessModel
+) -> None:
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
+    sign_in(page, member)
+    # What the user says asks for an answer written a sentence at a time, over six seconds.
+    page.route(
+        "**/v1/speech/transcriptions",
+        lambda route: route.fulfill(
+            status=200, content_type="application/json", body=json.dumps({"text": "sentences:12"})
+        ),
+    )
+    button = _hands_free(page)
+    button.click()
+    expect(button).to_have_attribute("data-voice-state", "listening")
+    page.wait_for_timeout(600)
+    button.click()
+    # The reading starts while the answer is still being written.
+    expect(button).to_have_attribute("data-voice-state", "reading", timeout=5_000)
+    assert "Sentence 11 of the answer." not in page.get_by_role("main").inner_text()
+    first = tenant.endpoint.speech("/audio/speech")[0]
+    assert "Sentence 0 of the answer." in str(first.body["input"])
+    assert "Sentence 11" not in str(first.body["input"])
+    # Once all of it is written and read, the next turn starts by itself.
+    expect(button).to_have_attribute("data-voice-state", "listening", timeout=60_000)
+    said = [str(r.body["input"]) for r in tenant.endpoint.speech("/audio/speech")]
+    for index, piece in enumerate(said):
+        assert len(piece) <= min(200 * 2**index, 1000), (index, piece)
+    # Every sentence once, in order.
+    heard = re.findall(r"Sentence (\d+) of the answer\.", " ".join(said))
+    assert heard == [str(index) for index in range(12)]
