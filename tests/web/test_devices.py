@@ -117,7 +117,8 @@ def test_the_assistant_learns_where_this_device_is_after_one_approval(device_pag
     approval = _approval(device_page)
     expect(approval).to_contain_text("browser test")
     expect(approval).to_contain_text("location")
-    expect(approval.get_by_role("button")).to_have_text(["Deny", "Allow once"])
+    # The answers it offers; its details are one press away (UX-022).
+    expect(approval.get_by_role("button").filter(has_not_text="Details")).to_have_text(["Deny", "Allow once"])
     approval.get_by_role("button", name="Allow once").click()
     main = device_page.get_by_role("main")
     expect(main).to_contain_text(str(LATITUDE), timeout=30_000)

@@ -225,7 +225,8 @@ def test_a_call_shows_its_server_and_host_before_it_runs(
     expect(approval).to_contain_text(added["name"])
     expect(approval).to_contain_text("127.0.0.1")
     expect(approval).to_contain_text("light.hall")
-    expect(approval.get_by_role("button")).to_have_text(["Deny", "Allow once"])
+    # The answers it offers; its details are one press away (UX-022).
+    expect(approval.get_by_role("button").filter(has_not_text="Details")).to_have_text(["Deny", "Allow once"])
     approval.get_by_role("button", name="Allow once").click()
     main = page.get_by_role("main")
     expect(main).to_contain_text("turn_on done with", timeout=30_000)

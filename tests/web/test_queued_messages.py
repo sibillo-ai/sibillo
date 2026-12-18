@@ -19,7 +19,7 @@ from tests.web.conftest import accessibility_violations, sign_in
 
 def _write(page: Page, text: str) -> None:
     page.get_by_label("Message").fill(text)
-    page.get_by_role("button", name="Send").click()
+    page.get_by_role("button", name="Send", exact=True).click()
 
 
 def _queue(page: Page) -> Locator:
