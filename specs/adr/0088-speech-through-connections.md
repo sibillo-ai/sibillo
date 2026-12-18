@@ -57,7 +57,9 @@ the page that plays audio through the Media Session API.
    sentence of the user's language, a link by its text. It splits the text
    at paragraphs and sentences into requests and plays them in turn, asking
    for the next while one plays. The first piece is short, at most 300
-   characters, since the reading waits for it; the others take up to 4,000.
+   characters, since the reading waits for it; the others take up to 4,000. Amended
+   by ADR-0162: pieces grow from 200 characters up to 1,000, two are asked
+   for ahead, and each starts as the one before ends.
    A speech model takes seconds for a long text, so speech requests may take
    two minutes before they fail as too slow, whatever the connection's
    address; a connection test's twenty seconds are for listing models.

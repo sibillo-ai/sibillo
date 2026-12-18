@@ -74,7 +74,7 @@ about them in time.
 
 ## UX-005: Voice turns
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e, eval
@@ -94,15 +94,17 @@ they will be spoken (ADR-0040). Clients MUST offer:
   that the message was dictated, so that it reads past what the
   transcription misheard;
 - **reading aloud:** any answer can be read aloud, and stopped; code, tables,
-  images and files are named, not read out;
+  images and files are named, not read out. A reading MUST NOT pause
+  between the pieces it is made of: the next pieces are asked for while one
+  plays, and each starts as the one before it ends (ADR-0162);
 - **hands-free mode:** for when the user cannot look at the screen, as when
   driving. The upper half of the screen shows the sprite acting out what
   happens: listening, working with its tools, reading the answer aloud
   (UX-013); one large button in the lower half, which a stray touch does not
   miss, starts and ends the user's turn, and shows the same animation while
-  it listens; an ended turn is sent at once, and its complete
-  answer is read aloud. Once it is read, the user's next turn starts by
-  itself; pressing the button while the answer is read stops the reading
+  it listens; an ended turn is sent at once, and its answer is read aloud
+  as it is written, each sentence once it is complete. Once the answer is
+  complete and read, the user's next turn starts by itself; pressing the button while the answer is read stops the reading
   and starts the next turn at once. The media buttons of a headset or a
   car, the next-track button among them, MUST act as the large button where
   the device passes them to the client. Sounds MUST say when the user's turn
