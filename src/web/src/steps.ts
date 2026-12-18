@@ -54,6 +54,20 @@ export function previewOf(name: string, args: Record<string, unknown>, deviceNam
   return value;
 }
 
+/**
+ * The argument that tells a call apart, in full, as an approval request shows it: a command whole, on every line;
+ * nothing of a script; never a device's ID (UX-022, ADR-0160).
+ */
+export function mainArgument(name: string, args: Record<string, unknown>): string {
+  const { device: _device, ...rest } = args;
+  const own = DEVICE_TOOLS.has(name) || DEVICE_COMMANDS.has(name) ? rest : args;
+  if (UNSHOWN.has(name)) return "";
+  if (COMMANDS.has(name) || DEVICE_COMMANDS.has(name)) return typeof own.command === "string" ? own.command : "";
+  const named = TELLING[name];
+  const value = named !== undefined ? own[named] : Object.values(own).find((item) => typeof item === "string");
+  return typeof value === "string" ? value : "";
+}
+
 /** Which of a block's steps show: all of a short or opened block; the last three while the run works; none once it ended. */
 export function folded<T>(steps: T[], { running, open }: { running: boolean; open: boolean }): { hidden: number; shown: T[] } {
   if (open || steps.length <= LAST_STEPS) return { hidden: 0, shown: steps };

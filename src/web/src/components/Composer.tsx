@@ -14,7 +14,10 @@ import { useNotify } from "../notices";
 import { Button, FileInput, IconButton } from "../ui";
 import { Attachment, Attachments, MessageBar, MessageBox, MessageInput, SendButton } from "../ui/MessageBox";
 
-/** The message box: Enter sends, Shift+Enter starts a new line; while a run goes on, Stop. Files attach by picking or dropping (CNV-017). */
+/**
+ * The message box: Enter sends, Shift+Enter starts a new line; while a run goes on, Stop, and what is sent waits in
+ * the queue (UX-054). Files attach by picking or dropping (CNV-017).
+ */
 export function Composer(props: {
   // `voice`: how the message came, when it was not typed (ADR-0088).
   // `focused`: whether the message box had the focus, which it keeps (UX-018).
@@ -93,7 +96,8 @@ export function Composer(props: {
   function send(event?: FormEvent) {
     event?.preventDefault();
     const message = text.trim();
-    if (!message || props.running || files.uploading) return;
+    // While a run goes on, the message waits in the queue (UX-054).
+    if (!message || files.uploading) return;
     // Sent from the box, by a key or its send button, the box keeps the focus for the next message (UX-018).
     const focused = area.current?.form?.contains(document.activeElement) ?? false;
     props.onSend(message, files.ready, dictated ? "dictated" : undefined, focused);
@@ -245,11 +249,13 @@ export function Composer(props: {
         }
         end={
           <>
-            {props.running && props.onStop ? (
+            {/* While a run goes on, Stop stays; once something is written, Send puts it in the queue (UX-054). */}
+            {props.running && props.onStop && (
               <SendButton type="button" label={t("composer.stop")} onClick={props.onStop}>
                 <Square fill="currentColor" aria-hidden="true" />
               </SendButton>
-            ) : (
+            )}
+            {(!props.running || text.trim() !== "") && (
               <SendButton label={t("composer.send")} disabled={!text.trim() || files.uploading}>
                 <ArrowUp aria-hidden="true" />
               </SendButton>

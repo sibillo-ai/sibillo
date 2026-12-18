@@ -228,7 +228,8 @@ async def create_run(
     turn = denied = False
     # A run that resumes a task's first turn follows its grants too (TSK-004, ADR-0106).
     task_grants = False
-    if resuming and parent is not None:
+    # A message of the user starts a new turn, also when it answers the requests (CNV-021, ADR-0090).
+    if resuming and parent is not None and not user_text:
         inherited = (
             await connection.execute(
                 text(
@@ -380,9 +381,13 @@ async def start_run(
         raise errors.invalid("/threadId", "must_match_conversation")
     # A run that answers the pending questions and approvals continues the run that asked (ADR-0033, ADR-0083).
     resuming = body.resume is not None
-    user_text = "" if resuming else _user_text(body)
+    # It may carry a message of the user, which declines every request (CNV-021, ADR-0160).
+    with_message = not resuming or bool(body.messages)
+    user_text = _user_text(body) if with_message else ""
+    if resuming and with_message and any(entry.get("status") != "cancelled" for entry in body.resume or []):
+        raise errors.ApiError(422, "approval.invalid", "A message comes only with every request declined")
     attachments: list[dict[str, Any]] = []
-    if body.attachments and not resuming:
+    if body.attachments and with_message:
         async with transaction(engine, identity) as connection:
             await find_conversation(connection, conversation_id)
         attachments = await attachment_entries(request, identity, conversation_id, body.attachments)

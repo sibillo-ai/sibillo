@@ -165,7 +165,8 @@
     "chatOnly": "This model can only chat: it cannot search, read or write files, or run commands.",
     "noModel": "No model is set up yet. An admin can add one in Settings.",
     "refused": "This chat's model runs remotely, and only local models are allowed. Choose a local model to continue.",
-    "chooseModel": "Choose a model"
+    "chooseModel": "Choose a model",
+    "answersRequests": "Sending a message denies the requests that wait for your answer."
   },
   "picker": {
     "title": "Choose a model",
@@ -729,7 +730,9 @@
       "untrusted": "This chat has content from elsewhere, such as web pages or command output, which could be trying to steer the assistant into sending your data out. Check that this is what you asked for.",
       "waiting": "Waiting for it",
       "asked": "The assistant asks for it; its answer says why."
-    }
+    },
+    "details": "Details",
+    "unknownDevice": "A device of yours"
   },
   "permissions": {
     "title": "Tool permissions",
@@ -1484,5 +1487,12 @@
     "howTitle": "How to update",
     "how": "On the server, in the folder of the installation:",
     "newCompose": "When a release needs a new Compose file, Sibillo stops before it changes anything and says so. This command writes the new file and keeps your settings; then start it again:"
+  },
+  "queue": {
+    "title": "Waiting to be sent",
+    "sendNow": "Send now",
+    "remove": "Remove",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files"
   }
 }

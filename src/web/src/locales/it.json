@@ -165,7 +165,8 @@
     "chatOnly": "Questo modello può solo chattare: non può cercare, leggere o scrivere file né eseguire comandi.",
     "noModel": "Non è ancora stato configurato nessun modello. Un amministratore può aggiungerne uno nelle Impostazioni.",
     "refused": "Il modello di questa chat è remoto, ma sono ammessi solo modelli locali. Scegli un modello locale per continuare.",
-    "chooseModel": "Scegli un modello"
+    "chooseModel": "Scegli un modello",
+    "answersRequests": "Se invii un messaggio, le richieste che aspettano la tua risposta vengono rifiutate."
   },
   "picker": {
     "title": "Scegli un modello",
@@ -740,7 +741,9 @@
       "untrusted": "Questa chat contiene contenuti che vengono da altrove, come pagine web o l'output di un comando, che potrebbero cercare di indirizzare l'assistente a inviare i tuoi dati all'esterno. Controlla che sia quello che hai chiesto.",
       "waiting": "In attesa",
       "asked": "L'assistente lo chiede; la sua risposta dice perché."
-    }
+    },
+    "details": "Dettagli",
+    "unknownDevice": "Un tuo dispositivo"
   },
   "permissions": {
     "title": "Permessi degli strumenti",
@@ -1511,5 +1514,12 @@
     "howTitle": "Come aggiornare",
     "how": "Sul server, nella cartella dell'installazione:",
     "newCompose": "Quando una release richiede un nuovo file Compose, Sibillo si ferma prima di cambiare qualsiasi cosa e lo dice. Questo comando scrive il nuovo file e mantiene le tue impostazioni; poi avvialo di nuovo:"
+  },
+  "queue": {
+    "title": "In attesa di invio",
+    "sendNow": "Invia ora",
+    "remove": "Rimuovi",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} file"
   }
 }

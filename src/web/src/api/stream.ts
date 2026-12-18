@@ -76,7 +76,8 @@ export async function startRun(start: StartRun): Promise<AsyncGenerator<RunEvent
   const input: Record<string, unknown> = {
     threadId: start.conversationId,
     runId: start.runId,
-    messages: start.resume ? [] : [{ id: crypto.randomUUID(), role: "user", content: start.text }],
+    // A run that answers requests carries no message, unless one declines them (CNV-021, ADR-0160).
+    messages: start.resume && !start.text ? [] : [{ id: crypto.randomUUID(), role: "user", content: start.text }],
   };
   if (start.resume) input.resume = start.resume;
   if (start.parentRunId !== undefined) input.parentRunId = start.parentRunId;
