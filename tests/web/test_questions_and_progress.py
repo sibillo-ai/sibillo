@@ -56,15 +56,15 @@ def _send(page: Page, text: str) -> None:
     page.get_by_role("button", name="Send").click()
 
 
-@pytest.mark.spec("AGT-015", "UX-009", "UX-007")
+@pytest.mark.spec("AGT-015", "UX-009", "UX-053", "UX-007")
 def test_a_question_is_answered_with_its_choices(page: Page, member: Account, default_model: HarnessModel) -> None:
     sign_in(page, member)
     _send(page, f"tool:ask_user_question {json.dumps(QUESTION)}")
     asks = page.get_by_role("region", name="The assistant asks")
     expect(asks).to_contain_text("Which colour do you like?", timeout=30_000)
     expect(asks).to_contain_text("Like the sea")
-    # It takes the message box's place until it is answered.
-    expect(page.get_by_label("Message")).to_have_count(0)
+    # The message box stays below it while it waits (UX-053).
+    expect(page.get_by_label("Message")).to_be_visible()
     assert accessibility_violations(page) == []
     asks.get_by_role("radio", name="Blue").check()
     asks.get_by_role("button", name="Answer").click()
