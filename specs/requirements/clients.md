@@ -169,7 +169,7 @@ Rationale: journey J12.
 
 ## UX-009: Progress and questions during long tasks
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 1
 - **Verification:** e2e
@@ -181,10 +181,11 @@ opened. Clients MUST let the user fold the task list to its progress and
 unfold it again with one press, and MUST NOT show it while no run is going
 and no task is left: each one done or given up. Clients MUST show the
 questions the assistant asks the user (AGT-015) as choices the user can
-answer, in their own words or by skipping the question, in place of the
-message box, also when the conversation is opened later; several questions
-are shown one at a time, and the controls to answer stay in view on any
-screen (ADR-0083).
+answer, in their own words or by skipping the question, also when the
+conversation is opened later; several questions are shown one at a time.
+The task list and the questions MUST be shown at the end of the thread and
+scroll with it, never in place of the message box (UX-053, ADR-0083,
+ADR-0160).
 
 Rationale: journey J7.
 
@@ -374,18 +375,22 @@ long answer needs a narrower one.
 
 ## UX-022: Approval prompts
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
 
-Clients MUST show a pending approval request (AGT-007) in place of the
-message box, as they show questions (UX-009), also when the conversation is
+Clients MUST show a pending approval request (AGT-007) at the end of the
+thread, as they show questions (UX-009), also when the conversation is
 opened later, with the time left before it is denied. The prompt MUST show
-the tool by its label and name, its arguments in full, the data it sends
-and where, and why it needs approval in plain words; when the reason is
-untrusted content, it MUST say that what the assistant read could be trying
-to steer it. The prompt MUST offer exactly the answers the request offers
+first what the call does in plain words; for a call to a device, the device
+by its name, standing out; for a command, the command in full, and for
+another tool its main argument, in a monospaced font and wrapped, so that
+it needs no scrolling sideways nor inside the prompt; and why it needs
+approval in one line. When the reason is untrusted content, it MUST say
+that what the assistant read could be trying to steer it. The tool's name,
+its arguments in full, the data it sends and where MUST be one press away,
+folded when the prompt appears (ADR-0160). The prompt MUST offer exactly the answers the request offers
 (ADR-0090), with Deny first and never preselected, and approvals and
 questions pending together MUST be answered together. A request for internet
 access (AGT-034) MUST be shown once for all the calls that wait for it: it
@@ -1013,3 +1018,28 @@ which model answered and whether it called the tool (MOD-025, ADR-0159).
 
 Rationale: an admin should see that a connection works, or why it does not,
 without reading the logs or waiting for a failed run.
+
+## UX-053: The message box is always there
+
+- **Status:** accepted
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+In a conversation, clients MUST keep the message box below the thread at
+all times: while a run is going, and while a question, an approval request,
+a request for internet access or a call waiting for its device is pending.
+Everything else MUST be part of the thread and scroll with it: the
+messages, the steps, the task list and the pending requests with the
+controls that answer them, so that the user can scroll back past them to
+read what came before. When a request appears while the user is at the end
+of the thread, clients SHOULD keep the end in view, as for an answer
+(UX-030). A message sent while requests are pending MUST answer them as
+CNV-021 says, and clients MUST say so beside the message box while they are
+pending. On a wide screen, the conversation's column and its message box
+SHOULD widen with the window, from 720 up to 1000 pixels. Hands-free mode
+keeps its own screen (UX-041) (ADR-0160).
+
+Rationale: on a phone, a task list and a request that did not scroll filled
+the screen, and the assistant's earlier answer could hardly be read; while
+a request was pending, the user could not ask why it was made.

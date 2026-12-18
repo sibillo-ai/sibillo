@@ -172,6 +172,11 @@ release gating by evals and a rule on bundled models were dropped
 search, page reading, the browser in the sandbox, delegation and files shown
 in the conversation already make it.
 
+**Also:** what daily use showed in the conversation screen: a column that
+widens on a wide screen, a message box that is always there, with the task
+list and the requests scrolling in the thread, and a message that answers
+what waits for the user (UX-009, UX-022, UX-053, CNV-021, ADR-0160).
+
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.
 

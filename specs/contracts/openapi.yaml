@@ -3134,11 +3134,17 @@ paths:
         not pending or have expired, a missing answer, one that does not fit
         its question, or an approval with a scope its request did not offer
         are refused with `approval.invalid` (AGT-012, AGT-015, ADR-0083,
-        ADR-0090). A run whose tool calls need approval ends with an
+        ADR-0090). A run with `resume` may also carry a new user message, as
+        the last message, with its attachments, when every pending interrupt
+        is answered `cancelled`: approvals denied, questions declined, calls
+        waiting for a device given up on. The model receives the message
+        after the results of those calls, and it is shown in the history as
+        the user's; a message with any other answer is refused with
+        `approval.invalid` (CNV-021, ADR-0160). A run whose tool calls need approval ends with an
         `approval` interrupt for each (AGT-004, AGT-006, AGT-007), except
         the calls that need internet access, which share one interrupt
         (AGT-034, ADR-0113).
-      x-requirements: [AGT-004, AGT-006, AGT-007, AGT-009, AGT-010, AGT-012, AGT-015, AGT-034, API-003, API-004, CNV-002, MOD-003, TEN-006]
+      x-requirements: [AGT-004, AGT-006, AGT-007, AGT-009, AGT-010, AGT-012, AGT-015, AGT-034, API-003, API-004, CNV-002, CNV-021, MOD-003, TEN-006]
       requestBody:
         required: true
         content:
