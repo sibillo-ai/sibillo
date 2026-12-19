@@ -24,7 +24,9 @@ We will implement voice as **explicit turns** (UX-005):
    mode, a turn starts by itself once the answer before it is read.
 2. The recording is transcribed by the speech-to-text service (API-006); the
    transcription becomes the user message, which the user can review before
-   sending or send directly, according to a client setting.
+   sending or send directly, according to a client setting. Amended by ADR-0163:
+   each pause sends what came before it to be transcribed while the user
+   speaks.
 3. The run is a normal run, with the same model, tools and depth as a typed
    message. The assistant's answer is not shortened for speech.
 4. When the answer is complete, it is synthesized and read aloud. Code, tables

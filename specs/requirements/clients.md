@@ -89,8 +89,11 @@ they will be spoken (ADR-0040). Clients MUST offer:
 - **dictation:** a spoken turn becomes the text of the message box, which
   the user reviews and sends. While the user speaks, the message box MUST
   show that the voice is being captured, with an animation that follows its
-  loudness live, and a button that ends the turn;
-  then it MUST show that the text is being prepared. The assistant is told
+  loudness live, and a button that ends the turn, and MUST show the text of
+  what has been said so far: each pause in the voice sends what came
+  before it to be transcribed, and its text appears as it returns
+  (ADR-0163); once the turn ends, it MUST show that the rest of the text is
+  being prepared. The assistant is told
   that the message was dictated, so that it reads past what the
   transcription misheard;
 - **reading aloud:** any answer can be read aloud, and stopped; code, tables,

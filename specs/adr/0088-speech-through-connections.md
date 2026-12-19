@@ -86,7 +86,8 @@ the page that plays audio through the Media Session API.
    dictates, the message box shows bars that rise and fall with the
    loudness of the voice, so that the user sees the microphone works, with
    a stop button, then that the text is being prepared; the large button of
-   hands-free mode shows the same bars while it listens.
+   hands-free mode shows the same bars while it listens. Amended by
+   ADR-0163: the text appears a piece at a time while the user speaks.
 7. **Media buttons.** In hands-free mode the client plays a silent sound, so
    that the device gives it the media buttons, and acts on next track, play
    and pause as on the large button; on devices with a keyboard, its media
