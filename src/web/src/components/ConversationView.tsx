@@ -495,8 +495,8 @@ function Conversation({
                   <ModelSelect compact value={conversation.data.model ?? null} onChange={(choice) => void chooseModel(choice)} />
                 </span>
               )}
-              <span className="flex-1" />
-              <span className="flex flex-none items-center gap-3 text-caption text-ink-3 tabular-nums">
+              {/* At the end of the line, or under a model's name that needs the whole of it (UX-039). */}
+              <span className="ms-auto flex flex-none items-center gap-3 text-caption text-ink-3 tabular-nums">
                 <ConversationCost brief conversation={conversation.data} />
                 {contextUsage && <ContextGauge brief usage={contextUsage} />}
               </span>
