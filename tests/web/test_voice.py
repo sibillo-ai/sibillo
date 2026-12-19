@@ -34,7 +34,7 @@ WATCH_CUES = """() => {
 
 
 # A microphone the test speaks into: a tone while it speaks, silence while it pauses (ADR-0163).
-SPOKEN_MICROPHONE = """() => {
+SPOKEN_MICROPHONE = """(() => {
     navigator.mediaDevices.getUserMedia = async () => {
         const context = new AudioContext();
         await context.resume();
@@ -47,7 +47,7 @@ SPOKEN_MICROPHONE = """() => {
         window.__voice = {speak: () => { gain.gain.value = 0.5; }, pause: () => { gain.gain.value = 0; }};
         return destination.stream;
     };
-}"""
+})();"""
 PIECE = r"Heard \d+ bytes of \w+"
 
 
