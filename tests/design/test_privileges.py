@@ -110,6 +110,8 @@ GRANTS: dict[str, dict[str, Columns]] = {
     "connection_models": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     # Whether a tenant's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
     "tenant_mcp_settings": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
+    # How a tenant's tool calls are approved (AGT-042, ADR-0164).
+    "tenant_approval_settings": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY},
     # Each user's remote MCP servers, credentials and sign-ins (ADR-0099, ADR-0100, ADR-0157).
     "mcp_servers": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},
     "mcp_server_tools": {"SELECT": EVERY, "INSERT": EVERY, "UPDATE": EVERY, "DELETE": EVERY},

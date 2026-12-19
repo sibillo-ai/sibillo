@@ -4,6 +4,10 @@ See specs/contracts/test-harness.md ("Models"). Answers are scripted by the
 last user message:
 
 - `slow:N` streams `N` pieces of text, half a second apart;
+- a request that offers the output tool `final_result`, as a reviewing
+  model's does, and whose last user message holds `verdict:reads`,
+  `verdict:changes` or `verdict:harmful`, calls it with that verdict;
+  `verdict:broken` fails with a server error (ADR-0164);
 - `sentences:N` streams `N` sentences, `Sentence <n> of the answer.`, half a
   second apart, as an answer read aloud while it is written (ADR-0162);
 - `fail` answers with a server error;
@@ -110,6 +114,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import threading
 import time
 from dataclasses import dataclass, field
@@ -493,6 +498,14 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                     time.sleep(float(seconds))
                 else:
                     last = script
+            # A reviewing model's verdict on a call whose text holds `verdict:<verdict>` (ADR-0164).
+            verdict = re.search(r"verdict:(reads|changes|harmful|broken)", last)
+            if verdict and "final_result" in request.tool_names():
+                if verdict.group(1) == "broken":
+                    self._json(500, {"error": {"message": "The reviewing model broke."}})
+                else:
+                    self._call(body, "final_result", json.dumps({"response": verdict.group(1)}))
+                return
             self.prompt_tokens = PROMPT_TOKENS
             if last.startswith("prompt-tokens:"):
                 self.prompt_tokens = int(last.removeprefix("prompt-tokens:"))
