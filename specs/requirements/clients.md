@@ -731,7 +731,7 @@ Rationale: persona P4; an empty page reads as a broken one.
 
 ## UX-039: The top bar and the way back
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 2
 - **Verification:** e2e
@@ -753,7 +753,10 @@ the bar's, and SHOULD close the conversation list when it is open. A
 settings section the user opens SHOULD show from its top, wherever the
 section open before it was scrolled to. A
 conversation's bar SHOULD keep the model's name and the cost readable: on a
-phone it MAY take a second line for them, where the cost is an amount alone.
+phone it MAY take a second line for them, where the cost is an amount alone,
+and where the model's name and the cost and context do not fit on that line
+side by side, the cost and context SHOULD go under the name rather than
+squeeze it onto several lines.
 In the settings, what a row or a group shows beside its name, such as a
 connection's state and its count of models, or a button, SHOULD go under
 the name on a phone rather than squeeze the name and its description, such
