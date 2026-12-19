@@ -177,3 +177,31 @@ def test_the_conversation_widens_with_the_window(
             assert at_least <= box <= at_most, (width, box)
         finally:
             context.close()
+
+
+@pytest.mark.spec("UX-003", "DEV-004")
+def test_a_command_on_a_device_is_labelled_as_one_not_as_a_sandbox_command(
+    page: Page, server: Server, member: Account, default_model: HarnessModel
+) -> None:
+    token = login(server, member)
+    paired = pair(server, token, name="Garage NAS")
+    with _service(server, token, paired.credential, paired.device_id) as service:
+        wait_until(lambda: device_named(server, token, paired.device_id)["online"])
+        sign_in(page, member)
+        arguments: dict[str, Any] = {"device": paired.device_id, "command": "uptime"}
+        _send(page, f"tool:device_run_command {json.dumps(arguments)}")
+        approval = page.get_by_role("region", name="Approval needed")
+        expect(approval).to_be_visible(timeout=30_000)
+        approval.get_by_role("button", name="Deny").click()
+        main = page.get_by_role("main")
+        # The step's line says where the command was meant to run, and names the device.
+        step = main.locator("summary", has_text="Command on a device")
+        expect(step).to_be_visible(timeout=30_000)
+        expect(step).to_contain_text("Garage NAS")
+        expect(main.locator("summary", has_text="Sandbox command")).to_have_count(0)
+        # The same once the history takes the place of the streamed answer.
+        page.reload()
+        expect(page.get_by_role("main").locator("summary", has_text="Command on a device")).to_be_visible(
+            timeout=30_000
+        )
+        assert service.received() == []
