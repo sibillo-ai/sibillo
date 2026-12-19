@@ -626,7 +626,6 @@
       "preparing": "An guth á ullmhú",
       "reading": "Ag léamh an fhreagra"
     },
-    "part": ", cuid {{part}} as {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_two": "{{count}} s",
     "seconds_few": "{{count}} s",

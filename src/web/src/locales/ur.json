@@ -602,7 +602,6 @@
       "preparing": "آواز تیار ہو رہی ہے",
       "reading": "جواب پڑھا جا رہا ہے"
     },
-    "part": ", {{total}} میں سے حصہ {{part}}",
     "seconds_one": "{{count}} سیکنڈ",
     "seconds_other": "{{count}} سیکنڈ",
     "failedStep": "{{step}} میں ناکامی ہوئی۔",

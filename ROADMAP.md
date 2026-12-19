@@ -172,6 +172,16 @@ release gating by evals and a rule on bundled models were dropped
 search, page reading, the browser in the sandbox, delegation and files shown
 in the conversation already make it.
 
+**Also:** what daily use showed in the conversation screen: a column that
+widens on a wide screen, a message box that is always there, with the task
+list and the requests scrolling in the thread, and a message that answers
+what waits for the user (UX-009, UX-022, UX-053, CNV-021, ADR-0160);
+messages written while the assistant works, which wait in a queue or stop
+the answer to be sent at once (UX-054, ADR-0161); and in hands-free mode an
+answer read as it is written, without pauses (UX-005, ADR-0162), with how
+long it still lasts (ADR-0165), and a dictation shown a sentence at a time
+(ADR-0163); model names shown in full (UX-015).
+
 **Exit criteria:** first public release `0.1.0`; installation and upgrade
 documentation verified on a clean machine; public announcement.
 

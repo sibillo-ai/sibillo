@@ -52,9 +52,10 @@ export function ModelSelect(props: {
   return (
     <>
       {props.compact ? (
-        <Button ref={button} variant="ghost" size="sm" shrink {...trigger}>
+        <Button ref={button} variant="ghost" size="sm" shrink wrap {...trigger}>
           {icon}
-          <span className="truncate">{shown}</span>
+          {/* The name in full: a model's version usually ends it (UX-015). */}
+          <span className="min-w-0 break-words">{shown}</span>
           <ChevronDown aria-hidden="true" />
         </Button>
       ) : (

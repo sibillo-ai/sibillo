@@ -56,7 +56,7 @@ sprite and the quotes, and replaces the rest.
    | Space | 4, 8, 12, 16, 24, 32, 48 |
    | Radius | 6 for items and badges, 10 for controls, 16 for cards and dialogs, full for avatars and the send button |
    | Control height | 32 and 40; at least 44 where the pointer is a finger |
-   | Width | reading column 720, form column 640, dialogs 400, 560 and 720, sidebar 272 |
+   | Width | reading column 720 (amended by ADR-0160: from 720 up to 1000, with the window), form column 640, dialogs 400, 560 and 720, sidebar 272 |
    | Elevation | three levels: on the page (a line, no shadow), floating (menus, the message box), above the page (dialogs, over a scrim) |
    | Motion | 120 ms for hover and press, 200 ms for what enters; one curve; none when the device asks for reduced motion (UX-007) |
 

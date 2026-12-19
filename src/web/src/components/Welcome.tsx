@@ -112,7 +112,7 @@ export function Welcome({ me }: { me: User }) {
         </Button>
       </TopBar>
       {/* On a computer the greeting and the message box are centered together; on a phone the message box stays at the bottom. */}
-      <div className="mx-auto flex w-full max-w-read flex-1 flex-col gap-8 px-4 pt-6 pb-4 md:justify-center md:px-6 md:pb-12">
+      <div className="mx-auto flex w-full max-w-conversation flex-1 flex-col gap-8 px-4 pt-6 pb-4 md:justify-center md:px-6 md:pb-12">
         <div className="flex items-center gap-4 max-md:my-auto md:items-end md:gap-6">
           <Sprite pose="greeting" className="h-auto w-14 flex-none md:w-20" />
           <div className="min-w-0 flex-1">

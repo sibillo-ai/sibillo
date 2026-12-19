@@ -1,15 +1,16 @@
 // The user's tool activity, and each user's tool permissions for tenant admins (UX-023, AGT-002, AGT-008, ADR-0090).
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
-import { api, unwrap, type AuditEvent, type CapabilityClass, type PermissionSetting, type ToolInfo, type ToolName, type ToolPermissions } from "../api/client";
+import { api, unwrap, type ApprovalSettings, type AuditEvent, type CapabilityClass, type PermissionSetting, type ToolInfo, type ToolName, type ToolPermissions } from "../api/client";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { outcomeLabel, toolLabel, useTools } from "../tools";
-import { Badge, Button, Card, EmptyState, Group, Loading, Page, Row, Select } from "../ui";
+import { Badge, Button, Card, EmptyState, Group, Loading, Notice, Page, Radio, Row, Select } from "../ui";
+import { ModelSelect } from "./ModelPicker";
 import { UserEgressSwitch } from "./EgressSettings";
 
 const CLASSES: CapabilityClass[] = ["reads_private_data", "ingests_untrusted", "external_communication", "irreversible", "physical"];
@@ -107,6 +108,7 @@ export function ToolPermissionsSection() {
   const [userId, setUserId] = useState("");
   return (
     <Page title={t("permissions.title")} description={t("permissions.hint")}>
+      <ApprovalModeGroup />
       <Card rows>
         <Row wide title={t("permissions.user")} htmlFor={userField}>
           <Select id={userField} value={userId} onChange={(event) => setUserId(event.target.value)}>
@@ -247,3 +249,83 @@ function PermissionsForm({ userId, stored, tools }: { userId: string; stored: To
   );
 }
 
+
+const APPROVALS = ["tenant", "approvals"];
+
+/** How the household's tool calls are approved: always by their user, or first by a reviewing model (AGT-042, ADR-0164). */
+function ApprovalModeGroup() {
+  const { t } = useTranslation();
+  const queries = useQueryClient();
+  const notify = useNotify();
+  const name = useId();
+  const stored = useQuery({ queryKey: APPROVALS, queryFn: async () => unwrap(await api.GET("/tenant/approvals")) });
+
+  // The choice as last made, shown at once; what was stored again if it cannot be saved.
+  const [saving, setSaving] = useState<ApprovalSettings | null>(null);
+
+  async function save(settings: ApprovalSettings) {
+    setSaving(settings);
+    try {
+      const saved = unwrap(await api.PUT("/tenant/approvals", { body: settings }));
+      queries.setQueryData(APPROVALS, saved);
+      setSaving(saved);
+      notify({ kind: "info", title: t("settings.saved") });
+    } catch {
+      setSaving(null);
+      notify({ kind: "error", title: t("errors.title"), text: t("errors.internal_error") });
+    }
+  }
+
+  if (stored.isPending) return <Loading />;
+  if (!stored.data) return null;
+  const settings = saving ?? stored.data;
+  return (
+    <Group title={t("approvalMode.title")} description={t("approvalMode.hint")} role="group">
+      <Card rows>
+        {(["ask", "review"] as const).map((mode) => (
+          <label key={mode} className="flex cursor-pointer items-start gap-3 p-4">
+            <span className="flex h-6 items-center">
+              {/* Named by its title alone; its hint describes it (UX-007). */}
+              <Radio
+                name={name}
+                value={mode}
+                checked={settings.mode === mode}
+                onChange={() => void save({ mode, model: settings.model })}
+                aria-labelledby={`${name}-${mode}`}
+                aria-describedby={`${name}-${mode}-hint`}
+              />
+            </span>
+            <span className="min-w-0">
+              <span id={`${name}-${mode}`} className="block text-body font-semibold">
+                {t(`approvalMode.${mode}`)}
+              </span>
+              <span id={`${name}-${mode}-hint`} className="block text-small text-ink-2">
+                {t(`approvalMode.${mode}Hint`)}
+              </span>
+            </span>
+          </label>
+        ))}
+        {settings.mode === "review" && (
+          <Row wide title={t("approvalMode.model")} description={t("approvalMode.modelHint")}>
+            <ModelSelect
+              value={settings.model}
+              onChange={(choice) => void save({ mode: "review", model: choice })}
+              policy="tenant"
+              label={t("approvalMode.model")}
+              placeholder={t("approvalMode.defaultModel")}
+            />
+            {settings.model && (
+              <Button variant="ghost" size="sm" onClick={() => void save({ mode: "review", model: null })}>
+                {t("approvalMode.useDefault")}
+              </Button>
+            )}
+          </Row>
+        )}
+      </Card>
+      {/* What the household takes on, beside the choice (ADR-0164). */}
+      <Notice tone="warn" role="note">
+        {t("approvalMode.warning")}
+      </Notice>
+    </Group>
+  );
+}

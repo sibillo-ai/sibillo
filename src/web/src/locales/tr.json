@@ -602,7 +602,6 @@
       "preparing": "Ses hazırlanıyor",
       "reading": "Yanıt okunuyor"
     },
-    "part": ", {{total}} bölümün {{part}}. bölümü",
     "seconds_one": "{{count}} sn",
     "seconds_other": "{{count}} sn",
     "failedStep": "{{step}} başarısız oldu.",

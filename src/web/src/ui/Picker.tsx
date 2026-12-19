@@ -67,8 +67,9 @@ export function PickerOption({
       className="flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-start transition-colors duration-120 hover:bg-hover focus-visible:bg-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent"
     >
       <span className="min-w-0 flex-1">
-        <span className="flex min-w-0 items-center gap-2 text-body font-semibold">
-          <span className="truncate">{title}</span>
+        {/* The name in full: a model's version usually ends it (UX-015). */}
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-body font-semibold">
+          <span className="min-w-0 break-words">{title}</span>
           {badges}
         </span>
         {detail && <span className="block text-small text-ink-2 tabular-nums">{detail}</span>}

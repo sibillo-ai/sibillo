@@ -97,7 +97,8 @@ approval for every invocation, and an approval MUST cover only that
 invocation. Tools in the `external_communication` class MUST be asked by
 default, unless ADR-0090 or a later ADR records why one is allowed by
 default. For a tool asked by default or by a tool permission (AGT-002), the
-user MAY allow it once or in that conversation. Allowances in a
+user MAY allow it once or in that conversation, and a reviewing model MAY
+allow a call that only reads, when the tenant chose so (AGT-042). Allowances in a
 conversation MUST be created only by answering an approval request
 (AGT-012), MUST be shown with the conversation, MUST be withdrawable by its
 user, and MUST NOT be copied into a fork (ADR-0090).
@@ -297,7 +298,9 @@ except in the runs of a task, where a call that no fixed grant covers is
 denied at once (TSK-004).
 The approval MUST cover only that invocation, and MUST NOT be lifted by
 any tool permission or allowance; only a fixed grant of a task, given in
-advance for that exact invocation, MAY stand in for it (TSK-004). Tools of the sandbox and Sibillo's own tools follow
+advance for that exact invocation, MAY stand in for it (TSK-004), or, when
+the tenant lets a reviewing model approve calls that only read, its
+verdict that the invocation only reads (AGT-042). Tools of the sandbox and Sibillo's own tools follow
 AGT-006 alone (ADR-0063, ADR-0064, ADR-0099, ADR-0106).
 
 ## AGT-019: Remote MCP servers of each user
@@ -800,3 +803,38 @@ it is refused from its next connection (ADR-0157).
 Rationale: services such as home automation sit on the
 local network, which only the instance admin may open to the control
 plane (T-21, T-60).
+
+## AGT-042: A reviewing model may approve calls that only read
+
+- **Status:** implemented
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration, e2e, security
+
+A tenant admin MUST be able to choose how tool calls are approved for the
+tenant's members: every call that needs approval waits for its user, which
+MUST be the default, or a reviewing model reviews them first. The admin
+MUST be able to choose the reviewing model among the tenant's models; by
+default it MUST be the tenant's default model. The setting MUST say that a
+model can be misled by what it reviews.
+
+When the tenant chose to review, each approval request of a call to a
+device, to a remote MCP server, or of a tool asked by default or by a tool
+permission, in a run that waits for its user, MUST first be shown to the
+reviewing model: the tool's name and description, the call's arguments and
+where it goes, and never the conversation. Its verdict MUST be one of:
+`reads`, which approves that one call at once; `changes`, which leaves it
+to its user; and `harmful`, which leaves it to its user with a warning. A
+review that fails or that the spend limits do not allow MUST count as
+`changes`. A tool of the `irreversible` or `physical` class, a tool of the
+web app that a phone answers (UX-046), a request for internet access, a proposed task, a question, and the calls of a task's
+runs MUST NOT be reviewed. A member whose data egress policy refuses the
+reviewing model MUST have no call reviewed (MOD-003). Each review MUST
+count in the tenant's usage and spend limits (MOD-004).
+
+A call the reviewing model approved MUST show in the conversation and in
+its audit event as approved by it (AGT-008), and an approval request MUST
+show the verdict of a call that was reviewed (ADR-0164).
+
+Rationale: users asked to approve every call that only reads approve
+without reading, which protects nothing (T-61).

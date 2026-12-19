@@ -165,7 +165,8 @@
     "chatOnly": "This model can only chat: it cannot search, read or write files, or run commands.",
     "noModel": "No model is set up yet. An admin can add one in Settings.",
     "refused": "This chat's model runs remotely, and only local models are allowed. Choose a local model to continue.",
-    "chooseModel": "Choose a model"
+    "chooseModel": "Choose a model",
+    "answersRequests": "Sending a message denies the requests that wait for your answer."
   },
   "picker": {
     "title": "Choose a model",
@@ -223,6 +224,7 @@
     "wrote": "Wrote a file",
     "ran": "Sandbox command",
     "commandFor": "Sandbox command: {{purpose}}",
+    "ranOnDevice": "Command on a device",
     "callRunning": "Running",
     "callDone": "Done",
     "asked": "Asked you",
@@ -662,7 +664,6 @@
       "preparing": "Preparing the voice",
       "reading": "Reading the answer"
     },
-    "part": ", part {{part}} of {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} failed.",
@@ -677,7 +678,13 @@
     "request": {
       "internet": "The assistant asks to access the internet. Answer on the screen.",
       "other": "A request waits on the screen: {{tool}}."
-    }
+    },
+    "left": "about {{time}} left",
+    "leftAtLeast": "at least {{time}} left",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Read so far"
   },
   "approvals": {
     "title": "Approval needed",
@@ -713,7 +720,8 @@
       "inChat": "Allowed in this chat",
       "forTurn": "Allowed for this turn",
       "granted": "Granted to this task",
-      "not_granted": "Not allowed to this task"
+      "not_granted": "Not allowed to this task",
+      "reviewed": "Approved by the reviewing model: it only reads"
     },
     "allowedInChat": "Allowed in this chat",
     "allowedHint": "What you allowed when the assistant asked. Withdraw it and it asks again.",
@@ -729,6 +737,41 @@
       "untrusted": "This chat has content from elsewhere, such as web pages or command output, which could be trying to steer the assistant into sending your data out. Check that this is what you asked for.",
       "waiting": "Waiting for it",
       "asked": "The assistant asks for it; its answer says why."
+    },
+    "details": "Details",
+    "unknownDevice": "A device of yours",
+    "review": {
+      "harmful": "The reviewing model thinks this call could cause harm. Read it carefully before you allow it.",
+      "changes": "The reviewing model thinks this call changes or sends something."
+    },
+    "actions": {
+      "current_location": "Take its location from your device {{device}}",
+      "take_photo": "Take a photo with the camera of your device {{device}}",
+      "pick_file": "Take a file you pick on your device {{device}}",
+      "device_run_command": "Run a command on your device {{device}}",
+      "device_read_file": "Read a file on your device {{device}}",
+      "device_write_file": "Write a file on your device {{device}}",
+      "device_edit_file": "Change a file on your device {{device}}",
+      "device_list_directory": "List a directory on your device {{device}}",
+      "device_find_files": "Find files on your device {{device}}",
+      "device_search_text": "Search files on your device {{device}}",
+      "run_command": "Run a command in the sandbox",
+      "start_command": "Start a command in the sandbox",
+      "said": "{{action}}; the assistant says: \"{{said}}\"",
+      "web_search": "Search the web",
+      "read_page": "Read a web page",
+      "propose_task": "Save a task that runs on its own, with the grants it lists",
+      "update_task": "Change one of your tasks, with what the change lists",
+      "save_skill": "Save the skill {{name}}"
+    },
+    "destinations": {
+      "device": "Your device {{device}}, then the assistant",
+      "sandbox": "The conversation's sandbox",
+      "search": "Sibillo's search service, which asks public search engines",
+      "page": "{{host}}, from the conversation's sandbox",
+      "tasks": "Your tasks, which run without asking for what they grant",
+      "skills": "Your skills, given to your later conversations",
+      "skillsReplacing": "Your skills, given to your later conversations, replacing your skill of that name"
     }
   },
   "permissions": {
@@ -1484,5 +1527,25 @@
     "howTitle": "How to update",
     "how": "On the server, in the folder of the installation:",
     "newCompose": "When a release needs a new Compose file, Sibillo stops before it changes anything and says so. This command writes the new file and keeps your settings; then start it again:"
+  },
+  "queue": {
+    "title": "Waiting to be sent",
+    "sendNow": "Send now",
+    "remove": "Remove",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files"
+  },
+  "approvalMode": {
+    "title": "Approving tool calls",
+    "hint": "Calls to devices and MCP servers, and of tools set to Ask, wait for approval. A reviewing model can allow the ones that only read.",
+    "ask": "Always ask",
+    "askHint": "Every call that needs approval waits for its user.",
+    "review": "Auto-approve read-only calls",
+    "reviewHint": "A reviewing model checks each call first. Calls that only read run at once; the others wait for their user, with what it thought, and a warning for any that could cause harm.",
+    "model": "Reviewing model",
+    "modelHint": "Every reviewed call is sent to it: a local model keeps them on your network.",
+    "defaultModel": "The default model",
+    "useDefault": "Use the default model",
+    "warning": "A model can be misled by what it reviews, or simply be wrong, and the calls it allows run without anyone looking. Calls that cannot be undone or act on the physical world, internet access, and tasks always wait for their user."
   }
 }

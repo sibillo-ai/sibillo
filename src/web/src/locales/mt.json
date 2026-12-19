@@ -626,7 +626,6 @@
       "preparing": "Qed tiġi ppreparata l-vuċi",
       "reading": "Qed jaqra t-tweġiba"
     },
-    "part": ", parti {{part}} minn {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_two": "{{count}} s",
     "seconds_few": "{{count}} s",

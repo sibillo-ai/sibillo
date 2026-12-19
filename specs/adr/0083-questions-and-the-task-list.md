@@ -56,7 +56,9 @@ AI's AG-UI stream turns only approvals into interrupts, not deferred calls.
    reach. Until the last question, the card offers Skip and Next, which
    needs the question answered; on the last, Skip and Answer, which needs
    every question answered. Picking a choice never moves on by itself: the
-   user moves with Next or the arrows. `GET /conversations/{id}` returns the pending interrupts, so a
+   user moves with Next or the arrows. Amended by ADR-0160: the question is shown at
+   the end of the thread, which scrolls, and the message box stays below it;
+   a message sent while it is pending declines it. `GET /conversations/{id}` returns the pending interrupts, so a
    client opened later shows them too.
 4. **Answers carry the user's provenance**: what the model receives is
    built by the server from its stored question and the user's choice, so it

@@ -89,6 +89,8 @@ TENANT_TABLES = (
     "linked_identities",
     # Whether a tenant's users may use remote MCP servers, and its internal origins (AGT-029, AGT-041).
     "tenant_mcp_settings",
+    # How a tenant's tool calls are approved, and its reviewing model (AGT-042, ADR-0164).
+    "tenant_approval_settings",
 )
 # Tables without policies for sibillo_app, reached only through functions; the pairings of device services have
 # no user until confirmed (DEV-001, ADR-0148), nor sign-ins through the identity provider until completed

@@ -602,7 +602,6 @@
       "preparing": "Inatayarisha sauti",
       "reading": "Inasoma jibu"
     },
-    "part": ", sehemu {{part}} kati ya {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} imeshindikana.",

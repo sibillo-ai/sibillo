@@ -23,6 +23,25 @@ network at once. A fork starts without it, and no setting gives it
 to new chats. In hands-free mode, the request plays a sound of its own, is
 said aloud, and is answered only by its large buttons, never by voice.
 
+## Approvals
+
+Calls to your devices and to MCP servers, and calls of tools set to
+**Ask**, wait for your approval. The request shows first what the call does,
+the device by its name and the command in full; **Details** shows the tool's
+own name, what it sends, where, and its arguments. You can always write a
+message instead: sending it denies the requests that wait.
+
+An admin may let a reviewing model approve the calls that only read, such as
+reading a server's uptime or a log (AGT-042, ADR-0164): in **Settings**,
+**Everyone**, then **Tool permissions**, choose **Auto-approve read-only
+calls** and, if you like, a **Reviewing model**; a local one keeps the calls
+on your network. The others still wait for you, with what the model thought
+of them and a warning for any that could cause harm. Internet access,
+proposed tasks, a phone's location, photos and files, and calls that cannot
+be undone always wait. A model can be misled by what it reviews, or be
+wrong, and what it allows runs without anyone looking: choose it for
+devices and services where a read does no harm.
+
 ## Sandboxes and workspaces
 
 Every conversation has a sandbox of its own, which no other conversation

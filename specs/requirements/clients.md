@@ -40,11 +40,12 @@ summaries that the user can expand to see full details. Tool activity MUST
 appear where it happened among the answer's text, also while the answer
 streams, and MUST show whether each call is still running or done. A command
 the agent runs in the sandbox MUST say in a few words what it is for, which
-clients show above the command (ADR-0085). When an answer ends and the
-conversation's history takes the place of the streamed answer, nothing of
-the answer MUST disappear, even for a moment. Approval prompts MUST
-nevertheless always show the tool, its arguments and destination in full
-(ADR-0033).
+clients show above the command (ADR-0085). A command the agent runs on one
+of the user's devices MUST be labelled as a command on a device, never as a
+sandbox command (DEV-004). When an answer ends and the conversation's
+history takes the place of the streamed answer, nothing of the answer MUST
+disappear, even for a moment. Approval prompts MUST nevertheless always show
+the tool, its arguments and destination in full (ADR-0033).
 
 Rationale: personas P2 and P4 need clarity; persona P1 needs the details.
 
@@ -89,20 +90,25 @@ they will be spoken (ADR-0040). Clients MUST offer:
 - **dictation:** a spoken turn becomes the text of the message box, which
   the user reviews and sends. While the user speaks, the message box MUST
   show that the voice is being captured, with an animation that follows its
-  loudness live, and a button that ends the turn;
-  then it MUST show that the text is being prepared. The assistant is told
+  loudness live, and a button that ends the turn, and MUST show the text of
+  what has been said so far: each pause in the voice sends what came
+  before it to be transcribed, and its text appears as it returns
+  (ADR-0163); once the turn ends, it MUST show that the rest of the text is
+  being prepared. The assistant is told
   that the message was dictated, so that it reads past what the
   transcription misheard;
 - **reading aloud:** any answer can be read aloud, and stopped; code, tables,
-  images and files are named, not read out;
+  images and files are named, not read out. A reading MUST NOT pause
+  between the pieces it is made of: the next pieces are asked for while one
+  plays, and each starts as the one before it ends (ADR-0162);
 - **hands-free mode:** for when the user cannot look at the screen, as when
   driving. The upper half of the screen shows the sprite acting out what
   happens: listening, working with its tools, reading the answer aloud
   (UX-013); one large button in the lower half, which a stray touch does not
   miss, starts and ends the user's turn, and shows the same animation while
-  it listens; an ended turn is sent at once, and its complete
-  answer is read aloud. Once it is read, the user's next turn starts by
-  itself; pressing the button while the answer is read stops the reading
+  it listens; an ended turn is sent at once, and its answer is read aloud
+  as it is written, each sentence once it is complete. Once the answer is
+  complete and read, the user's next turn starts by itself; pressing the button while the answer is read stops the reading
   and starts the next turn at once. The media buttons of a headset or a
   car, the next-track button among them, MUST act as the large button where
   the device passes them to the client. Sounds MUST say when the user's turn
@@ -113,7 +119,8 @@ they will be spoken (ADR-0040). Clients MUST offer:
   starting. The screen MUST also say, in words, which step the turn is at:
   transcribing, writing the answer, preparing the voice, reading aloud,
   with how long the step has taken, so that a slow step is not taken for a
-  stuck one; and when a step fails, which one and why. The assistant is
+  stuck one, and while it reads aloud, how long the reading of the whole
+  answer still lasts (ADR-0165); and when a step fails, which one and why. The assistant is
   told that its answer will be read aloud, and writes it for listening, no
   shorter and no simpler (ADR-0088).
 
@@ -181,10 +188,11 @@ opened. Clients MUST let the user fold the task list to its progress and
 unfold it again with one press, and MUST NOT show it while no run is going
 and no task is left: each one done or given up. Clients MUST show the
 questions the assistant asks the user (AGT-015) as choices the user can
-answer, in their own words or by skipping the question, in place of the
-message box, also when the conversation is opened later; several questions
-are shown one at a time, and the controls to answer stay in view on any
-screen (ADR-0083).
+answer, in their own words or by skipping the question, also when the
+conversation is opened later; several questions are shown one at a time.
+The task list and the questions MUST be shown at the end of the thread and
+scroll with it, never in place of the message box (UX-053, ADR-0083,
+ADR-0160).
 
 Rationale: journey J7.
 
@@ -267,7 +275,8 @@ Rationale: personas P2 and P4.
 Clients MUST let the user choose the model of a conversation (MOD-012), and
 tenant admins the default model, among every model of their tenant's
 connections, and search them, with the same picker. For each
-model they MUST show its connection, its name, whether it runs locally or
+model they MUST show its connection, its name in full, wrapped and never
+cut short, since a model's version usually ends it, whether it runs locally or
 remotely (MOD-010), its price when it is paid per token, and whether it can
 only chat, without tools (MOD-014).
 
@@ -379,13 +388,18 @@ long answer needs a narrower one.
 - **Phase:** 1
 - **Verification:** e2e
 
-Clients MUST show a pending approval request (AGT-007) in place of the
-message box, as they show questions (UX-009), also when the conversation is
+Clients MUST show a pending approval request (AGT-007) at the end of the
+thread, as they show questions (UX-009), also when the conversation is
 opened later, with the time left before it is denied. The prompt MUST show
-the tool by its label and name, its arguments in full, the data it sends
-and where, and why it needs approval in plain words; when the reason is
-untrusted content, it MUST say that what the assistant read could be trying
-to steer it. The prompt MUST offer exactly the answers the request offers
+first what the call does in plain words; for a call to a device, the device
+by its name, and for a tool of a remote MCP server, where the call goes,
+standing out (UX-029); for a command, the command in full, and for
+another tool its main argument, in a monospaced font and wrapped, so that
+it needs no scrolling sideways nor inside the prompt; and why it needs
+approval in one line. When the reason is untrusted content, it MUST say
+that what the assistant read could be trying to steer it. The tool's name,
+its arguments in full, the data it sends and where MUST be one press away,
+folded when the prompt appears (ADR-0160). The prompt MUST offer exactly the answers the request offers
 (ADR-0090), with Deny first and never preselected, and approvals and
 questions pending together MUST be answered together. A request for internet
 access (AGT-034) MUST be shown once for all the calls that wait for it: it
@@ -739,7 +753,14 @@ the bar's, and SHOULD close the conversation list when it is open. A
 settings section the user opens SHOULD show from its top, wherever the
 section open before it was scrolled to. A
 conversation's bar SHOULD keep the model's name and the cost readable: on a
-phone it MAY take a second line for them, where the cost is an amount alone.
+phone it MAY take a second line for them, where the cost is an amount alone,
+and where the model's name and the cost and context do not fit on that line
+side by side, the cost and context SHOULD go under the name rather than
+squeeze it onto several lines.
+In the settings, what a row or a group shows beside its name, such as a
+connection's state and its count of models, or a button, SHOULD go under
+the name on a phone rather than squeeze the name and its description, such
+as an address, into a narrow column.
 
 Rationale: the model belongs to the conversation rather than to the next
 message; on a phone, a list that covers half the screen cuts the titles
@@ -1013,3 +1034,50 @@ which model answered and whether it called the tool (MOD-025, ADR-0159).
 
 Rationale: an admin should see that a connection works, or why it does not,
 without reading the logs or waiting for a failed run.
+
+## UX-053: The message box is always there
+
+- **Status:** implemented
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+In a conversation, clients MUST keep the message box below the thread at
+all times: while a run is going, and while a question, an approval request,
+a request for internet access or a call waiting for its device is pending.
+Everything else MUST be part of the thread and scroll with it: the
+messages, the steps, the task list and the pending requests with the
+controls that answer them, so that the user can scroll back past them to
+read what came before. When a request appears while the user is at the end
+of the thread, clients SHOULD keep the end in view, as for an answer
+(UX-030). A message sent while requests are pending MUST answer them as
+CNV-021 says, and clients MUST say so beside the message box while they are
+pending. On a wide screen, the conversation's column and its message box
+SHOULD widen with the window, from 720 up to 1000 pixels. Hands-free mode
+keeps its own screen (UX-041) (ADR-0160).
+
+Rationale: on a phone, a task list and a request that did not scroll filled
+the screen, and the assistant's earlier answer could hardly be read; while
+a request was pending, the user could not ask why it was made.
+
+## UX-054: Messages wait while the assistant works
+
+- **Status:** implemented
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** e2e
+
+While a run of the conversation goes on, clients MUST let the user send a
+message, with its attachments, which waits in a queue shown above the
+message box, in the order the messages were written; each queued message
+MUST offer to remove it and to send it now, and the run MUST stay one press
+from being stopped. When the run completes, clients MUST send the queued
+messages at once as one message, their texts in order separated by a blank
+line, with their attachments. When the run is stopped, fails or ends with a
+pending request, clients MUST leave the queue as it is. "Send now" MUST stop
+the run (CNV-003) and, once it has stopped, send the queued messages as one.
+The queue MUST be kept for each conversation on the device, also when the
+app is reloaded, until its messages are sent or removed (ADR-0161).
+
+Rationale: a user who thinks of something while the assistant works had to
+keep it in mind until the answer ended, or stop the answer to say it.

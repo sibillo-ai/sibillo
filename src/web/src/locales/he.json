@@ -610,7 +610,6 @@
       "preparing": "הכנת הקול",
       "reading": "קריאת התשובה"
     },
-    "part": ", חלק {{part}} מתוך {{total}}",
     "seconds_one": "שנייה",
     "seconds_two": "{{count}} שניות",
     "seconds_other": "{{count}} שניות",

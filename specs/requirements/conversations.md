@@ -357,3 +357,27 @@ instead of attempting to read them some other way (ADR-0110).
 Rationale: journey J5 and persona P2, who show the assistant photos;
 attached images now reach the model only as paths, which a model cannot
 see.
+
+## CNV-021: A message answers what waits for the user
+
+- **Status:** implemented
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration
+
+A user MUST be able to send a message while questions, approval requests or
+calls waiting for a device are pending. Such a message MUST answer every one
+of them: each approval request, the request for internet access included,
+denied; each question declined; each call waiting for its device given up
+on (DEV-005). The run it starts MUST continue the interrupted run, and the
+model MUST receive the results of those calls, built by the server as for
+any denied, declined or given up call (AGT-012, AGT-015), followed by the
+user's message, with its attachments, in the same request. A run that
+answers pending requests and carries a message MUST be refused unless it
+answers each of them as declined, so that a message never comes with an
+approval. The message MUST be shown in the conversation as the user's, and
+each call it denied MUST have its audit event as `denied` (AGT-008)
+(ADR-0160).
+
+Rationale: the most common answer to a request the user did not expect is
+a question about it, which only Deny or Allow could not say.

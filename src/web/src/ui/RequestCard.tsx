@@ -1,5 +1,5 @@
-// What waits above the message box, or in its place: the card of an approval or a question, and the list of
-// the steps of a long task (UX-009, UX-022, UX-037, ADR-0111).
+// What waits for the user at the end of the thread: the card of an approval or a question, and the list of the
+// steps of a long task (UX-009, UX-022, UX-037, UX-053, ADR-0111, ADR-0160).
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
 
@@ -11,14 +11,13 @@ import { cx } from "./cx";
 type Move = { label: string; disabled: boolean; onClick: () => void };
 
 /**
- * A request of the assistant: a region named by its title, a body that scrolls when it is long, and a footer
- * of buttons that stays in view, the action last.
+ * A request of the assistant: a region named by its title, its body, and a footer of buttons, the action last. It
+ * scrolls with the thread, never within itself (ADR-0160).
  */
 export function RequestCard({
   icon,
   title,
   step,
-  tall = false,
   footer,
   footerStart,
   children,
@@ -27,8 +26,6 @@ export function RequestCard({
   title: string;
   /** Which of several requests is shown, and the buttons that move between them when the user may. */
   step?: { text: string; previous?: Move; next?: Move } | undefined;
-  /** The card may take more of the window's height, as one with much to read does. */
-  tall?: boolean;
   /** The buttons, the action last. */
   footer: ReactNode;
   /**
@@ -40,10 +37,7 @@ export function RequestCard({
 }) {
   const heading = useId();
   return (
-    <section
-      aria-labelledby={heading}
-      className={cx("flex flex-col rounded-lg border border-line-strong bg-surface shadow-float", tall ? "max-h-[min(70dvh,38rem)]" : "max-h-[min(60dvh,34rem)]")}
-    >
+    <section aria-labelledby={heading} className="flex flex-col rounded-lg border border-line-strong bg-surface shadow-float">
       <header className="flex min-h-8 flex-none items-center gap-2 px-4 pt-3 [&>svg]:size-4 [&>svg]:flex-none">
         {icon}
         <h2 id={heading} className="min-w-0 flex-1 text-small font-semibold">
@@ -67,7 +61,7 @@ export function RequestCard({
           </>
         )}
       </header>
-      <div className="min-h-0 overflow-y-auto px-4 py-3">{children}</div>
+      <div className="px-4 py-3">{children}</div>
       <footer className="flex flex-none flex-wrap items-center justify-end gap-2 border-t border-line px-4 py-3">
         {footer}
         {footerStart && <div className="ms-auto flex flex-wrap items-center gap-2">{footerStart}</div>}
@@ -125,9 +119,35 @@ export function Fact({ term, mono = false, children }: { term: string; mono?: bo
   );
 }
 
-/** Text as it is, such as a command or the arguments of a call: a block that scrolls when it is long. */
+/** Text as it is, such as a command or the arguments of a call: wrapped, never scrolled (ADR-0160). */
 export function CodeBlock({ children }: { children: ReactNode }) {
-  return <pre className="max-h-40 overflow-auto rounded-md border border-line bg-surface p-3 font-mono text-small whitespace-pre-wrap">{children}</pre>;
+  return <pre className="rounded-md border border-line bg-surface p-3 font-mono text-small break-words whitespace-pre-wrap">{children}</pre>;
+}
+
+/** What is shown only on request, such as a request's details: one press away, and one press to fold (UX-003). */
+export function Disclosure({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const shown = useId();
+  const Chevron = open ? ChevronDown : ChevronRight;
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? shown : undefined}
+        onClick={() => setOpen((was) => !was)}
+        className="-mx-1 flex items-center gap-1 self-start rounded-sm px-1 text-small font-medium text-ink-2 hover:text-ink"
+      >
+        <Chevron className={cx("size-4", !open && "rtl:-scale-x-100")} aria-hidden="true" />
+        {label}
+      </button>
+      {open && (
+        <div id={shown} className="flex flex-col gap-2">
+          {children}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /** The steps of a long task under a line that says how far it got (UX-009). */

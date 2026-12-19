@@ -602,7 +602,6 @@
       "preparing": "Inihahanda ang boses",
       "reading": "Binabasa ang sagot"
     },
-    "part": ", bahagi {{part}} ng {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "Nabigo ang {{step}}.",

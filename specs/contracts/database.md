@@ -770,7 +770,7 @@ It never contains content.
 | `tenant_id`, `owner_id` | uuid | the user the request was made for; (`tenant_id`, `owner_id`) references `users` |
 | `conversation_id` | uuid | null for requests outside a conversation; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
 | `run_id` | uuid | null outside a run; (`tenant_id`, `owner_id`, `run_id`) references `runs` on delete set null (`run_id`) |
-| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory`, `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) or `connection_test` (the request of a connection test, for the admin who asked, MOD-025) |
+| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory`, `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) `connection_test` (the request of a connection test, for the admin who asked, MOD-025) or `review` (a reviewing model's review of a call, for the user whose run made it, AGT-042) |
 | `provider`, `model` | text | not null; the host of the connection's address and the model's name (MOD-005) |
 | `input_tokens`, `cached_input_tokens`, `cache_write_tokens`, `output_tokens` | bigint | not null, default 0 |
 | `cost` | numeric(20, 10) | null when the price is unknown |
@@ -868,7 +868,7 @@ rewinding a conversation keeps them; they are deleted with their user.
 | `conversation_id`, `run_id` | uuid | not null; identifiers only; for a call of a delegated run, `run_id` is the delegation's `id` (ADR-0136) |
 | `tool_call_id` | text | not null; unique with `run_id`: the idempotency key of the call |
 | `tool` | text | not null; the tool's name: one of `ToolName`, or a tool without a switch, such as `read_tool_result` |
-| `outcome` | text | `not_needed`, `allowed`, `approved`, `denied`, `expired`, `refused`, `granted` (a task grant covered it) or `not_granted` (it needed approval in a task's run and no grant covered it, ADR-0106) |
+| `outcome` | text | `not_needed`, `allowed`, `approved`, `denied`, `expired`, `refused`, `granted` (a task grant covered it), `not_granted` (it needed approval in a task's run and no grant covered it, ADR-0106) or `reviewed` (a reviewing model approved it because it only reads, AGT-042) |
 | `scope` | text | `once`, `turn` or `conversation`, else null |
 | `reason` | text | `untrusted_content`, `tool_default`, `permission`, `consequential`, `device`, `task_proposal` or `internet_access`, else null |
 | `attempts` | integer | not null, default 0; incremented before each start of a call of a tool in the `external_communication`, `irreversible` or `physical` class, outside any durable step, so that a run replayed after a crash, which calls its tools again, increments it again; more than one means it may have run twice (ADR-0034) |
@@ -950,6 +950,23 @@ requests and runs read it; `INSERT` and `UPDATE` where `tenant_id =
 app_tenant_id()` and `app_is_tenant_admin()`. A trigger refuses an `INSERT`
 with origins, or an `UPDATE` that changes `internal_origins`, unless
 `app_is_instance_admin()`.
+
+### `tenant_approval_settings`
+
+How a tenant's tool calls are approved (AGT-042, ADR-0164). A tenant
+without a row asks its users for every approval.
+
+| Column | Type | Notes |
+|---|---|---|
+| `tenant_id` | uuid | primary key, references `tenants` |
+| `mode` | text | not null, default `ask`; `ask` or `review` |
+| `connection_id` | uuid | the reviewing model's connection, or null for the tenant's default model; (`tenant_id`, `connection_id`) references `connections` on delete set null (`connection_id`) |
+| `model` | text | the reviewing model's name at that connection, 1 to 200 characters; read only with a `connection_id` |
+| `updated_at` | timestamptz | not null |
+
+Policies: `SELECT` where `tenant_id = app_tenant_id()`, since every user's
+runs read it; `INSERT` and `UPDATE` where `tenant_id = app_tenant_id()` and
+`app_is_tenant_admin()`.
 
 ### `mcp_servers` (private)
 
@@ -1274,6 +1291,7 @@ keys, not by privileges of `sibillo_app`.
 | `connections` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `connection_models` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `tenant_mcp_settings` | `SELECT`, `INSERT`, `UPDATE` |
+| `tenant_approval_settings` | `SELECT`, `INSERT`, `UPDATE` |
 | `mcp_servers` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `mcp_server_tools` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
 | `mcp_credentials` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |

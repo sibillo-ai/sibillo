@@ -15,8 +15,9 @@ import { useDevices } from "../device";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { BROWSER, loadedSkillOf, savedSkillOf, SKILLS_SECTION } from "../skills";
-import { durationText, folded, previewOf, tally } from "../steps";
+import { durationText, folded, isDeviceCommand, previewOf, tally } from "../steps";
 import { ASK_USER, isPlanning, type LivePart, type LiveRun, poseOf, type RunUsage, toolActivity, useLiveRun } from "../run";
+import { joined, useQueue } from "../queue";
 import { openTemporary } from "../temporary";
 import { outcomeLabel, toolLabel } from "../tools";
 import { Button, cx, Dialog, IconButton, Loading, Notice, TextArea, TopBar } from "../ui";
@@ -28,6 +29,7 @@ import { type AttachedFile, download, downloadUrl, formatSize, isImagePath, list
 import { ApprovalCard, scopesOf } from "./Approvals";
 import { ChatSettings } from "./AssistantSettings";
 import { Composer } from "./Composer";
+import { QueuedMessages } from "./QueuedMessages";
 import { InternetSwitch } from "./InternetSwitch";
 import { Markdown } from "./Markdown";
 import { WaitingForDevice } from "./DeviceCards";
@@ -183,8 +185,19 @@ function Conversation({
     setHideFrom(null);
   }, [refresh]);
 
-  const { live, start, follow, stop, running } = useLiveRun(runEnded);
-  // A hands-free turn's answer is read aloud once it is complete, and the sprite there acts out the run (UX-005).
+  // What the user wrote while the assistant worked, sent once its answer ends, or at once (UX-054, ADR-0161).
+  const queue = useQueue(conversationId);
+  const sendQueue = useRef<() => void>(() => undefined);
+  const sendNowWanted = useRef(false);
+  const runSettled = useCallback((run: LiveRun) => {
+    const now = sendNowWanted.current;
+    sendNowWanted.current = false;
+    // A completed answer sends the queue; one stopped, failed or waiting for a request leaves it, unless the user
+    // stopped it to send at once.
+    if (now || (run.status === "finished" && !run.interrupted)) sendQueue.current();
+  }, []);
+  const { live, start, follow, stop, running } = useLiveRun(runEnded, runSettled);
+  // A hands-free turn's answer is read aloud as it is written, and the sprite there acts out the run (UX-005).
   const voice = useVoice();
   const pose = poseOf(live);
   const showRun = voice?.showRun;
@@ -193,10 +206,17 @@ function Conversation({
   const liveParts = live?.parts;
   // A hands-free turn that ended asking for approval waits for the conversation's requests (UX-041).
   const [voiceAsks, setVoiceAsks] = useState(false);
+  const said = (liveParts ?? []).flatMap((part) => (part.kind === "text" ? [part.text] : [])).join("\n\n");
+  // While the answer is written, it is read as it is (ADR-0162).
+  const answering = voice?.answering;
   useEffect(() => {
-    const said = (liveParts ?? []).flatMap((part) => (part.kind === "text" ? [part.text] : [])).join("\n\n");
-    if (liveStatus === "finished" && live?.interrupted && voice?.handsFree) setVoiceAsks(true);
-    else if (liveStatus === "finished") voice?.answered(said);
+    if (liveStatus === "running") answering?.(said);
+  }, [said, liveStatus, answering]);
+  useEffect(() => {
+    if (liveStatus === "finished" && live?.interrupted && voice?.handsFree) {
+      voice.answering(said, true);
+      setVoiceAsks(true);
+    } else if (liveStatus === "finished") voice?.answered(said);
     else if (liveStatus === "failed") voice?.failed();
     // Only when the run ends: its parts are complete then.
   }, [liveStatus]);
@@ -238,6 +258,11 @@ function Conversation({
   const pendingKey = pendingInterrupts.map((interrupt) => interrupt.id).join();
   const [decided, setDecided] = useState<{ key: string; entries: ResumeEntry[] } | null>(null);
   const decisions = decided?.key === pendingKey ? decided.entries : null;
+  // Something waits for the user's answer, at the end of the thread (UX-053).
+  const waitsForUser = !running && pendingInterrupts.length > 0;
+  const planSteps = live?.plan ?? conversation.data?.plan ?? [];
+  const showsPlan =
+    planSteps.some((step) => step.status !== "completed" && step.status !== "cancelled") || (planSteps.length > 0 && running && live?.plan !== undefined);
 
   // In hands-free mode, each approval request is said and answered by its buttons, one after another (UX-041).
   const requested = voice?.requested;
@@ -363,7 +388,8 @@ function Conversation({
     if (!element) return;
     if (atEnd.current) element.scrollTop = element.scrollHeight;
     else if (live) setBehind(true);
-  }, [live, history.data]);
+    // A request, and the task list, are part of the thread: one that appears is followed as an answer is (UX-053).
+  }, [live, history.data, pendingKey, conversation.data?.plan]);
   function onThreadScroll() {
     const element = thread.current;
     if (!element) return;
@@ -420,6 +446,23 @@ function Conversation({
   const settled = live !== null && live.inHistory === true && shown.some((turn) => turn.run.run_id === live.runId);
   const liveReason = live?.status === "failed" ? { runId: live.runId, reason: live.reason } : null;
 
+  /** A message of the user; sent while requests wait, it declines every one of them (CNV-021, ADR-0160). */
+  function send(text: string, files: AttachedFile[], voice?: VoiceMode) {
+    start({
+      conversationId,
+      text,
+      attachments: files,
+      ...(waitsForUser ? { resume: pendingInterrupts.map((interrupt) => ({ interruptId: interrupt.id, status: "cancelled" as const })) } : {}),
+      ...(voice ? { voice } : {}),
+    });
+  }
+  sendQueue.current = () => {
+    const items = queue.take();
+    if (items.length === 0) return;
+    const message = joined(items);
+    send(message.text, message.attachments, message.voice);
+  };
+
   function askToEdit(index: number, turn: Turn, text: string) {
     const deleted = shownAnswer(turn) + turns.slice(index + 1).reduce((sum, later) => sum + (later.userText === null ? 0 : 1) + shownAnswer(later), 0);
     const edit = { index, turn, text, deleted };
@@ -452,8 +495,8 @@ function Conversation({
                   <ModelSelect compact value={conversation.data.model ?? null} onChange={(choice) => void chooseModel(choice)} />
                 </span>
               )}
-              <span className="flex-1" />
-              <span className="flex flex-none items-center gap-3 text-caption text-ink-3 tabular-nums">
+              {/* At the end of the line, or under a model's name that needs the whole of it (UX-039). */}
+              <span className="ms-auto flex flex-none items-center gap-3 text-caption text-ink-3 tabular-nums">
                 <ConversationCost brief conversation={conversation.data} />
                 {contextUsage && <ContextGauge brief usage={contextUsage} />}
               </span>
@@ -478,7 +521,7 @@ function Conversation({
         )}
       </TopBar>
       <div ref={thread} onScroll={onThreadScroll} className="relative min-h-0 flex-1 overflow-y-auto" aria-busy={running}>
-        <ol className="mx-auto flex w-full max-w-read flex-col gap-6 px-6 pt-6 pb-8 max-md:px-4">
+        <ol className="mx-auto flex w-full max-w-conversation flex-col gap-6 px-6 pt-6 pb-8 max-md:px-4">
           {temporary && (
             <li>
               <Notice role="note" icon={<Ghost aria-hidden="true" />}>
@@ -545,6 +588,25 @@ function Conversation({
               )}
             </TurnItem>
           )}
+          {/* What waits for the user is the end of the thread, and scrolls with it: the task list, then a pending
+              approval, question or call waiting for its device (UX-009, UX-022, UX-053, ADR-0160). Once no task is
+              left, the list stays only while the run that wrote it goes on. */}
+          {(showsPlan || waitsForUser) && (
+            <li className="flex flex-col gap-3">
+              <TaskList steps={planSteps} shown={running && live?.plan !== undefined} />
+              {!running && approvals.length > 0 && decisions === null ? (
+                <ApprovalCard
+                  key={pendingKey}
+                  interrupts={approvals}
+                  onDecided={(entries) => (questions.length > 0 ? setDecided({ key: pendingKey, entries }) : resumeWith(entries))}
+                />
+              ) : !running && questions.length > 0 ? (
+                <QuestionCard key={questions.map((question) => question.id).join()} interrupts={questions} onAnswer={(resume) => resumeWith([...(decisions ?? []), ...resume])} />
+              ) : !running && deviceCalls.length > 0 ? (
+                <WaitingForDevice interrupts={deviceCalls} onGiveUp={(resume) => resumeWith(resume)} />
+              ) : null}
+            </li>
+          )}
         </ol>
         {behind && (
           <div className="pointer-events-none sticky bottom-3 z-10 flex h-0 items-end justify-center">
@@ -557,34 +619,30 @@ function Conversation({
           </div>
         )}
       </div>
-      {/* The message box and what waits above it, in the reading column; the canvas fades in above it. */}
+      {/* The message box alone stays below the thread, always (UX-053, ADR-0160); the canvas fades in above it. */}
       <div className="relative flex-none pt-1 pb-safe">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-6 bg-linear-to-b from-transparent to-canvas" />
-        <div className="mx-auto w-full max-w-read px-6 max-md:px-4">
-          {/* Once no task is left, the list stays only while the run that wrote it goes on (UX-009). */}
-          <TaskList steps={live?.plan ?? conversation.data?.plan ?? []} shown={running && live?.plan !== undefined} />
-          {/* A pending approval or question takes the message box's place until it is answered (AGT-015, UX-009, UX-022). */}
-          {!running && approvals.length > 0 && decisions === null ? (
-            <ApprovalCard
-              key={pendingKey}
-              interrupts={approvals}
-              onDecided={(entries) => (questions.length > 0 ? setDecided({ key: pendingKey, entries }) : resumeWith(entries))}
-            />
-          ) : !running && questions.length > 0 ? (
-            <QuestionCard key={questions.map((question) => question.id).join()} interrupts={questions} onAnswer={(resume) => resumeWith([...(decisions ?? []), ...resume])} />
-          ) : !running && deviceCalls.length > 0 ? (
-            <WaitingForDevice interrupts={deviceCalls} onGiveUp={(resume) => resumeWith(resume)} />
-          ) : (
-            <Composer
-              onSend={(text, files, voice) => start({ conversationId, text, attachments: files, ...(voice ? { voice } : {}) })}
-              attachments={attachments}
-              onStop={() => void stop()}
-              running={running}
-              model={conversation.data?.model ?? null}
-              placeholder={t("composer.placeholder")}
-              keepFocus={handedOver?.focused === true}
-            />
-          )}
+        <div className="mx-auto w-full max-w-conversation px-6 max-md:px-4">
+          <QueuedMessages
+            items={queue.items}
+            onRemove={queue.remove}
+            onSendNow={() => {
+              if (running) {
+                sendNowWanted.current = true;
+                void stop();
+              } else sendQueue.current();
+            }}
+          />
+          {waitsForUser && <p className="px-1 pb-2 text-caption text-ink-3">{t("composer.answersRequests")}</p>}
+          <Composer
+            onSend={(text, files, voice) => (running ? queue.add({ text, attachments: files, ...(voice ? { voice } : {}) }) : send(text, files, voice))}
+            attachments={attachments}
+            onStop={() => void stop()}
+            running={running}
+            model={conversation.data?.model ?? null}
+            placeholder={t("composer.placeholder")}
+            keepFocus={handedOver?.focused === true}
+          />
         </div>
       </div>
       </div>
@@ -1051,6 +1109,8 @@ function useStepLabel(): (part: Extract<LivePart, { kind: "tool" }>) => string {
     if (part.name.startsWith("browser_")) return t(BROWSER_LABELS[part.name] ?? "activity.browserUsed");
     if (part.name === ASK_USER) return t("activity.asked");
     if (isPlanning(part.name)) return t("activity.planned");
+    // A command on one of the user's devices is never told as the sandbox's (UX-003, DEV-004).
+    if (isDeviceCommand(part.name)) return t("activity.ranOnDevice");
     if (activity === "running") return purpose ? t("activity.commandFor", { purpose }) : t("activity.ran");
     if (activity === "writing") return t("activity.wrote");
     if (activity === "reading") return t("activity.read");

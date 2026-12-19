@@ -7,14 +7,17 @@ import { hasKeyboard } from "../focus";
 import { findModel, refusedBy, useModels } from "../models";
 import { BudgetWarning } from "./UsageSettings";
 import { type AttachedFile, formatSize, pastedFiles, type useAttachments } from "../workspace";
-import { Recorder, transcribe } from "../speech";
+import { joinedText, Recorder } from "../speech";
 import { VoiceLevel } from "./VoiceLevel";
 import { useVoice, type VoiceMode } from "../voice";
 import { useNotify } from "../notices";
 import { Button, FileInput, IconButton } from "../ui";
 import { Attachment, Attachments, MessageBar, MessageBox, MessageInput, SendButton } from "../ui/MessageBox";
 
-/** The message box: Enter sends, Shift+Enter starts a new line; while a run goes on, Stop. Files attach by picking or dropping (CNV-017). */
+/**
+ * The message box: Enter sends, Shift+Enter starts a new line; while a run goes on, Stop, and what is sent waits in
+ * the queue (UX-054). Files attach by picking or dropping (CNV-017).
+ */
 export function Composer(props: {
   // `voice`: how the message came, when it was not typed (ADR-0088).
   // `focused`: whether the message box had the focus, which it keeps (UX-018).
@@ -44,6 +47,8 @@ export function Composer(props: {
   const notify = useNotify();
   const recorder = useRef(new Recorder());
   const [dictation, setDictation] = useState<"off" | "recording" | "preparing">("off");
+  // What the box held before the dictation, which its text follows.
+  const typed = useRef("");
   // A hands-free turn is sent by the message box in view (UX-005).
   const onSend = useRef(props.onSend);
   onSend.current = props.onSend;
@@ -61,7 +66,9 @@ export function Composer(props: {
     if (dictation === "preparing") return;
     if (dictation === "off") {
       try {
-        await recorder.current.start();
+        typed.current = text;
+        // Each piece's text appears as it is transcribed, while the user speaks (ADR-0163).
+        await recorder.current.start((said) => setText(joinedText(typed.current, said)));
         setDictation("recording");
       } catch {
         notify({ kind: "error", title: t("voice.noMicrophone") });
@@ -70,11 +77,9 @@ export function Composer(props: {
     }
     setDictation("preparing");
     try {
-      const said = (await transcribe(await recorder.current.stop())).trim();
-      if (said) {
-        setText((now) => (now.trim() ? `${now.trimEnd()} ${said}` : said));
-        setDictated(true);
-      }
+      const said = (await recorder.current.stop()).trim();
+      setText(joinedText(typed.current, said));
+      if (said) setDictated(true);
     } catch {
       notify({ kind: "error", title: t("voice.notHeard") });
     } finally {
@@ -93,7 +98,8 @@ export function Composer(props: {
   function send(event?: FormEvent) {
     event?.preventDefault();
     const message = text.trim();
-    if (!message || props.running || files.uploading) return;
+    // While a run goes on, the message waits in the queue (UX-054).
+    if (!message || files.uploading) return;
     // Sent from the box, by a key or its send button, the box keeps the focus for the next message (UX-018).
     const focused = area.current?.form?.contains(document.activeElement) ?? false;
     props.onSend(message, files.ready, dictated ? "dictated" : undefined, focused);
@@ -186,7 +192,9 @@ export function Composer(props: {
         onPaste={paste}
         autoFocus={props.autoFocus === true && hasKeyboard()}
         placeholder={props.placeholder}
-        hidden={dictation !== "off"}
+        // While the user dictates, it shows what was said so far, for reading only.
+        hidden={dictation !== "off" && !text.trim()}
+        readOnly={dictation !== "off"}
       />
       {/* Dictation in the box itself: the voice as it is captured, and how to end it; then the wait (UX-005). */}
       {dictation === "recording" && recorder.current.stream && (
@@ -245,11 +253,13 @@ export function Composer(props: {
         }
         end={
           <>
-            {props.running && props.onStop ? (
+            {/* While a run goes on, Stop stays; once something is written, Send puts it in the queue (UX-054). */}
+            {props.running && props.onStop && (
               <SendButton type="button" label={t("composer.stop")} onClick={props.onStop}>
                 <Square fill="currentColor" aria-hidden="true" />
               </SendButton>
-            ) : (
+            )}
+            {(!props.running || text.trim() !== "") && (
               <SendButton label={t("composer.send")} disabled={!text.trim() || files.uploading}>
                 <ArrowUp aria-hidden="true" />
               </SendButton>

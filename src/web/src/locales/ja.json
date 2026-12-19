@@ -594,7 +594,6 @@
       "preparing": "音声を準備",
       "reading": "回答を読み上げ"
     },
-    "part": "、{{total}} 中 {{part}} 番目",
     "seconds_other": "{{count}}秒",
     "failedStep": "{{step}}に失敗しました。",
     "errors": {

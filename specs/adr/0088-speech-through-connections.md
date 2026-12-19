@@ -57,7 +57,9 @@ the page that plays audio through the Media Session API.
    sentence of the user's language, a link by its text. It splits the text
    at paragraphs and sentences into requests and plays them in turn, asking
    for the next while one plays. The first piece is short, at most 300
-   characters, since the reading waits for it; the others take up to 4,000.
+   characters, since the reading waits for it; the others take up to 4,000. Amended
+   by ADR-0162: pieces grow from 200 characters up to 1,000, two are asked
+   for ahead, and each starts as the one before ends.
    A speech model takes seconds for a long text, so speech requests may take
    two minutes before they fail as too slow, whatever the connection's
    address; a connection test's twenty seconds are for listing models.
@@ -84,7 +86,8 @@ the page that plays audio through the Media Session API.
    dictates, the message box shows bars that rise and fall with the
    loudness of the voice, so that the user sees the microphone works, with
    a stop button, then that the text is being prepared; the large button of
-   hands-free mode shows the same bars while it listens.
+   hands-free mode shows the same bars while it listens. Amended by
+   ADR-0163: the text appears a piece at a time while the user speaks.
 7. **Media buttons.** In hands-free mode the client plays a silent sound, so
    that the device gives it the media buttons, and acts on next track, play
    and pause as on the large button; on devices with a keyboard, its media

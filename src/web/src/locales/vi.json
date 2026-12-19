@@ -594,7 +594,6 @@
       "preparing": "Đang chuẩn bị giọng nói",
       "reading": "Đang đọc câu trả lời"
     },
-    "part": ", phần {{part}} trên {{total}}",
     "seconds_other": "{{count}} giây",
     "failedStep": "{{step}} gặp lỗi.",
     "errors": {

@@ -602,7 +602,6 @@
       "preparing": "Undirbúningur raddar",
       "reading": "Upplestur svars"
     },
-    "part": ", hluti {{part}} af {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} mistókst.",

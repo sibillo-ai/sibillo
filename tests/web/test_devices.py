@@ -117,7 +117,8 @@ def test_the_assistant_learns_where_this_device_is_after_one_approval(device_pag
     approval = _approval(device_page)
     expect(approval).to_contain_text("browser test")
     expect(approval).to_contain_text("location")
-    expect(approval.get_by_role("button")).to_have_text(["Deny", "Allow once"])
+    # The answers it offers; its details are one press away (UX-022).
+    expect(approval.get_by_role("button").filter(has_not_text="Details")).to_have_text(["Deny", "Allow once"])
     approval.get_by_role("button", name="Allow once").click()
     main = device_page.get_by_role("main")
     expect(main).to_contain_text(str(LATITUDE), timeout=30_000)
@@ -150,7 +151,7 @@ def test_approving_on_this_device_opens_the_file_picker_with_the_same_press(devi
     expect(device_page.get_by_role("main")).to_contain_text("uploads/notes.txt", timeout=30_000)
 
 
-@pytest.mark.spec("DEV-005", "UX-046", "UX-007")
+@pytest.mark.spec("DEV-005", "UX-046", "UX-053", "UX-007")
 def test_a_call_waiting_for_another_device_says_so_and_is_given_up(
     device_page: Page, server: Server, member: Account
 ) -> None:
@@ -168,7 +169,7 @@ def test_a_call_waiting_for_another_device_says_so_and_is_given_up(
     expect(waiting).to_be_visible(timeout=30_000)
     expect(waiting).to_contain_text("Kitchen tablet")
     expect(waiting).to_contain_text("photo")
-    expect(device_page.get_by_label("Message")).to_have_count(0)
+    expect(device_page.get_by_label("Message")).to_be_visible()
     assert accessibility_violations(device_page) == []
     waiting.get_by_role("button", name="Give up").click()
     expect(device_page.get_by_role("main")).to_contain_text("gave up", timeout=30_000)

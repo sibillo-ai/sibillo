@@ -27,6 +27,30 @@ stays compatible within its major version (API-005).
 
 ### Changed
 
+- Smoother conversations (UX-009, UX-022, UX-053, CNV-021, ADR-0160): the
+  conversation is wider on a computer; the message box stays in view on a
+  phone too, while the task list, questions and approval requests scroll
+  with the thread; a message can always be written, and sending one while
+  requests wait denies them. An approval request shows first what the call
+  does, the device by its name and the command in full, wrapped, with the
+  tool's name and arguments one press away under **Details**.
+- Messages written while the assistant works wait in a queue and go
+  together when it ends; **Send now** stops the answer and sends them at
+  once (UX-054, ADR-0161).
+- Hands-free and dictation (UX-005, ADR-0162, ADR-0163, ADR-0165): an answer is read
+  while it is written, in growing pieces played without gaps; what you say
+  shows before each pause as you speak; and while it reads, the screen says
+  how long the reading of the whole answer still lasts, with a bar.
+- A model's name shows in full wherever it is chosen, since its version
+  usually ends it (UX-015); on a phone, the conversation's top bar gives a
+  long name its own line, and settings rows put their state and buttons
+  under the name (UX-039).
+- A command run on one of your devices is labelled as one, never as a
+  sandbox command (UX-003), and approval requests say what Sibillo's own
+  tools do in the interface language (I18N-001).
+- The model-translated languages show this release's new texts in English
+  until they are translated again.
+
 - The app names no household, so that it reads the same for a family and
   for a small company (ADR-0158): the settings that apply to everyone are
   under **Everyone**, a tenant admin is an **Admin**, and local models run
@@ -37,6 +61,19 @@ stays compatible within its major version (API-005).
   is the operation `setTenantEgressPolicy`.
 
 ### Added
+
+- A reviewing model for approvals (AGT-042, ADR-0164): in **Settings**,
+  **Everyone**, then **Tool permissions**, an admin may choose **Auto-approve
+  read-only calls** instead of **Always ask**, the default. A reviewing
+  model, the default model unless the admin picks another, then checks each
+  call that would need approval: a call that only reads runs at once, and
+  the others wait for their user with the model's verdict, and a warning
+  for any that could cause harm. Internet access, proposed tasks, calls a
+  phone answers and calls that cannot be undone are never reviewed; each
+  review counts in the usage and spend limits as `review`. Migration notes:
+  the database gains the table `tenant_approval_settings` (migration 0001
+  changed): recreate it, or apply the table and its policies by hand after
+  a backup.
 
 - Remote MCP servers of each user, the connectors of phase 4: every member
   adds the servers they use, such as their mail, calendar or Home

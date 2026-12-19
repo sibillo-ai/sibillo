@@ -151,6 +151,8 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --container-read: 720px;
+  /* The conversation and its message box widen with the window, up to this (UX-053, ADR-0160). */
+  --container-conversation: 1000px;
   --container-form: 640px;
   --container-dialog-sm: 400px;
   --container-dialog-md: 560px;

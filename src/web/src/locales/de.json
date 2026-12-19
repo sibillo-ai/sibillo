@@ -602,7 +602,6 @@
       "preparing": "Stimme wird vorbereitet",
       "reading": "Antwort wird vorgelesen"
     },
-    "part": ", Teil {{part}} von {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "Fehler bei {{step}}.",

@@ -602,7 +602,6 @@
       "preparing": "Valmistelen ääntä",
       "reading": "Luen vastausta"
     },
-    "part": ", osa {{part}}/{{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} epäonnistui.",

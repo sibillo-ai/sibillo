@@ -5,6 +5,7 @@
 // (UX-041, ADR-0113).
 import { Headphones, LoaderCircle, Mic, Volume2, X } from "lucide-react";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { type TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 import { ApiError, type ModelOption } from "./api/client";
@@ -13,8 +14,9 @@ import { useNotify } from "./notices";
 import { type Pose, Sprite } from "./components/Sprite";
 import { VoiceLevel } from "./components/VoiceLevel";
 import { Button, cx } from "./ui";
+import { Progress } from "./ui/Panel";
 import { VoiceAnswerButton, VoiceButton } from "./ui/Voice";
-import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, type SpokenNames, transcribe } from "./speech";
+import { type Cue, playCue, Reader, type ReadingLeft, type ReadingStep, Recorder, roundedLeft, silenceUrl, speakable, speakableSoFar, type SpokenNames } from "./speech";
 
 export type VoiceState = "idle" | "listening" | "transcribing" | "waiting" | "reading" | "failed" | "asking";
 
@@ -59,6 +61,8 @@ interface Voice {
   close: () => void;
   /** The message box that sends a hands-free turn: the one in view. */
   register: (sender: Sender) => () => void;
+  /** The answer to the hands-free turn while it is written, read as it is (ADR-0162); `complete` once it ends. */
+  answering: (markdown: string, complete?: boolean) => void;
   /** The answer to the hands-free turn, or its failure. */
   answered: (markdown: string) => void;
   /** The approval request the hands-free turn ended with, said aloud and shown with its answers (UX-041). */
@@ -68,10 +72,13 @@ interface Voice {
   /** What the run in view is doing, for the sprite of hands-free mode (UX-013). */
   showRun: (pose: Pose) => void;
   runPose: Pose;
-  /** The microphone's sound while a hands-free turn is open. */
+  /** The microphone's sound while a hands-free turn is open, and what was said in it so far (ADR-0163). */
   stream: MediaStream | null;
+  heard: string;
   /** The step the hands-free turn is at, and why the last one failed. */
   step: Step | null;
+  /** How long the reading still lasts, while an answer is read (ADR-0165). */
+  left: () => ReadingLeft | null;
   failure: string | null;
   failed: () => void;
   /** Reading one answer aloud, outside hands-free mode. */
@@ -105,13 +112,14 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const [reading, setReading] = useState<string | null>(null);
   const [runPose, setRunPose] = useState<Pose>("waiting");
   const [stream, setStream] = useState<MediaStream | null>(null);
+  const [heard, setHeard] = useState("");
   const [step, setStep] = useState<Step | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [asking, setAsking] = useState<SpokenRequest | null>(null);
   const askingRef = useRef<SpokenRequest | null>(null);
   const { t } = useTranslation();
   const notify = useNotify();
-  const begin = useCallback((kind: Step["kind"], part?: { part: number; total: number }) => {
+  const begin = useCallback((kind: Step["kind"], part?: { part: number; total?: number }) => {
     setFailure(null);
     setStep((now) => (now?.kind === kind && now.part === part?.part ? now : { kind, since: Date.now(), ...part }));
   }, []);
@@ -143,6 +151,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const senders = useRef<Sender[]>([]);
   const recorder = useRef(new Recorder());
   const reader = useRef<Reader | null>(null);
+  // The reading of the hands-free answer that is being written, and whether it was read to its end.
+  const streaming = useRef<{ reader: Reader; done: Promise<boolean> } | null>(null);
   const awaiting = useRef(false);
   const stateRef = useRef<VoiceState>("idle");
   const silence = useRef<HTMLAudioElement | null>(null);
@@ -159,6 +169,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const stopReading = useCallback(() => {
     reader.current?.stop();
     reader.current = null;
+    streaming.current = null;
     setReading(null);
   }, []);
 
@@ -183,7 +194,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     playCue("start");
     await new Promise((resolve) => window.setTimeout(resolve, CUE_MS));
     try {
-      await recorder.current.start();
+      setHeard("");
+      await recorder.current.start(setHeard);
       setStream(recorder.current.stream);
       stateRef.current = "listening";
       setState("listening");
@@ -221,7 +233,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     begin("transcribing");
     setStream(null);
     try {
-      const said = (await transcribe(await recorder.current.stop())).trim();
+      const said = (await recorder.current.stop()).trim();
+      setHeard(said);
       const send = senders.current.at(-1);
       if (!said || !send) throw new Error("voice.nothing");
       awaiting.current = true;
@@ -234,16 +247,60 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, [begin, fail, go, listen, say, stopReading]);
 
+  const left = useCallback(() => reader.current?.left() ?? null, []);
+
+  const progress = useCallback((now: ReadingStep) => begin(now.phase, { part: now.part, ...(now.total === undefined ? {} : { total: now.total }) }), [begin]);
+
+  const answering = useCallback(
+    (markdown: string, complete = false) => {
+      if (!awaiting.current) return;
+      const text = complete ? speakable(markdown, names) : speakableSoFar(markdown, names);
+      if (streaming.current === null) {
+        // The reading starts with the first sentence written, with its sound (ADR-0162).
+        if (!text.trim() || stateRef.current !== "waiting") return;
+        const current = new Reader();
+        reader.current = current;
+        go("reading", "answer");
+        begin("preparing", { part: 1 });
+        const done = current.stream(progress).then(
+          () => reader.current === current,
+          (error: unknown) => {
+            if (reader.current === current) fail(error);
+            return false;
+          },
+        );
+        void done.finally(() => {
+          if (reader.current === current) reader.current = null;
+        });
+        streaming.current = { reader: current, done };
+      }
+      streaming.current.reader.feed(text, complete);
+    },
+    [begin, fail, go, names, progress],
+  );
+
   const requested = useCallback(
     (request: SpokenRequest) => {
       // The turn's own request, or the next of its requests.
       if (!awaiting.current && stateRef.current !== "asking") return;
       awaiting.current = false;
-      askingRef.current = request;
-      setAsking(request);
-      setStep(null);
-      go("asking", "request");
-      say(request.sentence);
+      const ask = () => {
+        askingRef.current = request;
+        setAsking(request);
+        setStep(null);
+        go("asking", "request");
+        say(request.sentence);
+      };
+      // What the turn said before it asked is read to its end first (UX-041, ADR-0162).
+      const before = streaming.current;
+      streaming.current = null;
+      if (before === null) ask();
+      else {
+        before.reader.feed("", true);
+        void before.done.then((finished) => {
+          if (finished && stateRef.current === "reading") ask();
+        });
+      }
     },
     [go, say],
   );
@@ -268,24 +325,36 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const answered = useCallback(
     (markdown: string) => {
       if (!awaiting.current) return;
+      const before = streaming.current;
+      streaming.current = null;
       awaiting.current = false;
+      // The next turn starts once the answer is complete and read (ADR-0162).
+      const listenAfter = (finished: boolean) => {
+        if (finished && stateRef.current === "reading") void listen();
+      };
+      if (before !== null) {
+        before.reader.feed(speakable(markdown, names), true);
+        void before.done.then(listenAfter);
+        return;
+      }
       go("reading", "answer");
-      begin("preparing", { part: 1, total: 1 });
-      void read(markdown, (now) => begin(now.phase, { part: now.part, total: now.total }))
+      begin("preparing", { part: 1 });
+      void read(markdown, progress)
         .then((finished) => {
           // The conversation goes on: the next turn starts by itself, with its sound (ADR-0088).
           if (finished && stateRef.current === "reading") void listen();
         })
         .catch(fail);
     },
-    [begin, fail, go, listen, read],
+    [begin, fail, go, listen, names, progress, read],
   );
 
   const failed = useCallback(() => {
     if (!awaiting.current) return;
     awaiting.current = false;
+    stopReading();
     fail(new Error(t("voice.errors.answer")));
-  }, [fail, t]);
+  }, [fail, stopReading, t]);
 
   const close = useCallback(() => {
     setHandsFree(false);
@@ -293,7 +362,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     askingRef.current = null;
     setAsking(null);
     stopReading();
-    void recorder.current.stop();
+    recorder.current.cancel();
     go("idle");
     silence.current?.pause();
     silence.current = null;
@@ -344,15 +413,16 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     };
   }, [handsFree, press]);
 
-  // Still working: a soft tick every few seconds.
+  // Still working: a soft tick every few seconds, also while nothing written is left to read (ADR-0162).
+  const writing = state === "reading" && step?.kind === "writing";
   useEffect(() => {
-    if (!handsFree || (state !== "waiting" && state !== "transcribing")) return;
+    if (!handsFree || (state !== "waiting" && state !== "transcribing" && !writing)) return;
     const timer = window.setInterval(() => {
       playCue("tick");
       setCue("tick");
     }, TICK_MS);
     return () => window.clearInterval(timer);
-  }, [handsFree, state]);
+  }, [handsFree, state, writing]);
 
   const register = useCallback((sender: Sender) => {
     senders.current.push(sender);
@@ -385,11 +455,14 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       showRun: setRunPose,
       runPose,
       stream,
+      heard,
       step,
+      left,
       failure,
       open,
       close,
       register,
+      answering,
       answered,
       requested,
       asking,
@@ -399,7 +472,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       readAloud,
       stopReading,
     }),
-    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, step, failure, open, close, register, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
+    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, heard, step, left, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
   );
 
   return <VoiceContext.Provider value={voice}>{children}</VoiceContext.Provider>;
@@ -415,7 +488,9 @@ export function HandsFreeOverlay() {
       cue={voice.cue}
       runPose={voice.runPose}
       stream={voice.stream}
+      heard={voice.heard}
       step={voice.step}
+      left={voice.left}
       failure={voice.failure}
       asking={voice.asking}
       onChoose={voice.choose}
@@ -433,7 +508,9 @@ function HandsFree(props: {
   cue: Cue | null;
   runPose: Pose;
   stream: MediaStream | null;
+  heard: string;
   step: Step | null;
+  left: () => ReadingLeft | null;
   failure: string | null;
   asking: SpokenRequest | null;
   onChoose: (index: number) => void;
@@ -472,7 +549,11 @@ function HandsFree(props: {
       <div className="flex min-h-0 flex-4 items-center justify-center">
         <Sprite pose={pose} className="h-full max-h-72 w-auto" />
       </div>
-      <StepLine state={state} step={props.step} failure={props.failure} />
+      <StepLine state={state} step={props.step} left={props.left} failure={props.failure} />
+      {/* What the user has said so far, a piece at a time while the turn is open (ADR-0163). */}
+      {(state === "listening" || state === "transcribing") && props.heard && (
+        <p className="line-clamp-4 text-center text-reading text-pretty text-ink-2">{props.heard}</p>
+      )}
       <p id="hands-free-hint" className="text-center text-small text-ink-2">
         {t("voice.hint")} {remote ? t("voice.remote", { connection: remote.connection_name }) : t("voice.local")}
       </p>
@@ -511,8 +592,19 @@ function HandsFree(props: {
   );
 }
 
-/** Which step the turn is at, in words, with how long it has taken; or which step failed, and why (UX-005). */
-function StepLine({ state, step, failure }: { state: VoiceState; step: Step | null; failure: string | null }) {
+/** The time left in words: "45 s", "1 min 20 s". */
+function duration(t: TFunction, seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (minutes === 0) return t("voice.durationSeconds", { seconds: rest });
+  return rest === 0 ? t("voice.durationMinutes", { minutes }) : t("voice.durationMinutesSeconds", { minutes, seconds: rest });
+}
+
+/**
+ * Which step the turn is at, in words, with how long it has taken, or while it reads, how long the reading of the
+ * whole answer still lasts, with a bar of how much of it is behind; or which step failed, and why (UX-005, ADR-0165).
+ */
+function StepLine({ state, step, left, failure }: { state: VoiceState; step: Step | null; left: () => ReadingLeft | null; failure: string | null }) {
   const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
   const going = state !== "idle" && state !== "failed" && step !== null;
@@ -522,14 +614,24 @@ function StepLine({ state, step, failure }: { state: VoiceState; step: Step | nu
     return () => window.clearInterval(timer);
   }, [going]);
   const name = step ? t(`voice.steps.${step.kind}`) : "";
-  const part = step?.total !== undefined && step.total > 1 ? t("voice.part", { part: step.part, total: step.total }) : "";
+  const reading = going && step.kind === "reading" ? left() : null;
+  const remaining = reading === null ? "" : t(reading.complete ? "voice.left" : "voice.leftAtLeast", { time: duration(t, roundedLeft(reading.seconds)) });
   return (
-    <p role="status" className={cx("min-h-8 text-center text-reading font-semibold tabular-nums", state === "failed" ? "text-danger" : "text-ink")}>
-      {state === "failed"
-        ? `${t("voice.failedStep", { step: name || t("voice.steps.listening") })} ${failure ?? ""}`
-        : going
-          ? `${name}${part} · ${t("voice.seconds", { count: Math.max(0, Math.floor((now - step.since) / 1000)) })}`
-          : ""}
-    </p>
+    <div className="flex w-full max-w-sm flex-col items-center gap-2">
+      <p role="status" className={cx("min-h-8 text-center text-reading font-semibold tabular-nums", state === "failed" ? "text-danger" : "text-ink")}>
+        {state === "failed"
+          ? `${t("voice.failedStep", { step: name || t("voice.steps.listening") })} ${failure ?? ""}`
+          : reading !== null
+            ? `${name} · ${remaining}`
+            : going
+              ? `${name} · ${t("voice.seconds", { count: Math.max(0, Math.floor((now - step.since) / 1000)) })}`
+              : ""}
+      </p>
+      {reading !== null && (
+        <div className="w-full">
+          <Progress label={t("voice.readSoFar")} value={reading.behind + reading.seconds > 0 ? (100 * reading.behind) / (reading.behind + reading.seconds) : 0} text={remaining} />
+        </div>
+      )}
+    </div>
   );
 }

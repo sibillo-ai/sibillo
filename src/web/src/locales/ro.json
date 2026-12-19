@@ -610,7 +610,6 @@
       "preparing": "Se pregătește vocea",
       "reading": "Se citește răspunsul"
     },
-    "part": ", partea {{part}} din {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_few": "{{count}} s",
     "seconds_other": "{{count}} s",

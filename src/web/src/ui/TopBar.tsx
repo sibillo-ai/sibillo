@@ -42,7 +42,8 @@ export function TopBar({
         </div>
         {children}
       </div>
-      {below && <div className={cx("-mt-2 flex h-11 min-w-0 items-center gap-2 px-3 md:px-4", below.className)}>{below.children}</div>}
+      {/* What does not fit beside the rest goes under it, rather than squeeze it (UX-039). */}
+      {below && <div className={cx("-mt-2 flex min-h-11 min-w-0 flex-wrap items-center gap-x-2 gap-y-1 px-3 pb-1 md:px-4", below.className)}>{below.children}</div>}
     </div>
   );
 }

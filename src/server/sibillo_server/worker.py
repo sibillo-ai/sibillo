@@ -770,7 +770,7 @@ def _user_prompt(run: RunWorkflowInput, images: list[dict[str, str]] | None) -> 
 
     `images` are those among them that the model is shown; None when it does not accept images.
     """
-    if run.answers is not None or run.approvals:
+    if (run.answers is not None or run.approvals) and not run.user_text:
         # The answers to the questions and approvals are the user's input (ADR-0083, ADR-0090).
         return None
     if run.event is not None:
@@ -813,7 +813,8 @@ async def _execute(
         # The title is asked for alongside the answer, from the first message (CNV-006, ADR-0073);
         # the step's place in the workflow is taken here, before the agent's.
         _TITLES[run.run_id] = asyncio.create_task(_title(run, replace(deps, emit=None)))
-    plain = run.answers is None and not run.approvals and run.event is None
+    # A message that answers the requests may come with images too (CNV-021, ADR-0160).
+    plain = ((run.answers is None and not run.approvals) or bool(run.user_text)) and run.event is None
     images = await _attached_images(run, deps) if run.attachments and plain else []
     try:
         result = await agent.run(

@@ -602,7 +602,6 @@
       "preparing": "Προετοιμασία της φωνής",
       "reading": "Ανάγνωση της απάντησης"
     },
-    "part": ", μέρος {{part}} από {{total}}",
     "seconds_one": "{{count}} δευτ.",
     "seconds_other": "{{count}} δευτ.",
     "failedStep": "Η ενέργεια «{{step}}» απέτυχε.",

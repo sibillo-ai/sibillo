@@ -93,6 +93,11 @@ def create_tenant(conn: psycopg.Connection) -> uuid.UUID:
         " VALUES (%s, true, '{}', now())",
         (tenant_id,),
     )
+    # How its tool calls are approved, as a tenant that asks every time (AGT-042).
+    conn.execute(
+        "INSERT INTO tenant_approval_settings (tenant_id, mode, updated_at) VALUES (%s, 'ask', now())",
+        (tenant_id,),
+    )
     return tenant_id
 
 

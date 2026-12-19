@@ -165,7 +165,8 @@
     "chatOnly": "Questo modello può solo chattare: non può cercare, leggere o scrivere file né eseguire comandi.",
     "noModel": "Non è ancora stato configurato nessun modello. Un amministratore può aggiungerne uno nelle Impostazioni.",
     "refused": "Il modello di questa chat è remoto, ma sono ammessi solo modelli locali. Scegli un modello locale per continuare.",
-    "chooseModel": "Scegli un modello"
+    "chooseModel": "Scegli un modello",
+    "answersRequests": "Se invii un messaggio, le richieste che aspettano la tua risposta vengono rifiutate."
   },
   "picker": {
     "title": "Scegli un modello",
@@ -224,6 +225,7 @@
     "wrote": "Ha scritto un file",
     "ran": "Comando nella sandbox",
     "commandFor": "Comando nella sandbox: {{purpose}}",
+    "ranOnDevice": "Comando su un dispositivo",
     "callRunning": "In corso",
     "callDone": "Completata",
     "asked": "Ti ha chiesto",
@@ -670,7 +672,6 @@
       "preparing": "Preparazione della voce",
       "reading": "Lettura della risposta"
     },
-    "part": ", parte {{part}} di {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_many": "{{count}} s",
     "seconds_other": "{{count}} s",
@@ -686,7 +687,13 @@
     "request": {
       "internet": "L'assistente chiede di accedere a internet. Rispondi sullo schermo.",
       "other": "C'è una richiesta in attesa sullo schermo: {{tool}}."
-    }
+    },
+    "left": "ancora circa {{time}}",
+    "leftAtLeast": "ancora almeno {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Letto finora"
   },
   "approvals": {
     "title": "Approvazione necessaria",
@@ -724,7 +731,8 @@
       "inChat": "Consentito in questa chat",
       "forTurn": "Consentito per questo turno",
       "granted": "Concesso a questa attività",
-      "not_granted": "Non concesso a questa attività"
+      "not_granted": "Non concesso a questa attività",
+      "reviewed": "Approvata dal modello revisore: legge soltanto"
     },
     "allowedInChat": "Consentito in questa chat",
     "allowedHint": "Quello che hai consentito quando l'assistente ha chiesto. Se lo revochi, chiederà di nuovo.",
@@ -740,6 +748,41 @@
       "untrusted": "Questa chat contiene contenuti che vengono da altrove, come pagine web o l'output di un comando, che potrebbero cercare di indirizzare l'assistente a inviare i tuoi dati all'esterno. Controlla che sia quello che hai chiesto.",
       "waiting": "In attesa",
       "asked": "L'assistente lo chiede; la sua risposta dice perché."
+    },
+    "details": "Dettagli",
+    "unknownDevice": "Un tuo dispositivo",
+    "review": {
+      "harmful": "Il modello revisore pensa che questa chiamata possa causare danni. Leggila con attenzione prima di consentirla.",
+      "changes": "Il modello revisore pensa che questa chiamata modifichi o invii qualcosa."
+    },
+    "actions": {
+      "current_location": "Prendere la posizione del tuo dispositivo {{device}}",
+      "take_photo": "Scattare una foto con la fotocamera del tuo dispositivo {{device}}",
+      "pick_file": "Prendere un file che scegli sul tuo dispositivo {{device}}",
+      "device_run_command": "Eseguire un comando sul tuo dispositivo {{device}}",
+      "device_read_file": "Leggere un file sul tuo dispositivo {{device}}",
+      "device_write_file": "Scrivere un file sul tuo dispositivo {{device}}",
+      "device_edit_file": "Modificare un file sul tuo dispositivo {{device}}",
+      "device_list_directory": "Elencare il contenuto di una cartella sul tuo dispositivo {{device}}",
+      "device_find_files": "Trovare file sul tuo dispositivo {{device}}",
+      "device_search_text": "Cercare nei file del tuo dispositivo {{device}}",
+      "run_command": "Eseguire un comando nella sandbox",
+      "start_command": "Avviare un comando nella sandbox",
+      "said": "{{action}}; l'assistente dice: “{{said}}”",
+      "web_search": "Cercare sul web",
+      "read_page": "Leggere una pagina web",
+      "propose_task": "Salvare un'attività che si esegue da sola, con i permessi che elenca",
+      "update_task": "Modificare una delle tue attività, con ciò che la modifica elenca",
+      "save_skill": "Salvare la competenza {{name}}"
+    },
+    "destinations": {
+      "device": "Il tuo dispositivo {{device}}, poi l'assistente",
+      "sandbox": "La sandbox della conversazione",
+      "search": "Il servizio di ricerca di Sibillo, che interroga i motori di ricerca pubblici",
+      "page": "{{host}}, dalla sandbox della conversazione",
+      "tasks": "Le tue attività, che si eseguono senza chiedere ciò che concedono",
+      "skills": "Le tue competenze, date alle tue conversazioni successive",
+      "skillsReplacing": "Le tue competenze, date alle tue conversazioni successive, al posto della tua competenza con quel nome"
     }
   },
   "permissions": {
@@ -1511,5 +1554,26 @@
     "howTitle": "Come aggiornare",
     "how": "Sul server, nella cartella dell'installazione:",
     "newCompose": "Quando una release richiede un nuovo file Compose, Sibillo si ferma prima di cambiare qualsiasi cosa e lo dice. Questo comando scrive il nuovo file e mantiene le tue impostazioni; poi avvialo di nuovo:"
+  },
+  "queue": {
+    "title": "In attesa di invio",
+    "sendNow": "Invia ora",
+    "remove": "Rimuovi",
+    "files_one": "{{count}} file",
+    "files_many": "{{count}} file",
+    "files_other": "{{count}} file"
+  },
+  "approvalMode": {
+    "title": "Approvazione delle chiamate agli strumenti",
+    "hint": "Le chiamate ai dispositivi e ai server MCP, e quelle degli strumenti impostati su Chiedi, aspettano un'approvazione. Un modello revisore può consentire quelle che leggono soltanto.",
+    "ask": "Chiedi sempre",
+    "askHint": "Ogni chiamata che richiede un'approvazione aspetta il suo utente.",
+    "review": "Approva automaticamente le chiamate di sola lettura",
+    "reviewHint": "Un modello revisore controlla prima ogni chiamata. Quelle che leggono soltanto partono subito; le altre aspettano il loro utente, con il suo parere, e un avviso per quelle che potrebbero causare danni.",
+    "model": "Modello revisore",
+    "modelHint": "Ogni chiamata controllata viene inviata a questo modello: un modello locale le tiene nella tua rete.",
+    "defaultModel": "Il modello predefinito",
+    "useDefault": "Usa il modello predefinito",
+    "warning": "Un modello può essere ingannato da ciò che controlla, o semplicemente sbagliare, e le chiamate che consente partono senza che nessuno le guardi. Le chiamate irreversibili o che agiscono sul mondo fisico, l'accesso a internet e i task aspettano sempre il loro utente."
   }
 }

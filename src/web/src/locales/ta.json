@@ -602,7 +602,6 @@
       "preparing": "குரலைத் தயார் செய்கிறது",
       "reading": "பதிலைப் படிக்கிறது"
     },
-    "part": ", {{total}}-இல் {{part}} பகுதி",
     "seconds_one": "{{count}} வி",
     "seconds_other": "{{count}} வி",
     "failedStep": "{{step}} தோல்வியடைந்தது.",

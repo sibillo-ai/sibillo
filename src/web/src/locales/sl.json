@@ -618,7 +618,6 @@
       "preparing": "Priprava glasu",
       "reading": "Branje odgovora"
     },
-    "part": ", del {{part}} od {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_two": "{{count}} s",
     "seconds_few": "{{count}} s",

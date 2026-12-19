@@ -35,7 +35,7 @@ def _searched(page: Page, query: str) -> None:
     expect(page.get_by_role("main")).to_contain_text(f"Result 0 about {query}", timeout=30_000)
 
 
-@pytest.mark.spec("UX-022", "UX-023", "AGT-034", "AGT-006", "UX-007")
+@pytest.mark.spec("UX-022", "UX-023", "UX-053", "AGT-034", "AGT-006", "UX-007")
 def test_internet_access_is_asked_shown_in_full_and_remembered_in_the_chat(
     page: Page, member: Account, default_model: HarnessModel
 ) -> None:
@@ -52,8 +52,8 @@ def test_internet_access_is_asked_shown_in_full_and_remembered_in_the_chat(
     expect(approval).to_contain_text("search service")
     expect(approval).not_to_contain_text("trying to steer")
     expect(approval).to_contain_text("Denied in")
-    # In place of the message box, with Deny first; never only once.
-    expect(page.get_by_label("Message")).to_have_count(0)
+    # At the end of the thread, with the message box still below it (UX-053); Deny first; never only once.
+    expect(page.get_by_label("Message")).to_be_visible()
     buttons = approval.get_by_role("button")
     expect(buttons).to_have_text(["Deny", "Allow for this turn", "Allow in this chat"])
     assert accessibility_violations(page) == []

@@ -594,7 +594,6 @@
       "preparing": "Menyediakan suara",
       "reading": "Membaca jawapan"
     },
-    "part": ", bahagian {{part}} daripada {{total}}",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} gagal.",
     "errors": {

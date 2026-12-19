@@ -130,6 +130,16 @@ export function TreeEntry({
   );
 }
 
+/** How far something has gone, of its whole: a thin line that fills, in ink. */
+export function Progress({ label, value, text }: { label: string; /** From 0 to 100. */ value: number; /** The value in words. */ text: string }) {
+  const percent = Math.min(100, Math.max(0, Math.round(value)));
+  return (
+    <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={text} className="h-1 overflow-hidden rounded-full bg-hover">
+      <div className="h-full rounded-full bg-ink transition-[width] duration-200 ease-soft" style={{ width: `${percent}%` }} />
+    </div>
+  );
+}
+
 /** How much of something is used: a thin line that fills. */
 export function Meter({ label, value, max, text }: { label: string; value: number; max: number; /** The value in words. */ text: string }) {
   const percent = Math.min(100, Math.round((value / Math.max(1, max)) * 100));

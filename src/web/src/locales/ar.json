@@ -634,7 +634,6 @@
       "preparing": "تجهيز الصوت",
       "reading": "قراءة الإجابة"
     },
-    "part": "، الجزء {{part}} من {{total}}",
     "seconds_zero": "{{count}} ث",
     "seconds_one": "{{count}} ث",
     "seconds_two": "{{count}} ث",

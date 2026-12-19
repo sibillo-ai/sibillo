@@ -52,8 +52,9 @@ export function Group({
   const heading = useId();
   return (
     <section {...(role ? { role, "aria-labelledby": heading } : {})} className="flex min-w-0 flex-col gap-3">
-      <header className="flex items-end gap-4">
-        <div className="min-w-0 flex-1">
+      {/* On a phone, the action goes under what the group is for, rather than squeeze it (UX-039). */}
+      <header className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:gap-4">
+        <div className="min-w-0 flex-1 self-stretch">
           <h2 id={heading} className="text-body font-semibold">
             {title}
           </h2>
@@ -91,6 +92,7 @@ export function Row({
   htmlFor,
   mono = false,
   wide = false,
+  wrap = false,
   below,
   children,
 }: {
@@ -102,15 +104,17 @@ export function Row({
   mono?: boolean;
   /** The control is wide, as a select is: it has a width of its own, and goes under the text on a phone. */
   wide?: boolean;
+  /** What the row shows beside its text goes under it when there is no room, as on a phone (UX-039). */
+  wrap?: boolean;
   below?: ReactNode;
   children?: ReactNode;
 }) {
   const Title = htmlFor ? "label" : "div";
   return (
     <div className="flex flex-col gap-3 p-4">
-      <div className={cx("flex min-h-6 gap-4", wide ? "flex-col sm:flex-row sm:items-center" : "items-center")}>
+      <div className={cx("flex min-h-6 gap-4", wide ? "flex-col sm:flex-row sm:items-center" : "items-center", wrap && "flex-wrap gap-y-2")}>
         {leading}
-        <div className="min-w-0 flex-1">
+        <div className={cx("min-w-0 flex-1", wrap && "basis-48")}>
           <Title {...(htmlFor ? { htmlFor } : {})} className={cx("flex items-center gap-2 text-body font-semibold", mono && "font-mono", htmlFor && "cursor-pointer")}>
             {title}
           </Title>

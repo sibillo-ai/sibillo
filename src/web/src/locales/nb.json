@@ -602,7 +602,6 @@
       "preparing": "Forbereder stemmen",
       "reading": "Leser svaret"
     },
-    "part": ", del {{part}} av {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} mislyktes.",

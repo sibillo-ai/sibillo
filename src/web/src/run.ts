@@ -121,8 +121,11 @@ async function cancel(runId: string) {
 }
 
 /** Start or follow one run at a time, and stop it. */
-export function useLiveRun(onEnd: () => Promise<void>) {
+export function useLiveRun(onEnd: () => Promise<void>, onSettled?: (run: LiveRun) => void) {
   const [live, setLive] = useState<LiveRun | null>(null);
+  // Told of each run once it has ended and the history has it, as the queue is (UX-054).
+  const settled = useRef(onSettled);
+  settled.current = onSettled;
   const runId = useRef<string | null>(null);
   // Whether the server has the run yet, and whether Stop came before it did (CNV-003).
   const known = useRef(false);
@@ -159,6 +162,8 @@ export function useLiveRun(onEnd: () => Promise<void>) {
       await onEnd();
       // A failed run stays visible until the next one; a finished one is in the history now.
       setLive(current.status === "failed" ? { ...current, inHistory: true } : null);
+      const ended = current;
+      setTimeout(() => settled.current?.(ended), 0);
     },
     [onEnd, queries],
   );
@@ -166,7 +171,8 @@ export function useLiveRun(onEnd: () => Promise<void>) {
   const start = useCallback(
     (run: Omit<StartRun, "runId">) => {
       const id = crypto.randomUUID();
-      const userText = run.resume ? null : run.text;
+      // A message may come with the answers, declining them (CNV-021).
+      const userText = run.resume && !run.text ? null : run.text;
       void consume({ runId: id, userText, attachments: run.attachments ?? [], parts: [], status: "running" }, startRun({ ...run, runId: id }), false);
     },
     [consume],

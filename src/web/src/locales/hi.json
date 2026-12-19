@@ -602,7 +602,6 @@
       "preparing": "आवाज़ तैयार करना",
       "reading": "जवाब पढ़ना"
     },
-    "part": ", {{total}} में से भाग {{part}}",
     "seconds_one": "{{count}} सेकंड",
     "seconds_other": "{{count}} सेकंड",
     "failedStep": "{{step}} नहीं हो सका।",
