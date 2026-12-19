@@ -826,8 +826,8 @@ where it goes, and never the conversation. Its verdict MUST be one of:
 `reads`, which approves that one call at once; `changes`, which leaves it
 to its user; and `harmful`, which leaves it to its user with a warning. A
 review that fails or that the spend limits do not allow MUST count as
-`changes`. A tool of the `irreversible` or `physical` class, a request for
-internet access, a proposed task, a question, and the calls of a task's
+`changes`. A tool of the `irreversible` or `physical` class, a tool of the
+web app that a phone answers (UX-046), a request for internet access, a proposed task, a question, and the calls of a task's
 runs MUST NOT be reviewed. A member whose data egress policy refuses the
 reviewing model MUST have no call reviewed (MOD-003). Each review MUST
 count in the tenant's usage and spend limits (MOD-004).

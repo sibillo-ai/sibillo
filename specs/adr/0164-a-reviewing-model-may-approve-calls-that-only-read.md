@@ -48,7 +48,9 @@ harmful.
    waits for its user: calls to a device (AGT-018), to a remote MCP server
    (AGT-018), and of a tool asked by default or by a tool permission
    (AGT-006). It never reviews a tool of the `irreversible` or `physical`
-   class, a request for internet access, a proposed task, a question to
+   class, the web app's tools that a phone answers (its location, a photo,
+   a file), which wait for the user on the phone anyway and hand over what
+   it holds (T-54), a request for internet access, a proposed task, a question to
    the user, nor any call of a task's run, which a grant covers or which
    is denied (TSK-004).
 
