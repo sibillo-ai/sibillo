@@ -10,9 +10,17 @@ export interface SpokenNames {
   diagram: string;
 }
 
-// The longest text one synthesis takes, and the first piece's, which the reading waits for (ADR-0088).
-export const PIECE_CHARS = 4000;
-export const FIRST_PIECE_CHARS = 300;
+// The first piece of a reading, which it waits for, and the longest; each piece is at most twice the one
+// before it (ADR-0162).
+export const FIRST_PIECE_CHARS = 200;
+export const PIECE_CHARS = 1000;
+// How many pieces are asked for ahead of the one that plays.
+const AHEAD = 2;
+
+/** The most characters the piece at `index` of a reading takes. */
+function room(index: number): number {
+  return Math.min(FIRST_PIECE_CHARS * 2 ** index, PIECE_CHARS);
+}
 
 /** An answer's Markdown as it is read aloud: prose as it is, the rest named (ADR-0088). */
 export function speakable(markdown: string, names: SpokenNames): string {
@@ -107,6 +115,89 @@ export function pieces(text: string, limit: number = PIECE_CHARS, first: number 
   return result;
 }
 
+/** Where the next piece of `text` ends, in at most `limit` characters: a paragraph's or sentence's end, else a space. */
+function cutAt(text: string, limit: number): number {
+  if (text.length <= limit) return text.length;
+  const window = text.slice(0, limit + 1);
+  let best = 0;
+  for (const match of window.matchAll(/[.!?]+["')\]]*(?=\s)|(?=\n\s*\n)/g)) {
+    const end = match.index + match[0].length;
+    if (end <= limit) best = end;
+  }
+  if (best > 0) return best;
+  const space = window.lastIndexOf(" ", limit);
+  return space > 0 ? space : limit;
+}
+
+/** A text in the pieces it is read in: the first of at most 200 characters, each next one up to twice as long, up to 1,000. */
+export function readingPieces(text: string): string[] {
+  const result: string[] = [];
+  let rest = text.trim();
+  while (rest) {
+    const cut = cutAt(rest, room(result.length));
+    const piece = rest.slice(0, cut).trim();
+    if (piece) result.push(piece);
+    rest = rest.slice(cut).trim();
+  }
+  return result;
+}
+
+/**
+ * What of an answer still being written can be read aloud, so that the reading grows into what the whole
+ * answer reads: whole lines, the sentences complete in the line being written, and blocks, tables and images
+ * once they have ended (ADR-0162).
+ */
+export function speakableSoFar(markdown: string, names: SpokenNames): string {
+  const text = markdown.replace(/\r\n?/g, "\n");
+  const end = text.lastIndexOf("\n");
+  const lines = text.slice(0, end + 1).split("\n").slice(0, -1);
+  let partial = text.slice(end + 1);
+  let settled = lines.length;
+  // A block of code not closed yet.
+  for (let index = 0; index < lines.length; index += 1) {
+    const fence = /^\s*(```+|~~~+)/.exec(lines[index] ?? "");
+    if (!fence) continue;
+    const close = fence[1] ?? "```";
+    let after = index + 1;
+    while (after < lines.length && !(lines[after] ?? "").trim().startsWith(close)) after += 1;
+    if (after >= lines.length) {
+      settled = index;
+      partial = "";
+      break;
+    }
+    index = after;
+  }
+  // A table that may go on.
+  const row = /^\s*\|.*\|\s*$/;
+  if (settled === lines.length && (partial === "" || /^\s*\|/.test(partial))) {
+    let first = settled;
+    while (first > 0 && row.test(lines[first - 1] ?? "")) first -= 1;
+    if (first < settled) {
+      settled = first;
+      partial = "";
+    }
+  }
+  const before = lines.slice(0, settled).join("\n");
+  const done = speakable(before, names);
+  // The line being written: only its complete sentences, and none of a block, table or image it may start.
+  if (partial === "" || /^\s*(`|~|\||!)/.test(partial)) return done;
+  const prose = inline(partial);
+  let cut = 0;
+  for (const match of prose.matchAll(/[.!?]+["')\]]*(?=\s)/g)) cut = match.index + match[0].length;
+  let sentences = prose.slice(0, cut);
+  // Markup not closed yet reads otherwise once it is: wait for it.
+  const open = sentences.search(/[*_`[\]~<>]/);
+  if (open >= 0) {
+    let shorter = 0;
+    for (const match of sentences.slice(0, open).matchAll(/[.!?]+["')\]]*(?=\s)/g)) shorter = match.index + match[0].length;
+    sentences = sentences.slice(0, shorter);
+  }
+  if (!sentences.trim()) return done;
+  // What joins it to what comes before it: as the whole answer will.
+  const joined = speakable(`${before}\n\u0000`, names);
+  return `${done}${joined.slice(done.length, -1)}${sentences}`;
+}
+
 async function problemOf(response: Response): Promise<ApiError> {
   const problem = (await response.json().catch(() => ({}))) as Partial<Problem>;
   return new ApiError(response.status, problem.code ?? "internal.error", problem);
@@ -179,65 +270,148 @@ export class Recorder {
 // swallowing the first word.
 const LEAD_IN_SECONDS = 0.35;
 
-/** Where a reading is: which piece is being prepared, or read, of how many. */
+/** Where a reading is: which piece is being prepared or read, of how many once that is known, or waiting for more text. */
 export interface ReadingStep {
-  phase: "preparing" | "reading";
+  phase: "preparing" | "reading" | "writing";
   part: number;
-  total: number;
+  total?: number;
 }
 
-/** Reads a text aloud piece by piece, asking for the next piece while one plays. */
+/**
+ * Reads a text aloud piece by piece: it asks for the next two while one plays, and starts each as the one
+ * before it ends (ADR-0162). The text may still be written: `feed` gives it more, until it is complete.
+ */
 export class Reader {
   private abort = new AbortController();
-  private source: AudioBufferSourceNode | null = null;
+  private sources = new Set<AudioBufferSourceNode>();
   private stopped = false;
+  private text = "";
+  private taken = 0;
+  private complete = false;
+  private wake: (() => void) | null = null;
 
   /** Read `text` aloud, saying through `progress` which piece is being prepared or read. */
-  async read(text: string, progress?: (step: ReadingStep) => void): Promise<void> {
+  read(text: string, progress?: (step: ReadingStep) => void): Promise<void> {
+    this.feed(text, true);
+    return this.stream(progress);
+  }
+
+  /** The text so far, which only grows; `complete` once there is no more. */
+  feed(text: string, complete = false): void {
+    if (text.length > this.text.length) this.text = text;
+    if (complete) this.complete = true;
+    this.wake?.();
+  }
+
+  /** Read what it is fed, until it is complete and read. */
+  async stream(progress?: (step: ReadingStep) => void): Promise<void> {
     const audio = output();
     await audio.resume();
-    const parts = pieces(text, PIECE_CHARS, FIRST_PIECE_CHARS);
-    let next = parts.length > 0 ? synthesize(parts[0] ?? "", this.abort.signal) : null;
-    for (let index = 0; index < parts.length && next !== null && !this.stopped; index += 1) {
-      progress?.({ phase: "preparing", part: index + 1, total: parts.length });
-      const blob = await next;
-      next = index + 1 < parts.length ? synthesize(parts[index + 1] ?? "", this.abort.signal) : null;
-      if (this.stopped) break;
+    const ahead: Promise<AudioBuffer>[] = [];
+    let count = 0;
+    let played = 0;
+    let endsAt = 0;
+    const take = () => {
+      while (ahead.length < AHEAD) {
+        const rest = this.text.slice(this.taken);
+        const body = rest.trimStart();
+        if (!body) return;
+        const cut = cutAt(body, room(count));
+        this.taken += rest.length - body.length + cut;
+        const piece = body.slice(0, cut).trim();
+        if (!piece) continue;
+        count += 1;
+        const prepared = this.prepare(audio, piece);
+        prepared.catch(() => undefined);
+        ahead.push(prepared);
+      }
+    };
+    const total = () => (this.complete && ahead.length === 0 && this.text.slice(this.taken).trim() === "" ? count : undefined);
+    for (;;) {
+      if (this.stopped) return;
+      take();
+      const next = ahead.shift();
+      if (next === undefined) {
+        if (this.complete) break;
+        // Nothing to read yet: more text, or the end of what plays, whichever comes first.
+        const woken = new Promise<boolean>((resolve) => {
+          this.wake = () => resolve(true);
+        });
+        if (!(await Promise.race([woken, this.until(audio, endsAt).then(() => false)]))) {
+          progress?.({ phase: "writing", part: played });
+          await woken;
+        }
+        this.wake = null;
+        continue;
+      }
+      if (audio.currentTime >= endsAt) progress?.({ phase: "preparing", part: played + 1, ...withTotal(total()) });
       let buffer: AudioBuffer;
       try {
-        buffer = await audio.decodeAudioData(await blob.arrayBuffer());
-      } catch {
-        throw new Error("audio.unplayable");
+        buffer = await next;
+      } catch (error) {
+        if (this.stopped) return;
+        throw error;
       }
-      if (this.stopped) break;
-      progress?.({ phase: "reading", part: index + 1, total: parts.length });
-      await this.play(audio, buffer, index === 0 ? LEAD_IN_SECONDS : 0);
+      if (this.stopped) return;
+      take();
+      const startAt = Math.max(endsAt, audio.currentTime + (played === 0 ? LEAD_IN_SECONDS : 0.02));
+      this.schedule(audio, buffer, startAt);
+      endsAt = startAt + buffer.duration;
+      played += 1;
+      const part = played;
+      await this.until(audio, startAt);
+      if (this.stopped) return;
+      progress?.({ phase: "reading", part, ...withTotal(total()) });
+    }
+    await this.until(audio, endsAt);
+  }
+
+  private async prepare(audio: AudioContext, piece: string): Promise<AudioBuffer> {
+    const data = await (await synthesize(piece, this.abort.signal)).arrayBuffer();
+    try {
+      return await audio.decodeAudioData(data);
+    } catch {
+      throw new Error("audio.unplayable");
     }
   }
 
-  private play(audio: AudioContext, buffer: AudioBuffer, delay: number): Promise<void> {
+  private schedule(audio: AudioContext, buffer: AudioBuffer, at: number): void {
     const source = audio.createBufferSource();
     source.buffer = buffer;
     source.connect(audio.destination);
-    this.source = source;
+    this.sources.add(source);
+    source.onended = () => this.sources.delete(source);
+    source.start(at);
+  }
+
+  /** Once the audio output reaches `at`, or the reading stops. */
+  private until(audio: AudioContext, at: number): Promise<void> {
     return new Promise((resolve) => {
-      source.onended = () => {
-        this.source = null;
-        resolve();
+      const check = () => {
+        if (this.stopped || audio.currentTime >= at) resolve();
+        else window.setTimeout(check, Math.min(100, Math.max(10, (at - audio.currentTime) * 1000)));
       };
-      source.start(audio.currentTime + delay);
+      check();
     });
   }
 
   stop(): void {
     this.stopped = true;
     this.abort.abort();
-    try {
-      this.source?.stop();
-    } catch {
-      // Not started yet, or already ended.
+    for (const source of this.sources) {
+      try {
+        source.stop();
+      } catch {
+        // Not started yet, or already ended.
+      }
     }
+    this.sources.clear();
+    this.wake?.();
   }
+}
+
+function withTotal(total: number | undefined): { total?: number } {
+  return total === undefined ? {} : { total };
 }
 
 let context: AudioContext | null = null;

@@ -1520,6 +1520,7 @@
     "sendNow": "Invia ora",
     "remove": "Rimuovi",
     "files_one": "{{count}} file",
+    "files_many": "{{count}} file",
     "files_other": "{{count}} file"
   }
 }

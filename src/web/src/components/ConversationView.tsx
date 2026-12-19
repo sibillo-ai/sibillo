@@ -197,7 +197,7 @@ function Conversation({
     if (now || (run.status === "finished" && !run.interrupted)) sendQueue.current();
   }, []);
   const { live, start, follow, stop, running } = useLiveRun(runEnded, runSettled);
-  // A hands-free turn's answer is read aloud once it is complete, and the sprite there acts out the run (UX-005).
+  // A hands-free turn's answer is read aloud as it is written, and the sprite there acts out the run (UX-005).
   const voice = useVoice();
   const pose = poseOf(live);
   const showRun = voice?.showRun;
@@ -206,10 +206,17 @@ function Conversation({
   const liveParts = live?.parts;
   // A hands-free turn that ended asking for approval waits for the conversation's requests (UX-041).
   const [voiceAsks, setVoiceAsks] = useState(false);
+  const said = (liveParts ?? []).flatMap((part) => (part.kind === "text" ? [part.text] : [])).join("\n\n");
+  // While the answer is written, it is read as it is (ADR-0162).
+  const answering = voice?.answering;
   useEffect(() => {
-    const said = (liveParts ?? []).flatMap((part) => (part.kind === "text" ? [part.text] : [])).join("\n\n");
-    if (liveStatus === "finished" && live?.interrupted && voice?.handsFree) setVoiceAsks(true);
-    else if (liveStatus === "finished") voice?.answered(said);
+    if (liveStatus === "running") answering?.(said);
+  }, [said, liveStatus, answering]);
+  useEffect(() => {
+    if (liveStatus === "finished" && live?.interrupted && voice?.handsFree) {
+      voice.answering(said, true);
+      setVoiceAsks(true);
+    } else if (liveStatus === "finished") voice?.answered(said);
     else if (liveStatus === "failed") voice?.failed();
     // Only when the run ends: its parts are complete then.
   }, [liveStatus]);

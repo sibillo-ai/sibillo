@@ -14,7 +14,7 @@ import { type Pose, Sprite } from "./components/Sprite";
 import { VoiceLevel } from "./components/VoiceLevel";
 import { Button, cx } from "./ui";
 import { VoiceAnswerButton, VoiceButton } from "./ui/Voice";
-import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, type SpokenNames, transcribe } from "./speech";
+import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, speakableSoFar, type SpokenNames, transcribe } from "./speech";
 
 export type VoiceState = "idle" | "listening" | "transcribing" | "waiting" | "reading" | "failed" | "asking";
 
@@ -59,6 +59,8 @@ interface Voice {
   close: () => void;
   /** The message box that sends a hands-free turn: the one in view. */
   register: (sender: Sender) => () => void;
+  /** The answer to the hands-free turn while it is written, read as it is (ADR-0162); `complete` once it ends. */
+  answering: (markdown: string, complete?: boolean) => void;
   /** The answer to the hands-free turn, or its failure. */
   answered: (markdown: string) => void;
   /** The approval request the hands-free turn ended with, said aloud and shown with its answers (UX-041). */
@@ -111,7 +113,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const askingRef = useRef<SpokenRequest | null>(null);
   const { t } = useTranslation();
   const notify = useNotify();
-  const begin = useCallback((kind: Step["kind"], part?: { part: number; total: number }) => {
+  const begin = useCallback((kind: Step["kind"], part?: { part: number; total?: number }) => {
     setFailure(null);
     setStep((now) => (now?.kind === kind && now.part === part?.part ? now : { kind, since: Date.now(), ...part }));
   }, []);
@@ -143,6 +145,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const senders = useRef<Sender[]>([]);
   const recorder = useRef(new Recorder());
   const reader = useRef<Reader | null>(null);
+  // The reading of the hands-free answer that is being written, and whether it was read to its end.
+  const streaming = useRef<{ reader: Reader; done: Promise<boolean> } | null>(null);
   const awaiting = useRef(false);
   const stateRef = useRef<VoiceState>("idle");
   const silence = useRef<HTMLAudioElement | null>(null);
@@ -159,6 +163,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const stopReading = useCallback(() => {
     reader.current?.stop();
     reader.current = null;
+    streaming.current = null;
     setReading(null);
   }, []);
 
@@ -234,16 +239,58 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, [begin, fail, go, listen, say, stopReading]);
 
+  const progress = useCallback((now: ReadingStep) => begin(now.phase, { part: now.part, ...(now.total === undefined ? {} : { total: now.total }) }), [begin]);
+
+  const answering = useCallback(
+    (markdown: string, complete = false) => {
+      if (!awaiting.current) return;
+      const text = complete ? speakable(markdown, names) : speakableSoFar(markdown, names);
+      if (streaming.current === null) {
+        // The reading starts with the first sentence written, with its sound (ADR-0162).
+        if (!text.trim() || stateRef.current !== "waiting") return;
+        const current = new Reader();
+        reader.current = current;
+        go("reading", "answer");
+        begin("preparing", { part: 1 });
+        const done = current.stream(progress).then(
+          () => reader.current === current,
+          (error: unknown) => {
+            if (reader.current === current) fail(error);
+            return false;
+          },
+        );
+        void done.finally(() => {
+          if (reader.current === current) reader.current = null;
+        });
+        streaming.current = { reader: current, done };
+      }
+      streaming.current.reader.feed(text, complete);
+    },
+    [begin, fail, go, names, progress],
+  );
+
   const requested = useCallback(
     (request: SpokenRequest) => {
       // The turn's own request, or the next of its requests.
       if (!awaiting.current && stateRef.current !== "asking") return;
       awaiting.current = false;
-      askingRef.current = request;
-      setAsking(request);
-      setStep(null);
-      go("asking", "request");
-      say(request.sentence);
+      const ask = () => {
+        askingRef.current = request;
+        setAsking(request);
+        setStep(null);
+        go("asking", "request");
+        say(request.sentence);
+      };
+      // What the turn said before it asked is read to its end first (UX-041, ADR-0162).
+      const before = streaming.current;
+      streaming.current = null;
+      if (before === null) ask();
+      else {
+        before.reader.feed("", true);
+        void before.done.then((finished) => {
+          if (finished && stateRef.current === "reading") ask();
+        });
+      }
     },
     [go, say],
   );
@@ -268,24 +315,36 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const answered = useCallback(
     (markdown: string) => {
       if (!awaiting.current) return;
+      const before = streaming.current;
+      streaming.current = null;
       awaiting.current = false;
+      // The next turn starts once the answer is complete and read (ADR-0162).
+      const listenAfter = (finished: boolean) => {
+        if (finished && stateRef.current === "reading") void listen();
+      };
+      if (before !== null) {
+        before.reader.feed(speakable(markdown, names), true);
+        void before.done.then(listenAfter);
+        return;
+      }
       go("reading", "answer");
-      begin("preparing", { part: 1, total: 1 });
-      void read(markdown, (now) => begin(now.phase, { part: now.part, total: now.total }))
+      begin("preparing", { part: 1 });
+      void read(markdown, progress)
         .then((finished) => {
           // The conversation goes on: the next turn starts by itself, with its sound (ADR-0088).
           if (finished && stateRef.current === "reading") void listen();
         })
         .catch(fail);
     },
-    [begin, fail, go, listen, read],
+    [begin, fail, go, listen, names, progress, read],
   );
 
   const failed = useCallback(() => {
     if (!awaiting.current) return;
     awaiting.current = false;
+    stopReading();
     fail(new Error(t("voice.errors.answer")));
-  }, [fail, t]);
+  }, [fail, stopReading, t]);
 
   const close = useCallback(() => {
     setHandsFree(false);
@@ -344,15 +403,16 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     };
   }, [handsFree, press]);
 
-  // Still working: a soft tick every few seconds.
+  // Still working: a soft tick every few seconds, also while nothing written is left to read (ADR-0162).
+  const writing = state === "reading" && step?.kind === "writing";
   useEffect(() => {
-    if (!handsFree || (state !== "waiting" && state !== "transcribing")) return;
+    if (!handsFree || (state !== "waiting" && state !== "transcribing" && !writing)) return;
     const timer = window.setInterval(() => {
       playCue("tick");
       setCue("tick");
     }, TICK_MS);
     return () => window.clearInterval(timer);
-  }, [handsFree, state]);
+  }, [handsFree, state, writing]);
 
   const register = useCallback((sender: Sender) => {
     senders.current.push(sender);
@@ -390,6 +450,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       open,
       close,
       register,
+      answering,
       answered,
       requested,
       asking,
@@ -399,7 +460,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       readAloud,
       stopReading,
     }),
-    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, step, failure, open, close, register, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
+    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, step, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
   );
 
   return <VoiceContext.Provider value={voice}>{children}</VoiceContext.Provider>;
