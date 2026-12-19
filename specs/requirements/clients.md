@@ -30,7 +30,7 @@ goes to (ADR-0126).
 
 ## UX-003: Simple by default, detailed on request
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 1
 - **Verification:** review
