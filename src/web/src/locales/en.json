@@ -743,6 +743,35 @@
     "review": {
       "harmful": "The reviewing model thinks this call could cause harm. Read it carefully before you allow it.",
       "changes": "The reviewing model thinks this call changes or sends something."
+    },
+    "actions": {
+      "current_location": "Take its location from your device {{device}}",
+      "take_photo": "Take a photo with the camera of your device {{device}}",
+      "pick_file": "Take a file you pick on your device {{device}}",
+      "device_run_command": "Run a command on your device {{device}}",
+      "device_read_file": "Read a file on your device {{device}}",
+      "device_write_file": "Write a file on your device {{device}}",
+      "device_edit_file": "Change a file on your device {{device}}",
+      "device_list_directory": "List a directory on your device {{device}}",
+      "device_find_files": "Find files on your device {{device}}",
+      "device_search_text": "Search files on your device {{device}}",
+      "run_command": "Run a command in the sandbox",
+      "start_command": "Start a command in the sandbox",
+      "said": "{{action}}; the assistant says: \"{{said}}\"",
+      "web_search": "Search the web",
+      "read_page": "Read a web page",
+      "propose_task": "Save a task that runs on its own, with the grants it lists",
+      "update_task": "Change one of your tasks, with what the change lists",
+      "save_skill": "Save the skill {{name}}"
+    },
+    "destinations": {
+      "device": "Your device {{device}}, then the assistant",
+      "sandbox": "The conversation's sandbox",
+      "search": "Sibillo's search service, which asks public search engines",
+      "page": "{{host}}, from the conversation's sandbox",
+      "tasks": "Your tasks, which run without asking for what they grant",
+      "skills": "Your skills, given to your later conversations",
+      "skillsReplacing": "Your skills, given to your later conversations, replacing your skill of that name"
     }
   },
   "permissions": {

@@ -8,7 +8,7 @@ import type { ApprovalScope, Interrupt } from "../api/client";
 import type { ResumeEntry } from "../api/stream";
 import { prepareWithApproval, useDevices, useThisDevice } from "../device";
 import { mainArgument } from "../steps";
-import { toolLabel } from "../tools";
+import { approvalWords, toolLabel } from "../tools";
 import { Button, cx, Notice } from "../ui";
 import { CodeBlock, Disclosure, Fact, Facts, RequestCard } from "../ui/RequestCard";
 
@@ -63,7 +63,7 @@ function InternetAccess({ interrupt }: { interrupt: Interrupt }) {
               <Fact term={toolLabel(t, call.tool)} mono>
                 {call.data}
               </Fact>
-              <Fact term={t("approvals.destination")}>{call.destination}</Fact>
+              <Fact term={t("approvals.destination")}>{approvalWords(t, call).destination}</Fact>
             </Facts>
           ))}
         </>
@@ -86,10 +86,12 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
   const deviceId = typeof args.device === "string" ? args.device : undefined;
   const device = deviceId === undefined ? undefined : (devices?.find((item) => item.id === deviceId)?.name ?? t("approvals.unknownDevice"));
   const main = mainArgument(request.tool, args);
+  // In the interface language for the tools Sibillo defines (I18N-001).
+  const words = approvalWords(t, request, device);
   const serverTool = request.tool.includes("__");
   return (
     <div className="flex flex-col gap-3 text-body">
-      <p className={cx("text-pretty", device === undefined && "font-semibold")}>{request.action}</p>
+      <p className={cx("text-pretty", device === undefined && "font-semibold")}>{words.action}</p>
       {device !== undefined && (
         <p className="flex items-center gap-2 text-title font-semibold break-words">
           <Server className="size-5 flex-none" aria-hidden="true" />
@@ -124,7 +126,7 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
           <Fact term={t("approvals.data")} mono>
             {request.data}
           </Fact>
-          <Fact term={t("approvals.destination")}>{request.destination}</Fact>
+          <Fact term={t("approvals.destination")}>{words.destination}</Fact>
         </Facts>
         <p className="text-small font-semibold text-ink-2">{t("approvals.arguments")}</p>
         <CodeBlock>{JSON.stringify(args, null, 2)}</CodeBlock>

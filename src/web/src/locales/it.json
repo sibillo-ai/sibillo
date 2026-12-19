@@ -754,6 +754,35 @@
     "review": {
       "harmful": "Il modello revisore pensa che questa chiamata possa causare danni. Leggila con attenzione prima di consentirla.",
       "changes": "Il modello revisore pensa che questa chiamata modifichi o invii qualcosa."
+    },
+    "actions": {
+      "current_location": "Prendere la posizione del tuo dispositivo {{device}}",
+      "take_photo": "Scattare una foto con la fotocamera del tuo dispositivo {{device}}",
+      "pick_file": "Prendere un file che scegli sul tuo dispositivo {{device}}",
+      "device_run_command": "Eseguire un comando sul tuo dispositivo {{device}}",
+      "device_read_file": "Leggere un file sul tuo dispositivo {{device}}",
+      "device_write_file": "Scrivere un file sul tuo dispositivo {{device}}",
+      "device_edit_file": "Modificare un file sul tuo dispositivo {{device}}",
+      "device_list_directory": "Elencare il contenuto di una cartella sul tuo dispositivo {{device}}",
+      "device_find_files": "Trovare file sul tuo dispositivo {{device}}",
+      "device_search_text": "Cercare nei file del tuo dispositivo {{device}}",
+      "run_command": "Eseguire un comando nella sandbox",
+      "start_command": "Avviare un comando nella sandbox",
+      "said": "{{action}}; l'assistente dice: “{{said}}”",
+      "web_search": "Cercare sul web",
+      "read_page": "Leggere una pagina web",
+      "propose_task": "Salvare un'attività che si esegue da sola, con i permessi che elenca",
+      "update_task": "Modificare una delle tue attività, con ciò che la modifica elenca",
+      "save_skill": "Salvare la competenza {{name}}"
+    },
+    "destinations": {
+      "device": "Il tuo dispositivo {{device}}, poi l'assistente",
+      "sandbox": "La sandbox della conversazione",
+      "search": "Il servizio di ricerca di Sibillo, che interroga i motori di ricerca pubblici",
+      "page": "{{host}}, dalla sandbox della conversazione",
+      "tasks": "Le tue attività, che si eseguono senza chiedere ciò che concedono",
+      "skills": "Le tue competenze, date alle tue conversazioni successive",
+      "skillsReplacing": "Le tue competenze, date alle tue conversazioni successive, al posto della tua competenza con quel nome"
     }
   },
   "permissions": {
