@@ -406,6 +406,32 @@ export class Recorder {
 // swallowing the first word.
 const LEAD_IN_SECONDS = 0.35;
 
+// The pace of a voice before any of its audio has arrived, in characters a second (ADR-0165).
+const PACE = 15;
+
+/**
+ * How long a reading still lasts, in seconds: the audio received and not yet heard, plus the text not yet audio at
+ * the pace of the audio received so far (ADR-0165).
+ */
+export function readingLeft({ queued, characters, heard }: { queued: number; characters: number; heard: { characters: number; seconds: number } }): number {
+  const pace = heard.characters > 0 && heard.seconds > 0 ? heard.characters / heard.seconds : PACE;
+  return queued + characters / pace;
+}
+
+/** The time left as it is shown, rounded up: to 5 seconds under a minute, to 10 above (ADR-0165). */
+export function roundedLeft(seconds: number): number {
+  if (seconds <= 0) return 0;
+  const step = seconds <= 60 ? 5 : 10;
+  return Math.ceil(seconds / step) * step;
+}
+
+/** How long a reading still lasts, how many seconds of it are behind, and whether all its text is known (ADR-0165). */
+export interface ReadingLeft {
+  seconds: number;
+  behind: number;
+  complete: boolean;
+}
+
 /** Where a reading is: which piece is being prepared or read, of how many once that is known, or waiting for more text. */
 export interface ReadingStep {
   phase: "preparing" | "reading" | "writing";
@@ -425,6 +451,12 @@ export class Reader {
   private taken = 0;
   private complete = false;
   private wake: (() => void) | null = null;
+  // What is known of the audio: the output it plays on, when what is scheduled ends, and the characters and seconds
+  // of the pieces scheduled (ADR-0165).
+  private audio: AudioContext | null = null;
+  private endsAt = 0;
+  private heardCharacters = 0;
+  private heardSeconds = 0;
 
   /** Read `text` aloud, saying through `progress` which piece is being prepared or read. */
   read(text: string, progress?: (step: ReadingStep) => void): Promise<void> {
@@ -443,7 +475,9 @@ export class Reader {
   async stream(progress?: (step: ReadingStep) => void): Promise<void> {
     const audio = output();
     await audio.resume();
-    const ahead: Promise<AudioBuffer>[] = [];
+    this.audio = audio;
+    // Each piece asked for, with where its text ends in the text read.
+    const ahead: { buffer: Promise<AudioBuffer>; end: number }[] = [];
     let count = 0;
     let played = 0;
     let endsAt = 0;
@@ -459,7 +493,7 @@ export class Reader {
         count += 1;
         const prepared = this.prepare(audio, piece);
         prepared.catch(() => undefined);
-        ahead.push(prepared);
+        ahead.push({ buffer: prepared, end: this.taken });
       }
     };
     const total = () => (this.complete && ahead.length === 0 && this.text.slice(this.taken).trim() === "" ? count : undefined);
@@ -483,7 +517,7 @@ export class Reader {
       if (audio.currentTime >= endsAt) progress?.({ phase: "preparing", part: played + 1, ...withTotal(total()) });
       let buffer: AudioBuffer;
       try {
-        buffer = await next;
+        buffer = await next.buffer;
       } catch (error) {
         if (this.stopped) return;
         throw error;
@@ -493,6 +527,9 @@ export class Reader {
       const startAt = Math.max(endsAt, audio.currentTime + (played === 0 ? LEAD_IN_SECONDS : 0.02));
       this.schedule(audio, buffer, startAt);
       endsAt = startAt + buffer.duration;
+      this.endsAt = endsAt;
+      this.heardCharacters = next.end;
+      this.heardSeconds += buffer.duration;
       played += 1;
       const part = played;
       await this.until(audio, startAt);
@@ -518,6 +555,15 @@ export class Reader {
     this.sources.add(source);
     source.onended = () => this.sources.delete(source);
     source.start(at);
+  }
+
+  /** How long the reading still lasts, of all the text it has been fed; null before it starts or once stopped. */
+  left(): ReadingLeft | null {
+    if (this.audio === null || this.stopped) return null;
+    const queued = Math.max(0, this.endsAt - this.audio.currentTime);
+    const characters = this.text.slice(this.heardCharacters).trim().length;
+    const seconds = readingLeft({ queued, characters, heard: { characters: this.heardCharacters, seconds: this.heardSeconds } });
+    return { seconds, behind: Math.max(0, this.heardSeconds - queued), complete: this.complete };
   }
 
   /** Once the audio output reaches `at`, or the reading stops. */

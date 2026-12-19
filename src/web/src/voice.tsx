@@ -5,6 +5,7 @@
 // (UX-041, ADR-0113).
 import { Headphones, LoaderCircle, Mic, Volume2, X } from "lucide-react";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { type TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 
 import { ApiError, type ModelOption } from "./api/client";
@@ -13,8 +14,9 @@ import { useNotify } from "./notices";
 import { type Pose, Sprite } from "./components/Sprite";
 import { VoiceLevel } from "./components/VoiceLevel";
 import { Button, cx } from "./ui";
+import { Progress } from "./ui/Panel";
 import { VoiceAnswerButton, VoiceButton } from "./ui/Voice";
-import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, speakableSoFar, type SpokenNames } from "./speech";
+import { type Cue, playCue, Reader, type ReadingLeft, type ReadingStep, Recorder, roundedLeft, silenceUrl, speakable, speakableSoFar, type SpokenNames } from "./speech";
 
 export type VoiceState = "idle" | "listening" | "transcribing" | "waiting" | "reading" | "failed" | "asking";
 
@@ -75,6 +77,8 @@ interface Voice {
   heard: string;
   /** The step the hands-free turn is at, and why the last one failed. */
   step: Step | null;
+  /** How long the reading still lasts, while an answer is read (ADR-0165). */
+  left: () => ReadingLeft | null;
   failure: string | null;
   failed: () => void;
   /** Reading one answer aloud, outside hands-free mode. */
@@ -242,6 +246,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       fail(error);
     }
   }, [begin, fail, go, listen, say, stopReading]);
+
+  const left = useCallback(() => reader.current?.left() ?? null, []);
 
   const progress = useCallback((now: ReadingStep) => begin(now.phase, { part: now.part, ...(now.total === undefined ? {} : { total: now.total }) }), [begin]);
 
@@ -451,6 +457,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       stream,
       heard,
       step,
+      left,
       failure,
       open,
       close,
@@ -465,7 +472,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       readAloud,
       stopReading,
     }),
-    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, heard, step, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
+    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, heard, step, left, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
   );
 
   return <VoiceContext.Provider value={voice}>{children}</VoiceContext.Provider>;
@@ -483,6 +490,7 @@ export function HandsFreeOverlay() {
       stream={voice.stream}
       heard={voice.heard}
       step={voice.step}
+      left={voice.left}
       failure={voice.failure}
       asking={voice.asking}
       onChoose={voice.choose}
@@ -502,6 +510,7 @@ function HandsFree(props: {
   stream: MediaStream | null;
   heard: string;
   step: Step | null;
+  left: () => ReadingLeft | null;
   failure: string | null;
   asking: SpokenRequest | null;
   onChoose: (index: number) => void;
@@ -540,7 +549,7 @@ function HandsFree(props: {
       <div className="flex min-h-0 flex-4 items-center justify-center">
         <Sprite pose={pose} className="h-full max-h-72 w-auto" />
       </div>
-      <StepLine state={state} step={props.step} failure={props.failure} />
+      <StepLine state={state} step={props.step} left={props.left} failure={props.failure} />
       {/* What the user has said so far, a piece at a time while the turn is open (ADR-0163). */}
       {(state === "listening" || state === "transcribing") && props.heard && (
         <p className="line-clamp-4 text-center text-reading text-pretty text-ink-2">{props.heard}</p>
@@ -583,8 +592,19 @@ function HandsFree(props: {
   );
 }
 
-/** Which step the turn is at, in words, with how long it has taken; or which step failed, and why (UX-005). */
-function StepLine({ state, step, failure }: { state: VoiceState; step: Step | null; failure: string | null }) {
+/** The time left in words: "45 s", "1 min 20 s". */
+function duration(t: TFunction, seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (minutes === 0) return t("voice.durationSeconds", { seconds: rest });
+  return rest === 0 ? t("voice.durationMinutes", { minutes }) : t("voice.durationMinutesSeconds", { minutes, seconds: rest });
+}
+
+/**
+ * Which step the turn is at, in words, with how long it has taken, or while it reads, how long the reading of the
+ * whole answer still lasts, with a bar of how much of it is behind; or which step failed, and why (UX-005, ADR-0165).
+ */
+function StepLine({ state, step, left, failure }: { state: VoiceState; step: Step | null; left: () => ReadingLeft | null; failure: string | null }) {
   const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
   const going = state !== "idle" && state !== "failed" && step !== null;
@@ -594,14 +614,24 @@ function StepLine({ state, step, failure }: { state: VoiceState; step: Step | nu
     return () => window.clearInterval(timer);
   }, [going]);
   const name = step ? t(`voice.steps.${step.kind}`) : "";
-  const part = step?.total !== undefined && step.total > 1 ? t("voice.part", { part: step.part, total: step.total }) : "";
+  const reading = going && step.kind === "reading" ? left() : null;
+  const remaining = reading === null ? "" : t(reading.complete ? "voice.left" : "voice.leftAtLeast", { time: duration(t, roundedLeft(reading.seconds)) });
   return (
-    <p role="status" className={cx("min-h-8 text-center text-reading font-semibold tabular-nums", state === "failed" ? "text-danger" : "text-ink")}>
-      {state === "failed"
-        ? `${t("voice.failedStep", { step: name || t("voice.steps.listening") })} ${failure ?? ""}`
-        : going
-          ? `${name}${part} · ${t("voice.seconds", { count: Math.max(0, Math.floor((now - step.since) / 1000)) })}`
-          : ""}
-    </p>
+    <div className="flex w-full max-w-sm flex-col items-center gap-2">
+      <p role="status" className={cx("min-h-8 text-center text-reading font-semibold tabular-nums", state === "failed" ? "text-danger" : "text-ink")}>
+        {state === "failed"
+          ? `${t("voice.failedStep", { step: name || t("voice.steps.listening") })} ${failure ?? ""}`
+          : reading !== null
+            ? `${name} · ${remaining}`
+            : going
+              ? `${name} · ${t("voice.seconds", { count: Math.max(0, Math.floor((now - step.since) / 1000)) })}`
+              : ""}
+      </p>
+      {reading !== null && (
+        <div className="w-full">
+          <Progress label={t("voice.readSoFar")} value={reading.behind + reading.seconds > 0 ? (100 * reading.behind) / (reading.behind + reading.seconds) : 0} text={remaining} />
+        </div>
+      )}
+    </div>
   );
 }

@@ -618,7 +618,6 @@
       "preparing": "Готовлю голос",
       "reading": "Читаю ответ"
     },
-    "part": ", часть {{part}} из {{total}}",
     "seconds_one": "{{count}} с",
     "seconds_few": "{{count}} с",
     "seconds_many": "{{count}} с",

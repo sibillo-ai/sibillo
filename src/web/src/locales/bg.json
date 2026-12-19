@@ -602,7 +602,6 @@
       "preparing": "Подготвяне на гласа",
       "reading": "Четене на отговора"
     },
-    "part": ", част {{part}} от {{total}}",
     "seconds_one": "{{count}} сек",
     "seconds_other": "{{count}} сек",
     "failedStep": "Неуспешно: {{step}}.",

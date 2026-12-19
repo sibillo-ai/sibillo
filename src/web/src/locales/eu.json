@@ -602,7 +602,6 @@
       "preparing": "Ahotsa prestatzen",
       "reading": "Erantzuna irakurtzen"
     },
-    "part": ", {{part}}. zatia, guztira {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "Huts egin du: {{step}}.",

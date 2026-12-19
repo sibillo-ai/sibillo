@@ -610,7 +610,6 @@
       "preparing": "Preparando la voz",
       "reading": "Leyendo la respuesta"
     },
-    "part": ", parte {{part}} de {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_many": "{{count}} s",
     "seconds_other": "{{count}} s",

@@ -602,7 +602,6 @@
       "preparing": "Po përgatit zërin",
       "reading": "Po lexon përgjigjen"
     },
-    "part": ", pjesa {{part}} nga {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} dështoi.",

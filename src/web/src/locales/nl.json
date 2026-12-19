@@ -602,7 +602,6 @@
       "preparing": "De stem voorbereiden",
       "reading": "Het antwoord voorlezen"
     },
-    "part": ", deel {{part}} van {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} is mislukt.",

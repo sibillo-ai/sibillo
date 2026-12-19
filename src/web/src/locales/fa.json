@@ -602,7 +602,6 @@
       "preparing": "آمادهسازی صدا",
       "reading": "خواندن پاسخ"
     },
-    "part": "، بخش {{part}} از {{total}}",
     "seconds_one": "{{count}} ثانیه",
     "seconds_other": "{{count}} ثانیه",
     "failedStep": "{{step}} ناموفق بود.",

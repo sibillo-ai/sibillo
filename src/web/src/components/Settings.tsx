@@ -293,6 +293,7 @@ function ModelsSection() {
           {connections.data.map((connection) => (
             <li key={connection.id}>
             <Row
+              wrap
               leading={<Tile>{connection.location === "local" ? <Server /> : <Cloud />}</Tile>}
               title={
                 <>
@@ -320,7 +321,7 @@ function ModelsSection() {
                 </>
               }
             >
-              <div className="flex flex-wrap items-center justify-end gap-2">
+              <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                 <StatusBadge status={connection.status} />
                 <Badge>{t("settings.modelCount", { count: connection.model_count })}</Badge>
               </div>

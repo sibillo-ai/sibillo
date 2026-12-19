@@ -602,7 +602,6 @@
       "preparing": "A hang előkészítése",
       "reading": "A válasz felolvasása"
     },
-    "part": ", a {{total}} részből a {{part}}. rész",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} nem sikerült.",

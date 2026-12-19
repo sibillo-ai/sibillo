@@ -602,7 +602,6 @@
       "preparing": "Valmistan häält ette",
       "reading": "Loen vastust"
     },
-    "part": ", osa {{part}}/{{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} ebaõnnestus.",

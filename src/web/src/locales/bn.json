@@ -602,7 +602,6 @@
       "preparing": "কণ্ঠ তৈরি করা",
       "reading": "উত্তর পড়া"
     },
-    "part": ", {{total}}-এর মধ্যে {{part}} নম্বর অংশ",
     "seconds_one": "{{count}} সেকেন্ড",
     "seconds_other": "{{count}} সেকেন্ড",
     "failedStep": "{{step}} ব্যর্থ হয়েছে।",

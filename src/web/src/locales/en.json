@@ -663,7 +663,6 @@
       "preparing": "Preparing the voice",
       "reading": "Reading the answer"
     },
-    "part": ", part {{part}} of {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",
     "failedStep": "{{step}} failed.",
@@ -678,7 +677,13 @@
     "request": {
       "internet": "The assistant asks to access the internet. Answer on the screen.",
       "other": "A request waits on the screen: {{tool}}."
-    }
+    },
+    "left": "about {{time}} left",
+    "leftAtLeast": "at least {{time}} left",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Read so far"
   },
   "approvals": {
     "title": "Approval needed",

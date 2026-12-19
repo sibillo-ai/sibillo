@@ -610,7 +610,6 @@
       "preparing": "Sagatavoju balsi",
       "reading": "Lasu atbildi"
     },
-    "part": ", {{part}}. daļa no {{total}}",
     "seconds_zero": "{{count}} s",
     "seconds_one": "{{count}} s",
     "seconds_other": "{{count}} s",

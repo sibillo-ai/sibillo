@@ -634,7 +634,6 @@
       "preparing": "Paratoi'r llais",
       "reading": "Darllen yr ateb"
     },
-    "part": ", rhan {{part}} o {{total}}",
     "seconds_zero": "{{count}} e",
     "seconds_one": "{{count}} e",
     "seconds_two": "{{count}} e",

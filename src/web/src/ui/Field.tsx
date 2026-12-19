@@ -89,9 +89,10 @@ export function Select({ children, ...rest }: Omit<ComponentProps<"select">, "cl
 /** A button that opens a picker of its own and looks like a select, as the model picker's does (UX-015). */
 export function SelectButton({ leading, children, ...rest }: Omit<ComponentProps<"button">, "className" | "type"> & { leading?: ReactNode }) {
   return (
-    <button type="button" className={cx(BOX, "flex h-10 cursor-pointer items-center gap-2 text-start aria-expanded:border-accent [&_svg]:size-4 [&_svg]:flex-none")} {...rest}>
+    <button type="button" className={cx(BOX, "flex min-h-10 cursor-pointer items-center gap-2 py-2 text-start aria-expanded:border-accent [&_svg]:size-4 [&_svg]:flex-none")} {...rest}>
       {leading}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      {/* What is chosen in full, on more lines if it must (UX-015). */}
+      <span className="min-w-0 flex-1 break-words">{children}</span>
       <ChevronDown className="text-ink-2" aria-hidden="true" />
     </button>
   );

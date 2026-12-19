@@ -594,7 +594,6 @@
       "preparing": "准备语音",
       "reading": "朗读回答"
     },
-    "part": "，第 {{part}} 部分，共 {{total}} 部分",
     "seconds_other": "{{count}} 秒",
     "failedStep": "{{step}}失败。",
     "errors": {

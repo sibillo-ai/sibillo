@@ -618,7 +618,6 @@
       "preparing": "Pripravovanie hlasu",
       "reading": "Čítanie odpovede"
     },
-    "part": ", časť {{part}} z {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_few": "{{count}} s",
     "seconds_many": "{{count}} s",

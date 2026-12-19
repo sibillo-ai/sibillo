@@ -594,7 +594,6 @@
       "preparing": "กำลังเตรียมเสียง",
       "reading": "กำลังอ่านคำตอบ"
     },
-    "part": ", ส่วนที่ {{part}} จาก {{total}}",
     "seconds_other": "{{count}} วินาที",
     "failedStep": "{{step}} ไม่สำเร็จ",
     "errors": {

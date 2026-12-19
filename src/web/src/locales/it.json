@@ -671,7 +671,6 @@
       "preparing": "Preparazione della voce",
       "reading": "Lettura della risposta"
     },
-    "part": ", parte {{part}} di {{total}}",
     "seconds_one": "{{count}} s",
     "seconds_many": "{{count}} s",
     "seconds_other": "{{count}} s",
@@ -687,7 +686,13 @@
     "request": {
       "internet": "L'assistente chiede di accedere a internet. Rispondi sullo schermo.",
       "other": "C'è una richiesta in attesa sullo schermo: {{tool}}."
-    }
+    },
+    "left": "ancora circa {{time}}",
+    "leftAtLeast": "ancora almeno {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Letto finora"
   },
   "approvals": {
     "title": "Approvazione necessaria",

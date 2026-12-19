@@ -610,7 +610,6 @@
       "preparing": "Припремам глас",
       "reading": "Читам одговор"
     },
-    "part": ", део {{part}} од {{total}}",
     "seconds_one": "{{count}} с",
     "seconds_few": "{{count}} с",
     "seconds_other": "{{count}} с",

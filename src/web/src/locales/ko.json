@@ -594,7 +594,6 @@
       "preparing": "음성 준비 중",
       "reading": "답변 읽는 중"
     },
-    "part": ", {{total}}개 중 {{part}}번째",
     "seconds_other": "{{count}}초",
     "failedStep": "{{step}} 실패했어요.",
     "errors": {
