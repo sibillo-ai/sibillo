@@ -164,8 +164,8 @@ def test_a_request_for_internet_access_is_never_reviewed(
     _, request = asked(
         server, member.token, conversation_id, f"tool:web_search {json.dumps({'query': f'{marker} verdict:reads'})}"
     )
-    assert request["metadata"]["approval"]["reason"] == "internet_access"
-    assert "review" not in request["metadata"]["approval"]
+    assert request["id"].startswith("apr-internet-")
+    assert "review" not in json.dumps(request["metadata"])
     assert _reviews(default_model, marker) == []
 
 
