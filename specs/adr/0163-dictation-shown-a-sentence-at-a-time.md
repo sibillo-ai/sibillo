@@ -29,7 +29,9 @@ real-time models, which few providers and no small local server offer
 
 2. **Each piece is transcribed at once.** A closed piece is sent to the
    transcription model (API-006) while the user goes on speaking. A piece
-   in which no voice was heard is not sent.
+   in which no voice was heard is not sent, unless it is the whole turn: a
+   microphone whose sound the client cannot follow still has its turn
+   transcribed.
 
 3. **The text appears as it is transcribed.** Dictation shows the text of
    the pieces in the message box, in the order they were said, as each one
