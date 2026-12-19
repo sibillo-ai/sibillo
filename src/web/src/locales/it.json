@@ -225,6 +225,7 @@
     "wrote": "Ha scritto un file",
     "ran": "Comando nella sandbox",
     "commandFor": "Comando nella sandbox: {{purpose}}",
+    "ranOnDevice": "Comando su un dispositivo",
     "callRunning": "In corso",
     "callDone": "Completata",
     "asked": "Ti ha chiesto",

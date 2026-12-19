@@ -15,7 +15,7 @@ import { useDevices } from "../device";
 import { useBusy } from "../busy";
 import { useNotify } from "../notices";
 import { BROWSER, loadedSkillOf, savedSkillOf, SKILLS_SECTION } from "../skills";
-import { durationText, folded, previewOf, tally } from "../steps";
+import { durationText, folded, isDeviceCommand, previewOf, tally } from "../steps";
 import { ASK_USER, isPlanning, type LivePart, type LiveRun, poseOf, type RunUsage, toolActivity, useLiveRun } from "../run";
 import { joined, useQueue } from "../queue";
 import { openTemporary } from "../temporary";
@@ -1109,6 +1109,8 @@ function useStepLabel(): (part: Extract<LivePart, { kind: "tool" }>) => string {
     if (part.name.startsWith("browser_")) return t(BROWSER_LABELS[part.name] ?? "activity.browserUsed");
     if (part.name === ASK_USER) return t("activity.asked");
     if (isPlanning(part.name)) return t("activity.planned");
+    // A command on one of the user's devices is never told as the sandbox's (UX-003, DEV-004).
+    if (isDeviceCommand(part.name)) return t("activity.ranOnDevice");
     if (activity === "running") return purpose ? t("activity.commandFor", { purpose }) : t("activity.ran");
     if (activity === "writing") return t("activity.wrote");
     if (activity === "reading") return t("activity.read");

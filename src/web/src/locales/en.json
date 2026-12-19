@@ -224,6 +224,7 @@
     "wrote": "Wrote a file",
     "ran": "Sandbox command",
     "commandFor": "Sandbox command: {{purpose}}",
+    "ranOnDevice": "Command on a device",
     "callRunning": "Running",
     "callDone": "Done",
     "asked": "Asked you",

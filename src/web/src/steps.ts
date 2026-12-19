@@ -28,6 +28,11 @@ const LAST_STEPS = 3;
 const DEVICE_TOOLS = new Set(["current_location", "take_photo", "pick_file", "device_read_file", "device_write_file", "device_edit_file", "device_list_directory", "device_find_files", "device_search_text"]);
 const DEVICE_COMMANDS = new Set(["device_run_command"]);
 
+/** Whether a tool runs a command on one of the user's devices rather than in the sandbox. */
+export function isDeviceCommand(name: string): boolean {
+  return DEVICE_COMMANDS.has(name);
+}
+
 /**
  * What a step's line shows of its call's arguments, after its label. A call to a device shows the device by its
  * name, which `deviceName` gives for an ID, and never its ID.
