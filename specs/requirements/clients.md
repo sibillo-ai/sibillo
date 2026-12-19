@@ -74,7 +74,7 @@ about them in time.
 
 ## UX-005: Voice turns
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e, eval
@@ -118,7 +118,8 @@ they will be spoken (ADR-0040). Clients MUST offer:
   starting. The screen MUST also say, in words, which step the turn is at:
   transcribing, writing the answer, preparing the voice, reading aloud,
   with how long the step has taken, so that a slow step is not taken for a
-  stuck one; and when a step fails, which one and why. The assistant is
+  stuck one, and while it reads aloud, how long the reading of the whole
+  answer still lasts (ADR-0165); and when a step fails, which one and why. The assistant is
   told that its answer will be read aloud, and writes it for listening, no
   shorter and no simpler (ADR-0088).
 
@@ -265,7 +266,7 @@ Rationale: personas P2 and P4.
 
 ## UX-015: Choosing the model
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
@@ -273,7 +274,8 @@ Rationale: personas P2 and P4.
 Clients MUST let the user choose the model of a conversation (MOD-012), and
 tenant admins the default model, among every model of their tenant's
 connections, and search them, with the same picker. For each
-model they MUST show its connection, its name, whether it runs locally or
+model they MUST show its connection, its name in full, wrapped and never
+cut short, since a model's version usually ends it, whether it runs locally or
 remotely (MOD-010), its price when it is paid per token, and whether it can
 only chat, without tools (MOD-014).
 
