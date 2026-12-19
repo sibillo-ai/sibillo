@@ -411,6 +411,8 @@ def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
 ) -> None:
     tenant = default_model.connect(member.tenant_id)
     _speech(server, tenant)
+    # The model's server is shared: only what this test asks for counts.
+    earlier = len(tenant.endpoint.speech("/audio/speech"))
     sign_in(page, member)
     # What the user says asks for an answer written a sentence at a time, over six seconds.
     page.route(
@@ -427,12 +429,12 @@ def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
     # The reading starts while the answer is still being written.
     expect(button).to_have_attribute("data-voice-state", "reading", timeout=5_000)
     assert "Sentence 11 of the answer." not in page.get_by_role("main").inner_text()
-    first = tenant.endpoint.speech("/audio/speech")[0]
+    first = tenant.endpoint.speech("/audio/speech")[earlier]
     assert "Sentence 0 of the answer." in str(first.body["input"])
     assert "Sentence 11" not in str(first.body["input"])
     # Once all of it is written and read, the next turn starts by itself.
     expect(button).to_have_attribute("data-voice-state", "listening", timeout=60_000)
-    said = [str(r.body["input"]) for r in tenant.endpoint.speech("/audio/speech")]
+    said = [str(r.body["input"]) for r in tenant.endpoint.speech("/audio/speech")[earlier:]]
     for index, piece in enumerate(said):
         assert len(piece) <= min(200 * 2**index, 1000), (index, piece)
     # Every sentence once, in order.
