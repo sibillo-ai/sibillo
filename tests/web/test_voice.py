@@ -33,6 +33,24 @@ WATCH_CUES = """() => {
 }"""
 
 
+# A microphone the test speaks into: a tone while it speaks, silence while it pauses (ADR-0163).
+SPOKEN_MICROPHONE = """() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+        const context = new AudioContext();
+        await context.resume();
+        const tone = context.createOscillator();
+        const gain = context.createGain();
+        gain.gain.value = 0;
+        const destination = context.createMediaStreamDestination();
+        tone.connect(gain).connect(destination);
+        tone.start();
+        window.__voice = {speak: () => { gain.gain.value = 0.5; }, pause: () => { gain.gain.value = 0; }};
+        return destination.stream;
+    };
+}"""
+PIECE = r"Heard \d+ bytes of \w+"
+
+
 @pytest.fixture
 def page(page: Page) -> Iterator[Page]:
     """The page, failing its test if the app logs an error, such as audio it may not play."""
@@ -440,3 +458,61 @@ def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
     # Every sentence once, in order.
     heard = re.findall(r"Sentence (\d+) of the answer\.", " ".join(said))
     assert heard == [str(index) for index in range(12)]
+
+
+@pytest.mark.spec("UX-005", "API-006")
+def test_a_dictation_shows_what_was_said_before_each_pause_while_the_user_speaks(
+    page: Page, server: Server, member: Account, default_model: HarnessModel
+) -> None:
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
+    page.add_init_script(SPOKEN_MICROPHONE)
+    sign_in(page, member)
+    # The model's server is shared: only what this test asks for counts.
+    earlier = len(tenant.endpoint.speech("/audio/transcriptions"))
+    box = page.get_by_label("Message")
+    box.fill("Typed first.")
+    page.get_by_role("button", name="Dictate").click()
+    stop = page.get_by_role("button", name="Stop dictating")
+    expect(stop).to_be_visible()
+    page.wait_for_timeout(300)
+    page.evaluate("window.__voice.speak()")
+    page.wait_for_timeout(1_000)
+    page.evaluate("window.__voice.pause()")
+    # After the pause, what was said appears after what was typed, while the user still dictates.
+    expect(box).to_have_value(re.compile(rf"^Typed first\. {PIECE}$"), timeout=10_000)
+    expect(stop).to_be_visible()
+    page.evaluate("window.__voice.speak()")
+    page.wait_for_timeout(1_000)
+    page.evaluate("window.__voice.pause()")
+    page.wait_for_timeout(1_500)
+    # A pause with no voice after it sends nothing; the end of the turn waits only for its last piece.
+    stop.click()
+    expect(box).to_have_value(re.compile(rf"^Typed first\. {PIECE} {PIECE}$"), timeout=10_000)
+    assert len(tenant.endpoint.speech("/audio/transcriptions")[earlier:]) == 2
+    expect(page.get_by_role("main").get_by_role("listitem")).to_have_count(0)
+
+
+@pytest.mark.spec("UX-005", "API-006")
+def test_a_hands_free_turn_shows_what_was_said_before_each_pause_and_sends_all_of_it(
+    page: Page, server: Server, member: Account, default_model: HarnessModel
+) -> None:
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
+    page.add_init_script(SPOKEN_MICROPHONE)
+    sign_in(page, member)
+    button = _hands_free(page)
+    button.click()
+    expect(button).to_have_attribute("data-voice-state", "listening")
+    page.evaluate("window.__voice.speak()")
+    page.wait_for_timeout(1_000)
+    page.evaluate("window.__voice.pause()")
+    # Under the large button, what was said so far, while the turn is open.
+    region = page.get_by_role("region", name="Hands-free")
+    expect(region.get_by_text(re.compile(rf"^{PIECE}$"))).to_be_visible(timeout=10_000)
+    expect(button).to_have_attribute("data-voice-state", "listening")
+    page.evaluate("window.__voice.speak()")
+    page.wait_for_timeout(1_000)
+    button.click()
+    # The turn is all of it, in order.
+    _answer(page, re.compile(rf"Echo: {PIECE} {PIECE}(?! Heard)"))
