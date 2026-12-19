@@ -74,7 +74,7 @@ about them in time.
 
 ## UX-005: Voice turns
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e, eval
@@ -266,7 +266,7 @@ Rationale: personas P2 and P4.
 
 ## UX-015: Choosing the model
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
@@ -730,7 +730,7 @@ Rationale: persona P4; an empty page reads as a broken one.
 
 ## UX-039: The top bar and the way back
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 2
 - **Verification:** e2e
