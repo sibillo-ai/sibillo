@@ -360,7 +360,7 @@ see.
 
 ## CNV-021: A message answers what waits for the user
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration

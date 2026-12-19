@@ -74,7 +74,7 @@ about them in time.
 
 ## UX-005: Voice turns
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e, eval
@@ -174,7 +174,7 @@ Rationale: journey J12.
 
 ## UX-009: Progress and questions during long tasks
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** SHOULD
 - **Phase:** 1
 - **Verification:** e2e
@@ -380,7 +380,7 @@ long answer needs a narrower one.
 
 ## UX-022: Approval prompts
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** e2e
@@ -1027,7 +1027,7 @@ without reading the logs or waiting for a failed run.
 
 ## UX-053: The message box is always there
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
@@ -1052,7 +1052,7 @@ a request was pending, the user could not ask why it was made.
 
 ## UX-054: Messages wait while the assistant works
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** e2e
