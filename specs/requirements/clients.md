@@ -730,7 +730,7 @@ Rationale: persona P4; an empty page reads as a broken one.
 
 ## UX-039: The top bar and the way back
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 2
 - **Verification:** e2e
@@ -753,6 +753,10 @@ settings section the user opens SHOULD show from its top, wherever the
 section open before it was scrolled to. A
 conversation's bar SHOULD keep the model's name and the cost readable: on a
 phone it MAY take a second line for them, where the cost is an amount alone.
+In the settings, what a row or a group shows beside its name, such as a
+connection's state and its count of models, or a button, SHOULD go under
+the name on a phone rather than squeeze the name and its description, such
+as an address, into a narrow column.
 
 Rationale: the model belongs to the conversation rather than to the next
 message; on a phone, a list that covers half the screen cuts the titles
