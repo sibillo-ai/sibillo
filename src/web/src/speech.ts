@@ -226,20 +226,64 @@ export async function synthesize(text: string, signal?: AbortSignal): Promise<Bl
   return response.blob();
 }
 
-/** A recording of the microphone, from start to stop. */
+// A pause of the voice that closes a piece of a turn; past `LONG_PIECE_MS`, a shorter one (ADR-0163).
+const PAUSE_MS = 800;
+const SHORT_PAUSE_MS = 300;
+const LONG_PIECE_MS = 25_000;
+// How often the loudness of the voice is looked at.
+const LISTEN_MS = 50;
+
+/** The two texts, one after the other, as a message box joins them. */
+export function joinedText(before: string, after: string): string {
+  if (!after) return before;
+  return before.trim() ? `${before.trimEnd()} ${after}` : after;
+}
+
+/**
+ * A spoken turn, from start to stop. Each pause of the voice closes a piece of it, which is transcribed at
+ * once; `onText` hears the text of the turn so far, in order, as the pieces return (ADR-0163).
+ */
 export class Recorder {
+  private microphone: MediaStream | null = null;
   private recorder: MediaRecorder | null = null;
   private chunks: Blob[] = [];
+  private type: string | undefined;
+  private timer: number | null = null;
+  // The voice's loudness comes through an audio context of its own: the page's output hears only silence from a
+  // microphone opened after it.
+  private listener: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private heard = false;
+  private quietSince = 0;
+  private pieceSince = 0;
+  private floor = 0.01;
+  private texts: (string | null)[] = [];
+  private transcribing: Promise<void>[] = [];
+  private failure: unknown = null;
+  private onText: ((text: string) => void) | undefined;
 
-  async start(): Promise<void> {
+  async start(onText?: (text: string) => void): Promise<void> {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((candidate) => MediaRecorder.isTypeSupported(candidate));
-    this.chunks = [];
-    this.recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
-    this.recorder.ondataavailable = (event) => {
-      if (event.data.size > 0) this.chunks.push(event.data);
-    };
-    this.recorder.start(250);
+    this.microphone = stream;
+    this.type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((candidate) => MediaRecorder.isTypeSupported(candidate));
+    this.onText = onText;
+    this.texts = [];
+    this.transcribing = [];
+    this.failure = null;
+    this.floor = 0.01;
+    this.record();
+    try {
+      const audio = new AudioContext();
+      this.listener = audio;
+      void audio.resume();
+      this.analyser = audio.createAnalyser();
+      this.analyser.fftSize = 1024;
+      audio.createMediaStreamSource(stream).connect(this.analyser);
+      this.timer = window.setInterval(() => this.listen(), LISTEN_MS);
+    } catch {
+      // Without the loudness of the voice, the turn is one piece.
+      this.analyser = null;
+    }
   }
 
   get recording(): boolean {
@@ -248,21 +292,113 @@ export class Recorder {
 
   /** The microphone's sound while it records, to show it. */
   get stream(): MediaStream | null {
-    return this.recorder?.stream ?? null;
+    return this.microphone;
   }
 
-  /** The recording so far; the microphone is released. */
-  stop(): Promise<Blob> {
+  /** The text of the whole turn, once its last piece is transcribed; the microphone is released. */
+  async stop(): Promise<string> {
+    const last = this.close();
+    // The last piece, if the voice was heard in it, or if it is the whole turn (ADR-0163).
+    if (last !== null && (this.heard || !this.listening() || this.texts.length === 0)) this.transcribe(await last);
+    await Promise.all(this.transcribing);
+    this.release();
+    if (this.failure !== null) throw this.failure;
+    return this.text();
+  }
+
+  /** The turn ends without its text; the microphone is released. */
+  cancel(): void {
+    void this.close();
+    this.release();
+  }
+
+  private record(): void {
+    if (this.microphone === null) return;
+    const chunks: Blob[] = [];
+    const recorder = new MediaRecorder(this.microphone, this.type ? { mimeType: this.type } : undefined);
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
+    };
+    recorder.start(250);
+    this.recorder = recorder;
+    this.chunks = chunks;
+    this.heard = false;
+    this.pieceSince = performance.now();
+    this.quietSince = this.pieceSince;
+  }
+
+  /** Whether the loudness of the voice is followed: without it, a turn is one piece. */
+  private listening(): boolean {
+    return this.analyser !== null && this.listener?.state === "running";
+  }
+
+  private listen(): void {
+    const analyser = this.analyser;
+    if (analyser === null || this.recorder === null) return;
+    const samples = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(samples);
+    let sum = 0;
+    for (const sample of samples) sum += sample * sample;
+    const loudness = Math.sqrt(sum / samples.length);
+    // The room's own noise: down at once, up slowly.
+    this.floor = loudness < this.floor ? loudness : this.floor + (loudness - this.floor) * 0.002;
+    const now = performance.now();
+    if (loudness > Math.max(0.01, this.floor * 3)) {
+      this.heard = true;
+      this.quietSince = now;
+      return;
+    }
+    const pause = now - this.pieceSince > LONG_PIECE_MS ? SHORT_PAUSE_MS : PAUSE_MS;
+    if (this.heard && now - this.quietSince >= pause) {
+      const piece = this.close();
+      this.record();
+      if (piece !== null) void piece.then((recording) => this.transcribe(recording));
+    }
+  }
+
+  /** The piece being recorded, closed: its recording, once it is complete. */
+  private close(): Promise<Blob> | null {
     const recorder = this.recorder;
+    const chunks = this.chunks;
     this.recorder = null;
-    if (recorder === null) return Promise.resolve(new Blob());
+    if (recorder === null || recorder.state === "inactive") return null;
     return new Promise((resolve) => {
-      recorder.onstop = () => {
-        for (const track of recorder.stream.getTracks()) track.stop();
-        resolve(new Blob(this.chunks, { type: recorder.mimeType || "audio/webm" }));
-      };
+      recorder.onstop = () => resolve(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }));
       recorder.stop();
     });
+  }
+
+  /** A piece sent to be transcribed, its place in the turn kept. */
+  private transcribe(recording: Blob): void {
+    const index = this.texts.length;
+    this.texts.push(null);
+    this.transcribing.push(
+      transcribe(recording).then(
+        (said) => {
+          this.texts[index] = said.trim();
+          this.onText?.(this.text());
+        },
+        (error: unknown) => {
+          this.failure ??= error;
+        },
+      ),
+    );
+  }
+
+  /** The text of the pieces transcribed so far, up to the first that is not. */
+  private text(): string {
+    const done = this.texts.findIndex((text) => text === null);
+    return (done < 0 ? this.texts : this.texts.slice(0, done)).filter((text): text is string => Boolean(text)).join(" ");
+  }
+
+  private release(): void {
+    if (this.timer !== null) window.clearInterval(this.timer);
+    this.timer = null;
+    void this.listener?.close().catch(() => undefined);
+    this.listener = null;
+    this.analyser = null;
+    for (const track of this.microphone?.getTracks() ?? []) track.stop();
+    this.microphone = null;
   }
 }
 

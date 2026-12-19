@@ -14,7 +14,7 @@ import { type Pose, Sprite } from "./components/Sprite";
 import { VoiceLevel } from "./components/VoiceLevel";
 import { Button, cx } from "./ui";
 import { VoiceAnswerButton, VoiceButton } from "./ui/Voice";
-import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, speakableSoFar, type SpokenNames, transcribe } from "./speech";
+import { type Cue, playCue, Reader, type ReadingStep, Recorder, silenceUrl, speakable, speakableSoFar, type SpokenNames } from "./speech";
 
 export type VoiceState = "idle" | "listening" | "transcribing" | "waiting" | "reading" | "failed" | "asking";
 
@@ -70,8 +70,9 @@ interface Voice {
   /** What the run in view is doing, for the sprite of hands-free mode (UX-013). */
   showRun: (pose: Pose) => void;
   runPose: Pose;
-  /** The microphone's sound while a hands-free turn is open. */
+  /** The microphone's sound while a hands-free turn is open, and what was said in it so far (ADR-0163). */
   stream: MediaStream | null;
+  heard: string;
   /** The step the hands-free turn is at, and why the last one failed. */
   step: Step | null;
   failure: string | null;
@@ -107,6 +108,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const [reading, setReading] = useState<string | null>(null);
   const [runPose, setRunPose] = useState<Pose>("waiting");
   const [stream, setStream] = useState<MediaStream | null>(null);
+  const [heard, setHeard] = useState("");
   const [step, setStep] = useState<Step | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [asking, setAsking] = useState<SpokenRequest | null>(null);
@@ -188,7 +190,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     playCue("start");
     await new Promise((resolve) => window.setTimeout(resolve, CUE_MS));
     try {
-      await recorder.current.start();
+      setHeard("");
+      await recorder.current.start(setHeard);
       setStream(recorder.current.stream);
       stateRef.current = "listening";
       setState("listening");
@@ -226,7 +229,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     begin("transcribing");
     setStream(null);
     try {
-      const said = (await transcribe(await recorder.current.stop())).trim();
+      const said = (await recorder.current.stop()).trim();
+      setHeard(said);
       const send = senders.current.at(-1);
       if (!said || !send) throw new Error("voice.nothing");
       awaiting.current = true;
@@ -352,7 +356,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     askingRef.current = null;
     setAsking(null);
     stopReading();
-    void recorder.current.stop();
+    recorder.current.cancel();
     go("idle");
     silence.current?.pause();
     silence.current = null;
@@ -445,6 +449,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       showRun: setRunPose,
       runPose,
       stream,
+      heard,
       step,
       failure,
       open,
@@ -460,7 +465,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       readAloud,
       stopReading,
     }),
-    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, step, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
+    [transcription, speech, transcriptionRefused, speechRefused, handsFree, state, cue, press, runPose, stream, heard, step, failure, open, close, register, answering, answered, requested, asking, choose, failed, reading, readAloud, stopReading],
   );
 
   return <VoiceContext.Provider value={voice}>{children}</VoiceContext.Provider>;
@@ -476,6 +481,7 @@ export function HandsFreeOverlay() {
       cue={voice.cue}
       runPose={voice.runPose}
       stream={voice.stream}
+      heard={voice.heard}
       step={voice.step}
       failure={voice.failure}
       asking={voice.asking}
@@ -494,6 +500,7 @@ function HandsFree(props: {
   cue: Cue | null;
   runPose: Pose;
   stream: MediaStream | null;
+  heard: string;
   step: Step | null;
   failure: string | null;
   asking: SpokenRequest | null;
@@ -534,6 +541,10 @@ function HandsFree(props: {
         <Sprite pose={pose} className="h-full max-h-72 w-auto" />
       </div>
       <StepLine state={state} step={props.step} failure={props.failure} />
+      {/* What the user has said so far, a piece at a time while the turn is open (ADR-0163). */}
+      {(state === "listening" || state === "transcribing") && props.heard && (
+        <p className="line-clamp-4 text-center text-reading text-pretty text-ink-2">{props.heard}</p>
+      )}
       <p id="hands-free-hint" className="text-center text-small text-ink-2">
         {t("voice.hint")} {remote ? t("voice.remote", { connection: remote.connection_name }) : t("voice.local")}
       </p>

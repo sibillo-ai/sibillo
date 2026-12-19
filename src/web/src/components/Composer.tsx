@@ -7,7 +7,7 @@ import { hasKeyboard } from "../focus";
 import { findModel, refusedBy, useModels } from "../models";
 import { BudgetWarning } from "./UsageSettings";
 import { type AttachedFile, formatSize, pastedFiles, type useAttachments } from "../workspace";
-import { Recorder, transcribe } from "../speech";
+import { joinedText, Recorder } from "../speech";
 import { VoiceLevel } from "./VoiceLevel";
 import { useVoice, type VoiceMode } from "../voice";
 import { useNotify } from "../notices";
@@ -47,6 +47,8 @@ export function Composer(props: {
   const notify = useNotify();
   const recorder = useRef(new Recorder());
   const [dictation, setDictation] = useState<"off" | "recording" | "preparing">("off");
+  // What the box held before the dictation, which its text follows.
+  const typed = useRef("");
   // A hands-free turn is sent by the message box in view (UX-005).
   const onSend = useRef(props.onSend);
   onSend.current = props.onSend;
@@ -64,7 +66,9 @@ export function Composer(props: {
     if (dictation === "preparing") return;
     if (dictation === "off") {
       try {
-        await recorder.current.start();
+        typed.current = text;
+        // Each piece's text appears as it is transcribed, while the user speaks (ADR-0163).
+        await recorder.current.start((said) => setText(joinedText(typed.current, said)));
         setDictation("recording");
       } catch {
         notify({ kind: "error", title: t("voice.noMicrophone") });
@@ -73,11 +77,9 @@ export function Composer(props: {
     }
     setDictation("preparing");
     try {
-      const said = (await transcribe(await recorder.current.stop())).trim();
-      if (said) {
-        setText((now) => (now.trim() ? `${now.trimEnd()} ${said}` : said));
-        setDictated(true);
-      }
+      const said = (await recorder.current.stop()).trim();
+      setText(joinedText(typed.current, said));
+      if (said) setDictated(true);
     } catch {
       notify({ kind: "error", title: t("voice.notHeard") });
     } finally {
@@ -190,7 +192,9 @@ export function Composer(props: {
         onPaste={paste}
         autoFocus={props.autoFocus === true && hasKeyboard()}
         placeholder={props.placeholder}
-        hidden={dictation !== "off"}
+        // While the user dictates, it shows what was said so far, for reading only.
+        hidden={dictation !== "off" && !text.trim()}
+        readOnly={dictation !== "off"}
       />
       {/* Dictation in the box itself: the voice as it is captured, and how to end it; then the wait (UX-005). */}
       {dictation === "recording" && recorder.current.stream && (
