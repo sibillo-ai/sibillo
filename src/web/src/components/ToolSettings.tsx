@@ -285,11 +285,23 @@ function ApprovalModeGroup() {
         {(["ask", "review"] as const).map((mode) => (
           <label key={mode} className="flex cursor-pointer items-start gap-3 p-4">
             <span className="flex h-6 items-center">
-              <Radio name={name} value={mode} checked={settings.mode === mode} onChange={() => void save({ mode, model: settings.model })} />
+              {/* Named by its title alone; its hint describes it (UX-007). */}
+              <Radio
+                name={name}
+                value={mode}
+                checked={settings.mode === mode}
+                onChange={() => void save({ mode, model: settings.model })}
+                aria-labelledby={`${name}-${mode}`}
+                aria-describedby={`${name}-${mode}-hint`}
+              />
             </span>
             <span className="min-w-0">
-              <span className="block text-body font-semibold">{t(`approvalMode.${mode}`)}</span>
-              <span className="block text-small text-ink-2">{t(`approvalMode.${mode}Hint`)}</span>
+              <span id={`${name}-${mode}`} className="block text-body font-semibold">
+                {t(`approvalMode.${mode}`)}
+              </span>
+              <span id={`${name}-${mode}-hint`} className="block text-small text-ink-2">
+                {t(`approvalMode.${mode}Hint`)}
+              </span>
             </span>
           </label>
         ))}
