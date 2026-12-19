@@ -141,6 +141,7 @@ beyond keeping them configurable and updatable.
 | T-58 | An attacker makes a victim's browser complete a sign-in through the identity provider that the attacker started, so that the victim works in the attacker's account and leaves their data there | X4 | AUTH-003, AUTH-005 |
 | T-59 | A stolen or injected authorization code, or a forged or replayed ID token, signs an attacker in as a user with a linked identity | X4 | AUTH-003, AUTH-006 |
 | T-60 | A user adds remote MCP servers at the tenant's internal origins, or at addresses that resolve to the local network, to probe its services or the host, or to read what they answer | X2 | AGT-019, AGT-029, AGT-041 |
+| T-61 | Injected instructions, or a call's own arguments, mislead the reviewing model into approving a call that changes something or sends data out, which then runs without its user | X1 | AGT-006, AGT-018, AGT-042, MOD-003 |
 
 ## The lethal trifecta in Sibillo
 
@@ -194,6 +195,11 @@ Prompts are never relied upon as a security boundary.
   an origin the instance admin listed, and send MCP requests to any path of
   it; what it answers reaches them only as tools or as the step of a failure
   (AGT-041, T-60, ADR-0157).
+- **A reviewing model that approves.** A tenant that lets a reviewing
+  model approve calls that only read trusts that model's judgment of each
+  call: a model misled by a call's arguments, or simply wrong, lets a call
+  that changes something run without its user. The setting is off by
+  default, and never covers irreversible or physical tools (T-61, ADR-0164).
 - **A device that runs as root.** A device whose owner chose `--root` or
   `--sudo` is administered by any command its user approves; the approval
   shows the command, but a user who approves without reading gives the

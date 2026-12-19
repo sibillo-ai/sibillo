@@ -80,7 +80,8 @@ new entry here first (ADR-0005).
 | Approval default | Whether a tool is allowed or asked when no tool permission says otherwise, declared with its capability classes (AGT-005, ADR-0090). |
 | Untrusted content | Any content not authored by the user or the system: web pages, received emails, external files, sandbox output; in particular the results of tools in the `ingests_untrusted` class and attachments (AGT-003, ADR-0090). |
 | Lethal trifecta | The combination of access to private data, exposure to untrusted content and the ability to communicate externally, which enables data exfiltration through prompt injection. |
-| Approval | An explicit confirmation by the user before a tool call is executed, asked for by an approval request that ends the run with an interrupt (ADR-0033). |
+| Approval | An explicit confirmation by the user before a tool call is executed, asked for by an approval request that ends the run with an interrupt (ADR-0033); a reviewing model may give it for a call that only reads, when the tenant chose so (AGT-042). |
+| Reviewing model | The model a tenant may choose to review approval requests before they reach their user: it approves a call that only reads, and warns of one that looks harmful (AGT-042, ADR-0164). |
 | Allowance | An approval that also covers later calls: internet access for the rest of a turn or in one conversation, or a tool in one conversation (AGT-006, AGT-034, ADR-0090, ADR-0113). |
 | Internet access | A conversation's permission, given by its user, for the assistant to reach the internet: to search the web, to read pages, and to run commands that use the network in its sandbox. An allowance for a turn or a conversation, or a task grant (AGT-034, ADR-0113). |
 | Audit event | A content-free record of a tool call and its approval outcome, visible to the user it acted for (AGT-008, ADR-0090). |

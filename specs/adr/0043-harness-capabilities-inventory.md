@@ -50,7 +50,8 @@ plane, which can reach the household's network.
    - second-model judges of actions (`ApprovalReviewer`, `ToolCallJudge`,
      `TrajectoryJudge`, `Advisor`): a model approving actions can be
      manipulated by the content it judges, which weakens fail-closed
-     approvals;
+     approvals. Superseded in part by ADR-0164: a tenant may let a reviewing
+     model approve calls that only read;
    - code execution in the control plane (`CodeMode`, `IPythonCodeMode`,
      `CapabilityCreation`);
    - `StepPersistence` and `Media`: it records checkpoints but does not
