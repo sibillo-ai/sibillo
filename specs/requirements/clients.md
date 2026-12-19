@@ -30,7 +30,7 @@ goes to (ADR-0126).
 
 ## UX-003: Simple by default, detailed on request
 
-- **Status:** implemented
+- **Status:** accepted
 - **Priority:** SHOULD
 - **Phase:** 1
 - **Verification:** review
@@ -40,11 +40,12 @@ summaries that the user can expand to see full details. Tool activity MUST
 appear where it happened among the answer's text, also while the answer
 streams, and MUST show whether each call is still running or done. A command
 the agent runs in the sandbox MUST say in a few words what it is for, which
-clients show above the command (ADR-0085). When an answer ends and the
-conversation's history takes the place of the streamed answer, nothing of
-the answer MUST disappear, even for a moment. Approval prompts MUST
-nevertheless always show the tool, its arguments and destination in full
-(ADR-0033).
+clients show above the command (ADR-0085). A command the agent runs on one
+of the user's devices MUST be labelled as a command on a device, never as a
+sandbox command (DEV-004). When an answer ends and the conversation's
+history takes the place of the streamed answer, nothing of the answer MUST
+disappear, even for a moment. Approval prompts MUST nevertheless always show
+the tool, its arguments and destination in full (ADR-0033).
 
 Rationale: personas P2 and P4 need clarity; persona P1 needs the details.
 
