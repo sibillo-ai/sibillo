@@ -770,7 +770,7 @@ It never contains content.
 | `tenant_id`, `owner_id` | uuid | the user the request was made for; (`tenant_id`, `owner_id`) references `users` |
 | `conversation_id` | uuid | null for requests outside a conversation; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
 | `run_id` | uuid | null outside a run; (`tenant_id`, `owner_id`, `run_id`) references `runs` on delete set null (`run_id`) |
-| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory`, `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) or `connection_test` (the request of a connection test, for the admin who asked, MOD-025) |
+| `purpose` | text | `run`, `title`, `compaction`, `speech`, `memory`, `delegation` (a delegated run's request, with the delegating run's `run_id`, ADR-0136) `connection_test` (the request of a connection test, for the admin who asked, MOD-025) or `review` (a reviewing model's review of a call, for the user whose run made it, AGT-042) |
 | `provider`, `model` | text | not null; the host of the connection's address and the model's name (MOD-005) |
 | `input_tokens`, `cached_input_tokens`, `cache_write_tokens`, `output_tokens` | bigint | not null, default 0 |
 | `cost` | numeric(20, 10) | null when the price is unknown |
