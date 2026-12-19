@@ -38,6 +38,7 @@ CONTRACT_TABLES = (
     "served_context_windows",
     "connection_statuses",
     "tenant_mcp_settings",
+    "tenant_approval_settings",
     "mcp_servers",
     "mcp_server_tools",
     "mcp_server_events",
@@ -520,6 +521,18 @@ TABLES = [
       servers_allowed boolean NOT NULL DEFAULT true,
       internal_origins text[] NOT NULL DEFAULT '{}' CHECK (cardinality(internal_origins) <= 20),
       updated_at timestamptz NOT NULL
+    )
+    """,
+    # How a household's tool calls are approved, and its reviewing model, or none for its default model (AGT-042,
+    # ADR-0164). A household without a row asks every time.
+    """
+    CREATE TABLE tenant_approval_settings (
+      tenant_id uuid PRIMARY KEY REFERENCES tenants (id),
+      mode text NOT NULL DEFAULT 'ask' CHECK (mode IN ('ask', 'review')),
+      connection_id uuid,
+      model text CHECK (char_length(model) BETWEEN 1 AND 200),
+      updated_at timestamptz NOT NULL,
+      FOREIGN KEY (tenant_id, connection_id) REFERENCES connections (tenant_id, id) ON DELETE SET NULL (connection_id)
     )
     """,
     # Each user's own remote MCP servers (AGT-019, ADR-0064, ADR-0099, ADR-0100, ADR-0157).
@@ -1027,7 +1040,7 @@ TABLES = [
       conversation_id uuid,
       run_id uuid,
       purpose text NOT NULL CHECK (
-        purpose IN ('run', 'title', 'compaction', 'speech', 'memory', 'delegation', 'connection_test')
+        purpose IN ('run', 'title', 'compaction', 'speech', 'memory', 'delegation', 'connection_test', 'review')
       ),
       provider text NOT NULL,
       model text NOT NULL,
@@ -1175,7 +1188,7 @@ TABLES = [
       tool text NOT NULL,
       outcome text NOT NULL
         CHECK (outcome IN ('not_needed', 'allowed', 'approved', 'denied', 'expired', 'refused', 'granted',
-                           'not_granted')),
+                           'not_granted', 'reviewed')),
       scope text CHECK (scope IN ('once', 'turn', 'conversation')),
       reason text
         CHECK (reason IN ('untrusted_content', 'tool_default', 'permission', 'consequential', 'device',
@@ -2225,6 +2238,20 @@ APPLICATION_POLICIES = [
             ),
         )
     ),
+    # Every user's runs read how the household's calls are approved; tenant admins change it (AGT-042, ADR-0164).
+    *(
+        f"CREATE POLICY tenant_approval_settings_app_{operation.lower()} ON tenant_approval_settings"
+        f" FOR {operation} TO sibillo_app {clause}"
+        for operation, clause in (
+            ("SELECT", "USING (tenant_id = app_tenant_id())"),
+            ("INSERT", "WITH CHECK (tenant_id = app_tenant_id() AND app_is_tenant_admin())"),
+            (
+                "UPDATE",
+                "USING (tenant_id = app_tenant_id() AND app_is_tenant_admin())"
+                " WITH CHECK (tenant_id = app_tenant_id() AND app_is_tenant_admin())",
+            ),
+        )
+    ),
     # Users read their own budget, which the gateway checks; tenant admins read and change everyone's (MOD-004,
     # ADR-0145).
     *(
@@ -2356,6 +2383,7 @@ PRIVILEGES = [
     "GRANT SELECT, INSERT ON usage_ledger TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON connections, connection_models TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE ON tenant_mcp_settings TO sibillo_app",
+    "GRANT SELECT, INSERT, UPDATE ON tenant_approval_settings TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE, DELETE ON mcp_servers, mcp_server_tools, mcp_credentials TO sibillo_app",
     "GRANT SELECT, INSERT, DELETE ON mcp_sign_ins TO sibillo_app",
     "GRANT SELECT, INSERT, UPDATE ON served_context_windows, connection_statuses TO sibillo_app",

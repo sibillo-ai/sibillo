@@ -673,7 +673,7 @@ type CapabilityClass = Literal[
 type PermissionSetting = Literal["allow", "ask", "deny"]
 type ApprovalScope = Literal["once", "turn", "conversation"]
 type ApprovalOutcome = Literal[
-    "not_needed", "allowed", "approved", "denied", "expired", "refused", "granted", "not_granted"
+    "not_needed", "allowed", "approved", "denied", "expired", "refused", "granted", "not_granted", "reviewed"
 ]
 type ApprovalReason = Literal[
     "untrusted_content", "tool_default", "permission", "consequential", "device", "task_proposal", "internet_access"
@@ -1247,6 +1247,18 @@ class McpServerList(Response):
 type InternalOrigin = Annotated[
     str, Field(max_length=300, pattern=r"^https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+):[0-9]{1,5}$")
 ]
+
+
+class ApprovalSettings(Request):
+    """How the tenant's tool calls are approved, and its reviewing model (AGT-042, ADR-0164)."""
+
+    mode: Literal["ask", "review"]
+    model: ModelChoice | None
+
+
+class ApprovalSettingsOut(Response):
+    mode: Literal["ask", "review"]
+    model: ModelChoiceOut | None
 
 
 class McpSettings(Request):

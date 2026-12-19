@@ -19,11 +19,11 @@ import uuid
 from typing import Any, cast
 
 from pydantic_ai import RunContext
-from pydantic_ai.capabilities import AbstractCapability
+from pydantic_ai.capabilities import AbstractCapability, durable_operation
 from pydantic_ai.exceptions import ApprovalRequired
 from pydantic_ai.messages import ModelResponse, ToolCallPart
 from pydantic_ai.models import ModelRequestContext
-from pydantic_ai.tools import ToolDefinition
+from pydantic_ai.tools import DeferredToolRequests, DeferredToolResults, ToolDefinition
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -34,6 +34,7 @@ from sibillo_server.gateway import RunDeps
 from sibillo_server.internet import current_allowances
 from sibillo_server.mcp_runs import offered_names as server_tools
 from sibillo_server.mcp_runs import shown
+from sibillo_server.reviews import review_requests, reviewable, verdict
 from sibillo_server.skills import save_preview
 from sibillo_server.task_policy import NOT_GRANTED, Grant, covering, refusal
 from sibillo_server.tool_policy import (
@@ -145,6 +146,21 @@ def offered_names(deps: RunDeps) -> frozenset[str]:
 class Approvals(AbstractCapability[RunDeps]):
     """Takes denied tools away, asks before the calls that need approval, and audits every call."""
 
+    # A stable name: each review by a reviewing model is a durable step of the run under it (ADR-0164).
+    id: str | None = "approvals"
+
+    async def handle_deferred_tool_calls(
+        self, ctx: RunContext[RunDeps], *, requests: DeferredToolRequests
+    ) -> DeferredToolResults | None:
+        # A reviewing model approves the calls that only read, when the tenant chose so (AGT-042, ADR-0164).
+        return await review_requests(ctx, requests, self.review)
+
+    @durable_operation(name="review")
+    async def review(
+        self, ctx: RunContext[RunDeps], connection_id: str, model_name: str, tool_call_id: str, prompt: str
+    ) -> str | None:
+        return await verdict(ctx, connection_id, model_name, tool_call_id, prompt)
+
     async def prepare_tools(self, ctx: RunContext[RunDeps], tool_defs: list[ToolDefinition]) -> list[ToolDefinition]:
         away = denied(ctx.deps.permissions)
         return [tool for tool in tool_defs if tool.name not in away]
@@ -214,7 +230,11 @@ class Approvals(AbstractCapability[RunDeps]):
             # Approved by the user: the call was made by the run the answer continues.
             metadata = cast(dict[str, Any], ctx.tool_call_metadata or {})
             outcome, scope, reason = "approved", metadata.get("scope"), metadata.get("reason")
-            run_id = deps.parent_run_id or run_id
+            if metadata.get("reviewed") is True:
+                # Approved by the reviewing model, in this run, as only reading (AGT-042, ADR-0164).
+                outcome, scope = "reviewed", "once"
+            else:
+                run_id = deps.parent_run_id or run_id
             if reason == "internet_access":
                 # Internet access covers the call's way out, not what else its tool needs, such as the
                 # approval its permission asks for (AGT-002, AGT-034).
@@ -314,6 +334,9 @@ class Approvals(AbstractCapability[RunDeps]):
                 # A proposed task says whether the run holds untrusted content (TSK-006, ADR-0106).
                 if call.tool_name in TASK_PROPOSALS:
                     metadata["untrusted_content"] = untrusted
+                # A reviewing model may review it first, when the tenant chose so (AGT-042, ADR-0164).
+                if reviewable(call.tool_name, decision.request.reason):
+                    metadata["reviewable"] = True
                 raise ApprovalRequired(metadata=metadata)
             else:
                 outcome = "not_needed" if decision.allowed is None else "allowed"

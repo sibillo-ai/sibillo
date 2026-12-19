@@ -91,6 +91,9 @@ def approval_request(requests: DeferredToolRequests, call: Any) -> dict[str, Any
     # A save shows the skill it saves, as its folder was read when it asked (AGT-026, ADR-0124).
     if isinstance(shown, dict) and isinstance(cast(dict[str, Any], shown).get("skill"), dict):
         request["skill"] = cast(dict[str, Any], shown)["skill"]
+    # The reviewing model's verdict on a call it left to the user (AGT-042, ADR-0164).
+    if metadata.get("review") in ("changes", "harmful"):
+        request["review"] = metadata["review"]
     # A proposed task says whether the run that proposed it held untrusted content (TSK-006, ADR-0106).
     if request["reason"] == "task_proposal":
         request["untrusted_content"] = bool(metadata.get("untrusted_content"))

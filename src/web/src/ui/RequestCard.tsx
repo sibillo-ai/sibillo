@@ -124,6 +124,32 @@ export function CodeBlock({ children }: { children: ReactNode }) {
   return <pre className="rounded-md border border-line bg-surface p-3 font-mono text-small break-words whitespace-pre-wrap">{children}</pre>;
 }
 
+/** What is shown only on request, such as a request's details: one press away, and one press to fold (UX-003). */
+export function Disclosure({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const shown = useId();
+  const Chevron = open ? ChevronDown : ChevronRight;
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={open ? shown : undefined}
+        onClick={() => setOpen((was) => !was)}
+        className="-mx-1 flex items-center gap-1 self-start rounded-sm px-1 text-small font-medium text-ink-2 hover:text-ink"
+      >
+        <Chevron className={cx("size-4", !open && "rtl:-scale-x-100")} aria-hidden="true" />
+        {label}
+      </button>
+      {open && (
+        <div id={shown} className="flex flex-col gap-2">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** The steps of a long task under a line that says how far it got (UX-009). */
 export function StepList({ summary, label, children }: { summary: string; label: string; children: ReactNode }) {
   const [open, setOpen] = useState(true);

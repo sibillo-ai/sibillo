@@ -714,7 +714,8 @@
       "inChat": "Allowed in this chat",
       "forTurn": "Allowed for this turn",
       "granted": "Granted to this task",
-      "not_granted": "Not allowed to this task"
+      "not_granted": "Not allowed to this task",
+      "reviewed": "Approved by the reviewing model: it only reads"
     },
     "allowedInChat": "Allowed in this chat",
     "allowedHint": "What you allowed when the assistant asked. Withdraw it and it asks again.",
@@ -732,7 +733,11 @@
       "asked": "The assistant asks for it; its answer says why."
     },
     "details": "Details",
-    "unknownDevice": "A device of yours"
+    "unknownDevice": "A device of yours",
+    "review": {
+      "harmful": "The reviewing model thinks this call could cause harm. Read it carefully before you allow it.",
+      "changes": "The reviewing model thinks this call changes or sends something."
+    }
   },
   "permissions": {
     "title": "Tool permissions",
@@ -1494,5 +1499,18 @@
     "remove": "Remove",
     "files_one": "{{count}} file",
     "files_other": "{{count}} files"
+  },
+  "approvalMode": {
+    "title": "Approving tool calls",
+    "hint": "Calls to devices and MCP servers, and of tools set to Ask, wait for approval. A reviewing model can allow the ones that only read.",
+    "ask": "Always ask",
+    "askHint": "Every call that needs approval waits for its user.",
+    "review": "Auto-approve read-only calls",
+    "reviewHint": "A reviewing model checks each call first. Calls that only read run at once; the others wait for their user, with what it thought, and a warning for any that could cause harm.",
+    "model": "Reviewing model",
+    "modelHint": "Every reviewed call is sent to it: a local model keeps them on your network.",
+    "defaultModel": "The default model",
+    "useDefault": "Use the default model",
+    "warning": "A model can be misled by what it reviews, or simply be wrong, and the calls it allows run without anyone looking. Calls that cannot be undone or act on the physical world, internet access, and tasks always wait for their user."
   }
 }

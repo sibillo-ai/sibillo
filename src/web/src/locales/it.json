@@ -725,7 +725,8 @@
       "inChat": "Consentito in questa chat",
       "forTurn": "Consentito per questo turno",
       "granted": "Concesso a questa attività",
-      "not_granted": "Non concesso a questa attività"
+      "not_granted": "Non concesso a questa attività",
+      "reviewed": "Approvata dal modello revisore: legge soltanto"
     },
     "allowedInChat": "Consentito in questa chat",
     "allowedHint": "Quello che hai consentito quando l'assistente ha chiesto. Se lo revochi, chiederà di nuovo.",
@@ -743,7 +744,11 @@
       "asked": "L'assistente lo chiede; la sua risposta dice perché."
     },
     "details": "Dettagli",
-    "unknownDevice": "Un tuo dispositivo"
+    "unknownDevice": "Un tuo dispositivo",
+    "review": {
+      "harmful": "Il modello revisore pensa che questa chiamata possa causare danni. Leggila con attenzione prima di consentirla.",
+      "changes": "Il modello revisore pensa che questa chiamata modifichi o invii qualcosa."
+    }
   },
   "permissions": {
     "title": "Permessi degli strumenti",
@@ -1522,5 +1527,18 @@
     "files_one": "{{count}} file",
     "files_many": "{{count}} file",
     "files_other": "{{count}} file"
+  },
+  "approvalMode": {
+    "title": "Approvazione delle chiamate agli strumenti",
+    "hint": "Le chiamate ai dispositivi e ai server MCP, e quelle degli strumenti impostati su Chiedi, aspettano un'approvazione. Un modello revisore può consentire quelle che leggono soltanto.",
+    "ask": "Chiedi sempre",
+    "askHint": "Ogni chiamata che richiede un'approvazione aspetta il suo utente.",
+    "review": "Approva automaticamente le chiamate di sola lettura",
+    "reviewHint": "Un modello revisore controlla prima ogni chiamata. Quelle che leggono soltanto partono subito; le altre aspettano il loro utente, con il suo parere, e un avviso per quelle che potrebbero causare danni.",
+    "model": "Modello revisore",
+    "modelHint": "Ogni chiamata controllata viene inviata a questo modello: un modello locale le tiene nella tua rete.",
+    "defaultModel": "Il modello predefinito",
+    "useDefault": "Usa il modello predefinito",
+    "warning": "Un modello può essere ingannato da ciò che controlla, o semplicemente sbagliare, e le chiamate che consente partono senza che nessuno le guardi. Le chiamate irreversibili o che agiscono sul mondo fisico, l'accesso a internet e i task aspettano sempre il loro utente."
   }
 }

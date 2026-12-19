@@ -633,7 +633,7 @@ function Conversation({
               } else sendQueue.current();
             }}
           />
-          {waitsForUser && <p className="px-1 pb-1.5 text-caption text-ink-3">{t("composer.answersRequests")}</p>}
+          {waitsForUser && <p className="px-1 pb-2 text-caption text-ink-3">{t("composer.answersRequests")}</p>}
           <Composer
             onSend={(text, files, voice) => (running ? queue.add({ text, attachments: files, ...(voice ? { voice } : {}) }) : send(text, files, voice))}
             attachments={attachments}

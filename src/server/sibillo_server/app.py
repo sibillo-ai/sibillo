@@ -28,6 +28,7 @@ from sibillo_server import (
     pairing,
     passkeys,
     permissions,
+    reviews,
     runs,
     settings,
     sign_in,
@@ -90,6 +91,7 @@ def create_app(configuration: ApiConfiguration) -> FastAPI:
     app.include_router(budgets.router, prefix=API_PREFIX)
     app.include_router(connections.router, prefix=API_PREFIX)
     app.include_router(mcp_servers.router, prefix=API_PREFIX)
+    app.include_router(reviews.router, prefix=API_PREFIX)
     app.include_router(conversations.router, prefix=API_PREFIX)
     app.include_router(folders.router, prefix=API_PREFIX)
     app.include_router(costs.router, prefix=API_PREFIX)

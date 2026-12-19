@@ -13,6 +13,7 @@ export type Connection = Schemas["Connection"];
 export type ConnectionTest = Schemas["ConnectionTest"];
 export type ModelOption = Schemas["ModelOption"];
 export type ModelChoice = Schemas["ModelChoice"];
+export type ApprovalSettings = Schemas["ApprovalSettings"];
 export type EgressPolicy = Schemas["EgressPolicy"];
 export type EgressPolicies = Schemas["EgressPolicies"];
 export type Folder = Schemas["Folder"];

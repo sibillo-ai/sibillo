@@ -1,7 +1,7 @@
 // Approval requests, at the end of the thread until the user answers them (UX-022, AGT-007, ADR-0090, ADR-0160),
 // and the one request for internet access of a run (AGT-034, ADR-0113).
-import { ChevronDown, ChevronRight, Globe, Server, ShieldAlert, TriangleAlert } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { Globe, Server, ShieldAlert, TriangleAlert } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { ApprovalScope, Interrupt } from "../api/client";
@@ -10,7 +10,7 @@ import { prepareWithApproval, useDevices, useThisDevice } from "../device";
 import { mainArgument } from "../steps";
 import { toolLabel } from "../tools";
 import { Button, cx, Notice } from "../ui";
-import { CodeBlock, Fact, Facts, RequestCard } from "../ui/RequestCard";
+import { CodeBlock, Disclosure, Fact, Facts, RequestCard } from "../ui/RequestCard";
 
 const SCOPE_ORDER: ApprovalScope[] = ["once", "turn", "conversation"];
 
@@ -79,8 +79,6 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
   const request = interrupt.metadata?.approval;
   const timeLeft = useTimeLeft(interrupt.expiresAt);
   const devices = useDevices().data;
-  const [open, setOpen] = useState(false);
-  const details = useId();
   if (interrupt.metadata?.internet_access) return <InternetAccess interrupt={interrupt} />;
   if (!request) return null;
   const args = request.arguments;
@@ -103,6 +101,13 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
       {/* The command, or the argument that tells the call apart, in full: wrapped, never scrolled (ADR-0160). */}
       {main && <pre className="rounded-md border border-line bg-sunken p-3 font-mono text-small break-words whitespace-pre-wrap">{main}</pre>}
       <p className="text-small text-pretty text-ink-2">{t(`approvals.reasons.${request.reason}`)}</p>
+      {/* What the reviewing model thought of a call it left to the user: a warning for one that could cause harm (AGT-042). */}
+      {request.review === "harmful" && (
+        <Notice tone="error" role="alert" icon={<TriangleAlert aria-hidden="true" />}>
+          <span className="font-semibold">{t("approvals.review.harmful")}</span>
+        </Notice>
+      )}
+      {request.review === "changes" && <p className="text-small text-pretty text-ink-2">{t("approvals.review.changes")}</p>}
       {/* A proposed task from a chat with content from elsewhere may come from injected instructions (TSK-006). */}
       {request.reason === "task_proposal" && request.untrusted_content && (
         <Notice tone="error" role="note" icon={<TriangleAlert aria-hidden="true" />}>
@@ -111,33 +116,19 @@ function Request({ interrupt }: { interrupt: Interrupt }) {
       )}
       {timeLeft && <p className="text-small text-ink-2">{timeLeft}</p>}
       {/* The tool's own name, what the call sends and where, and its arguments in full, one press away (UX-003). */}
-      <div className="flex flex-col gap-2">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={open ? details : undefined}
-          onClick={() => setOpen((was) => !was)}
-          className="-mx-1 flex items-center gap-1 self-start rounded-sm px-1 text-small font-medium text-ink-2 hover:text-ink"
-        >
-          {open ? <ChevronDown className="size-4" aria-hidden="true" /> : <ChevronRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />}
-          {t("approvals.details")}
-        </button>
-        {open && (
-          <div id={details} className="flex flex-col gap-2">
-            <p>
-              <code className="font-mono text-small text-ink-2">{request.tool}</code>
-            </p>
-            <Facts>
-              <Fact term={t("approvals.data")} mono>
-                {request.data}
-              </Fact>
-              <Fact term={t("approvals.destination")}>{request.destination}</Fact>
-            </Facts>
-            <p className="text-small font-semibold text-ink-2">{t("approvals.arguments")}</p>
-            <CodeBlock>{JSON.stringify(args, null, 2)}</CodeBlock>
-          </div>
-        )}
-      </div>
+      <Disclosure label={t("approvals.details")}>
+        <p>
+          <code className="font-mono text-small text-ink-2">{request.tool}</code>
+        </p>
+        <Facts>
+          <Fact term={t("approvals.data")} mono>
+            {request.data}
+          </Fact>
+          <Fact term={t("approvals.destination")}>{request.destination}</Fact>
+        </Facts>
+        <p className="text-small font-semibold text-ink-2">{t("approvals.arguments")}</p>
+        <CodeBlock>{JSON.stringify(args, null, 2)}</CodeBlock>
+      </Disclosure>
     </div>
   );
 }
