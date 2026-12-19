@@ -87,7 +87,7 @@ declarations of the tools listed in ADR-0090 as ADR-0113 amends them.
 
 ## AGT-006: Approval for consequential actions
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration
@@ -286,7 +286,7 @@ Rationale: journey J13.
 
 ## AGT-018: Every call to a device or an MCP server is approved
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 1
 - **Verification:** integration, security
@@ -806,7 +806,7 @@ plane (T-21, T-60).
 
 ## AGT-042: A reviewing model may approve calls that only read
 
-- **Status:** accepted
+- **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
 - **Verification:** integration, e2e, security
