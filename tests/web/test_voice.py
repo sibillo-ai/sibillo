@@ -461,6 +461,38 @@ def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
 
 
 @pytest.mark.spec("UX-005", "API-006")
+def test_hands_free_says_how_long_the_reading_of_the_whole_answer_still_lasts(
+    page: Page, server: Server, member: Account, default_model: HarnessModel
+) -> None:
+    tenant = default_model.connect(member.tenant_id)
+    _speech(server, tenant)
+    sign_in(page, member)
+    page.route(
+        "**/v1/speech/transcriptions",
+        lambda route: route.fulfill(
+            status=200, content_type="application/json", body=json.dumps({"text": "sentences:12"})
+        ),
+    )
+    region = page.get_by_role("region", name="Hands-free")
+    button = _hands_free(page)
+    button.click()
+    expect(button).to_have_attribute("data-voice-state", "listening")
+    page.wait_for_timeout(600)
+    button.click()
+    expect(button).to_have_attribute("data-voice-state", "reading", timeout=5_000)
+    status = region.get_by_role("status")
+    # While the answer is still written, the time left counts what is written so far, and says so.
+    expect(status).to_contain_text(re.compile(r"^Reading the answer · at least (\d+ min )?\d+ s left$"))
+    expect(status).not_to_contain_text("part")
+    # How much of the whole answer has been read.
+    progress = region.get_by_role("progressbar", name="Read so far")
+    expect(progress).to_be_visible()
+    assert 0 <= int(progress.get_attribute("aria-valuenow") or "-1") <= 100
+    assert accessibility_violations(page) == []
+    expect(button).to_have_attribute("data-voice-state", "listening", timeout=60_000)
+
+
+@pytest.mark.spec("UX-005", "API-006")
 def test_a_dictation_shows_what_was_said_before_each_pause_while_the_user_speaks(
     page: Page, server: Server, member: Account, default_model: HarnessModel
 ) -> None:

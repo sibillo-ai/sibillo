@@ -1,7 +1,7 @@
-// What an answer sounds like when it is read aloud (UX-005, ADR-0088, ADR-0162).
+// What an answer sounds like when it is read aloud, and how long it still lasts (UX-005, ADR-0088, ADR-0162, ADR-0165).
 import { describe, expect, it } from "vitest";
 
-import { pieces, readingPieces, speakable, speakableSoFar } from "../../../src/web/src/speech";
+import { pieces, readingLeft, readingPieces, roundedLeft, speakable, speakableSoFar } from "../../../src/web/src/speech";
 
 const NAMES = { code: "There is a code block.", table: "There is a table.", image: "There is an image.", diagram: "There is a diagram." };
 
@@ -104,5 +104,36 @@ describe("speakableSoFar", () => {
       expect(now.startsWith(before)).toBe(true);
       before = now;
     }
+  });
+});
+
+describe("readingLeft", () => {
+  it("adds the audio not yet heard to the text not yet spoken, at the pace of the voice so far", () => {
+    // 300 characters took 20 seconds: 15 a second; 600 more take 40, after the 5 seconds still queued.
+    expect(readingLeft({ queued: 5, characters: 600, heard: { characters: 300, seconds: 20 } })).toBe(45);
+    expect(readingLeft({ queued: 0, characters: 600, heard: { characters: 300, seconds: 10 } })).toBe(20);
+  });
+
+  it("guesses 15 characters a second before any audio has arrived", () => {
+    expect(readingLeft({ queued: 0, characters: 150, heard: { characters: 0, seconds: 0 } })).toBe(10);
+  });
+
+  it("is the audio still queued once all the text is audio", () => {
+    expect(readingLeft({ queued: 7.5, characters: 0, heard: { characters: 900, seconds: 60 } })).toBe(7.5);
+  });
+});
+
+describe("roundedLeft", () => {
+  it("rounds up to 5 seconds under a minute, to 10 above", () => {
+    expect(roundedLeft(0.2)).toBe(5);
+    expect(roundedLeft(41)).toBe(45);
+    expect(roundedLeft(45)).toBe(45);
+    expect(roundedLeft(59.5)).toBe(60);
+    expect(roundedLeft(61)).toBe(70);
+    expect(roundedLeft(80)).toBe(80);
+  });
+
+  it("is nothing once nothing is left", () => {
+    expect(roundedLeft(0)).toBe(0);
   });
 });
