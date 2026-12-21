@@ -25,6 +25,18 @@ stays compatible within its major version (API-005).
   restored; an MCP service with a client given by hand needs its new
   callback registered at the service, shown in its settings (ADR-0122).
 
+- Fewer dependencies (ADR-0166): the web app keeps its own files for use
+  without a network with code of its own instead of Workbox, `.mmd` diagrams
+  are drawn by Pele instead of Mermaid, and `to-markdown` replaces
+  `markitdown` in the sandbox (UX-001, ART-002, ART-003, SBX-021). The web
+  app's lock file goes from 813 packages to 366, and the sandbox's Python
+  from 44 to 21. A PDF is now read as text rather than as Markdown.
+- The dependencies with known vulnerabilities are updated, and PostgreSQL
+  goes from 17.6 to 17.12. Migration notes: PostgreSQL 17.12 fixes bugs that
+  could leave the indexes of the text search incomplete; to rebuild them in
+  an existing database, once after the update:
+  `docker compose exec postgres psql -U postgres sibillo -c 'REINDEX INDEX conversations_title_search_idx' -c 'REINDEX INDEX conversation_messages_search_idx'`.
+
 ### Changed
 
 - Smoother conversations (UX-009, UX-022, UX-053, CNV-021, ADR-0160): the
