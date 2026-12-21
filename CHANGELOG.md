@@ -39,6 +39,18 @@ stays compatible within its major version (API-005).
 
 ### Changed
 
+- The API and the database before they freeze (API-005, OPS-005, ADR-0167).
+  Settings changed on one device no longer undo what another one changed
+  meanwhile. Migration notes for clients: `/me/settings`,
+  `/tenant/approvals`, `/tenant/mcp-settings` and `/tenant/speech` are
+  changed with `PATCH` instead of `PUT`, sending only what changes; a
+  workspace says `used_bytes` and `limit_bytes`, its entries `size_bytes`
+  and `modified_at`, and a message's attachments `size_bytes`; starting the
+  sign-in to an MCP server answers `201`. Migration notes for the database:
+  migration 0001 changed again: the database no longer checks the names of
+  tools, two indexes went and four came.
+- A folder of the workspace that holds something other than files, folders
+  and links, such as a named pipe, is listed instead of failing (UX-019).
 - Smoother conversations (UX-009, UX-022, UX-053, CNV-021, ADR-0160): the
   conversation is wider on a computer; the message box stays in view on a
   phone too, while the task list, questions and approval requests scroll
