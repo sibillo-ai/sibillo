@@ -23,7 +23,7 @@ be costly to change:
 - Five constraints of the database list the name of every tool. Each new
   tool would need a migration that writes all of them again.
 - Two indexes repeat the first columns of a unique one, and deleting a
-  conversation reads three whole tables for the rows that refer to it.
+  conversation reads four whole tables for the rows that refer to it.
 
 ## Decision
 
@@ -47,7 +47,8 @@ be costly to change:
    list. A stored name of no tool switches nothing.
 5. **An index for each reference that a deletion follows.** The two
    repeated indexes go; `delegations`, `device_calls` and `task_firings` get
-   one on their conversation.
+   one on their conversation, and `conversations` one on the conversation a
+   fork came from.
 
 ## Consequences
 
