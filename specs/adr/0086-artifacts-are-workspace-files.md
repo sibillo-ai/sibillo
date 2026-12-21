@@ -50,7 +50,8 @@ storage, and is limited by its policy in what it may load.
    frames, WebRTC and DNS prefetching, and a page is served only to a frame.
 4. **Passive rendering for SVG and diagrams:** an image element runs no
    scripts, so SVG files and drawn Mermaid diagrams are shown as images.
-   Mermaid draws in the client with its strict security level.
+   Mermaid draws in the client with its strict security level. Amended by
+   ADR-0166: Pele draws them, without links or images.
 5. **The assistant is told** to make web pages as single self-contained HTML
    files, with no network, and diagrams as Mermaid in `.mmd` files, and to
    show what it made with `offer_download`.
