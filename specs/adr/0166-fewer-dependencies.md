@@ -48,6 +48,10 @@ all of them, and was easier to read in dark.
    a PDF with `pdftotext`. This amends ADR-0080 point 3.
 4. **Packages that nothing uses go.** AG-UI's types come from the API's
    contract like the others; this amends ADR-0067 point 5.
+5. **A fixed version is forced where a package still asks for a vulnerable
+   one**, by an override of `src/web/pnpm-workspace.yaml` that says who asks
+   for which version, until they ask for a fixed one: today KaTeX and parse5,
+   which rehype-katex brings.
 
 ## Consequences
 
