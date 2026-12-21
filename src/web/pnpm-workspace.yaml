@@ -1,3 +1,10 @@
 # Dependencies are installed only once they are at least two weeks old
 # (in minutes), so that a compromised release has time to be caught.
 minimumReleaseAge: 20160
+# Fixed versions of what other packages still ask for in a vulnerable one (ADR-0166). Drop a line once they
+# ask for a fixed version themselves.
+overrides:
+  # rehype-katex and micromark-extension-math ask for 0.16; the same version as the app's own, for its styles.
+  katex: 0.19.1
+  # hast-util-from-html asks for 7 (GHSA-wp8c-jm64-5g84).
+  parse5: 8.1.1
