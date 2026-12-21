@@ -209,5 +209,5 @@ publish its artifacts on a GitHub Release with their checksums, signed for
 the device service (ADR-0149).
 
 Rationale: whoever releases ships code to every installation and every
-device (T-35).
+device (T-63).
 

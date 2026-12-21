@@ -33,7 +33,7 @@ listed among the user's sign-ins (AUTH-004) (ADR-0148).
 
 Rationale: a stranger may try to have a user confirm the code of the
 stranger's machine, which would then receive the user's approved calls
-(T-34).
+(T-62).
 
 ## DEV-002: Outbound connection
 
@@ -285,7 +285,7 @@ approval, and the key's public part published at `https://sibillo.org/sibillo.as
 (ADR-0148, ADR-0149).
 
 Rationale: whoever signs the repositories ships code to every machine that
-installed the packages (T-35).
+installed the packages (T-63).
 
 ## DEV-014: Versions of the device protocol
 

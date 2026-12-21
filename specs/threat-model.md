@@ -76,6 +76,10 @@ beyond keeping them configurable and updatable.
 
 ## Threats and mitigations
 
+An ID names one threat and is never used again. T-62 to T-65 first shared
+the IDs T-34, T-35, T-48 and T-49 with other threats: what ADR-0148 calls
+T-34 is T-62, and what ADR-0148 and ADR-0149 call T-35 is T-63.
+
 | ID | Threat | Adversary | Mitigations |
 |---|---|---|---|
 | T-01 | A user reads or modifies another user's private data through the API | X2 | TEN-003, TEN-004, TEN-005, TEN-006, TEN-007 |
@@ -94,7 +98,7 @@ beyond keeping them configurable and updatable.
 | T-14 | Unauthenticated access or account takeover through the exposed endpoint | X4 | AUTH-001, AUTH-002, AUTH-003, AUTH-004, AUTH-005, AUTH-006, AUTH-007, AUTH-010, OPS-003 |
 | T-15 | Resource exhaustion: a sandbox, a user or anyone who reaches the instance consumes all CPU, memory, disk or model budget | X2, X3, X4 | SBX-011, SBX-016, MOD-004, API-009, AUTH-006 |
 | T-16 | Malicious pull request or compromised CI action injects code or steals secrets | X5 | REPO-001, REPO-002, REPO-005, REPO-007, REPO-008, REPO-012 |
-| T-17 | Tampered release images | X5 | REPO-012; OPS-007, still a draft: there is no release workflow yet, and images are built from source |
+| T-17 | Tampered release images | X5 | OPS-007, REPO-012, REPO-014; T-55 is the same threat to an installation that pulls the images |
 | T-18 | The host egress rules disappear (firewall reload, reboot, manual change) while sandboxes run, leaving them unfiltered | — | SBX-015, OPS-002 |
 | T-19 | Run data stored by the durable execution engine, outside row-level security, is read across users or tenants, or survives deletion | X2 | TEN-009 |
 | T-20 | A client forges or replays approval decisions to run tools the user did not approve | X2, X4 | AGT-012, AUTH-004 |
@@ -116,8 +120,8 @@ beyond keeping them configurable and updatable.
 | T-45 | Injected instructions read in one conversation reach another, unseen, when the assistant searches or reads the user's earlier conversations | X1 | AGT-003, AGT-004, AGT-032, AGT-033 |
 | T-46 | Injected instructions make the assistant ask for internet access, again and again or at a moment the user expects it, so that what the conversation holds can then be sent out | X1 | AGT-034, SBX-024, UX-022, UX-041 |
 | T-47 | Code in a sandbox reaches the sandbox engine's container runtime or the network guard over the network, and takes over the engine, which is privileged | X3 | SBX-005, SBX-015, SBX-025 |
-| T-48 | A member, or injected instructions in their conversations and tasks, spend the tenant's money at a provider or keep its own models busy without bound | X1, X2 | MOD-004, MOD-006 |
-| T-49 | A tenant admin learns what a member talks about from their usage, or deletes a member's data while the member still uses it | X2 | AUTH-014, MOD-021, TEN-007 |
+| T-64 | A member, or injected instructions in their conversations and tasks, spend the tenant's money at a provider or keep its own models busy without bound | X1, X2 | MOD-004, MOD-006 |
+| T-65 | A tenant admin learns what a member talks about from their usage, or deletes a member's data while the member still uses it | X2 | AUTH-014, MOD-021, TEN-007 |
 | T-48 | Injected instructions read by a delegated run reach the delegating run through its report, or travel from the delegating run into a delegated run through its brief, unseen, and lead it to send data out | X1 | AGT-003, AGT-004, AGT-037 |
 | T-49 | Injected instructions use a delegated run, which nobody watches, to make calls that the delegating run would have had to ask the user for | X1 | AGT-006, AGT-036 |
 | T-50 | Injected instructions in a page make the assistant act on a site through the browser: fill and send its forms, follow its links, or post where no sign-in is needed, with what the conversation holds | X1 | AGT-003, AGT-034, AGT-039, SBX-024, SBX-026 |
@@ -133,8 +137,8 @@ beyond keeping them configurable and updatable.
 | T-31 | A tenant admin uses connection tests to probe the local network, or to read what internal services answer, through the details of failed steps | X2 | MOD-009, MOD-013 |
 | T-32 | A dependency or an asset of the web app contacts a third party at run time, telling it who uses the instance and when, or making the instance depend on it | X5 | OBS-001, OBS-006 |
 | T-33 | Injected instructions plant files or programs in a sandbox that steer or attack later runs, and are carried into backups | X1 | SBX-001, SBX-018, SBX-019, OPS-006, AGT-003, AGT-022 |
-| T-34 | A stranger has a user confirm the pairing code of the stranger's machine, which then receives the user's approved calls and answers them, or guesses a code that someone else's machine shows | X4 | DEV-001, UX-047 |
-| T-35 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013, REPO-014 |
+| T-62 | A stranger has a user confirm the pairing code of the stranger's machine, which then receives the user's approved calls and answers them, or guesses a code that someone else's machine shows | X4 | DEV-001, UX-047 |
+| T-63 | A tampered package of the device service, or a leaked key of its repositories, runs an attacker's code on every machine that installed it, often as root | X5 | DEV-012, DEV-013, REPO-014 |
 | T-55 | A tampered image of the instance, published under the project's name or a moved tag, runs an attacker's code on every installation that pulls it | X5 | OPS-007, OPS-012, REPO-012, REPO-014 |
 | T-56 | Another account or process of a paired device emits events, or a script quotes a log line or a file name an attacker wrote into an event's data, so that the owner's tasks act on injected instructions | X1 | DEV-010, DEV-015, TSK-004, TSK-005, AGT-003 |
 | T-57 | Whoever holds a user's session or password for a while links an identity of their own at the identity provider, and keeps signing in after the session is revoked or the account reset | X2, X4 | AUTH-003, AUTH-013, AUTH-015, UX-050 |
@@ -176,7 +180,7 @@ Prompts are never relied upon as a security boundary.
   images by tag, verified by their signature only when its operator runs
   `cosign verify`; whoever could publish under the project's name could
   publish a new digest as well (T-55, ADR-0149). A subkey that leaks signs
-  packages until it is revoked from the offline primary key (T-35).
+  packages until it is revoked from the offline primary key (T-63).
 - **No warning of a security release.** Sibillo never checks for new
   versions; its administrator must look (UX-048, ADR-0149).
 - **The identity provider vouches for linked users.** Whoever controls the
@@ -206,7 +210,7 @@ Prompts are never relied upon as a security boundary.
   model, and whoever injected it, the machine (DEV-007, ADR-0148).
 - **A pairing code confirmed by mistake.** The confirmation shows where the
   request came from and warns, but a user who confirms a code a stranger
-  dictated pairs the stranger's machine until they revoke it (T-34,
+  dictated pairs the stranger's machine until they revoke it (T-62,
   ADR-0148).
 - **Nothing deletes a tenant yet.** A tenant admin deletes a disabled
   account with everything of its user, their audit events and ledger
