@@ -24,7 +24,7 @@ import pytest
 from psycopg import sql
 
 ROOT = Path(__file__).resolve().parents[2]
-POSTGRES_IMAGE = "postgres:17.6"
+POSTGRES_IMAGE = "postgres:17.12"
 DATABASE_NAME = "sibillo"
 MIGRATION_TIMEOUT_SECONDS = 300
 # The database's options in the initialization of the database contract: a locale that never changes (ADR-0156).
