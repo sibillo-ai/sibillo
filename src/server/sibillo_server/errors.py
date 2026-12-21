@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger(__name__)
@@ -138,6 +139,20 @@ def invalid(location: str, code: str) -> ApiError:
     return ApiError(
         422, "request.validation_failed", "Validation failed", errors=[{"location": location, "code": code}]
     )
+
+
+def present(body: BaseModel, required: Collection[str] = ()) -> set[str]:
+    """What a request that changes some settings names; it names something, and `required` ones are never null.
+
+    What it leaves out stays as it is (API-005, ADR-0167).
+    """
+    names = body.model_fields_set
+    if not names:
+        raise invalid("/", "empty")
+    for name in required:
+        if name in names and getattr(body, name) is None:
+            raise invalid(f"/{name}", "null")
+    return names
 
 
 def validation_failed(errors: list[dict[str, str]]) -> JSONResponse:

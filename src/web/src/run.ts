@@ -17,7 +17,7 @@ export type LivePart =
 export interface LiveRun {
   runId: string;
   userText: string | null;
-  attachments?: { path: string; size: number }[];
+  attachments?: { path: string; size_bytes: number }[];
   parts: LivePart[];
   status: "running" | "finished" | "failed";
   // Whether it finished asking the user: a question or an approval request (UX-041).

@@ -97,25 +97,28 @@ async def get_approval_settings(identity: Authenticated, engine: Engine) -> sche
         return _settings_out(await settings_of(connection))
 
 
-@router.put("/tenant/approvals", response_model=schemas.ApprovalSettingsOut)
-async def set_approval_settings(
-    body: schemas.ApprovalSettings, identity: Authenticated, engine: Engine
+@router.patch("/tenant/approvals", response_model=schemas.ApprovalSettingsOut)
+async def update_approval_settings(
+    body: schemas.UpdateApprovalSettingsRequest, identity: Authenticated, engine: Engine
 ) -> schemas.ApprovalSettingsOut:
     if not identity.tenant_admin:
         raise errors.permission_denied()
+    present = errors.present(body, required=("mode",))
+    # What the request leaves out stays (API-005, ADR-0167).
+    changed = [*(["mode"] if "mode" in present else []), *(["connection_id", "model"] if "model" in present else [])]
+    assignments = ", ".join(f"{name} = EXCLUDED.{name}" for name in changed)
     async with transaction(engine, identity) as connection:
         if body.model is not None and not await offered(connection, body.model):
             raise errors.invalid("/model", "not_offered")
         await connection.execute(
             text(
-                "INSERT INTO tenant_approval_settings (tenant_id, mode, connection_id, model, updated_at)"
+                "INSERT INTO tenant_approval_settings (tenant_id, mode, connection_id, model, updated_at)"  # noqa: S608
                 " VALUES (:tenant, :mode, :connection, :model, now()) ON CONFLICT (tenant_id) DO UPDATE"
-                " SET mode = EXCLUDED.mode, connection_id = EXCLUDED.connection_id, model = EXCLUDED.model,"
-                " updated_at = now()"
+                f" SET {assignments}, updated_at = now()"
             ),
             {
                 "tenant": identity.tenant_id,
-                "mode": body.mode,
+                "mode": body.mode or "ask",
                 "connection": None if body.model is None else body.model.connection_id,
                 "model": None if body.model is None else body.model.model,
             },

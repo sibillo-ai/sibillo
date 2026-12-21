@@ -104,67 +104,6 @@ PRIVATE_TABLES = (
     "device_calls",
     "device_events",
 )
-# The tools a user can switch off, every tool by its name (CNV-013, ADR-0081, ADR-0087).
-TOOL_NAMES = (
-    "ARRAY["
-    "'web_search', "
-    "'read_page', "
-    "'request_internet_access', "
-    "'browser_goto', "
-    "'browser_markdown', "
-    "'browser_tree', "
-    "'browser_links', "
-    "'browser_interactive_elements', "
-    "'browser_find_element', "
-    "'browser_click', "
-    "'browser_fill', "
-    "'browser_press', "
-    "'browser_select_option', "
-    "'browser_set_checked', "
-    "'browser_hover', "
-    "'browser_scroll', "
-    "'browser_wait_for_selector', "
-    "'browser_wait_for_state', "
-    "'browser_evaluate', "
-    "'browser_extract', "
-    "'browser_run', "
-    "'browser_download', "
-    "'browser_get_url', "
-    "'browser_popups', "
-    "'browser_page_tools', "
-    "'browser_call_page_tool', "
-    "'run_command', "
-    "'start_command', "
-    "'check_command', "
-    "'stop_command', "
-    "'read_file', "
-    "'write_file', "
-    "'edit_file', "
-    "'create_directory', "
-    "'list_directory', "
-    "'find_files', "
-    "'search_files', "
-    "'file_info', "
-    "'offer_download', "
-    "'ask_user_question', "
-    "'write_plan', "
-    "'read_plan', "
-    "'add_task', "
-    "'update_task_status', "
-    "'update_task_statuses', "
-    "'remove_task', "
-    "'remember', "
-    "'update_memory', "
-    "'forget', "
-    "'save_skill', "
-    "'propose_task', "
-    "'update_task', "
-    "'list_tasks', "
-    "'search_conversations', "
-    "'read_conversation', "
-    "'delegate'"
-    "]"
-)
 # The capability classes of tools (AGT-005, ADR-0012).
 CAPABILITY_CLASSES = (
     "ARRAY['reads_private_data', 'ingests_untrusted', 'external_communication', 'irreversible', 'physical']"
@@ -261,7 +200,6 @@ TABLES = [
       FOREIGN KEY (tenant_id, user_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE
     )
     """,
-    "CREATE INDEX device_sessions_user_idx ON device_sessions (tenant_id, user_id)",
     # The device connections of a user's connected devices (DEV-002, ADR-0147).
     """
     CREATE TABLE device_connections (
@@ -600,7 +538,7 @@ TABLES = [
     )
     """,
     # A user's tasks, which start conversations on their own (TSK-001, ADR-0106).
-    f"""
+    """
     CREATE TABLE tasks (
       id uuid PRIMARY KEY,
       tenant_id uuid NOT NULL,
@@ -610,9 +548,9 @@ TABLES = [
       connection_id uuid,
       model text CHECK (model <> ''),
       reasoning text NOT NULL DEFAULT 'on' CHECK (reasoning IN ('off', 'on', 'deep')),
-      disabled_tools text[] NOT NULL DEFAULT '{{}}' CHECK (disabled_tools <@ {TOOL_NAMES}),
-      disabled_skills text[] NOT NULL DEFAULT '{{}}',
-      disabled_servers uuid[] NOT NULL DEFAULT '{{}}',
+      disabled_tools text[] NOT NULL DEFAULT '{}',
+      disabled_skills text[] NOT NULL DEFAULT '{}',
+      disabled_servers uuid[] NOT NULL DEFAULT '{}',
       uses_memory boolean NOT NULL DEFAULT false,
       -- The grant of internet access (TSK-004, AGT-034, ADR-0113).
       internet_access boolean NOT NULL DEFAULT false,
@@ -767,31 +705,31 @@ TABLES = [
     )
     """,
     # A user's defaults for their conversations (CNV-013, CNV-014, ADR-0081).
-    f"""
+    """
     CREATE TABLE user_settings (
       tenant_id uuid NOT NULL,
       owner_id uuid NOT NULL,
       connection_id uuid,
       model text CHECK (model <> ''),
       reasoning text CHECK (reasoning IN ('off', 'on', 'deep')),
-      disabled_tools text[] NOT NULL DEFAULT '{{}}' CHECK (disabled_tools <@ {TOOL_NAMES}),
+      disabled_tools text[] NOT NULL DEFAULT '{}',
       -- The remote MCP servers that are off, without a reference (AGT-029, ADR-0099).
-      disabled_servers uuid[] NOT NULL DEFAULT '{{}}',
+      disabled_servers uuid[] NOT NULL DEFAULT '{}',
       base_instructions text,
       additional_instructions text,
       -- The preferred language, a BCP 47 language tag (I18N-003, ADR-0103).
       language text CHECK (
-        length(language) <= 35 AND language ~ '^[a-z]{{2,3}}(-[A-Z][a-z]{{3}})?(-([A-Z]{{2}}|[0-9]{{3}}))?$'
+        length(language) <= 35 AND language ~ '^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$'
       ),
       memory_enabled boolean NOT NULL DEFAULT true,
-      disabled_builtin_skills text[] NOT NULL DEFAULT '{{}}',
+      disabled_builtin_skills text[] NOT NULL DEFAULT '{}',
       updated_at timestamptz NOT NULL,
       PRIMARY KEY (tenant_id, owner_id),
       FOREIGN KEY (tenant_id, owner_id) REFERENCES users (tenant_id, id) ON DELETE CASCADE,
       FOREIGN KEY (tenant_id, connection_id) REFERENCES connections (tenant_id, id) ON DELETE SET NULL (connection_id)
     )
     """,
-    f"""
+    """
     CREATE TABLE conversations (
       id uuid PRIMARY KEY,
       tenant_id uuid NOT NULL,
@@ -810,14 +748,14 @@ TABLES = [
       model text CHECK (model <> ''),
       -- Its settings and its own instructions (CNV-013, CNV-014, ADR-0081).
       reasoning text NOT NULL DEFAULT 'on' CHECK (reasoning IN ('off', 'on', 'deep')),
-      disabled_tools text[] NOT NULL DEFAULT '{{}}' CHECK (disabled_tools <@ {TOOL_NAMES}),
+      disabled_tools text[] NOT NULL DEFAULT '{}',
       -- The skills off in it, by name (AGT-017, ADR-0096).
-      disabled_skills text[] NOT NULL DEFAULT '{{}}',
+      disabled_skills text[] NOT NULL DEFAULT '{}',
       -- The remote MCP servers off in it, without a reference (AGT-029, ADR-0099).
-      disabled_servers uuid[] NOT NULL DEFAULT '{{}}',
+      disabled_servers uuid[] NOT NULL DEFAULT '{}',
       -- What its user allowed by answering approval requests (AGT-004, AGT-006, ADR-0090).
       allowed_internet_access boolean NOT NULL DEFAULT false,
-      allowed_tools text[] NOT NULL DEFAULT '{{}}' CHECK (allowed_tools <@ {TOOL_NAMES}),
+      allowed_tools text[] NOT NULL DEFAULT '{}',
       -- A rewind deleted untrusted content, which its task list and workspace may still carry (ADR-0123).
       leftovers_untrusted boolean NOT NULL DEFAULT false,
       base_instructions text,
@@ -932,6 +870,7 @@ TABLES = [
     )
     """,
     "CREATE INDEX device_calls_session_idx ON device_calls (session_id, status)",
+    "CREATE INDEX device_calls_conversation_idx ON device_calls (conversation_id)",
     # The device events a paired device delivered, kept 30 days, at most 100 (DEV-010, DEV-016, ADR-0150).
     """
     CREATE TABLE device_events (
@@ -969,6 +908,7 @@ TABLES = [
     "CREATE INDEX conversations_active_run_idx ON conversations (active_run_id)",
     "CREATE INDEX conversations_list_idx ON conversations (owner_id, last_message_at DESC)",
     "CREATE INDEX conversations_folder_idx ON conversations (folder_id)",
+    "CREATE INDEX conversations_forked_from_idx ON conversations (forked_from_conversation_id)",
     "CREATE INDEX conversations_title_search_idx ON conversations USING gin (to_tsvector('simple', title))",
     "CREATE INDEX conversations_approvals_expire_idx ON conversations (approvals_expire_at)",
     """
@@ -1031,7 +971,7 @@ TABLES = [
         REFERENCES runs (tenant_id, owner_id, conversation_id, id) ON DELETE CASCADE
     )
     """,
-    "CREATE INDEX delegations_run_idx ON delegations (run_id)",
+    "CREATE INDEX delegations_conversation_idx ON delegations (conversation_id)",
     """
     CREATE TABLE usage_ledger (
       id uuid PRIMARY KEY,
@@ -1126,6 +1066,7 @@ TABLES = [
     )
     """,
     "CREATE INDEX task_firings_task_created_at_idx ON task_firings (task_id, created_at)",
+    "CREATE INDEX task_firings_conversation_idx ON task_firings (conversation_id)",
     "CREATE UNIQUE INDEX task_firings_one_running_idx ON task_firings (task_id) WHERE status = 'running'",
     # A tenant admin's settings of tools for each user (AGT-002, ADR-0090).
     f"""
@@ -1134,7 +1075,7 @@ TABLES = [
       user_id uuid NOT NULL,
       subject_kind text NOT NULL CHECK (subject_kind IN ('tool', 'class')),
       subject text NOT NULL CHECK (
-        (subject_kind = 'tool' AND subject = ANY({TOOL_NAMES}))
+        (subject_kind = 'tool' AND subject <> '')
         OR (subject_kind = 'class' AND subject = ANY({CAPABILITY_CLASSES}))
       ),
       setting text NOT NULL CHECK (setting IN ('allow', 'ask', 'deny')),

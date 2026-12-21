@@ -56,7 +56,7 @@ export interface StartRun {
   runId: string;
   text: string;
   // Files already uploaded to the workspace's `uploads/` (CNV-017).
-  attachments?: { path: string; size: number }[];
+  attachments?: { path: string; size_bytes: number }[];
   parentRunId?: string;
   // Answers to the pending interrupts, in place of a message (AGT-015, ADR-0083).
   resume?: ResumeEntry[];

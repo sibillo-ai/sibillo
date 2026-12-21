@@ -558,6 +558,13 @@ class SpeechSettings(Request):
     speech: SpeechChoice | None
 
 
+class UpdateSpeechSettingsRequest(Request):
+    """The tenant's speech models to change; null takes one away (API-006, ADR-0088, ADR-0167)."""
+
+    transcription: ModelChoice | None = None
+    speech: SpeechChoice | None = None
+
+
 # A data egress policy: every model, or only local ones (MOD-003, ADR-0091).
 type EgressPolicy = Literal["any", "local_only"]
 
@@ -755,17 +762,15 @@ type Instructions = Annotated[str, Field(max_length=20000, pattern=r"^[^\x00]*$"
 type LanguageTag = Annotated[str, Field(max_length=35, pattern=r"^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$")]
 
 
-class UserSettings(Request):
-    """A user's defaults for their conversations (CNV-013, CNV-014)."""
+class UpdateUserSettingsRequest(Request):
+    """The user's defaults for their conversations to change (CNV-013, CNV-014, I18N-003, ADR-0167)."""
 
-    model: ModelChoice | None
-    reasoning: Reasoning | None
-    disabled_tools: DisabledTools
-    # Optional: leaving it out keeps none off (AGT-029).
-    disabled_servers: DisabledServers = Field(default_factory=list[uuid.UUID])
-    base_instructions: Instructions | None
-    additional_instructions: Instructions | None
-    # The preferred language; leaving it out sets none (I18N-003).
+    model: ModelChoice | None = None
+    reasoning: Reasoning | None = None
+    disabled_tools: DisabledTools | None = None
+    disabled_servers: DisabledServers | None = None
+    base_instructions: Instructions | None = None
+    additional_instructions: Instructions | None = None
     language: LanguageTag | None = None
 
 
@@ -1002,16 +1007,16 @@ class RunInput(BaseModel):
 
 
 class WorkspaceSummary(Response):
-    size: int
-    quota: int
+    used_bytes: int
+    limit_bytes: int
 
 
 class WorkspaceEntry(Response):
     name: str
     path: str
-    type: Literal["file", "folder", "link"]
-    size: int
-    modified: Timestamp
+    type: Literal["file", "folder", "link", "other"]
+    size_bytes: int
+    modified_at: Timestamp
 
 
 class WorkspaceFolder(Response):
@@ -1249,11 +1254,11 @@ type InternalOrigin = Annotated[
 ]
 
 
-class ApprovalSettings(Request):
-    """How the tenant's tool calls are approved, and its reviewing model (AGT-042, ADR-0164)."""
+class UpdateApprovalSettingsRequest(Request):
+    """How the tenant's tool calls are approved, and its reviewing model (AGT-042, ADR-0164, ADR-0167)."""
 
-    mode: Literal["ask", "review"]
-    model: ModelChoice | None
+    mode: Literal["ask", "review"] | None = None
+    model: ModelChoice | None = None
 
 
 class ApprovalSettingsOut(Response):
@@ -1261,9 +1266,9 @@ class ApprovalSettingsOut(Response):
     model: ModelChoiceOut | None
 
 
-class McpSettings(Request):
-    servers_allowed: bool
-    internal_origins: Annotated[list[InternalOrigin], Field(max_length=20)]
+class UpdateMcpSettingsRequest(Request):
+    servers_allowed: bool | None = None
+    internal_origins: Annotated[list[InternalOrigin], Field(max_length=20)] | None = None
 
 
 class McpSettingsOut(Response):

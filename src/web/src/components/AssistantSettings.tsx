@@ -2,10 +2,10 @@
 // ADR-0081, ADR-0103).
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { api, unwrap, type Allowances, type Conversation, type ModelChoice, type Reasoning, type ToolName, type UserSettings, type UserSettingsView } from "../api/client";
+import { api, unwrap, type Allowances, type Conversation, type ModelChoice, type Reasoning, type ToolName, type UserSettingsChanges, type UserSettingsView } from "../api/client";
 import { updateConversation } from "../conversations";
 import { languageOptions } from "../languages";
 import { findModel, useModels } from "../models";
@@ -254,21 +254,29 @@ function AssistantForm({ view }: { view: UserSettingsView }) {
   const tenantModel = findModel(models.data?.items, models.data?.default);
   const queries = useQueryClient();
   const notify = useNotify();
-  const { built_in_base_instructions: builtIn, ...stored } = view;
+  const builtIn = view.built_in_base_instructions;
   // The form's own copy, so that a choice shows at once.
-  const [settings, setSettings] = useState<UserSettings>(stored);
+  const [settings, setSettings] = useState(view);
   const reasons = useReasons(settings.model);
   const [base, setBase] = useState(settings.base_instructions ?? builtIn);
   const [additional, setAdditional] = useState(settings.additional_instructions ?? "");
   const [saved, setSaved] = useState(false);
   const { busy, run } = useBusy();
+  // The last change sent: the answer to an earlier one does not show over it.
+  const lastSave = useRef(0);
 
-  async function save(changes: Partial<UserSettings>) {
-    const body = { ...settings, ...changes };
-    setSettings(body);
+  /** Sends only what changed: another device may have changed the rest since it was read (API-005, ADR-0167). */
+  async function save(changes: UserSettingsChanges) {
+    const turn = ++lastSave.current;
+    setSettings({ ...settings, ...changes });
     try {
-      const updated = unwrap(await api.PUT("/me/settings", { body }));
+      const updated = unwrap(await api.PATCH("/me/settings", { body: changes }));
+      if (turn !== lastSave.current) return true;
       queries.setQueryData(SETTINGS, updated);
+      setSettings(updated);
+      // A prompt changed elsewhere shows, unless this form holds a text of its own that is not saved yet.
+      setBase((text) => (own(text, builtIn) === settings.base_instructions ? (updated.base_instructions ?? builtIn) : text));
+      setAdditional((text) => (own(text, "") === settings.additional_instructions ? (updated.additional_instructions ?? "") : text));
       return true;
     } catch {
       setSettings(settings);
@@ -278,7 +286,12 @@ function AssistantForm({ view }: { view: UserSettingsView }) {
   }
 
   async function savePrompts() {
-    setSaved(await save({ base_instructions: own(base, builtIn), additional_instructions: own(additional, "") }));
+    const written = { base_instructions: own(base, builtIn), additional_instructions: own(additional, "") };
+    const changes: UserSettingsChanges = {
+      ...(written.base_instructions === settings.base_instructions ? {} : { base_instructions: written.base_instructions }),
+      ...(written.additional_instructions === settings.additional_instructions ? {} : { additional_instructions: written.additional_instructions }),
+    };
+    setSaved(Object.keys(changes).length === 0 || (await save(changes)));
   }
 
   return (
@@ -293,11 +306,11 @@ function AssistantForm({ view }: { view: UserSettingsView }) {
           />
         </Row>
         <OwnEgressSwitch />
-        <LanguageField value={settings.language ?? null} onChange={(language) => void save({ language })} />
+        <LanguageField value={settings.language} onChange={(language) => void save({ language })} />
         <ReasoningField value={settings.reasoning ?? "on"} onChange={(reasoning) => void save({ reasoning })} reasons={reasons} />
       </Card>
       <ToolSwitches disabled={settings.disabled_tools} onChange={(disabled_tools) => void save({ disabled_tools })}>
-        <Servers off={settings.disabled_servers ?? []} onChange={(disabled_servers) => void save({ disabled_servers })} />
+        <Servers off={settings.disabled_servers} onChange={(disabled_servers) => void save({ disabled_servers })} />
       </ToolSwitches>
       <Card rows>
         <AdditionalPrompt

@@ -1261,12 +1261,13 @@ async def speech_settings(connection: AsyncConnection) -> schemas.SpeechSettings
     )
 
 
-@router.put("/tenant/speech", response_model=schemas.SpeechSettings)
-async def set_speech_settings(
-    body: schemas.SpeechSettings, identity: Authenticated, engine: Engine
+@router.patch("/tenant/speech", response_model=schemas.SpeechSettings)
+async def update_speech_settings(
+    body: schemas.UpdateSpeechSettingsRequest, identity: Authenticated, engine: Engine
 ) -> schemas.SpeechSettings:
-    """Choose the tenant's transcription model, and its speech model with a voice (API-006, ADR-0088)."""
+    """Choose the tenant's transcription model, or its speech model with a voice (API-006, ADR-0088, ADR-0167)."""
     _check_admin(identity)
+    present = errors.present(body)
     async with transaction(engine, identity) as connection:
         if body.transcription is not None and not await offered(connection, body.transcription, "transcription"):
             raise errors.invalid("/transcription/model", "not_offered")
@@ -1274,12 +1275,14 @@ async def set_speech_settings(
             connection, schemas.ModelChoice(connection_id=body.speech.connection_id, model=body.speech.model), "speech"
         ):
             raise errors.invalid("/speech/model", "not_offered")
-        await connection.execute(
-            text(
-                "UPDATE connections SET transcription_model = NULL, speech_model = NULL, speech_voice = NULL"
-                " WHERE transcription_model IS NOT NULL OR speech_model IS NOT NULL"
+        if "transcription" in present:
+            await connection.execute(
+                text("UPDATE connections SET transcription_model = NULL WHERE transcription_model IS NOT NULL")
             )
-        )
+        if "speech" in present:
+            await connection.execute(
+                text("UPDATE connections SET speech_model = NULL, speech_voice = NULL WHERE speech_model IS NOT NULL")
+            )
         if body.transcription is not None:
             await connection.execute(
                 text("UPDATE connections SET transcription_model = :model, updated_at = now() WHERE id = :id"),

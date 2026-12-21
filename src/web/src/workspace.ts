@@ -10,7 +10,7 @@ export type WorkspaceSummary = Schemas["WorkspaceSummary"];
 /** An attachment once uploaded, as a run takes it and the history shows it (CNV-017). */
 export interface AttachedFile {
   path: string;
-  size: number;
+  size_bytes: number;
 }
 
 /** A file the user attached to a message, as the composer shows it while it uploads. */
@@ -291,6 +291,6 @@ export function useAttachments(conversation: () => Promise<string>) {
     });
   }, []);
   const uploading = items.some((item) => item.path === undefined && item.error === undefined);
-  const ready: AttachedFile[] = items.flatMap((item) => (item.path === undefined ? [] : [{ path: item.path, size: item.size }]));
+  const ready: AttachedFile[] = items.flatMap((item) => (item.path === undefined ? [] : [{ path: item.path, size_bytes: item.size }]));
   return { items, add, remove, clear, uploading, ready };
 }

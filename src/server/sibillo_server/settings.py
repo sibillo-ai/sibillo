@@ -101,8 +101,16 @@ async def get_settings(identity: Authenticated, engine: Engine) -> schemas.UserS
         return _response(await _stored(connection))
 
 
-@router.put("/me/settings", response_model=schemas.UserSettingsOut)
-async def set_settings(body: schemas.UserSettings, identity: Authenticated, engine: Engine) -> schemas.UserSettingsOut:
+@router.patch("/me/settings", response_model=schemas.UserSettingsOut)
+async def update_settings(
+    body: schemas.UpdateUserSettingsRequest, identity: Authenticated, engine: Engine
+) -> schemas.UserSettingsOut:
+    """Change the defaults the request names, and none of the others (API-005, ADR-0167)."""
+    present = errors.present(body, required=("disabled_tools", "disabled_servers"))
+    changed = [name for name in SETTINGS_COLUMNS.split(", ") if name in present]
+    if "model" in present:
+        changed.append("connection_id")
+    assignments = ", ".join(f"{name} = excluded.{name}" for name in changed)
     async with transaction(engine, identity) as connection:
         if body.model is not None and not await offered(connection, body.model):
             raise errors.invalid("/model", "not_offered")
@@ -112,12 +120,7 @@ async def set_settings(body: schemas.UserSettings, identity: Authenticated, engi
                     f"INSERT INTO user_settings (tenant_id, owner_id, {SETTINGS_COLUMNS}, updated_at)"  # noqa: S608
                     " VALUES (:tenant_id, :owner_id, :connection_id, :model, :reasoning, :disabled_tools,"
                     " :disabled_servers, :base_instructions, :additional_instructions, :language, now())"
-                    " ON CONFLICT (tenant_id, owner_id) DO UPDATE SET connection_id = excluded.connection_id,"
-                    " model = excluded.model, reasoning = excluded.reasoning,"
-                    " disabled_tools = excluded.disabled_tools, disabled_servers = excluded.disabled_servers,"
-                    " base_instructions = excluded.base_instructions,"
-                    " additional_instructions = excluded.additional_instructions, language = excluded.language,"
-                    " updated_at = now()"
+                    f" ON CONFLICT (tenant_id, owner_id) DO UPDATE SET {assignments}, updated_at = now()"
                     f" RETURNING {SETTINGS_COLUMNS}"
                 ),
                 {
@@ -126,8 +129,8 @@ async def set_settings(body: schemas.UserSettings, identity: Authenticated, engi
                     "connection_id": None if body.model is None else body.model.connection_id,
                     "model": None if body.model is None else body.model.model,
                     "reasoning": body.reasoning,
-                    "disabled_tools": body.disabled_tools,
-                    "disabled_servers": body.disabled_servers,
+                    "disabled_tools": body.disabled_tools or [],
+                    "disabled_servers": body.disabled_servers or [],
                     "base_instructions": body.base_instructions,
                     "additional_instructions": body.additional_instructions,
                     "language": body.language,

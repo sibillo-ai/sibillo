@@ -242,8 +242,8 @@ function PanelBody({ conversationId, reveal, titleId, onClose }: { conversationI
                   <div className="py-1">
                     <p className="truncate text-small font-semibold text-ink">{entry.name}</p>
                     <p className="truncate font-normal tabular-nums">
-                      {entry.type === "file" ? `${formatSize(entry.size)} · ` : ""}
-                      {new Date(entry.modified).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" })}
+                      {entry.type === "file" ? `${formatSize(entry.size_bytes)} · ` : ""}
+                      {new Date(entry.modified_at).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                   </div>
                 }
@@ -285,8 +285,8 @@ function PanelBody({ conversationId, reveal, titleId, onClose }: { conversationI
         </div>
         {quota && (
           <div className="flex flex-none flex-col gap-2 border-t border-line px-4 py-3">
-            <p className="text-caption text-ink-3 tabular-nums">{t("files.quota", { used: formatSize(quota.size), quota: formatSize(quota.quota) })}</p>
-            <Meter label={t("files.quotaLabel")} value={quota.size} max={quota.quota} text={t("files.quota", { used: formatSize(quota.size), quota: formatSize(quota.quota) })} />
+            <p className="text-caption text-ink-3 tabular-nums">{t("files.quota", { used: formatSize(quota.used_bytes), quota: formatSize(quota.limit_bytes) })}</p>
+            <Meter label={t("files.quotaLabel")} value={quota.used_bytes} max={quota.limit_bytes} text={t("files.quota", { used: formatSize(quota.used_bytes), quota: formatSize(quota.limit_bytes) })} />
           </div>
         )}
         {/* A file larger, as a document or an app of its own (ART-001, ADR-0086). */}
@@ -468,8 +468,8 @@ function TreeItem(props: TreeProps & { entry: WorkspaceEntry; level: number; foc
         icon={<Icon aria-hidden="true" />}
         end={
           <>
-            {entry.type === "file" && <span>{formatSize(entry.size)}</span>}
-            <span>{new Date(entry.modified).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}</span>
+            {entry.type === "file" && <span>{formatSize(entry.size_bytes)}</span>}
+            <span>{new Date(entry.modified_at).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}</span>
           </>
         }
         onClick={() => {
@@ -500,7 +500,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   const [showSource, setShowSource] = useState(false);
   const textual = kind === "text" || kind === "code" || kind === "markdown" || kind === "csv" || kind === "diagram" || (kind === "page" && showSource);
   const content = useQuery({
-    queryKey: [...workspaceKey(conversationId), "preview", entry.path, entry.modified],
+    queryKey: [...workspaceKey(conversationId), "preview", entry.path, entry.modified_at],
     queryFn: async () => {
       const response = await fetch(previewUrl(conversationId, entry.path), { credentials: "same-origin" });
       if (!response.ok) throw new ApiError(response.status, "file.not_previewable");
@@ -510,7 +510,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   });
   const source = previewUrl(conversationId, entry.path);
   const [broken, setBroken] = useState(false);
-  useEffect(() => setBroken(false), [entry.path, entry.modified]);
+  useEffect(() => setBroken(false), [entry.path, entry.modified_at]);
   const height = large ? "h-full" : "h-(--preview-limit)";
   const tall = large ? "max-h-none" : "max-h-(--preview-limit)";
 
@@ -537,7 +537,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
     );
   }
   if (content.data === undefined) return <Loading compact label={t("files.loading")} />;
-  const truncated = TEXT_PREVIEW_BYTES < entry.size;
+  const truncated = TEXT_PREVIEW_BYTES < entry.size_bytes;
   const cut = truncated ? <p className="mt-2 text-caption text-ink-2">{t("files.cut")}</p> : null;
   if (showSource || kind === "code") {
     const language = kind === "markdown" ? "markdown" : kind === "page" ? "html" : kind === "diagram" ? "text" : languageOf(entry.name);

@@ -709,9 +709,9 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
   const [origin, setOrigin] = useState("");
   const { busy, run } = useBusy();
 
-  async function store(next: Schemas["McpSettings"]) {
+  async function store(changes: Schemas["UpdateMcpSettingsRequest"]) {
     try {
-      unwrap(await api.PUT("/tenant/mcp-settings", { body: next }));
+      unwrap(await api.PATCH("/tenant/mcp-settings", { body: changes }));
       setDraft(null);
       setAdding(false);
       setOrigin("");
@@ -742,7 +742,7 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
               onChange={(on) => {
                 setAllowed(on);
                 void run("allowed", async () => {
-                  await store({ servers_allowed: on, internal_origins: current.internal_origins });
+                  await store({ servers_allowed: on });
                   setAllowed(null);
                 });
               }}
@@ -776,7 +776,7 @@ export function McpServersSection({ instanceAdmin }: { instanceAdmin: boolean })
                   </Button>
                 )}
                 {(draft !== null || origin.trim() !== "") && (
-                  <Button variant="primary" busy={busy("origins")} onClick={() => void run("origins", () => store({ servers_allowed: current.servers_allowed, internal_origins: pending }))}>
+                  <Button variant="primary" busy={busy("origins")} onClick={() => void run("origins", () => store({ internal_origins: pending }))}>
                     {t("mcp.tenant.saveOrigins")}
                   </Button>
                 )}

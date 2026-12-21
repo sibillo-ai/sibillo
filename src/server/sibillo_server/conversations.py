@@ -662,7 +662,7 @@ def _attached(messages: Sequence[Any]) -> tuple[str, list[dict[str, Any]]] | Non
                 metadata = cast(dict[str, Any], found) if isinstance(found, dict) else {}
                 if metadata.get("origin") == ATTACHMENTS_ORIGIN:
                     files = cast(list[dict[str, Any]], metadata.get("attachments") or [])
-                    return "".join(texts), [{"path": f["path"], "size": f["size"]} for f in files]
+                    return "".join(texts), [{"path": f["path"], "size_bytes": f["size"]} for f in files]
     return None
 
 
