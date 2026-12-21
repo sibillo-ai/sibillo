@@ -360,7 +360,7 @@ The device calls of a user's runs (DEV-005, ADR-0147).
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id`, `owner_id` | uuid | as in `runs` |
-| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade |
+| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade; indexed |
 | `run_id` | uuid | not null; the run the call interrupted; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade |
 | `tool_call_id` | text | not null; unique with `run_id`; the interrupt's ID is `dev-` followed by it |
 | `session_id` | uuid | not null; the device the call names; (`tenant_id`, `owner_id`, `session_id`) references `device_sessions` (`tenant_id`, `user_id`, `id`) on delete cascade; indexed with `status` |
@@ -575,7 +575,7 @@ A user's groups of conversations (CNV-007, ADR-0073).
 | `last_message_at` | timestamptz | not null; its creation, then the time a run last added messages; the list's order (CNV-008) |
 | `connection_id`, `model` | uuid, text | the model of the conversation (MOD-012): set from the tenant's default model on creation, or chosen by its user; both null when the tenant had no default model; (`tenant_id`, `connection_id`) references `connections` on delete set null (`connection_id`), so a removed connection leaves `model` without a connection and runs fail |
 | `reasoning` | text | not null, default `on`; `off`, `on` or `deep` (CNV-013, ADR-0081) |
-| `disabled_tools` | text[] | not null, default empty; the tools that are off, each one of the names of `ToolName` in the API contract (CNV-013, ADR-0087) |
+| `disabled_tools` | text[] | not null, default empty; the tools that are off, by the names of `ToolName` in the API contract, which the API alone checks (CNV-013, ADR-0087, ADR-0167) |
 | `disabled_skills` | text[] | not null, default empty; the names of skills turned off in this conversation, built-in or the user's (AGT-017, ADR-0096); not copied from the user's settings, so that a skill turned on or added later is on; a name of no skill is ignored; copied into a fork |
 | `disabled_servers` | uuid[] | not null, default empty; the remote MCP servers that are off (AGT-029, ADR-0099), without a reference: an ID of no server is ignored; copied from the user's settings on creation, and into a fork |
 | `base_instructions`, `additional_instructions` | text | the conversation's own instructions; null to use the user's defaults (CNV-014) |
@@ -706,8 +706,8 @@ Each delegation of a run to a delegated run (AGT-035 to AGT-038, ADR-0136).
 |---|---|---|
 | `id` | uuid | primary key; the delegated run's DBOS workflow ID, derived from `run_id` and `tool_call_id` (UUID version 5), so that a run started again after a crash finds it |
 | `tenant_id`, `owner_id` | uuid | as in `runs` |
-| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade |
-| `run_id` | uuid | not null; the delegating run; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade; indexed |
+| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade; indexed |
+| `run_id` | uuid | not null; the delegating run; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade |
 | `tool_call_id` | text | not null; the call of `delegate`; unique with `run_id` |
 | `brief` | text | not null |
 | `status` | text | `queued`, `running`, `completed`, `failed` or `cancelled` |
@@ -792,7 +792,7 @@ row means the tool or class follows its approval default.
 |---|---|---|
 | `tenant_id`, `user_id` | uuid | not null; (`tenant_id`, `user_id`) references `users` |
 | `subject_kind` | text | `tool` or `class` |
-| `subject` | text | a name of `ToolName` or a `CapabilityClass` of the API contract |
+| `subject` | text | a name of `ToolName`, which the API alone checks (ADR-0167), or a `CapabilityClass` of the API contract |
 | `setting` | text | `allow`, `ask` or `deny` |
 | `updated_at` | timestamptz | not null |
 
@@ -1209,7 +1209,7 @@ counts them.
 | `event` | jsonb | the event, `{name, data}` for an MCP event, `{content_type, body}` for a webhook request, `{device, description, data, account, emitted_at}` for a device event, at most 64 KiB; set to null when the firing is `done`, so that its first run can be queued again after a crash until then |
 | `status` | text | not null; `waiting`, `running` (its conversation's first run has not ended) or `done` |
 | `without_grants` | boolean | not null, default false; the task failed the check of TSK-005 at the firing |
-| `conversation_id` | uuid | the conversation it started; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
+| `conversation_id` | uuid | the conversation it started; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`); indexed |
 | `created_at` | timestamptz | not null; when the trigger fired; indexed with `task_id` for the hourly limit |
 | `started_at`, `finished_at` | timestamptz | when its conversation started, and when its first run ended |
 

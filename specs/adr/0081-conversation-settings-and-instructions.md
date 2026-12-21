@@ -58,7 +58,8 @@ choosing defaults for the others adds a screen nobody needs.
    run with its reason, as for tools (MOD-014). Reasoning parts are stored
    with the messages and reach clients as AG-UI reasoning events, shown
    folded above the answer.
-7. **API:** `GET` and `PUT /me/settings` for the user defaults;
+7. **API** (amended by ADR-0167: `PATCH` instead of `PUT`)**:** `GET` and
+   `PUT /me/settings` for the user defaults;
    `UpdateConversationRequest` takes `reasoning`, `disabled_tools`,
    `base_instructions` and `additional_instructions`; `ModelOption` says
    whether a model can reason. The user defaults come back with

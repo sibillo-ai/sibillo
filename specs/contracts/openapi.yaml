@@ -4,19 +4,25 @@ info:
   version: 0.8.0-draft
   summary: The single public HTTP API used by every Sibillo client (API-001).
   description: |
-    Contract for phase 0. Requirements are referenced in `x-requirements`.
+    Requirements are referenced in `x-requirements`.
 
     Conventions:
     - All identifiers are UUIDs (version 7, time-ordered).
     - All timestamps are RFC 3339 in UTC.
-    - Authentication uses opaque device session tokens (ADR-0025). In phase 0
-      clients send them as `Authorization: Bearer <token>`; the cookie
-      transport arrives with the web client in phase 1 (AUTH-005).
+    - Authentication uses opaque device session tokens (ADR-0025), sent as
+      `Authorization: Bearer <token>` or, by browsers, as the
+      `__Host-sibillo_session` cookie (AUTH-005, ADR-0067).
     - Errors are RFC 9457 problem details with a stable `code` (API-007).
     - Resources of other users or other tenants are reported as
       `not_found`, never as `forbidden`, so their existence is not disclosed
       (TEN-006).
-    - Lists are paginated with opaque cursors.
+    - Lists that may grow long are paginated with opaque cursors; the others
+      come whole.
+    - `PATCH` changes only what the request names: a property left out stays
+      as it is, and `null`, where the schema allows it, clears it. A request
+      that names nothing is refused with `422`. `PUT` replaces one thing as a
+      whole, such as a policy or a file, never a group of settings
+      (API-005, ADR-0167).
     - A session of a user whose password is an initial password is refused
       every operation with `403` and `auth.password_change_required`, except
       `getMe`, `changeMyPassword` and `logout` (AUTH-012, ADR-0105).
@@ -222,10 +228,10 @@ paths:
               schema: { $ref: "#/components/schemas/UserSettingsView" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
-    put:
+    patch:
       tags: [auth]
-      operationId: setMySettings
-      summary: Replace the user's defaults for their conversations.
+      operationId: updateMySettings
+      summary: Change some of the user's defaults for their conversations.
       description: |
         New conversations copy the model, reasoning, tools and servers; conversations
         without instructions of their own use the instructions from their
@@ -236,7 +242,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/UserSettings" }
+            schema: { $ref: "#/components/schemas/UpdateUserSettingsRequest" }
       responses:
         "200":
           description: The user's defaults.
@@ -1843,10 +1849,10 @@ paths:
               schema: { $ref: "#/components/schemas/McpSettings" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/Forbidden" }
-    put:
+    patch:
       tags: [administration]
-      operationId: setMcpSettings
-      summary: Replace the tenant's settings of remote MCP servers (tenant admin only).
+      operationId: updateMcpSettings
+      summary: Change some of the tenant's settings of remote MCP servers (tenant admin only).
       description: |
         While `servers_allowed` is false, no user of the tenant can add,
         refresh, sign in to or give a token to a server, and the control
@@ -1862,7 +1868,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/McpSettings" }
+            schema: { $ref: "#/components/schemas/UpdateMcpSettingsRequest" }
       responses:
         "200":
           description: The settings, as stored.
@@ -1888,10 +1894,10 @@ paths:
               schema: { $ref: "#/components/schemas/ApprovalSettings" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/Forbidden" }
-    put:
+    patch:
       tags: [administration]
-      operationId: setApprovalSettings
-      summary: Replace how the tenant's tool calls are approved (tenant admin only).
+      operationId: updateApprovalSettings
+      summary: Change how the tenant's tool calls are approved (tenant admin only).
       description: |
         With `mode` `review`, a reviewing model reviews the approval
         requests of the tenant's members before they reach them, and
@@ -1904,7 +1910,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/ApprovalSettings" }
+            schema: { $ref: "#/components/schemas/UpdateApprovalSettingsRequest" }
       responses:
         "200":
           description: The settings, as stored.
@@ -1972,10 +1978,10 @@ paths:
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
 
   /tenant/speech:
-    put:
+    patch:
       tags: [speech]
-      operationId: setSpeechModels
-      summary: Choose the tenant's transcription model, and its speech model with a voice (tenant admin only).
+      operationId: updateSpeechSettings
+      summary: Choose the tenant's transcription model, or its speech model with a voice (tenant admin only).
       description: |
         A model must be one of the tenant's connections of the matching kind;
         `null` takes it away, and with it spoken turns or reading aloud
@@ -1985,7 +1991,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/SpeechSettings" }
+            schema: { $ref: "#/components/schemas/UpdateSpeechSettingsRequest" }
       responses:
         "200":
           description: The tenant's speech models.
@@ -3029,7 +3035,7 @@ paths:
         away from the user, `permission.denied` (AGT-029).
       x-requirements: [AGT-031, TEN-006, TEN-007]
       responses:
-        "200":
+        "201":
           description: The sign-in started.
           content:
             application/json:
@@ -4856,6 +4862,17 @@ components:
         speech:
           oneOf: [{ $ref: "#/components/schemas/SpeechChoice" }, { type: "null" }]
 
+    UpdateSpeechSettingsRequest:
+      type: object
+      description: The tenant's speech models to change; `null` takes one away (API-006, ADR-0088, ADR-0167).
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        transcription:
+          oneOf: [{ $ref: "#/components/schemas/ModelChoice" }, { type: "null" }]
+        speech:
+          oneOf: [{ $ref: "#/components/schemas/SpeechChoice" }, { type: "null" }]
+
     SpeechChoice:
       type: object
       description: A speech model and the voice it reads with.
@@ -5024,6 +5041,29 @@ components:
             pattern: "^https?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9.-]+):[0-9]{1,5}$"
             maxLength: 300
 
+    UpdateMcpSettingsRequest:
+      type: object
+      description: The tenant's settings of remote MCP servers to change (AGT-029, AGT-041, ADR-0167).
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        servers_allowed:
+          type: boolean
+          description: Whether the tenant's users may use remote MCP servers; true by default.
+        internal_origins:
+          type: array
+          description: |
+            Origins on the local network at which any of its users may
+            add a server, reached at private or local addresses: `http` or
+            `https`, a host name or IP literal and a port, with nothing
+            else, such as `http://homeassistant.local:8123`.
+          maxItems: 20
+          uniqueItems: true
+          items:
+            type: string
+            pattern: "^https?://(\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9.-]+):[0-9]{1,5}$"
+            maxLength: 300
+
     ApprovalSettings:
       type: object
       description: |
@@ -5032,6 +5072,19 @@ components:
         has a reviewing model approve the calls that only read.
       required: [mode, model]
       additionalProperties: false
+      properties:
+        mode:
+          type: string
+          enum: [ask, review]
+        model:
+          description: The reviewing model; `null` for the tenant's default model.
+          oneOf: [{ $ref: "#/components/schemas/ModelChoice" }, { type: "null" }]
+
+    UpdateApprovalSettingsRequest:
+      type: object
+      description: How the tenant's tool calls are approved, as far as it changes (AGT-042, ADR-0167).
+      additionalProperties: false
+      minProperties: 1
       properties:
         mode:
           type: string
@@ -5771,11 +5824,11 @@ components:
               valid: { type: boolean }
               problem: { type: string, description: Why it is not valid, when it is not. }
 
-    UserSettings:
+    UpdateUserSettingsRequest:
       type: object
-      description: A user's defaults for their conversations (CNV-013, CNV-014, ADR-0081).
-      required: [model, reasoning, disabled_tools, base_instructions, additional_instructions]
+      description: The user's defaults to change (CNV-013, CNV-014, ADR-0081, ADR-0167).
       additionalProperties: false
+      minProperties: 1
       properties:
         model:
           description: |
@@ -5787,9 +5840,7 @@ components:
           description: The reasoning new conversations start with; `null` for `on`.
           oneOf: [{ $ref: "#/components/schemas/Reasoning" }, { type: "null" }]
         disabled_tools: { $ref: "#/components/schemas/DisabledTools" }
-        disabled_servers:
-          allOf: [{ $ref: "#/components/schemas/DisabledServers" }]
-          description: Optional in a request, where leaving it out keeps none off.
+        disabled_servers: { $ref: "#/components/schemas/DisabledServers" }
         base_instructions:
           allOf: [{ $ref: "#/components/schemas/Instructions" }]
           description: Replaces the assistant's base instructions; `null` for the built-in ones.
@@ -5801,8 +5852,7 @@ components:
           description: |
             The preferred language the assistant answers in, unless the user
             writes in or asks for another one; `null` for none, when it answers
-            in the language the user writes in (I18N-003, ADR-0103). Optional
-            in a request, where leaving it out sets none.
+            in the language the user writes in (I18N-003, ADR-0103).
 
     UserSettingsView:
       type: object
@@ -6368,7 +6418,7 @@ components:
         `tool`, `reasoning`), projected from the stored Pydantic AI messages.
         See https://docs.ag-ui.com/ for the full definition. In history, a
         `user` message with attachments carries them as `attachments`, an
-        array of `{path, size}` (CNV-017), and its `content` is the user's own
+        array of `{path, size_bytes}` (CNV-017), and its `content` is the user's own
         text alone. A `tool` message carries `duration_ms`, how long its call
         took as the worker measured it, an integer of milliseconds, when it
         was measured (UX-043, ADR-0140).
@@ -6388,14 +6438,14 @@ components:
 
     WorkspaceSummary:
       type: object
-      required: [size, quota]
+      required: [used_bytes, limit_bytes]
       properties:
-        size: { type: integer, minimum: 0, description: Bytes used by the workspace. }
-        quota: { type: integer, minimum: 1, description: The workspace's quota in bytes (SBX-019). }
+        used_bytes: { type: integer, minimum: 0, description: The size of the workspace. }
+        limit_bytes: { type: integer, minimum: 1, description: The workspace's quota (SBX-019). }
 
     WorkspaceEntry:
       type: object
-      required: [name, path, type, size, modified]
+      required: [name, path, type, size_bytes, modified_at]
       properties:
         name: { type: string }
         path: { type: string, description: Relative to the workspace's root. }
@@ -6403,8 +6453,8 @@ components:
           type: string
           enum: [file, folder, link, other]
           description: "`other` for a FIFO, a socket or a device, which cannot be read or downloaded (ADR-0129)."
-        size: { type: integer, minimum: 0, description: "Bytes; 0 for folders, links and others." }
-        modified: { $ref: "#/components/schemas/Timestamp" }
+        size_bytes: { type: integer, minimum: 0, description: "0 for folders, links and others." }
+        modified_at: { $ref: "#/components/schemas/Timestamp" }
 
     WorkspaceFolder:
       type: object

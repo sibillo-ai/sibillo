@@ -54,7 +54,7 @@ after it has finished (ADR-0032).
 - **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 4
-- **Verification:** design, unit, review
+- **Verification:** design, unit, integration, review
 
 From the first release on, the contract of the public API MUST change
 within a major version, named by its path (`/v1`), only in ways that its
@@ -72,7 +72,10 @@ deprecated it, and MUST stay served for its whole major version. A
 breaking change MUST come only with a new major version, served beside
 the previous one for at least six months and two minor releases of the
 instance, with migration notes in the changelog. First-party clients MUST
-ignore what they do not know among those additions (ADR-0153).
+ignore what they do not know among those additions (ADR-0153). A request
+that changes some settings of a group MUST leave the others as they are,
+so that a client never resets a setting that it does not know or that
+another client changed (ADR-0167).
 
 ## API-006: Voice input and output
 
