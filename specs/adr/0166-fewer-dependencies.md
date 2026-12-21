@@ -32,8 +32,8 @@ all of them, and was easier to read in dark.
 ## Decision
 
 1. **The project writes its own service worker cache.** A small plugin of the
-   build lists the app's files with a hash of each and writes the web app
-   manifest; the service worker fetches the listed files into a cache of
+   build lists the app's files with a hash of each, and the web app manifest
+   is a file of the app; the service worker fetches the listed files into a cache of
    that version, answers for them and for the app's pages from it, never for
    the API, and deletes the caches of earlier versions, those Workbox made
    included. What ADR-0101, ADR-0102 and ADR-0112 decide does not change.
