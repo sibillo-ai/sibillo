@@ -78,8 +78,8 @@ RUN case "${TARGETARCH:-amd64}" in \
     && chmod 0755 /usr/local/bin/lightpanda
 ENV LIGHTPANDA_DISABLE_TELEMETRY=true
 
-# The Python of the agent's work, first on the PATH: office files, Markdown
-# for the model, tables and charts, pinned by hash and from wheels only.
+# The Python of the agent's work, first on the PATH: office files, tables and
+# charts, pinned by hash and from wheels only.
 COPY deploy/images/sandbox/tools-requirements.txt /opt/tools-requirements.txt
 RUN python3 -m venv /opt/tools \
     && /opt/tools/bin/pip install --no-cache-dir --require-hashes --only-binary :all: \
@@ -87,6 +87,8 @@ RUN python3 -m venv /opt/tools \
     && rm /opt/tools-requirements.txt \
     && find /opt/tools/lib -depth -type d -name tests -exec rm -rf {} +
 ENV PATH=/opt/tools/bin:$PATH
+# Documents as Markdown for the model, with that Python and pandoc (ADR-0166).
+COPY --chmod=0755 deploy/images/sandbox/to-markdown /usr/local/bin/to-markdown
 
 # The page reader of read_page (AGT-021, ADR-0075), with its dependencies
 # pinned by hash, in an environment of its own.

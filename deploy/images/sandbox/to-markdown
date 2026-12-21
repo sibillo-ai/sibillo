@@ -1,0 +1,130 @@
+#!/opt/tools/bin/python
+"""Turn a document into Markdown on the standard output (SBX-021, ADR-0166).
+
+Usage: to-markdown FILE
+
+Word, HTML, OpenDocument, EPUB and the other files pandoc reads go through
+pandoc; each sheet of an Excel workbook becomes a table, with the values Excel
+last computed; each slide of a PowerPoint presentation a section, with its
+text, tables and notes. A PDF is printed as text, with its columns kept.
+"""
+
+from __future__ import annotations
+
+import datetime
+import subprocess
+import sys
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+from typing import Any
+
+# What pandoc reads, by the end of the file's name.
+PANDOC = {
+    ".docx": "docx",
+    ".epub": "epub",
+    ".htm": "html",
+    ".html": "html",
+    ".ipynb": "ipynb",
+    ".odt": "odt",
+    ".rtf": "rtf",
+}
+WORKBOOKS = (".xlsx", ".xlsm")
+PRESENTATIONS = (".pptx", ".pptm")
+
+
+def _cell(value: Any) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, datetime.datetime) and value.time() == datetime.time():
+        value = value.date()
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return " ".join(str(value).replace("\\", "\\\\").replace("|", "\\|").split())
+
+
+def table(rows: Iterable[Iterable[Any]]) -> Iterator[str]:
+    """A Markdown table whose head is the first row, without the empty rows and the empty columns at the end."""
+    cells = [[_cell(value) for value in row] for row in rows]
+    cells = [row for row in cells if any(row)]
+    width = max((last + 1 for row in cells for last, text in enumerate(row) if text), default=0)
+    for number, row in enumerate(cells):
+        yield "| " + " | ".join((row + [""] * width)[:width]) + " |"
+        if number == 0:
+            yield "|" + " --- |" * width
+
+
+def workbook(path: Path) -> Iterator[str]:
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True, data_only=True)
+    for sheet in book.worksheets:
+        yield f"## {sheet.title}\n"
+        yield from table(sheet.iter_rows(values_only=True))
+        yield ""
+
+
+def _shapes(shapes: Any) -> Iterator[Any]:
+    for shape in shapes:
+        # A group holds shapes of its own.
+        if hasattr(shape, "shapes"):
+            yield from _shapes(shape.shapes)
+        else:
+            yield shape
+
+
+def presentation(path: Path) -> Iterator[str]:
+    from pptx import Presentation
+
+    for number, slide in enumerate(Presentation(str(path)).slides, start=1):
+        title = slide.shapes.title
+        heading = " ".join(title.text_frame.text.split()) if title is not None else ""
+        yield f"## Slide {number}" + (f": {heading}" if heading else "") + "\n"
+        for shape in _shapes(slide.shapes):
+            if title is not None and shape.shape_id == title.shape_id:
+                continue
+            if getattr(shape, "has_table", False):
+                yield from table([cell.text for cell in row.cells] for row in shape.table.rows)
+                yield ""
+            elif shape.has_text_frame and shape.text_frame.text.strip():
+                for paragraph in shape.text_frame.paragraphs:
+                    if text := " ".join(paragraph.text.split()):
+                        yield "  " * paragraph.level + f"- {text}"
+                yield ""
+        if slide.has_notes_slide and (frame := slide.notes_slide.notes_text_frame) and frame.text.strip():
+            yield f"Notes: {frame.text.strip()}\n"
+
+
+def main(arguments: list[str]) -> int:
+    if len(arguments) != 1 or arguments[0] in ("-h", "--help"):
+        print(__doc__, file=sys.stderr)
+        return 0 if arguments and arguments[0] in ("-h", "--help") else 2
+    # Absolute, so that a name that starts with a dash is not an option.
+    path = Path(arguments[0]).absolute()
+    kind = path.suffix.lower()
+    if not path.is_file():
+        print(f"to-markdown: no such file: {arguments[0]}", file=sys.stderr)
+        return 1
+    if kind == ".pdf":
+        return subprocess.run(["pdftotext", "-layout", str(path), "-"], check=False).returncode
+    if kind in PANDOC:
+        # No raw HTML left for what Markdown lacks, and no network for what a page names.
+        command = ["pandoc", "--sandbox", "--wrap=none", "-f", PANDOC[kind], "-t", "gfm-raw_html", str(path)]
+        return subprocess.run(command, check=False).returncode
+    if kind not in WORKBOOKS + PRESENTATIONS:
+        print(
+            f"to-markdown: cannot read {kind or 'a file without an extension'}: it reads "
+            + ", ".join(sorted((*PANDOC, *WORKBOOKS, *PRESENTATIONS, ".pdf"))),
+            file=sys.stderr,
+        )
+        return 1
+    try:
+        for line in workbook(path) if kind in WORKBOOKS else presentation(path):
+            print(line)
+    except Exception as error:
+        print(f"to-markdown: {path.name} could not be read: {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

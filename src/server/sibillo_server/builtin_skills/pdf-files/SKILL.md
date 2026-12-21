@@ -11,7 +11,6 @@ Everything here is in the sandbox already; install nothing.
 
 - Text, keeping the layout of columns and tables: `pdftotext -layout in.pdf -` (or a file instead of `-`).
 - One page or a range: `pdftotext -f 3 -l 5 -layout in.pdf -`.
-- Markdown, with headings and tables where the PDF has them: `markitdown in.pdf`.
 - Pages, metadata, page size and whether it is encrypted: `pdfinfo in.pdf`.
 - A scanned PDF has no text: `pdftotext` prints nothing. There is no text recognition in the
   sandbox; tell the user, or turn the pages into images if you can look at images.

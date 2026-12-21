@@ -5,5 +5,7 @@
 !deploy/images/sandbox/reader-requirements.txt
 # ... and the pins of the tools' Python environment (ADR-0080).
 !deploy/images/sandbox/tools-requirements.txt
+# ... and the converter of documents to Markdown (ADR-0166).
+!deploy/images/sandbox/to-markdown
 # ... and the browser tools' client (ADR-0138).
 !deploy/images/sandbox/sibillo-browser

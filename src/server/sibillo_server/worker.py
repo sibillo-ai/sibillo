@@ -219,7 +219,7 @@ DOWNLOAD_INSTRUCTIONS = (
 )
 # The sandbox toolbox, named; the built-in skills say how to use it (SBX-021, AGT-024, ADR-0080, ADR-0096).
 TOOLBOX_INSTRUCTIONS = (
-    "The sandbox has tools ready without installing anything: pdftotext, pdftoppm, pdfinfo, qpdf, markitdown,"
+    "The sandbox has tools ready without installing anything: pdftotext, pdftoppm, pdfinfo, qpdf, to-markdown,"
     " pandoc, typst, ImageMagick (magick), ffmpeg, ffprobe, jq, sqlite3, file, zip, unzip, node and npm, and"
     " python3 with pandas, numpy, matplotlib, Pillow, pypdf, python-docx, openpyxl and python-pptx; there is no"
     " office suite and no text recognition. The built-in skills say how to use them for each kind of file."
