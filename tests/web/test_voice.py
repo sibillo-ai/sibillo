@@ -95,7 +95,7 @@ def _speech(server: Server, tenant: TenantModel, *, remote: bool = False) -> Non
                 "voice": "nova",
             },
         }
-        response = client.put("/tenant/speech", json=settings)
+        response = client.patch("/tenant/speech", json=settings)
         assert response.status_code == 200, response.text
 
 

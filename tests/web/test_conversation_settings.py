@@ -13,7 +13,7 @@ from uuid import uuid4
 import pytest
 from playwright.sync_api import Page, Response, expect
 
-from tests.support.accounts import Account
+from tests.support.accounts import Account, login
 from tests.support.browser import BROWSER_TOOLS, CATALOG_ENTRY
 from tests.support.fixtures import HarnessModel
 from tests.support.model import ModelRequest
@@ -38,7 +38,7 @@ def _request(page: Page, model: HarnessModel, text: str) -> ModelRequest:
 
 def _saved(response: Response) -> bool:
     """The user's defaults, saved."""
-    return response.url.endswith("/me/settings") and response.request.method == "PUT" and response.ok
+    return response.url.endswith("/me/settings") and response.request.method == "PATCH" and response.ok
 
 
 def _add_openrouter(server: Server, model: HarnessModel, tenant_id: uuid.UUID) -> None:
@@ -83,6 +83,26 @@ def test_my_defaults_shape_every_new_chat(page: Page, member: Account, default_m
     assert request.reasoning_effort() == "high"
     assert "web_search" not in request.tool_names()
     assert f"Sign as Ada {mark}." in request.system_text()
+
+
+@pytest.mark.spec("API-005", "CNV-013", "CNV-014")
+def test_a_device_leaves_alone_what_another_one_changed(page: Page, member: Account, server: Server) -> None:
+    """The settings stay open on one device while another one changes some of them (ADR-0167)."""
+    sign_in(page, member)
+    page.get_by_role("link", name="Settings").click()
+    assistant = page.get_by_role("region", name="Assistant")
+    expect(assistant.get_by_role("radio", name="Deep")).to_be_visible()
+    elsewhere = {"additional_instructions": "Sign as Ada.", "disabled_tools": ["web_search"]}
+    with server.client(login(server, member)) as client:
+        assert client.patch("/me/settings", json=elsewhere).status_code == 200
+        with page.expect_response(_saved) as saved:
+            assistant.get_by_role("radio", name="Deep").check()
+        assert saved.value.request.post_data_json == {"reasoning": "deep"}
+        now = client.get("/me/settings").json()
+    assert {name: now[name] for name in elsewhere} == elsewhere
+    assert now["reasoning"] == "deep"
+    # And shows it from then on.
+    expect(assistant.get_by_role("switch", name="Search the web", exact=True)).not_to_be_checked()
 
 
 @pytest.mark.spec("I18N-003", "UX-007")

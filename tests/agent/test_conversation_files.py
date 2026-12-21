@@ -58,6 +58,21 @@ def _upload(client: httpx.Client, conversation_id: str, name: str, data: bytes) 
 
 
 @pytest.mark.spec("UX-019", "SBX-014")
+def test_what_is_neither_a_file_nor_a_folder_is_listed_too(server: Server, token: str) -> None:
+    conversation = create_conversation(server, token)["id"]
+    command = json.dumps({"command": "mkfifo /workspace/pipe"})
+    run_id, _ = start_run(server, token, conversation, f"tool:run_command {command}")
+    assert wait_for_run(server, token, run_id)["status"] == "completed"
+    with server.client(token) as client:
+        assert _put(client, conversation, "note.txt", b"hello").status_code == 201
+        listed = client.get(f"{_workspace(conversation)}/entries", params={"path": ""})
+    assert listed.status_code == 200, listed.text
+    found = {entry["name"]: (entry["type"], entry["size_bytes"]) for entry in listed.json()["entries"]}
+    assert found == {"note.txt": ("file", 5), "pipe": ("other", 0)}
+    assert all(entry["modified_at"].endswith("Z") for entry in listed.json()["entries"])
+
+
+@pytest.mark.spec("UX-019", "SBX-014")
 def test_the_workspace_is_browsed_and_managed_through_the_api(server: Server, token: str) -> None:
     conversation = create_conversation(server, token)["id"]
     with server.client(token) as client:
@@ -69,8 +84,8 @@ def test_the_workspace_is_browsed_and_managed_through_the_api(server: Server, to
         moved = client.post(f"{_workspace(conversation)}/move", json={"from": "notes/todo.md", "to": "drafts/todo.md"})
         assert moved.status_code == 200, moved.text
         summary = client.get(_workspace(conversation)).json()
-        assert summary["quota"] == WORKSPACE_QUOTA_BYTES
-        assert summary["size"] >= 8
+        assert summary["limit_bytes"] == WORKSPACE_QUOTA_BYTES
+        assert summary["used_bytes"] >= 8
         zipped = client.get(f"{_workspace(conversation)}/archive", params={"path": "drafts"})
         assert zipped.status_code == 200
         assert "attachment" in zipped.headers["content-disposition"]
@@ -181,7 +196,7 @@ def test_the_model_reads_the_attachments_of_a_message(server: Server, token: str
     assert any("uploads/receipt.pdf" in body for body in request_texts)
     history = messages(server, token, conversation)
     (user,) = [message for message in history["items"] if message["role"] == "user"]
-    assert user["attachments"] == [{"path": "uploads/receipt.pdf", "size": 13}]
+    assert user["attachments"] == [{"path": "uploads/receipt.pdf", "size_bytes": 13}]
     assert user["content"] == text
 
 
@@ -448,7 +463,7 @@ def test_an_attached_image_reaches_a_model_that_accepts_images(
     history = messages(server, seeing.token, conversation)
     (user,) = [message for message in history["items"] if message["role"] == "user"]
     assert user["content"] == text
-    assert user["attachments"] == [{"path": "uploads/photo.png", "size": len(photo)}]
+    assert user["attachments"] == [{"path": "uploads/photo.png", "size_bytes": len(photo)}]
 
 
 @pytest.mark.spec("CNV-020")

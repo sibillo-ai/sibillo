@@ -49,7 +49,7 @@ def _service(server: Server, member: Member, paired: Paired) -> FakeDevice:
 
 def _set(server: Server, member: Member, settings: dict[str, Any]) -> dict[str, Any]:
     with server.client(member.model.admin_token) as client:
-        return body(client.put("/tenant/approvals", json=settings))
+        return body(client.patch("/tenant/approvals", json=settings))
 
 
 def _command(device_id: str, command: str) -> str:
@@ -65,22 +65,29 @@ def _reviews(default_model: HarnessModel, marker: str) -> list[Any]:
     ]
 
 
-@pytest.mark.spec("AGT-042", "TEN-006")
+@pytest.mark.spec("AGT-042", "API-005", "TEN-006")
 def test_only_a_tenant_admin_sets_how_calls_are_approved_and_asking_is_the_default(
     server: Server, member: Member
 ) -> None:
     with server.client(member.model.admin_token) as client:
         assert body(client.get("/tenant/approvals")) == ASK
         chosen = {"mode": "review", "model": {"connection_id": member.model.connection_id, "model": "test-model"}}
-        assert body(client.put("/tenant/approvals", json=chosen)) == chosen
+        assert body(client.patch("/tenant/approvals", json=chosen)) == chosen
         assert body(client.get("/tenant/approvals")) == chosen
+        # What a request leaves out stays (API-005, ADR-0167).
+        assert body(client.patch("/tenant/approvals", json={"mode": "ask"})) == {**chosen, "mode": "ask"}
+        assert body(client.patch("/tenant/approvals", json={"mode": "review"})) == chosen
+        assert body(client.patch("/tenant/approvals", json={"model": None})) == REVIEW
+        assert body(client.patch("/tenant/approvals", json={"model": chosen["model"]})) == chosen
+        for invalid in ({}, {"mode": None}):
+            assert_problem(client.patch("/tenant/approvals", json=invalid), 422, "request.validation_failed")
         # A model the tenant does not have.
         stranger = {"mode": "review", "model": {"connection_id": str(uuid.uuid4()), "model": "test-model"}}
-        assert_problem(client.put("/tenant/approvals", json=stranger), 422, "request.validation_failed")
-        assert_problem(client.put("/tenant/approvals", json={"mode": "always"}), 422, "request.validation_failed")
+        assert_problem(client.patch("/tenant/approvals", json=stranger), 422, "request.validation_failed")
+        assert_problem(client.patch("/tenant/approvals", json={"mode": "always"}), 422, "request.validation_failed")
     with server.client(member.token) as client:
         assert_problem(client.get("/tenant/approvals"), 403, "permission.denied")
-        assert_problem(client.put("/tenant/approvals", json=REVIEW), 403, "permission.denied")
+        assert_problem(client.patch("/tenant/approvals", json=REVIEW), 403, "permission.denied")
 
 
 @pytest.mark.spec("AGT-042", "AGT-018")
@@ -184,7 +191,7 @@ def test_a_member_whose_policy_refuses_the_reviewing_model_has_no_call_reviewed(
             },
         )
         remote = {"connection_id": body(created)["id"], "model": "test/popular"}
-        body(client.put("/tenant/approvals", json={"mode": "review", "model": remote}))
+        body(client.patch("/tenant/approvals", json={"mode": "review", "model": remote}))
     with server.client(member.token) as client:
         body(client.put("/me/egress-policy", json={"policy": "local_only"}))
     paired = pair(server, member.token)

@@ -412,7 +412,7 @@ def test_without_skills_on_there_is_nothing_to_load(server: Server, token: str, 
             "additional_instructions": None,
             "language": None,
         }
-        assert client.put("/me/settings", json=settings).status_code == 200
+        assert client.patch("/me/settings", json=settings).status_code == 200
         for skill in _skills(server, token)["builtin"]:
             assert client.patch(f"/me/skills/builtin/{skill['name']}", json={"enabled": False}).status_code == 200
     assert all(not skill["enabled"] for skill in _skills(server, token)["builtin"])

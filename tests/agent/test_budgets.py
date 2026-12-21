@@ -260,7 +260,7 @@ def test_a_tasks_run_fails_on_its_budget(database: Database, server: Server, ten
 @pytest.mark.spec("MOD-004", "API-006")
 def test_speech_is_refused_once_its_limit_is_reached(database: Database, server: Server, tenant: Tenant) -> None:
     with server.client(tenant.admin_token) as client:
-        response = client.put(
+        response = client.patch(
             "/tenant/speech",
             json={
                 "transcription": {"connection_id": tenant.openrouter_id, "model": "test/transcribe"},

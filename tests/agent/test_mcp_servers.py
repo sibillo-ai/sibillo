@@ -205,7 +205,7 @@ def test_a_private_address_needs_an_internal_origin_or_the_instance_admin(
         assert_problem(client.post(f"/mcp-servers/{added['id']}/refresh"), 422, "mcp_server.unreachable")
 
 
-@pytest.mark.spec("AGT-029", "AGT-041")
+@pytest.mark.spec("AGT-029", "AGT-041", "API-005")
 def test_only_the_instance_admin_changes_the_internal_origins(
     database: Database, server: Server, tenant: Tenant
 ) -> None:
@@ -214,18 +214,19 @@ def test_only_the_instance_admin_changes_the_internal_origins(
     before = mcp_settings(server, admin)
     assert before["servers_allowed"] is True
     with server.client(admin) as client:
-        refused = client.put(
+        refused = client.patch(
             "/tenant/mcp-settings",
             json={"servers_allowed": True, "internal_origins": [*before["internal_origins"], origin]},
         )
     assert_problem(refused, 403, "permission.denied")
-    # A tenant admin who is not the instance admin still switches servers off and on.
+    # A tenant admin who is not the instance admin still switches servers off and on, and the origins stay
+    # (API-005, ADR-0167).
     assert set_mcp_settings(server, admin, allowed=False)["internal_origins"] == before["internal_origins"]
     set_mcp_settings(server, admin, allowed=True)
     with server.client(tenant.member_token) as client:
         assert_problem(client.get("/tenant/mcp-settings"), 403, "permission.denied")
         assert_problem(
-            client.put("/tenant/mcp-settings", json={"servers_allowed": False, "internal_origins": []}),
+            client.patch("/tenant/mcp-settings", json={"servers_allowed": False, "internal_origins": []}),
             403,
             "permission.denied",
         )
@@ -236,14 +237,24 @@ def test_only_the_instance_admin_changes_the_internal_origins(
             "ftp://homeassistant.local:21",
             "http://user@homeassistant.local:8123",
         ):
-            response = client.put("/tenant/mcp-settings", json={"servers_allowed": True, "internal_origins": [invalid]})
+            response = client.patch(
+                "/tenant/mcp-settings", json={"servers_allowed": True, "internal_origins": [invalid]}
+            )
             assert_problem(response, 422, "request.validation_failed")
-        kept = client.put(
+        kept = client.patch(
             "/tenant/mcp-settings",
             json={"servers_allowed": True, "internal_origins": [*before["internal_origins"], "http://NAS.Local:8080"]},
         )
     assert kept.status_code == 200, kept.text
     assert body(kept)["internal_origins"] == [*before["internal_origins"], "http://nas.local:8080"]
+    set_mcp_settings(server, admin, allowed=False)
+    with server.client(tenant.admin) as client:
+        # The origins alone: the switch stays as it was.
+        restored = client.patch("/tenant/mcp-settings", json={"internal_origins": before["internal_origins"]})
+        assert body(restored) == {"servers_allowed": False, "internal_origins": before["internal_origins"]}
+        for invalid in ({}, {"servers_allowed": None}, {"internal_origins": None}):
+            assert_problem(client.patch("/tenant/mcp-settings", json=invalid), 422, "request.validation_failed")
+    set_mcp_settings(server, admin, allowed=True)
 
 
 @pytest.mark.spec("AGT-019")
@@ -517,11 +528,7 @@ def test_servers_are_switched_in_defaults_and_conversations(
     with server.client(tenant.member_token) as client:
         settings = body(client.get("/me/settings"))
         assert settings["disabled_servers"] == []
-        defaults = {
-            name: settings[name]
-            for name in ("model", "reasoning", "disabled_tools", "base_instructions", "additional_instructions")
-        }
-        response = client.put("/me/settings", json={**defaults, "disabled_servers": [added["id"]]})
+        response = client.patch("/me/settings", json={"disabled_servers": [added["id"]]})
         assert response.status_code == 200, response.text
         assert body(response)["disabled_servers"] == [added["id"]]
         conversation = body(client.post("/conversations", json={}))
@@ -540,7 +547,7 @@ def _sign_in(server: Server, token: str, server_id: str) -> dict[str, str]:
     """Start a sign-in, and follow the service's sign-in page: what its redirect carried."""
     with server.client(token) as client:
         started = client.post(f"/mcp-servers/{server_id}/sign-in")
-    assert started.status_code == 200, started.text
+    assert started.status_code == 201, started.text
     return follow_sign_in(body(started)["authorization_url"])
 
 
@@ -599,7 +606,7 @@ def test_a_resource_that_contains_the_server_is_the_one_tokens_are_asked_for(
     added = add(server, tenant, mcp)
     with server.client(token) as client:
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
-    assert started.status_code == 200, started.text
+    assert started.status_code == 201, started.text
     query = parse_qs(urlsplit(str(body(started)["authorization_url"])).query)
     assert query["resource"] == [mcp.resource]
     signed_in = _complete(server, token, follow_sign_in(body(started)["authorization_url"]))
@@ -689,7 +696,7 @@ def test_a_service_that_reads_client_metadata_documents_needs_no_client(
     with server.client(tenant.member_token) as client:
         client.base_url = httpx.URL(api)
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
-        assert started.status_code == 200, started.text
+        assert started.status_code == 201, started.text
         redirect = follow_sign_in(body(started)["authorization_url"])
         signed_in = client.post("/mcp-sign-in", json=redirect)
         assert signed_in.status_code == 200, signed_in.text
@@ -719,7 +726,7 @@ def test_a_user_signs_in_with_pkce_for_this_server_alone(
     added = add(server, tenant, mcp)
     with server.client(token) as client:
         started = client.post(f"/mcp-servers/{added['id']}/sign-in")
-    assert started.status_code == 200, started.text
+    assert started.status_code == 201, started.text
     address = urlsplit(str(body(started)["authorization_url"]))
     query = {name: values[0] for name, values in parse_qs(address.query).items()}
     assert f"{address.scheme}://{address.netloc}{address.path}" == f"{mcp.issuer}/authorize"
