@@ -4,5 +4,5 @@
     "lib": ["ES2023", "WebWorker"],
     "types": ["vite/client"]
   },
-  "include": ["./sw.ts", "../notifications.ts", "../notificationLanguage.ts"]
+  "include": ["./sw.ts", "./files.ts", "../notifications.ts", "../notificationLanguage.ts"]
 }

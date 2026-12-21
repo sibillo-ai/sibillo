@@ -12,7 +12,6 @@
     "translate": "node scripts/translate.mjs"
   },
   "dependencies": {
-    "@ag-ui/core": "1.0.3",
     "@fontsource/hanken-grotesk": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@fontsource/newsreader": "5.3.0",
@@ -22,8 +21,8 @@
     "i18next": "26.5.3",
     "katex": "0.19.0",
     "lucide-react": "1.60.0",
-    "mermaid": "12.2.0",
     "openapi-fetch": "0.17.0",
+    "pele": "1.13.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "17.1.0",
@@ -36,7 +35,6 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
-    "@testing-library/react": "16.3.3",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
@@ -46,10 +44,6 @@
     "tailwindcss": "4.3.3",
     "typescript": "~5.9.3",
     "vite": "8.3.4",
-    "vite-plugin-pwa": "2.0.0",
-    "vitest": "5.0.5",
-    "workbox-core": "7.4.1",
-    "workbox-precaching": "7.4.1",
-    "workbox-routing": "7.4.1"
+    "vitest": "5.0.5"
   }
 }

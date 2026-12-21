@@ -610,30 +610,27 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   );
 }
 
-/** A Mermaid diagram, drawn in the app with its strict security level and shown as an image, which runs no scripts (ADR-0086). */
+/** A Mermaid diagram, drawn in the app and shown as an image, which runs no scripts (ADR-0086, ADR-0166). */
 function Diagram({ text, name, large }: { text: string; name: string; large: boolean }) {
   const { t } = useTranslation();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [drawn, setDrawn] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let current = true;
     setFailed(false);
-    void import("mermaid")
-      .then(async ({ default: mermaid }) => {
-        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches || document.documentElement.dataset.theme === "dark";
-        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "default" });
-        const { svg } = await mermaid.render(`diagram${id}`, text);
+    void import("../diagram")
+      .then(async ({ appColors, drawDiagram }) => {
+        const svg = await drawDiagram(text, appColors());
         if (current) setDrawn(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
       })
       .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
-  }, [text, id]);
+  }, [text]);
   if (failed) return <p className={NOTE}>{t("files.diagramFailed")}</p>;
   if (drawn === null) return <Loading compact label={t("files.loading")} />;
-  // Mermaid sizes its drawing to its container: as an image it takes the panel's width, or fits the full view.
+  // The drawing shrinks to its container: as an image it takes the panel's width, or fits the full view.
   const size = large ? "h-(--preview-limit) w-full" : "h-auto max-h-(--preview-limit) w-full";
   return <img src={drawn} alt={name} style={large ? DIAGRAM_LIMIT : PREVIEW_LIMIT} className={`${size} rounded-sm border border-line bg-surface object-contain p-2`} />;
 }

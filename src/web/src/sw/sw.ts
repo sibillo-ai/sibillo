@@ -1,14 +1,15 @@
 // The app's service worker (UX-001, ADR-0067): it caches only the app's own files and never the API, shows
 // notifications, which carry no content, with a fixed text for each kind (UX-004, ADR-0101), and receives
 // shares from other apps (UX-006, ADR-0102).
-import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from "workbox-precaching";
-import { NavigationRoute, registerRoute } from "workbox-routing";
-
 import { notificationLanguage } from "../notificationLanguage";
 import { notificationOf, notificationText } from "../notifications";
 import { keepShare, shareOf } from "../share";
+import { type AppFile, answerOf, keepFiles, removeEarlierFiles } from "./files";
 
-declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<string | { url: string; revision: string | null }> };
+declare const self: ServiceWorkerGlobalScope;
+// The app's files, as JSON, and a hash of them all, which the build writes here (scripts/serviceWorker.mjs).
+declare const __APP_FILES__: string;
+declare const __APP_VERSION__: string;
 
 // A share from another app: kept on the device, and offered by the app as a new chat. Only a navigation, as
 // the share sheet makes, so that no script leaves a share behind without opening the app. Nothing is sent.
@@ -28,16 +29,20 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-precacheAndRoute(self.__WB_MANIFEST);
-cleanupOutdatedCaches();
-registerRoute(new NavigationRoute(createHandlerBoundToURL("/index.html"), { denylist: [/^\/v1\//] }));
+const appFiles = JSON.parse(__APP_FILES__) as AppFile[];
+const files = new Set(appFiles.map((file) => file.url));
+self.addEventListener("fetch", (event) => {
+  const answer = answerOf(event.request, __APP_VERSION__, files, self.location.origin);
+  if (answer !== undefined) event.respondWith(answer);
+});
 
-// A new version takes over at once, as `registerType: "autoUpdate"` expects.
-self.addEventListener("install", () => {
+// A new version takes over at once (UX-040, ADR-0112), once it holds all of its files.
+self.addEventListener("install", (event) => {
+  event.waitUntil(keepFiles(appFiles, __APP_VERSION__));
   void self.skipWaiting();
 });
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([removeEarlierFiles(__APP_VERSION__), self.clients.claim()]));
 });
 
 self.addEventListener("push", (event) => {
