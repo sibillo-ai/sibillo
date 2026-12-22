@@ -53,7 +53,8 @@ We will:
    keyless cosign: the signature names the release workflow of
    `sibillo-ai/sibillo` and the tag, through Sigstore, with no key to keep
    (OPS-007). An image is tagged with its exact version and with its
-   channel: `alpha` for the alpha pre-releases, `X.Y` for releases.
+   channel: `alpha` for the alpha pre-releases, `X.Y` for releases. Amended
+   by ADR-0170: `stable` for releases.
 5. **Install and update by pull.** `deploy/compose.yaml` names the
    project's images by channel, `ghcr.io/sibillo-ai/<image>:${SIBILLO_VERSION:-alpha}`,
    and builds nothing; `SIBILLO_VERSION` in `.env` pins an exact version

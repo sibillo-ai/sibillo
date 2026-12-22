@@ -508,7 +508,10 @@ are removed when it ends, so it may run beside a deployment (ADR-0133).
    `SIBILLO_IMAGE_TAG`, `init` runs from the image under test when its
    Compose file version is greater, and `up` runs as in step 1. The
    conversation, the file and the key are there, and a new message is
-   answered. Without a released database, the module skips, saying so.
+   answered. The version of the sources keeps its database before its tag
+   exists: while its images are not published, the release before it is
+   installed instead. Without one, or without a released database, the
+   module skips, saying so (ADR-0170).
 5. At the end, `docker compose down` with its volumes and images, which
    removes the sandbox engine with everything in it, and remove the
    temporary directory. The test then checks that the host's Docker holds no
