@@ -2,7 +2,7 @@
 # project's published images (OPS-012, ADR-0149). In an empty directory:
 #
 #   docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" \
-#       ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+#       ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env
 #   docker compose up --detach --wait
 #   docker compose run --rm setup            # creates the first administrator
 #
@@ -27,7 +27,7 @@ x-logging: &logging
     max-file: "3"
 
 x-server: &server
-  image: ghcr.io/sibillo-ai/server:${SIBILLO_VERSION:-alpha}
+  image: ghcr.io/sibillo-ai/server:${SIBILLO_VERSION:-stable}
   networks: [internal]
   restart: unless-stopped
   logging: *logging
@@ -72,7 +72,7 @@ volumes:
 
 services:
   postgres:
-    image: postgres:17.6@sha256:00bc86618629af00d2937fdc5a5d63db3ff8450acf52f0636ec813c7f4902929
+    image: postgres:17.12@sha256:1b1eb5b6a5814539681da4115da7c68dba070af277f94e0a771b05d3b2ff4b3a
     logging: *logging
     environment:
       POSTGRES_PASSWORD: ${SIBILLO_POSTGRES_PASSWORD:-}
@@ -84,8 +84,9 @@ services:
     healthcheck:
       test: ["CMD", "pg_isready", "--username", "postgres", "--dbname", "sibillo"]
       interval: 2s
-      timeout: 5s
+      timeout: 10s
       retries: 30
+      start_period: 5m
     networks: [internal]
     restart: unless-stopped
 
@@ -143,6 +144,7 @@ services:
       interval: 3s
       timeout: 10s
       retries: 40
+      start_period: 5m
 
   worker:
     <<: *server
@@ -171,7 +173,7 @@ services:
       search: { condition: service_healthy }
 
   sandboxd:
-    image: ghcr.io/sibillo-ai/sandboxd:${SIBILLO_VERSION:-alpha}
+    image: ghcr.io/sibillo-ai/sandboxd:${SIBILLO_VERSION:-stable}
     logging: *logging
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
@@ -210,6 +212,7 @@ services:
       interval: 3s
       timeout: 10s
       retries: 60
+      start_period: 5m
     networks: [internal]
     restart: unless-stopped
 
@@ -229,8 +232,9 @@ services:
     healthcheck:
       test: ["CMD", "test", "-f", "/backups/status.json"]
       interval: 2s
-      timeout: 5s
+      timeout: 10s
       retries: 30
+      start_period: 5m
 
   # Restores an archive: `docker compose run --rm restore /backups/FILE` (OPS-006).
   restore:
@@ -270,11 +274,12 @@ services:
       interval: 3s
       timeout: 10s
       retries: 40
+      start_period: 5m
     networks: [search]
     restart: unless-stopped
 
   netguard:
-    image: ghcr.io/sibillo-ai/netguard:${SIBILLO_VERSION:-alpha}
+    image: ghcr.io/sibillo-ai/netguard:${SIBILLO_VERSION:-stable}
     logging: *logging
     # The sandbox engine's network namespace and NET_ADMIN, nothing else, and
     # never host networking (ADR-0021, SBX-025). A guard whose engine restarted
@@ -301,7 +306,7 @@ services:
   # listens on its Unix socket only, and the host's Docker socket is mounted
   # nowhere.
   engine:
-    image: ghcr.io/sibillo-ai/engine:${SIBILLO_VERSION:-alpha}
+    image: ghcr.io/sibillo-ai/engine:${SIBILLO_VERSION:-stable}
     logging: *logging
     privileged: true
     volumes:

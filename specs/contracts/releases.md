@@ -3,7 +3,7 @@
 How the instance and the device service are released, what each release
 publishes, how an installation is made and updated, and what the project's
 site at `https://sibillo.org` serves (OPS-005, OPS-007, OPS-012, REPO-012,
-REPO-014, DEV-013, ADR-0149, ADR-0155).
+REPO-014, DEV-013, ADR-0149, ADR-0155, ADR-0170).
 
 ## Tags and versions
 
@@ -26,12 +26,18 @@ An instance release `vX.Y.Z` also keeps its released database:
 [test-harness.md](test-harness.md#upgrades)). An alpha pre-release keeps
 none (OPS-005, ADR-0155).
 
+`python3 tools/release_notes.py <tag>` prints the section of `CHANGELOG.md`
+that names the version, `## [X.Y.Z] - DATE`, or for an alpha the unreleased
+one, with its links to the repository's files at the tag; it exits `1` when
+there is none (REPO-014, ADR-0171).
+
 `python3 tools/check_release.py <tag>` exits `0` when the tag is one of
 these and matches its sources, its kept contract included, and `1`
 otherwise, saying why.
 
 A release of the instance has a channel: `alpha` for `vX.Y.Z-alpha.N`,
-`X.Y` for `vX.Y.Z`. Until `v0.1.0`, migration 0001 is still rewritten and
+`stable` for `vX.Y.Z`, which every later release moves, so that the
+update's commands reach it (ADR-0170). Until `v0.1.0`, migration 0001 is still rewritten and
 no release upgrades to another (ADR-0071); from `v0.1.0` on, every release
 upgrades every earlier one (see [Upgrades](#upgrades)).
 
@@ -59,10 +65,11 @@ The workflow builds from the tagged commit, and refuses a tag that
    software bill of materials (SPDX) and the provenance of the build
    attached, and pushes them by digest.
 2. Joins each image's two digests into one index,
-   `ghcr.io/sibillo-ai/<image>`, tagged with the version (`0.1.0-alpha.1`)
-   and the channel (`alpha`), and signs the index with keyless cosign.
+   `ghcr.io/sibillo-ai/<image>`, tagged with the version (`0.1.0`)
+   and the channel (`stable`), and signs the index with keyless cosign.
 3. Publishes a GitHub Release named after the tag, a pre-release for an
-   alpha, whose notes list each image with its digest and how to verify it,
+   alpha, whose notes hold the version's section of `CHANGELOG.md`, how to
+   install and update, and each image with its digest and how to verify it,
    with `images.txt` (`ghcr.io/sibillo-ai/<image>:<version>@sha256:<digest>`,
    one a line) and `compose.yaml`.
 
@@ -70,7 +77,7 @@ An image is verified with cosign 3 or later, which reads the signatures in the
 form the workflow's cosign 3 stores them (cosign 2 finds none):
 
 ```
-cosign verify ghcr.io/sibillo-ai/server:0.1.0-alpha.1 \
+cosign verify ghcr.io/sibillo-ai/server:0.1.0 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'
 ```
@@ -164,7 +171,7 @@ It prints each file it wrote. An installation is made with
 
 ```
 mkdir sibillo && cd sibillo
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env
 docker compose up --detach --wait
 docker compose run --rm setup
 ```

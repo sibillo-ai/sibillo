@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Sugrįžai!",
+    "subtitle": "Prisijunk prie savo asistento.",
     "username": "Vartotojo vardas",
     "password": "Slaptažodis",
     "submit": "Prisijungti",
@@ -38,6 +39,12 @@
     "folderName": "Aplanko pavadinimas",
     "createFolder": "Sukurti",
     "pinned": "Prisegti",
+    "when": {
+      "today": "Šiandien",
+      "yesterday": "Vakar",
+      "week": "Paskutinės 7 dienos",
+      "month": "Paskutinės 30 dienų"
+    },
     "dropToPin": "Numesk čia, kad prisegtum",
     "resizeList": "Keisti pokalbių sąrašo dydį",
     "byTask": "Užduotis: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Siųsti",
     "stop": "Stabdyti",
     "chatOnly": "Šis modelis gali tik kalbėtis: jis negali ieškoti, skaityti ar rašyti failų, vykdyti komandų.",
+    "noModel": "Modelis dar nenustatytas. Administratorius gali jį pridėti nustatymuose.",
     "refused": "Šio čato modelis yra nuotolinis, o leidžiami tik vietiniai modeliai. Kad tęstum, pasirink vietinį modelį.",
-    "chooseModel": "Pasirink modelį"
+    "chooseModel": "Pasirink modelį",
+    "answersRequests": "Išsiuntus žinutę, atmetamos užklausos, laukiančios tavo atsakymo."
   },
   "picker": {
     "title": "Pasirink modelį",
@@ -166,7 +175,11 @@
     "searchPlaceholder_few": "Ieškoti visų {{count}} modelių",
     "searchPlaceholder_many": "Ieškoti visų {{count}} modelių",
     "searchPlaceholder_other": "Ieškoti visų {{count}} modelių",
+    "local": "Vietinis",
     "remote": "Nuotolinis",
+    "runsLocally": "Veikia tavo serveryje",
+    "runsRemotely": "Veikia nuotoliniu būdu, pas {{connection}}: tavo žodžiai palieka tavo tinklą",
+    "free": "Nemokamas · vietinis",
     "price": "${{input}} įvestis · ${{output}} išvestis už milijoną žetonų",
     "unknownPrice": "Kaina nežinoma",
     "chatOnly": "Tik čatui",
@@ -213,6 +226,7 @@
     "wrote": "Įrašytas failas",
     "ran": "Izoliuotos aplinkos komanda",
     "commandFor": "Izoliuotos aplinkos komanda: {{purpose}}",
+    "ranOnDevice": "Komanda įrenginyje",
     "callRunning": "Vykdoma",
     "callDone": "Baigta",
     "asked": "Klausė tavęs",
@@ -254,8 +268,12 @@
     "backToSettings": "Atgal į nustatymus",
     "backToConversations": "Atgal į pokalbius",
     "yours": "Tavo",
+    "tenant": "Visiems",
+    "tenantNote": "Šie nustatymai galioja visiems. Juos mato tik administratoriai.",
     "models": "Modeliai",
     "appearance": "Išvaizda",
+    "defaultModel": "Numatytasis modelis visiems",
+    "defaultHint": "Naujos pokalbiai prasideda su šiuo modeliu, nebent naudotojas pasirinko savo numatytąjį. Bet kas pokalbyje gali keisti modelį.",
     "noDefault": "Nėra numatytojo modelio",
     "voice": "Balsas",
     "voiceHint": "Kurie modeliai balsu pasakytas replikas paverčia tekstu ir garsiai perskaito atsakymus. Be jų balsas išjungtas.",
@@ -271,11 +289,13 @@
     "servedWindow": "Serveris vykdo {{model}} su {{served}} žetonų konteksto langu, mažesniu nei šio ryšio {{configured}}, todėl ilgi pokalbiai suspaudžiami anksčiau, o kai kurios užklausos netelpa.",
     "servedWindowFix": "Kad jam suteiktum {{configured}} žetonų, Ollama serveriuje nustatyk OLLAMA_CONTEXT_LENGTH={{configured}} ir paleisk jį iš naujo, arba sumažink šio ryšio konteksto langą, kad atitiktų.",
     "noConnections": "Kol kas nėra ryšių.",
+    "noConnectionsHint": "Ryšys su modelių teikėju arba modelių serveriu tavo tinkle suteikia jo modelius visiems.",
     "add": "Pridėti ryšį",
     "modelCount_one": "{{count}} modelis",
     "modelCount_few": "{{count}} modeliai",
     "modelCount_many": "{{count}} modelių",
     "modelCount_other": "{{count}} modelio",
+    "local": "Vietinis",
     "remote": "Nuotolinis",
     "test": "Tikrinti",
     "remove": "Pašalinti",
@@ -294,15 +314,22 @@
     "memory": "Atmintis",
     "skills": "Įgūdžiai",
     "tasks": "Užduotys",
-    "instance": "Egzempliorius"
+    "instance": "Egzempliorius",
+    "working": "Veikia",
+    "failingSince": "Neveikia nuo {{when}}",
+    "untested": "Dar neišbandyta",
+    "testAgain": "Bandyti dar kartą"
   },
   "connection": {
     "title": "Pridėti ryšį",
+    "kind": "Pasirink teikėją",
     "name": "Pavadinimas",
     "address": "Adresas",
+    "addressHint": "Bet koks serveris su OpenAI suderinama API, pavyzdžiui, http://192.168.1.10:8000/v1. Adresus tavo tinkle gali naudoti tik serverio administratorius.",
     "apiKey": "API raktas",
     "apiKeyOptional": "API raktas (neprivalomas)",
     "where": "Kur veikia",
+    "ownHardware": "Tavo įrangoje",
     "elsewhere": "Pas teikėją",
     "test": "Tikrinti ryšį",
     "testing": "Tikrinamas ryšys…",
@@ -324,7 +351,8 @@
       "connect": "Užmegzti ryšį",
       "tls": "Saugus ryšys",
       "authenticate": "Patikrinti raktą",
-      "list_models": "Gauti modelių sąrašą"
+      "list_models": "Gauti modelių sąrašą",
+      "request": "Paklausti modelio"
     },
     "reasons": {
       "name_not_found": "Pavadinimas nerastas",
@@ -334,15 +362,21 @@
       "address_not_allowed": "Šis adresas neleidžiamas",
       "http_error": "Serveris atsakė klaida",
       "unauthorized": "Raktas nepriimtas",
-      "not_a_model_server": "Adresas atsako, bet tai ne modelių serveris"
+      "not_a_model_server": "Adresas atsako, bet tai ne modelių serveris",
+      "loopback_unreachable": "Sibillo savo adresu niekas neatsako",
+      "model_refused": "Modelis atmetė užklausą"
     },
     "fixes": {
       "name_not_found": "Šis serveris neranda tokio pavadinimo. Naudok įrenginio IP adresą arba priskirk jam nuolatinį pavadinimą savo maršrutizatoriuje.",
       "connection_refused": "Įrenginys atsako, bet tame prievade neklauso jokia programa. Patikrink, ar modelių serveris veikia ir klausosi tinkle: Ollama klausosi tik 127.0.0.1, nebent OLLAMA_HOST nustatytas į 0.0.0.0.",
       "timeout": "Įrenginys gali būti išjungtas arba miegoti, arba ugniasienė nutraukia ryšį. Patikrink, ar šis serveris gali jį pasiekti.",
+      "tls_untrusted": "Tavo vietiniame tinkle naudok http:// adresą arba suteik serveriui sertifikatą iš patikimos institucijos.",
+      "address_not_allowed": "Leidžiami tik vieši https adresai, nebent serverio administratorius nustato adresą: užklausos išeina iš serverio ir neturi pasiekti tavo vietinio tinklo.",
       "http_error": "Patikrink adresą: dauguma serverių tikisi /v1 pabaigoje, pavyzdžiui, http://192.168.1.10:11434/v1.",
       "unauthorized": "Nukopijuok raktą dar kartą. OpenRouter raktai prasideda sk-or-, o ištrintas ar išjungtas raktas nustoja veikti.",
-      "not_a_model_server": "Patikrink adresą: jis pasiekia ką kita, pavyzdžiui, maršrutizatoriaus puslapį."
+      "not_a_model_server": "Patikrink adresą: jis pasiekia ką kita, pavyzdžiui, maršrutizatoriaus puslapį.",
+      "loopback_unreachable": "127.0.0.1 ir localhost veda į pačią Sibillo, kuri veikia savo konteineriuose. Paleisk modelių serverį taip, kad jis klausytų tinklo, ir naudok savo kompiuterio adresą tinkle, pavyzdžiui, http://192.168.1.10:8000/v1.",
+      "model_refused": "Teikėjas atmetė užklausą: techninė informacija parodo priežastį. Gali būti, kad sąskaitoje nebeliko kredito arba modelis nepalaiko įrankių."
     },
     "editTitle": "Keisti {{name}}",
     "editDescription": "Keisk šį ryšį. Naujas adresas ar raktas prieš išsaugant patikrinamas.",
@@ -352,17 +386,38 @@
     "newAddressKeyHint": "Naujam adresui raktas vėl reikalingas – arba jį pašalink: dabartinis raktas siunčiamas tik tam adresui, kuriam buvo duotas.",
     "removeKey": "Pašalinti API raktą",
     "contextWindow": "Konteksto langas",
-    "contextWindowHint": "Daugiausia žetonų, kiek šio serverio modelis perskaito vienu metu. Ollama atveju jį nustato OLLAMA_CONTEXT_LENGTH.",
+    "contextWindowHint": "Didžiausias žetonų skaičius, kurį šio serverio modelis perskaito vienu metu. Paties Sibillo instrukcijos ir įrankiai užima apie 9000, todėl nustatyk 32768, jei kompiuteris leidžia. Ollama tai nustatoma kintamuoju OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeliai, atpažįstantys vaizdus",
     "imageModelsHint": "Šio serverio modelių, priimančių vaizdus, pavadinimai, po vieną eilutėje. Tik jiems siunčiami tavo pridėti vaizdai. Ollama serveris tai nurodo pats.",
     "save": "Išsaugoti",
-    "saved": "Ryšys su {{name}} išsaugotas"
+    "saved": "Ryšys su {{name}} išsaugotas",
+    "remoteProviders": "Nuotoliniai teikėjai",
+    "remoteProvidersHint": "Modeliai, veikiantys pas teikėją. Reikia API rakto, o už naudojimą mokama teikėjui.",
+    "localProviders": "Tavo tinkle",
+    "localProvidersHint": "Modeliai, veikiantys tavo kompiuteryje. Juos gali pridėti tik serverio administratorius.",
+    "other": "Kitas OpenAI suderinamas serveris",
+    "another": "Pasirink kitą teikėją",
+    "addTitle": "Prijungti {{name}}",
+    "createKey": "Sukurk API raktą svetainėje {{site}}",
+    "keyHint": "Įklijuok raktą čia. Sibillo laiko jį užšifruotą ir siunčia tik {{name}}.",
+    "startCommand": "Paleisk {{name}} taip, kad jis klausytų tavo tinklo:",
+    "networkAddress": "Nurodyk to kompiuterio adresą tavo tinkle, pavyzdžiui, http://192.168.1.10:{{port}}/v1. Ne 127.0.0.1 ar localhost: Sibillo veikia savo konteineriuose, kur jie veda į pačią Sibillo.",
+    "howto": {
+      "ollama": "Ollama programėlėje nustatyk jos aplinkoje OLLAMA_HOST į 0.0.0.0 ir OLLAMA_CONTEXT_LENGTH į 32768, tada ją paleisk iš naujo.",
+      "dwarfstar": "--ctx nustato konteksto langą, kurį Sibillo iš jo nuskaito. --batched-session leidžia keliems žmonėms naudotis vienu metu.",
+      "lmstudio": "LM Studio atidaryk skirtuką Developer, paleisk serverį ir įjunk „Serve on Local Network“.",
+      "llamacpp": "--jinja leidžia modeliams iškviesti įrankius.",
+      "vllm": "Pasirink savo modelio šeimos įrankių analizatorių: hermes tinka Qwen."
+    },
+    "answeredTool": "{{model}} atsakė ir iškvietė įrankį.",
+    "answeredText": "{{model}} atsakė neiškvietęs įrankio: jis veikia be įrankių."
   },
   "errors": {
     "title": "Kažkas nepavyko",
     "notFound": "Šis pokalbis neegzistuoja.",
     "dismiss": "Užverti",
     "openSettings": "Atverti nustatymus",
+    "model_unavailable": "Pokalbio modelis negali būti naudojamas. Žinutės lange pasirink kitą modelį arba paprašyk administratoriaus patikrinti jo ryšį nustatymuose.",
     "model_request_failed": "Modelis atmetė užklausą arba neatsakė. Bandyk dar kartą arba pasirink kitą modelį žinučių lauke.",
     "model_refused": "Modelis atsisakė atsakyti į šią užklausą. Performuluok žinutę arba pasirink kitą modelį žinučių lauke. Jis pasakė:",
     "sandbox_unavailable": "Tavo darbo srities nepavyko paleisti. Bandyk dar kartą po minutės; jei vis nepavyksta, pasakyk serverio administratoriui.",
@@ -372,7 +427,9 @@
     "network": "Serverio pasiekti nepavyksta. Patikrink ryšį ir bandyk dar kartą.",
     "model_egress_refused": "Šio čato modelis yra nuotolinis, o leidžiami tik vietiniai modeliai, todėl nieko neišsiųsta. Pasirink vietinį modelį žinučių lauke.",
     "model_tool_misuse": "Modelis nuolat netinkamai naudojo vieną iš įrankių, todėl negalėjo tęsti. Bandyk dar kartą arba pasirink kitą modelį žinučių lauke.",
-    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo."
+    "model_context_exceeded": "Modeliui baigėsi vieta, kol jis galėjo atsakyti: pokalbis netelpa į jo konteksto langą. Pradėk naują pokalbį arba pasirink kitą modelį. Jei ir naujas pokalbis nepavyksta, langas Sibillo per mažas: paprašyk administratoriaus jį padidinti modelio serveryje ir ryšio nustatymuose, jei įmanoma, iki 32768 žetonų (Ollama – OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistentas sustojo po daug žingsnių, nebaigęs darbo. Paprašyk jį tęsti – jis tęs nuo tos vietos, kur sustojo.",
+    "budget_exhausted": "Administratoriaus tau nustatytas biudžetas išnaudotas, todėl nieko nebuvo išsiųsta. Paprašyk jo padidinti biudžetą arba palauk kito laikotarpio."
   },
   "update": {
     "ready": "Paruošta nauja Sibillo versija",
@@ -386,6 +443,7 @@
     "context": "Panaudotas kontekstas",
     "contextValue": "Kontekstas: {{used}} iš {{size}} žetonų · {{percent}}%",
     "page": "Naudojimas",
+    "hint": "Kiek tavo užklausos panaudojo modelius ir kiek liko administratoriaus tau nustatyto biudžeto.",
     "title": "Naudojimas",
     "noBudget": "Biudžeto nėra: nieko neribojama.",
     "usedOf": "{{used}} iš {{limit}}",
@@ -470,6 +528,9 @@
     "title": "Asistentas",
     "hint": "Kaip prasideda tavo nauji pokalbiai. Kiekvienas pokalbis gali tai pakeisti savo nustatymuose.",
     "model": "Tavo numatytasis modelis",
+    "modelHint": "Tavo naujiems pokalbiams šis modelis pakeičia visiems galiojantį numatytąjį modelį, jei nieko nepasirinkai.",
+    "tenantModel": "Visiems numatytasis: {{name}}",
+    "noTenantModel": "Visiems numatytojo modelio nėra",
     "language": "Kalba",
     "languageHint": "Kalba, kuria asistentas atsako, nebent rašai kita kalba arba paprašai kitos.",
     "languageOfMessages": "Tavo žinučių kalba",
@@ -590,6 +651,7 @@
     "handsFree": "Laisvų rankų",
     "leave": "Išeiti iš laisvų rankų režimo",
     "hint": "Bakstelėk mygtuką arba paspausk ausinių ar automobilio mygtuką „kitas takelis“, kad pradėtum kalbėti, ir dar kartą, kai baigsi. Po kiekvieno atsakymo jis vėl klausosi pats.",
+    "local": "Tavo balsas lieka tavo tinkle.",
     "remote": "Tavo balsas siunčiamas per {{connection}}.",
     "readAloud": "Skaityti garsiai",
     "stopReading": "Nustoti skaityti",
@@ -634,7 +696,13 @@
     "request": {
       "internet": "Asistentas prašo prieigos prie interneto. Atsakyk ekrane.",
       "other": "Ekrane laukia prašymas: {{tool}}."
-    }
+    },
+    "left": "maždaug {{time}} liko",
+    "leftAtLeast": "bent {{time}} liko",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Perskaityta iki šiol"
   },
   "approvals": {
     "title": "Reikia patvirtinimo",
@@ -658,6 +726,7 @@
     "reasons": {
       "untrusted_content": "Asistentas perskaitė nepatikimą turinį iš kitur šiame čate, pavyzdžiui, tinklalapius ar komandų išvestį, kuris gali bandyti jį nukreipti išsiųsti tavo duomenis. Patikrink, ar tai, ko prašei.",
       "tool_default": "Šis įrankis visada klausia prieš paleisdamas.",
+      "permission": "Administratorius paprašė, kad šis įrankis prieš paleidimą klaustų tavęs.",
       "consequential": "To negalima atšaukti arba tai veikia realiame pasaulyje, todėl klausiama kiekvieną kartą.",
       "device": "Iškvietimai į tavo įrenginius ir prijungtas paslaugas visada prašo patvirtinimo.",
       "task_proposal": "Asistentas siūlo užduotį arba jos pakeitimą, kuri vykdoma savarankiškai su iškvietimais, kuriuos gali atlikti neprašydama leidimo. Perskaityk ją prieš patvirtinimą.",
@@ -669,10 +738,12 @@
       "approved": "Patvirtinta vieną kartą",
       "denied": "Neleista",
       "expired": "Nebegalioja",
+      "refused": "Administratorius išjungė",
       "inChat": "Leista šiame čate",
       "forTurn": "Leista šiam ėjimui",
       "granted": "Suteiktas leidimas šiai užduočiai",
-      "not_granted": "Nesuteiktas leidimas šiai užduočiai"
+      "not_granted": "Nesuteiktas leidimas šiai užduočiai",
+      "reviewed": "Patvirtino tikrinantis modelis: jis tik skaito"
     },
     "allowedInChat": "Leista šiame čate",
     "allowedHint": "Ką leidai, kai asistentas paprašė. Atšauk ir jis vėl paklaus.",
@@ -688,6 +759,41 @@
       "untrusted": "Šiame čate yra nepatikimo turinio iš kitur, pavyzdžiui, tinklalapių ar komandų išvesties, kuris gali bandyti nukreipti asistentą išsiųsti tavo duomenis. Patikrink, ar tai, ko prašei.",
       "waiting": "Laukiama jo",
       "asked": "Asistentas jo prašo; atsakymas pasako, kodėl."
+    },
+    "details": "Išsamiau",
+    "unknownDevice": "vienas iš tavo įrenginių",
+    "review": {
+      "harmful": "Tikrinantis modelis mano, kad šis iškvietimas gali pakenkti. Prieš leisdamas atidžiai perskaityk.",
+      "changes": "Tikrinantis modelis mano, kad šis iškvietimas ką nors keičia arba siunčia."
+    },
+    "actions": {
+      "current_location": "Gauti jo vietą iš tavo įrenginio {{device}}",
+      "take_photo": "Nufotografuoti tavo įrenginio {{device}} kamera",
+      "pick_file": "Paimti failą, kurį pasirinksi tavo įrenginyje {{device}}",
+      "device_run_command": "Paleisti komandą tavo įrenginyje {{device}}",
+      "device_read_file": "Perskaityti failą tavo įrenginyje {{device}}",
+      "device_write_file": "Įrašyti failą į tavo įrenginį {{device}}",
+      "device_edit_file": "Pakeisti failą tavo įrenginyje {{device}}",
+      "device_list_directory": "Išvardyti katalogą tavo įrenginyje {{device}}",
+      "device_find_files": "Rasti failus tavo įrenginyje {{device}}",
+      "device_search_text": "Ieškoti failuose teksto tavo įrenginyje {{device}}",
+      "run_command": "Paleisti komandą izoliuotoje aplinkoje",
+      "start_command": "Pradėti komandą izoliuotoje aplinkoje",
+      "said": "{{action}}; asistentas sako: \"{{said}}\"",
+      "web_search": "Ieškoti internete",
+      "read_page": "Perskaityti tinklalapį",
+      "propose_task": "Išsaugoti savarankiškai veikiančią užduotį su joje nurodytais leidimais",
+      "update_task": "Pakeisti vieną iš tavo užduočių su pakeitime nurodytais leidimais",
+      "save_skill": "Išsaugoti įgūdį {{name}}"
+    },
+    "destinations": {
+      "device": "Tavo įrenginys {{device}}, tada asistentas",
+      "sandbox": "Pokalbio izoliuota aplinka",
+      "search": "Sibillo paieškos paslauga, kuri klausia viešųjų paieškos sistemų",
+      "page": "{{host}}, iš pokalbio izoliuotos aplinkos",
+      "tasks": "Tavo užduotys, kurios veikia nieko neklausdamos apie leidimus, kuriuos jos suteikia",
+      "skills": "Tavo įgūdžiai, suteikiami tavo vėlesniems pokalbiams",
+      "skillsReplacing": "Tavo įgūdžiai, suteikiami tavo vėlesniems pokalbiams, pakeičiant tavo įgūdį tuo pačiu pavadinimu"
     }
   },
   "permissions": {
@@ -705,6 +811,7 @@
     "fromTool": "Nustatyta šiam įrankiui",
     "fromClass": "Iš: {{name}}",
     "save": "Išsaugoti leidimus",
+    "lockedByAdmin": "Administratorius išjungė",
     "settings": {
       "default": "Numatytasis",
       "allow": "Leisti",
@@ -715,13 +822,18 @@
       "reads_private_data": "Skaito tavo duomenis",
       "ingests_untrusted": "Skaito nepatikimą turinį",
       "external_communication": "Siunčia duomenis",
-      "irreversible": "Negalima atšaukti"
+      "irreversible": "Negalima atšaukti",
+      "physical": "Veikia fiziniame pasaulyje"
     }
   },
   "egress": {
     "title": "Tik vietiniai modeliai",
+    "hint": "Vietiniai modeliai veikia tavo įrangoje: tavo žinutės niekada neišeina iš tavo tinklo. Nuotoliniai modeliai veikia pas teikėją.",
     "own": "Naudoti tik vietinius modelius",
     "ownHint": "Nuotoliniai modeliai tau tampa neprieinami, įskaitant balsą, kai jis veikia nuotoliniu būdu.",
+    "byTenant": "Administratorius visiems pasirinko tik vietinius modelius.",
+    "byAdmin": "Administratorius tau pasirinko tik vietinius modelius.",
+    "tenantHint": "Kai įjungta, niekas negali naudoti nuotolinių modelių: jų žinutės niekada neišeina iš tavo tinklo.",
     "everyone": "Tik vietiniai modeliai visiems",
     "forUser": "Tik vietiniai modeliai",
     "forUserHint": "Šis naudotojas negali naudoti nuotolinių modelių. To negalima išjungti; naudotojas gali tai pasirinkti savarankiškai."
@@ -754,6 +866,7 @@
     "continueWith": "Tęsti su {{name}}",
     "title": "Prisijungimas per {{name}}",
     "titleWithout": "Tapatybės teikėjas",
+    "hint": "Prisijunk per {{name}} – paskyrą, kurią naudoji kitoms paslaugoms, neįvesdamas čia slaptažodžio.",
     "notLinked": "Nesusieta",
     "notLinkedHint": "Susiek savo {{name}} paskyrą, kad galėtum prisijungti ja. Slaptažodis ir prieigos raktai ir toliau veiks.",
     "link": "Susieti savo {{name}} paskyrą",
@@ -833,6 +946,7 @@
   },
   "members": {
     "title": "Nariai",
+    "hint": "Žmonės, naudojantys Sibillo. Narys, pametęs įrenginį su savo passkey, gali vėl prisijungti, kai pašalinsi jo passkey.",
     "noPasskeys": "Nėra passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey",
@@ -856,7 +970,8 @@
     "initialPasswordHint": "Bent 12 simbolių. Perduok jam pats: jis pakeis slaptažodį kitą kartą prisijungdamas.",
     "role": "Vaidmuo",
     "roles": {
-      "member": "Narys"
+      "member": "Narys",
+      "tenant_admin": "Administratorius"
     },
     "manage": "Tvarkyti {{username}}",
     "open": "Tvarkyti",
@@ -869,6 +984,7 @@
     "stateDisabled": "Išjungta: prisijungti negali, o jų duomenys išsaugomi.",
     "disable": "Išjungti paskyrą",
     "enable": "Įjungti paskyrą",
+    "lastAdmin": "Bent vienas administratorius turi likti įjungtas.",
     "password": "Slaptažodis",
     "passwordHint": "Jei pamiršo: kitą kartą prisijungdamas jis pasirenka naują slaptažodį, o visi jo įrenginiai atjungiami.",
     "reset": "Suteikti naują pradinį slaptažodį",
@@ -1014,6 +1130,8 @@
       "none": "Kol kas nėra serverio.",
       "noneHint": "MCP serveris suteikia asistentui paslaugos įrankius, pavyzdžiui, tavo kalendorių, paštą ar Home Assistant. Pridėk vieną, prijunk savo paskyrą ir pasirink, kuriuos įrankius jis gali naudoti.",
       "add": "Pridėti serverį",
+      "off": "Administratorius išjungė MCP serverius: tavo serveriai nenaudojami ir naujų pridėti negalima.",
+      "denied": "Administratorius tau atėmė MCP serverius: tavo serveriai nenaudojami ir naujų pridėti negalima.",
       "tools": "Įrankiai: {{tools}}",
       "noTools": "Kol kas nepasirinktas nė vienas įrankis.",
       "events": "Įvykiai: {{events}}",
@@ -1054,6 +1172,7 @@
       "hint": "Jo adresas kalba Streamable HTTP protokolu. Toliau prijungi savo paskyrą, jei jos reikia, ir pasirenki jo įrankius.",
       "name": "Pavadinimas",
       "address": "Adresas",
+      "addressHint": "Pavyzdžiui, https://mcp.example.com/mcp arba tavo vietinio tinklo adresas, kurį atvėrė egzemplioriaus administratorius, pavyzdžiui, http://homeassistant.local:8123/api/mcp.",
       "prefix": "Priešdėlis",
       "prefixHint": "Pasiūlytas pagal pavadinimą: mažosios raidės, skaitmenys ir pavieniai pabraukimo ženklai. Modelis mato jo įrankius kaip prefix__tool. Vėliau jo pakeisti negalima.",
       "signIn": "Prisijungimas",
@@ -1127,6 +1246,7 @@
       "allowed": "Nariai gali naudoti MCP serverius",
       "allowedHint": "Išjungus, niekieno serveriai nenaudojami ir jų negalima pridėti.",
       "origins": "Vidiniai šaltiniai",
+      "originsHint": "Tavo vietinio tinklo adresai, kuriais kiekvienas narys gali pridėti serverį, pavyzdžiui, Home Assistant. Keičia tik egzemplioriaus administratorius.",
       "noOrigins": "Nė vieno: narių serveriai pasiekia tik viešus https adresus.",
       "origin": "Šaltinis",
       "originHint": "Pavyzdžiui, http://homeassistant.local:8123: http arba https, serverio vardas ir prievadas, ir nieko daugiau.",
@@ -1321,6 +1441,7 @@
   },
   "budget": {
     "title": "Biudžetas",
+    "hint": "Ribos {{name}} užklausų naudojimui: nuotoliniai modeliai kainuoja pinigus, vietiniai naudoja tavo įrangą, ir skaičiuojama žetonais. Laikotarpis prasideda vidurnaktį pagal šio įrenginio laiko juostą, {{zone}}.",
     "cost": "Išlaidų riba ({{currency}})",
     "costHint": "Taikoma nuotoliniams modeliams. Tuščia – be ribos.",
     "costPeriod": "Išlaidų ribos laikotarpis",
@@ -1350,7 +1471,8 @@
       }
     },
     "until": "Iš naujo prasidės {{until}}.",
-    "warning": "Išnaudojai {{share}}. Iš naujo prasidės {{until}}."
+    "warning": "Išnaudojai {{share}}. Iš naujo prasidės {{until}}.",
+    "exhausted": "Administratoriaus nustatytas biudžetas išnaudotas: {{share}}. Daugiau nieko nesiunčiama iki {{until}}."
   },
   "devices": {
     "title": "Įrenginiai",
@@ -1363,6 +1485,7 @@
     "lastSeen": "Paskutinį kartą matytas {{date}}",
     "neverConnected": "Dar nebuvo prijungtas",
     "browserOn": "{{browser}} ({{os}})",
+    "someBrowser": "Naršyklė",
     "battery": "Baterija {{level}}%",
     "batteryCharging": "Baterija {{level}}%, kraunama",
     "rename": "Pervadinti",
@@ -1454,8 +1577,31 @@
     "releasesHint": "Ką atneša kiekviena versija, jos pataisymai ir ką reikia padaryti prieš atnaujinant.",
     "releases": "Leidimai ir pakeitimų žurnalas",
     "privacyTitle": "Sibillo niekada nebetikrina atnaujinimų",
+    "privacy": "Sibillo niekada pats netikrina naujų versijų: jis niekam – nei projektui, nei kitiems – nieko nesiunčia, kad apsaugotų tavo privatumą. Tikrinimas priklauso tau: retkarčiais žiūrėk naujienas, ypač saugumo taisymus.",
     "howTitle": "Kaip atnaujinti",
     "how": "Serveryje, diegimo kataloge:",
     "newCompose": "Kai leidimui reikia naujo Compose failo, Sibillo prieš ką nors keisdama sustoja ir apie tai praneša. Ši komanda įrašo naują failą ir išlaiko tavo nustatymus; tada paleisk iš naujo:"
+  },
+  "queue": {
+    "title": "Laukia išsiuntimo",
+    "sendNow": "Siųsti dabar",
+    "remove": "Pašalinti",
+    "files_one": "{{count}} failas",
+    "files_few": "{{count}} failai",
+    "files_many": "{{count}} failo",
+    "files_other": "{{count}} failų"
+  },
+  "approvalMode": {
+    "title": "Įrankių iškvietimų patvirtinimas",
+    "hint": "Iškvietimai įrenginiams ir MCP serveriams bei įrankiams, nustatytiems klausti, laukia patvirtinimo. Tikrinantis modelis gali leisti tuos, kurie tik skaito.",
+    "ask": "Visada klausti",
+    "askHint": "Kiekvienas iškvietimas, kuriam reikia patvirtinimo, laukia savo naudotojo.",
+    "review": "Automatiškai patvirtinti tik skaitymo iškvietimus",
+    "reviewHint": "Tikrinantis modelis pirmiausia patikrina kiekvieną iškvietimą. Iškvietimai, kurie tik skaito, paleidžiami iš karto; kiti laukia savo naudotojo kartu su modelio nuomone ir įspėjimu dėl tų, kurie gali pakenkti.",
+    "model": "Tikrinantis modelis",
+    "modelHint": "Kiekvienas patikrintas iškvietimas siunčiamas jam: vietinis modelis laiko juos tavo tinkle.",
+    "defaultModel": "Numatytasis modelis",
+    "useDefault": "Naudoti numatytąjį modelį",
+    "warning": "Modelį gali suklaidinti tai, ką jis tikrina, arba jis tiesiog gali klysti, ir jo leidžiami iškvietimai vykdomi niekam nežiūrint. Iškvietimai, kurių nebegalima atšaukti arba kurie veikia fiziniame pasaulyje, prieiga prie interneto ir užduotys visada laukia savo naudotojo."
   }
 }

@@ -64,7 +64,7 @@ recent Compose plugin, in an empty directory:
 mkdir sibillo && cd sibillo
 
 # Generate the Docker Compose file, and a .env with fresh random secrets
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env
 
 # Download the images and start Sibillo
 docker compose up --detach --wait
@@ -73,10 +73,16 @@ docker compose up --detach --wait
 docker compose run --rm setup
 ```
 
-Open `http://127.0.0.1:8080/`, sign in, and in **Settings**, then **Models**,
-add a connection: choose a provider, a server on your network such as
+Open `http://127.0.0.1:8080/` on that computer. When it is a server without a
+screen, run `ssh -L 8080:127.0.0.1:8080 your-server` on your own computer
+first, and open the same address there. Sign in, and in **Settings**, then
+**Models**, add a connection: choose a provider, a server on your network such as
 Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another,
 and choose the default model. That's it.
+
+A model of your own needs a context window of 32768 tokens, and Ollama often
+starts with less: set `OLLAMA_CONTEXT_LENGTH=32768` on its server. Sibillo
+warns you when the window is smaller.
 
 Keep `.env` private: it is never overwritten, and there are no default
 passwords anywhere. To use Sibillo from your phone, put it behind your HTTPS
@@ -90,8 +96,14 @@ reverse proxy: see [Reach it from other devices](docs/how-to/reach-it-from-other
 - Privileged containers allowed, cgroup v2 and loop devices, as every common
   distribution provides: the sandboxes run in a Docker of their own inside
   one privileged container, and each workspace is a disk of its own.
+- 2 GB of memory at least, 4 GB recommended, beside what your models take if
+  they run on the same computer: each sandbox may use up to 1 GB while it
+  works.
 - About 8 GB of disk. No hardware virtualization, and nothing else installed
   on the host: gVisor comes inside Sibillo's images.
+
+On a small board or a slow disk, the first start can take several minutes: the
+sandbox engine unpacks its image once.
 
 </details>
 
@@ -103,13 +115,13 @@ from cosign 3 or later, checks it (cosign 2 reads an older form of
 signatures, and finds none):
 
 ```bash
-cosign verify ghcr.io/sibillo-ai/server:alpha \
+cosign verify ghcr.io/sibillo-ai/server:stable \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'
 ```
 
-Set `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to
-stay on one version.
+Set `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0`, to
+stay on one version; without it, updating brings the latest release.
 
 </details>
 
@@ -128,7 +140,7 @@ docker compose up --detach --wait
 The database is migrated before Sibillo starts. When a release needs a new
 Compose file, `migrate` stops before it changes anything and says so:
 `docker compose run --rm init` writes the new file, keeping `.env`; then run
-`up` again. Read the [release notes](https://github.com/sibillo-ai/sibillo/releases)
+`up` again. `docker compose logs migrate` shows what it said. Read the [release notes](https://github.com/sibillo-ai/sibillo/releases)
 before updating, and see [Updates, backups and logs](docs/how-to/maintenance.md).
 
 </details>
@@ -137,7 +149,7 @@ before updating, and see [Updates, backups and logs](docs/how-to/maintenance.md)
 <summary><b>Back up and restore</b></summary>
 
 Every night at 03:00 UTC, Sibillo backs up everything into
-`deploy/backups/`, as one encrypted archive with the database, the secret key
+`backups/`, in the installation's directory, as one encrypted archive with the database, the secret key
 and every workspace, and keeps the newest 14. To make one now:
 
 ```bash
@@ -146,11 +158,11 @@ docker compose exec backup python -m sibillo_server backup
 
 **Keep a copy of `SIBILLO_BACKUP_KEY`, from `.env`, away from the server**:
 without it, no archive can be restored. Copy the archives elsewhere too, for
-example with restic: `restic -r sftp:nas:/backups/sibillo backup deploy/backups`.
+example with restic: `restic -r sftp:nas:/backups/sibillo backup backups`.
 
 To restore into a fresh installation of the same version: install with
 `init` and `up` but without `setup`, put your saved key in the new `.env`
-and the archive in `deploy/backups/`, then:
+and the archive in `backups/` (with `sudo`: root owns the folder), then:
 
 ```bash
 docker compose run --rm restore /backups/sibillo-20261106T030000Z.tar.age
@@ -257,5 +269,6 @@ also the [Code of Conduct](CODE_OF_CONDUCT.md) and
 
 The server is free software under the
 [GNU AGPL v3.0 or later](LICENSE); specifications and documentation are
-under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [`REUSE.toml`](REUSE.toml)
+under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The packages in the web app keep their
+own licenses, which each installation serves at `/third-party-licenses.txt`. See [`REUSE.toml`](REUSE.toml)
 and [ADR-0002](specs/adr/0002-licensing-agpl-dco-reuse.md).

@@ -17,7 +17,7 @@ RUN mkdir /out \
  && GOARCH=arm64 go build -trimpath -ldflags "-s -w -buildid=" -o /out/sibillo-device-linux-arm64 . \
  && GOARCH=arm GOARM=7 go build -trimpath -ldflags "-s -w -buildid=" -o /out/sibillo-device-linux-armv7 .
 
-FROM debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885 AS package
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS package
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends rpm \
  && rm -rf /var/lib/apt/lists/*

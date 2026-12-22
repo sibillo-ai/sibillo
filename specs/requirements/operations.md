@@ -8,13 +8,16 @@ ADR-0007, ADR-0018.
 - **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 0
-- **Verification:** e2e
+- **Verification:** e2e, design
 
 The system MUST be deployable on a single host with Docker Compose, with
 every component running in a container, from a documented configuration file.
 The host MUST need Docker Engine with Compose and nothing else: no other
 software installed, and no change to its Docker configuration or to its
-firewall (SBX-025, ADR-0114).
+firewall (SBX-025, ADR-0114). A slow host MUST NOT make the first start fail:
+a service that is still starting MUST NOT be reported unhealthy for at least
+5 minutes, and the sandbox engine, which imports the sandbox image, for at
+least 15 (ADR-0168).
 
 ## OPS-002: Supported platforms are checked
 
@@ -87,7 +90,9 @@ is still active MUST NOT stop a backup; nothing unencrypted MUST reach the
 backup folder; and a restore MUST refuse an archive it cannot authenticate
 with the backup key, or one with entries its manifest does not list
 (ADR-0130). While a restore loads the database, no other client but a
-superuser MUST be connected to it (ADR-0154).
+superuser MUST be connected to it (ADR-0154). A restore given another backup
+key than the archive's, or a path without an archive, MUST say which to
+correct (ADR-0169).
 
 ## OPS-007: Verifiable release images
 
@@ -157,14 +162,14 @@ failed, or when the last successful backup is older than two days
 
 An installation MUST be made from the server image alone and updated with
 `docker compose pull` and `docker compose up --detach`. `deploy/compose.yaml`
-MUST name the project's images by the channel of `SIBILLO_VERSION`, build
-nothing, and state its version in `SIBILLO_COMPOSE_VERSION`; `migrate` MUST
+MUST name the project's images by the channel of `SIBILLO_VERSION`, which
+follows every later release, build nothing, and state its version in `SIBILLO_COMPOSE_VERSION`; `migrate` MUST
 refuse a Compose file older than the server image needs before it changes
 anything, naming the command that writes the new one. `init` MUST write the
 Compose file and the files it mounts next to `.env`, keep the previous
 Compose file beside the new one, and never replace the search settings. A
 checkout MUST be able to build the images instead, with a second Compose
-file that changes only the services' images and builds (ADR-0149).
+file that changes only the services' images and builds (ADR-0149, ADR-0170).
 
 Rationale: `pull` brings new images and never a new Compose file; an
 installation must stop before an old file breaks it, not after.

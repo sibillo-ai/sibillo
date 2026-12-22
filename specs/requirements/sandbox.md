@@ -191,7 +191,9 @@ A sandbox's network restrictions MUST be applied and verified before any code
 runs in the sandbox. If they cannot be applied or verified, the sandbox MUST
 NOT start. If they stop being in place while sandboxes are running, the
 sandbox driver MUST stop those sandboxes, including any started while they
-were missing. Stopping, restarting or a failure of the component that
+were missing. While isolation is not verified, the driver MUST verify it again
+by itself, so that a failure that passes does not refuse sandboxes until
+somebody restarts it (ADR-0169). Stopping, restarting or a failure of the component that
 applies them MUST NOT take them away (ADR-0120).
 
 ## SBX-016: Workspace disk limit
@@ -282,11 +284,12 @@ sandbox (ADR-0129).
 
 The sandbox image MUST include, ready to run without the network, tools to
 read, make and convert everyday files: PDF text and pages, Word,
-Excel and PowerPoint files read and written from Python, conversion of these
-and of HTML to Markdown, documents with pandoc and common fonts, typeset to
-PDF without further options, images,
+Excel and PowerPoint files read and written from Python, conversion of Word,
+Excel, PowerPoint and HTML files to Markdown, documents with pandoc and
+common fonts, typeset to PDF without further options, images,
 audio and video, tables and charts in Python, JSON, SQLite, archives, and
-Node.js. The agent's instructions MUST name these tools (ADR-0080, ADR-0084).
+Node.js. The agent's instructions MUST name these tools (ADR-0080, ADR-0084,
+ADR-0166).
 
 Rationale: files attached to a message are read and made in the sandbox,
 which keeps nothing installed after an answer (ADR-0076).

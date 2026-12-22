@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Tervetuloa takaisin",
+    "subtitle": "Kirjaudu sisään avustajaasi.",
     "username": "Käyttäjätunnus",
     "password": "Salasana",
     "submit": "Kirjaudu sisään",
@@ -38,6 +39,12 @@
     "folderName": "Kansion nimi",
     "createFolder": "Luo",
     "pinned": "Kiinnitetyt",
+    "when": {
+      "today": "Tänään",
+      "yesterday": "Eilen",
+      "week": "Edelliset 7 päivää",
+      "month": "Edelliset 30 päivää"
+    },
     "dropToPin": "Pudota tähän kiinnittääksesi",
     "resizeList": "Muuta keskusteluluettelon kokoa",
     "byTask": "Tehtävä: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Lähetä",
     "stop": "Pysäytä",
     "chatOnly": "Tämä malli osaa vain keskustella: se ei voi hakea, lukea tai kirjoittaa tiedostoja eikä suorittaa komentoja.",
+    "noModel": "Mallia ei ole vielä määritetty. Pääkäyttäjä voi lisätä sellaisen asetuksissa.",
     "refused": "Tämän chatin malli toimii etänä, ja vain paikalliset mallit ovat sallittuja. Valitse paikallinen malli jatkaaksesi.",
-    "chooseModel": "Valitse malli"
+    "chooseModel": "Valitse malli",
+    "answersRequests": "Viestin lähettäminen hylkää pyynnöt, jotka odottavat vastaustasi."
   },
   "picker": {
     "title": "Valitse malli",
     "search": "Hae malleja",
     "searchPlaceholder_one": "Hae {{count}} mallista",
     "searchPlaceholder_other": "Hae kaikista {{count}} mallista",
+    "local": "Paikallinen",
     "remote": "Etänä",
+    "runsLocally": "Toimii omalla palvelimellasi",
+    "runsRemotely": "Toimii etänä, palvelussa {{connection}}: viestisi poistuvat verkostasi",
+    "free": "Ilmainen · paikallinen",
     "price": "${{input}} sisään · ${{output}} ulos miljoonaa tokenia kohti",
     "unknownPrice": "Hintaa ei tiedetä.",
     "chatOnly": "Vain chat",
@@ -211,6 +224,7 @@
     "wrote": "Kirjoitti tiedoston",
     "ran": "Hiekkalaatikon komento",
     "commandFor": "Hiekkalaatikon komento: {{purpose}}",
+    "ranOnDevice": "Komento laitteella",
     "callRunning": "Käynnissä",
     "callDone": "Valmis",
     "asked": "Kysyi sinulta",
@@ -250,8 +264,12 @@
     "backToSettings": "Takaisin asetuksiin",
     "backToConversations": "Takaisin keskusteluihin",
     "yours": "Omat",
+    "tenant": "Kaikille",
+    "tenantNote": "Nämä asetukset koskevat kaikkia. Vain pääkäyttäjät näkevät ne.",
     "models": "Mallit",
     "appearance": "Ulkoasu",
+    "defaultModel": "Kaikkien oletusmalli",
+    "defaultHint": "Uudet keskustelut alkavat tällä mallilla, ellei käyttäjä ole valinnut omaa oletustaan. Kuka tahansa voi vaihtaa mallia keskustelussa.",
     "noDefault": "Ei oletusmallia",
     "voice": "Ääni",
     "voiceHint": "Mitkä mallit muuttavat puhutut vuorot tekstiksi ja lukevat vastaukset ääneen. Ilman niitä ääni on pois päältä.",
@@ -267,9 +285,11 @@
     "servedWindow": "Palvelin ajaa mallia {{model}} {{served}} tokenin konteksti-ikkunalla, joka on pienempi kuin tämän yhteyden {{configured}}, joten pitkät keskustelut tiivistetään aiemmin eivätkä kaikki pyynnöt mahdu mukaan.",
     "servedWindowFix": "Jotta malli saisi {{configured}} tokenia, aseta OLLAMA_CONTEXT_LENGTH={{configured}} Ollama-palvelimella ja käynnistä se uudelleen, tai pienennä tämän yhteyden konteksti-ikkuna vastaamaan sitä.",
     "noConnections": "Ei vielä yhteyksiä.",
+    "noConnectionsHint": "Yhteys mallien tarjoajaan tai verkkosi mallipalvelimeen tuo sen mallit kaikkien käyttöön.",
     "add": "Lisää yhteys",
     "modelCount_one": "{{count}} malli",
     "modelCount_other": "{{count}} mallia",
+    "local": "Paikallinen",
     "remote": "Etänä",
     "test": "Testaa",
     "remove": "Poista",
@@ -288,15 +308,22 @@
     "memory": "Muisti",
     "skills": "Taidot",
     "tasks": "Tehtävät",
-    "instance": "Instanssi"
+    "instance": "Instanssi",
+    "working": "Toimii",
+    "failingSince": "Ei toimi {{when}} lähtien",
+    "untested": "Ei vielä testattu",
+    "testAgain": "Testaa uudelleen"
   },
   "connection": {
     "title": "Lisää yhteys",
+    "kind": "Valitse palveluntarjoaja",
     "name": "Nimi",
     "address": "Osoite",
+    "addressHint": "Mikä tahansa palvelin, jolla on OpenAI-yhteensopiva rajapinta, esimerkiksi http://192.168.1.10:8000/v1. Verkkosi osoitteita voi käyttää vain palvelimen ylläpitäjä.",
     "apiKey": "API-avain",
     "apiKeyOptional": "API-avain (valinnainen)",
     "where": "Missä se toimii",
+    "ownHardware": "Omalla laitteistolla",
     "elsewhere": "Palveluntarjoajalla",
     "test": "Testaa yhteys",
     "testing": "Testataan yhteyttä…",
@@ -314,7 +341,8 @@
       "connect": "Yhdistä",
       "tls": "Suojattu yhteys",
       "authenticate": "Tarkista avain",
-      "list_models": "Listaa mallit"
+      "list_models": "Listaa mallit",
+      "request": "Pyydä mallilta vastaus"
     },
     "reasons": {
       "name_not_found": "Nimeä ei löytynyt",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Tätä osoitetta ei sallita",
       "http_error": "Palvelin vastasi virheellä",
       "unauthorized": "Avainta ei hyväksytty",
-      "not_a_model_server": "Osoite vastaa, mutta se ei ole mallipalvelin"
+      "not_a_model_server": "Osoite vastaa, mutta se ei ole mallipalvelin",
+      "loopback_unreachable": "Sibillon omassa osoitteessa ei vastaa mikään",
+      "model_refused": "Malli hylkäsi pyynnön"
     },
     "fixes": {
       "name_not_found": "Tämä palvelin ei löydä sitä nimeä. Käytä koneen IP-osoitetta tai anna sille kiinteä nimi reitittimessäsi.",
       "connection_refused": "Kone vastaa, mutta mikään ohjelma ei kuuntele siinä portissa. Tarkista, että mallipalvelin on käynnissä ja kuuntelee verkossa: Ollama kuuntelee vain osoitteessa 127.0.0.1, ellei OLLAMA_HOST-ympäristömuuttujaa ole asetettu arvoon 0.0.0.0.",
       "timeout": "Kone voi olla sammutettu tai lepotilassa, tai palomuuri estää yhteyden. Tarkista, että tämä palvelin tavoittaa sen.",
+      "tls_untrusted": "Paikallisessa verkossa käytä sen sijaan http://-osoitetta tai anna palvelimelle varmenne luotetulta myöntäjältä.",
+      "address_not_allowed": "Sallittuja ovat vain julkiset https-osoitteet, ellei palvelimen ylläpitäjä aseta osoitetta: pyynnöt lähtevät palvelimelta, eivätkä ne saa päätyä paikalliseen verkkoosi.",
       "http_error": "Tarkista osoite: useimmat palvelimet odottavat loppuun /v1, esimerkiksi http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopioi avain uudelleen. OpenRouterissa avaimet alkavat sk-or-, ja poistettu tai käytöstä poistettu avain lakkaa toimimasta.",
-      "not_a_model_server": "Tarkista osoite: se tavoittaa jotain muuta, kuten reitittimen sivun."
+      "not_a_model_server": "Tarkista osoite: se tavoittaa jotain muuta, kuten reitittimen sivun.",
+      "loopback_unreachable": "127.0.0.1 ja localhost johtavat Sibillon itseensä, joka toimii omissa konteissaan. Käynnistä mallipalvelin niin, että se kuuntelee verkkoa, ja käytä tietokoneesi osoitetta verkossasi, esimerkiksi http://192.168.1.10:8000/v1.",
+      "model_refused": "Tarjoaja hylkäsi pyynnön: tekniset tiedot kertovat syyn. Tililläsi ei ehkä ole enää krediittiä, tai malli ei tue työkaluja."
     },
     "editTitle": "Muuta {{name}}",
     "editDescription": "Muuta tätä yhteyttä. Uusi osoite tai avain testataan ennen tallennusta.",
@@ -342,17 +376,38 @@
     "newAddressKeyHint": "Uusi osoite tarvitsee avaimen uudelleen, tai poista se: nykyinen avain lähetetään vain sille osoitteelle, jota varten se on annettu.",
     "removeKey": "Poista API-avain",
     "contextWindow": "Konteksti-ikkuna",
-    "contextWindowHint": "Suurin määrä tokeneita, jotka tämän palvelimen malli lukee kerralla. Ollamassa se asetetaan OLLAMA_CONTEXT_LENGTH-ympäristömuuttujalla.",
+    "contextWindowHint": "Suurin määrä tokeneita, jonka tämän palvelimen malli lukee kerralla. Sibillon omat ohjeet ja työkalut vievät noin 9000, joten anna 32768, jos tietokone kestää sen. Ollamassa tämän asettaa OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mallit, jotka näkevät kuvia",
     "imageModelsHint": "Tämän palvelimen mallien nimet, jotka hyväksyvät kuvia, yksi per rivi. Vain näille lähetetään liittämäsi kuvat. Ollama-palvelin kertoo sen itse.",
     "save": "Tallenna",
-    "saved": "{{name}} on tallennettu"
+    "saved": "{{name}} on tallennettu",
+    "remoteProviders": "Etäpalveluntarjoajat",
+    "remoteProvidersHint": "Mallit, jotka toimivat tarjoajalla. Tarvitset API-avaimen ja maksat tarjoajalle käytöstäsi.",
+    "localProviders": "Verkossasi",
+    "localProvidersHint": "Mallit, jotka toimivat jollakin omistamallasi tietokoneella. Vain palvelimen ylläpitäjä voi lisätä ne.",
+    "other": "Muu OpenAI-yhteensopiva palvelin",
+    "another": "Valitse toinen palveluntarjoaja",
+    "addTitle": "Yhdistä {{name}}",
+    "createKey": "Luo API-avain osoitteessa {{site}}",
+    "keyHint": "Liitä avain tähän. Sibillo säilyttää sen salattuna ja lähettää sen vain palvelulle {{name}}.",
+    "startCommand": "Käynnistä {{name}} niin, että se kuuntelee verkkoasi:",
+    "networkAddress": "Anna tuon tietokoneen osoite verkossasi, esimerkiksi http://192.168.1.10:{{port}}/v1. Älä käytä 127.0.0.1:tä tai localhostia: Sibillo toimii omissa konteissaan, joissa ne johtavat Sibillon itseensä.",
+    "howto": {
+      "ollama": "Ollama-sovelluksessa aseta sen ympäristöön OLLAMA_HOST arvoon 0.0.0.0 ja OLLAMA_CONTEXT_LENGTH arvoon 32768, ja käynnistä se uudelleen.",
+      "dwarfstar": "--ctx asettaa kontekstiikkunan, jonka Sibillo lukee sieltä. --batched-session antaa useiden ihmisten käyttää sitä yhtä aikaa.",
+      "lmstudio": "Avaa LM Studiossa Developer-välilehti, käynnistä palvelin ja ota käyttöön \"Serve on Local Network\".",
+      "llamacpp": "--jinja antaa malleille luvan kutsua työkaluja.",
+      "vllm": "Valitse mallisi perheen työkalujäsennin: hermes sopii Qwenille."
+    },
+    "answeredTool": "{{model}} vastasi ja kutsui työkalua.",
+    "answeredText": "{{model}} vastasi ilman työkalun kutsua: se toimii ilman työkaluja."
   },
   "errors": {
     "title": "Jotain meni pieleen",
     "notFound": "Tätä keskustelua ei ole olemassa.",
     "dismiss": "Sulje",
     "openSettings": "Avaa asetukset",
+    "model_unavailable": "Keskustelun mallia ei voi käyttää. Valitse toinen malli viestikentästä tai pyydä pääkäyttäjää tarkistamaan sen yhteys asetuksissa.",
     "model_request_failed": "Malli kieltäytyi pyynnöstä tai ei vastannut. Yritä uudelleen tai valitse toinen malli viestikentästä.",
     "model_refused": "Malli kieltäytyi vastaamasta tähän pyyntöön. Muotoile viestisi uudelleen tai valitse toinen malli viestikentästä. Se sanoi:",
     "sandbox_unavailable": "Työtilaasi ei voitu käynnistää. Yritä uudelleen minuutin kuluttua; jos se ei edelleenkään onnistu, kerro siitä palvelimen ylläpitäjälle.",
@@ -362,7 +417,9 @@
     "network": "Palvelimeen ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
     "model_egress_refused": "Tämän chatin malli toimii etänä, ja vain paikalliset mallit ovat sallittuja, joten mitään ei lähetetty. Valitse paikallinen malli viestikentästä.",
     "model_tool_misuse": "Malli käytti yhtä työkaluaan jatkuvasti väärin, joten se ei voinut jatkaa. Yritä uudelleen tai valitse toinen malli viestikentästä.",
-    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi."
+    "model_context_exceeded": "Malli loppui tilaa ennen vastausta: keskustelu ei mahdu sen kontekstiikkunaan. Aloita uusi keskustelu tai valitse toinen malli. Jos uusikin keskustelu epäonnistuu, ikkuna on Sibillolle liian pieni: pyydä pääkäyttäjää kasvattamaan sitä mallin palvelimella ja yhteyden asetuksissa, mieluiten 32768 tokeniin (Ollamassa OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Avustaja pysähtyi monen vaiheen jälkeen ennen kuin se oli valmis. Pyydä sitä jatkamaan, niin se jatkaa siitä, mihin pysähtyi.",
+    "budget_exhausted": "Pääkäyttäjän sinulle asettama budjetti on käytetty loppuun, joten mitään ei lähetetty. Pyydä häntä nostamaan sitä tai odota seuraavaa jaksoa."
   },
   "update": {
     "ready": "Uusi Sibillo-versio on valmis",
@@ -376,6 +433,7 @@
     "context": "Käytetty konteksti",
     "contextValue": "Konteksti {{used}} / {{size}} tokenia · {{percent}} %",
     "page": "Käyttö",
+    "hint": "Mitä pyyntösi mallit ovat käyttäneet ja mitä pääkäyttäjän sinulle asettamasta budjetista on jäljellä.",
     "title": "Käyttö",
     "noBudget": "Ei budjettia: mitään ei rajoiteta.",
     "usedOf": "{{used}} / {{limit}}",
@@ -454,6 +512,9 @@
     "title": "Avustaja",
     "hint": "Näin uudet keskustelusi alkavat. Jokainen keskustelu voi muuttaa näitä omissa asetuksissaan.",
     "model": "Oletusmallisi",
+    "modelHint": "Uusissa keskusteluissasi tämä ohittaa kaikkien oletusmallin, joka on voimassa, jos et valitse omaa.",
+    "tenantModel": "Kaikkien oletus: {{name}}",
+    "noTenantModel": "Kaikilla ei ole oletusmallia",
     "language": "Kieli",
     "languageHint": "Kieli, jolla avustaja vastaa, ellet kirjoita toisella kielellä tai pyydä sitä.",
     "languageOfMessages": "Viestiesi kieli",
@@ -574,6 +635,7 @@
     "handsFree": "Käsivapaa",
     "leave": "Poistu käsivapaasta",
     "hint": "Napauta painiketta tai paina kuulokkeidesi tai autosi seuraava kappale -painiketta aloittaaksesi puhumisen, ja paina uudelleen, kun olet valmis. Jokaisen vastauksen jälkeen se kuuntelee taas itsestään.",
+    "local": "Äänesi pysyy verkossasi.",
     "remote": "Äänesi lähetetään yhteyteen {{connection}}.",
     "readAloud": "Lue ääneen",
     "stopReading": "Lopeta lukeminen",
@@ -616,7 +678,13 @@
     "request": {
       "internet": "Avustaja pyytää pääsyä internetiin. Vastaa näytöllä.",
       "other": "Näytöllä odottaa pyyntö: {{tool}}."
-    }
+    },
+    "left": "noin {{time}} jäljellä",
+    "leftAtLeast": "vähintään {{time}} jäljellä",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Luettu tähän asti"
   },
   "approvals": {
     "title": "Hyväksyntä tarvitaan",
@@ -636,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Avustaja on lukenut tässä chatissa sisältöä muualta, esimerkiksi verkkosivuja tai komentojen tulosteita, joka voi yrittää ohjata sitä lähettämään tietojasi ulos. Tarkista, että tämä on se, mitä pyysit.",
       "tool_default": "Tämä työkalu kysyy aina ennen suorittamista.",
+      "permission": "Pääkäyttäjä pyysi, että tämä työkalu kysyy sinulta ennen suorittamista.",
       "consequential": "Tätä ei voi perua, tai se vaikuttaa oikeassa maailmassa, joten se kysyy joka kerta.",
       "device": "Laitteisiisi ja yhdistettyihin palveluihin kohdistuvat kutsut kysyvät aina.",
       "task_proposal": "Avustaja ehdottaa tehtävää tai muutosta siihen, joka toimii itsenäisesti ja saa tehdä kutsuja kysymättä. Lue se ennen kuin hyväksyt.",
@@ -647,10 +716,12 @@
       "approved": "Hyväksytty kerran",
       "denied": "Kielletty",
       "expired": "Vanhentunut",
+      "refused": "Pääkäyttäjä kytki pois",
       "inChat": "Sallittu tässä chatissa",
       "forTurn": "Sallittu tämän vuoron ajan",
       "granted": "Myönnetty tälle tehtävälle",
-      "not_granted": "Ei myönnetty tälle tehtävälle"
+      "not_granted": "Ei myönnetty tälle tehtävälle",
+      "reviewed": "Tarkastusmalli hyväksyi: se vain lukee"
     },
     "allowedInChat": "Sallittu tässä chatissa",
     "allowedHint": "Se, mitä sallit, kun avustaja kysyi. Jos peruutat sen, avustaja kysyy uudelleen.",
@@ -666,6 +737,41 @@
       "untrusted": "Tässä chatissa on sisältöä muualta, esimerkiksi verkkosivuja tai komentojen tulosteita, joka voi yrittää ohjata avustajan lähettämään tietojasi ulos. Tarkista, että tämä on se, mitä pyysit.",
       "waiting": "Odottaa hyväksyntää",
       "asked": "Avustaja pyytää sitä, ja kertoo vastauksessaan miksi."
+    },
+    "details": "Tiedot",
+    "unknownDevice": "yksi laitteistasi",
+    "review": {
+      "harmful": "Tarkastusmallin mielestä tämä kutsu voi aiheuttaa vahinkoa. Lue se huolella ennen kuin sallit sen.",
+      "changes": "Tarkastusmallin mielestä tämä kutsu muuttaa tai lähettää jotain."
+    },
+    "actions": {
+      "current_location": "Hae sen sijainti laitteeltasi {{device}}",
+      "take_photo": "Ota kuva laitteesi {{device}} kameralla",
+      "pick_file": "Ota laitteellasi {{device}} valitsemasi tiedosto",
+      "device_run_command": "Suorita komento laitteellasi {{device}}",
+      "device_read_file": "Lue tiedosto laitteeltasi {{device}}",
+      "device_write_file": "Kirjoita tiedosto laitteellesi {{device}}",
+      "device_edit_file": "Muuta tiedostoa laitteellasi {{device}}",
+      "device_list_directory": "Listaa kansio laitteellasi {{device}}",
+      "device_find_files": "Etsi tiedostoja laitteeltasi {{device}}",
+      "device_search_text": "Hae tiedostoista laitteellasi {{device}}",
+      "run_command": "Suorita komento hiekkalaatikossa",
+      "start_command": "Käynnistä komento hiekkalaatikossa",
+      "said": "{{action}}; avustaja sanoo: \"{{said}}\"",
+      "web_search": "Hae verkosta",
+      "read_page": "Lue verkkosivu",
+      "propose_task": "Tallenna tehtävä, joka toimii itsekseen niillä valtuutuksilla, jotka se luettelee",
+      "update_task": "Muuta yhtä tehtävääsi muutoksen luettelemilla valtuutuksilla",
+      "save_skill": "Tallenna taito {{name}}"
+    },
+    "destinations": {
+      "device": "Laitteesi {{device}}, sitten avustaja",
+      "sandbox": "Keskustelun hiekkalaatikko",
+      "search": "Sibillon hakupalvelu, joka kysyy julkisilta hakukoneilta",
+      "page": "{{host}}, keskustelun hiekkalaatikosta",
+      "tasks": "Tehtäväsi, jotka toimivat kysymättä niitä valtuutuksia, joita ne antavat",
+      "skills": "Taitosi, annettuina myöhemmille keskusteluillesi",
+      "skillsReplacing": "Taitosi, annettuina myöhemmille keskusteluillesi, korvaten saman nimisen taitosi"
     }
   },
   "permissions": {
@@ -683,6 +789,7 @@
     "fromTool": "Asetettu tälle työkalulle",
     "fromClass": "Lajista: {{name}}",
     "save": "Tallenna käyttöoikeudet",
+    "lockedByAdmin": "Pääkäyttäjä kytki pois",
     "settings": {
       "default": "Oletus",
       "allow": "Salli",
@@ -693,13 +800,18 @@
       "reads_private_data": "Lukee tietojasi",
       "ingests_untrusted": "Lukee sisältöä muualta",
       "external_communication": "Lähettää tietoja ulos",
-      "irreversible": "Ei voi perua"
+      "irreversible": "Ei voi perua",
+      "physical": "Toimii fyysisessä maailmassa"
     }
   },
   "egress": {
     "title": "Vain paikalliset mallit",
+    "hint": "Paikalliset mallit toimivat omalla laitteistollasi: viestisi eivät koskaan poistu verkostasi. Etämallit toimivat tarjoajalla.",
     "own": "Käytä vain paikallisia malleja",
     "ownHint": "Etämallit eivät ole enää käytettävissäsi, myöskään ääni, jos se toimii etänä.",
+    "byTenant": "Pääkäyttäjä valitsi kaikille vain paikalliset mallit.",
+    "byAdmin": "Pääkäyttäjä valitsi sinulle vain paikalliset mallit.",
+    "tenantHint": "Kun tämä on päällä, kukaan ei voi käyttää etämalleja: heidän viestinsä eivät koskaan poistu verkostasi.",
     "everyone": "Vain paikalliset mallit kaikille",
     "forUser": "Vain paikalliset mallit",
     "forUserHint": "Tämä käyttäjä ei voi käyttää etämalleja. Hän ei voi kytkeä tätä pois, mutta voi valita sen itse."
@@ -732,6 +844,7 @@
     "continueWith": "Jatka palvelulla {{name}}",
     "title": "Kirjautuminen palvelulla {{name}}",
     "titleWithout": "Identiteettipalveluntarjoaja",
+    "hint": "Kirjaudu sisään {{name}}-tilillä, jota käytät muihin palveluihisi, kirjoittamatta salasanaasi tähän.",
     "notLinked": "Ei yhdistetty",
     "notLinkedHint": "Yhdistä {{name}}-tilisi, jotta voit kirjautua sillä. Salasanasi ja passkeysisi toimivat edelleen.",
     "link": "Yhdistä {{name}}-tilisi",
@@ -811,6 +924,7 @@
   },
   "members": {
     "title": "Jäsenet",
+    "hint": "Sibillon käyttäjät. Jos jäsen on menettänyt laitteen, jolla hänellä on passkey, hän voi kirjautua uudelleen, kun poistat hänen passkeynsa.",
     "noPasskeys": "Ei passkeyita",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeyta",
@@ -832,7 +946,8 @@
     "initialPasswordHint": "Vähintään 12 merkkiä. Anna se itse: he vaihtavat sen seuraavalla kirjautumiskerrallaan.",
     "role": "Rooli",
     "roles": {
-      "member": "Jäsen"
+      "member": "Jäsen",
+      "tenant_admin": "Pääkäyttäjä"
     },
     "manage": "Hallitse käyttäjää {{username}}",
     "open": "Hallitse",
@@ -845,6 +960,7 @@
     "stateDisabled": "Pois käytöstä: ei voi kirjautua sisään, ja tiedot säilytetään.",
     "disable": "Poista tili käytöstä",
     "enable": "Ota tili käyttöön",
+    "lastAdmin": "Vähintään yhden pääkäyttäjän on pysyttävä käytössä.",
     "password": "Salasana",
     "passwordHint": "Jos he unohtivat salasanansa: he valitsevat uuden seuraavalla kirjautumiskerrallaan, ja kaikki heidän laitteensa kirjataan ulos.",
     "reset": "Anna uusi alkusalasana",
@@ -982,6 +1098,8 @@
       "none": "Ei vielä palvelinta.",
       "noneHint": "MCP-palvelin tuo avustajalle palvelun työkalut, kuten kalenterisi, sähköpostisi tai Home Assistantin. Lisää sellainen, yhdistä tilisi ja valitse työkalut, joita se saa käyttää.",
       "add": "Lisää palvelin",
+      "off": "Pääkäyttäjä kytki MCP-palvelimet pois: sinun palvelimiasi ei käytetä, eikä uusia voi lisätä.",
+      "denied": "Pääkäyttäjä poisti sinulta MCP-palvelimet: sinun palvelimiasi ei käytetä, eikä uusia voi lisätä.",
       "tools": "Työkalut: {{tools}}",
       "noTools": "Ei vielä valittua työkalua.",
       "events": "Tapahtumat: {{events}}",
@@ -1022,6 +1140,7 @@
       "hint": "Sen osoite käyttää Streamable HTTP:tä. Seuraavaksi yhdistät tilisi, jos se tarvitsee sellaisen, ja valitset sen työkalut.",
       "name": "Nimi",
       "address": "Osoite",
+      "addressHint": "Esimerkiksi https://mcp.example.com/mcp tai verkkosi osoite, jonka instanssin ylläpitäjä on avannut, esimerkiksi http://homeassistant.local:8123/api/mcp.",
       "prefix": "Etuliite",
       "prefixHint": "Ehdotetaan nimestä: pieniä kirjaimia, numeroita ja yksittäisiä alaviivoja. Malli näkee sen työkalut muodossa etuliite__työkalu. Sitä ei voi muuttaa myöhemmin.",
       "signIn": "Kirjautuminen",
@@ -1095,6 +1214,7 @@
       "allowed": "Jäsenet voivat käyttää MCP-palvelimia",
       "allowedHint": "Kun tämä on pois päältä, kenenkään palvelimia ei käytetä, eikä uusia voi lisätä.",
       "origins": "Sisäiset originit",
+      "originsHint": "Verkkosi osoitteet, joihin jokainen jäsen voi lisätä palvelimen, esimerkiksi Home Assistantin. Vain instanssin ylläpitäjä muuttaa niitä.",
       "noOrigins": "Ei mitään: jäsenten palvelimet tavoittavat vain julkisia https-osoitteita.",
       "origin": "Origin",
       "originHint": "Esimerkiksi http://homeassistant.local:8123: http tai https, isäntänimi ja portti, ei muuta.",
@@ -1269,6 +1389,7 @@
   },
   "budget": {
     "title": "Budjetti",
+    "hint": "Rajat sille, mitä {{name}}-käyttäjän pyynnöt kuluttavat: etämallit maksavat rahaa, paikalliset käyttävät omaa laitteistoa ja lasketaan tokeneina. Jakso alkaa keskiyöllä tämän laitteen aikavyöhykkeen mukaan, {{zone}}.",
     "cost": "Kustannusraja ({{currency}})",
     "costHint": "Etämalleille. Jätä tyhjäksi, jos rajaa ei ole.",
     "costPeriod": "Kustannusrajan jakso",
@@ -1298,7 +1419,8 @@
       }
     },
     "until": "Se alkaa taas {{until}}.",
-    "warning": "Olet käyttänyt {{share}}. Se alkaa taas {{until}}."
+    "warning": "Olet käyttänyt {{share}}. Se alkaa taas {{until}}.",
+    "exhausted": "Pääkäyttäjän asettama budjetti on käytetty: {{share}}. Mitään ei lähetetä ennen kuin {{until}}."
   },
   "devices": {
     "title": "Laitteet",
@@ -1311,6 +1433,7 @@
     "lastSeen": "Viimeksi nähty {{date}}",
     "neverConnected": "Ei vielä yhdistetty",
     "browserOn": "{{browser}}, {{os}}",
+    "someBrowser": "Selain",
     "battery": "Akku {{level}} %",
     "batteryCharging": "Akku {{level}} %, latautuu",
     "rename": "Nimeä uudelleen",
@@ -1400,8 +1523,29 @@
     "releasesHint": "Mitä kukin versio tuo mukanaan, sen korjaukset ja mitä tehdä ennen päivittämistä.",
     "releases": "Julkaisut ja muutosloki",
     "privacyTitle": "Sibillo ei koskaan tarkista päivityksiä",
+    "privacy": "Sibillo ei koskaan tarkista uusia versioita itse: se ei lähetä mitään projektille tai kenellekään muulle yksityisyytesi suojaamiseksi. Tarkistaminen on sinun vastuullasi: katso julkaisut silloin tällöin, erityisesti tietoturvakorjaukset.",
     "howTitle": "Näin päivität",
     "how": "Palvelimella asennuskansiossa:",
     "newCompose": "Kun julkaisu tarvitsee uuden Compose-tiedoston, Sibillo pysähtyy ennen kuin muuttaa mitään ja kertoo tästä. Tämä komento kirjoittaa uuden tiedoston ja säilyttää asetuksesi; käynnistä sen jälkeen uudelleen:"
+  },
+  "queue": {
+    "title": "Odottaa lähettämistä",
+    "sendNow": "Lähetä nyt",
+    "remove": "Poista",
+    "files_one": "{{count}} tiedosto",
+    "files_other": "{{count}} tiedostoa"
+  },
+  "approvalMode": {
+    "title": "Työkalukutsujen hyväksyminen",
+    "hint": "Kutsut laitteisiin ja MCP-palvelimiin sekä työkaluihin, jotka on asetettu kysymään, odottavat hyväksyntää. Tarkastusmalli voi sallia ne, jotka vain lukevat.",
+    "ask": "Kysy aina",
+    "askHint": "Jokainen hyväksyntää vaativa kutsu odottaa käyttäjäänsä.",
+    "review": "Hyväksy lukukutsut automaattisesti",
+    "reviewHint": "Tarkastusmalli tarkistaa jokaisen kutsun ensin. Kutsut, jotka vain lukevat, suoritetaan heti; muut odottavat käyttäjäänsä mallin arvion ja varoituksen kanssa niistä, jotka voisivat aiheuttaa vahinkoa.",
+    "model": "Tarkastusmalli",
+    "modelHint": "Jokainen tarkastettava kutsu lähetetään sille: paikallinen malli pitää ne verkossasi.",
+    "defaultModel": "Oletusmalli",
+    "useDefault": "Käytä oletusmallia",
+    "warning": "Malli voi harhautua siitä, mitä se tarkastaa, tai olla yksinkertaisesti väärässä, ja sen sallimat kutsut suoritetaan ilman, että kukaan katsoo. Kutsut, joita ei voi perua tai jotka vaikuttavat fyysiseen maailmaan, internet-yhteys ja tehtävät odottavat aina käyttäjäänsä."
   }
 }

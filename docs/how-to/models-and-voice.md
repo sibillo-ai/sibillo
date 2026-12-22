@@ -59,6 +59,24 @@ OpenRouter reports the cost of each answer, which is recorded as it is, in
 US dollars; the cost of other providers' answers comes from the price
 catalog.
 
+### The context window of your own models
+
+Sibillo's instructions and tools take about 9,000 tokens before the
+conversation starts, so a model of your own needs a context window well
+above that: 32768 tokens, which a new connection starts with, is a good
+choice, and 16384 about the least (ADR-0168). The server must run the model
+with that window too:
+
+- **Ollama** often starts with 4096 tokens, and cuts what does not fit. Start
+  it with `OLLAMA_CONTEXT_LENGTH=32768`. Sibillo asks Ollama for its real
+  window when you connect it and after every answer, and the connection's
+  settings warn you when it is smaller than the connection's.
+- **LM Studio, llama.cpp, vLLM, DwarfStar** and others: set the context
+  length when you load the model, or with the server's own option.
+
+A larger window needs more memory. If the computer cannot hold it, choose a
+smaller model rather than a smaller window.
+
 ## Turn on voice
 
 Voice turns need a model that transcribes and a model that reads aloud

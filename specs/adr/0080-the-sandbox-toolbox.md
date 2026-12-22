@@ -30,7 +30,8 @@ unless said otherwise:
 2. **Office files** through Python libraries: python-docx, openpyxl and
    python-pptx read and write them; there is no office suite.
 3. **Reading for the model:** markitdown turns PDF, Word, Excel, PowerPoint
-   and HTML files into Markdown.
+   and HTML files into Markdown. Amended by ADR-0166: the image's own
+   `to-markdown` does, and a PDF is read as text.
 4. **Images and media:** ImageMagick and ffmpeg.
 5. **Data:** pandas, numpy, matplotlib, Pillow and pypdf in Python; `jq`,
    `sqlite3`, `file`, `zip` and `unzip`.

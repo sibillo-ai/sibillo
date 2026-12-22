@@ -527,12 +527,12 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
       </div>
       <div class="term">
         <div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>your server</em></div>
-<pre><code><span class="l"><span class="c"># A directory for the installation</span></span><span class="l">mkdir sibillo &amp;&amp; cd sibillo</span><span class="l"> </span><span class="l"><span class="c"># Generate the Docker Compose file, and a .env with fresh random secrets</span></span><span class="l">docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env</span><span class="l"> </span><span class="l"><span class="c"># Download the images and start Sibillo</span></span><span class="l">docker compose up --detach --wait</span><span class="l"> </span><span class="l"><span class="c"># Name your tenant, such as your family or your company, and create its first administrator</span></span><span class="l">docker compose run --rm setup</span></code></pre>
+<pre><code><span class="l"><span class="c"># A directory for the installation</span></span><span class="l">mkdir sibillo &amp;&amp; cd sibillo</span><span class="l"> </span><span class="l"><span class="c"># Generate the Docker Compose file, and a .env with fresh random secrets</span></span><span class="l">docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env</span><span class="l"> </span><span class="l"><span class="c"># Download the images and start Sibillo</span></span><span class="l">docker compose up --detach --wait</span><span class="l"> </span><span class="l"><span class="c"># Name your tenant, such as your family or your company, and create its first administrator</span></span><span class="l">docker compose run --rm setup</span></code></pre>
       </div>
       <div class="steps">
         <div class="card">
           <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>Add a model</h3>
-          <p>Open <code>http://127.0.0.1:8080</code>, sign in, and in Settings, then Models, choose a provider: a server on your network, such as Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another.</p>
+          <p>Open <code>http://127.0.0.1:8080</code> (for a server without a screen, first run <code>ssh -L 8080:127.0.0.1:8080 your-server</code> on your own computer), sign in, and in Settings, then Models, choose a provider: a server on your network, such as Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another.</p>
         </div>
         <div class="card">
           <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></svg>Reach it from your phone</h3>
@@ -548,7 +548,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
         <summary>What the server needs</summary>
         <div class="body">
           <p>Docker Engine running as root, not rootless, with a recent Compose plugin (2.40 is the one tested). Privileged containers allowed, cgroup v2 and loop devices, as every common distribution provides: the sandboxes run in a Docker of their own inside one privileged container, and each workspace is a disk of its own.</p>
-          <p>About 8 GB of disk. No hardware virtualization, and nothing else installed on the host: gVisor comes inside Sibillo's images.</p>
+          <p>2 GB of memory at least, 4 GB recommended, beside what your models take. About 8 GB of disk. No hardware virtualization, and nothing else installed on the host: gVisor comes inside Sibillo's images.</p>
         </div>
       </details>
       <details class="det">
@@ -566,7 +566,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
         <div class="body">
           <p>Each image is signed by the project's release workflow, with Sigstore. Verify it with cosign 3 or later; cosign 2 reads an older form of signatures, and finds none:</p>
           <div class="term">
-<pre><code><span class="l">cosign verify ghcr.io/sibillo-ai/server:alpha \</span><span class="l">  --certificate-oidc-issuer https://token.actions.githubusercontent.com \</span><span class="l">  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</span></code></pre>
+<pre><code><span class="l">cosign verify ghcr.io/sibillo-ai/server:stable \</span><span class="l">  --certificate-oidc-issuer https://token.actions.githubusercontent.com \</span><span class="l">  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</span></code></pre>
           </div>
         </div>
       </details>

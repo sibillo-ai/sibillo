@@ -319,20 +319,34 @@ def test_office_files_are_read_and_written_and_turned_into_markdown(sandboxes: D
         print(openpyxl.load_workbook("costs.xlsx").active["A2"].value)
         EOF
 
-        python3 -c "
-        from markitdown import MarkItDown
-        converter = MarkItDown()
-        for name in ('letter.docx', 'costs.xlsx', 'plan.pptx'):
-            print(converter.convert(name).text_content)
-        "
+        to-markdown letter.docx
+
+        to-markdown costs.xlsx
+
+        to-markdown plan.pptx
 
         printf '<h1>Recipe</h1><p>Pesto</p>' > recipe.html
-        markitdown recipe.html
+        to-markdown recipe.html
+
+        printf '# Receipt\\n' | pandoc -o receipt.pdf --pdf-engine=typst
+        to-markdown receipt.pdf
+
+        # A file it cannot read is an error, never an empty answer.
+        printf 'x' > notes.xyz
+        if to-markdown notes.xyz; then exit 1; else echo refused; fi
         """,
     )
     assert "tomatoes" in output
-    for text in ("Letter to the landlord", "| item | cost |", "Holiday plan", "# Recipe"):
-        assert text in output, f"markitdown did not give {text!r}"
+    for text in (
+        "Letter to the landlord",
+        "| item | cost |",
+        "| tomatoes | 3 |",
+        "Holiday plan",
+        "# Recipe",
+        "Receipt",
+        "refused",
+    ):
+        assert text in output, f"to-markdown did not give {text!r}"
 
 
 @pytest.mark.spec("SBX-021")

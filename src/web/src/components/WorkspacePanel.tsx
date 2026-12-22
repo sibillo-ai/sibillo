@@ -242,8 +242,8 @@ function PanelBody({ conversationId, reveal, titleId, onClose }: { conversationI
                   <div className="py-1">
                     <p className="truncate text-small font-semibold text-ink">{entry.name}</p>
                     <p className="truncate font-normal tabular-nums">
-                      {entry.type === "file" ? `${formatSize(entry.size)} · ` : ""}
-                      {new Date(entry.modified).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" })}
+                      {entry.type === "file" ? `${formatSize(entry.size_bytes)} · ` : ""}
+                      {new Date(entry.modified_at).toLocaleString(i18n.language, { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                   </div>
                 }
@@ -285,8 +285,8 @@ function PanelBody({ conversationId, reveal, titleId, onClose }: { conversationI
         </div>
         {quota && (
           <div className="flex flex-none flex-col gap-2 border-t border-line px-4 py-3">
-            <p className="text-caption text-ink-3 tabular-nums">{t("files.quota", { used: formatSize(quota.size), quota: formatSize(quota.quota) })}</p>
-            <Meter label={t("files.quotaLabel")} value={quota.size} max={quota.quota} text={t("files.quota", { used: formatSize(quota.size), quota: formatSize(quota.quota) })} />
+            <p className="text-caption text-ink-3 tabular-nums">{t("files.quota", { used: formatSize(quota.used_bytes), quota: formatSize(quota.limit_bytes) })}</p>
+            <Meter label={t("files.quotaLabel")} value={quota.used_bytes} max={quota.limit_bytes} text={t("files.quota", { used: formatSize(quota.used_bytes), quota: formatSize(quota.limit_bytes) })} />
           </div>
         )}
         {/* A file larger, as a document or an app of its own (ART-001, ADR-0086). */}
@@ -468,8 +468,8 @@ function TreeItem(props: TreeProps & { entry: WorkspaceEntry; level: number; foc
         icon={<Icon aria-hidden="true" />}
         end={
           <>
-            {entry.type === "file" && <span>{formatSize(entry.size)}</span>}
-            <span>{new Date(entry.modified).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}</span>
+            {entry.type === "file" && <span>{formatSize(entry.size_bytes)}</span>}
+            <span>{new Date(entry.modified_at).toLocaleDateString(i18n.language, { month: "short", day: "numeric" })}</span>
           </>
         }
         onClick={() => {
@@ -500,7 +500,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   const [showSource, setShowSource] = useState(false);
   const textual = kind === "text" || kind === "code" || kind === "markdown" || kind === "csv" || kind === "diagram" || (kind === "page" && showSource);
   const content = useQuery({
-    queryKey: [...workspaceKey(conversationId), "preview", entry.path, entry.modified],
+    queryKey: [...workspaceKey(conversationId), "preview", entry.path, entry.modified_at],
     queryFn: async () => {
       const response = await fetch(previewUrl(conversationId, entry.path), { credentials: "same-origin" });
       if (!response.ok) throw new ApiError(response.status, "file.not_previewable");
@@ -510,7 +510,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   });
   const source = previewUrl(conversationId, entry.path);
   const [broken, setBroken] = useState(false);
-  useEffect(() => setBroken(false), [entry.path, entry.modified]);
+  useEffect(() => setBroken(false), [entry.path, entry.modified_at]);
   const height = large ? "h-full" : "h-(--preview-limit)";
   const tall = large ? "max-h-none" : "max-h-(--preview-limit)";
 
@@ -537,7 +537,7 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
     );
   }
   if (content.data === undefined) return <Loading compact label={t("files.loading")} />;
-  const truncated = TEXT_PREVIEW_BYTES < entry.size;
+  const truncated = TEXT_PREVIEW_BYTES < entry.size_bytes;
   const cut = truncated ? <p className="mt-2 text-caption text-ink-2">{t("files.cut")}</p> : null;
   if (showSource || kind === "code") {
     const language = kind === "markdown" ? "markdown" : kind === "page" ? "html" : kind === "diagram" ? "text" : languageOf(entry.name);
@@ -610,30 +610,27 @@ function FilePreview({ conversationId, entry, large = false }: { conversationId:
   );
 }
 
-/** A Mermaid diagram, drawn in the app with its strict security level and shown as an image, which runs no scripts (ADR-0086). */
+/** A Mermaid diagram, drawn in the app and shown as an image, which runs no scripts (ADR-0086, ADR-0166). */
 function Diagram({ text, name, large }: { text: string; name: string; large: boolean }) {
   const { t } = useTranslation();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [drawn, setDrawn] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let current = true;
     setFailed(false);
-    void import("mermaid")
-      .then(async ({ default: mermaid }) => {
-        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches || document.documentElement.dataset.theme === "dark";
-        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "default" });
-        const { svg } = await mermaid.render(`diagram${id}`, text);
+    void import("../diagram")
+      .then(async ({ appColors, drawDiagram }) => {
+        const svg = await drawDiagram(text, appColors());
         if (current) setDrawn(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
       })
       .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
-  }, [text, id]);
+  }, [text]);
   if (failed) return <p className={NOTE}>{t("files.diagramFailed")}</p>;
   if (drawn === null) return <Loading compact label={t("files.loading")} />;
-  // Mermaid sizes its drawing to its container: as an image it takes the panel's width, or fits the full view.
+  // The drawing shrinks to its container: as an image it takes the panel's width, or fits the full view.
   const size = large ? "h-(--preview-limit) w-full" : "h-auto max-h-(--preview-limit) w-full";
   return <img src={drawn} alt={name} style={large ? DIAGRAM_LIMIT : PREVIEW_LIMIT} className={`${size} rounded-sm border border-line bg-surface object-contain p-2`} />;
 }

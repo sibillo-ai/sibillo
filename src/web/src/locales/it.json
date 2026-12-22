@@ -381,7 +381,7 @@
     "newAddressKeyHint": "Un nuovo indirizzo richiede di nuovo la chiave, oppure rimuovila: la chiave attuale viene inviata solo all'indirizzo per cui è stata fornita.",
     "removeKey": "Rimuovi la chiave API",
     "contextWindow": "Finestra di contesto",
-    "contextWindowHint": "Il numero massimo di token che un modello di questo server legge alla volta. Su Ollama, si imposta con OLLAMA_CONTEXT_LENGTH.",
+    "contextWindowHint": "Il numero massimo di token che un modello di questo server legge alla volta. Le istruzioni e gli strumenti di Sibillo ne occupano già circa 9000: assegnane 32768, se il computer lo permette. Su Ollama, si imposta con OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modelli che vedono le immagini",
     "imageModelsHint": "I nomi dei modelli di questo server che accettano immagini, uno per riga. Solo a questi vengono inviate le immagini che alleghi. Un server Ollama lo dichiara da solo.",
     "save": "Salva",
@@ -398,7 +398,7 @@
     "startCommand": "Avvia {{name}} in modo che sia in ascolto sulla tua rete:",
     "networkAddress": "Indica l'indirizzo di quel computer sulla tua rete, come http://192.168.1.10:{{port}}/v1. Non 127.0.0.1 o localhost: Sibillo gira nei suoi container, dove portano a Sibillo stesso.",
     "howto": {
-      "ollama": "Con l'app di Ollama, imposta invece OLLAMA_HOST a 0.0.0.0 nel suo ambiente, e riavviala.",
+      "ollama": "Con l'app di Ollama, imposta invece OLLAMA_HOST a 0.0.0.0 e OLLAMA_CONTEXT_LENGTH a 32768 nel suo ambiente, e riavviala.",
       "dwarfstar": "--ctx imposta la finestra di contesto, che Sibillo legge dal server. --batched-session permette a più persone di usarlo insieme.",
       "lmstudio": "In LM Studio, apri la scheda Developer, avvia il server e attiva Serve on Local Network.",
       "llamacpp": "--jinja permette ai modelli di usare gli strumenti.",
@@ -422,7 +422,7 @@
     "network": "Impossibile raggiungere il server. Controlla la tua connessione e riprova.",
     "model_egress_refused": "Il modello di questa chat è remoto e sono consentiti solo i modelli locali, quindi non è stato inviato nulla. Scegli un modello locale nella casella del messaggio.",
     "model_tool_misuse": "Il modello ha continuato a usare uno dei suoi strumenti in modo sbagliato, quindi non è riuscito a proseguire. Riprova, oppure scegli un altro modello nella casella del messaggio.",
-    "model_context_exceeded": "Il modello ha esaurito lo spazio prima di riuscire a rispondere: la conversazione non entra più nella sua finestra di contesto. Inizia una nuova conversazione, scegli un altro modello oppure chiedi a un amministratore di assegnare al server del modello una finestra di contesto più ampia (per Ollama, num_ctx).",
+    "model_context_exceeded": "Il modello ha esaurito lo spazio prima di riuscire a rispondere: la conversazione non entra nella sua finestra di contesto. Inizia una nuova conversazione o scegli un altro modello. Se non funziona neanche una nuova conversazione, la finestra è troppo piccola per Sibillo: chiedi a un amministratore di ampliarla sul server del modello e nelle impostazioni della connessione, se possibile a 32768 token (per Ollama, OLLAMA_CONTEXT_LENGTH).",
     "run_step_limit": "L'assistente si è fermato dopo molti passaggi, prima di finire. Chiedigli di continuare e riprenderà da dove si è fermato.",
     "budget_exhausted": "Il budget che un amministratore ti ha assegnato è esaurito, quindi non è stato inviato nulla. Chiedigli di aumentarlo, o aspetta il prossimo periodo."
   },

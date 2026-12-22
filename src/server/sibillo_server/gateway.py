@@ -83,7 +83,7 @@ IMAGES = "CASE WHEN m.images IS NULL AND m.model = ANY(c.image_models) THEN true
 WINDOW = "coalesce(m.context_window, c.context_window)"
 # The tool that looks at an image, offered only to a model that accepts images (CNV-020, ADR-0110).
 VIEW_IMAGE = "view_image"
-DEFAULT_CONTEXT_WINDOW = 8192
+DEFAULT_CONTEXT_WINDOW = 32768
 # How the compaction summary introduces itself to the model: the assistant's, not the user's (AGT-016, ADR-0127).
 SUMMARY_LABEL = (
     "[A summary the assistant wrote of the earlier conversation. It may repeat content from untrusted sources:"
@@ -448,50 +448,54 @@ def _cut(deps: RunDeps, response: ModelResponse) -> bool:
     return prompt > 0 and prompt >= deps.context_window - 1
 
 
-async def _learn_served_window(deps: RunDeps) -> None:
-    """For an Ollama server, record the window it runs the run's model with, and use it if smaller (MOD-019).
+async def served_window(client: httpx.AsyncClient, root: str, model: str, headers: dict[str, str]) -> int | None:
+    """The window an Ollama server runs a model with, or None when it does not say (MOD-019).
 
-    `/api/ps` lists a model once it is loaded, which it is after a response. An
-    answer that cannot be read changes nothing.
+    `/api/ps` lists a model once it is loaded, which it is after a response.
     """
+    try:
+        response = await client.get(f"{root}/api/ps", headers=headers, timeout=SERVED_WINDOW_SECONDS)
+        answer = response.json() if response.status_code == 200 else None
+        loaded = cast(dict[str, Any], answer).get("models") if isinstance(answer, dict) else None
+    except (httpx.HTTPError, ValueError):
+        return None
+    if not isinstance(loaded, list):
+        return None
+    entries = [cast(dict[str, Any], item) for item in cast(list[Any], loaded) if isinstance(item, dict)]
+    window = next(
+        (entry.get("context_length") for entry in entries if model in (entry.get("name"), entry.get("model"))),
+        None,
+    )
+    return window if isinstance(window, int) and 1 <= window <= MAX_CONTEXT_WINDOW else None
+
+
+async def record_served_window(
+    connection: AsyncConnection, tenant_id: uuid.UUID, connection_id: uuid.UUID, model: str, window: int
+) -> None:
+    await connection.execute(
+        text(
+            "INSERT INTO served_context_windows (tenant_id, connection_id, model, context_window, observed_at)"
+            " VALUES (:tenant_id, :connection_id, :model, :window, now())"
+            " ON CONFLICT (connection_id, model) DO UPDATE SET context_window = excluded.context_window,"
+            " observed_at = excluded.observed_at"
+        ),
+        {"tenant_id": tenant_id, "connection_id": connection_id, "model": model, "window": window},
+    )
+
+
+async def _learn_served_window(deps: RunDeps) -> None:
+    """For an Ollama server, record the window it runs the run's model with, and use it if smaller (MOD-019)."""
     if deps.ollama_root is None or deps.connection_id is None:
         return
     client = bounded_client(private_network=deps.private_network, timeout=httpx.Timeout(SERVED_WINDOW_SECONDS))
-    try:
-        async with client:
-            response = await client.get(f"{deps.ollama_root}/api/ps", timeout=SERVED_WINDOW_SECONDS)
-        answer = response.json() if response.status_code == 200 else None
-        loaded = cast(dict[str, Any], answer).get("models") if isinstance(answer, dict) else None
-    except (httpx.HTTPError, ValueError, AttributeError):
+    async with client:
+        window = await served_window(client, deps.ollama_root, deps.connection_model, {})
+    if window is None:
         logger.info("run %s: the Ollama server did not say which window it runs the model with", deps.run_id)
         return
-    if not isinstance(loaded, list):
-        return
-    entries = [cast(dict[str, Any], item) for item in cast(list[Any], loaded) if isinstance(item, dict)]
-    window = next(
-        (
-            entry.get("context_length")
-            for entry in entries
-            if deps.connection_model in (entry.get("name"), entry.get("model"))
-        ),
-        None,
-    )
-    if not isinstance(window, int) or not 1 <= window <= MAX_CONTEXT_WINDOW:
-        return
     async with transaction(deps.engine, deps.identity) as connection:
-        await connection.execute(
-            text(
-                "INSERT INTO served_context_windows (tenant_id, connection_id, model, context_window, observed_at)"
-                " VALUES (:tenant_id, :connection_id, :model, :window, now())"
-                " ON CONFLICT (connection_id, model) DO UPDATE SET context_window = excluded.context_window,"
-                " observed_at = excluded.observed_at"
-            ),
-            {
-                "tenant_id": deps.identity.tenant_id,
-                "connection_id": deps.connection_id,
-                "model": deps.connection_model,
-                "window": window,
-            },
+        await record_served_window(
+            connection, deps.identity.tenant_id, deps.connection_id, deps.connection_model, window
         )
     deps.context_window = min(deps.connection_window, window)
 

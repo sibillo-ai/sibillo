@@ -912,7 +912,7 @@ function UserBubble({
               {isImagePath(file.path) ? (
                 <AttachmentImage src={previewUrl(conversationId, file.path)} alt={file.path.split("/").at(-1) ?? ""} onShow={() => onShow(file.path)} />
               ) : (
-                <AttachmentChip icon={<FileText aria-hidden="true" />} name={file.path.split("/").at(-1)} detail={formatSize(file.size)} onShow={() => onShow(file.path)} />
+                <AttachmentChip icon={<FileText aria-hidden="true" />} name={file.path.split("/").at(-1)} detail={formatSize(file.size_bytes)} onShow={() => onShow(file.path)} />
               )}
             </li>
           ))}

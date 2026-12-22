@@ -37,7 +37,7 @@ def _openrouter(server: Server, tenant: TenantModel) -> str:
         )
         assert created.status_code == 201, created.text
         connection_id: str = created.json()["id"]
-        response = client.put(
+        response = client.patch(
             "/tenant/speech",
             json={
                 "transcription": {"connection_id": connection_id, "model": "test/transcribe"},

@@ -48,7 +48,7 @@ a limit (MOD-021, UX-045).
 Each person can protect their account with passkeys, so that signing in
 needs their phone or laptop, unlocked with a fingerprint, a face or a PIN,
 on top of their password (AUTH-010, ADR-0094). Passkeys belong to the
-address people open, so tell the API what it is, in `deploy/.env`, and run
+address people open, so tell the API what it is, in `.env`, and run
 `docker compose up --detach --wait` again:
 
 ```bash
@@ -81,7 +81,7 @@ factors it asks for (AUTH-003, AUTH-015, ADR-0152). Register Sibillo there
 as an OpenID Connect client with the authorization code flow, the redirect
 address `SIBILLO_PUBLIC_ORIGIN` followed by `/identity-sign-in`, and the
 scopes `openid profile email`; then give its details to the API in
-`deploy/.env` and run `docker compose up --detach --wait` again:
+`.env` and run `docker compose up --detach --wait` again:
 
 ```bash
 SIBILLO_OIDC_ISSUER=https://auth.example.org

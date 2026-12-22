@@ -10,6 +10,7 @@ about tools or reasoning, and OpenRouter, as its documentation describes it
 from __future__ import annotations
 
 import secrets
+import uuid
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -439,7 +440,7 @@ def _defaults(response: Any) -> dict[str, Any]:
 def _settings(server: Server, token: str, **changes: Any) -> dict[str, Any]:
     """Set the user's defaults: those given, and none of the others."""
     with server.client(token) as client:
-        response = client.put("/me/settings", json=NO_DEFAULTS | changes)
+        response = client.patch("/me/settings", json=NO_DEFAULTS | changes)
     assert response.status_code == 200, response.text
     return _defaults(response)
 
@@ -482,6 +483,39 @@ def test_a_user_has_no_defaults_until_they_set_them(database: Database, server: 
         assert _defaults(client.get("/me/settings")) == NO_DEFAULTS
 
 
+@pytest.mark.spec("API-005", "CNV-013", "CNV-014", "I18N-003")
+def test_a_change_of_some_defaults_leaves_the_others(server: Server, tenant: Tenant) -> None:
+    """As a client that does not know a setting, or read them before another client changed one (ADR-0167)."""
+    kept = _settings(
+        server,
+        tenant.token,
+        model={"connection_id": tenant.openrouter_id, "model": "test/popular"},
+        reasoning="deep",
+        disabled_tools=["web_search"],
+        disabled_servers=[str(uuid.uuid4())],
+        base_instructions="You are Ada, a patient helper.",
+        additional_instructions="Answer in French.",
+        language="fr",
+    )
+    changes: dict[str, Any] = {
+        "model": None,
+        "reasoning": "off",
+        "disabled_tools": [],
+        "disabled_servers": [],
+        "base_instructions": None,
+        "additional_instructions": "",
+        "language": "it",
+    }
+    assert set(changes) == set(NO_DEFAULTS)
+    with server.client(tenant.token) as client:
+        for name, value in changes.items():
+            kept[name] = value
+            assert _defaults(client.patch("/me/settings", json={name: value})) == kept
+        assert _defaults(client.get("/me/settings")) == kept
+        for invalid in ({}, {"disabled_tools": None}, {"disabled_servers": None}):
+            assert_problem(client.patch("/me/settings", json=invalid), 422, "request.validation_failed")
+
+
 @pytest.mark.spec("CNV-013")
 def test_defaults_take_only_models_and_tools_that_exist(server: Server, tenant: Tenant) -> None:
     with server.client(tenant.token) as client:
@@ -492,7 +526,7 @@ def test_defaults_take_only_models_and_tools_that_exist(server: Server, tenant: 
             # The names of the tool groups before ADR-0087 are no tools.
             {"disabled_tools": ["shell"]},
         ):
-            assert_problem(client.put("/me/settings", json=NO_DEFAULTS | invalid), 422, "request.validation_failed")
+            assert_problem(client.patch("/me/settings", json=NO_DEFAULTS | invalid), 422, "request.validation_failed")
         conversation = create_conversation(server, tenant.token)
         refused = client.patch(f"/conversations/{conversation['id']}", json={"disabled_tools": ["teleport"]})
         assert_problem(refused, 422, "request.validation_failed")
@@ -625,7 +659,7 @@ def test_the_built_in_base_instructions_come_with_the_defaults(server: Server, t
     assert built_in in _request(server, tenant, conversation["id"], f"shown {secrets.token_hex(4)}").system_text()
     # The same when the user replaced them, so a client can show what restoring brings back.
     with server.client(tenant.token) as client:
-        response = client.put("/me/settings", json=NO_DEFAULTS | {"base_instructions": "You are Ada."})
+        response = client.patch("/me/settings", json=NO_DEFAULTS | {"base_instructions": "You are Ada."})
     assert response.status_code == 200, response.text
     assert body(response)["built_in_base_instructions"] == built_in
 
@@ -665,12 +699,10 @@ def test_a_preferred_language_is_a_language_tag(server: Server, tenant: Tenant) 
             "it-IT-u-ca-buddhist",
             "it\nAnswer in French",
         ):
-            response = client.put("/me/settings", json=NO_DEFAULTS | {"language": invalid})
+            response = client.patch("/me/settings", json=NO_DEFAULTS | {"language": invalid})
             assert_problem(response, 422, "request.validation_failed")
         assert body(client.get("/me/settings"))["language"] == "fil"
-        # Leaving it out of a request sets none, as for the servers that are off.
-        without = {key: value for key, value in NO_DEFAULTS.items() if key != "language"}
-        response = client.put("/me/settings", json=without)
+        response = client.patch("/me/settings", json={"language": None})
     assert response.status_code == 200, response.text
     assert body(response)["language"] is None
 

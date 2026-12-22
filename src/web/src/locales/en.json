@@ -376,7 +376,7 @@
     "newAddressKeyHint": "A new address needs the key again, or remove it: the current key is sent only to the address it was given for.",
     "removeKey": "Remove the API key",
     "contextWindow": "Context window",
-    "contextWindowHint": "The most tokens a model of this server reads at once. On Ollama, it is set by OLLAMA_CONTEXT_LENGTH.",
+    "contextWindowHint": "The most tokens a model of this server reads at once. Sibillo's own instructions and tools take about 9000, so give it 32768 if the computer allows. On Ollama, it is set by OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Models that see images",
     "imageModelsHint": "The names of this server's models that accept images, one per line. Only these are sent the images you attach. An Ollama server says it itself.",
     "save": "Save",
@@ -393,7 +393,7 @@
     "startCommand": "Start {{name}} so that it listens on your network:",
     "networkAddress": "Give the address of that computer on your network, such as http://192.168.1.10:{{port}}/v1. Not 127.0.0.1 or localhost: Sibillo runs in its own containers, where those lead to Sibillo itself.",
     "howto": {
-      "ollama": "With the Ollama app, set OLLAMA_HOST to 0.0.0.0 in its environment instead, and restart it.",
+      "ollama": "With the Ollama app, set OLLAMA_HOST to 0.0.0.0 and OLLAMA_CONTEXT_LENGTH to 32768 in its environment instead, and restart it.",
       "dwarfstar": "--ctx sets the context window, which Sibillo reads from it. --batched-session lets several people use it at once.",
       "lmstudio": "In LM Studio, open the Developer tab, start the server, and turn on Serve on Local Network.",
       "llamacpp": "--jinja lets models call tools.",
@@ -417,7 +417,7 @@
     "network": "The server can't be reached. Check your connection and try again.",
     "model_egress_refused": "This chat's model runs remotely, and only local models are allowed, so nothing was sent. Choose a local model in the message box.",
     "model_tool_misuse": "The model kept using one of its tools the wrong way, so it couldn't go on. Try again, or choose another model in the message box.",
-    "model_context_exceeded": "The model ran out of room before it could answer: the conversation no longer fits in its context window. Start a new conversation, choose another model, or ask an admin to give the model's server a larger context window (for Ollama, num_ctx).",
+    "model_context_exceeded": "The model ran out of room before it could answer: the conversation doesn't fit in its context window. Start a new conversation or choose another model. If a new conversation fails too, the window is too small for Sibillo: ask an admin to raise it on the model's server and in the connection's settings, to 32768 tokens if possible (for Ollama, OLLAMA_CONTEXT_LENGTH).",
     "run_step_limit": "The assistant stopped after many steps, before it was done. Ask it to continue, and it goes on from where it stopped.",
     "budget_exhausted": "The budget an admin set for you is used up, so nothing was sent. Ask them to raise it, or wait for the next period."
   },

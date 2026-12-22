@@ -239,15 +239,9 @@ def test_a_policy_set_during_a_run_refuses_its_next_request(server: Server, tena
 @pytest.mark.spec("MOD-003", "MOD-012")
 def test_a_new_conversation_starts_only_with_an_allowed_default(server: Server, tenant: Tenant) -> None:
     with server.client(tenant.token) as client:
-        response = client.put(
+        response = client.patch(
             "/me/settings",
-            json={
-                "model": tenant.remote,
-                "reasoning": None,
-                "disabled_tools": [],
-                "base_instructions": None,
-                "additional_instructions": None,
-            },
+            json={"model": tenant.remote},
         )
     assert response.status_code == 200, response.text
     assert create_conversation(server, tenant.token)["model"] == tenant.remote
@@ -265,7 +259,7 @@ def test_a_new_conversation_starts_only_with_an_allowed_default(server: Server, 
 
 def _remote_speech(server: Server, tenant: Tenant) -> None:
     with server.client(tenant.admin_token) as client:
-        response = client.put(
+        response = client.patch(
             "/tenant/speech",
             json={
                 "transcription": {"connection_id": tenant.openrouter_id, "model": "test/transcribe"},

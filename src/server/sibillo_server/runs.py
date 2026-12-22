@@ -7,9 +7,10 @@ Server-Sent Events whose `id` is the sequence number (ADR-0032, ADR-0034).
 
 from __future__ import annotations
 
+import asyncio
 import json
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
 from typing import Annotated, Any, cast
 from urllib.parse import urlsplit
 
@@ -23,7 +24,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 from sibillo_server import budgets, egress, errors, schemas
 from sibillo_server.approvals import record
 from sibillo_server.auth import Authenticated, Engine
-from sibillo_server.changes import announce, event
+from sibillo_server.changes import HEARTBEAT_SECONDS, announce, event
 from sibillo_server.connections import allowed, default_model
 from sibillo_server.conversations import Durable, find_conversation
 from sibillo_server.database import UNIQUE_VIOLATION, Identity, sqlstate, transaction
@@ -129,12 +130,38 @@ async def stream_events(
         yield _sse(seq + 1, {"type": "RUN_ERROR", "message": code, "code": code})
 
 
+async def kept_open(events: AsyncIterator[str], every: float = HEARTBEAT_SECONDS) -> AsyncGenerator[str]:
+    """`events`, with a comment after each `every` seconds without one, so that no proxy between here and the
+    client closes a stream that is only waiting for the model (API-004, ADR-0169)."""
+    following_event: asyncio.Future[str] | None = None
+    try:
+        while True:
+            if following_event is None:
+                following_event = asyncio.ensure_future(anext(events))
+            await asyncio.wait({following_event}, timeout=every)
+            if not following_event.done():
+                yield ": keep-alive\n\n"
+                continue
+            arrived, following_event = following_event, None
+            try:
+                part = arrived.result()
+            except StopAsyncIteration:
+                return
+            yield part
+    finally:
+        if following_event is not None:
+            following_event.cancel()
+            await asyncio.wait({following_event})
+        if isinstance(events, AsyncGenerator):
+            await events.aclose()
+
+
 def _streaming(
     durable: DBOSClient, engine: AsyncEngine, identity: Identity, run_id: uuid.UUID, after: int, follower: uuid.UUID
 ) -> StreamingResponse:
     """The run's events, for a client that follows the run while it reads them (UX-004, ADR-0101)."""
     return StreamingResponse(
-        following(stream_events(durable, engine, identity, run_id, after), engine, identity, follower),
+        kept_open(following(stream_events(durable, engine, identity, run_id, after), engine, identity, follower)),
         media_type=SSE_MEDIA_TYPE,
         headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
     )

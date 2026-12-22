@@ -80,7 +80,7 @@ def test_changing_a_server_keeps_what_is_not_changed(
     # The form starts from the connection as it is, and never shows its key.
     expect(dialog.get_by_label("Name", exact=True)).to_have_value(name)
     expect(dialog.get_by_label("Address")).to_have_value(default_model.endpoint.url)
-    expect(dialog.get_by_label("Context window")).to_have_value("8192")
+    expect(dialog.get_by_label("Context window")).to_have_value("32768")
     expect(dialog.get_by_label(re.compile("^New API key"))).to_have_value("")
     assert accessibility_violations(page) == []
     renamed = f"Office PC {uuid4().hex[:6]}"

@@ -42,7 +42,8 @@ paths:
         Healthy only when the isolation runtime is registered and recent
         enough, the egress table is in place, the startup canary sandbox
         passed, and workspaces' disks can be attached (SBX-003, SBX-015,
-        SBX-016, SBX-017).
+        SBX-016, SBX-017). What fails is checked again every ten seconds,
+        without a restart (ADR-0169).
       x-requirements: [SBX-003, SBX-015, SBX-016, SBX-017, OPS-002, OPS-009]
       responses:
         "200":

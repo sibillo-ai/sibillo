@@ -1080,7 +1080,9 @@ def _state_hash(state: str) -> bytes:
     return hashlib.sha256(state.encode()).digest()
 
 
-@router.post("/mcp-servers/{server_id}/sign-in", response_model=schemas.McpSignInStarted)
+@router.post(
+    "/mcp-servers/{server_id}/sign-in", status_code=status.HTTP_201_CREATED, response_model=schemas.McpSignInStarted
+)
 async def start_mcp_sign_in(
     server_id: uuid.UUID, request: Request, identity: Authenticated, engine: Engine
 ) -> schemas.McpSignInStarted:
@@ -1215,19 +1217,22 @@ def _normalized_origin(origin: str, index: int) -> str:
     return origin.lower()
 
 
-@router.put("/tenant/mcp-settings", response_model=schemas.McpSettingsOut)
-async def set_mcp_settings(
-    body: schemas.McpSettings, identity: Authenticated, engine: Engine
+@router.patch("/tenant/mcp-settings", response_model=schemas.McpSettingsOut)
+async def update_mcp_settings(
+    body: schemas.UpdateMcpSettingsRequest, identity: Authenticated, engine: Engine
 ) -> schemas.McpSettingsOut:
     if not identity.tenant_admin:
         raise errors.permission_denied()
-    origins = [_normalized_origin(origin, index) for index, origin in enumerate(body.internal_origins)]
+    errors.present(body, required=("servers_allowed", "internal_origins"))
+    origins = [_normalized_origin(origin, index) for index, origin in enumerate(body.internal_origins or ())]
     if len(set(origins)) != len(origins):
         raise errors.invalid("/internal_origins", "an item is listed twice")
     async with transaction(engine, identity) as connection:
         current = await tenant_settings(connection)
         # Only the instance admin opens the local network to every user's servers (AGT-041).
-        if tuple(origins) != current.internal_origins and not identity.instance_admin:
+        if body.internal_origins is None:
+            origins = list(current.internal_origins)
+        elif tuple(origins) != current.internal_origins and not identity.instance_admin:
             raise errors.permission_denied()
         await connection.execute(
             text(
@@ -1236,6 +1241,11 @@ async def set_mcp_settings(
                 " SET servers_allowed = EXCLUDED.servers_allowed, internal_origins = EXCLUDED.internal_origins,"
                 " updated_at = now()"
             ),
-            {"tenant": identity.tenant_id, "allowed": body.servers_allowed, "origins": origins},
+            {
+                "tenant": identity.tenant_id,
+                # What the request leaves out stays (API-005, ADR-0167).
+                "allowed": current.servers_allowed if body.servers_allowed is None else body.servers_allowed,
+                "origins": origins,
+            },
         )
         return _settings_out(await tenant_settings(connection))

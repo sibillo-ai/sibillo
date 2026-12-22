@@ -10,6 +10,17 @@ stays compatible within its major version (API-005).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
+The first release. From here on, any release updates to any later one with
+`docker compose pull` and `docker compose up --detach --wait`, keeping its
+data (OPS-005).
+
+An installation of an alpha pre-release does not update to it: set it up
+again, as [the guide](docs/how-to/maintenance.md#updating) says. The
+migration notes below that speak of recreating the database or of migration
+0001 are for those installations only.
+
 ### Security
 
 - A security audit's findings, fixed in ADR-0116 to ADR-0132: untrusted
@@ -25,8 +36,67 @@ stays compatible within its major version (API-005).
   restored; an MCP service with a client given by hand needs its new
   callback registered at the service, shown in its settings (ADR-0122).
 
+- Fewer dependencies (ADR-0166): the web app keeps its own files for use
+  without a network with code of its own instead of Workbox, `.mmd` diagrams
+  are drawn by Pele instead of Mermaid, and `to-markdown` replaces
+  `markitdown` in the sandbox (UX-001, ART-002, ART-003, SBX-021). The web
+  app's lock file goes from 813 packages to 366, and the sandbox's Python
+  from 44 to 21. A PDF is now read as text rather than as Markdown.
+- The dependencies with known vulnerabilities are updated, and PostgreSQL
+  goes from 17.6 to 17.12. Migration notes: PostgreSQL 17.12 fixes bugs that
+  could leave the indexes of the text search incomplete; to rebuild them in
+  an existing database, once after the update:
+  `docker compose exec postgres psql -U postgres sibillo -c 'REINDEX INDEX conversations_title_search_idx' -c 'REINDEX INDEX conversation_messages_search_idx'`.
+
+- The images start from the current Debian 13.8 and Python 3.13.18, with a year
+  of fixes to OpenSSL and the C library (REPO-012, ADR-0171).
+
+### Fixed
+
+- Importing a skill whose download never ends says that the import failed,
+  instead of an internal error (AGT-017).
+- The first start and the first message on hardware of your own (ADR-0168),
+  found by installing Sibillo on a clean and slow machine:
+  - a connection to a server of your own starts with a window of 32768 tokens
+    instead of 8192, in which no message fitted any more; Ollama's real
+    window is known, and warned about, as soon as you connect it; and the
+    error says what to do when a new conversation fails too (MOD-017,
+    MOD-018, MOD-019). A connection made before keeps its window: raise it in
+    **Settings**, then **Models**;
+  - the answer of a local model no longer waits for the conversation's title,
+    which is asked for after it, without reasoning (CNV-006);
+  - a slow first start is no longer taken for a failure (OPS-001).
+- What a power cut, a restore and a proxy need (ADR-0169), found by restoring,
+  updating and publishing Sibillo on clean machines:
+  - after a power cut, the sandbox driver checks again by itself what failed
+    as it started, instead of keeping Sibillo down until it is restarted
+    (SBX-015);
+  - the stream of an answer is never silent for more than 15 seconds, so that
+    a proxy does not cut an answer whose model is slow to start (API-004);
+  - a restore with the wrong backup key or path says what to correct
+    (OPS-006).
+- The guide gives nginx's whole configuration: with the one before, everyone
+  shared one limit of sign-in attempts and no machine of yours could connect.
+  It also gives a range for `SIBILLO_TRUSTED_PROXIES`, since the address it
+  gave can change after `docker compose down`.
+- The guides name the files of an installation made with `init`, such as
+  `backups/`, and the network whose gateway a reverse proxy connects from;
+  the README says how much memory Sibillo needs.
+
 ### Changed
 
+- The API and the database before they freeze (API-005, OPS-005, ADR-0167).
+  Settings changed on one device no longer undo what another one changed
+  meanwhile. Migration notes for clients: `/me/settings`,
+  `/tenant/approvals`, `/tenant/mcp-settings` and `/tenant/speech` are
+  changed with `PATCH` instead of `PUT`, sending only what changes; a
+  workspace says `used_bytes` and `limit_bytes`, its entries `size_bytes`
+  and `modified_at`, and a message's attachments `size_bytes`; starting the
+  sign-in to an MCP server answers `201`. Migration notes for the database:
+  migration 0001 changed again: the database no longer checks the names of
+  tools, two indexes went and four came.
+- A folder of the workspace that holds something other than files, folders
+  and links, such as a named pipe, is listed instead of failing (UX-019).
 - Smoother conversations (UX-009, UX-022, UX-053, CNV-021, ADR-0160): the
   conversation is wider on a computer; the message box stays in view on a
   phone too, while the task list, questions and approval requests scroll
@@ -48,20 +118,23 @@ stays compatible within its major version (API-005).
 - A command run on one of your devices is labelled as one, never as a
   sandbox command (UX-003), and approval requests say what Sibillo's own
   tools do in the interface language (I18N-001).
-- The model-translated languages show this release's new texts in English
-  until they are translated again.
-
+- Every language has this release's new texts (I18N-002).
 - The app names no household, so that it reads the same for a family and
   for a small company (ADR-0158): the settings that apply to everyone are
   under **Everyone**, a tenant admin is an **Admin**, and local models run
-  on your own server instead of at home. The model-translated languages
-  show these texts in English until they are translated again.
+  on your own server instead of at home.
 - Migration notes: the public API's `EgressPolicies` names the tenant's
   policy `tenant` instead of `household`, and `PUT /tenant/egress-policy`
   is the operation `setTenantEgressPolicy`.
 
 ### Added
 
+- The licenses of the packages the web app is built from, at
+  `/third-party-licenses.txt`, and of the programs in the images
+  (REPO-015, ADR-0171).
+- Installations follow the channel `stable`, which every release moves, so
+  that updating reaches every later version; `SIBILLO_VERSION` in `.env`
+  stays on one (OPS-012, ADR-0170).
 - A reviewing model for approvals (AGT-042, ADR-0164): in **Settings**,
   **Everyone**, then **Tool permissions**, an admin may choose **Auto-approve
   read-only calls** instead of **Always ask**, the default. A reviewing

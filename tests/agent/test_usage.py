@@ -57,7 +57,7 @@ def test_each_model_response_reports_the_context_and_the_cost_so_far(server: Ser
     # One after each model response: the tool call, then the answer.
     assert len(usage) == 2
     first, last = usage
-    assert first["context_window"] == 8192
+    assert first["context_window"] == 32768
     assert 0 < first["context_tokens"] <= first["context_window"]
     assert last["input_tokens"] > first["input_tokens"]
     assert last["output_tokens"] > first["output_tokens"]

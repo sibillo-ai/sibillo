@@ -360,7 +360,7 @@ The device calls of a user's runs (DEV-005, ADR-0147).
 |---|---|---|
 | `id` | uuid | primary key |
 | `tenant_id`, `owner_id` | uuid | as in `runs` |
-| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade |
+| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade; indexed |
 | `run_id` | uuid | not null; the run the call interrupted; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade |
 | `tool_call_id` | text | not null; unique with `run_id`; the interrupt's ID is `dev-` followed by it |
 | `session_id` | uuid | not null; the device the call names; (`tenant_id`, `owner_id`, `session_id`) references `device_sessions` (`tenant_id`, `user_id`, `id`) on delete cascade; indexed with `status` |
@@ -571,11 +571,11 @@ A user's groups of conversations (CNV-007, ADR-0073).
 | `allowed_tools` | text[] | not null, default empty; the tools whose approval is lifted in this conversation (AGT-006), set the same way; not copied into a fork |
 | `folder_id` | uuid | its folder, or null; (`tenant_id`, `owner_id`, `folder_id`) references `folders` on delete set null (`folder_id`) |
 | `pinned_at` | timestamptz | when it was pinned; null when not pinned (CNV-008) |
-| `forked_from_conversation_id`, `forked_from_run_id` | uuid | where a fork came from (CNV-005); (`tenant_id`, `owner_id`, `forked_from_conversation_id`) references `conversations` on delete set null (`forked_from_conversation_id`); the run is kept as an identifier, without a reference, so that a fork stays one when its original is gone |
+| `forked_from_conversation_id`, `forked_from_run_id` | uuid | where a fork came from (CNV-005); (`tenant_id`, `owner_id`, `forked_from_conversation_id`) references `conversations` on delete set null (`forked_from_conversation_id`), indexed; the run is kept as an identifier, without a reference, so that a fork stays one when its original is gone |
 | `last_message_at` | timestamptz | not null; its creation, then the time a run last added messages; the list's order (CNV-008) |
 | `connection_id`, `model` | uuid, text | the model of the conversation (MOD-012): set from the tenant's default model on creation, or chosen by its user; both null when the tenant had no default model; (`tenant_id`, `connection_id`) references `connections` on delete set null (`connection_id`), so a removed connection leaves `model` without a connection and runs fail |
 | `reasoning` | text | not null, default `on`; `off`, `on` or `deep` (CNV-013, ADR-0081) |
-| `disabled_tools` | text[] | not null, default empty; the tools that are off, each one of the names of `ToolName` in the API contract (CNV-013, ADR-0087) |
+| `disabled_tools` | text[] | not null, default empty; the tools that are off, by the names of `ToolName` in the API contract, which the API alone checks (CNV-013, ADR-0087, ADR-0167) |
 | `disabled_skills` | text[] | not null, default empty; the names of skills turned off in this conversation, built-in or the user's (AGT-017, ADR-0096); not copied from the user's settings, so that a skill turned on or added later is on; a name of no skill is ignored; copied into a fork |
 | `disabled_servers` | uuid[] | not null, default empty; the remote MCP servers that are off (AGT-029, ADR-0099), without a reference: an ID of no server is ignored; copied from the user's settings on creation, and into a fork |
 | `base_instructions`, `additional_instructions` | text | the conversation's own instructions; null to use the user's defaults (CNV-014) |
@@ -706,8 +706,8 @@ Each delegation of a run to a delegated run (AGT-035 to AGT-038, ADR-0136).
 |---|---|---|
 | `id` | uuid | primary key; the delegated run's DBOS workflow ID, derived from `run_id` and `tool_call_id` (UUID version 5), so that a run started again after a crash finds it |
 | `tenant_id`, `owner_id` | uuid | as in `runs` |
-| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade |
-| `run_id` | uuid | not null; the delegating run; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade; indexed |
+| `conversation_id` | uuid | not null; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete cascade; indexed |
+| `run_id` | uuid | not null; the delegating run; (`tenant_id`, `owner_id`, `conversation_id`, `run_id`) references `runs` on delete cascade |
 | `tool_call_id` | text | not null; the call of `delegate`; unique with `run_id` |
 | `brief` | text | not null |
 | `status` | text | `queued`, `running`, `completed`, `failed` or `cancelled` |
@@ -792,7 +792,7 @@ row means the tool or class follows its approval default.
 |---|---|---|
 | `tenant_id`, `user_id` | uuid | not null; (`tenant_id`, `user_id`) references `users` |
 | `subject_kind` | text | `tool` or `class` |
-| `subject` | text | a name of `ToolName` or a `CapabilityClass` of the API contract |
+| `subject` | text | a name of `ToolName`, which the API alone checks (ADR-0167), or a `CapabilityClass` of the API contract |
 | `setting` | text | `allow`, `ask` or `deny` |
 | `updated_at` | timestamptz | not null |
 
@@ -892,7 +892,7 @@ A tenant's access to one provider (MOD-008, MOD-022, ADR-0069, ADR-0159).
 | `transcription_model` | text | the model of this connection that transcribes the tenant's spoken turns; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_model` | text | the model of this connection that reads aloud for the tenant; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_voice` | text | the voice of `speech_model`; set exactly when it is |
-| `context_window` | integer | for a local server or `openai_compatible`, the context window of its models in tokens, at least 512, 8192 unless set; null for a remote provider (ADR-0073) |
+| `context_window` | integer | for a local server or `openai_compatible`, the context window of its models in tokens, at least 512, 32768 unless set; null for a remote provider (ADR-0073, ADR-0168) |
 | `image_models` | text[] | not null, default empty; the models a tenant admin says accept images, which count for those whose provider does not say, at most 200 names of at most 200 characters (MOD-020, ADR-0110) |
 | `models_refreshed_at` | timestamptz | when its models were last listed |
 | `server_product` | text | `ollama` when Sibillo recognized the server behind a connection of kind `ollama` or `openai_compatible`; else null (MOD-019, ADR-0093) |
@@ -1060,8 +1060,9 @@ sign-in.
 ### `served_context_windows`
 
 The window each model of a recognized Ollama server last said it runs with
-(MOD-019, ADR-0093). The worker records it after a response, for whichever
-user of the tenant the run is for, so any user of the tenant may write it;
+(MOD-019, ADR-0093). The API records it when a connection's test has asked a
+model (ADR-0168), and the worker after a response, for whichever user of
+the tenant the run is for, so any user of the tenant may write it;
 it only ever lowers the window Sibillo uses, and the model list itself stays
 with tenant admins.
 
@@ -1209,7 +1210,7 @@ counts them.
 | `event` | jsonb | the event, `{name, data}` for an MCP event, `{content_type, body}` for a webhook request, `{device, description, data, account, emitted_at}` for a device event, at most 64 KiB; set to null when the firing is `done`, so that its first run can be queued again after a crash until then |
 | `status` | text | not null; `waiting`, `running` (its conversation's first run has not ended) or `done` |
 | `without_grants` | boolean | not null, default false; the task failed the check of TSK-005 at the firing |
-| `conversation_id` | uuid | the conversation it started; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`) |
+| `conversation_id` | uuid | the conversation it started; (`tenant_id`, `owner_id`, `conversation_id`) references `conversations` on delete set null (`conversation_id`); indexed |
 | `created_at` | timestamptz | not null; when the trigger fired; indexed with `task_id` for the hourly limit |
 | `started_at`, `finished_at` | timestamptz | when its conversation started, and when its first run ended |
 

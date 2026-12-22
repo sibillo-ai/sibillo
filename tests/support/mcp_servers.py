@@ -34,13 +34,11 @@ def set_mcp_settings(
     server: Server, admin_token: str, *, allowed: bool = True, origins: list[str] | None = None
 ) -> dict[str, Any]:
     """Store the tenant's settings of servers; `origins` left out keeps the tenant's."""
-    current = mcp_settings(server, admin_token)
-    request = {
-        "servers_allowed": allowed,
-        "internal_origins": current["internal_origins"] if origins is None else origins,
-    }
+    request: dict[str, Any] = {"servers_allowed": allowed}
+    if origins is not None:
+        request["internal_origins"] = origins
     with server.client(admin_token) as client:
-        response = client.put("/tenant/mcp-settings", json=request)
+        response = client.patch("/tenant/mcp-settings", json=request)
     assert response.status_code == 200, response.text
     return body(response)
 

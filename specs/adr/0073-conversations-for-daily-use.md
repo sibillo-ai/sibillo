@@ -39,7 +39,8 @@ prefers fixed behavior over settings.
    the oldest turns are summarized by the conversation's model, and the most
    recent turns and the current request stay as they are. The summary is a
    compaction checkpoint; the stored conversation never changes.
-4. **The context window comes from the connection.** OpenRouter lists each
+4. **The context window comes from the connection** (amended by ADR-0168: it
+   starts at 32768)**.** OpenRouter lists each
    model's window. A connection to your own server has a `context_window`, in
    tokens, that the admin can set, since the server decides it (Ollama's
    `num_ctx`); it is 8192 until set.

@@ -269,3 +269,33 @@ def test_conversations_keep_no_usage_of_their_own(database: Database) -> None:
             "SELECT 1 FROM information_schema.columns WHERE table_name = 'conversations' AND column_name = 'usage'"
         ).fetchone()
     assert found is None
+
+
+@pytest.mark.spec("OPS-005")
+def test_deleting_a_conversation_or_a_run_reads_no_whole_table(database: Database) -> None:
+    # Each reference to them has an index that finds its rows: one that starts with its columns, and among them one
+    # that not every row of a user shares (ADR-0167).
+    with database.superuser() as conn:
+        offenders = conn.execute(
+            "SELECT k.conrelid::regclass::text, k.conname FROM pg_constraint k"
+            " WHERE k.contype = 'f' AND k.confrelid IN ('conversations'::regclass, 'runs'::regclass)"
+            " AND NOT EXISTS ("
+            "   SELECT 1 FROM pg_index i, generate_series(0, i.indnkeyatts - 1) AS place"
+            "   JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attname NOT IN ('tenant_id', 'owner_id')"
+            "   WHERE i.indrelid = k.conrelid AND a.attnum = i.indkey[place] AND a.attnum = ANY(k.conkey)"
+            "   AND (i.indkey::int2[])[0:place] <@ k.conkey)"
+        ).fetchall()
+    assert not offenders, f"references without an index: {offenders}"
+
+
+@pytest.mark.spec("OPS-005")
+def test_no_index_repeats_the_first_columns_of_another(database: Database) -> None:
+    with database.superuser() as conn:
+        offenders = conn.execute(
+            "SELECT a.indexrelid::regclass::text, b.indexrelid::regclass::text FROM pg_index a"
+            " JOIN pg_index b ON b.indrelid = a.indrelid AND b.indexrelid <> a.indexrelid"
+            " JOIN pg_class c ON c.oid = a.indrelid JOIN pg_namespace n ON n.oid = c.relnamespace"
+            " WHERE n.nspname = 'public' AND NOT a.indisunique AND a.indexprs IS NULL AND b.indexprs IS NULL"
+            " AND a.indpred IS NULL AND b.indpred IS NULL AND b.indkey::text LIKE a.indkey::text || ' %'"
+        ).fetchall()
+    assert not offenders, f"indexes that repeat another's first columns: {offenders}"

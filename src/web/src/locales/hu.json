@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Üdv újra itt",
+    "subtitle": "Jelentkezz be az asszisztensedbe.",
     "username": "Felhasználónév",
     "password": "Jelszó",
     "submit": "Bejelentkezés",
@@ -38,6 +39,12 @@
     "folderName": "Mappa neve",
     "createFolder": "Létrehozás",
     "pinned": "Kitűzve",
+    "when": {
+      "today": "Ma",
+      "yesterday": "Tegnap",
+      "week": "Elmúlt 7 nap",
+      "month": "Elmúlt 30 nap"
+    },
     "dropToPin": "Húzd ide a kitűzéshez",
     "resizeList": "A beszélgetéslista átméretezése",
     "byTask": "Feladat: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Küldés",
     "stop": "Leállítás",
     "chatOnly": "Ez a modell csak beszélgetésre képes: nem tud keresni, fájlokat olvasni vagy írni, sem parancsokat futtatni.",
+    "noModel": "Még nincs modell beállítva. Az admin a Beállításokban tud egyet hozzáadni.",
     "refused": "Ennek a chatnek a modellje távoli szerveren fut, és csak helyi modellek engedélyezettek. Válassz helyi modellt a folytatáshoz.",
-    "chooseModel": "Válassz modellt"
+    "chooseModel": "Válassz modellt",
+    "answersRequests": "Üzenet küldésekor a válaszodra váró kérések elutasításra kerülnek."
   },
   "picker": {
     "title": "Válassz modellt",
     "search": "Modellek keresése",
     "searchPlaceholder_one": "Keresés az {{count}} modellben",
     "searchPlaceholder_other": "Keresés mind a {{count}} modell között",
+    "local": "Helyi",
     "remote": "Távoli",
+    "runsLocally": "A saját szervereden fut",
+    "runsRemotely": "Távolról fut, itt: {{connection}}: a szövegeid elhagyják a hálózatodat",
+    "free": "Ingyenes · helyi",
     "price": "Bemenet: ${{input}} · kimenet: ${{output}} millió tokenenként",
     "unknownPrice": "Az ár nem ismert",
     "chatOnly": "Csak chat",
@@ -211,6 +224,7 @@
     "wrote": "Fájlt írt",
     "ran": "Elkülönített környezet parancsa",
     "commandFor": "Elkülönített környezet parancsa: {{purpose}}",
+    "ranOnDevice": "Parancs egy eszközön",
     "callRunning": "Folyamatban",
     "callDone": "Kész",
     "asked": "Kérdezett tőled",
@@ -250,8 +264,12 @@
     "backToSettings": "Vissza a beállításokhoz",
     "backToConversations": "Vissza a beszélgetésekhez",
     "yours": "Saját",
+    "tenant": "Mindenki",
+    "tenantNote": "Ezek a beállítások mindenkire vonatkoznak. Csak az adminok látják őket.",
     "models": "Modellek",
     "appearance": "Megjelenés",
+    "defaultModel": "Mindenki alapértelmezett modellje",
+    "defaultHint": "Az új beszélgetések ezzel a modellel indulnak, hacsak egy felhasználó nem választott saját alapértelmezettet. Bárki válthat modellt egy beszélgetésben.",
     "noDefault": "Nincs alapértelmezett modell",
     "voice": "Hang",
     "voiceHint": "Mely modellek alakítják a beszélt megszólalásokat szöveggé, és olvassák fel a válaszokat. Nélkülük a hang ki van kapcsolva.",
@@ -267,9 +285,11 @@
     "servedWindow": "A szerver a(z) {{model}} modellt {{served}} tokenes kontextusablakkal futtatja, ami kisebb, mint ennek a kapcsolatnak a {{configured}} értéke, ezért a hosszú beszélgetések hamarabb tömörítésre kerülnek, és néhány kérés nem fér bele.",
     "servedWindowFix": "Ahhoz, hogy {{configured}} token legyen, állítsd be az OLLAMA_CONTEXT_LENGTH={{configured}} értéket az Ollama szerveren, és indítsd újra, vagy csökkentsd ennek a kapcsolatnak a kontextusablakát, hogy illeszkedjen.",
     "noConnections": "Még nincsenek kapcsolatok.",
+    "noConnectionsHint": "A modellszolgáltatóhoz vagy a hálózatodon lévő modellszerverhez való kapcsolat mindenki számára elérhetővé teszi a modelljeit.",
     "add": "Kapcsolat hozzáadása",
     "modelCount_one": "{{count}} modell",
     "modelCount_other": "{{count}} modell",
+    "local": "Helyi",
     "remote": "Távoli",
     "test": "Teszt",
     "remove": "Eltávolítás",
@@ -288,15 +308,22 @@
     "memory": "Emlékezet",
     "skills": "Készségek",
     "tasks": "Feladatok",
-    "instance": "Példány"
+    "instance": "Példány",
+    "working": "Működik",
+    "failingSince": "Hibás {{when}} óta",
+    "untested": "Még nincs tesztelve",
+    "testAgain": "Újratesztelés"
   },
   "connection": {
     "title": "Kapcsolat hozzáadása",
+    "kind": "Válassz szolgáltatót",
     "name": "Név",
     "address": "Cím",
+    "addressHint": "Bármely OpenAI-kompatibilis API-val rendelkező szerver, például http://192.168.1.10:8000/v1. A hálózatodon lévő címeket csak a szerver rendszergazdája használhatja.",
     "apiKey": "API-kulcs",
     "apiKeyOptional": "API-kulcs (nem kötelező)",
     "where": "Hol fut",
+    "ownHardware": "Saját hardveren",
     "elsewhere": "Egy szolgáltatónál",
     "test": "Kapcsolat tesztelése",
     "testing": "A kapcsolat tesztelése…",
@@ -314,7 +341,8 @@
       "connect": "Csatlakozás",
       "tls": "Biztonságos kapcsolat",
       "authenticate": "Kulcs ellenőrzése",
-      "list_models": "Modellek listázása"
+      "list_models": "Modellek listázása",
+      "request": "Kérdezz a modelltől"
     },
     "reasons": {
       "name_not_found": "A név nem található",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Ez a cím nem engedélyezett",
       "http_error": "A szerver hibával válaszolt",
       "unauthorized": "A kulcsot nem fogadta el",
-      "not_a_model_server": "A cím válaszol, de nem modellszerver"
+      "not_a_model_server": "A cím válaszol, de nem modellszerver",
+      "loopback_unreachable": "A Sibillo saját címén nem válaszol semmi",
+      "model_refused": "A modell elutasította a kérést"
     },
     "fixes": {
       "name_not_found": "Ez a szerver nem találja ezt a nevet. Használd a gép IP-címét, vagy adj neki állandó nevet a routeredben.",
       "connection_refused": "A gép válaszol, de azon a porton nem figyel semmilyen program. Ellenőrizd, hogy a modellszerver fut-e, és figyel-e a hálózaton: az Ollama csak a 127.0.0.1 címen figyel, kivéve, ha az OLLAMA_HOST 0.0.0.0-ra van állítva.",
       "timeout": "Lehet, hogy a gép ki van kapcsolva vagy alszik, vagy egy tűzfal eldobja a kapcsolatot. Ellenőrizd, hogy ez a szerver el tudja-e érni.",
+      "tls_untrusted": "A helyi hálózaton használj helyette http:// címet, vagy adj a szervernek megbízható hatóságtól származó tanúsítványt.",
+      "address_not_allowed": "Csak nyilvános https címek engedélyezettek, kivéve ha a szerver rendszergazdája állítja be a címet: a kérések a szerverről indulnak, és nem érhetik el a helyi hálózatodat.",
       "http_error": "Ellenőrizd a címet: a legtöbb szerver a cím végén /v1-et vár, például http://192.168.1.10:11434/v1.",
       "unauthorized": "Másold ki újra a kulcsot. Az OpenRouter kulcsai sk-or- előtaggal kezdődnek; a törölt vagy letiltott kulcs nem működik tovább.",
-      "not_a_model_server": "Ellenőrizd a címet: valami máshoz vezet, például egy router oldalához."
+      "not_a_model_server": "Ellenőrizd a címet: valami máshoz vezet, például egy router oldalához.",
+      "loopback_unreachable": "A 127.0.0.1 és a localhost magába a Sibillóba vezet, amely a saját konténereiben fut. Indítsd el a modellszervert úgy, hogy a hálózaton is figyeljen, és használd a számítógéped címét a hálózatodon, például http://192.168.1.10:8000/v1.",
+      "model_refused": "A szolgáltató elutasította a kérést: a technikai részletekből kiderül az ok. Lehet, hogy elfogyott a kredited, vagy a modell nem támogatja az eszközöket."
     },
     "editTitle": "{{name}} módosítása",
     "editDescription": "Módosítsd ezt a kapcsolatot. Az új címet vagy kulcsot mentés előtt teszteljük.",
@@ -342,17 +376,38 @@
     "newAddressKeyHint": "Az új címhez újra meg kell adni a kulcsot, vagy törölni kell: a jelenlegi kulcsot csak ahhoz a címhez küldjük el, amelyhez megadtad.",
     "removeKey": "API-kulcs eltávolítása",
     "contextWindow": "Kontextusablak",
-    "contextWindowHint": "A szerver modelljei egyszerre legfeljebb ennyi tokent olvasnak be. Ollamánál ezt az OLLAMA_CONTEXT_LENGTH szabályozza.",
+    "contextWindowHint": "A legtöbb token, amelyet ennek a szervernek a modellje egyszerre olvas. A Sibillo saját utasításai és eszközei kb. 9000-et foglalnak el, ezért ha a számítógép bírja, adj neki 32768-at. Ollamán az OLLAMA_CONTEXT_LENGTH állítja be.",
     "imageModels": "Képeket látó modellek",
     "imageModelsHint": "A szerver azon modelljeinek neve, amelyek fogadnak képeket, soronként egy. Csak ezeknek küldjük el a csatolt képeidet. Az Ollama szerver ezt maga jelzi.",
     "save": "Mentés",
-    "saved": "{{name}} mentve"
+    "saved": "{{name}} mentve",
+    "remoteProviders": "Távoli szolgáltatók",
+    "remoteProvidersHint": "A szolgáltatónál futó modellek. API-kulcsra van szükséged, és a használat után fizetned kell a szolgáltatónak.",
+    "localProviders": "A hálózatodon",
+    "localProvidersHint": "A számítógépeden futó modellek. Ezeket csak a szerver rendszergazdája adhatja hozzá.",
+    "other": "Más OpenAI-kompatibilis szerver",
+    "another": "Válassz másik szolgáltatót",
+    "addTitle": "{{name}} csatlakoztatása",
+    "createKey": "API-kulcs létrehozása itt: {{site}}",
+    "keyHint": "Illeszd be ide a kulcsot. A Sibillo titkosítva tárolja, és kizárólag ennek küldi el: {{name}}.",
+    "startCommand": "Indítsd el a {{name}} alkalmazást úgy, hogy a hálózatodon figyeljen:",
+    "networkAddress": "Add meg annak a számítógépnek a címét a hálózatodon, például http://192.168.1.10:{{port}}/v1. Ne a 127.0.0.1-et vagy a localhostot: a Sibillo saját konténereiben ezek magára a Sibillóra mutatnának.",
+    "howto": {
+      "ollama": "Az Ollama alkalmazásban a környezetében állítsd be az OLLAMA_HOST értékét 0.0.0.0-ra, az OLLAMA_CONTEXT_LENGTH értékét pedig 32768-ra, majd indítsd újra.",
+      "dwarfstar": "A --ctx állítja be a kontextusablakot, ezt olvassa belőle a Sibillo. A --batched-session lehetővé teszi, hogy többen egyszerre használják.",
+      "lmstudio": "Az LM Studióban nyisd meg a Developer fület, indítsd el a szervert, és kapcsold be a \"Serve on Local Network\" opciót.",
+      "llamacpp": "A --jinja lehetővé teszi, hogy a modellek eszközöket hívjanak.",
+      "vllm": "Válaszd ki a modell családjának eszközelemzőjét: a hermes a Qwenhez való."
+    },
+    "answeredTool": "A(z) {{model}} válaszolt és eszközt hívott.",
+    "answeredText": "A(z) {{model}} válaszolt, eszközhívás nélkül: eszközök nélkül fut."
   },
   "errors": {
     "title": "Valami hiba történt",
     "notFound": "Ez a beszélgetés nem létezik.",
     "dismiss": "Bezárás",
     "openSettings": "Beállítások megnyitása",
+    "model_unavailable": "A beszélgetés modelljét nem lehet használni. Válassz másik modellt az üzenetmezőben, vagy kérd meg az adminisztrátort, hogy a Beállításokban ellenőrizze a kapcsolatát.",
     "model_request_failed": "A modell elutasította a kérést, vagy nem tudott válaszolni. Próbáld újra, vagy válassz másik modellt az üzenetmezőben.",
     "model_refused": "A modell nem volt hajlandó válaszolni erre a kérésre. Fogalmazd át az üzenetedet, vagy válassz másik modellt az üzenetmezőben. Ezt mondta:",
     "sandbox_unavailable": "A munkaterületet nem sikerült elindítani. Próbáld újra egy perc múlva; ha továbbra sem sikerül, szólj a szerver rendszergazdájának.",
@@ -362,7 +417,9 @@
     "network": "A szerver nem érhető el. Ellenőrizd a kapcsolatodat, és próbáld újra.",
     "model_egress_refused": "A chat modellje távol fut, és csak helyi modellek engedélyezettek, ezért semmi sem lett elküldve. Válassz helyi modellt az üzenetmezőben.",
     "model_tool_misuse": "A modell többször is helytelenül használt egy eszközt, ezért nem tudta folytatni. Próbáld újra, vagy válassz másik modellt az üzenetmezőben.",
-    "run_step_limit": "Az asszisztens sok lépés után megállt, mielőtt végzett volna. Kérd meg, hogy folytassa; onnan folytatja, ahol abbahagyta."
+    "model_context_exceeded": "A modell elfogyott a helyből, mielőtt válaszolhatott volna: a beszélgetés nem fér bele a kontextusablakába. Indíts új beszélgetést, vagy válassz másik modellt. Ha az új beszélgetés is hibás, az ablak a Sibillo számára túl kicsi: kérd meg az admint, hogy növelje a modell szerverén és a kapcsolat beállításaiban, lehetőleg 32768 tokenre (Ollamán OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Az asszisztens sok lépés után megállt, mielőtt végzett volna. Kérd meg, hogy folytassa; onnan folytatja, ahol abbahagyta.",
+    "budget_exhausted": "Az admin által neked beállított keret elfogyott, ezért semmi nem lett elküldve. Kérd meg, hogy emelje meg, vagy várj a következő időszakig."
   },
   "update": {
     "ready": "Elkészült a Sibillo új verziója",
@@ -376,6 +433,7 @@
     "context": "Felhasznált kontextus",
     "contextValue": "Kontextus: {{used}} / {{size}} token · {{percent}}%",
     "page": "Használat",
+    "hint": "Mire használták a modellek a kéréseidet, és mennyi maradt az admin által neked beállított keretből.",
     "title": "Használat",
     "noBudget": "Nincs keret: semmi nincs korlátozva.",
     "usedOf": "{{used}} / {{limit}}",
@@ -454,6 +512,9 @@
     "title": "Asszisztens",
     "hint": "Így indulnak az új beszélgetéseid. Minden beszélgetés a saját beállításaiban módosíthatja ezeket.",
     "model": "Az alapértelmezett modelled",
+    "modelHint": "Az új beszélgetéseidben ez felülírja a mindenki számára érvényes alapértelmezett modellt, amely akkor érvényes, ha nem választasz egyet sem.",
+    "tenantModel": "Mindenki alapértelmezettje: {{name}}",
+    "noTenantModel": "Nincs alapértelmezett modell mindenki számára",
     "language": "Nyelv",
     "languageHint": "Az a nyelv, amelyen az asszisztens válaszol, kivéve ha más nyelven írsz neki, vagy kéred.",
     "languageOfMessages": "Az üzeneteid nyelve",
@@ -574,6 +635,7 @@
     "handsFree": "Kéz nélküli mód",
     "leave": "Kilépés a kéz nélküli módból",
     "hint": "Koppints a gombra, vagy nyomd meg a headseted vagy az autód következő szám gombját a beszéd megkezdéséhez, majd újra, ha végeztél. Minden válasz után magától újra figyelni kezd.",
+    "local": "A hangod a hálózatodon marad.",
     "remote": "A hangod a {{connection}} kapcsolathoz kerül.",
     "readAloud": "Felolvasás",
     "stopReading": "Felolvasás leállítása",
@@ -616,7 +678,13 @@
     "request": {
       "internet": "Az asszisztens internethez szeretne hozzáférni. Válaszolj a képernyőn.",
       "other": "Egy kérés vár a képernyőn: {{tool}}."
-    }
+    },
+    "left": "kb. {{time}} van hátra",
+    "leftAtLeast": "legalább {{time}} van hátra",
+    "durationSeconds": "{{seconds}} mp",
+    "durationMinutes": "{{minutes}} perc",
+    "durationMinutesSeconds": "{{minutes}} perc {{seconds}} mp",
+    "readSoFar": "Eddig felolvasva"
   },
   "approvals": {
     "title": "Jóváhagyás szükséges",
@@ -636,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Az asszisztens ebben a chatben máshonnan származó tartalmat olvasott, például weboldalakat vagy parancskimenetet, amely megpróbálhatja rávenni, hogy küldje ki az adataidat. Nézd meg, hogy valóban ezt kérted-e.",
       "tool_default": "Ez az eszköz minden futtatás előtt engedélyt kér.",
+      "permission": "Egy admin kérte, hogy ez az eszköz a futtatása előtt kérdezzen rá.",
       "consequential": "Ez nem vonható vissza, vagy a való világban hat, ezért minden alkalommal engedélyt kér.",
       "device": "Az eszközeidhez és a csatlakoztatott szolgáltatásokhoz irányuló eszközhívások mindig engedélyt kérnek.",
       "task_proposal": "Az asszisztens olyan feladatot vagy annak módosítását javasolja, amely önállóan fut, azokkal az eszközhívásokkal, amelyeket engedélykérés nélkül megtehet. Olvasd el, mielőtt jóváhagyod.",
@@ -647,10 +716,12 @@
       "approved": "Egyszer jóváhagyva",
       "denied": "Elutasítva",
       "expired": "Lejárt",
+      "refused": "Admin kikapcsolta",
       "inChat": "Ebben a chatben engedélyezve",
       "forTurn": "Erre a körre engedélyezve",
       "granted": "Megadva ennek a feladatnak",
-      "not_granted": "Ennek a feladatnak nem engedélyezve"
+      "not_granted": "Ennek a feladatnak nem engedélyezve",
+      "reviewed": "A felülvizsgáló modell jóváhagyta: csak olvas"
     },
     "allowedInChat": "Ebben a chatben engedélyezve",
     "allowedHint": "Amit akkor engedélyeztél, amikor az asszisztens kérte. Ha visszavonod, újra kérni fog.",
@@ -666,6 +737,41 @@
       "untrusted": "Ebben a chatben máshonnan származó tartalom van, például weboldalak vagy parancskimenet, amely megpróbálhatja rávenni az asszisztenst, hogy küldje ki az adataidat. Nézd meg, hogy valóban ezt kérted-e.",
       "waiting": "Vár rá",
       "asked": "Az asszisztens kéri; a válasza elmondja, miért."
+    },
+    "details": "Részletek",
+    "unknownDevice": "egy eszközöd",
+    "review": {
+      "harmful": "A felülvizsgáló modell szerint ez a hívás kárt okozhat. Olvasd el figyelmesen, mielőtt engedélyezed.",
+      "changes": "A felülvizsgáló modell szerint ez a hívás megváltoztat vagy elküld valamit."
+    },
+    "actions": {
+      "current_location": "A helyzeted lekérdezése a(z) {{device}} eszközödről",
+      "take_photo": "Fotó készítése a(z) {{device}} eszközöd kamerájával",
+      "pick_file": "A(z) {{device}} eszközödön kiválasztott fájl átvétele",
+      "device_run_command": "Parancs futtatása a(z) {{device}} eszközödön",
+      "device_read_file": "Fájl olvasása a(z) {{device}} eszközödön",
+      "device_write_file": "Fájl írása a(z) {{device}} eszközödre",
+      "device_edit_file": "Fájl módosítása a(z) {{device}} eszközödön",
+      "device_list_directory": "Mappa tartalmának listázása a(z) {{device}} eszközödön",
+      "device_find_files": "Fájlok keresése a(z) {{device}} eszközödön",
+      "device_search_text": "Szövegkeresés a fájlokban a(z) {{device}} eszközödön",
+      "run_command": "Parancs futtatása az elkülönített környezetben",
+      "start_command": "Parancs indítása az elkülönített környezetben",
+      "said": "{{action}}; az asszisztens azt mondja: \"{{said}}\"",
+      "web_search": "Keresés az interneten",
+      "read_page": "Weboldal olvasása",
+      "propose_task": "Önállóan futó feladat mentése a benne felsorolt engedélyekkel",
+      "update_task": "Egy feladatod módosítása a változtatásban felsorolt engedélyekkel",
+      "save_skill": "A(z) {{name}} készség mentése"
+    },
+    "destinations": {
+      "device": "A(z) {{device}} eszközöd, majd az asszisztens",
+      "sandbox": "A beszélgetés elkülönített környezete",
+      "search": "A Sibillo keresőszolgáltatása, amely nyilvános keresőmotorokat kérdez meg",
+      "page": "{{host}}, a beszélgetés elkülönített környezetéből",
+      "tasks": "Feladataid, amelyek a nekik adott engedélyek megkérdezése nélkül futnak",
+      "skills": "Készségeid, amelyek a későbbi beszélgetéseidnek adódnak",
+      "skillsReplacing": "Készségeid, amelyek a későbbi beszélgetéseidnek adódnak, felülírva az ugyanilyen nevű készségedet"
     }
   },
   "permissions": {
@@ -683,6 +789,7 @@
     "fromTool": "Ehhez az eszközhöz beállítva",
     "fromClass": "Innen: {{name}}",
     "save": "Engedélyek mentése",
+    "lockedByAdmin": "Admin kikapcsolta",
     "settings": {
       "default": "Alapértelmezett",
       "allow": "Engedélyezés",
@@ -693,13 +800,18 @@
       "reads_private_data": "Adataid olvasása",
       "ingests_untrusted": "Máshonnan származó tartalom olvasása",
       "external_communication": "Adatok kiküldése",
-      "irreversible": "Nem vonható vissza"
+      "irreversible": "Nem vonható vissza",
+      "physical": "A fizikai világban hat"
     }
   },
   "egress": {
     "title": "Csak helyi modellek",
+    "hint": "A helyi modellek a saját hardveren futnak: az üzeneteid soha nem hagyják el a hálózatodat. A távoli modellek a szolgáltatónál futnak.",
     "own": "Csak helyi modellek használata",
     "ownHint": "A távoli modellek elérhetetlenné válnak számodra; a hang is, ha távolról fut.",
+    "byTenant": "Egy admin mindenki számára csak helyi modelleket engedélyezett.",
+    "byAdmin": "Egy admin számodra csak helyi modelleket engedélyezett.",
+    "tenantHint": "Bekapcsolva senki nem használhat távoli modelleket: az üzeneteik soha nem hagyják el a hálózatodat.",
     "everyone": "Csak helyi modellek mindenkinek",
     "forUser": "Csak helyi modellek",
     "forUserHint": "Ez a felhasználó nem használhat távoli modelleket. Ezt nem kapcsolhatja ki; ő maga is választhatja a csak helyi modelleket."
@@ -732,6 +844,7 @@
     "continueWith": "Folytatás: {{name}}",
     "title": "Bejelentkezés {{name}} segítségével",
     "titleWithout": "Identitásszolgáltató",
+    "hint": "Jelentkezz be a(z) {{name}} fiókoddal, amelyet a többi szolgáltatásodhoz használsz, a jelszavadat itt nem kell beírnod.",
     "notLinked": "Nincs összekapcsolva",
     "notLinkedHint": "Kapcsold össze a fiókodat {{name}} segítségével, hogy azzal jelentkezhess be. A jelszavad és a passkey-id továbbra is működnek.",
     "link": "Összekapcsolás: {{name}}",
@@ -811,6 +924,7 @@
   },
   "members": {
     "title": "Tagok",
+    "hint": "Az emberek, akik a Sibillót használják. Ha egy tag elveszítette a passkey-jével rendelkező eszközt, miután eltávolítod a passkey-jeit, újra bejelentkezhet.",
     "noPasskeys": "Nincsenek passkey-k",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -832,7 +946,8 @@
     "initialPasswordHint": "Legalább 12 karakter. Add át személyesen: a következő bejelentkezéskor kicseréli.",
     "role": "Szerep",
     "roles": {
-      "member": "Tag"
+      "member": "Tag",
+      "tenant_admin": "Admin"
     },
     "manage": "{{username}} kezelése",
     "open": "Kezelés",
@@ -845,6 +960,7 @@
     "stateDisabled": "Letiltva: nem tud bejelentkezni, az adatai megmaradnak.",
     "disable": "Fiók letiltása",
     "enable": "Fiók engedélyezése",
+    "lastAdmin": "Legalább egy adminnak engedélyezve kell maradnia.",
     "password": "Jelszó",
     "passwordHint": "Ha valaki elfelejti: a következő bejelentkezéskor új jelszót választ, és minden eszközéről kijelentkezik.",
     "reset": "Új kezdeti jelszó megadása",
@@ -982,6 +1098,8 @@
       "none": "Még nincs szerver.",
       "noneHint": "Egy MCP-szerver elhozza az asszisztensnek egy szolgáltatás eszközeit, például a naptáradét, a levelezésedét vagy a Home Assistantét. Adj hozzá egyet, kapcsold össze a fiókodat, és válaszd ki, hogy mely eszközöket használhatja.",
       "add": "Szerver hozzáadása",
+      "off": "Egy admin kikapcsolta az MCP-szervereket: a szervereidet nem használják, és újakat sem lehet hozzáadni.",
+      "denied": "Egy admin elvette tőled az MCP-szervereket: a szervereidet nem használják, és újakat sem lehet hozzáadni.",
       "tools": "Eszközök: {{tools}}",
       "noTools": "Még nincs kiválasztott eszköz.",
       "events": "Események: {{events}}",
@@ -1022,6 +1140,7 @@
       "hint": "A címe Streamable HTTP-t használ. Ezután összekapcsolod a fiókodat, ha szükséges, és kiválasztod az eszközeit.",
       "name": "Név",
       "address": "Cím",
+      "addressHint": "Például https://mcp.example.com/mcp, vagy a helyi hálózatod egy címe, amelyet a példány adminisztrátora nyitott meg, például http://homeassistant.local:8123/api/mcp.",
       "prefix": "Előtag",
       "prefixHint": "A névből javasolt: kisbetűk, számjegyek és egyes aláhúzásjelek. A modell az eszközeit prefix__tool formában látja. Később nem módosítható.",
       "signIn": "Bejelentkezés",
@@ -1095,6 +1214,7 @@
       "allowed": "A tagok használhatnak MCP-szervereket",
       "allowedHint": "Kikapcsolva senki szerverei sem használatosak, és újat sem lehet hozzáadni.",
       "origins": "Belső originok",
+      "originsHint": "Helyi hálózati címek, ahová minden tag hozzáadhat szervert, például a Home Assistanté. Ezeket csak a példány adminja módosíthatja.",
       "noOrigins": "Nincs: a tagok szerverei csak nyilvános https-címeket érnek el.",
       "origin": "Origin",
       "originHint": "Például http://homeassistant.local:8123: http vagy https, egy hoszt és egy port, semmi más.",
@@ -1269,6 +1389,7 @@
   },
   "budget": {
     "title": "Keret",
+    "hint": "A(z) {{name}} kérései által felhasznált keretek: a távoli modellek pénzbe kerülnek, a helyiek a saját hardveredet terhelik, és tokenekben számolódnak. Az időszak éjfélkor kezdődik ennek az eszköznek az időzónája szerint: {{zone}}.",
     "cost": "Költséghatár ({{currency}})",
     "costHint": "Távoli modellekre. Üresen hagyva nincs korlát.",
     "costPeriod": "Költséghatár időszaka",
@@ -1298,7 +1419,8 @@
       }
     },
     "until": "Újraindul: {{until}}.",
-    "warning": "Felhasználtad: {{share}}. Újraindul: {{until}}."
+    "warning": "Felhasználtad: {{share}}. Újraindul: {{until}}.",
+    "exhausted": "Az admin által beállított keret elfogyott: {{share}}. Több kérés nem megy ki addig, amíg {{until}}."
   },
   "devices": {
     "title": "Eszközök",
@@ -1311,6 +1433,7 @@
     "lastSeen": "Utoljára látva: {{date}}",
     "neverConnected": "Még nem csatlakozott",
     "browserOn": "{{browser}}, {{os}} alatt",
+    "someBrowser": "Böngésző",
     "battery": "Akkumulátor: {{level}}%",
     "batteryCharging": "Akkumulátor: {{level}}%, töltés alatt",
     "rename": "Átnevezés",
@@ -1400,8 +1523,29 @@
     "releasesHint": "Hogy mit hoz minden verzió, a javításaival együtt, és mit kell tenned a frissítés előtt.",
     "releases": "Kiadások és változásnapló",
     "privacyTitle": "A Sibillo soha nem keres frissítéseket",
+    "privacy": "A Sibillo soha nem keres magától új verziókat: semmit nem küld a projektnek vagy másnak, hogy tiszteletben tartsa a magánszférádat. Az ellenőrzés a te dolgod: nézd meg időnként a kiadásokat, különösen a biztonsági javításokat.",
     "howTitle": "Frissítés módja",
     "how": "A szerveren, a telepítés mappájában:",
     "newCompose": "Ha egy kiadáshoz új Compose-fájl kell, a Sibillo még a változtatás előtt megáll, és ezt jelzi. Ez a parancs megírja az új fájlt, és megőrzi a beállításaidat; utána indítsd újra:"
+  },
+  "queue": {
+    "title": "Küldésre vár",
+    "sendNow": "Küldés most",
+    "remove": "Eltávolítás",
+    "files_one": "{{count}} fájl",
+    "files_other": "{{count}} fájl"
+  },
+  "approvalMode": {
+    "title": "Eszközhívások jóváhagyása",
+    "hint": "Az eszközökre és MCP-szerverekre irányuló hívások, valamint a „Kérés” értékre állított eszközök hívásai jóváhagyásra várnak. Egy felülvizsgáló modell engedélyezheti azokat, amelyek csak olvasnak.",
+    "ask": "Mindig kérdezz",
+    "askHint": "Minden jóváhagyást igénylő hívás a felhasználójára vár.",
+    "review": "Csak olvasó hívások automatikus jóváhagyása",
+    "reviewHint": "Egy felülvizsgáló modell előbb ellenőrzi minden hívást. Az csak olvasó hívások azonnal lefutnak; a többi a felhasználójára vár, a modell véleményével együtt, a kárt okozhatókra figyelmeztetéssel.",
+    "model": "Felülvizsgáló modell",
+    "modelHint": "Minden felülvizsgált hívás ide kerül: a helyi modell a hálózatodon tartja őket.",
+    "defaultModel": "Az alapértelmezett modell",
+    "useDefault": "Alapértelmezett modell használata",
+    "warning": "Egy modell félrevezethető azzal, amit felülvizsgál, vagy egyszerűen tévedhet, és az általa engedélyezett hívások anélkül futnak le, hogy bárki ránézne. A visszavonhatatlan vagy a fizikai világra ható hívások, az internet-hozzáférés és a feladatok mindig a felhasználójukra várnak."
   }
 }

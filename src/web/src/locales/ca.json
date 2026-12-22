@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Hola de nou",
+    "subtitle": "Inicia sessió a l'assistent.",
     "username": "Usuari",
     "password": "Contrasenya",
     "submit": "Inicia sessió",
@@ -38,6 +39,12 @@
     "folderName": "Nom de la carpeta",
     "createFolder": "Crea",
     "pinned": "Fixades",
+    "when": {
+      "today": "Avui",
+      "yesterday": "Ahir",
+      "week": "Últims 7 dies",
+      "month": "Últims 30 dies"
+    },
     "dropToPin": "Deixa-ho aquí per fixar-ho",
     "resizeList": "Redimensiona la llista de converses",
     "byTask": "Tasca: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Envia",
     "stop": "Atura",
     "chatOnly": "Aquest model només pot xatejar: no pot cercar, llegir ni escriure fitxers, ni executar ordres.",
+    "noModel": "Encara no hi ha cap model configurat. Un administrador en pot afegir un a Configuració.",
     "refused": "El model d'aquest xat és remot i només es permeten models locals. Tria un model local per continuar.",
-    "chooseModel": "Tria un model"
+    "chooseModel": "Tria un model",
+    "answersRequests": "Si envies un missatge, es rebutgen les sol·licituds que esperen la teva resposta."
   },
   "picker": {
     "title": "Tria un model",
@@ -165,7 +174,11 @@
     "searchPlaceholder_one": "Cerca el model {{count}}",
     "searchPlaceholder_many": "Cerca tots els {{count}} models",
     "searchPlaceholder_other": "Cerca tots els {{count}} models",
+    "local": "Local",
     "remote": "Remot",
+    "runsLocally": "S'executa al teu propi servidor",
+    "runsRemotely": "S'executa en remot, a {{connection}}: les teves paraules surten de la teva xarxa",
+    "free": "Gratuït · local",
     "price": "${{input}} d'entrada · ${{output}} de sortida per milió de tokens",
     "unknownPrice": "Preu desconegut",
     "chatOnly": "Només xat",
@@ -212,6 +225,7 @@
     "wrote": "Ha escrit un fitxer",
     "ran": "Ordre a l'entorn aïllat",
     "commandFor": "Ordre a l'entorn aïllat: {{purpose}}",
+    "ranOnDevice": "Comanda en un dispositiu",
     "callRunning": "En curs",
     "callDone": "Fet",
     "asked": "T'ha preguntat",
@@ -252,8 +266,12 @@
     "backToSettings": "Torna a la configuració",
     "backToConversations": "Torna a les converses",
     "yours": "Teves",
+    "tenant": "Tothom",
+    "tenantNote": "Aquesta configuració s'aplica a tothom. Només la veuen els administradors.",
     "models": "Models",
     "appearance": "Aparença",
+    "defaultModel": "Model per defecte per a tothom",
+    "defaultHint": "Les converses noves comencen amb aquest model, tret que un usuari hagi triat un model per defecte propi. Qualsevol pot canviar de model en una conversa.",
     "noDefault": "Sense model predeterminat",
     "voice": "Veu",
     "voiceHint": "Quins models converteixen els torns parlats en text i llegeixen les respostes en veu alta. Sense ells, la veu està desactivada.",
@@ -269,10 +287,12 @@
     "servedWindow": "El servidor executa {{model}} amb una finestra de context de {{served}} tokens, més petita que la d'aquesta connexió, de {{configured}} tokens, de manera que les converses llargues es compacten abans i algunes sol·licituds no hi caben.",
     "servedWindowFix": "Per donar-li {{configured}} tokens, estableix OLLAMA_CONTEXT_LENGTH={{configured}} al servidor Ollama i reinicia'l, o baixa la finestra de context d'aquesta connexió perquè coincideixi.",
     "noConnections": "Encara no hi ha connexions.",
+    "noConnectionsHint": "Una connexió a un proveïdor de models, o a un servidor de models de la teva xarxa, porta els seus models a tothom.",
     "add": "Afegeix una connexió",
     "modelCount_one": "{{count}} model",
     "modelCount_many": "{{count}} models",
     "modelCount_other": "{{count}} models",
+    "local": "Local",
     "remote": "Remot",
     "test": "Prova",
     "remove": "Elimina",
@@ -291,15 +311,22 @@
     "memory": "Memòria",
     "skills": "Habilitats",
     "tasks": "Tasques",
-    "instance": "Instància"
+    "instance": "Instància",
+    "working": "Funciona",
+    "failingSince": "Falla des de {{when}}",
+    "untested": "Encara no s'ha provat",
+    "testAgain": "Torna a provar"
   },
   "connection": {
     "title": "Afegeix una connexió",
+    "kind": "Tria un proveïdor",
     "name": "Nom",
     "address": "Adreça",
+    "addressHint": "Qualsevol servidor amb una API compatible amb OpenAI, com ara http://192.168.1.10:8000/v1. Les adreces de la teva xarxa només les pot usar l'administrador del servidor.",
     "apiKey": "Clau API",
     "apiKeyOptional": "Clau de l'API (opcional)",
     "where": "On s'executa",
+    "ownHardware": "Al teu propi maquinari",
     "elsewhere": "A un proveïdor",
     "test": "Prova la connexió",
     "testing": "S'està provant la connexió…",
@@ -319,7 +346,8 @@
       "connect": "Connecta",
       "tls": "Connexió segura",
       "authenticate": "Comprova la clau",
-      "list_models": "Llista els models"
+      "list_models": "Llista els models",
+      "request": "Demana una resposta a un model"
     },
     "reasons": {
       "name_not_found": "No s'ha trobat el nom",
@@ -329,15 +357,21 @@
       "address_not_allowed": "Aquesta adreça no està permesa",
       "http_error": "El servidor ha respost amb un error",
       "unauthorized": "No s'ha acceptat la clau",
-      "not_a_model_server": "L'adreça respon, però no és un servidor de models"
+      "not_a_model_server": "L'adreça respon, però no és un servidor de models",
+      "loopback_unreachable": "Ningú no respon a l'adreça pròpia de Sibillo",
+      "model_refused": "El model ha rebutjat la petició"
     },
     "fixes": {
       "name_not_found": "Aquest servidor no troba aquest nom. Fes servir l'adreça IP de la màquina o dona-li un nom fix al router.",
       "connection_refused": "La màquina respon, però cap programa no escolta en aquest port. Comprova que el servidor de models s'executa i escolta a la xarxa: Ollama només escolta a 127.0.0.1 tret que OLLAMA_HOST sigui 0.0.0.0.",
       "timeout": "Pot ser que la màquina estigui apagada o adormida, o que un tallafoc bloqui la connexió. Comprova que aquest servidor la pugui assolir.",
+      "tls_untrusted": "A la xarxa local, usa http:// en lloc de https://, o dona al servidor un certificat d'una autoritat de confiança.",
+      "address_not_allowed": "Només es permeten adreces públiques https, tret que l'administrador del servidor defineixi l'adreça: les peticions surten del servidor i no han d'arribar a la teva xarxa local.",
       "http_error": "Comprova l'adreça: la majoria de servidors esperen /v1 al final, com ara http://192.168.1.10:11434/v1.",
       "unauthorized": "Torna a copiar la clau. A OpenRouter, les claus comencen per sk-or-, i una clau esborrada o desactivada deixa de funcionar.",
-      "not_a_model_server": "Comprova l'adreça: arriba a una altra cosa, com ara la pàgina d'un router."
+      "not_a_model_server": "Comprova l'adreça: arriba a una altra cosa, com ara la pàgina d'un router.",
+      "loopback_unreachable": "127.0.0.1 i localhost porten a Sibillo mateix, que s'executa en els seus propis contenidors. Inicia el servidor de models perquè escolti a la xarxa i usa l'adreça de l'ordinador a la teva xarxa, com ara http://192.168.1.10:8000/v1.",
+      "model_refused": "El proveïdor ha rebutjat la petició: els detalls tècnics n'expliquen el motiu. És possible que el compte no tingui crèdit o que el model no admeti eines."
     },
     "editTitle": "Canvia {{name}}",
     "editDescription": "Canvia aquesta connexió. Una adreça o una clau noves es proven abans de desar-les.",
@@ -347,17 +381,38 @@
     "newAddressKeyHint": "Una adreça nova necessita la clau un altre cop, o treu-la: la clau actual només s'envia a l'adreça per a la qual es va donar.",
     "removeKey": "Treu la clau de l'API",
     "contextWindow": "Finestra de context",
-    "contextWindowHint": "El nombre màxim de tokens que un model d'aquest servidor llegeix alhora. A Ollama, es defineix amb OLLAMA_CONTEXT_LENGTH.",
+    "contextWindowHint": "El màxim de tokens que un model d'aquest servidor llegeix alhora. Les instruccions i les eines de Sibillo ocupen uns 9000, així que posa-hi 32768 si l'ordinador ho permet. A Ollama es defineix amb OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Models que veuen imatges",
     "imageModelsHint": "Els noms dels models d'aquest servidor que accepten imatges, un per línia. Només a aquests s'envien les imatges que adjuntes. Un servidor Ollama ho diu ell mateix.",
     "save": "Desa",
-    "saved": "{{name}} s'ha desat"
+    "saved": "{{name}} s'ha desat",
+    "remoteProviders": "Proveïdors remots",
+    "remoteProvidersHint": "Models que s'executen al proveïdor. Necessites una clau d'API i pagues al proveïdor el que uses.",
+    "localProviders": "A la teva xarxa",
+    "localProvidersHint": "Models que s'executen en un ordinador teu. Només l'administrador del servidor els pot afegir.",
+    "other": "Un altre servidor compatible amb OpenAI",
+    "another": "Tria un altre proveïdor",
+    "addTitle": "Connecta {{name}}",
+    "createKey": "Crea una clau d'API a {{site}}",
+    "keyHint": "Enganxa la clau aquí. Sibillo la guarda xifrada i només l'envia a {{name}}.",
+    "startCommand": "Inicia {{name}} perquè escolti a la teva xarxa:",
+    "networkAddress": "Dona l'adreça d'aquell ordinador a la teva xarxa, com ara http://192.168.1.10:{{port}}/v1. No 127.0.0.1 ni localhost: Sibillo s'executa en els seus propis contenidors, on aquestes adreces porten a Sibillo mateix.",
+    "howto": {
+      "ollama": "Amb l'app d'Ollama, defineix OLLAMA_HOST a 0.0.0.0 i OLLAMA_CONTEXT_LENGTH a 32768 a les seves variables d'entorn, i reinicia-la.",
+      "dwarfstar": "--ctx defineix la finestra de context, que Sibillo en llegeix. --batched-session permet que diverses persones l'usin alhora.",
+      "lmstudio": "A LM Studio, obre la pestanya «Developer», inicia el servidor i activa «Serve on Local Network».",
+      "llamacpp": "--jinja permet que els models usin eines.",
+      "vllm": "Tria el parser d'eines de la família del teu model: hermes és per a Qwen."
+    },
+    "answeredTool": "{{model}} ha respost i ha usat una eina.",
+    "answeredText": "{{model}} ha respost sense usar cap eina: funciona sense eines."
   },
   "errors": {
     "title": "Alguna cosa ha anat malament",
     "notFound": "Aquesta conversa no existeix.",
     "dismiss": "Tanca",
     "openSettings": "Obre la configuració",
+    "model_unavailable": "No es pot usar el model de la conversa. Tria un altre model a la caixa de missatges, o demana a un administrador que revisi la connexió a Configuració.",
     "model_request_failed": "El model ha rebutjat la petició o no ha pogut respondre. Torna-ho a provar o tria un altre model al quadre de missatge.",
     "model_refused": "El model s'ha negat a respondre aquesta petició. Reformula el missatge o tria un altre model al quadre de missatge. Ha dit:",
     "sandbox_unavailable": "No s'ha pogut engegar el teu espai de treball. Torna-ho a provar d'aquí a un minut; si continua fallant, avisa l'administrador del servidor.",
@@ -367,7 +422,9 @@
     "network": "No es pot contactar amb el servidor. Comprova la teva connexió i torna-ho a provar.",
     "model_egress_refused": "El model d'aquest xat s'executa de manera remota i només s'admeten models locals, així que no s'ha enviat res. Tria un model local al quadre de missatge.",
     "model_tool_misuse": "El model ha continuat fent servir una de les seves eines de manera incorrecta i no ha pogut continuar. Torna-ho a provar o tria un altre model al quadre de missatge.",
-    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat."
+    "model_context_exceeded": "El model s'ha quedat sense espai abans de poder respondre: la conversa no cap a la seva finestra de context. Inicia una conversa nova o tria un altre model. Si una conversa nova també falla, la finestra és massa petita per a Sibillo: demana a un administrador que la augmenti al servidor del model i a la configuració de la connexió, fins a 32768 tokens si és possible (per a Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "L'assistent s'ha aturat després de molts passos, abans d'acabar. Demana-li que continuï i seguirà des d'on s'ha aturat.",
+    "budget_exhausted": "S'ha esgotat el pressupost que t'ha assignat un administrador, així que no s'ha enviat res. Demana-li que l'augmenti o espera el següent període."
   },
   "update": {
     "ready": "Hi ha una versió nova de Sibillo a punt",
@@ -381,6 +438,7 @@
     "context": "Context utilitzat",
     "contextValue": "Context {{used}} de {{size}} tokens · {{percent}}%",
     "page": "Ús",
+    "hint": "Què han gastat les teves peticions als models i què queda del pressupost que t'ha assignat un administrador.",
     "title": "Ús",
     "noBudget": "Sense pressupost: no hi ha cap límit.",
     "usedOf": "{{used}} de {{limit}}",
@@ -462,6 +520,9 @@
     "title": "Assistent",
     "hint": "Com comencen les teves converses noves. Cada conversa pot canviar aquests ajustos a la seva configuració.",
     "model": "El teu model per defecte",
+    "modelHint": "A les teves converses noves, substitueix el model per defecte de tothom, que s'aplica mentre no en triïs cap.",
+    "tenantModel": "Per defecte per a tothom: {{name}}",
+    "noTenantModel": "Cap model per defecte per a tothom",
     "language": "Idioma",
     "languageHint": "L'idioma en què respon l'assistent, tret que escriguis en un altre o ho demanis.",
     "languageOfMessages": "L'idioma dels teus missatges",
@@ -582,6 +643,7 @@
     "handsFree": "Mans lliures",
     "leave": "Surt de mans lliures",
     "hint": "Toca el botó, o prem el botó de pista següent dels auriculars o del cotxe, per començar a parlar, i torna a prémer'l quan hagis acabat. Després de cada resposta, torna a escoltar tot sol.",
+    "local": "La teva veu es queda a la teva xarxa.",
     "remote": "La teva veu va a {{connection}}.",
     "readAloud": "Llegeix en veu alta",
     "stopReading": "Atura la lectura",
@@ -625,7 +687,13 @@
     "request": {
       "internet": "L'assistent demana accés a internet. Respon a la pantalla.",
       "other": "Hi ha una sol·licitud pendent a la pantalla: {{tool}}."
-    }
+    },
+    "left": "queden unes {{time}}",
+    "leftAtLeast": "queden almenys {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Llegit fins ara"
   },
   "approvals": {
     "title": "Cal aprovació",
@@ -647,6 +715,7 @@
     "reasons": {
       "untrusted_content": "L'assistent ha llegit contingut de fora en aquest xat, com ara pàgines web o la sortida d'ordres, que podria estar intentant induir-lo a enviar les teves dades a fora. Comprova que això és el que li has demanat.",
       "tool_default": "Aquesta eina sempre demana abans d'executar-se.",
+      "permission": "Un administrador ha demanat que aquesta eina et pregunti abans d'executar-se.",
       "consequential": "No es pot desfer, o actua al món real, per això demana sempre.",
       "device": "Les crides als teus dispositius i als serveis connectats sempre demanen aprovació.",
       "task_proposal": "L'assistent proposa una tasca, o un canvi en una tasca, que s'executa pel seu compte amb els usos d'eina que pot fer sense demanar. Llegeix-la abans d'aprovar-la.",
@@ -658,10 +727,12 @@
       "approved": "Aprovat un cop",
       "denied": "Denegat",
       "expired": "Caducat",
+      "refused": "Desactivat per un administrador",
       "inChat": "Permès en aquest xat",
       "forTurn": "Permès durant aquest torn",
       "granted": "Permís concedit a aquesta tasca",
-      "not_granted": "Sense permís per a aquesta tasca"
+      "not_granted": "Sense permís per a aquesta tasca",
+      "reviewed": "Aprovat pel model revisor: només llegeix"
     },
     "allowedInChat": "Permès en aquest xat",
     "allowedHint": "El que has permès quan l'assistent t'ho ha demanat. Si ho retires, tornarà a demanar.",
@@ -677,6 +748,41 @@
       "untrusted": "Aquest xat té contingut de fora, com ara pàgines web o la sortida d'ordres, que podria estar intentant induir l'assistent a enviar les teves dades a fora. Comprova que això és el que li has demanat.",
       "waiting": "Esperant-ho",
       "asked": "L'assistent ho demana; la seva resposta diu per què."
+    },
+    "details": "Detalls",
+    "unknownDevice": "Un dels teus dispositius",
+    "review": {
+      "harmful": "El model revisor creu que aquesta crida podria causar danys. Llegeix-la amb atenció abans de permetre-la.",
+      "changes": "El model revisor creu que aquesta crida canvia o envia alguna cosa."
+    },
+    "actions": {
+      "current_location": "Obté la seva ubicació del teu dispositiu {{device}}",
+      "take_photo": "Fes una foto amb la càmera del teu dispositiu {{device}}",
+      "pick_file": "Agafa un fitxer que triïs al teu dispositiu {{device}}",
+      "device_run_command": "Executa una comanda al teu dispositiu {{device}}",
+      "device_read_file": "Llegeix un fitxer del teu dispositiu {{device}}",
+      "device_write_file": "Escriu un fitxer al teu dispositiu {{device}}",
+      "device_edit_file": "Canvia un fitxer del teu dispositiu {{device}}",
+      "device_list_directory": "Llista una carpeta del teu dispositiu {{device}}",
+      "device_find_files": "Busca fitxers al teu dispositiu {{device}}",
+      "device_search_text": "Cerca text als fitxers del teu dispositiu {{device}}",
+      "run_command": "Executa una comanda a l'entorn aïllat",
+      "start_command": "Inicia una comanda a l'entorn aïllat",
+      "said": "{{action}}; l'assistent diu: «{{said}}»",
+      "web_search": "Cerca a la web",
+      "read_page": "Llegeix una pàgina web",
+      "propose_task": "Desa una tasca que s'executa sola, amb els permisos que indica",
+      "update_task": "Canvia una de les teves tasques, amb el que indica el canvi",
+      "save_skill": "Desa la habilitat {{name}}"
+    },
+    "destinations": {
+      "device": "El teu dispositiu {{device}}, i després l'assistent",
+      "sandbox": "L'entorn aïllat de la conversa",
+      "search": "El servei de cerca de Sibillo, que consulta motors de cerca públics",
+      "page": "{{host}}, des de l'entorn aïllat de la conversa",
+      "tasks": "Les teves tasques, que s'executen sense demanar els permisos que concedeixen",
+      "skills": "Les teves habilitats, donades a les teves converses posteriors",
+      "skillsReplacing": "Les teves habilitats, donades a les teves converses posteriors, substituint la teva habilitat amb aquest nom"
     }
   },
   "permissions": {
@@ -694,6 +800,7 @@
     "fromTool": "Definit per a aquesta eina",
     "fromClass": "De: {{name}}",
     "save": "Desa les autoritzacions",
+    "lockedByAdmin": "Desactivat per un administrador",
     "settings": {
       "default": "Per defecte",
       "allow": "Permet",
@@ -704,13 +811,18 @@
       "reads_private_data": "Llegeix les teves dades",
       "ingests_untrusted": "Llegeix contingut de fora",
       "external_communication": "Envia dades a fora",
-      "irreversible": "No es pot desfer"
+      "irreversible": "No es pot desfer",
+      "physical": "Actua al món físic"
     }
   },
   "egress": {
     "title": "Només models locals",
+    "hint": "Els models locals s'executen al teu propi maquinari: els teus missatges no surten mai de la teva xarxa. Els models remots s'executen en un proveïdor.",
     "own": "Fes servir només models locals",
     "ownHint": "Els models remots deixaran d'estar disponibles per a tu, inclosa la veu quan s'executa en remot.",
+    "byTenant": "Un administrador ha triat només models locals per a tothom.",
+    "byAdmin": "Un administrador ha triat només models locals per a tu.",
+    "tenantHint": "Quan està activat, ningú no pot usar models remots: els seus missatges no surten mai de la teva xarxa.",
     "everyone": "Només models locals per a tothom",
     "forUser": "Només models locals",
     "forUserHint": "Aquest usuari no pot fer servir models remots. No ho pot desactivar; ho pot triar pel seu compte."
@@ -743,6 +855,7 @@
     "continueWith": "Continua amb {{name}}",
     "title": "Inicia sessió amb {{name}}",
     "titleWithout": "Proveïdor d'identitat",
+    "hint": "Inicia sessió amb {{name}}, el compte que uses per als teus altres serveis, sense escriure aquí la teva contrasenya.",
     "notLinked": "No vinculat",
     "notLinkedHint": "Vincula el teu compte amb {{name}} per poder-hi iniciar sessió. La contrasenya i les passkeys continuen funcionant.",
     "link": "Vincula el teu compte amb {{name}}",
@@ -822,6 +935,7 @@
   },
   "members": {
     "title": "Membres",
+    "hint": "Les persones que usen Sibillo. Un membre que ha perdut el dispositiu amb la seva passkey pot tornar a iniciar sessió quan li n'eliminis les passkeys.",
     "noPasskeys": "Sense claus d'accés",
     "passkeys_one": "{{count}} passkey",
     "passkeys_many": "{{count}} passkeys",
@@ -844,7 +958,8 @@
     "initialPasswordHint": "Almenys 12 caràcters. Dona-la tu mateix: la canviaran en el seu següent inici de sessió.",
     "role": "Rol",
     "roles": {
-      "member": "Membre"
+      "member": "Membre",
+      "tenant_admin": "Administrador"
     },
     "manage": "Gestiona {{username}}",
     "open": "Gestiona",
@@ -857,6 +972,7 @@
     "stateDisabled": "Desactivat: no pot iniciar sessió, i les seves dades es conserven.",
     "disable": "Desactiva el compte",
     "enable": "Activa el compte",
+    "lastAdmin": "Almenys un administrador ha de quedar activat.",
     "password": "Contrasenya",
     "passwordHint": "Si l'ha oblidada: en el seu següent inici de sessió en triarà una de nova, i tots els seus dispositius tancaran la sessió.",
     "reset": "Dona una nova contrasenya inicial",
@@ -998,6 +1114,8 @@
       "none": "Encara no hi ha cap servidor.",
       "noneHint": "Un servidor MCP porta a l'assistent les eines d'un servei, com el teu calendari, el teu correu o Home Assistant. Afegeix-ne un, connecta el teu compte i tria les eines que pot fer servir.",
       "add": "Afegeix un servidor",
+      "off": "Un administrador ha desactivat els servidors MCP: els teus servidors no s'usen i no se n'en poden afegir.",
+      "denied": "Un administrador t'ha retirat els servidors MCP: els teus servidors no s'usen i no se n'en poden afegir.",
       "tools": "Eines: {{tools}}",
       "noTools": "Encara no has triat cap eina.",
       "events": "Esdeveniments: {{events}}",
@@ -1038,6 +1156,7 @@
       "hint": "La seva adreça parla Streamable HTTP. Després connectes el teu compte, si en necessita un, i tries les seves eines.",
       "name": "Nom",
       "address": "Adreça",
+      "addressHint": "Com ara https://mcp.example.com/mcp, o una adreça de la teva xarxa local que l'administrador de la instància ha obert, com ara http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Proposat a partir del nom: lletres minúscules, dígits i guions baixos individuals. El model veu les seves eines com a prefix__tool. No es pot canviar després.",
       "signIn": "Inici de sessió",
@@ -1111,6 +1230,7 @@
       "allowed": "Els membres poden fer servir servidors MCP",
       "allowedHint": "Quan està desactivat, no es fa servir cap servidor de ningú i no se'n pot afegir cap.",
       "origins": "Orígens interns",
+      "originsHint": "Adreces de la xarxa local on tots els membres poden afegir un servidor, com ara la de Home Assistant. Només l'administrador de la instància les canvia.",
       "noOrigins": "Cap: els servidors dels membres només arriben a adreces https públiques.",
       "origin": "Origen",
       "originHint": "Com ara http://homeassistant.local:8123: http o https, un amfitrió i un port, i res més.",
@@ -1295,6 +1415,7 @@
   },
   "budget": {
     "title": "Pressupost",
+    "hint": "Límits del que usen les peticions de {{name}}: els models remots costen diners, els locals, el teu propi maquinari, i es compten en tokens. Un període comença a mitjanit, a l'hora del dispositiu: {{zone}}.",
     "cost": "Límit de cost ({{currency}})",
     "costHint": "Per a models remots. Buit per no posar cap límit.",
     "costPeriod": "Període del límit de cost",
@@ -1324,7 +1445,8 @@
       }
     },
     "until": "Torna a començar el {{until}}.",
-    "warning": "Has usat {{share}}. Torna a començar el {{until}}."
+    "warning": "Has usat {{share}}. Torna a començar el {{until}}.",
+    "exhausted": "S'ha esgotat el pressupost que ha definit un administrador: {{share}}. No s'envia res més fins a {{until}}."
   },
   "devices": {
     "title": "Dispositius",
@@ -1337,6 +1459,7 @@
     "lastSeen": "Vist per última vegada el {{date}}",
     "neverConnected": "Encara no s'ha connectat",
     "browserOn": "{{browser}} a {{os}}",
+    "someBrowser": "Navegador",
     "battery": "Bateria {{level}}%",
     "batteryCharging": "Bateria {{level}}%, carregant",
     "rename": "Canvia el nom",
@@ -1427,8 +1550,30 @@
     "releasesHint": "Què porta cada versió, les seves correccions i què cal fer abans d'actualitzar.",
     "releases": "Versions i registre de canvis",
     "privacyTitle": "Sibillo no busca actualitzacions mai",
+    "privacy": "Sibillo no busca noves versions per si sol: no envia res al projecte ni a ningú més, per respectar la teva privadesa. Comprovar-ho és cosa teva: mira les versions de tant en tant, sobretot les correccions de seguretat.",
     "howTitle": "Com actualitzar",
     "how": "Al servidor, a la carpeta de la instal·lació:",
     "newCompose": "Quan una versió necessita un fitxer Compose nou, Sibillo s'atura abans de canviar res i ho diu. Aquesta ordre escriu el fitxer nou i conserva la teva configuració; després torna a iniciar-lo:"
+  },
+  "queue": {
+    "title": "Pendents d'enviar",
+    "sendNow": "Envia ara",
+    "remove": "Elimina",
+    "files_one": "{{count}} fitxer",
+    "files_many": "{{count}} fitxers",
+    "files_other": "{{count}} fitxers"
+  },
+  "approvalMode": {
+    "title": "Aprovar crides d'eines",
+    "hint": "Les crides a dispositius i a servidors MCP, i les de les eines configurades com a Demana, esperen aprovació. Un model revisor pot permetre les que només llegeixen.",
+    "ask": "Pregunta sempre",
+    "askHint": "Cada crida que necessita aprovació espera el seu usuari.",
+    "review": "Aprova automàticament les crides de només lectura",
+    "reviewHint": "Un model revisor comprova primer cada crida. Les que només llegeixen s'executen de seguida; les altres esperen el seu usuari, amb el que n'ha pensat el revisor, i un avís per a les que podrien causar danys.",
+    "model": "Model revisor",
+    "modelHint": "Cada crida revisada s'envia a aquest model: un model local les manté a la teva xarxa.",
+    "defaultModel": "El model per defecte",
+    "useDefault": "Usa el model per defecte",
+    "warning": "Un model es pot enganyar amb el que revisa, o simplement equivocar-se, i les crides que permet s'executen sense que ningú no les miri. Les crides que no es poden desfer o que actuen al món físic, l'accés a internet i les tasques esperen sempre el seu usuari."
   }
 }

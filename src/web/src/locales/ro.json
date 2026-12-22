@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Bine ai revenit",
+    "subtitle": "Conectează-te la asistentul tău.",
     "username": "Nume de utilizator",
     "password": "Parolă",
     "submit": "Conectează-te",
@@ -38,6 +39,12 @@
     "folderName": "Numele folderului",
     "createFolder": "Creează",
     "pinned": "Fixate",
+    "when": {
+      "today": "Azi",
+      "yesterday": "Ieri",
+      "week": "Ultimele 7 zile",
+      "month": "Ultimele 30 de zile"
+    },
     "dropToPin": "Trage aici pentru a fixa",
     "resizeList": "Redimensionează lista de conversații",
     "byTask": "Sarcină: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Trimite",
     "stop": "Oprește",
     "chatOnly": "Acest model poate doar să converseze: nu poate căuta, citi sau scrie fișiere și nu poate rula comenzi.",
+    "noModel": "Nu este configurat încă niciun model. Un administrator poate adăuga unul în Setări.",
     "refused": "Modelul acestui chat rulează la distanță și sunt permise doar modelele locale. Alege un model local pentru a continua.",
-    "chooseModel": "Alege un model"
+    "chooseModel": "Alege un model",
+    "answersRequests": "Trimiterea unui mesaj respinge cererile care așteaptă răspunsul tău."
   },
   "picker": {
     "title": "Alege un model",
@@ -165,7 +174,11 @@
     "searchPlaceholder_one": "Caută în {{count}} model",
     "searchPlaceholder_few": "Caută în toate {{count}} modele",
     "searchPlaceholder_other": "Caută în toate {{count}} de modele",
+    "local": "Local",
     "remote": "La distanță",
+    "runsLocally": "Rulează pe propriul tău server",
+    "runsRemotely": "Rulează la distanță, la {{connection}}: cuvintele tale ies din rețeaua ta",
+    "free": "Gratuit · local",
     "price": "${{input}} intrare · ${{output}} ieșire la milion de tokenuri",
     "unknownPrice": "Preț necunoscut",
     "chatOnly": "Doar chat",
@@ -212,6 +225,7 @@
     "wrote": "A scris un fișier",
     "ran": "Comandă în mediul izolat",
     "commandFor": "Comandă în mediul izolat: {{purpose}}",
+    "ranOnDevice": "Comandă pe un dispozitiv",
     "callRunning": "În curs",
     "callDone": "Finalizat",
     "asked": "Te-a întrebat",
@@ -252,8 +266,12 @@
     "backToSettings": "Înapoi la setări",
     "backToConversations": "Înapoi la conversații",
     "yours": "Ale tale",
+    "tenant": "Toată lumea",
+    "tenantNote": "Aceste setări se aplică tuturor. Doar administratorii le văd.",
     "models": "Modele",
     "appearance": "Aspect",
+    "defaultModel": "Model implicit pentru toată lumea",
+    "defaultHint": "Conversațiile noi încep cu acest model, dacă un utilizator nu și-a ales un model implicit propriu. Oricine poate schimba modelul într-o conversație.",
     "noDefault": "Niciun model implicit",
     "voice": "Voce",
     "voiceHint": "Ce modele transformă replicile vorbite în text și citesc răspunsurile cu voce tare. Fără ele, vocea este oprită.",
@@ -269,10 +287,12 @@
     "servedWindow": "Serverul rulează {{model}} cu o fereastră de context de {{served}} tokenuri, mai mică decât cea de {{configured}} a acestei conexiuni, așa că conversațiile lungi sunt compactate mai repede și unele cereri nu încap.",
     "servedWindowFix": "Pentru a-i da {{configured}} tokenuri, setează OLLAMA_CONTEXT_LENGTH={{configured}} pe serverul Ollama și repornește-l, sau micșorează fereastra de context a acestei conexiuni ca să corespundă.",
     "noConnections": "Încă nicio conexiune.",
+    "noConnectionsHint": "O conexiune la un furnizor de modele sau la un server de modele din rețeaua ta aduce modelele sale pentru toată lumea.",
     "add": "Adaugă o conexiune",
     "modelCount_one": "{{count}} model",
     "modelCount_few": "{{count}} modele",
     "modelCount_other": "{{count}} de modele",
+    "local": "Local",
     "remote": "La distanță",
     "test": "Testează",
     "remove": "Elimină",
@@ -291,15 +311,22 @@
     "memory": "Memorie",
     "skills": "Abilități",
     "tasks": "Sarcini",
-    "instance": "Instanță"
+    "instance": "Instanță",
+    "working": "Funcționează",
+    "failingSince": "Eșuează din {{when}}",
+    "untested": "Nu a fost testată încă",
+    "testAgain": "Testează din nou"
   },
   "connection": {
     "title": "Adaugă o conexiune",
+    "kind": "Alege un furnizor",
     "name": "Nume",
     "address": "Adresă",
+    "addressHint": "Orice server cu o API compatibilă cu OpenAI, cum ar fi http://192.168.1.10:8000/v1. Adresele din rețeaua ta funcționează doar pentru administratorul serverului.",
     "apiKey": "Cheie API",
     "apiKeyOptional": "Cheie API (opțional)",
     "where": "Unde rulează",
+    "ownHardware": "Pe propriul tău hardware",
     "elsewhere": "La un furnizor",
     "test": "Testează conexiunea",
     "testing": "Se testează conexiunea…",
@@ -319,7 +346,8 @@
       "connect": "Conectează",
       "tls": "Conexiune securizată",
       "authenticate": "Verifică cheia",
-      "list_models": "Listează modelele"
+      "list_models": "Listează modelele",
+      "request": "Întreabă un model"
     },
     "reasons": {
       "name_not_found": "Numele nu a fost găsit",
@@ -329,15 +357,21 @@
       "address_not_allowed": "Această adresă nu este permisă",
       "http_error": "Serverul a răspuns cu o eroare",
       "unauthorized": "Cheia nu a fost acceptată",
-      "not_a_model_server": "Adresa răspunde, dar nu este un server de modele"
+      "not_a_model_server": "Adresa răspunde, dar nu este un server de modele",
+      "loopback_unreachable": "Nimic nu răspunde la adresa proprie a Sibillo",
+      "model_refused": "Modelul a refuzat cererea"
     },
     "fixes": {
       "name_not_found": "Acest server nu poate găsi acel nume. Folosește adresa IP a mașinii sau dă-i un nume fix în routerul tău.",
       "connection_refused": "Mașina răspunde, dar niciun program nu ascultă pe acel port. Verifică dacă serverul de modele rulează și ascultă în rețea: Ollama ascultă doar pe 127.0.0.1 dacă OLLAMA_HOST nu este setat la 0.0.0.0.",
       "timeout": "Mașina poate fi oprită sau adormită, ori un firewall blochează conexiunea. Verifică dacă acest server poate ajunge la ea.",
+      "tls_untrusted": "În rețeaua locală, folosește http:// în loc de https://, sau dă serverului un certificat de la o autoritate de încredere.",
+      "address_not_allowed": "Sunt permise doar adresele publice https, cu excepția cazului în care administratorul serverului setează adresa: cererile pleacă de pe server și nu trebuie să ajungă în rețeaua ta locală.",
       "http_error": "Verifică adresa: majoritatea serverelor așteaptă /v1 la final, de exemplu http://192.168.1.10:11434/v1.",
       "unauthorized": "Copiază cheia din nou. Pentru OpenRouter, cheile încep cu sk-or-, iar o cheie ștearsă sau dezactivată nu mai funcționează.",
-      "not_a_model_server": "Verifică adresa: ajunge la altceva, de exemplu la pagina unui router."
+      "not_a_model_server": "Verifică adresa: ajunge la altceva, de exemplu la pagina unui router.",
+      "loopback_unreachable": "127.0.0.1 și localhost duc către Sibillo însuși, care rulează în propriile containere. Pornește serverul de modele ca să asculte pe rețea și folosește adresa calculatorului tău din rețea, de exemplu http://192.168.1.10:8000/v1.",
+      "model_refused": "Furnizorul a refuzat cererea: detaliile tehnice arată motivul. Contul ar putea să nu mai aibă credit, sau modelul ar putea să nu accepte instrumente."
     },
     "editTitle": "Modifică {{name}}",
     "editDescription": "Modifică această conexiune. O adresă sau o cheie nouă este testată înainte de a fi salvată.",
@@ -347,17 +381,38 @@
     "newAddressKeyHint": "O adresă nouă are nevoie din nou de cheie, sau elimină-o: cheia actuală este trimisă doar la adresa pentru care a fost dată.",
     "removeKey": "Elimină cheia API",
     "contextWindow": "Fereastră de context",
-    "contextWindowHint": "Numărul maxim de tokenuri pe care le citește un model al acestui server deodată. Pe Ollama, este setat de OLLAMA_CONTEXT_LENGTH.",
+    "contextWindowHint": "Numărul maxim de tokeni pe care un model de pe acest server îi citește deodată. Instrucțiunile și instrumentele Sibillo ocupă circa 9000, așa că dă-i 32768 dacă calculatorul permite. La Ollama se setează prin OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modele care văd imagini",
     "imageModelsHint": "Numele modelelor acestui server care acceptă imagini, câte unul pe linie. Doar acestora le sunt trimise imaginile pe care le atașezi. Un server Ollama spune asta singur.",
     "save": "Salvează",
-    "saved": "Am salvat {{name}}"
+    "saved": "Am salvat {{name}}",
+    "remoteProviders": "Furnizori la distanță",
+    "remoteProvidersHint": "Modele care rulează la furnizor. Ai nevoie de o cheie API și plătești furnizorului ce folosești.",
+    "localProviders": "În rețeaua ta",
+    "localProvidersHint": "Modele care rulează pe un calculator de-al tău. Doar administratorul serverului le poate adăuga.",
+    "other": "Alt server compatibil cu OpenAI",
+    "another": "Alege alt furnizor",
+    "addTitle": "Conectează {{name}}",
+    "createKey": "Creează o cheie API la {{site}}",
+    "keyHint": "Lipește cheia aici. Sibillo o păstrează criptată și o trimite doar la {{name}}.",
+    "startCommand": "Pornește {{name}} astfel încât să asculte pe rețeaua ta:",
+    "networkAddress": "Dă adresa acelui calculator în rețeaua ta, de exemplu http://192.168.1.10:{{port}}/v1. Nu 127.0.0.1 și nu localhost: Sibillo rulează în propriile containere, unde acestea duc către Sibillo însuși.",
+    "howto": {
+      "ollama": "Cu aplicația Ollama, setează OLLAMA_HOST la 0.0.0.0 și OLLAMA_CONTEXT_LENGTH la 32768 în variabilele ei de mediu, apoi repornește-o.",
+      "dwarfstar": "--ctx setează fereastra de context, din care Sibillo o citește. --batched-session permite mai multor persoane să o folosească deodată.",
+      "lmstudio": "În LM Studio, deschide fila Developer, pornește serverul și activează Serve on Local Network.",
+      "llamacpp": "--jinja permite modelelor să apeleze instrumente.",
+      "vllm": "Alege parserul de instrumente al familiei modelului tău: hermes este pentru Qwen."
+    },
+    "answeredTool": "{{model}} a răspuns și a apelat un instrument.",
+    "answeredText": "{{model}} a răspuns fără să apeleze un instrument: rulează fără instrumente."
   },
   "errors": {
     "title": "Ceva nu a mers bine",
     "notFound": "Această conversație nu există.",
     "dismiss": "Închide",
     "openSettings": "Deschide setările",
+    "model_unavailable": "Modelul conversației nu poate fi folosit. Alege alt model în caseta de mesaje sau cere unui administrator să verifice conexiunea în Setări.",
     "model_request_failed": "Modelul a refuzat cererea sau nu a reușit să răspundă. Încearcă din nou sau alege alt model în caseta de mesaj.",
     "model_refused": "Modelul a refuzat să răspundă la această cerere. Reformulează mesajul sau alege alt model în caseta de mesaj. A spus:",
     "sandbox_unavailable": "Spațiul tău de lucru nu a putut fi pornit. Încearcă din nou într-un minut; dacă eșuează în continuare, spune-i administratorului server.",
@@ -367,7 +422,9 @@
     "network": "Serverul nu poate fi contactat. Verifică-ți conexiunea și încearcă din nou.",
     "model_egress_refused": "Modelul acestui chat rulează la distanță și sunt permise doar modele locale, așa că nu s-a trimis nimic. Alege un model local în caseta de mesaj.",
     "model_tool_misuse": "Modelul a folosit în mod greșit unul dintre instrumentele sale, așa că nu a putut continua. Încearcă din nou sau alege alt model în caseta de mesaj.",
-    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit."
+    "model_context_exceeded": "Modelul a rămas fără spațiu înainte să poată răspunde: conversația nu încape în fereastra lui de context. Începe o conversație nouă sau alege alt model. Dacă și o conversație nouă eșuează, fereastra este prea mică pentru Sibillo: cere unui administrator să o mărească pe serverul modelului și în setările conexiunii, până la 32768 de tokeni dacă este posibil (pentru Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistentul s-a oprit după mulți pași, înainte să termine. Cere-i să continue și va merge mai departe de unde s-a oprit.",
+    "budget_exhausted": "Bugetul setat de un administrator pentru tine s-a epuizat, așa că nu s-a trimis nimic. Cere-i să-l mărească sau așteaptă următoarea perioadă."
   },
   "update": {
     "ready": "O nouă versiune de Sibillo este gata",
@@ -381,6 +438,7 @@
     "context": "Context folosit",
     "contextValue": "Context {{used}} din {{size}} tokenuri · {{percent}}%",
     "page": "Utilizare",
+    "hint": "Ce au consumat cererile tale către modele și ce a mai rămas din bugetul setat pentru tine de un administrator.",
     "title": "Utilizare",
     "noBudget": "Fără buget: nimic nu este limitat.",
     "usedOf": "{{used}} din {{limit}}",
@@ -462,6 +520,9 @@
     "title": "Asistent",
     "hint": "Cum încep conversațiile tale noi. Fiecare conversație le poate schimba în propriile setări.",
     "model": "Modelul tău implicit",
+    "modelHint": "Pentru conversațiile tale noi, înlocuiește modelul implicit al tuturor, care se aplică atâta timp cât nu alegi niciunul.",
+    "tenantModel": "Implicit pentru toată lumea: {{name}}",
+    "noTenantModel": "Niciun model implicit pentru toată lumea",
     "language": "Limbă",
     "languageHint": "Limba în care răspunde asistentul, dacă nu scrii într-o altă limbă sau nu ceri altfel.",
     "languageOfMessages": "Limba mesajelor tale",
@@ -582,6 +643,7 @@
     "handsFree": "Hands-free",
     "leave": "Ieși din Hands-free",
     "hint": "Atinge butonul, sau apasă butonul de piesă următoare de pe căști sau din mașină, ca să începi să vorbești, și încă o dată când ai terminat. După fiecare răspuns, reia ascultarea automat.",
+    "local": "Vocea ta rămâne în rețeaua ta.",
     "remote": "Vocea ta merge la {{connection}}.",
     "readAloud": "Citește cu voce tare",
     "stopReading": "Oprește citirea",
@@ -625,7 +687,13 @@
     "request": {
       "internet": "Asistentul cere acces la internet. Răspunde pe ecran.",
       "other": "O cerere așteaptă pe ecran: {{tool}}."
-    }
+    },
+    "left": "mai sunt aproximativ {{time}}",
+    "leftAtLeast": "mai sunt cel puțin {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Citit până acum"
   },
   "approvals": {
     "title": "Este nevoie de aprobare",
@@ -647,6 +715,7 @@
     "reasons": {
       "untrusted_content": "Asistentul a citit conținut nesigur din altă parte în acest chat, cum ar fi pagini web sau rezultate ale comenzilor, care ar putea încerca să îl determine să îți trimită datele în afară. Verifică dacă asta ai cerut.",
       "tool_default": "Acest instrument întreabă mereu înainte de a rula.",
+      "permission": "Un administrator a cerut ca acest instrument să te întrebe înainte să ruleze.",
       "consequential": "Nu poate fi anulat sau acționează în lumea reală, așa că întreabă de fiecare dată.",
       "device": "Apelurile către dispozitivele tale și serviciile conectate întreabă mereu.",
       "task_proposal": "Asistentul propune o sarcină, sau o modificare a uneia, care rulează singură cu apelurile pe care le poate face fără să întrebe. Citește-o înainte de a aproba.",
@@ -658,10 +727,12 @@
       "approved": "Aprobat o dată",
       "denied": "Refuzat",
       "expired": "Expirat",
+      "refused": "Dezactivat de un administrator",
       "inChat": "Permis în acest chat",
       "forTurn": "Permis pentru această rundă",
       "granted": "Autorizat pentru această sarcină",
-      "not_granted": "Neautorizat pentru această sarcină"
+      "not_granted": "Neautorizat pentru această sarcină",
+      "reviewed": "Aprobat de modelul de verificare: doar citește"
     },
     "allowedInChat": "Permis în acest chat",
     "allowedHint": "Ce ai permis când asistentul a întrebat. Retrage-o și va întreba din nou.",
@@ -677,6 +748,41 @@
       "untrusted": "Acest chat are conținut nesigur din altă parte, cum ar fi pagini web sau rezultate ale comenzilor, care ar putea încerca să determine asistentul să îți trimită datele în afară. Verifică dacă asta ai cerut.",
       "waiting": "În așteptare",
       "asked": "Asistentul îl cere; răspunsul său spune de ce."
+    },
+    "details": "Detalii",
+    "unknownDevice": "Unul dintre dispozitivele tale",
+    "review": {
+      "harmful": "Modelul de verificare consideră că acest apel ar putea cauza daune. Citește-l cu atenție înainte să-l permiți.",
+      "changes": "Modelul de verificare consideră că acest apel modifică sau trimite ceva."
+    },
+    "actions": {
+      "current_location": "Ia locația de pe dispozitivul tău {{device}}",
+      "take_photo": "Fă o fotografie cu camera dispozitivului tău {{device}}",
+      "pick_file": "Ia un fișier ales de tine de pe dispozitivul tău {{device}}",
+      "device_run_command": "Rulează o comandă pe dispozitivul tău {{device}}",
+      "device_read_file": "Citește un fișier de pe dispozitivul tău {{device}}",
+      "device_write_file": "Scrie un fișier pe dispozitivul tău {{device}}",
+      "device_edit_file": "Modifică un fișier de pe dispozitivul tău {{device}}",
+      "device_list_directory": "Listează un director de pe dispozitivul tău {{device}}",
+      "device_find_files": "Caută fișiere pe dispozitivul tău {{device}}",
+      "device_search_text": "Caută text în fișierele de pe dispozitivul tău {{device}}",
+      "run_command": "Rulează o comandă în mediul izolat",
+      "start_command": "Pornește o comandă în mediul izolat",
+      "said": "{{action}}; asistentul spune: „{{said}}”",
+      "web_search": "Caută pe web",
+      "read_page": "Citește o pagină web",
+      "propose_task": "Salvează o sarcină care rulează singură, cu autorizările pe care le listează",
+      "update_task": "Modifică una dintre sarcinile tale, cu ce listează modificarea",
+      "save_skill": "Salvează abilitatea {{name}}"
+    },
+    "destinations": {
+      "device": "Dispozitivul tău {{device}}, apoi asistentul",
+      "sandbox": "Mediul izolat al conversației",
+      "search": "Serviciul de căutare al Sibillo, care întreabă motoarele de căutare publice",
+      "page": "{{host}}, din mediul izolat al conversației",
+      "tasks": "Sarcinile tale, care rulează fără să ceară autorizările pe care le acordă",
+      "skills": "Abilitățile tale, date conversațiilor tale ulterioare",
+      "skillsReplacing": "Abilitățile tale, date conversațiilor tale ulterioare, înlocuindu-ți abilitatea cu acest nume"
     }
   },
   "permissions": {
@@ -694,6 +800,7 @@
     "fromTool": "Setat pentru acest instrument",
     "fromClass": "De la: {{name}}",
     "save": "Salvează permisiunile",
+    "lockedByAdmin": "Dezactivat de un administrator",
     "settings": {
       "default": "Implicit",
       "allow": "Permite",
@@ -704,13 +811,18 @@
       "reads_private_data": "Citește datele tale",
       "ingests_untrusted": "Citește conținut nesigur",
       "external_communication": "Trimite date în afară",
-      "irreversible": "Nu poate fi anulat"
+      "irreversible": "Nu poate fi anulat",
+      "physical": "Acționează în lumea fizică"
     }
   },
   "egress": {
     "title": "Doar modele locale",
+    "hint": "Modelele locale rulează pe propriul tău hardware: mesajele tale nu părăsesc niciodată rețeaua ta. Modelele la distanță rulează la un furnizor.",
     "own": "Folosește doar modele locale",
     "ownHint": "Modelele la distanță devin indisponibile pentru tine, inclusiv vocea când rulează la distanță.",
+    "byTenant": "Un administrator a ales doar modele locale pentru toată lumea.",
+    "byAdmin": "Un administrator a ales doar modele locale pentru tine.",
+    "tenantHint": "Când este activat, nimeni nu poate folosi modele la distanță: mesajele lor nu părăsesc niciodată rețeaua ta.",
     "everyone": "Doar modele locale pentru toți",
     "forUser": "Doar modele locale",
     "forUserHint": "Acest utilizator nu poate folosi modele la distanță. Nu poate dezactiva această setare; o poate alege."
@@ -743,6 +855,7 @@
     "continueWith": "Continuă cu {{name}}",
     "title": "Conectare cu {{name}}",
     "titleWithout": "Furnizor de identitate",
+    "hint": "Conectează-te prin {{name}}, contul pe care îl folosești pentru celelalte servicii, fără să scrii aici parola.",
     "notLinked": "Nelegat",
     "notLinkedHint": "Leagă-ți contul {{name}} ca să te conectezi cu el. Parola și passkey-urile tale continuă să funcționeze.",
     "link": "Leagă-ți contul {{name}}",
@@ -822,6 +935,7 @@
   },
   "members": {
     "title": "Membri",
+    "hint": "Persoanele care folosesc Sibillo. Un membru care și-a pierdut dispozitivul cu passkey-ul se poate conecta din nou după ce îi ștergi passkey-urile.",
     "noPasskeys": "Fără passkey-uri",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey-uri",
@@ -844,7 +958,8 @@
     "initialPasswordHint": "Cel puțin 12 caractere. Predă-o personal: va fi înlocuită la următoarea conectare.",
     "role": "Rol",
     "roles": {
-      "member": "Membru"
+      "member": "Membru",
+      "tenant_admin": "Administrator"
     },
     "manage": "Gestionează {{username}}",
     "open": "Gestionează",
@@ -857,6 +972,7 @@
     "stateDisabled": "Dezactivat: nu se poate conecta, iar datele sunt păstrate.",
     "disable": "Dezactivează contul",
     "enable": "Activează contul",
+    "lastAdmin": "Trebuie să rămână activat cel puțin un administrator.",
     "password": "Parolă",
     "passwordHint": "Dacă parola este uitată: se alege una nouă la următoarea conectare, iar toate dispozitivele persoanei sunt deconectate.",
     "reset": "Stabilește o nouă parolă inițială",
@@ -998,6 +1114,8 @@
       "none": "Niciun server încă.",
       "noneHint": "Un server MCP aduce la asistent instrumentele unui serviciu, cum ar fi calendarul tău, poșta ta sau Home Assistant. Adaugă unul, conectează-ți contul și alege instrumentele pe care le poate folosi.",
       "add": "Adaugă un server",
+      "off": "Un administrator a oprit serverele MCP: serverele tale nu sunt folosite și nu se poate adăuga niciunul.",
+      "denied": "Un administrator ți-a retras serverele MCP: serverele tale nu sunt folosite și nu se poate adăuga niciunul.",
       "tools": "Instrumente: {{tools}}",
       "noTools": "Niciun instrument ales încă.",
       "events": "Evenimente: {{events}}",
@@ -1038,6 +1156,7 @@
       "hint": "Adresa lui vorbește Streamable HTTP. Apoi îți conectezi contul, dacă este nevoie de unul, și alegi instrumentele lui.",
       "name": "Nume",
       "address": "Adresă",
+      "addressHint": "Ca de exemplu https://mcp.example.com/mcp, sau o adresă din rețeaua ta locală pe care administratorul instanței a deschis-o, ca de exemplu http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Propus din nume: litere mici, cifre și câte un singur underscore. Modelul vede instrumentele lui ca prefix__tool. Nu poate fi schimbat mai târziu.",
       "signIn": "Conectare",
@@ -1111,6 +1230,7 @@
       "allowed": "Membrii pot folosi servere MCP",
       "allowedHint": "Când este dezactivat, serverele nimănui nu sunt folosite și nu poate fi adăugat niciunul.",
       "origins": "Origini interne",
+      "originsHint": "Adrese din rețeaua locală la care fiecare membru poate adăuga un server, ca cea a Home Assistant. Doar administratorul instanței le schimbă.",
       "noOrigins": "Niciuna: serverele membrilor ajung doar la adrese https publice.",
       "origin": "Origine",
       "originHint": "De exemplu http://homeassistant.local:8123: http sau https, un host și un port, nimic altceva.",
@@ -1295,6 +1415,7 @@
   },
   "budget": {
     "title": "Buget",
+    "hint": "Limite pentru ce consumă cererile lui {{name}}: modelele la distanță costă bani, cele locale hardware-ul propriu, numărate în tokeni. O perioadă începe la miezul nopții, după ora acestui dispozitiv: {{zone}}.",
     "cost": "Limită de cost ({{currency}})",
     "costHint": "Pentru modelele la distanță. Gol pentru fără limită.",
     "costPeriod": "Perioada limitei de cost",
@@ -1324,7 +1445,8 @@
       }
     },
     "until": "Începe din nou pe {{until}}.",
-    "warning": "Ai folosit {{share}}. Începe din nou pe {{until}}."
+    "warning": "Ai folosit {{share}}. Începe din nou pe {{until}}.",
+    "exhausted": "Bugetul setat de un administrator s-a epuizat: {{share}}. Nu se mai trimite nimic până la {{until}}."
   },
   "devices": {
     "title": "Dispozitive",
@@ -1337,6 +1459,7 @@
     "lastSeen": "Ultima dată văzut: {{date}}",
     "neverConnected": "Nu s-a conectat încă",
     "browserOn": "{{browser}} pe {{os}}",
+    "someBrowser": "Browser",
     "battery": "Baterie {{level}}%",
     "batteryCharging": "Baterie {{level}}%, se încarcă",
     "rename": "Redenumește",
@@ -1427,8 +1550,30 @@
     "releasesHint": "Ce aduce fiecare versiune, corecturile și ce trebuie făcut înainte de actualizare.",
     "releases": "Lansări și jurnalul modificărilor",
     "privacyTitle": "Sibillo nu verifică niciodată actualizările",
+    "privacy": "Sibillo nu verifică niciodată singur dacă există versiuni noi: nu trimite nimic proiectului sau altcuiva, ca să-ți respecte confidențialitatea. Verificarea ține de tine: uită-te din când în când la versiuni, mai ales la corecțiile de securitate.",
     "howTitle": "Cum actualizezi",
     "how": "Pe server, în directorul instalării:",
     "newCompose": "Când o lansare cere un fișier Compose nou, Sibillo se oprește înainte să schimbe ceva și anunță. Această comandă scrie fișierul nou și păstrează setările tale; apoi pornește-l din nou:"
+  },
+  "queue": {
+    "title": "Se așteaptă trimiterea",
+    "sendNow": "Trimite acum",
+    "remove": "Elimină",
+    "files_one": "{{count}} fișier",
+    "files_few": "{{count}} fișiere",
+    "files_other": "{{count}} de fișiere"
+  },
+  "approvalMode": {
+    "title": "Aprobarea apelurilor de instrumente",
+    "hint": "Apelurile către dispozitive și servere MCP, precum și cele ale instrumentelor setate pe Întreabă, așteaptă aprobarea. Un model de verificare poate permite pe cele care doar citesc.",
+    "ask": "Întreabă mereu",
+    "askHint": "Fiecare apel care are nevoie de aprobare așteaptă utilizatorul său.",
+    "review": "Aprobă automat apelurile doar de citire",
+    "reviewHint": "Un model de verificare verifică mai întâi fiecare apel. Apelurile care doar citesc rulează imediat; celelalte așteaptă utilizatorul, cu ce a gândit modelul, și un avertisment pentru cele care ar putea cauza daune.",
+    "model": "Model de verificare",
+    "modelHint": "Fiecare apel verificat îi este trimis: un model local le ține în rețeaua ta.",
+    "defaultModel": "Modelul implicit",
+    "useDefault": "Folosește modelul implicit",
+    "warning": "Un model poate fi indus în eroare de ceea ce verifică, sau pur și simplu poate greși, iar apelurile pe care le permite rulează fără ca nimeni să se uite. Apelurile care nu pot fi anulate sau care acționează în lumea fizică, accesul la internet și sarcinile așteaptă mereu utilizatorul lor."
   }
 }

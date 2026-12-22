@@ -41,7 +41,8 @@ repository and how it is tested.
    Tailwind for styling and Radix for accessible menus and dialogs;
    react-markdown with KaTeX and Shiki for messages, with raw HTML disabled
    (UX-002); i18next for every string (I18N-001); a web app manifest and a
-   service worker that caches only the app's own files (UX-001).
+   service worker that caches only the app's own files (UX-001). Amended by
+   ADR-0166: AG-UI's types are no package of the app.
 6. **Layout:** a conversation sidebar that collapses on phones, the
    conversation in the center, and the composer at the bottom; tool activity
    as compact summaries that expand (UX-003).

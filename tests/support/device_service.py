@@ -29,7 +29,7 @@ from websockets.typing import Subprotocol
 
 ROOT = Path(__file__).resolve().parents[2]
 # The Debian image the repository pins (deploy/images/sandboxd/Dockerfile).
-DEBIAN_IMAGE = "debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885"
+DEBIAN_IMAGE = "debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979"
 # An RPM-based system to install the `.rpm` on.
 FEDORA_IMAGE = "fedora:43"
 BUILD_SECONDS = 900

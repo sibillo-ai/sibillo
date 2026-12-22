@@ -23,7 +23,8 @@ depend on it.
 
 This replaces the sentence of ADR-0073 point 2 that makes the run wait.
 
-1. **The run ends without its title.** The title is still asked for when
+1. **The run ends without its title** (amended by ADR-0168: with a local
+   model, the title is asked for after the answer)**.** The title is still asked for when
    the first run of an untitled conversation starts, alongside the answer.
    A run that has its answer, or a request for the user, ends then, whether
    or not its title request did. The title request goes on after the run;

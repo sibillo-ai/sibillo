@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Willkommen zurück",
+    "subtitle": "Melde dich bei deinem Assistenten an.",
     "username": "Benutzername",
     "password": "Passwort",
     "submit": "Anmelden",
@@ -38,6 +39,12 @@
     "folderName": "Ordnername",
     "createFolder": "Erstellen",
     "pinned": "Angeheftet",
+    "when": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "week": "Letzte 7 Tage",
+      "month": "Letzte 30 Tage"
+    },
     "dropToPin": "Zum Anheften hier ablegen",
     "resizeList": "Breite der Unterhaltungsliste ändern",
     "byTask": "Aufgabe: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Senden",
     "stop": "Stopp",
     "chatOnly": "Dieses Modell kann nur chatten: Es kann nicht suchen, keine Dateien lesen oder schreiben und keine Befehle ausführen.",
+    "noModel": "Es ist noch kein Modell eingerichtet. Ein Admin kann in den Einstellungen eins hinzufügen.",
     "refused": "Das Modell dieses Chats läuft extern, und es sind nur lokale Modelle erlaubt. Wähle ein lokales Modell, um fortzufahren.",
-    "chooseModel": "Modell wählen"
+    "chooseModel": "Modell wählen",
+    "answersRequests": "Wenn du eine Nachricht sendest, werden die Anfragen abgelehnt, die auf deine Antwort warten."
   },
   "picker": {
     "title": "Modell wählen",
     "search": "Modelle suchen",
     "searchPlaceholder_one": "Das {{count}} Modell durchsuchen",
     "searchPlaceholder_other": "Alle {{count}} Modelle durchsuchen",
+    "local": "Lokal",
     "remote": "Extern",
+    "runsLocally": "Läuft auf deinem eigenen Server",
+    "runsRemotely": "Läuft extern bei {{connection}}: Deine Worte verlassen dein Netzwerk",
+    "free": "Kostenlos · lokal",
     "price": "{{input}} $ ein · {{output}} $ aus pro Million Tokens",
     "unknownPrice": "Preis unbekannt",
     "chatOnly": "Nur Chat",
@@ -211,6 +224,7 @@
     "wrote": "Hat eine Datei geschrieben",
     "ran": "Sandbox-Befehl",
     "commandFor": "Sandbox-Befehl: {{purpose}}",
+    "ranOnDevice": "Befehl auf einem Gerät",
     "callRunning": "Läuft",
     "callDone": "Fertig",
     "asked": "Hat dich gefragt",
@@ -250,8 +264,12 @@
     "backToSettings": "Zurück zu den Einstellungen",
     "backToConversations": "Zurück zu den Unterhaltungen",
     "yours": "Für dich",
+    "tenant": "Alle",
+    "tenantNote": "Diese Einstellungen gelten für alle. Nur Admins sehen sie.",
     "models": "Modelle",
     "appearance": "Darstellung",
+    "defaultModel": "Standardmodell für alle",
+    "defaultHint": "Neue Unterhaltungen starten mit diesem Modell, außer jemand hat sich ein eigenes Standardmodell gewählt. Jeder kann in einer Unterhaltung das Modell wechseln.",
     "noDefault": "Kein Standardmodell",
     "voice": "Stimme",
     "voiceHint": "Welche Modelle gesprochene Beiträge in Text umwandeln und Antworten vorlesen. Ohne sie ist die Stimme aus.",
@@ -267,9 +285,11 @@
     "servedWindow": "Der Server betreibt {{model}} mit einem Kontextfenster von {{served}} Tokens – kleiner als die {{configured}} dieser Verbindung. Dadurch werden lange Unterhaltungen früher zusammengefasst, und manche Anfragen passen nicht hinein.",
     "servedWindowFix": "Um {{configured}} Tokens zu erhalten, setze OLLAMA_CONTEXT_LENGTH={{configured}} auf dem Ollama-Server und starte ihn neu – oder senke das Kontextfenster dieser Verbindung entsprechend.",
     "noConnections": "Noch keine Verbindungen.",
+    "noConnectionsHint": "Eine Verbindung zu einem Modellanbieter oder zu einem Modellserver in deinem Netzwerk macht dessen Modelle für alle verfügbar.",
     "add": "Verbindung hinzufügen",
     "modelCount_one": "{{count}} Modell",
     "modelCount_other": "{{count}} Modelle",
+    "local": "Lokal",
     "remote": "Extern",
     "test": "Testen",
     "remove": "Entfernen",
@@ -288,15 +308,22 @@
     "memory": "Gedächtnis",
     "skills": "Fähigkeiten",
     "tasks": "Aufgaben",
-    "instance": "Instanz"
+    "instance": "Instanz",
+    "working": "Funktioniert",
+    "failingSince": "Schlägt seit {{when}} fehl",
+    "untested": "Noch nicht getestet",
+    "testAgain": "Erneut testen"
   },
   "connection": {
     "title": "Verbindung hinzufügen",
+    "kind": "Anbieter wählen",
     "name": "Name",
     "address": "Adresse",
+    "addressHint": "Jeder Server mit einer OpenAI-kompatiblen API, zum Beispiel http://192.168.1.10:8000/v1. Adressen in deinem Netzwerk funktionieren nur für den Server-Administrator.",
     "apiKey": "API-Schlüssel",
     "apiKeyOptional": "API-Schlüssel (optional)",
     "where": "Wo sie läuft",
+    "ownHardware": "Auf eigener Hardware",
     "elsewhere": "Bei einem Anbieter",
     "test": "Verbindung testen",
     "testing": "Verbindung wird getestet…",
@@ -314,7 +341,8 @@
       "connect": "Verbinden",
       "tls": "Sichere Verbindung",
       "authenticate": "Schlüssel prüfen",
-      "list_models": "Modelle auflisten"
+      "list_models": "Modelle auflisten",
+      "request": "Ein Modell fragen"
     },
     "reasons": {
       "name_not_found": "Der Name wurde nicht gefunden",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Diese Adresse ist nicht erlaubt",
       "http_error": "Der Server hat mit einem Fehler geantwortet",
       "unauthorized": "Der Schlüssel wurde nicht akzeptiert",
-      "not_a_model_server": "Die Adresse antwortet, ist aber kein Modellserver"
+      "not_a_model_server": "Die Adresse antwortet, ist aber kein Modellserver",
+      "loopback_unreachable": "An Sibillos eigener Adresse antwortet niemand",
+      "model_refused": "Das Modell hat die Anfrage abgelehnt"
     },
     "fixes": {
       "name_not_found": "Dieser Server findet den Namen nicht. Nutze die IP-Adresse des Rechners, oder gib ihm im Router einen festen Namen.",
       "connection_refused": "Der Rechner antwortet, aber auf diesem Port hört kein Programm. Prüfe, ob der Modellserver läuft und im Netzwerk lauscht: Ollama lauscht nur auf 127.0.0.1, solange OLLAMA_HOST nicht auf 0.0.0.0 gesetzt ist.",
       "timeout": "Der Rechner ist vielleicht aus oder im Ruhezustand, oder eine Firewall blockiert die Verbindung. Prüfe, ob dieser Server ihn erreichen kann.",
+      "tls_untrusted": "Verwende in deinem lokalen Netzwerk stattdessen http://, oder gib dem Server ein Zertifikat einer vertrauenswürdigen Stelle.",
+      "address_not_allowed": "Es sind nur öffentliche https-Adressen erlaubt, außer der Server-Administrator legt die Adresse fest. Die Anfragen gehen vom Server aus und dürfen dein lokales Netzwerk nicht erreichen.",
       "http_error": "Prüfe die Adresse: Die meisten Server erwarten /v1 am Ende, zum Beispiel http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiere den Schlüssel noch einmal. Bei OpenRouter beginnen Schlüssel mit sk-or-, und ein gelöschter oder deaktivierter Schlüssel funktioniert nicht mehr.",
-      "not_a_model_server": "Prüfe die Adresse: Sie erreicht etwas anderes, etwa die Seite eines Routers."
+      "not_a_model_server": "Prüfe die Adresse: Sie erreicht etwas anderes, etwa die Seite eines Routers.",
+      "loopback_unreachable": "127.0.0.1 und localhost führen zu Sibillo selbst, das in eigenen Containern läuft. Starte den Modellserver so, dass er im Netzwerk lauscht, und verwende die Adresse des Computers in deinem Netzwerk, zum Beispiel http://192.168.1.10:8000/v1.",
+      "model_refused": "Der Anbieter hat die Anfrage abgelehnt. Die technischen Details zeigen den Grund. Vielleicht ist das Guthaben aufgebraucht, oder das Modell unterstützt keine Werkzeuge."
     },
     "editTitle": "{{name}} ändern",
     "editDescription": "Ändere diese Verbindung. Eine neue Adresse oder ein neuer Schlüssel wird getestet, bevor gespeichert wird.",
@@ -342,17 +376,38 @@
     "newAddressKeyHint": "Bei einer neuen Adresse brauchst du den Schlüssel erneut, oder entferne ihn: Der aktuelle Schlüssel wird nur an die Adresse gesendet, für die er angegeben wurde.",
     "removeKey": "API-Schlüssel entfernen",
     "contextWindow": "Kontextfenster",
-    "contextWindowHint": "So viele Tokens liest ein Modell dieses Servers auf einmal. Bei Ollama wird es über OLLAMA_CONTEXT_LENGTH festgelegt.",
+    "contextWindowHint": "Die meisten Tokens, die ein Modell dieses Servers auf einmal liest. Sibillos eigene Anweisungen und Werkzeuge brauchen etwa 9000, also gib 32768 an, wenn der Computer das erlaubt. Bei Ollama wird das über OLLAMA_CONTEXT_LENGTH festgelegt.",
     "imageModels": "Modelle, die Bilder sehen",
     "imageModelsHint": "Die Namen der Modelle dieses Servers, die Bilder annehmen, eines pro Zeile. Nur ihnen werden die Bilder geschickt, die du anhängst. Ein Ollama-Server sagt es selbst.",
     "save": "Speichern",
-    "saved": "{{name}} ist gespeichert"
+    "saved": "{{name}} ist gespeichert",
+    "remoteProviders": "Externe Anbieter",
+    "remoteProvidersHint": "Modelle, die beim Anbieter laufen. Du brauchst einen API-Schlüssel und zahlst dem Anbieter, was du nutzt.",
+    "localProviders": "In deinem Netzwerk",
+    "localProvidersHint": "Modelle, die auf einem deiner Computer laufen. Nur der Server-Administrator kann sie hinzufügen.",
+    "other": "Anderer OpenAI-kompatibler Server",
+    "another": "Anderen Anbieter wählen",
+    "addTitle": "{{name}} verbinden",
+    "createKey": "Erstelle einen API-Schlüssel bei {{site}}",
+    "keyHint": "Füge den Schlüssel hier ein. Sibillo speichert ihn verschlüsselt und sendet ihn nur an {{name}}.",
+    "startCommand": "Starte {{name}} so, dass es in deinem Netzwerk lauscht:",
+    "networkAddress": "Gib die Adresse dieses Computers in deinem Netzwerk an, zum Beispiel http://192.168.1.10:{{port}}/v1. Nicht 127.0.0.1 und nicht localhost: Sibillo läuft in eigenen Containern, und dort führen diese Adressen zu Sibillo selbst.",
+    "howto": {
+      "ollama": "Setze in der Ollama-App stattdessen in ihrer Umgebung OLLAMA_HOST auf 0.0.0.0 und OLLAMA_CONTEXT_LENGTH auf 32768, und starte sie neu.",
+      "dwarfstar": "--ctx legt das Kontextfenster fest, das Sibillo daraus liest. --batched-session erlaubt, dass mehrere Personen es gleichzeitig nutzen.",
+      "lmstudio": "Öffne in LM Studio den Tab Developer, starte den Server und aktiviere Serve on Local Network.",
+      "llamacpp": "--jinja erlaubt Modellen, Werkzeuge aufzurufen.",
+      "vllm": "Wähle den Werkzeug-Parser für die Modellfamilie: hermes ist für Qwen."
+    },
+    "answeredTool": "{{model}} hat geantwortet und ein Werkzeug aufgerufen.",
+    "answeredText": "{{model}} hat ohne Werkzeugaufruf geantwortet: Es läuft ohne Werkzeuge."
   },
   "errors": {
     "title": "Etwas ist schiefgelaufen",
     "notFound": "Diese Unterhaltung gibt es nicht.",
     "dismiss": "Schließen",
     "openSettings": "Einstellungen öffnen",
+    "model_unavailable": "Das Modell der Unterhaltung kann nicht verwendet werden. Wähle im Nachrichtenfeld ein anderes Modell, oder bitte einen Admin, die Verbindung in den Einstellungen zu prüfen.",
     "model_request_failed": "Das Modell hat die Anfrage abgelehnt oder nicht geantwortet. Versuche es erneut, oder wähle im Eingabefeld ein anderes Modell.",
     "model_refused": "Das Modell wollte diese Anfrage nicht beantworten. Formuliere deine Nachricht anders, oder wähle im Eingabefeld ein anderes Modell. Es sagte:",
     "sandbox_unavailable": "Dein Arbeitsbereich konnte nicht gestartet werden. Versuche es in einer Minute erneut; wenn es weiterhin fehlschlägt, sag es dem Server-Administrator.",
@@ -362,7 +417,9 @@
     "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "model_egress_refused": "Das Modell dieses Chats läuft extern, und es sind nur lokale Modelle erlaubt, deshalb wurde nichts gesendet. Wähle im Eingabefeld ein lokales Modell.",
     "model_tool_misuse": "Das Modell hat eines seiner Werkzeuge immer wieder falsch benutzt und konnte deshalb nicht weitermachen. Versuche es erneut, oder wähle im Eingabefeld ein anderes Modell.",
-    "run_step_limit": "Der Assistent hat nach vielen Schritten aufgehört, bevor er fertig war. Bitte ihn weiterzumachen, dann macht er dort weiter, wo er aufgehört hat."
+    "model_context_exceeded": "Dem Modell ist der Platz ausgegangen, bevor es antworten konnte: Die Unterhaltung passt nicht in sein Kontextfenster. Starte eine neue Unterhaltung oder wähle ein anderes Modell. Wenn auch eine neue Unterhaltung fehlschlägt, ist das Fenster für Sibillo zu klein: Bitte einen Admin, es auf dem Server des Modells und in den Einstellungen der Verbindung zu erhöhen, möglichst auf 32768 Tokens (bei Ollama OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Der Assistent hat nach vielen Schritten aufgehört, bevor er fertig war. Bitte ihn weiterzumachen, dann macht er dort weiter, wo er aufgehört hat.",
+    "budget_exhausted": "Das Budget, das ein Admin für dich festgelegt hat, ist aufgebraucht, deshalb wurde nichts gesendet. Bitte einen Admin, es zu erhöhen, oder warte auf den nächsten Zeitraum."
   },
   "update": {
     "ready": "Eine neue Version von Sibillo ist bereit",
@@ -376,6 +433,7 @@
     "context": "Verwendeter Kontext",
     "contextValue": "Kontext {{used}} von {{size}} Tokens · {{percent}} %",
     "page": "Nutzung",
+    "hint": "Was deine Anfragen an die Modelle verbraucht haben und wie viel vom Budget übrig ist, das ein Admin für dich festgelegt hat.",
     "title": "Nutzung",
     "noBudget": "Kein Budget: Nichts ist begrenzt.",
     "usedOf": "{{used}} von {{limit}}",
@@ -454,6 +512,9 @@
     "title": "Assistent",
     "hint": "Wie deine neuen Unterhaltungen beginnen. Jede Unterhaltung kann das in ihren eigenen Einstellungen ändern.",
     "model": "Dein Standardmodell",
+    "modelHint": "Für deine neuen Chats ersetzt es das Standardmodell für alle, das gilt, solange du keins wählst.",
+    "tenantModel": "Standard für alle: {{name}}",
+    "noTenantModel": "Kein Standardmodell für alle",
     "language": "Sprache",
     "languageHint": "Die Sprache, in der der Assistent antwortet – es sei denn, du schreibst in einer anderen oder bittest um eine andere.",
     "languageOfMessages": "Die Sprache deiner Nachrichten",
@@ -574,6 +635,7 @@
     "handsFree": "Freihändig",
     "leave": "Freihändig beenden",
     "hint": "Tippe auf die Schaltfläche oder drücke die Nächster-Titel-Taste deines Headsets oder Autos, um zu sprechen – und noch einmal, wenn du fertig bist. Nach jeder Antwort hört es von selbst wieder zu.",
+    "local": "Deine Stimme bleibt in deinem Netzwerk.",
     "remote": "Deine Stimme geht an {{connection}}.",
     "readAloud": "Vorlesen",
     "stopReading": "Vorlesen beenden",
@@ -616,7 +678,13 @@
     "request": {
       "internet": "Der Assistent bittet um Internetzugriff. Antworte auf dem Bildschirm.",
       "other": "Eine Anfrage wartet auf dem Bildschirm: {{tool}}."
-    }
+    },
+    "left": "noch etwa {{time}}",
+    "leftAtLeast": "noch mindestens {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} Min.",
+    "durationMinutesSeconds": "{{minutes}} Min. {{seconds}} s",
+    "readSoFar": "Bisher gelesen"
   },
   "approvals": {
     "title": "Zustimmung erforderlich",
@@ -636,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Der Assistent hat in diesem Chat Inhalte von anderswo gelesen, etwa Webseiten oder Befehlsausgaben, die versuchen könnten, ihn dazu zu bringen, deine Daten nach außen zu senden. Prüfe, ob du das wirklich wolltest.",
       "tool_default": "Dieses Werkzeug fragt immer, bevor es ausgeführt wird.",
+      "permission": "Ein Admin hat verlangt, dass dieses Werkzeug vor dem Start bei dir nachfragt.",
       "consequential": "Das lässt sich nicht rückgängig machen oder wirkt in der echten Welt, deshalb wird jedes Mal gefragt.",
       "device": "Aufrufe an deine Geräte und verbundenen Dienste fragen immer nach.",
       "task_proposal": "Der Assistent schlägt eine Aufgabe vor oder eine Änderung an einer, die von selbst läuft, mit den Aufrufen, die sie ohne Nachfrage machen darf. Lies sie, bevor du zustimmst.",
@@ -647,10 +716,12 @@
       "approved": "Einmal zugestimmt",
       "denied": "Abgelehnt",
       "expired": "Abgelaufen",
+      "refused": "Von einem Admin ausgeschaltet",
       "inChat": "In diesem Chat erlaubt",
       "forTurn": "Für diesen Durchgang erlaubt",
       "granted": "Dieser Aufgabe freigegeben",
-      "not_granted": "Dieser Aufgabe nicht freigegeben"
+      "not_granted": "Dieser Aufgabe nicht freigegeben",
+      "reviewed": "Vom prüfenden Modell genehmigt: Es liest nur"
     },
     "allowedInChat": "In diesem Chat erlaubt",
     "allowedHint": "Was du erlaubt hast, als der Assistent gefragt hat. Ziehst du es zurück, fragt er wieder.",
@@ -666,6 +737,41 @@
       "untrusted": "In diesem Chat liegen Inhalte von anderswo, etwa Webseiten oder Befehlsausgaben, die versuchen könnten, den Assistenten dazu zu bringen, deine Daten nach außen zu senden. Prüfe, ob du das wirklich wolltest.",
       "waiting": "Wartet darauf",
       "asked": "Der Assistent bittet darum; seine Antwort sagt, warum."
+    },
+    "details": "Details",
+    "unknownDevice": "Eins deiner Geräte",
+    "review": {
+      "harmful": "Das prüfende Modell hält diesen Werkzeugaufruf für potenziell schädlich. Lies ihn genau, bevor du ihn erlaubst.",
+      "changes": "Das prüfende Modell meint, dieser Werkzeugaufruf ändert oder sendet etwas."
+    },
+    "actions": {
+      "current_location": "Standort von deinem Gerät {{device}} abrufen",
+      "take_photo": "Mit der Kamera deines Geräts {{device}} ein Foto machen",
+      "pick_file": "Eine Datei nehmen, die du auf deinem Gerät {{device}} auswählst",
+      "device_run_command": "Einen Befehl auf deinem Gerät {{device}} ausführen",
+      "device_read_file": "Eine Datei auf deinem Gerät {{device}} lesen",
+      "device_write_file": "Eine Datei auf deinem Gerät {{device}} schreiben",
+      "device_edit_file": "Eine Datei auf deinem Gerät {{device}} ändern",
+      "device_list_directory": "Einen Ordner auf deinem Gerät {{device}} auflisten",
+      "device_find_files": "Dateien auf deinem Gerät {{device}} suchen",
+      "device_search_text": "Dateien auf deinem Gerät {{device}} durchsuchen",
+      "run_command": "Einen Befehl in der Sandbox ausführen",
+      "start_command": "Einen Befehl in der Sandbox starten",
+      "said": "{{action}}; der Assistent sagt: „{{said}}“",
+      "web_search": "Im Web suchen",
+      "read_page": "Eine Webseite lesen",
+      "propose_task": "Eine Aufgabe speichern, die von selbst läuft, mit den Freigaben, die sie aufführt",
+      "update_task": "Eine deiner Aufgaben ändern, mit den Freigaben, die die Änderung aufführt",
+      "save_skill": "Die Fähigkeit {{name}} speichern"
+    },
+    "destinations": {
+      "device": "Dein Gerät {{device}}, dann der Assistent",
+      "sandbox": "Die Sandbox der Unterhaltung",
+      "search": "Der Suchdienst von Sibillo, der öffentliche Suchmaschinen befragt",
+      "page": "{{host}}, aus der Sandbox der Unterhaltung",
+      "tasks": "Deine Aufgaben, die ohne Nachfrage nach ihren Freigaben laufen",
+      "skills": "Deine Fähigkeiten, die deinen späteren Unterhaltungen zur Verfügung stehen",
+      "skillsReplacing": "Deine Fähigkeiten, die deinen späteren Unterhaltungen zur Verfügung stehen, wobei die Fähigkeit mit diesem Namen ersetzt wird"
     }
   },
   "permissions": {
@@ -683,6 +789,7 @@
     "fromTool": "Für dieses Werkzeug festgelegt",
     "fromClass": "Aus: {{name}}",
     "save": "Berechtigungen speichern",
+    "lockedByAdmin": "Von einem Admin ausgeschaltet",
     "settings": {
       "default": "Standard",
       "allow": "Erlauben",
@@ -693,13 +800,18 @@
       "reads_private_data": "Liest deine Daten",
       "ingests_untrusted": "Liest Inhalte von anderswo",
       "external_communication": "Sendet Daten nach außen",
-      "irreversible": "Nicht rückgängig zu machen"
+      "irreversible": "Nicht rückgängig zu machen",
+      "physical": "Wirkt in der physischen Welt"
     }
   },
   "egress": {
     "title": "Nur lokale Modelle",
+    "hint": "Lokale Modelle laufen auf deiner eigenen Hardware: Deine Nachrichten verlassen dein Netzwerk nie. Externe Modelle laufen beim Anbieter.",
     "own": "Nur lokale Modelle verwenden",
     "ownHint": "Externe Modelle stehen dir dann nicht zur Verfügung, auch die Stimme nicht, wenn sie extern läuft.",
+    "byTenant": "Ein Admin hat für alle nur lokale Modelle gewählt.",
+    "byAdmin": "Ein Admin hat für dich nur lokale Modelle gewählt.",
+    "tenantHint": "Wenn aktiv, kann niemand externe Modelle nutzen. Nachrichten bleiben so immer in deinem Netzwerk.",
     "everyone": "Nur lokale Modelle für alle",
     "forUser": "Nur lokale Modelle",
     "forUserHint": "Diese Person kann keine externen Modelle verwenden. Sie kann es nicht abschalten, aber selbst einschalten."
@@ -732,6 +844,7 @@
     "continueWith": "Mit {{name}} fortfahren",
     "title": "Anmeldung mit {{name}}",
     "titleWithout": "Identitätsanbieter",
+    "hint": "Melde dich über {{name}} an, das Konto, das du für deine anderen Dienste nutzt, ohne hier dein Passwort einzugeben.",
     "notLinked": "Nicht verknüpft",
     "notLinkedHint": "Verknüpfe dein {{name}}-Konto, um dich damit anzumelden. Dein Passwort und deine Passkeys funktionieren weiterhin.",
     "link": "Dein {{name}}-Konto verknüpfen",
@@ -811,6 +924,7 @@
   },
   "members": {
     "title": "Mitglieder",
+    "hint": "Die Personen, die Sibillo nutzen. Wer das Gerät mit seinem Passkey verloren hat, kann sich erneut anmelden, sobald du dessen Passkeys entfernst.",
     "noPasskeys": "Keine Passkeys",
     "passkeys_one": "{{count}} Passkey",
     "passkeys_other": "{{count}} Passkeys",
@@ -832,7 +946,8 @@
     "initialPasswordHint": "Mindestens 12 Zeichen. Gib es der Person selbst: Sie ersetzt es bei der nächsten Anmeldung.",
     "role": "Rolle",
     "roles": {
-      "member": "Mitglied"
+      "member": "Mitglied",
+      "tenant_admin": "Admin"
     },
     "manage": "{{username}} verwalten",
     "open": "Verwalten",
@@ -845,6 +960,7 @@
     "stateDisabled": "Deaktiviert: kann sich nicht anmelden, und die Daten bleiben erhalten.",
     "disable": "Konto deaktivieren",
     "enable": "Konto aktivieren",
+    "lastAdmin": "Mindestens ein Admin muss aktiv bleiben.",
     "password": "Passwort",
     "passwordHint": "Wenn die Person es vergessen hat: Sie wählt bei der nächsten Anmeldung ein neues, und alle ihre Geräte werden abgemeldet.",
     "reset": "Neues Anfangspasswort vergeben",
@@ -982,6 +1098,8 @@
       "none": "Noch kein Server.",
       "noneHint": "Ein MCP-Server bringt die Werkzeuge eines Dienstes zum Assistenten, etwa deinen Kalender, deine E-Mails oder Home Assistant. Füge einen hinzu, verbinde dein Konto und wähle die Werkzeuge aus, die er nutzen darf.",
       "add": "Server hinzufügen",
+      "off": "Ein Admin hat MCP-Server ausgeschaltet: Deine Server werden nicht verwendet, und es können keine neuen hinzugefügt werden.",
+      "denied": "Ein Admin hat dir MCP-Server entzogen: Deine Server werden nicht verwendet, und es können keine neuen hinzugefügt werden.",
       "tools": "Werkzeuge: {{tools}}",
       "noTools": "Noch kein Werkzeug ausgewählt.",
       "events": "Ereignisse: {{events}}",
@@ -1022,6 +1140,7 @@
       "hint": "Seine Adresse spricht Streamable HTTP. Danach verbindest du dein Konto, falls es eines braucht, und wählst seine Werkzeuge aus.",
       "name": "Name",
       "address": "Adresse",
+      "addressHint": "Zum Beispiel https://mcp.example.com/mcp oder eine Adresse in deinem lokalen Netzwerk, die der Instanz-Admin freigegeben hat, etwa http://homeassistant.local:8123/api/mcp.",
       "prefix": "Präfix",
       "prefixHint": "Aus dem Namen vorgeschlagen: Kleinbuchstaben, Ziffern und einzelne Unterstriche. Das Modell sieht seine Werkzeuge als prefix__tool. Später lässt es sich nicht mehr ändern.",
       "signIn": "Anmeldung",
@@ -1095,6 +1214,7 @@
       "allowed": "Mitglieder dürfen MCP-Server nutzen",
       "allowedHint": "Wenn aus, wird kein Server genutzt, und es kann keiner hinzugefügt werden.",
       "origins": "Interne Origins",
+      "originsHint": "Adressen in deinem lokalen Netzwerk, unter denen jedes Mitglied einen Server hinzufügen darf, zum Beispiel die von Home Assistant. Nur der Instanz-Admin ändert sie.",
       "noOrigins": "Keine: Server von Mitgliedern erreichen nur öffentliche https-Adressen.",
       "origin": "Origin",
       "originHint": "Zum Beispiel http://homeassistant.local:8123: http oder https, ein Host und ein Port, sonst nichts.",
@@ -1269,6 +1389,7 @@
   },
   "budget": {
     "title": "Budget",
+    "hint": "Grenzen dafür, was die Anfragen von {{name}} verbrauchen: Externe Modelle kosten Geld, lokale nur die eigene Hardware, gezählt in Tokens. Ein Zeitraum beginnt um Mitternacht nach der Zeitzone dieses Geräts, {{zone}}.",
     "cost": "Kostengrenze ({{currency}})",
     "costHint": "Für externe Modelle. Leer lassen für keine Grenze.",
     "costPeriod": "Zeitraum der Kostengrenze",
@@ -1298,7 +1419,8 @@
       }
     },
     "until": "Es beginnt wieder am {{until}}.",
-    "warning": "Du hast {{share}} verbraucht. Es beginnt wieder am {{until}}."
+    "warning": "Du hast {{share}} verbraucht. Es beginnt wieder am {{until}}.",
+    "exhausted": "Das Budget, das ein Admin festgelegt hat, ist aufgebraucht: {{share}}. Bis {{until}} wird nichts mehr gesendet."
   },
   "devices": {
     "title": "Geräte",
@@ -1311,6 +1433,7 @@
     "lastSeen": "Zuletzt gesehen {{date}}",
     "neverConnected": "Noch nicht verbunden",
     "browserOn": "{{browser}} auf {{os}}",
+    "someBrowser": "Browser",
     "battery": "Akku {{level}} %",
     "batteryCharging": "Akku {{level}} %, wird geladen",
     "rename": "Umbenennen",
@@ -1400,8 +1523,29 @@
     "releasesHint": "Was jede Version bringt, ihre Korrekturen und was du vor dem Update tun solltest.",
     "releases": "Veröffentlichungen und Changelog",
     "privacyTitle": "Sibillo prüft nie auf Updates",
+    "privacy": "Sibillo sucht nie von selbst nach neuen Versionen und sendet zum Schutz deiner Privatsphäre nichts an das Projekt oder an sonst jemanden. Das Prüfen liegt bei dir: Schau ab und zu nach neuen Veröffentlichungen, vor allem nach Sicherheits-Fixes.",
     "howTitle": "So aktualisierst du",
     "how": "Auf dem Server, im Ordner der Installation:",
     "newCompose": "Wenn eine Veröffentlichung eine neue Compose-Datei braucht, hält Sibillo an, bevor es etwas ändert, und sagt es dir. Dieser Befehl schreibt die neue Datei und behält deine Einstellungen; starte danach erneut:"
+  },
+  "queue": {
+    "title": "Wartet darauf, gesendet zu werden",
+    "sendNow": "Jetzt senden",
+    "remove": "Entfernen",
+    "files_one": "{{count}} Datei",
+    "files_other": "{{count}} Dateien"
+  },
+  "approvalMode": {
+    "title": "Werkzeugaufrufe genehmigen",
+    "hint": "Werkzeugaufrufe an Geräte und MCP-Server sowie von Werkzeugen, die auf „Fragen“ stehen, warten auf deine Zustimmung. Ein prüfendes Modell kann die erlauben, die nur lesen.",
+    "ask": "Immer fragen",
+    "askHint": "Jeder Werkzeugaufruf, der eine Zustimmung braucht, wartet auf die Entscheidung seines Nutzers.",
+    "review": "Nur-Lese-Aufrufe automatisch genehmigen",
+    "reviewHint": "Ein prüfendes Modell kontrolliert jeden Werkzeugaufruf zuerst. Aufrufe, die nur lesen, laufen sofort. Die anderen warten auf ihren Nutzer, mit der Einschätzung des Modells und einer Warnung bei möglichem Schaden.",
+    "model": "Prüfendes Modell",
+    "modelHint": "Jeder geprüfte Werkzeugaufruf wird an es gesendet. Ein lokales Modell hält sie in deinem Netzwerk.",
+    "defaultModel": "Das Standardmodell",
+    "useDefault": "Standardmodell verwenden",
+    "warning": "Ein Modell kann durch das, was es prüft, in die Irre geführt werden oder einfach falsch liegen, und die Werkzeugaufrufe, die es erlaubt, laufen ohne dass jemand hinschaut. Werkzeugaufrufe, die sich nicht rückgängig machen lassen oder die physische Welt betreffen, Internetzugriff und Aufgaben warten immer auf ihren Nutzer."
   }
 }

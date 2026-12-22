@@ -206,8 +206,26 @@ service, each matching the version in its sources. The workflow MUST run
 in an environment that a maintainer approves for each run, whose secrets no
 other workflow reads, and MUST NOT run for pull requests. Each release MUST
 publish its artifacts on a GitHub Release with their checksums, signed for
-the device service (ADR-0149).
+the device service (ADR-0149). The notes of a release of the instance MUST
+hold the section of `CHANGELOG.md` for its version, and a tag without one
+MUST be refused (ADR-0171).
 
 Rationale: whoever releases ships code to every installation and every
-device (T-35).
+device (T-63).
 
+## REPO-015: Licenses of what is distributed
+
+- **Status:** implemented
+- **Priority:** MUST
+- **Phase:** 4
+- **Verification:** integration, design
+
+What Sibillo distributes MUST carry the licenses of the work of others in
+it. The web app MUST serve, at `/third-party-licenses.txt`, the name, version
+and license text of each package it is built from, written by its build, which
+MUST fail for a package that states no license. The images MUST hold, in
+`/usr/share/doc/<program>/`, the license of each program they take from a
+release of its own instead of a package (ADR-0171).
+
+Rationale: the licenses of these packages allow copies only with their
+notices.

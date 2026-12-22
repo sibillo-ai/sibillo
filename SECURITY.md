@@ -5,12 +5,14 @@ its behalf. Security is a core requirement, and reports are taken seriously.
 
 ## Supported versions
 
-The project is in its design phase and has no releases yet. Once releases
-exist, security fixes will be provided for the latest minor version.
+Security fixes are released for the latest version only. Updating keeps your
+data and takes two commands: see
+[Updates, backups and logs](docs/how-to/maintenance.md#updating).
 
 | Version | Supported |
 |---|---|
-| none yet | — |
+| The latest release | Yes |
+| Earlier releases and alpha pre-releases | No: update to the latest |
 
 ## Reporting a vulnerability
 

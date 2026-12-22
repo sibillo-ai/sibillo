@@ -18,6 +18,10 @@ import { App } from "./App";
 import { applyTheme } from "./theme";
 
 applyTheme();
+// Kept out of development, where the app's files change under it (ADR-0166).
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => undefined));
+}
 
 const queries = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } });
 const root = document.getElementById("root");

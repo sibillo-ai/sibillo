@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Fáilte ar ais",
+    "subtitle": "Logáil isteach chuig do chúntóir.",
     "username": "Ainm úsáideora",
     "password": "Pasfhocal",
     "submit": "Logáil isteach",
@@ -38,6 +39,12 @@
     "folderName": "Ainm an fhillteáin",
     "createFolder": "Cruthaigh",
     "pinned": "Pionnáilte",
+    "when": {
+      "today": "Inniu",
+      "yesterday": "Inné",
+      "week": "7 lá roimhe seo",
+      "month": "30 lá roimhe seo"
+    },
     "dropToPin": "Scaoil anseo chun é a phionnáil",
     "resizeList": "Athraigh méid liosta na gcomhráite",
     "byTask": "Tasc: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Seol",
     "stop": "Stad",
     "chatOnly": "Ní féidir leis an múnla seo ach comhrá a dhéanamh: ní féidir leis cuardach, comhaid a léamh nó a scríobh, ná orduithe a rith.",
+    "noModel": "Níl múnla socraithe fós. Is féidir le riarthóir ceann a chur leis sna Socruithe.",
     "refused": "Ritheann múnla an chomhrá seo go cianda, agus ní cheadaítear ach múnlaí áitiúla. Roghnaigh múnla áitiúil le leanúint ar aghaidh.",
-    "chooseModel": "Roghnaigh múnla"
+    "chooseModel": "Roghnaigh múnla",
+    "answersRequests": "Diúltaíonn seoladh teachtaireachta do na hiarratais atá ag fanacht le do fhreagra."
   },
   "picker": {
     "title": "Roghnaigh múnla",
@@ -167,7 +176,11 @@
     "searchPlaceholder_few": "Cuardaigh gach ceann de na {{count}} mhúnla",
     "searchPlaceholder_many": "Cuardaigh gach ceann de na {{count}} múnla",
     "searchPlaceholder_other": "Cuardaigh gach ceann de na {{count}} mhúnla",
+    "local": "Áitiúil",
     "remote": "Cianda",
+    "runsLocally": "Rithfidh sé ar do fhreastalaí féin",
+    "runsRemotely": "Rithfidh sé go cianda, ag {{connection}}: fágann do chuid focal do líonra",
+    "free": "Saor · áitiúil",
     "price": "${{input}} ionchur · ${{output}} aschur in aghaidh an mhilliúin comhartha",
     "unknownPrice": "Níl an praghas ar eolas",
     "chatOnly": "Chat amháin",
@@ -214,6 +227,7 @@
     "wrote": "Scríobhadh comhad",
     "ran": "Ordú sa bhosca gainimh",
     "commandFor": "Ordú sa bhosca gainimh: {{purpose}}",
+    "ranOnDevice": "Ordú ar ghléas",
     "callRunning": "Ag rith",
     "callDone": "Déanta",
     "asked": "Cuireadh ceist ort",
@@ -256,8 +270,12 @@
     "backToSettings": "Ar ais chuig na socruithe",
     "backToConversations": "Ar ais chuig na comhráite",
     "yours": "Do chuid",
+    "tenant": "Gach duine",
+    "tenantNote": "Baineann na socruithe seo le gach duine. Ní fheiceann ach riarthóirí iad.",
     "models": "Múnlaí",
     "appearance": "Cuma",
+    "defaultModel": "An múnla réamhshocraithe do gach duine",
+    "defaultHint": "Tosaíonn comhráite nua leis an múnla seo, mura roghnaigh úsáideoir réamhshocrú dá chuid féin. Is féidir le duine ar bith múnla a athrú i gcomhrá.",
     "noDefault": "Gan múnla réamhshocraithe",
     "voice": "Guth",
     "voiceHint": "Cé na múnlaí a athraíonn babhtaí labhartha ina dtéacs agus a léann freagraí os ard. Gan iad, tá an ghuth as.",
@@ -273,12 +291,14 @@
     "servedWindow": "Ritheann an freastalaí {{model}} le fuinneog chomhthéacs de {{served}} comhartha, níos lú ná {{configured}} an naisc seo, mar sin déantar comhráite fada a chomhdhlúthú níos luaithe agus ní féidir le roinnt iarratas teacht isteach.",
     "servedWindowFix": "Chun {{configured}} comhartha a thabhairt dó, socraigh OLLAMA_CONTEXT_LENGTH={{configured}} ar an bhfreastalaí Ollama agus atosaigh é, nó laghdaigh fuinneog chomhthéacs an naisc seo chun teacht leis.",
     "noConnections": "Níl aon nasc ann fós.",
+    "noConnectionsHint": "Cuireann nasc le soláthraí múnla, nó le freastalaí múnla ar do líonra, a chuid múnlaí ar fáil do gach duine.",
     "add": "Cuir nasc leis",
     "modelCount_one": "{{count}} mhúnla",
     "modelCount_two": "{{count}} mhúnla",
     "modelCount_few": "{{count}} mhúnla",
     "modelCount_many": "{{count}} múnla",
     "modelCount_other": "{{count}} mhúnla",
+    "local": "Áitiúil",
     "remote": "Cianda",
     "test": "Tástáil",
     "remove": "Bain",
@@ -297,15 +317,22 @@
     "memory": "Cuimhne",
     "skills": "Scileanna",
     "tasks": "Tascanna",
-    "instance": "Cás"
+    "instance": "Cás",
+    "working": "Ag obair",
+    "failingSince": "Ag teip ó {{when}}",
+    "untested": "Gan triail fós",
+    "testAgain": "Triail arís"
   },
   "connection": {
     "title": "Cuir nasc leis",
+    "kind": "Roghnaigh soláthraí",
     "name": "Ainm",
     "address": "Seoladh",
+    "addressHint": "Aon fhreastalaí a bhfuil API ag teacht le OpenAI aige, mar shampla http://192.168.1.10:8000/v1. Ní oibríonn seoltaí ar do líonra ach do riarthóir an fhreastalaí.",
     "apiKey": "Eochair API",
     "apiKeyOptional": "Eochair API (roghnach)",
     "where": "Cá ritheann sé",
+    "ownHardware": "Ar do chrua-earraí féin",
     "elsewhere": "Ag soláthraí",
     "test": "Tástáil an nasc",
     "testing": "Ag tástáil an naisc…",
@@ -329,7 +356,8 @@
       "connect": "Ceangail",
       "tls": "Nasc slán",
       "authenticate": "Seiceáil an eochair",
-      "list_models": "Liostaigh na múnlaí"
+      "list_models": "Liostaigh na múnlaí",
+      "request": "Iarr ar mhúnla"
     },
     "reasons": {
       "name_not_found": "Níor aimsíodh an t-ainm",
@@ -339,15 +367,21 @@
       "address_not_allowed": "Níl an seoladh seo ceadaithe",
       "http_error": "D'fhreagair an freastalaí le hearráid",
       "unauthorized": "Níor glacadh leis an eochair",
-      "not_a_model_server": "Freagraíonn an seoladh, ach ní freastalaí múnla é"
+      "not_a_model_server": "Freagraíonn an seoladh, ach ní freastalaí múnla é",
+      "loopback_unreachable": "Ní fhreagraíonn aon rud ag seoladh Sibillo féin",
+      "model_refused": "Dhiúltaigh an múnla don iarratas"
     },
     "fixes": {
       "name_not_found": "Ní féidir leis an bhfreastalaí seo an t-ainm sin a aimsiú. Úsáid seoladh IP an mheaisín, nó tabhair ainm seasta dó i do ródaire.",
       "connection_refused": "Freagraíonn an meaisín, ach ní éisteann aon chlár ar an bport sin. Seiceáil go ritheann an freastalaí múnla agus go n-éisteann sé ar an líonra: ní éisteann Ollama ach ar 127.0.0.1 mura bhfuil OLLAMA_HOST socraithe ar 0.0.0.0.",
       "timeout": "B'fhéidir go bhfuil an meaisín múchta nó ina chodladh, nó go scaoileann balla dóiteáin an nasc. Seiceáil gur féidir leis an bhfreastalaí seo teacht air.",
+      "tls_untrusted": "Ar do líonra áitiúil, úsáid http:// ina ionad sin, nó tabhair teastas don fhreastalaí ó údarás iontaofa.",
+      "address_not_allowed": "Ní cheadaítear ach seoltaí https poiblí, mura socraíonn riarthóir an fhreastalaí an seoladh: fágann iarratais ón bhfreastalaí, agus níor cheart dóibh do líonra áitiúil a shroichint.",
       "http_error": "Seiceáil an seoladh: bíonn /v1 ag deireadh ag formhór na bhfreastalaithe, mar http://192.168.1.10:11434/v1.",
       "unauthorized": "Cóipeáil an eochair arís. I gcás OpenRouter, tosaíonn eochracha le sk-or-, agus stopann eochair atá scriosta nó díchumasaithe ag obair.",
-      "not_a_model_server": "Seiceáil an seoladh: sroicheann sé rud éigin eile, mar leathanach ródaire."
+      "not_a_model_server": "Seiceáil an seoladh: sroicheann sé rud éigin eile, mar leathanach ródaire.",
+      "loopback_unreachable": "Tugann 127.0.0.1 agus localhost ar Sibillo féin, a rithfidh ina choimeádáin féin. Tosaigh an freastalaí múnla ionas go n-éisteann sé leis an líonra, agus úsáid seoladh ríomhaire ar do líonra, mar shampla http://192.168.1.10:8000/v1.",
+      "model_refused": "Dhiúltaigh an soláthraí don iarratas: insíonn na sonraí teicniúla cén fáth. B'fhéidir nach bhfuil creidmheas fágtha ar an gcuntas, nó b'fhéidir nach nglacann an múnla le huirlisí."
     },
     "editTitle": "Athraigh {{name}}",
     "editDescription": "Athraigh an nasc seo. Tástáiltear seoladh nó eochair nua sula sábháiltear é.",
@@ -357,17 +391,38 @@
     "newAddressKeyHint": "Teastaíonn an eochair arís le seoladh nua, nó bain í: ní sheoltar an eochair reatha ach chuig an seoladh ar tugadh í dó.",
     "removeKey": "Bain an eochair API",
     "contextWindow": "Fuinneog comhthéacs",
-    "contextWindowHint": "An líon is mó token a léann múnla den fhreastalaí seo in aon iarraidh amháin. Ar Ollama, socraítear le OLLAMA_CONTEXT_LENGTH é.",
+    "contextWindowHint": "An líon is mó tocsán a léann múnla ar an bhfreastalaí seo ag an am céanna. Glacann treoracha agus uirlisí Sibillo timpeall 9000, mar sin tabhair 32768 dó mura bhfuil sé ródhian don ríomhaire. Ar Ollama, socraítear é le OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Múnlaí a fheiceann íomhánna",
     "imageModelsHint": "Ainmneacha mhúnlaí an fhreastalaí seo a ghlacann íomhánna, ceann ar gach líne. Ní sheoltar na híomhánna a cheanglaíonn tú ach chuig na cinn seo. Insíonn freastalaí Ollama féin é.",
     "save": "Sábháil",
-    "saved": "Tá {{name}} sábháilte"
+    "saved": "Tá {{name}} sábháilte",
+    "remoteProviders": "Soláthraithe cianda",
+    "remoteProvidersHint": "Múnlaí a rithfidh ag an soláthraí. Tá eochair API ag teastáil, agus íocann tú leis an soláthraí as an méid a úsáideann tú.",
+    "localProviders": "Ar do líonra",
+    "localProvidersHint": "Múnlaí a rithfidh ar ríomhaire leat. Ní féidir ach le riarthóir an fhreastalaí iad a chur leis.",
+    "other": "Freastalaí eile ag teacht le OpenAI",
+    "another": "Roghnaigh soláthraí eile",
+    "addTitle": "Ceangail {{name}}",
+    "createKey": "Cruthaigh eochair API ag {{site}}",
+    "keyHint": "Greamaigh an eochair anseo. Coinníonn Sibillo criptithe í, agus ní sheolann sé chuig {{name}} ach í.",
+    "startCommand": "Tosaigh {{name}} ionas go n-éisteann sé le do líonra:",
+    "networkAddress": "Tabhair seoladh na ríomhaire sin ar do líonra, mar shampla http://192.168.1.10:{{port}}/v1. Ní 127.0.0.1 ná localhost: rithfidh Sibillo ina choimeádáin féin, áit a ndéanann siad tagairt do Sibillo féin.",
+    "howto": {
+      "ollama": "Leis an aip Ollama, socraigh OLLAMA_HOST go 0.0.0.0 agus OLLAMA_CONTEXT_LENGTH go 32768 sa timpeallacht aige ina ionad, agus atosaigh é.",
+      "dwarfstar": "Socraíonn --ctx an fhuinneog comhthéacs, a léann Sibillo uaidh. Ligeann --batched-session do roinnt daoine é a úsáid ag an am céanna.",
+      "lmstudio": "In LM Studio, oscail an cluaisín Developer, tosaigh an freastalaí, agus cas \"Serve on Local Network\" air.",
+      "llamacpp": "Ligeann --jinja do mhúnlaí glaonna uirlisí a dhéanamh.",
+      "vllm": "Roghnaigh an parsálaí uirlisí de theaghlach do mhúnla: is é hermes an ceann do Qwen."
+    },
+    "answeredTool": "D'fhreagair {{model}} agus rinne sé glao uirlise.",
+    "answeredText": "D'fhreagair {{model}}, gan glao uirlise a dhéanamh: rithfidh sé gan uirlisí."
   },
   "errors": {
     "title": "Chuaigh rud éigin mícheart",
     "notFound": "Níl an comhrá seo ann.",
     "dismiss": "Dún",
     "openSettings": "Oscail socruithe",
+    "model_unavailable": "Ní féidir múnla an chomhrá a úsáid. Roghnaigh múnla eile sa bhosca teachtaireachta, nó iarr ar riarthóir a nasc a sheiceáil sna Socruithe.",
     "model_request_failed": "Dhiúltaigh an múnla don iarraidh nó theip air freagairt. Bain triail eile as, nó roghnaigh múnla eile sa bhosca teachtaireachta.",
     "model_refused": "Dhiúltaigh an múnla freagra a thabhairt ar an iarraidh seo. Athfhriotal do theachtaireacht, nó roghnaigh múnla eile sa bhosca teachtaireachta. Dúirt sé:",
     "sandbox_unavailable": "Níorbh fhéidir do spás oibre a thosú. Bain triail eile as i gceann nóiméid; má theipeann air i gcónaí, abair le riarthóir an fhreastalaí.",
@@ -377,7 +432,9 @@
     "network": "Ní féidir teacht ar an bhfreastalaí. Seiceáil do nasc agus bain triail eile as.",
     "model_egress_refused": "Ritheann múnla an chait seo go cianda, agus ní cheadaítear ach múnlaí áitiúla, mar sin níor seoladh aon rud. Roghnaigh múnla áitiúil sa bhosca teachtaireachta.",
     "model_tool_misuse": "Lean an múnla ag úsáid ceann dá uirlisí ar an mbealach mícheart, mar sin níorbh fhéidir leis leanúint ar aghaidh. Bain triail eile as, nó roghnaigh múnla eile sa bhosca teachtaireachta.",
-    "run_step_limit": "Stop an cúntóir tar éis a lán céimeanna, sular chríochnaigh sé. Iarr air leanúint ar aghaidh, agus téann sé ar aghaidh ón áit ar stop sé."
+    "model_context_exceeded": "Rith an múnla as spás sula bhfuair sé an deis freagra a thabhairt: ní fhéadfaí an comhrá a fhóirsiú ina fhuinneog comhthéacs. Tosaigh comhrá nua nó roghnaigh múnla eile. Má theipeann ar chomhrá nua freisin, tá an fhuinneog ró-bheag do Sibillo: iarr ar riarthóir é a ardú ar fhreastalaí an mhúnla agus i socruithe an nasc, go 32768 tocsán más féidir (le haghaidh Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Stop an cúntóir tar éis a lán céimeanna, sular chríochnaigh sé. Iarr air leanúint ar aghaidh, agus téann sé ar aghaidh ón áit ar stop sé.",
+    "budget_exhausted": "Tá an buiséad a shocraigh riarthóir duit caite, mar sin níor seoladh aon rud. Iarr orthu é a mhéadú, nó fan go dtí an tréimhse eile."
   },
   "update": {
     "ready": "Tá leagan nua de Sibillo réidh",
@@ -391,6 +448,7 @@
     "context": "Comhthéacs a úsáideadh",
     "contextValue": "Comhthéacs {{used}} as {{size}} token · {{percent}}%",
     "page": "Úsáid",
+    "hint": "Cad a d'úsáid d'iarratais ar mhúnlaí, agus cad atá fágtha den bhuiséad a shocraigh riarthóir duit.",
     "title": "Úsáid",
     "noBudget": "Gan buiséad: níl aon teorainn ann.",
     "usedOf": "{{used}} as {{limit}}",
@@ -478,6 +536,9 @@
     "title": "Cúntóir",
     "hint": "Conas a thosaíonn do chomhráite nua. Is féidir le gach comhrá iad seo a athrú ina shocruithe féin.",
     "model": "Do mhúnla réamhshocraithe",
+    "modelHint": "Do do chomhráite nua, sáraíonn sé an múnla réamhshocraithe do gach duine, a úsáidtear nuair nach roghnaíonn tú ceann.",
+    "tenantModel": "Réamhshocrú do gach duine: {{name}}",
+    "noTenantModel": "Gan múnla réamhshocraithe do gach duine",
     "language": "Teanga",
     "languageHint": "An teanga ina bhfreagraíonn an cúntóir, mura scríobhann tú i dteanga eile nó mura n-iarrann tú a mhalairt.",
     "languageOfMessages": "Teanga do theachtaireachtaí",
@@ -598,6 +659,7 @@
     "handsFree": "Lámhshaor",
     "leave": "Fág an mód lámhshaor",
     "hint": "Tapáil an cnaipe, nó brúigh cnaipe an chéad rian eile ar do chluasán nó ar do charr, chun tosú ag caint, agus arís nuair a bheidh tú críochnaithe. Tar éis gach freagra, éisteann sé arís as féin.",
+    "local": "Fanann do ghuth ar do líonra.",
     "remote": "Téann do ghuth chuig {{connection}}.",
     "readAloud": "Léigh os ard",
     "stopReading": "Stop an léamh",
@@ -643,7 +705,13 @@
     "request": {
       "internet": "Iarrann an cúntóir rochtain ar an idirlíon. Freagair ar an scáileán.",
       "other": "Tá iarratas ag fanacht ar an scáileán: {{tool}}."
-    }
+    },
+    "left": "thart ar {{time}} fágtha",
+    "leftAtLeast": "{{time}} ar a laghad fágtha",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} nóim",
+    "durationMinutesSeconds": "{{minutes}} nóim {{seconds}} s",
+    "readSoFar": "Léite go dtí seo"
   },
   "approvals": {
     "title": "Ceadú de dhíth",
@@ -669,6 +737,7 @@
     "reasons": {
       "untrusted_content": "Tá an cúntóir tar éis ábhar ó áit eile sa chat seo a léamh, ar nós leathanaigh ghréasáin nó aschur ordaithe, a d'fhéadfadh a bheith ag iarraidh é a mhealladh chun do chuid sonraí a sheoladh amach. Seiceáil gurb é seo a d'iarr tú.",
       "tool_default": "Fiafraíonn an uirlis seo i gcónaí sula n-oibríonn sí.",
+      "permission": "D'iarr riarthóir go n-iarrfadh an uirlis seo ceadú ort sula rithfeadh sí.",
       "consequential": "Ní féidir é seo a chealú, nó gníomhaíonn sé sa saol fíor, mar sin fiafraíonn sé gach uair.",
       "device": "Iarrann glaonna ar do ghléasanna agus ar sheirbhísí nasctha ceadú i gcónaí.",
       "task_proposal": "Tá an cúntóir ag moladh tasc, nó athrú ar thasc, a ritheann leis féin leis na glaonna a d'fhéadfadh sé a dhéanamh gan fiafraí. Léigh é sula gceadaíonn tú.",
@@ -680,10 +749,12 @@
       "approved": "Ceadaithe uair amháin",
       "denied": "Diúltaithe",
       "expired": "Imithe in éag",
+      "refused": "Múchta ag riarthóir",
       "inChat": "Ceadaithe sa chat seo",
       "forTurn": "Ceadaithe don bhabhta seo",
       "granted": "Údaraithe don tasc seo",
-      "not_granted": "Gan údarú don tasc seo"
+      "not_granted": "Gan údarú don tasc seo",
+      "reviewed": "Ceadaithe ag an múnla athbhreithnithe: ní dhéanann sé ach léamh"
     },
     "allowedInChat": "Ceadaithe sa chat seo",
     "allowedHint": "An rud a cheadaigh tú nuair a d'iarr an cúntóir. Tarraing siar é agus fiafróidh sé arís.",
@@ -699,6 +770,41 @@
       "untrusted": "Tá ábhar ó áit eile sa chat seo, ar nós leathanaigh ghréasáin nó aschur ordaithe, a d'fhéadfadh a bheith ag iarraidh an cúntóir a mhealladh chun do chuid sonraí a sheoladh amach. Seiceáil gurb é seo a d'iarr tú.",
       "waiting": "Ag fanacht leis",
       "asked": "Iarrann an cúntóir é; deir a fhreagra cén fáth."
+    },
+    "details": "Sonraí",
+    "unknownDevice": "Gléas leat",
+    "review": {
+      "harmful": "Ceapann an múnla athbhreithnithe gur féidir leis an nglao seo dochar a dhéanamh. Léigh go cúramach é sula gceadaíonn tú é.",
+      "changes": "Ceapann an múnla athbhreithnithe go n-athraíonn nó go seolann an glao seo rud éigin."
+    },
+    "actions": {
+      "current_location": "Glac a suíomh ó do ghléas {{device}}",
+      "take_photo": "Tóg grianghraf leis an gceamara ar do ghléas {{device}}",
+      "pick_file": "Glac comhad a roghnaíonn tú ar do ghléas {{device}}",
+      "device_run_command": "Rith ordú ar do ghléas {{device}}",
+      "device_read_file": "Léigh comhad ar do ghléas {{device}}",
+      "device_write_file": "Scríobh comhad ar do ghléas {{device}}",
+      "device_edit_file": "Athraigh comhad ar do ghléas {{device}}",
+      "device_list_directory": "Liostaigh eolaire ar do ghléas {{device}}",
+      "device_find_files": "Aimsigh comhaid ar do ghléas {{device}}",
+      "device_search_text": "Cuardaigh comhaid ar do ghléas {{device}}",
+      "run_command": "Rith ordú sa bhosca gainimh",
+      "start_command": "Tosaigh ordú sa bhosca gainimh",
+      "said": "{{action}}; deir an cúntóir: \"{{said}}\"",
+      "web_search": "Cuardaigh an gréasán",
+      "read_page": "Léigh leathanach gréasáin",
+      "propose_task": "Sábháil tasc a rithfidh ina aonar, leis na húdaruithe a liostaítear ann",
+      "update_task": "Athraigh tasc de do chuid tascanna, leis an méid a liostaíonn an t-athrú",
+      "save_skill": "Sábháil an scil {{name}}"
+    },
+    "destinations": {
+      "device": "Do ghléas {{device}}, ansin an cúntóir",
+      "sandbox": "Bosca gainimh an chomhrá",
+      "search": "Seirbhís cuardaigh Sibillo, a fhiafraíonn d'innill chuardaigh phoiblí",
+      "page": "{{host}}, ó bhosca gainimh an chomhrá",
+      "tasks": "Do chuid tascanna, a rithfidh gan iarraidh ar an méid a údaraíonn siad",
+      "skills": "Do chuid scileanna, a thugtar do do chomhráite níos déanaí",
+      "skillsReplacing": "Do chuid scileanna, a thugtar do do chomhráite níos déanaí, agus scil den ainm chéanna á cur ina hionad"
     }
   },
   "permissions": {
@@ -716,6 +822,7 @@
     "fromTool": "Socraithe don uirlis seo",
     "fromClass": "Ó: {{name}}",
     "save": "Sábháil ceadanna",
+    "lockedByAdmin": "Múchta ag riarthóir",
     "settings": {
       "default": "Réamhshocrú",
       "allow": "Ceadú",
@@ -726,13 +833,18 @@
       "reads_private_data": "Léann do chuid sonraí",
       "ingests_untrusted": "Léann ábhar ó áit eile",
       "external_communication": "Seolann sonraí amach",
-      "irreversible": "Ní féidir a chealú"
+      "irreversible": "Ní féidir a chealú",
+      "physical": "Gníomhaíonn sé sa domhan fisiciúil"
     }
   },
   "egress": {
     "title": "Múnlaí áitiúla amháin",
+    "hint": "Rithfidh múnlaí áitiúla ar do chrua-earraí féin: ní fhágfaidh do theachtaireachtaí do líonra riamh. Rithfidh múnlaí cianda ag soláthraí.",
     "own": "Úsáid múnlaí áitiúla amháin",
     "ownHint": "Ní bheidh múnlaí cianda ar fáil duit, an guth san áireamh nuair a ritheann sé go cianda.",
+    "byTenant": "Roghnaigh riarthóir múnlaí áitiúla amháin do gach duine.",
+    "byAdmin": "Roghnaigh riarthóir múnlaí áitiúla amháin duitse.",
+    "tenantHint": "Nuair a bhíonn sé ar siúl, ní féidir le duine ar bith múnlaí cianda a úsáid: ní fhágfaidh a dteachtaireachtaí do líonra riamh.",
     "everyone": "Múnlaí áitiúla amháin do gach duine",
     "forUser": "Múnlaí áitiúla amháin",
     "forUserHint": "Ní féidir leis an úsáideoir seo múnlaí cianda a úsáid. Ní féidir an socrú sin a mhúchadh, ach féadfaidh an t-úsáideoir é a roghnú féin."
@@ -765,6 +877,7 @@
     "continueWith": "Lean ar aghaidh le {{name}}",
     "title": "Logáil isteach le {{name}}",
     "titleWithout": "Soláthraí aitheantais",
+    "hint": "Logáil isteach trí {{name}}, an cuntas a úsáideann tú le haghaidh do sheirbhísí eile, gan do phasfhocal a chlóscríobh anseo.",
     "notLinked": "Gan nasc",
     "notLinkedHint": "Nasc do chuntas {{name}} chun logáil isteach leis. Leanfaidh do phasfhocal agus do passkeys ag obair.",
     "link": "Nasc do chuntas {{name}}",
@@ -844,6 +957,7 @@
   },
   "members": {
     "title": "Baill",
+    "hint": "Na daoine a úsáideann Sibillo. Is féidir le ball a chaill an gléas lena passkey logáil isteach arís tar éis duit a passkeys a bhaint.",
     "noPasskeys": "Gan passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_two": "{{count}} passkey",
@@ -868,7 +982,8 @@
     "initialPasswordHint": "12 charachtar ar a laghad. Tabhair dóibh féin é: athraíonn siad é ag a gcéad logáil isteach eile.",
     "role": "Ról",
     "roles": {
-      "member": "Ball"
+      "member": "Ball",
+      "tenant_admin": "Riarthóir"
     },
     "manage": "Bainistigh {{username}}",
     "open": "Bainistigh",
@@ -881,6 +996,7 @@
     "stateDisabled": "Díchumasaithe: ní féidir leo logáil isteach, agus coinnítear a gcuid sonraí.",
     "disable": "Díchumasaigh an cuntas",
     "enable": "Cumasaigh an cuntas",
+    "lastAdmin": "Ní mór riarthóir amháin ar a laghad a bheith cumasaithe fós.",
     "password": "Pasfhocal",
     "passwordHint": "Mura cuimhin leo é: roghnaíonn siad ceann nua ag a gcéad logáil isteach eile, agus logálfar amach as gach gléas dá gcuid.",
     "reset": "Tabhair pasfhocal tosaigh nua",
@@ -1030,6 +1146,8 @@
       "none": "Níl aon fhreastalaí ann fós.",
       "noneHint": "Tugann freastalaí MCP uirlisí seirbhíse chuig an gcúntóir, cosúil le d'fhéilire, do phost nó Home Assistant. Cuir ceann leis, ceangail do chuntas agus roghnaigh na huirlisí a fhéadfaidh sé a úsáid.",
       "add": "Cuir freastalaí leis",
+      "off": "Mhúch riarthóir freastalaithe MCP: ní úsáidtear do fhreastalaithe, agus ní féidir freastalaithe nua a chur leo.",
+      "denied": "Thóg riarthóir freastalaithe MCP uait: ní úsáidtear do fhreastalaithe, agus ní féidir freastalaithe nua a chur leo.",
       "tools": "Uirlisí: {{tools}}",
       "noTools": "Níl aon uirlis roghnaithe fós.",
       "events": "Imeachtaí: {{events}}",
@@ -1070,6 +1188,7 @@
       "hint": "Labhraíonn a sheoladh Streamable HTTP. Ansin ceanglaíonn tú do chuntas, má theastaíonn ceann uaidh, agus roghnaíonn tú a chuid uirlisí.",
       "name": "Ainm",
       "address": "Seoladh",
+      "addressHint": "Mar shampla https://mcp.example.com/mcp, nó seoladh ar do líonra áitiúil a d'oscail riarthóir na suímhe, mar shampla http://homeassistant.local:8123/api/mcp.",
       "prefix": "Réimír",
       "prefixHint": "Moladh ón ainm é: litreacha beaga, digití agus fostríoca aonair. Feiceann an múnla a chuid uirlisí mar prefix__tool. Ní féidir é a athrú níos déanaí.",
       "signIn": "Logáil isteach",
@@ -1143,6 +1262,7 @@
       "allowed": "Féadfaidh baill freastalaithe MCP a úsáid",
       "allowedHint": "Nuair atá sé múchta, ní úsáidtear freastalaithe aon duine, agus ní féidir ceann ar bith a chur leis.",
       "origins": "Bunfhoinsí inmheánacha",
+      "originsHint": "Seoltaí ar do líonra áitiúil ar féidir le gach ball freastalaí a chur leo, mar shampla Home Assistant. Ní athraíonn ach riarthóir na suímhe iad.",
       "noOrigins": "Ceann ar bith: ní shroicheann freastalaithe na mball ach seoltaí https poiblí.",
       "origin": "Bunfhoinse",
       "originHint": "Cosúil le http://homeassistant.local:8123: http nó https, óstach agus port, agus faic eile.",
@@ -1347,6 +1467,7 @@
   },
   "budget": {
     "title": "Buiséad",
+    "hint": "Teorainneacha ar an méid a úsáideann iarratais {{name}}: costaíonn múnlaí cianda airgead, agus is ar do chrua-earraí féin a rithfidh na múnlaí áitiúla, arna gcomhaireamh i dtocsáin. Tosaíonn tréimhse ag meán oíche in am an ghléis seo, {{zone}}.",
     "cost": "Teorainn costais ({{currency}})",
     "costHint": "Ar mhúnlaí cianda. Folamh gan teorainn.",
     "costPeriod": "Tréimhse theorainn costais",
@@ -1376,7 +1497,8 @@
       }
     },
     "until": "Tosóidh sé arís ar {{until}}.",
-    "warning": "Tá {{share}} caite agat. Tosóidh sé arís ar {{until}}."
+    "warning": "Tá {{share}} caite agat. Tosóidh sé arís ar {{until}}.",
+    "exhausted": "Tá an buiséad a shocraigh riarthóir caite: {{share}}. Ní sheoltar tuilleadh go dtí {{until}}."
   },
   "devices": {
     "title": "Gléasanna",
@@ -1389,6 +1511,7 @@
     "lastSeen": "Feicthe go deireanach {{date}}",
     "neverConnected": "Níor nasctha fós",
     "browserOn": "{{browser}} ar {{os}}",
+    "someBrowser": "Brabhsálaí",
     "battery": "Ceallraí {{level}}%",
     "batteryCharging": "Ceallraí {{level}}%, ag luchtú",
     "rename": "Athainmnigh",
@@ -1481,8 +1604,32 @@
     "releasesHint": "Cad a thugann gach leagan, a leasuithe agus cad is gá a dhéanamh roimh nuashonrú.",
     "releases": "Eisiúintí agus logchlár athruithe",
     "privacyTitle": "Ní sheiceálann Sibillo le haghaidh nuashonruithe riamh",
+    "privacy": "Ní sheiceálann Sibillo le haghaidh leaganacha nua ina aonar riamh: ní sheolann sé aon rud chuig an tionscadal nó chuig duine ar bith eile, chun meas a dhéanamh ar do phríobháideachas. Is tusa a sheiceálann: féach ar na scaoileadáin anois is arís, go háirithe le haghaidh deisiúchán slándála.",
     "howTitle": "Conas nuashonrú",
     "how": "Ar an bhfreastalaí, i bhfillteán na suiteála:",
     "newCompose": "Nuair a theastaíonn comhad Compose nua ó eisiúint, stopann Sibillo sula ndéanann sé aon athrú agus deir sé é sin. Scríobhann an t-ordú seo an comhad nua agus coinníonn sé do shocruithe; ansin tosaigh arís é:"
+  },
+  "queue": {
+    "title": "Ag fanacht le seoladh",
+    "sendNow": "Seol anois",
+    "remove": "Bain",
+    "files_one": "{{count}} comhad",
+    "files_two": "{{count}} comhad",
+    "files_few": "{{count}} comhad",
+    "files_many": "{{count}} comhad",
+    "files_other": "{{count}} comhad"
+  },
+  "approvalMode": {
+    "title": "Glaonna uirlisí a cheadú",
+    "hint": "Fanann glaonna chuig gléasanna agus freastalaithe MCP, agus glaonna uirlisí atá socraithe go Fiafraí, le ceadú. Is féidir le múnla athbhreithnithe na cinn nach ndéanann ach léamh a cheadú.",
+    "ask": "Iarr i gcónaí",
+    "askHint": "Fanann gach glao a bhfuil ceadú de dhíth air lena úsáideoir.",
+    "review": "Ceadaigh glaonna nach ndéanann ach léamh go huathoibríoch",
+    "reviewHint": "Seiceálann múnla athbhreithnithe gach glao ar dtús. Rithfidh glaonna nach ndéanann ach léamh láithreach; fanfaidh na cinn eile lena n-úsáideoir, leis an méid a cheap an múnla, agus rabhadh do na cinn a d'fhéadfadh dochar a dhéanamh.",
+    "model": "Múnla athbhreithnithe",
+    "modelHint": "Seoltar gach glao athbhreithnithe chuige: coinníonn múnla áitiúil iad ar do líonra.",
+    "defaultModel": "An múnla réamhshocraithe",
+    "useDefault": "Úsáid an múnla réamhshocraithe",
+    "warning": "Is féidir múnla a mhealladh leis an méid a athbhreithníonn sé, nó a bheith mícheart go simplí, agus rithfidh na glaonna a cheadaíonn sé gan duine ar bith ag féachaint orthu. Fanann glaonna nach féidir a chur ar ceal nó a ghníomhaíonn sa domhan fisiciúil, rochtain ar an idirlíon, agus tascanna i gcónaí lena n-úsáideoir."
   }
 }

@@ -28,7 +28,7 @@ import { UpdatesSection } from "./UpdateSettings";
 import { UsageSection } from "./UsageSettings";
 import { useOpenMenu } from "./Shell";
 
-type SpeechSettings = Schemas["SpeechSettings"];
+type SpeechChanges = Schemas["UpdateSpeechSettingsRequest"];
 
 const CONNECTIONS = ["connections"] as const;
 // The window of a connection to your own server unless set (ADR-0073).
@@ -371,7 +371,7 @@ function ServedWindows({ connection, models }: { connection: Connection; models:
           <li key={model.model}>{t("settings.servedWindow", { model: model.name, served: number(model.served_context_window ?? 0), configured: number(configured) })}</li>
         ))}
       </ul>
-      <p className="mt-1 text-ink-2">{t("settings.servedWindowFix", { configured: number(configured) })}</p>
+      <p className="mt-1 text-ink-2">{t("settings.servedWindowFix", { configured })}</p>
     </Notice>
   );
 }
@@ -389,9 +389,9 @@ function SpeechSection() {
   const shownModel = findModel(models.data?.items, shown?.choice) ?? speechModel;
   const voiceField = useId();
 
-  async function save(settings: SpeechSettings) {
+  async function save(changes: SpeechChanges) {
     try {
-      unwrap(await api.PUT("/tenant/speech", { body: settings }));
+      unwrap(await api.PATCH("/tenant/speech", { body: changes }));
       await queries.invalidateQueries({ queryKey: MODELS });
       setPending(null);
       notify({ kind: "info", title: t("settings.saved") });
@@ -403,7 +403,7 @@ function SpeechSection() {
   function chooseSpeech(choice: ModelChoice) {
     const voices = findModel(models.data?.items, choice)?.voices ?? [];
     const voice = voices[0];
-    if (voice) void save({ ...current, speech: { ...choice, voice } });
+    if (voice) void save({ speech: { ...choice, voice } });
     else setPending({ choice, voice: "" });
   }
 
@@ -411,9 +411,9 @@ function SpeechSection() {
     <Group title={t("settings.voice")} description={t("settings.voiceHint")}>
       <Card rows>
         <Row wide title={t("settings.transcriptionModel")}>
-          <ModelSelect kind="transcription" value={current.transcription} onChange={(choice) => void save({ ...current, transcription: choice })} label={t("settings.transcriptionModel")} placeholder={t("settings.noTranscription")} />
+          <ModelSelect kind="transcription" value={current.transcription} onChange={(choice) => void save({ transcription: choice })} label={t("settings.transcriptionModel")} placeholder={t("settings.noTranscription")} />
           {current.transcription && (
-            <Button size="sm" onClick={() => void save({ ...current, transcription: null })}>
+            <Button size="sm" onClick={() => void save({ transcription: null })}>
               {t("settings.remove")}
             </Button>
           )}
@@ -421,7 +421,7 @@ function SpeechSection() {
         <Row wide title={t("settings.speechModel")}>
           <ModelSelect kind="speech" value={shown?.choice ?? null} onChange={chooseSpeech} label={t("settings.speechModel")} placeholder={t("settings.noSpeech")} />
           {current.speech && (
-            <Button size="sm" onClick={() => void save({ ...current, speech: null })}>
+            <Button size="sm" onClick={() => void save({ speech: null })}>
               {t("settings.remove")}
             </Button>
           )}
@@ -433,7 +433,7 @@ function SpeechSection() {
               onSubmit={(event) => {
                 event.preventDefault();
                 const voice = String(new FormData(event.currentTarget).get("voice") ?? "").trim();
-                if (voice) void save({ ...current, speech: { ...shown.choice, voice } });
+                if (voice) void save({ speech: { ...shown.choice, voice } });
               }}
             >
               {shownModel?.voices?.length ? (
@@ -442,7 +442,7 @@ function SpeechSection() {
                   name="voice"
                   defaultValue={shown.voice}
                   key={`${shown.choice.model}-${shown.voice}`}
-                  onChange={(event) => void save({ ...current, speech: { ...shown.choice, voice: event.target.value } })}
+                  onChange={(event) => void save({ speech: { ...shown.choice, voice: event.target.value } })}
                 >
                   {shownModel.voices.map((voice) => (
                     <option key={voice}>{voice}</option>

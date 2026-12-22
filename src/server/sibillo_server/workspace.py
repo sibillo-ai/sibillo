@@ -156,7 +156,16 @@ async def _driver(request: Request, identity: Identity, engine: Any, conversatio
 
 
 def _entry(item: dict[str, Any]) -> schemas.WorkspaceEntry:
-    return schemas.WorkspaceEntry.model_validate(item)
+    # The driver's names are its own (ADR-0167).
+    return schemas.WorkspaceEntry.model_validate(
+        {
+            "name": item["name"],
+            "path": item["path"],
+            "type": item["type"],
+            "size_bytes": item["size"],
+            "modified_at": item["modified"],
+        }
+    )
 
 
 def _disposition(kind: str, name: str) -> str:
@@ -171,7 +180,7 @@ async def get_workspace(
 ) -> schemas.WorkspaceSummary:
     driver = await _driver(request, identity, engine, conversation_id)
     size = (await driver.call("GET", "/size")).json()
-    return schemas.WorkspaceSummary(size=size["bytes"], quota=size["quota_bytes"])
+    return schemas.WorkspaceSummary(used_bytes=size["bytes"], limit_bytes=size["quota_bytes"])
 
 
 @router.delete(

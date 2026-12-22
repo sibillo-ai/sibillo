@@ -3,9 +3,10 @@
 A module of its own, with a deployment of its own, so that CI runs it in a
 part of its own (specs/contracts/test-harness.md, "End-to-end"). The
 release is installed from its published images, with the Compose file its
-`init` writes; the update follows the README's commands. Until a release
-keeps a released database, there is no release to upgrade from, and the
-module skips.
+`init` writes; the update follows the README's commands. The version of the
+sources keeps its released database before its tag exists: until its images
+are published, the release before it is the latest. Without one, there is no
+release to upgrade from, and the module skips (ADR-0170).
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import os
 import re
 import secrets
 import subprocess
+import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,10 +40,33 @@ from tests.support.model import ModelServer
 from tests.support.sandbox import free_port
 from tests.support.upgrades import released_databases
 
-RELEASED = released_databases()
-LATEST = RELEASED[-1].stem if RELEASED else None
-pytestmark = pytest.mark.skipif(LATEST is None, reason="no release has kept a released database yet (OPS-005)")
+RELEASED = [path.stem for path in released_databases()]
 COMPOSE_VERSION = re.compile(r'SIBILLO_COMPOSE_VERSION: "(\d+)"')
+
+
+def _published(version: str) -> bool:
+    """Whether the registry has the release's server image; anything but a plain no is a failure."""
+    result = subprocess.run(  # noqa: S603 - Docker with arguments from the test
+        ["docker", "manifest", "inspect", f"ghcr.io/sibillo-ai/server:{version}"],  # noqa: S607
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    assert result.returncode == 0 or "manifest unknown" in result.stderr, result.stderr
+    return result.returncode == 0
+
+
+@pytest.fixture(scope="module")
+def latest() -> str:
+    """The latest published release: only the sources' own version may still wait for its tag (ADR-0170)."""
+    releases = list(RELEASED)
+    sources = tomllib.loads((ROOT / "src" / "server" / "pyproject.toml").read_text())["project"]["version"]
+    if releases and releases[-1] == sources and not _published(sources):
+        releases.pop()
+    if not releases:
+        pytest.skip("no published release to upgrade from yet (OPS-005)")
+    return releases[-1]
 
 
 def _compose_version(path: Path) -> int:
@@ -76,9 +101,8 @@ def _released(deployment: Deployment, *args: str, stdin: str | None = None) -> s
 
 
 @pytest.fixture(scope="module")
-def deployment(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Deployment]:
+def deployment(latest: str, tmp_path_factory: pytest.TempPathFactory) -> Iterator[Deployment]:
     """An installation of the latest release, by the README's commands, with its published images."""
-    assert LATEST is not None
     config_dir = tmp_path_factory.mktemp("upgrade")
     port = free_port()
     username, password = f"admin-{secrets.token_hex(3)}", secrets.token_urlsafe(18)
@@ -100,7 +124,7 @@ def deployment(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Deployment]
                 f"{os.getuid()}:{os.getgid()}",
                 "--volume",
                 f"{config_dir}:/config",
-                f"ghcr.io/sibillo-ai/server:{LATEST}",
+                f"ghcr.io/sibillo-ai/server:{latest}",
                 "sibillo_server",
                 "init",
                 "--output",
@@ -113,7 +137,7 @@ def deployment(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Deployment]
         )
         assert init.returncode == 0, init.stderr
         with deployment.env_file.open("a") as env:
-            env.write(f"SIBILLO_VERSION={LATEST}\n")
+            env.write(f"SIBILLO_VERSION={latest}\n")
         configure(deployment, port)
         _released(deployment, "up", "--detach", "--wait")
         _released(

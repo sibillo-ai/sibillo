@@ -50,6 +50,8 @@ def _now() -> str:
 class _Box:
     files: dict[str, bytes] = field(default_factory=dict[str, bytes])
     folders: set[str] = field(default_factory=set[str])
+    # FIFOs, which `mkfifo` makes: entries that are neither a file nor a folder.
+    others: set[str] = field(default_factory=set[str])
     scratch: dict[str, bytes] = field(default_factory=dict[str, bytes])
     internet_access: bool = False
     running: bool = False
@@ -172,13 +174,13 @@ class FakeSandboxes:
         return {
             "name": path.rsplit("/", 1)[-1],
             "path": path,
-            "type": "folder" if is_folder else "file",
-            "size": 0 if is_folder else len(box.files[path]),
+            "type": "folder" if is_folder else "other" if path in box.others else "file",
+            "size": len(box.files.get(path, b"")),
             "modified": _now(),
         }
 
     def _exists(self, box: _Box, path: str) -> bool:
-        return path in box.files or path in box.folders
+        return path in box.files or path in box.folders or path in box.others
 
     def _make_folders(self, box: _Box, path: str) -> None:
         parts = [part for part in path.split("/") if part]
@@ -195,7 +197,9 @@ class FakeSandboxes:
         if folder and folder not in box.folders:
             raise FileOperationError(404, "not found")
         children = [
-            child for child in (*box.folders, *box.files) if child != folder and child.rpartition("/")[0] == folder
+            child
+            for child in (*box.folders, *box.files, *box.others)
+            if child != folder and child.rpartition("/")[0] == folder
         ]
         entries = [self._entry(box, child) for child in children]
         entries.sort(key=lambda entry: (entry["type"] != "folder", entry["name"].lower()))
@@ -399,6 +403,12 @@ async def _command(box: _Box, words: list[str], seconds: int | None) -> tuple[st
             if argument.startswith(f"{WORKSPACE}/"):
                 box.files.setdefault(argument.removeprefix(f"{WORKSPACE}/"), b"")
         return "", "", 0
+    if name == "mkfifo" and args:
+        box.others.update(argument.removeprefix(f"{WORKSPACE}/") for argument in args)
+        return "", "", 0
+    if name == "curl" and args and "never-answers" in args[-1]:
+        # A download that outlasts the command's time.
+        return "", "timeout", 124
     if name == "ls":
         names = sorted({child.split("/")[0] for child in (*box.files, *box.folders)})
         return "".join(f"{entry}\n" for entry in names), "", 0

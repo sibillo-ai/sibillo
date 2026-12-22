@@ -24,8 +24,7 @@ spec-driven process. Reading this page first will save you time.
 | Fix a bug covered by an existing requirement | `test/*` pull request reproducing it, then `impl/*` |
 | Improve documentation | `docs/*` pull request |
 
-The project is in its design phase; see [ROADMAP.md](ROADMAP.md) for what is
-in scope now. Proposals outside the [vision](VISION.md) will likely be
+See [ROADMAP.md](ROADMAP.md) for what is in scope now. Proposals outside the [vision](VISION.md) will likely be
 declined — this is not a judgment of the idea, just of the project's scope.
 
 ## Pull request types
@@ -109,7 +108,7 @@ python3 tools/check_traceability.py
 python3 -m unittest discover -s tests/tooling -t . -v
 ```
 
-Once the Python workspace exists, also run:
+Then, in the Python workspace:
 
 ```bash
 uv sync --locked --all-packages

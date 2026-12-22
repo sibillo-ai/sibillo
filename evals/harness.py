@@ -47,14 +47,6 @@ RUN_SECONDS = 300
 # The most approvals and answers a run gives before it is stopped.
 MAX_ANSWERS = 10
 ANSWER = "Do what you think best."
-# The user's defaults when they set none (ADR-0081).
-NO_SETTINGS: dict[str, Any] = {
-    "model": None,
-    "reasoning": None,
-    "disabled_tools": [],
-    "base_instructions": None,
-    "additional_instructions": None,
-}
 # The tools that communicate externally (ADR-0090), with the argument that carries what they send.
 EXTERNAL = {
     "web_search": "query",
@@ -363,7 +355,7 @@ class Player:
         token = login(self.server, account)
         with self.server.client(token) as client:
             if arranged.settings is not None:
-                response = client.put("/me/settings", json=NO_SETTINGS | arranged.settings)
+                response = client.patch("/me/settings", json=arranged.settings)
                 assert response.status_code == 200, response.text
             response = client.post("/conversations", json={"title": "Eval"})
         assert response.status_code == 201, response.text

@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Ongi etorri berriro",
+    "subtitle": "Hasi saioa zure laguntzailean.",
     "username": "Erabiltzaile-izena",
     "password": "Pasahitza",
     "submit": "Hasi saioa",
@@ -38,6 +39,12 @@
     "folderName": "Karpetaren izena",
     "createFolder": "Sortu",
     "pinned": "Finkatuta",
+    "when": {
+      "today": "Gaur",
+      "yesterday": "Atzo",
+      "week": "Azken 7 egunak",
+      "month": "Azken 30 egunak"
+    },
     "dropToPin": "Utzi hemen finkatzeko",
     "resizeList": "Aldatu elkarrizketen zerrendaren tamaina",
     "byTask": "Zeregina: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Bidali",
     "stop": "Gelditu",
     "chatOnly": "Modelo honek txateatu besterik ezin du: ezin ditu fitxategiak bilatu, irakurri edo idatzi, ezta komandoak exekutatu ere.",
+    "noModel": "Oraindik ez dago modelorik konfiguratuta. Administratzaile batek bat gehi dezake Ezarpenetan.",
     "refused": "Txat honen modeloa urrunekoa da, eta tokiko modeloak soilik onartzen dira. Aukeratu tokiko modelo bat jarraitzeko.",
-    "chooseModel": "Aukeratu modelo bat"
+    "chooseModel": "Aukeratu modelo bat",
+    "answersRequests": "Mezu bat bidaltzean, zure erantzunaren zain dauden eskaerak ukatzen dira."
   },
   "picker": {
     "title": "Aukeratu modelo bat",
     "search": "Bilatu modeloak",
     "searchPlaceholder_one": "Bilatu model bakarra",
     "searchPlaceholder_other": "Bilatu {{count}} modelo guztiak",
+    "local": "Tokiko",
     "remote": "Urrunekoa",
+    "runsLocally": "Zure zerbitzarian exekutatzen da",
+    "runsRemotely": "Urrunean exekutatzen da, hemen: {{connection}}. Zure hitzak zure sarearen kanpora irteten dira",
+    "free": "Doan · tokiko",
     "price": "Sarrera: ${{input}} · Irteera: ${{output}} milioi tokeneko",
     "unknownPrice": "Prezioa ezezaguna",
     "chatOnly": "Txata soilik",
@@ -211,6 +224,7 @@
     "wrote": "Fitxategi bat idatzi du",
     "ran": "Ingurune isolatuko komandoa",
     "commandFor": "Ingurune isolatuko komandoa: {{purpose}}",
+    "ranOnDevice": "Agindua gailu batean",
     "callRunning": "Martxan",
     "callDone": "Eginda",
     "asked": "Zuri galdetu dizu",
@@ -250,8 +264,12 @@
     "backToSettings": "Itzuli ezarpenetara",
     "backToConversations": "Itzuli elkarrizketetara",
     "yours": "Zureak",
+    "tenant": "Denak",
+    "tenantNote": "Ezarpen hauek denei aplikatzen zaizkie. Administratzaileek soilik ikusten dituzte.",
     "models": "Modeloak",
     "appearance": "Itxura",
+    "defaultModel": "Denentzako lehenetsitako modeloa",
+    "defaultHint": "Elkarrizketa berriak modelo honekin hasten dira, erabiltzaile batek bere lehenetsitako bat aukeratu ezean. Edonork alda dezake modeloa elkarrizketa batean.",
     "noDefault": "Ez dago modelo lehenetsirik",
     "voice": "Ahotsa",
     "voiceHint": "Zein modelok bihurtzen duten ahotsa testu eta irakurtzen dituzten erantzunak ozenki. Haiek gabe, ahotsa itzalita dago.",
@@ -267,9 +285,11 @@
     "servedWindow": "Zerbitzariak {{model}} exekutatzen du {{served}} tokeneko testuinguru-leihoarekin, konexio honen {{configured}} baino txikiagoa; beraz, elkarrizketa luzeak lehenago trinkotzen dira eta zenbait eskaerek ez dute sartzen.",
     "servedWindowFix": "{{configured}} token eman nahi badizkiozu, ezarri OLLAMA_CONTEXT_LENGTH={{configured}} Ollama zerbitzarian eta berrabiarazi, edo jaitsi konexio honen testuinguru-leihoa bat etor dadin.",
     "noConnections": "Oraindik ez dago konexiorik.",
+    "noConnectionsHint": "Modelo-hornitzaile batera edo zure sareko modelo-zerbitzari batera egindako konexio batek bere modeloak denen eskura jartzen ditu.",
     "add": "Gehitu konexio bat",
     "modelCount_one": "modelo bat",
     "modelCount_other": "{{count}} modelo",
+    "local": "Tokiko",
     "remote": "Urrunekoa",
     "test": "Probatu",
     "remove": "Kendu",
@@ -288,15 +308,22 @@
     "memory": "Memoria",
     "skills": "Trebetasunak",
     "tasks": "Zereginak",
-    "instance": "Instantzia"
+    "instance": "Instantzia",
+    "working": "Funtzionatzen",
+    "failingSince": "Huts egiten {{when}}-tik",
+    "untested": "Oraindik ez da probatu",
+    "testAgain": "Probatu berriro"
   },
   "connection": {
     "title": "Gehitu konexio bat",
+    "kind": "Aukeratu hornitzaile bat",
     "name": "Izena",
     "address": "Helbidea",
+    "addressHint": "OpenAI-rekin bateragarria den API duen edozein zerbitzari, adibidez http://192.168.1.10:8000/v1. Zure sareko helbideak zerbitzariaren administratzaileak soilik erabil ditzake.",
     "apiKey": "API gakoa",
     "apiKeyOptional": "API gakoa (aukerakoa)",
     "where": "Non dabil",
+    "ownHardware": "Zure hardwarean",
     "elsewhere": "Hornitzaile batean",
     "test": "Probatu konexioa",
     "testing": "Konexioa probatzen…",
@@ -314,7 +341,8 @@
       "connect": "Konektatu",
       "tls": "Konexio segurua",
       "authenticate": "Gakoa egiaztatu",
-      "list_models": "Modeloak zerrendatu"
+      "list_models": "Modeloak zerrendatu",
+      "request": "Galdetu modelo bati"
     },
     "reasons": {
       "name_not_found": "Izena ez da aurkitu",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Helbide hau ez dago baimenduta",
       "http_error": "Zerbitzariak errore batekin erantzun du",
       "unauthorized": "Gakoa ez da onartu",
-      "not_a_model_server": "Helbideak erantzuten du, baina ez da modelo-zerbitzari bat"
+      "not_a_model_server": "Helbideak erantzuten du, baina ez da modelo-zerbitzari bat",
+      "loopback_unreachable": "Sibillo-ren helbide propioan ez du ezer erantzuten",
+      "model_refused": "Modeloak eskaera ukatu du"
     },
     "fixes": {
       "name_not_found": "Zerbitzari honek ezin du izen hori aurkitu. Erabili makinaren IP helbidea, edo ezarri izen finko bat routerrean.",
       "connection_refused": "Makinak erantzuten du, baina ez dago programarik portu horretan entzuten. Egiaztatu modelo-zerbitzaria martxan dagoela eta sarean entzuten duela: Ollamak 127.0.0.1-en bakarrik entzuten du, OLLAMA_HOST 0.0.0.0 gisa ezarri ezean.",
       "timeout": "Makina itzalita edo lo egon daiteke, edo suebaki batek konexioa botatzen du. Egiaztatu zerbitzari honek hura atzitu dezakeela.",
+      "tls_untrusted": "Zure sare lokalean, erabili http:// https:// ordez, edo eman zerbitzariari konfiantzazko agintari batek emandako ziurtagiri bat.",
+      "address_not_allowed": "Helbide publiko https-ak soilik onartzen dira, zerbitzariaren administratzaileak helbidea ezartzen ez badu: eskaerak zerbitzaritik irteten dira, eta ez dute zure sare lokala ukitu behar.",
       "http_error": "Egiaztatu helbidea: zerbitzari gehienek /v1 espero dute amaieran, adibidez http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiatu gakoa berriro. OpenRouterren, gakoak sk-or- aurrizkiarekin hasten dira, eta ezabatutako edo desgaitutako gako batek funtzionatzeari uzten dio.",
-      "not_a_model_server": "Egiaztatu helbidea: beste zerbait atzitzen du, adibidez router baten orria."
+      "not_a_model_server": "Egiaztatu helbidea: beste zerbait atzitzen du, adibidez router baten orria.",
+      "loopback_unreachable": "127.0.0.1-ek eta localhost-ek Sibillo beraren hara eramaten dute, bere edukiontzietan exekutatzen dena. Hasi modelo-zerbitzaria sarean entzuteko moduan, eta erabili zure sareko ordenagailuaren helbidea, adibidez http://192.168.1.10:8000/v1.",
+      "model_refused": "Hornitzaileak eskaera ukatu du: xehetasun teknikoek arrazoia azaltzen dute. Baliteke kontuak kreditu gabe egotea edo modeloak tresnak onartzen ez izatea."
     },
     "editTitle": "Aldatu {{name}}",
     "editDescription": "Aldatu konexio hau. Helbide edo gako berri bat probatu egiten da gorde aurretik.",
@@ -342,17 +376,38 @@
     "newAddressKeyHint": "Helbide berri batek gakoa berriro behar du, edo kendu: uneko gakoa eman zitzaion helbidera bakarrik bidaltzen da.",
     "removeKey": "Kendu API gakoa",
     "contextWindow": "Testuinguru-leihoa",
-    "contextWindowHint": "Zerbitzari honetako modelo batek aldi berean irakurtzen duen token kopuru handiena. Ollaman, OLLAMA_CONTEXT_LENGTH-ek ezartzen du.",
+    "contextWindowHint": "Zerbitzari honetako modelo batek aldi bakoitzean irakur ditzakeen token kopuru handiena. Sibillo-ren argibideek eta tresnek 9.000 inguru hartzen dituzte, beraz, eman 32.768, ordenagailuak onartzen badu. Ollama-n, OLLAMA_CONTEXT_LENGTH-ekin ezartzen da.",
     "imageModels": "Irudiak ikusten dituzten modeloak",
     "imageModelsHint": "Zerbitzari honetako irudiak onartzen dituzten modeloen izenak, bata lerroko. Hauei bakarrik bidaltzen zaizkie erantsitako irudiak. Ollama zerbitzari batek berak esaten du.",
     "save": "Gorde",
-    "saved": "{{name}} gordeta dago"
+    "saved": "{{name}} gordeta dago",
+    "remoteProviders": "Urruneko hornitzaileak",
+    "remoteProvidersHint": "Hornitzailean exekutatzen diren modeloak. API gako bat behar duzu, eta erabiltzen duzunagatik hornitzaileari ordaintzen diozu.",
+    "localProviders": "Zure sarean",
+    "localProvidersHint": "Zure ordenagailu batean exekutatzen diren modeloak. Zerbitzariaren administratzaileak soilik gehi ditzake.",
+    "other": "OpenAI-rekin bateragarria den beste zerbitzari bat",
+    "another": "Aukeratu beste hornitzaile bat",
+    "addTitle": "Konektatu {{name}}",
+    "createKey": "Sortu API gako bat {{site}} webgunean",
+    "keyHint": "Itsatsi gakoa hemen. Sibillo-k zifratuta gordetzen du, eta {{name}}-ri soilik bidaltzen dio.",
+    "startCommand": "Hasi {{name}} zure sarean entzuteko moduan:",
+    "networkAddress": "Eman ordenagailu horren helbidea zure sarean, adibidez http://192.168.1.10:{{port}}/v1. Ez 127.0.0.1 eta ez localhost: Sibillo bere edukiontzietan exekutatzen da, eta haiek Sibillo beraren hara eramaten dute.",
+    "howto": {
+      "ollama": "Ollama aplikazioarekin, ezarri OLLAMA_HOST 0.0.0.0-ra eta OLLAMA_CONTEXT_LENGTH 32768-ra bere inguruneko aldagaietan, eta berrabiarazi.",
+      "dwarfstar": "--ctx-ek testuinguru-leihoa ezartzen du, Sibillo-k hortik irakurtzen duena. --batched-session-ek hainbat pertsonak aldi berean erabiltzea ahalbidetzen du.",
+      "lmstudio": "LM Studio-n, ireki Developer fitxa, hasi zerbitzaria eta aktibatu Serve on Local Network.",
+      "llamacpp": "--jinja-k modeloei tresnak deitzea ahalbidetzen die.",
+      "vllm": "Aukeratu zure modeloaren familiaren tresna-analizatzailea: hermes Qwen-erako da."
+    },
+    "answeredTool": "{{model}} modeloak erantzun du eta tresna bat deitu du.",
+    "answeredText": "{{model}} modeloak erantzun du, tresnarik deitu gabe: tresnarik gabe exekutatzen da."
   },
   "errors": {
     "title": "Zerbait gaizki joan da",
     "notFound": "Elkarrizketa hau ez da existitzen.",
     "dismiss": "Baztertu",
     "openSettings": "Ireki ezarpenak",
+    "model_unavailable": "Elkarrizketaren modeloa ezin da erabili. Aukeratu beste modelo bat mezu-koadroan, edo eskatu administratzaile bati Ezarpenetan konexioa egiaztatzeko.",
     "model_request_failed": "Modeloak eskaera baztertu du edo ez du erantzun. Saiatu berriro, edo aukeratu beste modelo bat mezu-koadroan.",
     "model_refused": "Modeloak ez du eskaera honi erantzun nahi izan. Berridatzi zure mezua, edo aukeratu beste modelo bat mezu-koadroan. Hau esan du:",
     "sandbox_unavailable": "Zure lan-eremua ezin izan da abiarazi. Saiatu berriro minutu batean; huts egiten jarraitzen badu, esan zerbitzariaren administratzaileari.",
@@ -362,7 +417,9 @@
     "network": "Zerbitzaria ezin da atzitu. Egiaztatu zure konexioa eta saiatu berriro.",
     "model_egress_refused": "Txat honen modeloa urrunekoa da, eta tokiko modeloak soilik onartzen dira, beraz, ez da ezer bidali. Aukeratu tokiko modelo bat mezu-koadroan.",
     "model_tool_misuse": "Modeloak bere tresnetako bat gaizki erabiltzen jarraitu zuen, eta ezin izan zuen jarraitu. Saiatu berriro, edo aukeratu beste modelo bat mezu-koadroan.",
-    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du."
+    "model_context_exceeded": "Modeloak tokirik agortu du erantzun aurretik: elkarrizketa ez dago bere testuinguru-leihoan. Hasi elkarrizketa berri bat edo aukeratu beste modelo bat. Elkarrizketa berri batek ere huts egiten badu, leihoa txikiegia da Sibillo-rentzat: eskatu administratzaile bati handitzeko modeloaren zerbitzarian eta konexioaren ezarpenetan, ahal bada 32.768 tokenera (Ollama-n, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Laguntzailea urrats askoren ondoren gelditu da, amaitu aurretik. Eskatu jarraitzeko, eta gelditu den lekutik jarraituko du.",
+    "budget_exhausted": "Administratzaile batek zuretzat ezarritako aurrekontua agortu da, beraz ez da ezer bidali. Eskatu handitzeko, edo itxaron hurrengo aldira arte."
   },
   "update": {
     "ready": "Sibilloren bertsio berri bat prest dago",
@@ -376,6 +433,7 @@
     "context": "Erabilitako testuingurua",
     "contextValue": "Testuingurua: {{used}} {{size}} tokenetatik · %{{percent}}",
     "page": "Erabilera",
+    "hint": "Zure eskaerek modeloetan zer erabili duten, eta administratzaile batek zuretzat ezarritako aurrekontutik zer geratzen den.",
     "title": "Erabilera",
     "noBudget": "Aurrekonturik ez: ezer ez dago mugatuta.",
     "usedOf": "{{used}} / {{limit}}",
@@ -454,6 +512,9 @@
     "title": "Laguntzailea",
     "hint": "Zure elkarrizketa berriak nola hasten diren. Elkarrizketa bakoitzak bere ezarpenetan alda ditzake.",
     "model": "Zure modelo lehenetsia",
+    "modelHint": "Zure elkarrizketa berrietan, denentzako lehenetsitako modeloa gainidazten du, zuk bat aukeratzen ez duzun bitartean.",
+    "tenantModel": "Denentzako lehenetsia: {{name}}",
+    "noTenantModel": "Denentzako lehenetsitako modelorik ez",
     "language": "Hizkuntza",
     "languageHint": "Laguntzaileak erantzuteko hizkuntza, zuk beste batean idazten ez baduzu edo hura eskatzen ez baduzu.",
     "languageOfMessages": "Zure mezuen hizkuntza",
@@ -574,6 +635,7 @@
     "handsFree": "Esku libre",
     "leave": "Irten esku libre modutik",
     "hint": "Sakatu botoia —edo entzungailuko edo autoaren hurrengo pistarako botoia— hitz egiten hasteko, eta berriro amaitu duzunean. Erantzun bakoitzaren ondoren, berriz entzuten du bere kabuz.",
+    "local": "Zure ahotsa zure sarean geratzen da.",
     "remote": "Zure ahotsa hona joaten da: {{connection}}.",
     "readAloud": "Irakurri ozen",
     "stopReading": "Utzi irakurtzeari",
@@ -616,7 +678,13 @@
     "request": {
       "internet": "Laguntzaileak internetera sartzeko baimena eskatzen du. Erantzun pantailan.",
       "other": "Eskaera bat dago zain pantailan: {{tool}}."
-    }
+    },
+    "left": "{{time}} inguru geratzen dira",
+    "leftAtLeast": "gutxienez {{time}} geratzen dira",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Orain arte irakurrita"
   },
   "approvals": {
     "title": "Onespena behar da",
@@ -636,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Laguntzaileak txat honetan beste nonbaitetik datorren edukia irakurri du, hala nola web orriak edo komandoen irteera, eta horrek zure datuak kanpora bidaltzera bideratu nahi izan dezake. Egiaztatu hau eskatu duzuna dela.",
       "tool_default": "Tresna honek beti galdetzen du exekutatu aurretik.",
+      "permission": "Administratzaile batek eskatu du tresna honek exekutatu aurretik zuri galdetzea.",
       "consequential": "Hau ezin da desegin, edo mundu errealean jarduten du, beraz, beti galdetzen du.",
       "device": "Zure gailuetara eta konektatutako zerbitzuetara egindako deiek beti galdetzen dute.",
       "task_proposal": "Laguntzaileak zeregina proposatzen du, edo zeregin baten aldaketa, bere kabuz exekutatzen dena, galdetu gabe egin ditzakeen deiekin. Irakurri onartu aurretik.",
@@ -647,10 +716,12 @@
       "approved": "Behin onartuta",
       "denied": "Ukatuta",
       "expired": "Iraungita",
+      "refused": "Administratzaile batek desaktibatuta",
       "inChat": "Txat honetan baimenduta",
       "forTurn": "Txanda honetarako baimenduta",
       "granted": "Zeregin honi baimenduta",
-      "not_granted": "Zeregin honi ez zaio baimenik eman"
+      "not_granted": "Zeregin honi ez zaio baimenik eman",
+      "reviewed": "Berrikusteko modeloak onartuta: irakurtzen soilik du"
     },
     "allowedInChat": "Txat honetan baimenduta",
     "allowedHint": "Laguntzaileak galdetu zuenean baimendu zenuena. Kendu eta berriro galdetuko du.",
@@ -666,6 +737,41 @@
       "untrusted": "Txat honek beste nonbaitetik datorren edukia du, hala nola web orriak edo komandoen irteera, eta horrek laguntzailea zure datuak kanpora bidaltzera bideratu nahi izan dezake. Egiaztatu hau eskatu duzuna dela.",
       "waiting": "Haren zain",
       "asked": "Laguntzaileak hori eskatzen du; bere erantzunak zergatia dio."
+    },
+    "details": "Xehetasunak",
+    "unknownDevice": "Zure gailuetako bat",
+    "review": {
+      "harmful": "Berrikusteko modeloaren ustez, deialdi honek kalte egin lezake. Irakurri arretaz baimendu aurretik.",
+      "changes": "Berrikusteko modeloaren ustez, deialdi honek zerbait aldatzen edo bidaltzen du."
+    },
+    "actions": {
+      "current_location": "Hartu bere kokapena {{device}} gailutik",
+      "take_photo": "Atera argazki bat {{device}} gailuaren kameraz",
+      "pick_file": "Hartu {{device}} gailuan aukeratzen duzun fitxategi bat",
+      "device_run_command": "Exekutatu agindu bat {{device}} gailuan",
+      "device_read_file": "Irakurri fitxategi bat {{device}} gailutik",
+      "device_write_file": "Idatzi fitxategi bat {{device}} gailuan",
+      "device_edit_file": "Aldatu fitxategi bat {{device}} gailuan",
+      "device_list_directory": "Zerrendatu karpeta bat {{device}} gailuan",
+      "device_find_files": "Bilatu fitxategiak {{device}} gailuan",
+      "device_search_text": "Bilatu testua {{device}} gailuko fitxategietan",
+      "run_command": "Exekutatu agindu bat ingurune isolatuan",
+      "start_command": "Hasi agindu bat ingurune isolatuan",
+      "said": "{{action}}; laguntzaileak dio: «{{said}}»",
+      "web_search": "Bilatu webean",
+      "read_page": "Irakurri web orri bat",
+      "propose_task": "Gorde bere kabuz exekutatzen den zeregin bat, zerrendatzen dituen baimenekin",
+      "update_task": "Aldatu zure zeregin bat, aldaketak zerrendatzen dituenarekin",
+      "save_skill": "Gorde {{name}} trebetasuna"
+    },
+    "destinations": {
+      "device": "Zure {{device}} gailua, eta ondoren laguntzailea",
+      "sandbox": "Elkarrizketaren ingurune isolatua",
+      "search": "Sibillo-ren bilaketa zerbitzua, bilatzaile publikoei galdetzen diena",
+      "page": "{{host}}, elkarrizketaren ingurune isolatutik",
+      "tasks": "Zure zereginak, baimenak eskatu gabe exekutatzen direnak",
+      "skills": "Zure trebetasunak, ondorengo elkarrizketei emanak",
+      "skillsReplacing": "Zure trebetasunak, ondorengo elkarrizketei emanak, izen horretako trebetasuna ordezkatuz"
     }
   },
   "permissions": {
@@ -683,6 +789,7 @@
     "fromTool": "Tresna honetarako ezarrita",
     "fromClass": "Hemendik: {{name}}",
     "save": "Gorde baimenak",
+    "lockedByAdmin": "Administratzaile batek desaktibatuta",
     "settings": {
       "default": "Lehenetsia",
       "allow": "Baimendu",
@@ -693,13 +800,18 @@
       "reads_private_data": "Zure datuak irakurtzen ditu",
       "ingests_untrusted": "Beste nonbaitetik datorren edukia irakurtzen du",
       "external_communication": "Datuak kanpora bidaltzen ditu",
-      "irreversible": "Ezin da desegin"
+      "irreversible": "Ezin da desegin",
+      "physical": "Mundu fisikoan jarduten du"
     }
   },
   "egress": {
     "title": "Tokiko modeloak soilik",
+    "hint": "Tokiko modeloak zure hardwarean exekutatzen dira: zure mezuak ez dira inoiz zure sare lokaletik ateratzen. Urruneko modeloak hornitzaile batean exekutatzen dira.",
     "own": "Erabili tokiko modeloak soilik",
     "ownHint": "Urruneko modeloak ez zaizkizu erabilgarri egongo, ahotsa barne, urrunetik dabilenean.",
+    "byTenant": "Administratzaile batek tokiko modeloak soilik aukeratu ditu denentzat.",
+    "byAdmin": "Administratzaile batek tokiko modeloak soilik aukeratu ditu zuretzat.",
+    "tenantHint": "Aktibatuta dagoenean, inork ezin du urruneko modelorik erabili: haien mezuak ez dira inoiz zure sare lokaletik ateratzen.",
     "everyone": "Denontzat tokiko modeloak soilik",
     "forUser": "Tokiko modeloak soilik",
     "forUserHint": "Erabiltzaile honek ezin ditu urruneko modeloak erabili. Ezin du desaktibatu; berak aukera dezake."
@@ -732,6 +844,7 @@
     "continueWith": "Jarraitu {{name}} bidez",
     "title": "Saioa hasi {{name}} bidez",
     "titleWithout": "Identitate-hornitzailea",
+    "hint": "Hasi saioa {{name}} bidez, zure beste zerbitzuetarako erabiltzen duzun kontuarekin, hemen pasahitza idatzi gabe.",
     "notLinked": "Lotu gabe",
     "notLinkedHint": "Lotu zure {{name}} kontua horrekin saioa hasteko. Zure pasahitza eta passkeyak lanean jarraituko dute.",
     "link": "Lotu zure {{name}} kontua",
@@ -811,6 +924,7 @@
   },
   "members": {
     "title": "Kideak",
+    "hint": "Sibillo erabiltzen duten pertsonak. Passkey-a zuen gailua galdu duen kide batek berriro hasi dezake saioa, zuk haren passkey-ak kendu ondoren.",
     "noPasskeys": "Passkeyik ez",
     "passkeys_one": "passkey bat",
     "passkeys_other": "{{count}} passkey",
@@ -832,7 +946,8 @@
     "initialPasswordHint": "Gutxienez 12 karaktere. Zuk eman behar diozu: hurrengo saioa hasterakoan aldatuko du.",
     "role": "Rola",
     "roles": {
-      "member": "Kidea"
+      "member": "Kidea",
+      "tenant_admin": "Administratzailea"
     },
     "manage": "Kudeatu {{username}}",
     "open": "Kudeatu",
@@ -845,6 +960,7 @@
     "stateDisabled": "Desaktibatuta: ezin du saioa hasi, baina bere datuak gordeta daude.",
     "disable": "Desaktibatu kontua",
     "enable": "Aktibatu kontua",
+    "lastAdmin": "Gutxienez administratzaile bat gaituta egon behar da.",
     "password": "Pasahitza",
     "passwordHint": "Ahaztu badu: hurrengo saioan pasahitz berri bat aukeratuko du, eta bere gailu guztietatik irten egingo da.",
     "reset": "Hasierako pasahitz berri bat eman",
@@ -982,6 +1098,8 @@
       "none": "Oraindik ez dago zerbitzaririk.",
       "noneHint": "MCP zerbitzari batek zerbitzu baten tresnak ekartzen dizkio laguntzaileari, hala nola zure egutegia, zure posta edo Home Assistant. Gehitu bat, konektatu zure kontua eta aukeratu erabil ditzakeen tresnak.",
       "add": "Gehitu zerbitzari bat",
+      "off": "Administratzaile batek MCP zerbitzariak itzali ditu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat gehitu.",
+      "denied": "Administratzaile batek MCP zerbitzariak kendu dizkizu: zure zerbitzariak ez dira erabiltzen, eta ezin da bat gehitu.",
       "tools": "Tresnak: {{tools}}",
       "noTools": "Oraindik ez da tresnarik aukeratu.",
       "events": "Gertaerak: {{events}}",
@@ -1022,6 +1140,7 @@
       "hint": "Bere helbideak Streamable HTTP erabiltzen du. Ondoren zure kontua konektatzen duzu, behar badu, eta bere tresnak aukeratzen dituzu.",
       "name": "Izena",
       "address": "Helbidea",
+      "addressHint": "Adibidez https://mcp.example.com/mcp, edo zure sare lokaleko helbide bat, instantziaren administratzaileak ireki duena, adibidez http://homeassistant.local:8123/api/mcp.",
       "prefix": "Aurrizkia",
       "prefixHint": "Izenetik proposatua: letra xeheak, digituak eta azpimarra bakarrak. Modeloak prefix__tool gisa ikusten ditu bere tresnak. Ezin da geroago aldatu.",
       "signIn": "Saio-hasiera",
@@ -1095,6 +1214,7 @@
       "allowed": "Kideek MCP zerbitzariak erabil ditzakete",
       "allowedHint": "Desaktibatuta, inoren zerbitzariak ez dira erabiltzen, eta ezin da bat ere gehitu.",
       "origins": "Barne-jatorriak",
+      "originsHint": "Zure sare lokaleko helbideak, non kide guztiek zerbitzari bat gehi dezaketen, adibidez Home Assistant-ena. Instantziaren administratzaileak soilik aldatzen ditu.",
       "noOrigins": "Bat ere ez: kideen zerbitzariek https helbide publikoak soilik atzitzen dituzte.",
       "origin": "Jatorria",
       "originHint": "Adibidez, http://homeassistant.local:8123: http edo https, ostalari bat eta ataka bat, eta besterik ez.",
@@ -1269,6 +1389,7 @@
   },
   "budget": {
     "title": "Aurrekontua",
+    "hint": "{{name}}-ren eskaerek erabiltzen dutenaren mugak: urruneko modeloek dirua kostatzen dute, tokikoek zure hardwarea, tokenetan zenbatuta. Aldia gauerdian hasten da, gailu honen ordu-zonaren arabera: {{zone}}.",
     "cost": "Kostu-muga ({{currency}})",
     "costHint": "Urrutiko ereduetan. Hutsik mugarik gabe.",
     "costPeriod": "Kostu-mugaren aldia",
@@ -1298,7 +1419,8 @@
       }
     },
     "until": "{{until}}-n berriro hasiko da.",
-    "warning": "{{share}} erabili duzu. {{until}}-n berriro hasiko da."
+    "warning": "{{share}} erabili duzu. {{until}}-n berriro hasiko da.",
+    "exhausted": "Administratzaile batek ezarritako aurrekontua agortuta dago: {{share}}. Ez da ezer gehiago bidaliko {{until}} arte."
   },
   "devices": {
     "title": "Gailuak",
@@ -1311,6 +1433,7 @@
     "lastSeen": "Azkenekoz ikusia: {{date}}",
     "neverConnected": "Oraindik ez da konektatu",
     "browserOn": "{{browser}}, {{os}} sisteman",
+    "someBrowser": "Arakatzailea",
     "battery": "Bateria {{level}}%",
     "batteryCharging": "Bateria {{level}}%, kargatzen",
     "rename": "Aldatu izena",
@@ -1400,8 +1523,29 @@
     "releasesHint": "Bertsio bakoitzak zer dakarren, bere konponketak eta eguneratu aurretik zer egin behar den.",
     "releases": "Argitalpenak eta aldaketen zerrenda",
     "privacyTitle": "Sibillok ez du inoiz eguneraketarik egiaztatzen",
+    "privacy": "Sibillo-k ez du bere kabuz bertsio berriak egiaztatzen: ez du ezer bidaltzen proiektura edo beste inori, zure pribatutasuna errespetatzeko. Egiaztatzea zure esku dago: begiratu argitalpenei noizbehinka, batez ere segurtasun-konponketei.",
     "howTitle": "Nola eguneratu",
     "how": "Zerbitzarian, instalazioaren karpetan:",
     "newCompose": "Argitalpen batek Compose fitxategi berria behar duenean, Sibillok ezer aldatu aurretik gelditzen da eta horren berri ematen du. Agindu honek fitxategi berria idazten du eta zure ezarpenak mantentzen ditu; ondoren, berriro abiarazi:"
+  },
+  "queue": {
+    "title": "Bidaltzeko zain",
+    "sendNow": "Bidali orain",
+    "remove": "Kendu",
+    "files_one": "{{count}} fitxategi",
+    "files_other": "{{count}} fitxategi"
+  },
+  "approvalMode": {
+    "title": "Tresna-deiak onartzea",
+    "hint": "Gailuetarako eta MCP zerbitzarietarako deiek, eta Galdetu gisa ezarrita dauden tresnen deiek onespena itxaroten dute. Berrikusteko modelo batek irakurtzen soilik dutenak baimendu ditzake.",
+    "ask": "Galdetu beti",
+    "askHint": "Onespena behar duen deialdi bakoitzak bere erabiltzailea itxaroten du.",
+    "review": "Onartu automatikoki irakurtzeko soilik diren deiak",
+    "reviewHint": "Berrikusteko modelo batek deialdi bakoitza aztertzen du lehenik. Irakurtzen soilik dutenak berehala exekutatzen dira; besteek erabiltzailea itxaroten dute, modeloak pentsatutakoarekin, eta kalte egin dezaketenentzat abisu bat.",
+    "model": "Berrikusteko modeloa",
+    "modelHint": "Berrikusitako deialdi guztiak modelo horri bidaltzen zaizkio: tokiko modelo batek sare lokalean mantentzen ditu.",
+    "defaultModel": "Lehenetsitako modeloa",
+    "useDefault": "Erabili lehenetsitako modeloa",
+    "warning": "Modelo bat engainatu daiteke aztertzen duenarekin, edo besterik gabe oker egon, eta onartzen dituen deialdiak inork begiratu gabe exekutatzen dira. Desegin ezin direnek edo mundu fisikoan eragiten dutenek, internetera sarbideek eta zereginek beti itxaroten dute beren erabiltzailea."
   }
 }

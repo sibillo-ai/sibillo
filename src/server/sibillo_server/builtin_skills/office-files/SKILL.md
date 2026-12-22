@@ -5,12 +5,12 @@ description: Use to read, change or make Word documents (.docx), Excel workbooks
 
 # Office files
 
-The sandbox's python3 has python-docx, openpyxl and python-pptx, and markitdown; there is no office
-suite. Install nothing.
+The sandbox's python3 has python-docx, openpyxl and python-pptx, and to-markdown is a command of its
+own; there is no office suite. Install nothing.
 
 ## Read one
 
-`markitdown file.docx` (or `.xlsx`, `.pptx`, `.html`) prints Markdown: the quickest way to read a
+`to-markdown file.docx` (or `.xlsx`, `.pptx`, `.html`) prints Markdown: the quickest way to read a
 document's text and tables. For cell values, formulas or a slide's shapes, use the libraries below.
 
 ## Word documents: python-docx
@@ -70,4 +70,4 @@ pandoc notes.md -o notes.pdf --pdf-engine=typst
 ```
 
 Layout does not survive conversion exactly. Spreadsheets and presentations convert only through
-markitdown, as Markdown.
+to-markdown, as Markdown.

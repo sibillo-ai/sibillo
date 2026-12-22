@@ -60,7 +60,7 @@ def _models(server: Server, token: str) -> dict[str, Any]:
 
 def _set_speech(server: Server, tenant: Tenant, settings: dict[str, Any]) -> dict[str, Any]:
     with server.client(tenant.model.admin_token) as client:
-        response = client.put("/tenant/speech", json=settings)
+        response = client.patch("/tenant/speech", json=settings)
     assert response.status_code == 200, response.text
     return body(response)
 
@@ -98,14 +98,14 @@ def test_connections_say_which_models_transcribe_and_which_speak(server: Server,
     assert _models(server, tenant.token)["speech"] == {"transcription": None, "speech": None}
 
 
-@pytest.mark.spec("API-006", "TEN-006")
+@pytest.mark.spec("API-005", "API-006", "TEN-006")
 def test_admins_choose_the_tenants_speech_models(server: Server, tenant: Tenant) -> None:
     chosen = {
         "transcription": {"connection_id": tenant.model.connection_id, "model": "test-transcribe"},
         "speech": {"connection_id": tenant.openrouter_id, "model": "test/voice", "voice": "nova"},
     }
     with server.client(tenant.token) as client:
-        assert_problem(client.put("/tenant/speech", json=chosen), 403, "permission.denied")
+        assert_problem(client.patch("/tenant/speech", json=chosen), 403, "permission.denied")
     with server.client(tenant.model.admin_token) as client:
         # Only a model of the matching kind, of one of the tenant's connections.
         for wrong in (
@@ -116,10 +116,17 @@ def test_admins_choose_the_tenants_speech_models(server: Server, tenant: Tenant)
             },
             {**chosen, "speech": {"connection_id": tenant.openrouter_id, "model": "test/unknown", "voice": "nova"}},
         ):
-            assert_problem(client.put("/tenant/speech", json=wrong), 422, "request.validation_failed")
+            assert_problem(client.patch("/tenant/speech", json=wrong), 422, "request.validation_failed")
     assert _set_speech(server, tenant, chosen) == chosen
     # Every member sees them.
     assert _models(server, tenant.token)["speech"] == chosen
+    # One of them alone: the other stays (API-005, ADR-0167).
+    assert _set_speech(server, tenant, {"speech": None}) == {**chosen, "speech": None}
+    assert _set_speech(server, tenant, {"speech": chosen["speech"]}) == chosen
+    assert _set_speech(server, tenant, {"transcription": None}) == {**chosen, "transcription": None}
+    assert _set_speech(server, tenant, {"transcription": chosen["transcription"]}) == chosen
+    with server.client(tenant.model.admin_token) as client:
+        assert_problem(client.patch("/tenant/speech", json={}), 422, "request.validation_failed")
     # Taken away, with null.
     assert _set_speech(server, tenant, {"transcription": None, "speech": None}) == {
         "transcription": None,
@@ -250,7 +257,7 @@ def test_another_tenants_connection_cannot_be_chosen(
     other = default_model.connect(create_account(database, create_tenant(database)).tenant_id)
     with server.client(tenant.model.admin_token) as client:
         foreign = {"transcription": {"connection_id": other.connection_id, "model": "test-transcribe"}, "speech": None}
-        assert_problem(client.put("/tenant/speech", json=foreign), 422, "request.validation_failed")
+        assert_problem(client.patch("/tenant/speech", json=foreign), 422, "request.validation_failed")
 
 
 @pytest.mark.spec("API-006", "UX-005")

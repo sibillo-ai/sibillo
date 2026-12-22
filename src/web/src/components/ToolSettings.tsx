@@ -263,10 +263,10 @@ function ApprovalModeGroup() {
   // The choice as last made, shown at once; what was stored again if it cannot be saved.
   const [saving, setSaving] = useState<ApprovalSettings | null>(null);
 
-  async function save(settings: ApprovalSettings) {
-    setSaving(settings);
+  async function save(settings: ApprovalSettings, changes: Partial<ApprovalSettings>) {
+    setSaving({ ...settings, ...changes });
     try {
-      const saved = unwrap(await api.PUT("/tenant/approvals", { body: settings }));
+      const saved = unwrap(await api.PATCH("/tenant/approvals", { body: changes }));
       queries.setQueryData(APPROVALS, saved);
       setSaving(saved);
       notify({ kind: "info", title: t("settings.saved") });
@@ -290,7 +290,7 @@ function ApprovalModeGroup() {
                 name={name}
                 value={mode}
                 checked={settings.mode === mode}
-                onChange={() => void save({ mode, model: settings.model })}
+                onChange={() => void save(settings, { mode })}
                 aria-labelledby={`${name}-${mode}`}
                 aria-describedby={`${name}-${mode}-hint`}
               />
@@ -309,13 +309,13 @@ function ApprovalModeGroup() {
           <Row wide title={t("approvalMode.model")} description={t("approvalMode.modelHint")}>
             <ModelSelect
               value={settings.model}
-              onChange={(choice) => void save({ mode: "review", model: choice })}
+              onChange={(choice) => void save(settings, { model: choice })}
               policy="tenant"
               label={t("approvalMode.model")}
               placeholder={t("approvalMode.defaultModel")}
             />
             {settings.model && (
-              <Button variant="ghost" size="sm" onClick={() => void save({ mode: "review", model: null })}>
+              <Button variant="ghost" size="sm" onClick={() => void save(settings, { model: null })}>
                 {t("approvalMode.useDefault")}
               </Button>
             )}
