@@ -21,7 +21,9 @@ The database is migrated before the API and the worker start. When a
 release needs a new Compose file, `migrate` stops before it changes
 anything and says so (OPS-012): `docker compose run --rm init` writes the
 new file, keeping `.env`, your search settings and the previous Compose file
-as `compose.yaml.previous`; then run `up` again. A checkout updates with
+as `compose.yaml.previous`; then run `up` again. When `up` ends with
+`service "migrate" didn't complete successfully`, Sibillo stays stopped, with
+its data as it was, and `docker compose logs migrate` says why. A checkout updates with
 `git pull` and `docker compose up --detach --build --wait`.
 
 From `0.1.0` on, any release updates to any later one with these two
@@ -87,13 +89,20 @@ version of Sibillo:
 1. Install as the [README](../../README.md#quick-start) says, with `init` and `up`,
    but without `setup`.
 2. In the new `.env`, replace `SIBILLO_BACKUP_KEY` with your saved key,
-   then put the archive into `backups/`.
+   then put the archive into `backups/`, as root, which owns the folder:
+   `sudo cp sibillo-20261106T030000Z.tar.age backups/`.
 3. Restore, then restart with the restored secret key:
 
 ```bash
 docker compose run --rm restore /backups/sibillo-20261106T030000Z.tar.age
 docker compose up --detach --wait
 ```
+
+The archive holds the secret key, but nothing else of `.env`: set again what
+you had changed there, such as `SIBILLO_PUBLIC_ORIGIN`, without which
+passkeys do not work, `SIBILLO_TRUSTED_PROXIES` or your identity provider.
+Everyone's accounts, connections and conversations are back; the archive's
+place in the last command is `/backups/`, where the container sees the folder.
 
 To bring back only one user's workspaces from an earlier archive, for example
 after something went wrong in them, in a running instance:

@@ -50,6 +50,17 @@ stays compatible within its major version (API-005).
   - the answer of a local model no longer waits for the conversation's title,
     which is asked for after it, without reasoning (CNV-006);
   - a slow first start is no longer taken for a failure (OPS-001).
+- What a power cut, a restore and a proxy need (ADR-0169), found by restoring,
+  updating and publishing Sibillo on clean machines:
+  - after a power cut, the sandbox driver checks again by itself what failed
+    as it started, instead of keeping Sibillo down until it is restarted
+    (SBX-015);
+  - the stream of an answer is never silent for more than 15 seconds, so that
+    a proxy does not cut an answer whose model is slow to start (API-004);
+  - a restore with the wrong backup key or path says what to correct
+    (OPS-006).
+- The guide gives nginx's whole configuration: with the one before, everyone
+  shared one limit of sign-in attempts and no machine of yours could connect.
 - The guides name the files of an installation made with `init`, such as
   `backups/`, and the network whose gateway a reverse proxy connects from;
   the README says how much memory Sibillo needs.

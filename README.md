@@ -138,7 +138,7 @@ docker compose up --detach --wait
 The database is migrated before Sibillo starts. When a release needs a new
 Compose file, `migrate` stops before it changes anything and says so:
 `docker compose run --rm init` writes the new file, keeping `.env`; then run
-`up` again. Read the [release notes](https://github.com/sibillo-ai/sibillo/releases)
+`up` again. `docker compose logs migrate` shows what it said. Read the [release notes](https://github.com/sibillo-ai/sibillo/releases)
 before updating, and see [Updates, backups and logs](docs/how-to/maintenance.md).
 
 </details>
@@ -160,7 +160,7 @@ example with restic: `restic -r sftp:nas:/backups/sibillo backup backups`.
 
 To restore into a fresh installation of the same version: install with
 `init` and `up` but without `setup`, put your saved key in the new `.env`
-and the archive in `backups/`, then:
+and the archive in `backups/` (with `sudo`: root owns the folder), then:
 
 ```bash
 docker compose run --rm restore /backups/sibillo-20261106T030000Z.tar.age
