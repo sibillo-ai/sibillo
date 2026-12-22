@@ -447,6 +447,11 @@ def test_hands_free_reads_the_answer_while_it_is_written_in_growing_pieces(
     # The reading starts while the answer is still being written.
     expect(button).to_have_attribute("data-voice-state", "reading", timeout=5_000)
     assert "Sentence 11 of the answer." not in page.get_by_role("main").inner_text()
+    # The app says it reads just before it asks for the first sound: give the request the time to arrive.
+    for _ in range(100):
+        if len(tenant.endpoint.speech("/audio/speech")) > earlier:
+            break
+        page.wait_for_timeout(50)
     first = tenant.endpoint.speech("/audio/speech")[earlier]
     assert "Sentence 0 of the answer." in str(first.body["input"])
     assert "Sentence 11" not in str(first.body["input"])
