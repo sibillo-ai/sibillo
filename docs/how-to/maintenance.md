@@ -37,14 +37,13 @@ migrated. An answer the assistant was writing when the update stopped the
 worker ends as interrupted: send the message again. A backup made by an
 earlier release restores into a later one, which migrates it.
 
-Until the first release, `0.1.0`, the database schema is rewritten instead
-of migrated (ADR-0071), and the alpha releases promise no upgrade from one
-to the next, nor to `0.1.0`: `migrate` refuses an alpha's database. After
-an update whose release notes say so, set the installation up again, which
+The alpha pre-releases before `0.1.0` do not update to it, and `migrate`
+refuses their database (ADR-0156). Set such an installation up again, which
 deletes its conversations, accounts and settings; `.env` and its secrets
 stay:
 
 ```bash
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env
 docker compose down --volumes
 docker compose up --detach --wait
 docker compose run --rm setup

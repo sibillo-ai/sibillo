@@ -10,6 +10,17 @@ stays compatible within its major version (API-005).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
+The first release. From here on, any release updates to any later one with
+`docker compose pull` and `docker compose up --detach --wait`, keeping its
+data (OPS-005).
+
+An installation of an alpha pre-release does not update to it: set it up
+again, as [the guide](docs/how-to/maintenance.md#updating) says. The
+migration notes below that speak of recreating the database or of migration
+0001 are for those installations only.
+
 ### Security
 
 - A security audit's findings, fixed in ADR-0116 to ADR-0132: untrusted
@@ -102,20 +113,20 @@ stays compatible within its major version (API-005).
 - A command run on one of your devices is labelled as one, never as a
   sandbox command (UX-003), and approval requests say what Sibillo's own
   tools do in the interface language (I18N-001).
-- The model-translated languages show this release's new texts in English
-  until they are translated again.
-
+- Every language has this release's new texts (I18N-002).
 - The app names no household, so that it reads the same for a family and
   for a small company (ADR-0158): the settings that apply to everyone are
   under **Everyone**, a tenant admin is an **Admin**, and local models run
-  on your own server instead of at home. The model-translated languages
-  show these texts in English until they are translated again.
+  on your own server instead of at home.
 - Migration notes: the public API's `EgressPolicies` names the tenant's
   policy `tenant` instead of `household`, and `PUT /tenant/egress-policy`
   is the operation `setTenantEgressPolicy`.
 
 ### Added
 
+- Installations follow the channel `stable`, which every release moves, so
+  that updating reaches every later version; `SIBILLO_VERSION` in `.env`
+  stays on one (OPS-012, ADR-0170).
 - A reviewing model for approvals (AGT-042, ADR-0164): in **Settings**,
   **Everyone**, then **Tool permissions**, an admin may choose **Auto-approve
   read-only calls** instead of **Always ask**, the default. A reviewing

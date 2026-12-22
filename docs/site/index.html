@@ -527,7 +527,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
       </div>
       <div class="term">
         <div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>your server</em></div>
-<pre><code><span class="l"><span class="c"># A directory for the installation</span></span><span class="l">mkdir sibillo &amp;&amp; cd sibillo</span><span class="l"> </span><span class="l"><span class="c"># Generate the Docker Compose file, and a .env with fresh random secrets</span></span><span class="l">docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env</span><span class="l"> </span><span class="l"><span class="c"># Download the images and start Sibillo</span></span><span class="l">docker compose up --detach --wait</span><span class="l"> </span><span class="l"><span class="c"># Name your tenant, such as your family or your company, and create its first administrator</span></span><span class="l">docker compose run --rm setup</span></code></pre>
+<pre><code><span class="l"><span class="c"># A directory for the installation</span></span><span class="l">mkdir sibillo &amp;&amp; cd sibillo</span><span class="l"> </span><span class="l"><span class="c"># Generate the Docker Compose file, and a .env with fresh random secrets</span></span><span class="l">docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env</span><span class="l"> </span><span class="l"><span class="c"># Download the images and start Sibillo</span></span><span class="l">docker compose up --detach --wait</span><span class="l"> </span><span class="l"><span class="c"># Name your tenant, such as your family or your company, and create its first administrator</span></span><span class="l">docker compose run --rm setup</span></code></pre>
       </div>
       <div class="steps">
         <div class="card">
@@ -566,7 +566,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
         <div class="body">
           <p>Each image is signed by the project's release workflow, with Sigstore. Verify it with cosign 3 or later; cosign 2 reads an older form of signatures, and finds none:</p>
           <div class="term">
-<pre><code><span class="l">cosign verify ghcr.io/sibillo-ai/server:alpha \</span><span class="l">  --certificate-oidc-issuer https://token.actions.githubusercontent.com \</span><span class="l">  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</span></code></pre>
+<pre><code><span class="l">cosign verify ghcr.io/sibillo-ai/server:stable \</span><span class="l">  --certificate-oidc-issuer https://token.actions.githubusercontent.com \</span><span class="l">  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'</span></code></pre>
           </div>
         </div>
       </details>

@@ -64,7 +64,7 @@ recent Compose plugin, in an empty directory:
 mkdir sibillo && cd sibillo
 
 # Generate the Docker Compose file, and a .env with fresh random secrets
-docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:stable sibillo_server init --output /config/.env
 
 # Download the images and start Sibillo
 docker compose up --detach --wait
@@ -113,13 +113,13 @@ from cosign 3 or later, checks it (cosign 2 reads an older form of
 signatures, and finds none):
 
 ```bash
-cosign verify ghcr.io/sibillo-ai/server:alpha \
+cosign verify ghcr.io/sibillo-ai/server:stable \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'
 ```
 
-Set `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to
-stay on one version.
+Set `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0`, to
+stay on one version; without it, updating brings the latest release.
 
 </details>
 
