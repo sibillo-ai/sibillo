@@ -76,14 +76,20 @@ class PullRequestPathsTest(unittest.TestCase):
             "dependabot/pip/pydantic-2.12": ("pyproject.toml", "uv.lock"),
             "dependabot/npm_and_yarn/src/web/react-19.3": ("src/web/package.json", "src/web/package-lock.json"),
             "dependabot/docker/deploy/python-3.13.10": ("deploy/images/server/Dockerfile", "deploy/compose.yaml"),
+            "dependabot/pip/deploy/images/sandbox/security-1": (
+                "deploy/images/sandbox/tools.in",
+                "deploy/images/sandbox/tools-requirements.txt",
+                "deploy/images/sandbox/reader-requirements.txt",
+            ),
         }
         for branch, paths in allowed.items():
             with self.subTest(branch=branch):
                 self.assertEqual(violations(branch, list(paths), author=bot), [])
         self.assertNotEqual(violations("dependabot/github_actions/x", ["tools/check_dco.py"], author=bot), [])
-        # Of deploy/, only the Dockerfiles of the images and the compose file (ADR-0121).
+        # Of deploy/, only Dockerfiles, the compose file and the sandbox's requirements (ADR-0121, ADR-0172).
         self.assertNotEqual(violations("dependabot/docker/x", ["deploy/.env.example"], author=bot), [])
         self.assertNotEqual(violations("dependabot/docker/x", ["deploy/images/server/entrypoint.sh"], author=bot), [])
+        self.assertNotEqual(violations("dependabot/pip/x", ["deploy/images/sandbox/to-markdown"], author=bot), [])
 
     def test_the_dependabot_type_is_only_for_pull_requests_that_dependabot_opened(self) -> None:
         # A branch named like Dependabot's, from anyone else, gets no type at all (ADR-0121).

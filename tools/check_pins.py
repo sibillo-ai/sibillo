@@ -1,4 +1,4 @@
-"""Check that images and tools are pinned by digest (REPO-012, ADR-0121).
+"""Check that images and tools are pinned by digest (REPO-012, ADR-0121, ADR-0172).
 
 Usage: python3 tools/check_pins.py [--root PATH]
 
@@ -13,7 +13,8 @@ Fails when:
   signature (ADR-0149);
 - an `image:` of deploy/compose.build.yaml is not built in the same block;
 - the web app's `packageManager` carries no hash;
-- Dependabot does not watch the actions, uv, npm and Docker.
+- Dependabot does not watch the actions, uv, npm and pip, or watches an
+  ecosystem for more than security updates, or does not group them.
 
 Read line by line, without a YAML library, like the other tools.
 """
@@ -33,7 +34,11 @@ FROM = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*(\S+)(?:\s+AS\s+(\S+))?", re.IGNOREC
 IMAGE = re.compile(r"^(\s*)image:\s*['\"]?([^'\"\s#]+)")
 CONTEXT = re.compile(r"^\s+([\w.-]+):\s*(?:service:|docker-image://|\S)")
 PACKAGE_MANAGER = re.compile(r"^[a-z]+@\d+\.\d+\.\d+\+sha(?:256|512)\.[0-9a-f]+$")
-ECOSYSTEMS = ("github-actions", "uv", "npm", "docker")
+# The ecosystems whose security updates Dependabot proposes; it has none for Docker (ADR-0172).
+ECOSYSTEMS = ("github-actions", "uv", "npm", "pip")
+ECOSYSTEM = re.compile(r"^\s*-\s+package-ecosystem:\s*['\"]?([\w-]+)")
+NO_VERSION_UPDATES = re.compile(r"^\s+open-pull-requests-limit:\s*0\s*(?:#.*)?$")
+SECURITY_GROUP = re.compile(r"^\s+applies-to:\s*['\"]?security-updates\b")
 
 
 def build_contexts(compose: list[str]) -> set[str]:
@@ -91,6 +96,32 @@ def compose_problems(compose: list[str], where: str, *, project_images: bool = T
     return found
 
 
+def dependabot_problems(lines: list[str]) -> list[str]:
+    """What keeps Dependabot from proposing only security updates, in one group for each ecosystem."""
+    where = ".github/dependabot.yml"
+    entries: list[tuple[str, list[str]]] = []
+    for line in lines:
+        match = ECOSYSTEM.match(line)
+        if match:
+            entries.append((match.group(1), []))
+        elif entries:
+            entries[-1][1].append(line)
+    watched = {ecosystem for ecosystem, _ in entries}
+    found = [
+        f"{where}: Dependabot does not watch {ecosystem} (REPO-012)"
+        for ecosystem in ECOSYSTEMS
+        if ecosystem not in watched
+    ]
+    for ecosystem, options in entries:
+        if not any(NO_VERSION_UPDATES.match(line) for line in options):
+            found.append(
+                f"{where}: {ecosystem} needs 'open-pull-requests-limit: 0', for security updates only (REPO-012)"
+            )
+        if not any(SECURITY_GROUP.match(line) for line in options):
+            found.append(f"{where}: {ecosystem} does not group its security updates (REPO-012)")
+    return found
+
+
 def _indent(line: str) -> int:
     return len(line) - len(line.lstrip())
 
@@ -112,16 +143,7 @@ def check(root: Path) -> list[str]:
         if not PACKAGE_MANAGER.match(str(manager)):
             found.append(f"src/web/package.json: packageManager {manager!r} carries no hash (REPO-012)")
     dependabot = root / ".github" / "dependabot.yml"
-    watched = (
-        set(re.findall(r"package-ecosystem:\s*['\"]?([\w-]+)", dependabot.read_text(encoding="utf-8")))
-        if (dependabot.exists())
-        else set[str]()
-    )
-    found += [
-        f".github/dependabot.yml: Dependabot does not watch {ecosystem} (REPO-012)"
-        for ecosystem in ECOSYSTEMS
-        if ecosystem not in watched
-    ]
+    found += dependabot_problems(dependabot.read_text(encoding="utf-8").splitlines() if dependabot.exists() else [])
     return found
 
 

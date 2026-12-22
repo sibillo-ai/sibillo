@@ -75,14 +75,32 @@ DEPENDABOT = """version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: uv
     directory: /
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /src/web
-  - package-ecosystem: docker
-    directories: [/deploy/images/*]
-  - package-ecosystem: docker-compose
-    directory: /deploy
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /deploy/images/sandbox
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 """
 
 
@@ -163,10 +181,25 @@ class CheckPinsTest(unittest.TestCase):
         self.assertProblem("packageManager", package={"name": "web", "packageManager": "pnpm@12.14.0"})
 
     def test_dependabot_watches_every_ecosystem(self) -> None:
-        for ecosystem in ("uv", "npm", "docker"):
+        for ecosystem in ("github-actions", "uv", "npm", "pip"):
             with self.subTest(ecosystem=ecosystem):
                 without = DEPENDABOT.replace(f"package-ecosystem: {ecosystem}\n", "package-ecosystem: other\n")
-                self.assertProblem(ecosystem, dependabot=without)
+                self.assertProblem(f"does not watch {ecosystem}", dependabot=without)
+
+    def test_dependabot_proposes_no_updates_of_versions(self) -> None:
+        for limit in ("", "    open-pull-requests-limit: 5\n"):
+            with self.subTest(limit=limit):
+                # Only the last entry, pip, breaks the rule: each entry is checked on its own.
+                head, _, tail = DEPENDABOT.rpartition("    open-pull-requests-limit: 0\n")
+                self.assertProblem("pip needs 'open-pull-requests-limit: 0'", dependabot=head + limit + tail)
+
+    def test_dependabot_groups_the_security_updates_of_each_ecosystem(self) -> None:
+        head, _, tail = DEPENDABOT.rpartition("applies-to: security-updates")
+        self.assertProblem("pip does not group", dependabot=head + "applies-to: version-updates" + tail)
+
+    def test_an_ecosystem_without_security_updates_is_refused(self) -> None:
+        docker = "  - package-ecosystem: docker\n    directory: /deploy/images/server\n"
+        self.assertProblem("docker needs", dependabot=DEPENDABOT + docker)
 
 
 if __name__ == "__main__":

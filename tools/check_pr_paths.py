@@ -76,6 +76,9 @@ POLICY: dict[str, tuple[str, ...]] = {
         "src/web/package-lock.json",
         "src/web/pnpm-lock.yaml",
         "deploy/images/*/Dockerfile",
+        # The Python packages of the sandbox image (ADR-0172).
+        "deploy/images/sandbox/*.in",
+        "deploy/images/sandbox/*-requirements.txt",
         "deploy/compose.yaml",
     ),
 }
