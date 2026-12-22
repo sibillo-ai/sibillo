@@ -1,7 +1,7 @@
 # The sandbox image (ADR-0053): where the agent's commands run, under gVisor.
 # It holds no credentials (SBX-008) and runs nothing until the driver execs
 # commands in it.
-FROM debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # Nothing a sandbox uses is left out (ADR-0080): package documentation, and
 # the GPU drivers that Debian's ffmpeg depends on but loads only with a GPU,
@@ -52,6 +52,10 @@ RUN case "${TARGETARCH:-amd64}" in \
         -o /tmp/typst.tar.xz \
     && echo "${sum}  /tmp/typst.tar.xz" | sha256sum -c - \
     && tar -xJf /tmp/typst.tar.xz -C /usr/local/bin --strip-components=1 "typst-${target}-unknown-linux-musl/typst" \
+    && mkdir -p /usr/share/doc/typst \
+    && tar -xJf /tmp/typst.tar.xz -C /usr/share/doc/typst --strip-components=1 \
+        "typst-${target}-unknown-linux-musl/LICENSE" "typst-${target}-unknown-linux-musl/NOTICE" \
+    && test -s /usr/share/doc/typst/LICENSE \
     && rm /tmp/typst.tar.xz
 # Pandoc's Typst template names no font unless asked, which Typst refuses: by
 # default, Typst's own Libertinus Serif, then the image's fonts. The build
@@ -75,7 +79,12 @@ RUN case "${TARGETARCH:-amd64}" in \
     && curl -fsSL "https://github.com/lightpanda-io/browser/releases/download/${LIGHTPANDA_RELEASE}/lightpanda-${target}-linux" \
         -o /usr/local/bin/lightpanda \
     && echo "${sum}  /usr/local/bin/lightpanda" | sha256sum -c - \
-    && chmod 0755 /usr/local/bin/lightpanda
+    && chmod 0755 /usr/local/bin/lightpanda \
+    && mkdir -p /usr/share/doc/lightpanda \
+    && echo "Lightpanda ${LIGHTPANDA_RELEASE}, unchanged; its source: https://github.com/lightpanda-io/browser/tree/${LIGHTPANDA_RELEASE}" \
+        > /usr/share/doc/lightpanda/SOURCE
+# Lightpanda is under the AGPL-3.0, as Sibillo is: the same text (REPO-015).
+COPY LICENSE /usr/share/doc/lightpanda/LICENSE
 ENV LIGHTPANDA_DISABLE_TELEMETRY=true
 
 # The Python of the agent's work, first on the PATH: office files, tables and

@@ -36,7 +36,7 @@ from pydantic_ai import RunContext, Tool, ToolReturn
 from pydantic_ai.capabilities import AbstractCapability, CombinedCapability
 from pydantic_ai.messages import ToolCallPart, WorkspaceRef
 from pydantic_ai.tools import ToolDefinition
-from pydantic_ai.workspaces import FileEntry, WorkspaceReadOnlyError, WorkspaceUnavailableError
+from pydantic_ai.workspaces import FileEntry, WorkspaceReadOnlyError, WorkspaceTimeoutError, WorkspaceUnavailableError
 from pydantic_ai_harness.skills import SkillDefinition, Skills
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
@@ -966,7 +966,9 @@ async def _download(driver: SandboxDriver, identity: Identity, source: Source) -
             reason = (result.stderr or result.stdout).strip().splitlines()[-1:] or ["the download failed"]
             raise errors.skill_import_failed(f"The source could not be downloaded: {reason[0][:300]}")
         return await _zipped(driver, backend.path, TRANSFER)
-    except WorkspaceTransferError as error:
+    except WorkspaceTimeoutError as error:
+        raise errors.skill_import_failed("The source could not be downloaded: it took too long.") from error
+    except (WorkspaceTransferError, WorkspaceUnavailableError) as error:
         raise errors.ApiError(503, "sandbox.unavailable", "The sandbox is unavailable") from error
     finally:
         await workspace_request(driver, identity, sandbox_id, "DELETE")

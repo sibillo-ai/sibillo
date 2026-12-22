@@ -1,5 +1,7 @@
 # The sandbox image is built from nothing in the repository ...
 *
+# ... but the text of the AGPL, for the browser (REPO-015) ...
+!LICENSE
 # ... and the page reader.
 !deploy/images/sandbox/sibillo-read-page
 !deploy/images/sandbox/reader-requirements.txt

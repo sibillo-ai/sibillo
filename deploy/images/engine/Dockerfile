@@ -11,7 +11,7 @@
 
 # gVisor, one release from its official repository, pinned and verified by
 # checksum (SBX-017). The package holds `runsc` and the programs it runs with.
-FROM debian:13.2-slim@sha256:4bcb9db66237237d03b55b969271728dd3d955eaaa254b9db8a3db94550b1885 AS gvisor
+FROM debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS gvisor
 ARG TARGETARCH
 ARG GVISOR_RELEASE=20261116.0
 ARG GVISOR_SHA256_AMD64=495796a56d811a43ea218bd0af3d89ea471df1cbd684edcb21c4a00356caeb1e
@@ -45,6 +45,8 @@ RUN mkdir /.engine \
 FROM docker:29.10.0-dind@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
 COPY --from=gvisor /gvisor/usr/bin/runsc /usr/local/bin/runsc
 COPY --from=gvisor /gvisor/usr/bin/gvisor-bin /usr/local/bin/gvisor-bin
+# gVisor is under the Apache License 2.0 (REPO-015).
+COPY --from=gvisor /usr/share/common-licenses/Apache-2.0 /usr/share/doc/gvisor/LICENSE
 COPY --from=sandbox /.engine /sandbox
 # Docker's own overlay2 store, not containerd's: importing the sandbox image
 # then writes it once rather than twice, and the engine is ready about ten
