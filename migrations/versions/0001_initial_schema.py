@@ -8,7 +8,7 @@ ADR-0094, ADR-0106, ADR-0144, ADR-0145, ADR-0152). Roles and the database itself
 created before any migration, by the initialization of the contract. Until the first release,
 this one migration is rewritten whenever the contract changes (ADR-0071).
 
-Revision ID: 0001
+Revision ID: 0001_first_release
 Revises:
 """
 
@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from alembic import op
 
-revision = "0001"
+revision = "0001_first_release"
 down_revision = None
 branch_labels = None
 depends_on = None
