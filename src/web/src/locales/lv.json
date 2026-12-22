@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Jaunai adresei atkal vajadzīga atslēga, vai arī noņem to: pašreizējā atslēga tiek sūtīta tikai tai adresei, kurai tā tika dota.",
     "removeKey": "Noņemt API atslēgu",
     "contextWindow": "Konteksta logs",
-    "contextWindowHint": "Lielākais tokenu skaits, ko šī servera modelis nolasa vienlaikus. Ollama to nosaka OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeļi, kas redz attēlus",
     "imageModelsHint": "Šī servera modeļu nosaukumi, kas pieņem attēlus, viens katrā rindā. Tikai šiem tiek sūtīti attēli, ko pievieno. Ollama serveris to norāda pats.",
     "save": "Saglabāt",

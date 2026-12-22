@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Helbide berri batek gakoa berriro behar du, edo kendu: uneko gakoa eman zitzaion helbidera bakarrik bidaltzen da.",
     "removeKey": "Kendu API gakoa",
     "contextWindow": "Testuinguru-leihoa",
-    "contextWindowHint": "Zerbitzari honetako modelo batek aldi berean irakurtzen duen token kopuru handiena. Ollaman, OLLAMA_CONTEXT_LENGTH-ek ezartzen du.",
     "imageModels": "Irudiak ikusten dituzten modeloak",
     "imageModelsHint": "Zerbitzari honetako irudiak onartzen dituzten modeloen izenak, bata lerroko. Hauei bakarrik bidaltzen zaizkie erantsitako irudiak. Ollama zerbitzari batek berak esaten du.",
     "save": "Gorde",

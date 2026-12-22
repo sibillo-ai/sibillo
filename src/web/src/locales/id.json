@@ -337,7 +337,6 @@
     "newAddressKeyHint": "Alamat baru memerlukan kunci lagi, atau hapus kuncinya: kunci saat ini hanya dikirim ke alamat tujuan saat kunci itu diberikan.",
     "removeKey": "Hapus kunci API",
     "contextWindow": "Jendela konteks",
-    "contextWindowHint": "Jumlah token terbanyak yang dibaca model dari server ini sekaligus. Di Ollama, ini diatur oleh OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Model yang bisa melihat gambar",
     "imageModelsHint": "Nama model di server ini yang menerima gambar, satu per baris. Hanya model ini yang dikirimi gambar yang kamu lampirkan. Server Ollama menyebutkannya sendiri.",
     "save": "Simpan",

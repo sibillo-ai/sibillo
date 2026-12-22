@@ -352,7 +352,6 @@
     "newAddressKeyHint": "Nová adresa potřebuje klíč znovu, nebo ho odeber: současný klíč se posílá jen na adresu, pro kterou byl zadán.",
     "removeKey": "Odebrat API klíč",
     "contextWindow": "Kontextové okno",
-    "contextWindowHint": "Nejvíce tokenů, které model tohoto serveru přečte najednou. U Ollamy se nastavuje pomocí OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modely, které vidí obrázky",
     "imageModelsHint": "Názvy modelů tohoto serveru, které přijímají obrázky, jeden na řádek. Jen těmto se posílají obrázky, které přiložíš. Server Ollama to oznámí sám.",
     "save": "Uložit",

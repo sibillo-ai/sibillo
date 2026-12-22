@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Een nieuw adres heeft de sleutel opnieuw nodig, of verwijder hem: de huidige sleutel wordt alleen naar het adres gestuurd waarvoor hij is gegeven.",
     "removeKey": "De API-sleutel verwijderen",
     "contextWindow": "Contextvenster",
-    "contextWindowHint": "Het maximum aantal tokens dat een model van deze server in één keer leest. Bij Ollama wordt dit ingesteld met OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modellen die afbeeldingen zien",
     "imageModelsHint": "De namen van de modellen van deze server die afbeeldingen accepteren, één per regel. Alleen naar deze worden de afbeeldingen gestuurd die je toevoegt. Een Ollama-server zegt het zelf.",
     "save": "Opslaan",

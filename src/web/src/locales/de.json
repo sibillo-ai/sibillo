@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Bei einer neuen Adresse brauchst du den Schlüssel erneut, oder entferne ihn: Der aktuelle Schlüssel wird nur an die Adresse gesendet, für die er angegeben wurde.",
     "removeKey": "API-Schlüssel entfernen",
     "contextWindow": "Kontextfenster",
-    "contextWindowHint": "So viele Tokens liest ein Modell dieses Servers auf einmal. Bei Ollama wird es über OLLAMA_CONTEXT_LENGTH festgelegt.",
     "imageModels": "Modelle, die Bilder sehen",
     "imageModelsHint": "Die Namen der Modelle dieses Servers, die Bilder annehmen, eines pro Zeile. Nur ihnen werden die Bilder geschickt, die du anhängst. Ein Ollama-Server sagt es selbst.",
     "save": "Speichern",

@@ -362,7 +362,6 @@
     "newAddressKeyHint": "Mae angen yr allwedd eto ar gyfer cyfeiriad newydd, neu ei thynnu: anfonir yr allwedd bresennol yn unig i'r cyfeiriad y rhoddwyd hi ar ei gyfer.",
     "removeKey": "Tynnu'r allwedd API",
     "contextWindow": "Ffenestr gyd-destun",
-    "contextWindowHint": "Y nifer mwyaf o docynnau y mae model o'r gweinydd hwn yn eu darllen ar un tro. Ar Ollama, fe'i gosodir gan OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modelau sy'n gweld delweddau",
     "imageModelsHint": "Enwau modelau'r gweinydd hwn sy'n derbyn delweddau, un ar bob llinell. Dim ond y rhain sy'n cael y delweddau rwyt ti'n eu hatodi. Mae gweinydd Ollama yn ei ddweud ei hun.",
     "save": "Cadw",

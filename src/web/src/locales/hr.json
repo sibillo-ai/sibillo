@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Nova adresa traži ponovni unos ključa ili njegovo uklanjanje: trenutni ključ šalje se samo na adresu za koju je unesen.",
     "removeKey": "Ukloni API ključ",
     "contextWindow": "Kontekstni prozor",
-    "contextWindowHint": "Najveći broj tokena koje model s ovog poslužitelja pročita odjednom. Kod Olle to postavlja OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeli koji vide slike",
     "imageModelsHint": "Nazivi modela s ovog poslužitelja koji prihvaćaju slike, jedan u svakom retku. Samo se njima šalju slike koje priložite. Ollama to navodi sama.",
     "save": "Spremi",

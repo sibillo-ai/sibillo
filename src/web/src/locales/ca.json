@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Una adreça nova necessita la clau un altre cop, o treu-la: la clau actual només s'envia a l'adreça per a la qual es va donar.",
     "removeKey": "Treu la clau de l'API",
     "contextWindow": "Finestra de context",
-    "contextWindowHint": "El nombre màxim de tokens que un model d'aquest servidor llegeix alhora. A Ollama, es defineix amb OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Models que veuen imatges",
     "imageModelsHint": "Els noms dels models d'aquest servidor que accepten imatges, un per línia. Només a aquests s'envien les imatges que adjuntes. Un servidor Ollama ho diu ell mateix.",
     "save": "Desa",

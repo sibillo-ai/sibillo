@@ -102,6 +102,7 @@ from sibillo_server.gateway import (
     connection_failure,
     connection_model,
     model_reference,
+    provider_settings,
     readable_text,
     record_status,
     record_usage,
@@ -339,6 +340,8 @@ _ENCODERS: dict[str, AGUIEventStream[Any, Any]] = {}
 _WRITTEN: dict[str, int] = {}
 # The title request of each first run executing in this process, until announced (CNV-006).
 _TITLES: dict[str, asyncio.Task[str | None]] = {}
+# Set once the run has its answer: a local model is asked for the title only then (ADR-0168).
+_ANSWERED: dict[str, asyncio.Event] = {}
 # Title requests that go on after their run ended, held until they end (ADR-0146).
 _LATE_TITLES: set[asyncio.Task[str | None]] = set()
 
@@ -384,6 +387,8 @@ async def _handle_events(ctx: RunContext[RunDeps], events: AsyncIterable[AgentSt
 async def _announce_title(run_id: str) -> None:
     """Name the conversation on the run's stream, if its title request ended; or else let the request go on
     without the run, which does not wait for it (CNV-006, ADR-0073, ADR-0146)."""
+    if (answered := _ANSWERED.pop(run_id, None)) is not None:
+        answered.set()
     request = _TITLES.pop(run_id, None)
     if request is None:
         return
@@ -810,8 +815,9 @@ async def _execute(
     async for event in encoder.before_stream():
         await _write(run.run_id, _encoded(event))
     if run.parent_run_id is None and not run.temporary:
-        # The title is asked for alongside the answer, from the first message (CNV-006, ADR-0073);
-        # the step's place in the workflow is taken here, before the agent's.
+        # The title is asked for alongside the answer, from the first message (CNV-006, ADR-0073), or after it
+        # when the model is local (ADR-0168); the step's place in the workflow is taken here, before the agent's.
+        _ANSWERED[run.run_id] = asyncio.Event()
         _TITLES[run.run_id] = asyncio.create_task(_title(run, replace(deps, emit=None)))
     # A message that answers the requests may come with images too (CNV-021, ADR-0160).
     plain = ((run.answers is None and not run.approvals) or bool(run.user_text)) and run.event is None
@@ -851,6 +857,7 @@ async def _execute(
         await _notify(identity, run, "run_failed", followed)
         return False
     except BaseException:
+        _ANSWERED.pop(run.run_id, None)
         if (title := _TITLES.pop(run.run_id, None)) is not None:
             title.cancel()
         raise
@@ -1169,6 +1176,8 @@ TITLE_PROMPT = (
     " Answer with the title only, without quotes.\n\n"
 )
 TITLE_CHARS = 80
+# Room for a model that reasons whatever it is asked, and no more (ADR-0168).
+TITLE_TOKENS = 1000
 TITLE_INPUT_CHARS = 2000
 
 
@@ -1176,14 +1185,14 @@ TITLE_INPUT_CHARS = 2000
 async def _title(run: RunWorkflowInput, deps: RunDeps) -> str | None:
     """Name an untitled conversation after its first message, by its own model; the title, if stored."""
     try:
-        return await _name_conversation(run, deps)
+        return await _name_conversation(run, deps, _ANSWERED.get(run.run_id))
     except Exception as error:
         # A title is a courtesy: whatever goes wrong, the run it goes with is unaffected.
         logger.warning("run %s got no title: %s", run.run_id, _error_code(error))
         return None
 
 
-async def _name_conversation(run: RunWorkflowInput, deps: RunDeps) -> str | None:
+async def _name_conversation(run: RunWorkflowInput, deps: RunDeps, answered: asyncio.Event | None) -> str | None:
     async with transaction(_engine(), deps.identity) as connection:
         title = (
             await connection.execute(
@@ -1193,11 +1202,18 @@ async def _name_conversation(run: RunWorkflowInput, deps: RunDeps) -> str | None
     if title != "":
         return None
     model = await connection_model(deps, uuid.UUID(run.connection_id), run.model)
+    # A server of your own may answer one request at a time: the answer goes first (ADR-0168).
+    if deps.location == "local" and answered is not None:
+        await answered.wait()
     # Not asked for once the budget is used up: the conversation stays without a title (MOD-004, ADR-0145).
     await budgets.check(deps.engine, deps.identity, deps.location)
+    settings = provider_settings(deps.connection_kind)
+    settings["max_tokens"] = TITLE_TOKENS
+    if deps.reasons is not False:
+        settings["thinking"] = False
     response = await model.request(
         [ModelRequest(parts=[UserPromptPart(TITLE_PROMPT + run.user_text[:TITLE_INPUT_CHARS])])],
-        None,
+        settings,
         ModelRequestParameters(),
     )
     await record_usage(deps, uuid.uuid5(deps.run_id, "title"), response, "title")

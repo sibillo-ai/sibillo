@@ -352,7 +352,6 @@
     "newAddressKeyHint": "Nov naslov zahteva ponoven vnos ključa, ali pa ključ odstrani: trenutni ključ se pošlje le na naslov, za katerega je bil dan.",
     "removeKey": "Odstrani API ključ",
     "contextWindow": "Kontekstno okno",
-    "contextWindowHint": "Največje število žetonov, ki jih model tega strežnika prebere naenkrat. Pri Ollami ga določa OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeli, ki vidijo slike",
     "imageModelsHint": "Imena modelov tega strežnika, ki sprejemajo slike, po eno na vrstico. Samo tem se pošljejo slike, ki jih priložiš. Strežnik Ollama to sporoči sam.",
     "save": "Shrani",

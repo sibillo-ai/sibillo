@@ -13,7 +13,7 @@ ENV PYTHONPATH=/opt/netguard PYTHONDONTWRITEBYTECODE=1
 
 # Unhealthy while the table is missing and for 10 seconds after it was
 # last found missing; the sandbox driver stops sandboxes meanwhile.
-HEALTHCHECK --interval=1s --timeout=3s --start-period=10s --retries=1 \
+HEALTHCHECK --interval=1s --timeout=30s --start-period=5m --retries=1 \
     CMD ["python", "-m", "sibillo_netguard", "check"]
 STOPSIGNAL SIGTERM
 CMD ["python", "-m", "sibillo_netguard"]

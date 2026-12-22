@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Anwani mpya inahitaji ufunguo tena, au uondoe: ufunguo wa sasa hutumwa tu kwa anwani uliyopewa.",
     "removeKey": "Ondoa ufunguo wa API",
     "contextWindow": "Dirisha la muktadha",
-    "contextWindowHint": "Idadi kubwa ya tokeni ambazo modeli ya seva hii husoma kwa wakati mmoja. Kwenye Ollama, huwekwa na OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeli zinazoona picha",
     "imageModelsHint": "Majina ya modeli za seva hii zinazokubali picha, moja kwa mstari. Ni hizi tu zinazotumwa picha unazoambatanisha. Seva ya Ollama hujitaja yenyewe.",
     "save": "Hifadhi",

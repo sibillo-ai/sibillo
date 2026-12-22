@@ -337,7 +337,6 @@
     "newAddressKeyHint": "Địa chỉ mới cần nhập lại khóa, hoặc hãy xóa khóa: khóa hiện tại chỉ được gửi tới địa chỉ mà nó được cấp cho.",
     "removeKey": "Xóa khóa API",
     "contextWindow": "Cửa sổ ngữ cảnh",
-    "contextWindowHint": "Số token tối đa mà một mô hình của máy chủ này đọc trong một lần. Trên Ollama, giá trị này do OLLAMA_CONTEXT_LENGTH quy định.",
     "imageModels": "Mô hình đọc được hình ảnh",
     "imageModelsHint": "Tên các mô hình của máy chủ này có nhận hình ảnh, mỗi dòng một tên. Chỉ những mô hình này mới được gửi hình ảnh bạn đính kèm. Máy chủ Ollama tự khai báo điều này.",
     "save": "Lưu",

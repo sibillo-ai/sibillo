@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Kailangan ng bagong address ang key muli, o alisin ito: ipinapadala ang kasalukuyang key sa address lang kung saan ito ibinigay.",
     "removeKey": "Alisin ang API key",
     "contextWindow": "Context window",
-    "contextWindowHint": "Ang pinakamaraming token na binabasa ng isang model ng server na ito nang sabay. Sa Ollama, itinatakda ito ng OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mga model na nakakakita ng larawan",
     "imageModelsHint": "Ang mga pangalan ng model ng server na ito na tumatanggap ng larawan, isa bawat linya. Sila lang ang binibigyan ng mga larawang ikinakabit mo. Sinasabi ito mismo ng Ollama server.",
     "save": "I-save",

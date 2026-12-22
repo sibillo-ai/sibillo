@@ -337,7 +337,6 @@
     "newAddressKeyHint": "새 주소에는 키를 다시 입력해야 해요. 아니면 키를 제거하세요. 현재 키는 지정된 주소로만 전송돼요.",
     "removeKey": "API 키 제거",
     "contextWindow": "컨텍스트 창",
-    "contextWindowHint": "이 서버의 모델이 한 번에 읽는 최대 토큰 수예요. Ollama에서는 OLLAMA_CONTEXT_LENGTH로 설정해요.",
     "imageModels": "이미지를 인식하는 모델",
     "imageModelsHint": "이 서버에서 이미지를 받는 모델의 이름을 한 줄에 하나씩 입력하세요. 첨부한 이미지는 이 모델에만 전송돼요. Ollama 서버는 스스로 알려줘요.",
     "save": "저장",

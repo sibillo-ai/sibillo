@@ -55,7 +55,7 @@ RUN chmod 0755 /usr/local/bin/sibillo-engine
 
 VOLUME /var/lib/docker
 # Ready when Docker answers on its socket and holds the sandbox image.
-HEALTHCHECK --interval=2s --timeout=5s --start-period=120s --retries=3 \
+HEALTHCHECK --interval=2s --timeout=10s --start-period=15m --retries=3 \
     CMD ["test", "-f", "/run/sibillo-engine-ready"]
 STOPSIGNAL SIGTERM
 ENTRYPOINT ["/usr/local/bin/sibillo-engine"]

@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Yeni bir adres için anahtarı yeniden girmen gerekir; ya da anahtarı kaldır: mevcut anahtar yalnızca verildiği adrese gönderilir.",
     "removeKey": "API anahtarını kaldır",
     "contextWindow": "Bağlam penceresi",
-    "contextWindowHint": "Bu sunucudaki bir modelin tek seferde okuyabileceği en fazla token. Ollama'da OLLAMA_CONTEXT_LENGTH ile ayarlanır.",
     "imageModels": "Görselleri gören modeller",
     "imageModelsHint": "Bu sunucunun görselleri kabul eden modellerinin adları, her satırda bir tane. Yalnızca bunlara eklediğin görseller gönderilir. Bir Ollama sunucusu bunu kendisi söyler.",
     "save": "Kaydet",

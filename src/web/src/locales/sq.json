@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Një adresë e re kërkon përsëri çelësin, ose hiqe: çelësi aktual dërgohet vetëm në adresën për të cilën është dhënë.",
     "removeKey": "Hiq çelësin API",
     "contextWindow": "Dritarja e kontekstit",
-    "contextWindowHint": "Numri më i madh i tokenëve që një model i këtij serveri lexon njëherësh. Në Ollama, vendoset nga OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modele që shohin imazhe",
     "imageModelsHint": "Emrat e modeleve të këtij serveri që pranojnë imazhe, një për rresht. Vetëm këtyre u dërgohen imazhet që bashkëngjit. Një server Ollama e thotë vetë.",
     "save": "Ruaj",

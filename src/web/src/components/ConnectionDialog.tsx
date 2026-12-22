@@ -7,7 +7,7 @@ import { useNotify } from "../notices";
 import { type ConnectionKind, PROVIDERS, type ProviderInfo, providerOf, siteOf } from "../providers";
 import { Badge, Button, Checkbox, cx, Dialog, FormField, Group, Notice, Radio, TextArea, TextInput } from "../ui";
 
-const DEFAULT_CONTEXT_WINDOW = 8192;
+const DEFAULT_CONTEXT_WINDOW = 32768;
 type Status = Schemas["ConnectionStatus"];
 
 /** A provider's mark: two letters of its name on a tile, never its logo (UX-051). */

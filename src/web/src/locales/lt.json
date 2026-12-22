@@ -352,7 +352,6 @@
     "newAddressKeyHint": "Naujam adresui raktas vėl reikalingas – arba jį pašalink: dabartinis raktas siunčiamas tik tam adresui, kuriam buvo duotas.",
     "removeKey": "Pašalinti API raktą",
     "contextWindow": "Konteksto langas",
-    "contextWindowHint": "Daugiausia žetonų, kiek šio serverio modelis perskaito vienu metu. Ollama atveju jį nustato OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeliai, atpažįstantys vaizdus",
     "imageModelsHint": "Šio serverio modelių, priimančių vaizdus, pavadinimai, po vieną eilutėje. Tik jiems siunčiami tavo pridėti vaizdai. Ollama serveris tai nurodo pats.",
     "save": "Išsaugoti",

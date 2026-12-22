@@ -352,7 +352,6 @@
     "newAddressKeyHint": "Nowy adres wymaga ponownego podania klucza — albo usuń klucz: obecny klucz jest wysyłany tylko na adres, dla którego go podano.",
     "removeKey": "Usuń klucz API",
     "contextWindow": "Okno kontekstu",
-    "contextWindowHint": "Maksymalna liczba tokenów, jaką model tego serwera czyta naraz. W Ollama ustawia ją OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modele, które widzą obrazy",
     "imageModelsHint": "Nazwy modeli tego serwera, które przyjmują obrazy, po jednej w wierszu. Tylko do nich trafiają obrazy, które załączasz. Serwer Ollama podaje to sam.",
     "save": "Zapisz",

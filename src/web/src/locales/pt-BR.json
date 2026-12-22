@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Um novo endereço exige a chave de novo, ou remova a chave: a chave atual é enviada apenas para o endereço para o qual foi dada.",
     "removeKey": "Remover a chave de API",
     "contextWindow": "Janela de contexto",
-    "contextWindowHint": "O máximo de tokens que um modelo deste servidor lê de uma vez. No Ollama, isso é definido por OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modelos que enxergam imagens",
     "imageModelsHint": "Os nomes dos modelos deste servidor que aceitam imagens, um por linha. Só eles recebem as imagens que você anexar. Um servidor Ollama informa isso sozinho.",
     "save": "Salvar",

@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Uusi osoite tarvitsee avaimen uudelleen, tai poista se: nykyinen avain lähetetään vain sille osoitteelle, jota varten se on annettu.",
     "removeKey": "Poista API-avain",
     "contextWindow": "Konteksti-ikkuna",
-    "contextWindowHint": "Suurin määrä tokeneita, jotka tämän palvelimen malli lukee kerralla. Ollamassa se asetetaan OLLAMA_CONTEXT_LENGTH-ympäristömuuttujalla.",
     "imageModels": "Mallit, jotka näkevät kuvia",
     "imageModelsHint": "Tämän palvelimen mallien nimet, jotka hyväksyvät kuvia, yksi per rivi. Vain näille lähetetään liittämäsi kuvat. Ollama-palvelin kertoo sen itse.",
     "save": "Tallenna",

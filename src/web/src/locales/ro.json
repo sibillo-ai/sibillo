@@ -347,7 +347,6 @@
     "newAddressKeyHint": "O adresă nouă are nevoie din nou de cheie, sau elimină-o: cheia actuală este trimisă doar la adresa pentru care a fost dată.",
     "removeKey": "Elimină cheia API",
     "contextWindow": "Fereastră de context",
-    "contextWindowHint": "Numărul maxim de tokenuri pe care le citește un model al acestui server deodată. Pe Ollama, este setat de OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modele care văd imagini",
     "imageModelsHint": "Numele modelelor acestui server care acceptă imagini, câte unul pe linie. Doar acestora le sunt trimise imaginile pe care le atașezi. Un server Ollama spune asta singur.",
     "save": "Salvează",

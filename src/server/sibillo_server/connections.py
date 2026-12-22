@@ -50,6 +50,8 @@ from sibillo_server.gateway import (
     cost_of,
     provider_model,
     provider_settings,
+    record_served_window,
+    served_window,
     set_status,
 )
 from sibillo_server.providers import Provider, catalog_model, provider
@@ -77,7 +79,7 @@ DETAIL_CHARS = 2000
 REFRESH_SECONDS = 24 * 3600
 TESTS_PER_MINUTE = 20
 # The context window of a server's models until its admin sets it (ADR-0073).
-DEFAULT_CONTEXT_WINDOW = 8192
+DEFAULT_CONTEXT_WINDOW = 32768
 TOKENS_PER_PRICE = Decimal(1_000_000)
 # Recognizing an Ollama server, and asking it about its models (MOD-019, ADR-0093); asking a local server
 # about the window and abilities of its models (ADR-0159).
@@ -811,14 +813,17 @@ def server_root(base_url: str) -> str:
 ollama_root = server_root
 
 
-async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.Server | None, list[ListedModel]]:
-    """Whether the server is Ollama, and then its chat models' tools and reasoning (MOD-019, ADR-0093).
+async def recognize(
+    target: Target, models: list[ListedModel], asked: str | None = None
+) -> tuple[schemas.Server | None, list[ListedModel], int | None]:
+    """Whether the server is Ollama, and then its chat models' tools and reasoning, and the window it runs the
+    model `asked` with, which its request loaded (MOD-019, ADR-0093, ADR-0168).
 
     Only what the server answers in time is used: anything else leaves the
     server unrecognized, or a model's capabilities unknown, as before.
     """
     if target.kind not in ("ollama", "openai_compatible"):
-        return None, models
+        return None, models, None
     root = ollama_root(target.base_url)
     headers = _headers(target)
     limit = httpx.Timeout(OLLAMA_SECONDS, connect=OLLAMA_SECONDS)
@@ -828,7 +833,7 @@ async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.
             answer = response.json() if response.status_code == 200 else None
             version = cast(dict[str, Any], answer).get("version") if isinstance(answer, dict) else None
             if not isinstance(version, str) or not version:
-                return None, models
+                return None, models, None
             gate = asyncio.Semaphore(OLLAMA_SHOWS_AT_ONCE)
 
             async def show(listed: ListedModel) -> ListedModel:
@@ -852,9 +857,10 @@ async def recognize(target: Target, models: list[ListedModel]) -> tuple[schemas.
                 )
 
             shown_models = list(await asyncio.gather(*(show(listed) for listed in models)))
+            window = None if asked is None else await served_window(client, root, asked, headers)
     except (httpx.HTTPError, ValueError):
-        return None, models
-    return schemas.Server(product="ollama", version=version[:100]), shown_models
+        return None, models, None
+    return schemas.Server(product="ollama", version=version[:100]), shown_models, window
 
 
 @dataclass(frozen=True)
@@ -863,6 +869,8 @@ class Listing:
     models: list[ListedModel]
     server: schemas.Server | None
     probe: Probe
+    # The window an Ollama server runs the asked model with.
+    served_window: int | None = None
 
 
 async def listing(target: Target, *, ask: bool = True, preferred: str | None = None) -> Listing:
@@ -871,8 +879,8 @@ async def listing(target: Target, *, ask: bool = True, preferred: str | None = N
     test, models, probed = await probe(target, ask=ask, preferred=preferred)
     if not test.passed:
         return Listing(test, models, None, probed)
-    server, models = await recognize(target, models)
-    return Listing(test, models, server, probed)
+    server, models, window = await recognize(target, models, probed.asked)
+    return Listing(test, models, server, probed, window)
 
 
 async def record_test(engine: AsyncEngine, identity: Identity, target: Target, probed: Probe) -> None:
@@ -909,14 +917,11 @@ async def record_test(engine: AsyncEngine, identity: Identity, target: Target, p
         )
 
 
-async def store_models(
-    connection: AsyncConnection,
-    tenant_id: uuid.UUID,
-    connection_id: uuid.UUID,
-    models: list[ListedModel],
-    server: schemas.Server | None = None,
+async def store_listing(
+    connection: AsyncConnection, tenant_id: uuid.UUID, connection_id: uuid.UUID, listed: Listing
 ) -> None:
-    """Replace the models of a connection with those just listed, and record its server (MOD-019).
+    """Replace the models of a connection with those just listed, and record its server and the window it runs
+    the asked model with (MOD-019, ADR-0168).
 
     Whether a model calls tools, once a test found it, stays known until its
     provider says otherwise (MOD-025).
@@ -929,7 +934,7 @@ async def store_models(
         )
     }
     await connection.execute(text("DELETE FROM connection_models WHERE connection_id = :id"), {"id": connection_id})
-    for position, listed in enumerate(models, start=1):
+    for position, model in enumerate(listed.models, start=1):
         await connection.execute(
             text(
                 "INSERT INTO connection_models (tenant_id, connection_id, model, name, position, context_window, tools,"
@@ -942,19 +947,19 @@ async def store_models(
             {
                 "tenant_id": tenant_id,
                 "connection_id": connection_id,
-                "model": listed.model,
-                "name": listed.name,
+                "model": model.model,
+                "name": model.name,
                 "position": position,
-                "context_window": listed.context_window,
-                "tools": listed.tools if listed.tools is not None else learned.get(listed.model),
-                "reasoning": listed.reasoning,
-                "images": listed.images,
-                "kind": listed.kind,
-                "voices": None if listed.voices is None else list(listed.voices),
-                "input_price": listed.input_price,
-                "cached_input_price": listed.cached_input_price,
-                "output_price": listed.output_price,
-                "currency": listed.currency,
+                "context_window": model.context_window,
+                "tools": model.tools if model.tools is not None else learned.get(model.model),
+                "reasoning": model.reasoning,
+                "images": model.images,
+                "kind": model.kind,
+                "voices": None if model.voices is None else list(model.voices),
+                "input_price": model.input_price,
+                "cached_input_price": model.cached_input_price,
+                "output_price": model.output_price,
+                "currency": model.currency,
             },
         )
     await connection.execute(
@@ -964,10 +969,12 @@ async def store_models(
         ),
         {
             "id": connection_id,
-            "product": None if server is None else server.product,
-            "version": None if server is None else server.version,
+            "product": None if listed.server is None else listed.server.product,
+            "version": None if listed.server is None else listed.server.version,
         },
     )
+    if listed.probe.asked is not None and listed.served_window is not None:
+        await record_served_window(connection, tenant_id, connection_id, listed.probe.asked, listed.served_window)
 
 
 async def _default_if_none(
@@ -1017,9 +1024,8 @@ async def create_connection(
         preferred = await _preferred(connection, None)
     listed = await listing(target, preferred=preferred)
     await record_test(engine, identity, target, listed.probe)
-    test, models, server = listed.test, listed.models, listed.server
-    if not test.passed:
-        raise _refused(test, identity)
+    if not listed.test.passed:
+        raise _refused(listed.test, identity)
     connection_id = uuid7()
     try:
         async with transaction(engine, identity) as connection:
@@ -1037,16 +1043,16 @@ async def create_connection(
                     "kind": body.kind,
                     "base_url": target.base_url,
                     "location": location,
-                    # A remote provider says each model's window; a server's, until the admin says, is 8192
-                    # where the server does not say (ADR-0073, ADR-0159).
+                    # A remote provider says each model's window; a server's, until the admin says, is 32768
+                    # where the server does not say (ADR-0168, ADR-0159).
                     "context_window": None if target.provider.remote else body.context_window or DEFAULT_CONTEXT_WINDOW,
                     "image_models": body.image_models or [],
                     "key": None if body.api_key is None else encrypt(secret, connection_id, body.api_key),
                     "private_network": target.private_network,
                 },
             )
-            await store_models(connection, identity.tenant_id, connection_id, models, server)
-            await _default_if_none(connection, connection_id, body.kind, models)
+            await store_listing(connection, identity.tenant_id, connection_id, listed)
+            await _default_if_none(connection, connection_id, body.kind, listed.models)
             await set_status(connection, identity.tenant_id, connection_id, None)
             return await _read(connection, connection_id)
     except DBAPIError as error:
@@ -1121,8 +1127,7 @@ async def update_connection(
     target = replace(target, location=location_after)
     if location_after == "local" and not target.private_network:
         raise errors.invalid("/location", "local_needs_instance_admin")
-    models: list[ListedModel] | None = None
-    server: schemas.Server | None = None
+    listed: Listing | None = None
     if "base_url" in present or "api_key" in present:
         _LIMIT.take(identity.tenant_id)
         async with transaction(engine, identity) as connection:
@@ -1131,7 +1136,6 @@ async def update_connection(
         await record_test(engine, identity, target, listed.probe)
         if not listed.test.passed:
             raise _refused(listed.test, identity)
-        models, server = listed.models, listed.server
     changes: dict[str, object] = {}
     if "name" in present:
         changes["name"] = body.name
@@ -1156,9 +1160,9 @@ async def update_connection(
                 )
                 if result.rowcount == 0:
                     raise errors.not_found()
-            if models is not None:
-                await store_models(connection, identity.tenant_id, connection_id, models, server)
-                await _default_if_none(connection, connection_id, row.kind, models)
+            if listed is not None:
+                await store_listing(connection, identity.tenant_id, connection_id, listed)
+                await _default_if_none(connection, connection_id, row.kind, listed.models)
                 await set_status(connection, identity.tenant_id, connection_id, None)
             return await _read(connection, connection_id)
     except DBAPIError as error:
@@ -1190,7 +1194,7 @@ async def test_connection(
     await record_test(engine, identity, target, listed.probe)
     async with transaction(engine, identity) as connection:
         if listed.test.passed:
-            await store_models(connection, identity.tenant_id, connection_id, listed.models, listed.server)
+            await store_listing(connection, identity.tenant_id, connection_id, listed)
             await _default_if_none(connection, connection_id, target.kind, listed.models)
         # The test says whether the connection works (MOD-024).
         await set_status(connection, identity.tenant_id, connection_id, listed.test.reason)
@@ -1365,7 +1369,7 @@ async def _refresh_stale(engine: AsyncEngine, identity: Identity, secret: bytes)
             logger.info("the models of connection %s could not be listed: %s", row.id, listed.test.reason)
             continue
         async with transaction(engine, acting) as connection:
-            await store_models(connection, identity.tenant_id, row.id, listed.models, listed.server)
+            await store_listing(connection, identity.tenant_id, row.id, listed)
 
 
 _REFRESHING: set[asyncio.Task[None]] = set()

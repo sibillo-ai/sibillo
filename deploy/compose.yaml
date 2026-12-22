@@ -84,8 +84,9 @@ services:
     healthcheck:
       test: ["CMD", "pg_isready", "--username", "postgres", "--dbname", "sibillo"]
       interval: 2s
-      timeout: 5s
+      timeout: 10s
       retries: 30
+      start_period: 5m
     networks: [internal]
     restart: unless-stopped
 
@@ -143,6 +144,7 @@ services:
       interval: 3s
       timeout: 10s
       retries: 40
+      start_period: 5m
 
   worker:
     <<: *server
@@ -210,6 +212,7 @@ services:
       interval: 3s
       timeout: 10s
       retries: 60
+      start_period: 5m
     networks: [internal]
     restart: unless-stopped
 
@@ -229,8 +232,9 @@ services:
     healthcheck:
       test: ["CMD", "test", "-f", "/backups/status.json"]
       interval: 2s
-      timeout: 5s
+      timeout: 10s
       retries: 30
+      start_period: 5m
 
   # Restores an archive: `docker compose run --rm restore /backups/FILE` (OPS-006).
   restore:
@@ -270,6 +274,7 @@ services:
       interval: 3s
       timeout: 10s
       retries: 40
+      start_period: 5m
     networks: [search]
     restart: unless-stopped
 

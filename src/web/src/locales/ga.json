@@ -357,7 +357,6 @@
     "newAddressKeyHint": "Teastaíonn an eochair arís le seoladh nua, nó bain í: ní sheoltar an eochair reatha ach chuig an seoladh ar tugadh í dó.",
     "removeKey": "Bain an eochair API",
     "contextWindow": "Fuinneog comhthéacs",
-    "contextWindowHint": "An líon is mó token a léann múnla den fhreastalaí seo in aon iarraidh amháin. Ar Ollama, socraítear le OLLAMA_CONTEXT_LENGTH é.",
     "imageModels": "Múnlaí a fheiceann íomhánna",
     "imageModelsHint": "Ainmneacha mhúnlaí an fhreastalaí seo a ghlacann íomhánna, ceann ar gach líne. Ní sheoltar na híomhánna a cheanglaíonn tú ach chuig na cinn seo. Insíonn freastalaí Ollama féin é.",
     "save": "Sábháil",

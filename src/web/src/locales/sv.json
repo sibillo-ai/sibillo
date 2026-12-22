@@ -342,7 +342,6 @@
     "newAddressKeyHint": "En ny adress kräver nyckeln igen, eller ta bort den: den nuvarande nyckeln skickas bara till adressen den angavs för.",
     "removeKey": "Ta bort API-nyckeln",
     "contextWindow": "Kontextfönster",
-    "contextWindowHint": "Det högsta antal tokens som en modell på den här servern läser samtidigt. I Ollama ställs det in med OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeller som ser bilder",
     "imageModelsHint": "Namnen på den här serverns modeller som tar emot bilder, en per rad. Bilderna du bifogar skickas bara till dessa. En Ollama-server säger det själv.",
     "save": "Spara",

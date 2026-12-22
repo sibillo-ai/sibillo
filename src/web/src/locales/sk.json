@@ -352,7 +352,6 @@
     "newAddressKeyHint": "Nová adresa znova potrebuje kľúč, alebo ho odstráň: aktuálny kľúč sa posiela len na adresu, pre ktorú bol zadaný.",
     "removeKey": "Odstrániť API kľúč",
     "contextWindow": "Kontextové okno",
-    "contextWindowHint": "Maximálny počet tokenov, ktorý model tohto servera prečíta naraz. V prípade Ollama ho nastavuje OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modely, ktoré vidia obrázky",
     "imageModelsHint": "Názvy modelov tohto servera, ktoré prijímajú obrázky, každý na samostatnom riadku. Len týmto modelom sa posielajú obrázky, ktoré priložíš. Server Ollama to oznámi sám.",
     "save": "Uložiť",

@@ -337,7 +337,6 @@
     "newAddressKeyHint": "換新位址時需要重新輸入金鑰，或將它移除：目前的金鑰只會傳送給當初設定的位址。",
     "removeKey": "移除 API 金鑰",
     "contextWindow": "上下文視窗",
-    "contextWindowHint": "這台伺服器的模型一次最多讀取的 token 數。在 Ollama 上由 OLLAMA_CONTEXT_LENGTH 設定。",
     "imageModels": "能看懂圖片的模型",
     "imageModelsHint": "這台伺服器中可接受圖片的模型名稱，每行一個。只有這些模型會收到你附加的圖片。Ollama 伺服器會自行回報。",
     "save": "儲存",

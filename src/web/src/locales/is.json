@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Ný slóð þarf lykilinn aftur, eða fjarlægðu hann: núverandi lykill er aðeins sendur á slóðina sem hann var gefinn fyrir.",
     "removeKey": "Fjarlægja API-lykilinn",
     "contextWindow": "Samhengisgluggi",
-    "contextWindowHint": "Fjöldi tákna sem líkan á þessum netþjóni les í einu. Hjá Ollama er hann stilltur með OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Líkön sem sjá myndir",
     "imageModelsHint": "Nöfn líkana á þessum netþjóni sem taka við myndum, eitt í hverri línu. Aðeins þeim eru sendar myndirnar sem þú hengir við. Ollama-netþjónn segir það sjálfur.",
     "save": "Vista",

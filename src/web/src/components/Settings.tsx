@@ -371,7 +371,7 @@ function ServedWindows({ connection, models }: { connection: Connection; models:
           <li key={model.model}>{t("settings.servedWindow", { model: model.name, served: number(model.served_context_window ?? 0), configured: number(configured) })}</li>
         ))}
       </ul>
-      <p className="mt-1 text-ink-2">{t("settings.servedWindowFix", { configured: number(configured) })}</p>
+      <p className="mt-1 text-ink-2">{t("settings.servedWindowFix", { configured })}</p>
     </Notice>
   );
 }

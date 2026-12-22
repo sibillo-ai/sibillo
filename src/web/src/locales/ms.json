@@ -337,7 +337,6 @@
     "newAddressKeyHint": "Alamat baharu memerlukan kunci itu semula, atau buangkannya: kunci semasa hanya dihantar ke alamat yang ia diberikan.",
     "removeKey": "Buang kunci API",
     "contextWindow": "Tetingkap konteks",
-    "contextWindowHint": "Bilangan token maksimum yang dibaca oleh model pelayan ini sekali gus. Pada Ollama, ia ditetapkan oleh OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Model yang melihat imej",
     "imageModelsHint": "Nama model pelayan ini yang menerima imej, satu setiap baris. Hanya model ini dihantar imej yang anda lampirkan. Pelayan Ollama memberitahunya sendiri.",
     "save": "Simpan",

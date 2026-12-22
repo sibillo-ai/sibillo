@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Az új címhez újra meg kell adni a kulcsot, vagy törölni kell: a jelenlegi kulcsot csak ahhoz a címhez küldjük el, amelyhez megadtad.",
     "removeKey": "API-kulcs eltávolítása",
     "contextWindow": "Kontextusablak",
-    "contextWindowHint": "A szerver modelljei egyszerre legfeljebb ennyi tokent olvasnak be. Ollamánál ezt az OLLAMA_CONTEXT_LENGTH szabályozza.",
     "imageModels": "Képeket látó modellek",
     "imageModelsHint": "A szerver azon modelljeinek neve, amelyek fogadnak képeket, soronként egy. Csak ezeknek küldjük el a csatolt képeidet. Az Ollama szerver ezt maga jelzi.",
     "save": "Mentés",

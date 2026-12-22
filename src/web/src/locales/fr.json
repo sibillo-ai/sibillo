@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Une nouvelle adresse exige de saisir à nouveau la clé, ou retire-la : la clé actuelle n'est envoyée qu'à l'adresse pour laquelle elle a été fournie.",
     "removeKey": "Supprimer la clé API",
     "contextWindow": "Fenêtre de contexte",
-    "contextWindowHint": "Le nombre maximal de tokens qu'un modèle de ce serveur lit à la fois. Sur Ollama, elle est définie par OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modèles qui voient les images",
     "imageModelsHint": "Les noms des modèles de ce serveur qui acceptent les images, un par ligne. Seuls ceux-ci reçoivent les images que tu joins. Un serveur Ollama le dit lui-même.",
     "save": "Enregistrer",

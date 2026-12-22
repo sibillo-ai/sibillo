@@ -342,7 +342,6 @@
     "newAddressKeyHint": "Uue aadressi puhul tuleb võti uuesti sisestada või see eemaldada: praegust võtit saadetakse ainult aadressile, mille jaoks see anti.",
     "removeKey": "Eemalda API võti",
     "contextWindow": "Kontekstiaken",
-    "contextWindowHint": "Suurim arv tokeneid, mida selle serveri mudel korraga loeb. Ollama puhul määrab selle OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mudelid, mis näevad pilte",
     "imageModelsHint": "Selle serveri mudelite nimed, mis võtavad vastu pilte, üks rea kohta. Ainult neile saadetakse sinu lisatud pildid. Ollama server teatab seda ise.",
     "save": "Salvesta",

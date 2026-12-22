@@ -337,7 +337,6 @@
     "newAddressKeyHint": "新しいアドレスにはキーをもう一度入力するか、キーを削除してください。現在のキーは、それが設定されたアドレスにのみ送信されます。",
     "removeKey": "APIキーを削除",
     "contextWindow": "コンテキストウィンドウ",
-    "contextWindowHint": "このサーバーのモデルが一度に読み込む最大トークン数です。OllamaではOLLAMA_CONTEXT_LENGTHで設定します。",
     "imageModels": "画像を認識できるモデル",
     "imageModelsHint": "このサーバーで画像を受け付けるモデルの名前を、1行に1つずつ入力します。添付した画像はこれらのモデルにのみ送信されます。Ollamaサーバーでは自動で判定されます。",
     "save": "保存",

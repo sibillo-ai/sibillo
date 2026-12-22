@@ -357,7 +357,6 @@
     "newAddressKeyHint": "Indirizz ġdid jeħtieġ iċ-ċavetta mill-ġdid, jew neħħiha: iċ-ċavetta attwali tintbagħat biss lill-indirizz li ngħatat għalih.",
     "removeKey": "Neħħi ċ-ċavetta API",
     "contextWindow": "Tieqa tal-kuntest",
-    "contextWindowHint": "L-akbar numru ta' tokens li mudell ta' dan is-server jaqra f'daqqa. Fuq Ollama, jiġi stabbilit minn OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mudelli li jaraw l-immaġini",
     "imageModelsHint": "L-ismijiet tal-mudelli ta' dan is-server li jaċċettaw l-immaġini, wieħed f'kull linja. Lil dawn biss jintbagħtu l-immaġini li twaħħal. Server Ollama jgħidha hu stess.",
     "save": "Salva",

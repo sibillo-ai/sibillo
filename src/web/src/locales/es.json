@@ -347,7 +347,6 @@
     "newAddressKeyHint": "Una dirección nueva necesita la clave otra vez, o quítala: la clave actual solo se envía a la dirección para la que se dio.",
     "removeKey": "Quitar la clave de API",
     "contextWindow": "Ventana de contexto",
-    "contextWindowHint": "El máximo de tokens que un modelo de este servidor lee de una vez. En Ollama se configura con OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modelos que ven imágenes",
     "imageModelsHint": "Los nombres de los modelos de este servidor que aceptan imágenes, uno por línea. Solo a estos se les envían las imágenes que adjuntas. Un servidor Ollama lo dice él mismo.",
     "save": "Guardar",
