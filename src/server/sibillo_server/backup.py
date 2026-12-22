@@ -454,11 +454,24 @@ async def schedule(configuration: BackupConfiguration) -> None:
 
 def _unpack(configuration: BackupConfiguration, archive: Path, folder: Path) -> Path:
     """Decrypt and unpack `archive` into `folder`, checking every entry against the manifest; the contents."""
+    if not archive.is_file():
+        raise BackupError(
+            f"there is no archive at {archive}: put it into the backup folder, `backups/` unless SIBILLO_BACKUP_DIR "
+            "says otherwise, and name it as /backups/sibillo-DATE.tar.age"
+        )
     identity = folder / "identity"
     identity.write_text(configuration.backup_key.strip() + "\n")
     identity.chmod(0o600)
     plain = folder / "archive.tar"
-    _tool(["age", "--decrypt", "--identity", str(identity), "--output", str(plain), str(archive)])
+    try:
+        _tool(["age", "--decrypt", "--identity", str(identity), "--output", str(plain), str(archive)])
+    except BackupError as error:
+        if "no identity matched" in str(error):
+            raise BackupError(
+                "the archive was made with another backup key: set SIBILLO_BACKUP_KEY in .env to the key of the "
+                "installation that made it"
+            ) from error
+        raise
     identity.unlink()
     try:
         return check_plain_archive(plain, configuration.backup_key, folder / "contents")

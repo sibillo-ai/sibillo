@@ -13,6 +13,7 @@ socket the two share (SBX-025, ADR-0113, ADR-0114).
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import os
@@ -20,6 +21,7 @@ import re
 import secrets
 import shutil
 import subprocess
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -36,6 +38,8 @@ logger = logging.getLogger("sibillo.sandboxd")
 
 SUPPORTED_ARCHITECTURES = frozenset({"x86_64", "aarch64"})
 MONITOR_INTERVAL_SECONDS = 2.0
+# How often what failed as the driver started is checked again (ADR-0169).
+VERIFY_INTERVAL_SECONDS = 10.0
 _RELEASE = re.compile(r"release-(\d{8})\.(\d+)")
 # The canary connects to an address of the host on the sandbox bridge and to
 # a private address: a dropped SYN times out, a reachable host refuses or accepts.
@@ -116,6 +120,7 @@ class Isolation:
         self.configuration = configuration
         self.sandboxes = sandboxes
         self.state = IsolationState()
+        self._verified_at = 0.0
         sandboxes.egress_in_place = self.check_egress
 
     async def _runtime_path(self) -> str | None:
@@ -158,7 +163,9 @@ class Isolation:
             await container.wait(timeout=60)
             return "".join(await container.log(stdout=True, stderr=True))
         finally:
-            await container.delete(force=True)
+            # An engine still settling may be removing it already: what the probe said stands (ADR-0169).
+            with contextlib.suppress(DockerError):
+                await container.delete(force=True)
 
     async def check_platform(self) -> None:
         """Linux on x86_64 or arm64, with cgroup v2; no hardware virtualization needed (OPS-002, OPS-009)."""
@@ -308,7 +315,25 @@ class Isolation:
         await self.check_egress()
         await self.run_canary()
         await self.check_disks()
+        self._verified_at = time.monotonic()
         logger.info("isolation: %s", json.dumps(self.state.health()))
+
+    async def verify_again(self) -> None:
+        """Check again what is not verified, so that a failure that passes, as while the engine settles after a
+        power cut, needs nobody to restart the driver (SBX-015, ADR-0169)."""
+        if time.monotonic() - self._verified_at >= VERIFY_INTERVAL_SECONDS:
+            if not self.state.platform.ok:
+                await self.check_platform()
+            # A release that was read and is too old changes only with the engine's image.
+            if not self.state.isolation_runtime.ok:
+                await self.check_runtime()
+            if not self.state.disks.ok:
+                await self.check_disks()
+            self._verified_at = time.monotonic()
+        if not self.state.canary.ok:
+            await self.run_canary()
+        if self.state.ready:
+            logger.info("isolation verified: %s", json.dumps(self.state.health()))
 
     async def monitor(self) -> None:
         """Follow the network guard; stop sandboxes when it fails, and re-verify when it recovers."""
@@ -321,8 +346,8 @@ class Isolation:
                     stopped = await self.sandboxes.stop_all()
                     if stopped:
                         logger.warning("egress rules missing: stopped %d sandboxes", stopped)
-                elif not self.state.canary.ok:
-                    await self.run_canary()
+                elif not self.state.ready:
+                    await self.verify_again()
                 await self.sandboxes.stop_idle()
                 await self.sandboxes.reap_files()
             except Exception:
