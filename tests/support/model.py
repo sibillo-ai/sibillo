@@ -52,6 +52,8 @@ last user message:
   request that quotes the message after text of its own, as the request for
   the conversation's title does, waits that many seconds first, so that the
   title arrives after the run ends (ADR-0146);
+- the request for a conversation's title is answered with its first words,
+  `Echo: Write a title of at most six words` (CNV-006);
 - anything else streams `Echo: <message>`.
 
 The command tool is found among the tools the request offers, by its name or
@@ -498,6 +500,9 @@ def _handler(model: ModelServer) -> type[BaseHTTPRequestHandler]:
                     time.sleep(float(seconds))
                 else:
                     last = script
+            if last.startswith("Write a title"):
+                # A title echoes only the start of its request, not the words that name parts of the app.
+                last = last.partition(",")[0]
             # A reviewing model's verdict on a call whose text holds `verdict:<verdict>` (ADR-0164).
             verdict = re.search(r"verdict:(reads|changes|harmful|broken)", last)
             if verdict and "final_result" in request.tool_names():
