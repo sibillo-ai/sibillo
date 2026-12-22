@@ -40,7 +40,7 @@ jobs:
       - name: Check the tag against the sources (REPO-014)
         env:
           TAG: ${{ github.ref_name }}
-        run: python3 tools/check_release.py "$TAG"
+        run: python3 tools/check_release.py "$TAG" && python3 tools/release_notes.py "$TAG" > /dev/null
       - name: The version and its channel
         id: version
         env:
@@ -207,7 +207,11 @@ jobs:
               echo "**An alpha pre-release.** It promises no upgrade from an earlier release: an installation may have to be set up again (ADR-0071)."
               echo
             fi
-            echo "Install or update with \`docker compose pull\` and \`docker compose up --detach --wait\`; the channel \`$CHANNEL\` follows this release. The images:"
+            python3 tools/release_notes.py "$TAG"
+            echo
+            echo "## Install and update"
+            echo
+            echo "Install with the [quick start](https://github.com/sibillo-ai/sibillo/blob/$TAG/README.md#quick-start): \`init\` writes the Compose file with the files it needs, so the \`compose.yaml\` below does not start alone. Update with \`docker compose pull\` and \`docker compose up --detach --wait\`, after a backup; the channel \`$CHANNEL\` follows this release. The images:"
             echo
             echo '```'
             cat "$assets/images.txt"
