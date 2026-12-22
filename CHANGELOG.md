@@ -61,6 +61,8 @@ stays compatible within its major version (API-005).
     (OPS-006).
 - The guide gives nginx's whole configuration: with the one before, everyone
   shared one limit of sign-in attempts and no machine of yours could connect.
+  It also gives a range for `SIBILLO_TRUSTED_PROXIES`, since the address it
+  gave can change after `docker compose down`.
 - The guides name the files of an installation made with `init`, such as
   `backups/`, and the network whose gateway a reverse proxy connects from;
   the README says how much memory Sibillo needs.

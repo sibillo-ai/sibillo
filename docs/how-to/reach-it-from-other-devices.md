@@ -9,16 +9,22 @@ installation's directory:
 
 ```bash
 SIBILLO_PUBLISH=127.0.0.1:8080
-SIBILLO_TRUSTED_PROXIES=172.18.0.1
+SIBILLO_TRUSTED_PROXIES=172.16.0.0/12
 SIBILLO_PUBLIC_ORIGIN=https://sibillo.example.org
 ```
 
 `SIBILLO_PUBLIC_ORIGIN` is the address people open, without a final slash:
 passkeys and [your own machines](your-own-machines.md) need it.
 
-`SIBILLO_TRUSTED_PROXIES` is the address the API sees the proxy connect from, so
+`SIBILLO_TRUSTED_PROXIES` is where the API sees the proxy connect from, so
 that rate limits count the real client (ADR-0047). For a proxy on the same
-host it is the gateway of the deployment's network:
+host it is the gateway of the deployment's network, which Docker takes from
+`172.16.0.0/12` and may change when it creates the network again, as after
+`docker compose down`. The range above goes on working then, and only
+programs of this host can use it, as long as Sibillo listens on `127.0.0.1`.
+If your devices have addresses in that range themselves, or Docker was set
+up with another one, give the gateway instead, and look at it again after a
+`docker compose down`:
 `docker network inspect sibillo_egress --format '{{(index .IPAM.Config 0).Gateway}}'`.
 Run `docker compose up --detach --wait` again after changing `.env`.
 
