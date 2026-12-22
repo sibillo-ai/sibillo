@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Sibillo public API
-  version: 0.8.0-draft
+  version: 0.1.0
   summary: The single public HTTP API used by every Sibillo client (API-001).
   description: |
     Requirements are referenced in `x-requirements`.
@@ -7018,7 +7018,7 @@ components:
         version:
           type: string
           description: |
-            The version the instance runs, such as `0.1.0-alpha.1`. Present
+            The version the instance runs, such as `0.1.0`. Present
             only for instance admins (UX-048).
         checks:
           type: object
