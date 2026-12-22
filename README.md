@@ -73,8 +73,10 @@ docker compose up --detach --wait
 docker compose run --rm setup
 ```
 
-Open `http://127.0.0.1:8080/`, sign in, and in **Settings**, then **Models**,
-add a connection: choose a provider, a server on your network such as
+Open `http://127.0.0.1:8080/` on that computer. When it is a server without a
+screen, run `ssh -L 8080:127.0.0.1:8080 your-server` on your own computer
+first, and open the same address there. Sign in, and in **Settings**, then
+**Models**, add a connection: choose a provider, a server on your network such as
 Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another,
 and choose the default model. That's it.
 
@@ -267,5 +269,6 @@ also the [Code of Conduct](CODE_OF_CONDUCT.md) and
 
 The server is free software under the
 [GNU AGPL v3.0 or later](LICENSE); specifications and documentation are
-under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [`REUSE.toml`](REUSE.toml)
+under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The packages in the web app keep their
+own licenses, which each installation serves at `/third-party-licenses.txt`. See [`REUSE.toml`](REUSE.toml)
 and [ADR-0002](specs/adr/0002-licensing-agpl-dco-reuse.md).

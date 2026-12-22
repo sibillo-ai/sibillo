@@ -48,8 +48,13 @@ migration notes below that speak of recreating the database or of migration
   an existing database, once after the update:
   `docker compose exec postgres psql -U postgres sibillo -c 'REINDEX INDEX conversations_title_search_idx' -c 'REINDEX INDEX conversation_messages_search_idx'`.
 
+- The images start from the current Debian 13.8 and Python 3.13.18, with a year
+  of fixes to OpenSSL and the C library (REPO-012, ADR-0171).
+
 ### Fixed
 
+- Importing a skill whose download never ends says that the import failed,
+  instead of an internal error (AGT-017).
 - The first start and the first message on hardware of your own (ADR-0168),
   found by installing Sibillo on a clean and slow machine:
   - a connection to a server of your own starts with a window of 32768 tokens
@@ -124,6 +129,9 @@ migration notes below that speak of recreating the database or of migration
 
 ### Added
 
+- The licenses of the packages the web app is built from, at
+  `/third-party-licenses.txt`, and of the programs in the images
+  (REPO-015, ADR-0171).
 - Installations follow the channel `stable`, which every release moves, so
   that updating reaches every later version; `SIBILLO_VERSION` in `.env`
   stays on one (OPS-012, ADR-0170).
