@@ -141,6 +141,8 @@ def test_the_title_is_short_and_not_reasoned_about(server: Server, member: Membe
     wait_for_run(server, member.token, run_id)
     request = harness_model.endpoint.requests[_title_request(harness_model, mark)]
     assert request.reasoning_effort() == "none"
+    # The message is set apart from what is asked, so that a small model does not answer it (ADR-0168).
+    assert f"<message>\nplan a trip {mark}\n</message>" in request.user_texts()[-1]
     limit = request.body.get("max_completion_tokens") or request.body.get("max_tokens")
     assert limit is not None
     assert 100 <= limit <= 1000
