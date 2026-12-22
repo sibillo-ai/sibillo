@@ -166,8 +166,11 @@ app's package manager with its hash; CI MUST fail otherwise. The project's
 own images, `ghcr.io/sibillo-ai/<image>:${SIBILLO_VERSION:-<channel>}`, are
 the exception: they are named by tag and verified by their signature
 (OPS-007), and `deploy/compose.build.yaml` names only images it builds.
-Dependabot MUST watch the actions, the Python and web dependencies and the
-Docker images (ADR-0121, ADR-0149).
+Dependabot MUST propose updates of the actions, the Python and web
+dependencies and the sandbox image's Python packages only to fix known
+vulnerabilities, grouped in one pull request for each package ecosystem; CI
+MUST fail when its configuration does otherwise (ADR-0121, ADR-0149,
+ADR-0172).
 
 Rationale: threats T-16 and T-17; a tag can point to other contents
 tomorrow.
