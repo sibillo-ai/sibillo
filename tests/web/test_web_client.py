@@ -448,6 +448,8 @@ def test_a_model_that_cannot_go_on_says_what_to_do(page: Page, member: Account) 
     _send(page, "cut-off")
     error = page.get_by_role("main").get_by_role("alert")
     expect(error).to_contain_text("context window", timeout=30_000)
+    # Also when a new conversation would not help (ADR-0168).
+    expect(error).to_contain_text("OLLAMA_CONTEXT_LENGTH")
     assert "model.context_exceeded" not in error.inner_text(), "the error shows a code instead of words"
     _send(page, "chain:" + " >>> ".join(["read_file {}"] * 4))
     expect(page.get_by_role("main").get_by_role("alert").last).to_contain_text("another model", timeout=30_000)

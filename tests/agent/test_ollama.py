@@ -8,6 +8,8 @@ reports the prompt tokens a test asks for with `prompt-tokens:N`
 
 from __future__ import annotations
 
+import json
+import secrets
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,8 +22,10 @@ from tests.support.model import OLLAMA_CONTEXT_LENGTH, OLLAMA_VERSION
 from tests.support.runs import Event, create_conversation, messages, start_run, wait_for_run
 from tests.support.server import Server
 
-# The window of a connection to your own server unless set (ADR-0073).
-DEFAULT_CONTEXT_WINDOW = 8192
+# The window of a connection to your own server unless set (ADR-0168).
+DEFAULT_CONTEXT_WINDOW = 32768
+# A token is at least three characters of a request, on average, for the models we measured.
+CHARS_PER_TOKEN = 3
 # The window an admin gives the Ollama connection, larger than the one the server runs with.
 CONNECTION_WINDOW = 32768
 
@@ -110,6 +114,34 @@ def test_a_prompt_that_fits_the_window_is_answered(server: Server, tenant: Tenan
     assert wait_for_run(server, tenant.token, run_id)["status"] == "completed"
 
 
+@pytest.mark.spec("MOD-018")
+def test_a_first_request_takes_at_most_half_of_the_window_a_connection_starts_with(
+    server: Server, tenant: Tenant
+) -> None:
+    conversation = create_conversation(server, tenant.token)["id"]
+    text = f"how much room {secrets.token_hex(4)}"
+    run_id, _ = start_run(server, tenant.token, conversation, text)
+    assert wait_for_run(server, tenant.token, run_id)["status"] == "completed"
+    (request,) = tenant.model.endpoint.requests_with(text)
+    assert len(request.tool_names()) > 20
+    sent = len(json.dumps([request.body["messages"], request.body["tools"]], ensure_ascii=False))
+    assert sent / CHARS_PER_TOKEN <= DEFAULT_CONTEXT_WINDOW / 2
+
+
+@pytest.mark.spec("MOD-019")
+def test_the_test_of_a_connection_learns_the_window_again(server: Server, tenant: Tenant) -> None:
+    endpoint = tenant.model.endpoint
+    endpoint.ollama_context_length = CONNECTION_WINDOW
+    try:
+        with server.client(tenant.model.admin_token) as client:
+            tested = client.post(f"/tenant/connections/{tenant.ollama_id}/test")
+        assert body(tested)["passed"] is True
+    finally:
+        endpoint.ollama_context_length = OLLAMA_CONTEXT_LENGTH
+    option = _option(server, tenant.token, tenant.ollama_id, "test-model")
+    assert option["served_context_window"] == option["context_window"] == CONNECTION_WINDOW
+
+
 @pytest.mark.spec("MOD-019")
 def test_an_ollama_server_is_recognized(server: Server, tenant: Tenant) -> None:
     ollama = _connection(server, tenant.model.admin_token, tenant.ollama_id)
@@ -129,13 +161,16 @@ def test_ollama_says_which_models_call_tools_and_reason(server: Server, tenant: 
 
 @pytest.mark.spec("MOD-019", "MOD-007")
 def test_the_window_ollama_serves_is_used_once_known(server: Server, tenant: Tenant) -> None:
-    before = _option(server, tenant.token, tenant.ollama_id, "test-model")
+    # The test of the connection asked its first model, and so loaded it (ADR-0168).
+    asked = _option(server, tenant.token, tenant.ollama_id, "test-model")
+    assert (asked["served_context_window"], asked["context_window"]) == (OLLAMA_CONTEXT_LENGTH, OLLAMA_CONTEXT_LENGTH)
+    before = _option(server, tenant.token, tenant.ollama_id, "plain-nothink")
     assert before["served_context_window"] is None
     assert before["context_window"] == CONNECTION_WINDOW
-    conversation = _on_ollama(server, tenant)
+    conversation = _on_ollama(server, tenant, "plain-nothink")
     run_id, _ = start_run(server, tenant.token, conversation, "hello")
     assert wait_for_run(server, tenant.token, run_id)["status"] == "completed"
-    after = _option(server, tenant.token, tenant.ollama_id, "test-model")
+    after = _option(server, tenant.token, tenant.ollama_id, "plain-nothink")
     assert after["served_context_window"] == OLLAMA_CONTEXT_LENGTH
     assert after["context_window"] == OLLAMA_CONTEXT_LENGTH
     # The context meter shows the window the model is served with.
