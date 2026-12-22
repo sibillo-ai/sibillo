@@ -11,6 +11,7 @@ import asyncio
 import hashlib
 import io
 import json
+import os
 import re
 import secrets
 import tarfile
@@ -36,8 +37,10 @@ from sibillo_server.backup import (
     next_backup,
     prune_archives,
     remove_leftovers,
+    restore,
     staging_parent,
 )
+from sibillo_server.config import BackupConfiguration
 from sibillo_server.database import create_engine
 from sibillo_server.releases import head_revision, release_version
 from tests.support.accounts import Account, create_account, create_tenant, login
@@ -183,6 +186,40 @@ def test_an_archive_with_its_manifests_mac_is_unpacked(tmp_path: Path) -> None:
     plain = _plain_archive(tmp_path, {"database.dump": b"dump", "secret-key": b"key", workspace: b"tar"})
     contents = check_plain_archive(plain, KEY, tmp_path / "contents")
     assert (contents / workspace).read_bytes() == b"tar"
+
+
+def _restore(folder: Path, archive: Path) -> None:
+    # No database answers there: what is wrong with the archive is said before one is asked.
+    configuration = BackupConfiguration(
+        database_url="postgresql://postgres:x@127.0.0.1:1/sibillo",
+        secret_key="k",  # noqa: S106 - not a secret
+        backup_key=KEY,
+        sandboxd_url="http://127.0.0.1:1/v1",
+        sandboxd_token="t",  # noqa: S106 - not a secret
+        backup_dir=folder,
+        backup_time="03:00",
+        keep=14,
+    )
+    asyncio.run(restore(configuration, archive, None))
+
+
+@pytest.mark.spec("OPS-006")
+def test_a_restore_with_another_key_names_the_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    age = tmp_path / "bin" / "age"
+    age.parent.mkdir()
+    age.write_text("#!/bin/sh\necho 'age: error: no identity matched any of the recipients' >&2\nexit 1\n")
+    age.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{age.parent}:{os.environ['PATH']}")
+    archive = tmp_path / "sibillo-20261101T030000Z.tar.age"
+    archive.write_bytes(b"archive")
+    with pytest.raises(BackupError, match=r"SIBILLO_BACKUP_KEY in \.env"):
+        _restore(tmp_path, archive)
+
+
+@pytest.mark.spec("OPS-006")
+def test_a_restore_without_the_archive_says_where_archives_are(tmp_path: Path) -> None:
+    with pytest.raises(BackupError, match="/backups/"):
+        _restore(tmp_path, tmp_path / "missing.tar.age")
 
 
 @pytest.mark.spec("OPS-006")
