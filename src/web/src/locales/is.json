@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Velkomið aftur",
+    "subtitle": "Skráðu þig inn í aðstoðarmanninn þinn.",
     "username": "Notandanafn",
     "password": "Lykilorð",
     "submit": "Skrá inn",
@@ -38,6 +39,12 @@
     "folderName": "Nafn möppu",
     "createFolder": "Búa til",
     "pinned": "Fest",
+    "when": {
+      "today": "Í dag",
+      "yesterday": "Í gær",
+      "week": "Síðustu 7 daga",
+      "month": "Síðustu 30 daga"
+    },
     "dropToPin": "Sleppa hér til að festa",
     "resizeList": "Breyta stærð samtalalistans",
     "byTask": "Verkefni: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Senda",
     "stop": "Stöðva",
     "chatOnly": "Þetta líkan getur aðeins spjallað: það getur ekki leitað, lesið eða skrifað skrár, eða keyrt skipanir.",
+    "noModel": "Ekkert líkan er uppsett ennþá. Stjórnandi getur bætt einu við í Stillingum.",
     "refused": "Líkan þessa spjalls keyrir fjarlægt, og aðeins staðbundin líkön eru leyfð. Veldu staðbundið líkan til að halda áfram.",
-    "chooseModel": "Veldu líkan"
+    "chooseModel": "Veldu líkan",
+    "answersRequests": "Ef þú sendir skilaboð er hafnað þeim beiðnum sem bíða eftir svari þínu."
   },
   "picker": {
     "title": "Veldu líkan",
     "search": "Leita í líkönum",
     "searchPlaceholder_one": "Leita í {{count}} líkani",
     "searchPlaceholder_other": "Leita í öllum {{count}} líkönum",
+    "local": "Staðbundið",
     "remote": "Fjarlægt",
+    "runsLocally": "Keyrir á þínum eigin netþjóni",
+    "runsRemotely": "Keyrir fjarlægt, hjá {{connection}}: orðin þín fara út af netinu þínu",
+    "free": "Ókeypis · staðbundið",
     "price": "${{input}} fyrir inntak · ${{output}} fyrir úttak á hverja milljón tákna",
     "unknownPrice": "Verð óþekkt",
     "chatOnly": "Aðeins spjall",
@@ -211,6 +224,7 @@
     "wrote": "Skrifaði skrá",
     "ran": "Skipun í sandkassa",
     "commandFor": "Skipun í sandkassa: {{purpose}}",
+    "ranOnDevice": "Skipun á tæki",
     "callRunning": "Keyrir",
     "callDone": "Lokið",
     "asked": "Spurði þig",
@@ -250,8 +264,12 @@
     "backToSettings": "Til baka í stillingarnar",
     "backToConversations": "Til baka í samtölin",
     "yours": "Þínar",
+    "tenant": "Öllum",
+    "tenantNote": "Þessar stillingar gilda fyrir alla. Aðeins stjórnendur sjá þær.",
     "models": "Líkön",
     "appearance": "Útlit",
+    "defaultModel": "Sjálfgefið líkan fyrir alla",
+    "defaultHint": "Nýsamtöl byrja með þessu líkani, nema notandi hafi valið sitt eigið sjálfgefna líkan. Hver sem er getur skipt um líkan í samtali.",
     "noDefault": "Ekkert sjálfgefið líkan",
     "voice": "Rödd",
     "voiceHint": "Hvaða líkön umbreyta töluðu máli í texta og lesa svör upphátt. Án þeirra er röddin óvirk.",
@@ -267,9 +285,11 @@
     "servedWindow": "Netþjóninn keyrir {{model}} með samhengisglugga sem er {{served}} tákn að stærð, minni en {{configured}} hjá þessari tengingu, svo löng samtöl eru þjöppuð fyrr og sumar beiðnir komast ekki fyrir.",
     "servedWindowFix": "Til að gefa því {{configured}} tákn skaltu stilla OLLAMA_CONTEXT_LENGTH={{configured}} á Ollama-netþjóninum og endurræsa hann, eða lækka samhengisglugga þessarar tengingar til að passa við.",
     "noConnections": "Engar tengingar ennþá.",
+    "noConnectionsHint": "Tenging við þjónustuveitu líkans, eða við líkanaþjón á netinu þínu, gerir líkönin aðgengileg öllum.",
     "add": "Bæta við tengingu",
     "modelCount_one": "{{count}} líkan",
     "modelCount_other": "{{count}} líkön",
+    "local": "Staðbundið",
     "remote": "Fjarlægt",
     "test": "Prófa",
     "remove": "Fjarlægja",
@@ -288,15 +308,22 @@
     "memory": "Minni",
     "skills": "Færni",
     "tasks": "Verkefni",
-    "instance": "Tilvik"
+    "instance": "Tilvik",
+    "working": "Virkar",
+    "failingSince": "Bilar síðan {{when}}",
+    "untested": "Ekki prófað enn",
+    "testAgain": "Prófa aftur"
   },
   "connection": {
     "title": "Bæta við tengingu",
+    "kind": "Veldu þjónustuveitu",
     "name": "Heiti",
     "address": "Slóð",
+    "addressHint": "Hvaða þjónn sem er með OpenAI-samhæfðu API, til dæmis http://192.168.1.10:8000/v1. Vistföng á netinu þínu virka aðeins fyrir netþjónsstjórann.",
     "apiKey": "API-lykill",
     "apiKeyOptional": "API-lykill (valfrjáls)",
     "where": "Hvar það keyrir",
+    "ownHardware": "Á þínum eigin vélbúnaði",
     "elsewhere": "Hjá veitanda",
     "test": "Prófa tengingu",
     "testing": "Prófa tenginguna…",
@@ -314,7 +341,8 @@
       "connect": "Tengja",
       "tls": "Örugg tenging",
       "authenticate": "Athuga lykilinn",
-      "list_models": "Lista líkönin"
+      "list_models": "Lista líkönin",
+      "request": "Spyrja líkan"
     },
     "reasons": {
       "name_not_found": "Nafnið fannst ekki",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Þessi slóð er ekki leyfð",
       "http_error": "Netþjónninn svaraði með villu",
       "unauthorized": "Lykillinn var ekki samþykktur",
-      "not_a_model_server": "Slóðin svarar, en þetta er ekki netþjónn fyrir líkön"
+      "not_a_model_server": "Slóðin svarar, en þetta er ekki netþjónn fyrir líkön",
+      "loopback_unreachable": "Ekkert svarar á eigin vistfangi Sibillo",
+      "model_refused": "Líkanið hafnaði beiðninni"
     },
     "fixes": {
       "name_not_found": "Þessi netþjónn finnur ekki þetta nafn. Notaðu IP-tölu vélarinnar eða gefðu henni fast nafn í beininum þínum.",
       "connection_refused": "Vélin svarar, en ekkert forrit hlustar á því porti. Athugaðu að netþjónn líkansins keyri og hlusti á netinu: Ollama hlustar aðeins á 127.0.0.1 nema OLLAMA_HOST sé stillt á 0.0.0.0.",
       "timeout": "Vélin gæti verið slökkt eða sofandi, eða eldveggur stöðvar tenginguna. Athugaðu að þessi netþjónn nái sambandi við hana.",
+      "tls_untrusted": "Notaðu http:// í staðinn á staðarnetinu þínu, eða gefðu þjóninum skilríki frá traustum útgefanda.",
+      "address_not_allowed": "Aðeins opinber https-vistföng eru leyfð, nema netþjónsstjórinn stilli vistfangið: beiðnir fara frá þjóninum og mega ekki ná til staðarnetsins þíns.",
       "http_error": "Athugaðu slóðina: flestir netþjónar búast við /v1 í lokin, til dæmis http://192.168.1.10:11434/v1.",
       "unauthorized": "Afritaðu lykilinn aftur. Hjá OpenRouter byrja lyklar á sk-or-, og eyttur eða óvirkur lykill hættir að virka.",
-      "not_a_model_server": "Athugaðu slóðina: hún nær í eitthvað annað, til dæmis síðu beinisins."
+      "not_a_model_server": "Athugaðu slóðina: hún nær í eitthvað annað, til dæmis síðu beinisins.",
+      "loopback_unreachable": "127.0.0.1 og localhost vísa á Sibillo sjálft, sem keyrir í sínum eigin gámum. Ræstu líkanaþjóninn þannig að hann hlusti á netinu, og notaðu vistfang tölvunnar á netinu þínu, til dæmis http://192.168.1.10:8000/v1.",
+      "model_refused": "Þjónustuveitan hafnaði beiðninni: tæknilegu upplýsingarnar segja til um hvers vegna. Reikningurinn gæti verið inneignarlaus, eða líkanið tekur ekki við verkfærum."
     },
     "editTitle": "Breyta {{name}}",
     "editDescription": "Breyttu þessari tengingu. Ný slóð eða lykill er prófaður áður en vistað er.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Ný slóð þarf lykilinn aftur, eða fjarlægðu hann: núverandi lykill er aðeins sendur á slóðina sem hann var gefinn fyrir.",
     "removeKey": "Fjarlægja API-lykilinn",
     "contextWindow": "Samhengisgluggi",
+    "contextWindowHint": "Mesti fjöldi tákna sem líkan á þessum þjóni les í einu. Eigin leiðbeiningar og verkfæri Sibillo taka um 9000, svo gefðu því 32768 ef tölvan leyfir. Í Ollama er það stillt með OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Líkön sem sjá myndir",
     "imageModelsHint": "Nöfn líkana á þessum netþjóni sem taka við myndum, eitt í hverri línu. Aðeins þeim eru sendar myndirnar sem þú hengir við. Ollama-netþjónn segir það sjálfur.",
     "save": "Vista",
-    "saved": "{{name}} er vistað"
+    "saved": "{{name}} er vistað",
+    "remoteProviders": "Fjarlægar þjónustuveitur",
+    "remoteProvidersHint": "Líkön sem keyra hjá þjónustuveitunni. Þú þarft API-lykil og borgar þjónustuveitunni fyrir það sem þú notar.",
+    "localProviders": "Á netinu þínu",
+    "localProvidersHint": "Líkön sem keyra á tölvu hjá þér. Aðeins netþjónsstjórinn getur bætt þeim við.",
+    "other": "Annar OpenAI-samhæfður þjónn",
+    "another": "Veldu aðra þjónustuveitu",
+    "addTitle": "Tengja {{name}}",
+    "createKey": "Búðu til API-lykil hjá {{site}}",
+    "keyHint": "Límdu lykilinn hér. Sibillo geymir hann dulkóðaðan og sendir hann aðeins til {{name}}.",
+    "startCommand": "Ræstu {{name}} þannig að hann hlusti á netinu þínu:",
+    "networkAddress": "Gefðu upp vistfang þeirrar tölvu á netinu þínu, til dæmis http://192.168.1.10:{{port}}/v1. Ekki 127.0.0.1 eða localhost: Sibillo keyrir í sínum eigin gámum, þar sem þau vísa á Sibillo sjálft.",
+    "howto": {
+      "ollama": "Stilltu í staðinn OLLAMA_HOST á 0.0.0.0 og OLLAMA_CONTEXT_LENGTH á 32768 í umhverfi Ollama-forritsins, og endurræstu það.",
+      "dwarfstar": "--ctx stillir samhengisgluggann, sem Sibillo les úr honum. --batched-session leyfir mörgum að nota hann í einu.",
+      "lmstudio": "Opnaðu flipann Developer í LM Studio, ræstu þjóninn og kveiktu á Serve on Local Network.",
+      "llamacpp": "--jinja leyfir líkönum að kalla á verkfæri.",
+      "vllm": "Veldu verkfærisþáttarann fyrir líkanafjölskylduna þína: hermes er fyrir Qwen."
+    },
+    "answeredTool": "{{model}} svaraði og kallaði á verkfæri.",
+    "answeredText": "{{model}} svaraði án þess að kalla á verkfæri: það keyrir án verkfæra."
   },
   "errors": {
     "title": "Eitthvað fór úrskeiðis",
     "notFound": "Þetta samtal er ekki til.",
     "dismiss": "Hunsa",
     "openSettings": "Opna stillingar",
+    "model_unavailable": "Líkanið í samtalinu er ekki hægt að nota. Veldu annað líkan í skilaboðareitnum, eða biddu stjórnanda um að athuga tenginguna í Stillingum.",
     "model_request_failed": "Líkanið hafnaði beiðninni eða svaraði ekki. Reyndu aftur eða veldu annað líkan í skilaboðareitnum.",
     "model_refused": "Líkanið vildi ekki svara þessari beiðni. Orðaðu skilaboðin öðruvísi eða veldu annað líkan í skilaboðareitnum. Það sagði:",
     "sandbox_unavailable": "Ekki tókst að ræsa vinnusvæðið þitt. Reyndu aftur eftir mínútu; ef það mistekst áfram skaltu segja netþjónsstjóranum.",
@@ -361,7 +417,9 @@
     "network": "Ekki næst samband við netþjóninn. Athugaðu tenginguna þína og reyndu aftur.",
     "model_egress_refused": "Líkan þessa spjalls keyrir fjarlægt og aðeins staðbundin líkön eru leyfð, svo ekkert var sent. Veldu staðbundið líkan í skilaboðareitnum.",
     "model_tool_misuse": "Líkanið notaði eitt af verkfærum sínum á rangan hátt aftur og aftur, svo það gat ekki haldið áfram. Reyndu aftur eða veldu annað líkan í skilaboðareitnum.",
-    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði."
+    "model_context_exceeded": "Líkanið varð uppiskroppa með pláss áður en það gat svarað: samtalið kemst ekki fyrir í samhengisglugga þess. Byrjaðu nýtt samtal eða veldu annað líkan. Ef nýtt samtal mistekst líka er glugginn of lítill fyrir Sibillo: biddu stjórnanda um að hækka hann á þjóni líkansins og í stillingum tengingarinnar, helst í 32768 tákn (í Ollama OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Aðstoðarmaðurinn stöðvaði eftir mörg skref, áður en hann var búinn. Biddu hann að halda áfram og hann heldur áfram þaðan sem hann stöðvaði.",
+    "budget_exhausted": "Fjárhagsáætlunin sem stjórnandi setti fyrir þig er búin, svo ekkert var sent. Biddu hann um að hækka hana, eða bíddu eftir næsta tímabili."
   },
   "update": {
     "ready": "Ný útgáfa af Sibillo er tilbúin",
@@ -375,6 +433,7 @@
     "context": "Samhengi notað",
     "contextValue": "Samhengi {{used}} af {{size}} táknum · {{percent}}%",
     "page": "Notkun",
+    "hint": "Hvað beiðnir þínar til líkananna hafa notað, og hvað er eftir af fjárhagsáætluninni sem stjórnandi setti fyrir þig.",
     "title": "Notkun",
     "noBudget": "Engin fjárhagsáætlun: ekkert er takmarkað.",
     "usedOf": "{{used}} af {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Aðstoðarmaður",
     "hint": "Hvernig ný samtöl þín hefjast. Hvert samtal getur breytt þessu í eigin stillingum.",
     "model": "Sjálfgefið líkan þitt",
+    "modelHint": "Fyrir nýju spjöllin þín kemur það í stað sjálfgefna líkansins fyrir alla, sem gildir á meðan þú velur ekkert.",
+    "tenantModel": "Sjálfgefið fyrir alla: {{name}}",
+    "noTenantModel": "Ekkert sjálfgefið líkan fyrir alla",
     "language": "Tungumál",
     "languageHint": "Tungumálið sem aðstoðarmaðurinn svarar á, nema þú skrifir á öðru máli eða biður um það.",
     "languageOfMessages": "Tungumál skilaboðanna þinna",
@@ -573,6 +635,7 @@
     "handsFree": "Handfrjáls",
     "leave": "Fara úr handfrjálsum ham",
     "hint": "Ýttu á hnappinn, eða á „næsta lag“-hnappinn á heyrnartólunum eða í bílnum, til að byrja að tala, og aftur þegar þú hefur talað. Eftir hvert svar hlustar það aftur af sjálfu sér.",
+    "local": "Röddin þín helst á netinu þínu.",
     "remote": "Röddin þín fer til {{connection}}.",
     "readAloud": "Lesa upphátt",
     "stopReading": "Hætta að lesa",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Aðstoðarmaðurinn biður um aðgang að internetinu. Svaraðu á skjánum.",
       "other": "Beiðni bíður á skjánum: {{tool}}."
-    }
+    },
+    "left": "um {{time}} eftir",
+    "leftAtLeast": "að minnsta kosti {{time}} eftir",
+    "durationSeconds": "{{seconds}} sek.",
+    "durationMinutes": "{{minutes}} mín.",
+    "durationMinutesSeconds": "{{minutes}} mín. {{seconds}} sek.",
+    "readSoFar": "Lesið hingað til"
   },
   "approvals": {
     "title": "Þarf samþykki",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Aðstoðarmaðurinn hefur lesið efni annars staðar frá í þessu spjalli, svo sem vefsíður eða úttak skipana, sem gæti reynt að stýra honum í að senda gögnin þín út. Athugaðu að þetta sé það sem þú baðst um.",
       "tool_default": "Þetta verkfæri spyr alltaf áður en það keyrir.",
+      "permission": "Stjórnandi hefur beðið um að þetta verkfæri spyrji þig áður en það keyrir.",
       "consequential": "Þetta er ekki hægt að afturkalla eða hefur áhrif í raunheiminum, svo það spyr í hvert sinn.",
       "device": "Verkfæraköll á tækin þín og tengdar þjónustur spyrja alltaf.",
       "task_proposal": "Aðstoðarmaðurinn leggur til verkefni, eða breytingu á því, sem keyrir sjálft með þeim köllum sem það má gera án þess að spyrja. Lestu það áður en þú samþykkir.",
@@ -646,10 +716,12 @@
       "approved": "Samþykkt einu sinni",
       "denied": "Hafnað",
       "expired": "Útrunnið",
+      "refused": "Slökkt af stjórnanda",
       "inChat": "Leyft í þessu spjalli",
       "forTurn": "Leyft í þessari umferð",
       "granted": "Heimilað þessu verkefni",
-      "not_granted": "Ekki heimilað þessu verkefni"
+      "not_granted": "Ekki heimilað þessu verkefni",
+      "reviewed": "Samþykkt af yfirfarandi líkaninu: það les aðeins"
     },
     "allowedInChat": "Leyft í þessu spjalli",
     "allowedHint": "Það sem þú leyfðir þegar aðstoðarmaðurinn spurði. Dragðu það til baka og hann spyr aftur.",
@@ -665,6 +737,41 @@
       "untrusted": "Þetta spjall inniheldur efni annars staðar frá, svo sem vefsíður eða úttak skipana, sem gæti reynt að stýra aðstoðarmanninum í að senda gögnin þín út. Athugaðu að þetta sé það sem þú baðst um.",
       "waiting": "Bíður eftir því",
       "asked": "Aðstoðarmaðurinn biður um það; svar hans segir hvers vegna."
+    },
+    "details": "Upplýsingar",
+    "unknownDevice": "Eitt af tækjunum þínum",
+    "review": {
+      "harmful": "Yfirfarandi líkanið telur að þetta verkfærakall geti valdið skaða. Lestu það vandlega áður en þú leyfir það.",
+      "changes": "Yfirfarandi líkanið telur að þetta verkfærakall breyti eða sendi eitthvað."
+    },
+    "actions": {
+      "current_location": "Sækja staðsetningu þess úr tækinu þínu {{device}}",
+      "take_photo": "Taka mynd með myndavélinni í tækinu þínu {{device}}",
+      "pick_file": "Nota skrá sem þú velur í tækinu þínu {{device}}",
+      "device_run_command": "Keyra skipun í tækinu þínu {{device}}",
+      "device_read_file": "Lesa skrá í tækinu þínu {{device}}",
+      "device_write_file": "Skrifa skrá í tækinu þínu {{device}}",
+      "device_edit_file": "Breyta skrá í tækinu þínu {{device}}",
+      "device_list_directory": "Lista möppu í tækinu þínu {{device}}",
+      "device_find_files": "Finna skrár í tækinu þínu {{device}}",
+      "device_search_text": "Leita í skrám í tækinu þínu {{device}}",
+      "run_command": "Keyra skipun í sandkassanum",
+      "start_command": "Ræsa skipun í sandkassanum",
+      "said": "{{action}}; aðstoðarmaðurinn segir: \"{{said}}\"",
+      "web_search": "Leita á vefnum",
+      "read_page": "Lesa vefsíðu",
+      "propose_task": "Vista verkefni sem keyrir sjálfkrafa, með þeim heimildum sem það tilgreinir",
+      "update_task": "Breyta einu af verkefnunum þínum, með því sem breytingin tilgreinir",
+      "save_skill": "Vista færnina {{name}}"
+    },
+    "destinations": {
+      "device": "Tækið þitt {{device}}, síðan aðstoðarmaðurinn",
+      "sandbox": "Sandkassi samtalsins",
+      "search": "Leitarþjónusta Sibillo, sem spyr opinberar leitarvélar",
+      "page": "{{host}}, úr sandkassa samtalsins",
+      "tasks": "Verkefnin þín, sem keyra án þess að spyrja um það sem þau fá heimild til",
+      "skills": "Færnin þín, veitt síðari samtölum þínum",
+      "skillsReplacing": "Færnin þín, veitt síðari samtölum þínum, og kemur í stað færni þinnar með því nafni"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Stillt fyrir þetta verkfæri",
     "fromClass": "Frá: {{name}}",
     "save": "Vista heimildir",
+    "lockedByAdmin": "Slökkt af stjórnanda",
     "settings": {
       "default": "Sjálfgefið",
       "allow": "Leyfa",
@@ -692,13 +800,18 @@
       "reads_private_data": "Les gögnin þín",
       "ingests_untrusted": "Les efni annars staðar frá",
       "external_communication": "Sendir gögn út",
-      "irreversible": "Ekki hægt að afturkalla"
+      "irreversible": "Ekki hægt að afturkalla",
+      "physical": "Athafnast í hinum efnislega heimi"
     }
   },
   "egress": {
     "title": "Aðeins staðbundin líkön",
+    "hint": "Staðbundin líkön keyra á þínum eigin vélbúnaði: skilaboðin þín fara aldrei út af netinu þínu. Fjarlæg líkön keyra hjá þjónustuveitu.",
     "own": "Nota aðeins staðbundin líkön",
     "ownHint": "Fjarlæg líkön verða óaðgengileg fyrir þig, þar á meðal rödd þegar hún keyrir fjarlægt.",
+    "byTenant": "Stjórnandi valdi aðeins staðbundin líkön fyrir alla.",
+    "byAdmin": "Stjórnandi valdi aðeins staðbundin líkön fyrir þig.",
+    "tenantHint": "Þegar kveikt er á því getur enginn notað fjarlæg líkön: skilaboð þeirra fara aldrei út af netinu þínu.",
     "everyone": "Aðeins staðbundin líkön fyrir alla",
     "forUser": "Aðeins staðbundin líkön",
     "forUserHint": "Þessi notandi getur ekki notað fjarlæg líkön. Hann getur ekki slökkt á þessu; hann getur valið það sjálfur."
@@ -731,6 +844,7 @@
     "continueWith": "Halda áfram með {{name}}",
     "title": "Innskráning með {{name}}",
     "titleWithout": "Auðkennisveita",
+    "hint": "Skráðu þig inn í gegnum {{name}}, aðganginn sem þú notar fyrir aðrar þjónustur, án þess að slá lykilorðið þitt inn hér.",
     "notLinked": "Ekki tengt",
     "notLinkedHint": "Tengdu {{name}} reikninginn þinn til að skrá þig inn með honum. Lykilorðið þitt og passkey virka áfram.",
     "link": "Tengdu {{name}} reikninginn þinn",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Meðlimir",
+    "hint": "Fólkið sem notar Sibillo. Meðlimur sem hefur týnt tækinu með lykilinum sínum getur skráð sig inn aftur þegar þú hefur fjarlægt lyklana hans.",
     "noPasskeys": "Engin passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Að minnsta kosti 12 stafir. Gefðu það persónulega: því er skipt út við næstu innskráningu.",
     "role": "Hlutverk",
     "roles": {
-      "member": "Meðlimur"
+      "member": "Meðlimur",
+      "tenant_admin": "Stjórnandi"
     },
     "manage": "Stjórna {{username}}",
     "open": "Stjórna",
@@ -844,6 +960,7 @@
     "stateDisabled": "Óvirkt: getur ekki skráð sig inn, en gögnin eru geymd.",
     "disable": "Gera aðgang óvirkan",
     "enable": "Virkja aðgang",
+    "lastAdmin": "Að minnsta kosti einn stjórnandi verður að vera virkur.",
     "password": "Lykilorð",
     "passwordHint": "Ef lykilorðið gleymist: nýtt er valið við næstu innskráningu og öll tæki eru skráð út.",
     "reset": "Gefa nýtt upphafslykilorð",
@@ -981,6 +1098,8 @@
       "none": "Enginn netþjónn ennþá.",
       "noneHint": "MCP-netþjónn færir aðstoðarmanninum verkfæri þjónustu, svo sem dagatalið þitt, póstinn þinn eða Home Assistant. Bættu við einum, tengdu reikninginn þinn og veldu verkfærin sem hann má nota.",
       "add": "Bæta við netþjóni",
+      "off": "Stjórnandi hefur slökkt á MCP-þjónum: þjónarnir þínir eru ekki notaðir og ekki er hægt að bæta við neinum.",
+      "denied": "Stjórnandi hefur tekið MCP-þjóna af þér: þjónarnir þínir eru ekki notaðir og ekki er hægt að bæta við neinum.",
       "tools": "Verkfæri: {{tools}}",
       "noTools": "Ekkert verkfæri valið ennþá.",
       "events": "Atburðir: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Slóðin þess talar Streamable HTTP. Næst tengirðu reikninginn þinn, ef hann þarf einn, og velur verkfærin þess.",
       "name": "Nafn",
       "address": "Slóð",
+      "addressHint": "Til dæmis https://mcp.example.com/mcp, eða vistfang á staðarnetinu þínu sem stjórnandi tilvikins hefur opnað, til dæmis http://homeassistant.local:8123/api/mcp.",
       "prefix": "Forskeyti",
       "prefixHint": "Tillaga úr nafninu: lágstafir, tölustafir og ein undirstrik. Líkanið sér verkfærin sín sem prefix__tool. Ekki er hægt að breyta því síðar.",
       "signIn": "Innskráning",
@@ -1094,6 +1214,7 @@
       "allowed": "Meðlimir mega nota MCP-netþjóna",
       "allowedHint": "Þegar slökkt er, eru netþjónar engins notaðir, og ekki er hægt að bæta neinum við.",
       "origins": "Innri upprunar",
+      "originsHint": "Vistföng á staðarnetinu þar sem sérhver meðlimur má bæta við þjóni, til dæmis Home Assistant. Aðeins stjórnandi tilviksins breytir þeim.",
       "noOrigins": "Engir: netþjónar meðlima ná aðeins í opinberar https-slóðir.",
       "origin": "Uppruni",
       "originHint": "Svo sem http://homeassistant.local:8123: http eða https, hýsill og port, og ekkert annað.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Fjárhagsáætlun",
+    "hint": "Takmarkanir á því sem beiðnir {{name}} nota: fjarlæg líkön kosta peninga, staðbundin nota þinn eigin vélbúnað, og þetta er talið í tákn. Tímabil byrjar á miðnætti í tímabelti tækisins, {{zone}}.",
     "cost": "Kostnaðarmörk ({{currency}})",
     "costHint": "Á fjarlægum líkönum. Autt þýðir engin mörk.",
     "costPeriod": "Tímabil kostnaðarmarka",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "Byrjar aftur {{until}}.",
-    "warning": "Þú hefur notað {{share}}. Byrjar aftur {{until}}."
+    "warning": "Þú hefur notað {{share}}. Byrjar aftur {{until}}.",
+    "exhausted": "Fjárhagsáætlun sem stjórnandi setti er búin: {{share}}. Ekkert meira er sent fyrr en {{until}}."
   },
   "devices": {
     "title": "Tæki",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Sást síðast {{date}}",
     "neverConnected": "Ekki tengt enn",
     "browserOn": "{{browser}} á {{os}}",
+    "someBrowser": "Vafri",
     "battery": "Rafhlaða {{level}}%",
     "batteryCharging": "Rafhlaða {{level}}%, í hleðslu",
     "rename": "Endurnefna",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Hvað hver útgáfa færir, lagfæringar hennar og hvað þarf að gera áður en uppfært er.",
     "releases": "Útgáfur og breytingaskrá",
     "privacyTitle": "Sibillo athugar aldrei með uppfærslur",
+    "privacy": "Sibillo athugar aldrei sjálft hvort nýjar útgáfur séu til: það sendir ekkert til verkefnisins eða neins annars, til að virða friðhelgi þína. Það er undir þér komið að athuga: kíktu á útgáfurnar öðru hvoru, einkum vegna öryggislagfæringa.",
     "howTitle": "Hvernig uppfært er",
     "how": "Á netþjóninum, í möppu uppsetningarinnar:",
     "newCompose": "Þegar útgáfa þarf nýja Compose-skrá stöðvar Sibillo sig áður en nokkru er breytt og segir frá því. Þessi skipun skrifar nýju skrána og heldur stillingunum þínum; ræstu svo aftur:"
+  },
+  "queue": {
+    "title": "Bíður eftir að vera sent",
+    "sendNow": "Senda núna",
+    "remove": "Fjarlægja",
+    "files_one": "{{count}} skrá",
+    "files_other": "{{count}} skrár"
+  },
+  "approvalMode": {
+    "title": "Samþykki verkfærakalla",
+    "hint": "Verkfærakall í tæki og MCP-þjóna, og verkfærakall verkfæra sem eru stillt á Spyrja, bíða eftir samþykki. Yfirfarandi líkan getur leyft þau sem aðeins lesa.",
+    "ask": "Spyrja alltaf",
+    "askHint": "Sérhvert verkfærakall sem þarf samþykki bíður eftir notandanum sínum.",
+    "review": "Samþykkja sjálfkrafa verkfærakall sem aðeins lesa",
+    "reviewHint": "Yfirfarandi líkan athugar hvert verkfærakall fyrst. Köll sem aðeins lesa keyra strax; hin bíða eftir notandanum sínum, ásamt því sem líkanið taldi, og viðvörun fyrir þau sem gætu valdið skaða.",
+    "model": "Yfirfarandi líkan",
+    "modelHint": "Sérhvert yfirfarið verkfærakall er sent þangað: staðbundið líkan heldur þeim á netinu þínu.",
+    "defaultModel": "Sjálfgefna líkanið",
+    "useDefault": "Nota sjálfgefna líkanið",
+    "warning": "Líkan getur látið villa sig af því sem það yfirfer, eða einfaldlega haft rangt fyrir sér, og verkfærakallin sem það leyfir keyra án þess að nokkur fylgist með. Verkfærakall sem ekki er hægt að afturkalla eða sem athafnast í hinum efnislega heimi, nettenging og verkefni bíða alltaf eftir notandanum sínum."
   }
 }

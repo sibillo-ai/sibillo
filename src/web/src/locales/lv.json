@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Prieks tevi atkal redzēt!",
+    "subtitle": "Pierakstries savā asistentā.",
     "username": "Lietotājvārds",
     "password": "Parole",
     "submit": "Pierakstīties",
@@ -38,6 +39,12 @@
     "folderName": "Mapes nosaukums",
     "createFolder": "Izveidot",
     "pinned": "Piespraustās",
+    "when": {
+      "today": "Šodien",
+      "yesterday": "Vakar",
+      "week": "Pēdējās 7 dienas",
+      "month": "Pēdējās 30 dienas"
+    },
     "dropToPin": "Nomet šeit, lai piespraustu",
     "resizeList": "Mainīt sarunu saraksta izmēru",
     "byTask": "Uzdevums: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Sūtīt",
     "stop": "Apturēt",
     "chatOnly": "Šis modelis var tikai čatot: tas nevar meklēt, lasīt vai rakstīt failus, ne arī izpildīt komandas.",
+    "noModel": "Modelis vēl nav iestatīts. Administrators to var pievienot iestatījumos.",
     "refused": "Šī čata modelis darbojas attālināti, bet ir atļauti tikai vietējie modeļi. Lai turpinātu, izvēlies vietējo modeli.",
-    "chooseModel": "Izvēlies modeli"
+    "chooseModel": "Izvēlies modeli",
+    "answersRequests": "Ziņas nosūtīšana noraida pieprasījumus, kas gaida tavu atbildi."
   },
   "picker": {
     "title": "Izvēlies modeli",
@@ -165,7 +174,11 @@
     "searchPlaceholder_zero": "Meklēt {{count}} modeļu",
     "searchPlaceholder_one": "Meklēt {{count}} modeli",
     "searchPlaceholder_other": "Meklēt visus {{count}} modeļus",
+    "local": "Lokāls",
     "remote": "Attālināts",
+    "runsLocally": "Darbojas tavā serverī",
+    "runsRemotely": "Darbojas attālināti, pie {{connection}}: tavi vārdi pamet tavu tīklu",
+    "free": "Bezmaksas · lokāls",
     "price": "${{input}} ievade · ${{output}} izvade par miljonu tokenu",
     "unknownPrice": "Cena nav zināma",
     "chatOnly": "Tikai čatam",
@@ -212,6 +225,7 @@
     "wrote": "Rakstīja failu",
     "ran": "Izolētās vides komanda",
     "commandFor": "Izolētās vides komanda: {{purpose}}",
+    "ranOnDevice": "Komanda ierīcē",
     "callRunning": "Izpilda",
     "callDone": "Pabeigts",
     "asked": "Jautāja tev",
@@ -252,8 +266,12 @@
     "backToSettings": "Atpakaļ uz iestatījumiem",
     "backToConversations": "Atpakaļ uz sarunām",
     "yours": "Tavējie",
+    "tenant": "Visiem",
+    "tenantNote": "Šie iestatījumi attiecas uz visiem. Tos redz tikai administratori.",
     "models": "Modeļi",
     "appearance": "Izskats",
+    "defaultModel": "Noklusējuma modelis visiem",
+    "defaultHint": "Jaunas sarunas sākas ar šo modeli, ja lietotājs nav izvēlējies savu noklusējumu. Ikviens sarunā var mainīt modeli.",
     "noDefault": "Nav noklusējuma modeļa",
     "voice": "Balss",
     "voiceHint": "Kuri modeļi pārvērš runātās frāzes tekstā un nolasa atbildes skaļi. Bez tiem balss ir izslēgta.",
@@ -269,10 +287,12 @@
     "servedWindow": "Serveris darbina {{model}} ar konteksta logu {{served}} tokenu apmērā, kas ir mazāks par šī savienojuma {{configured}}, tāpēc garas sarunas tiek saspiestas agrāk un daži pieprasījumi neietilpst.",
     "servedWindowFix": "Lai tam piešķirtu {{configured}} tokenus, Ollama serverī iestati OLLAMA_CONTEXT_LENGTH={{configured}} un restartē to, vai arī samazini šī savienojuma konteksta logu, lai tas atbilstu.",
     "noConnections": "Vēl nav neviena savienojuma.",
+    "noConnectionsHint": "Savienojums ar modeļu pakalpojumu sniedzēju vai modeļu serveri tavā tīklā dara tā modeļus pieejamus visiem.",
     "add": "Pievienot savienojumu",
     "modelCount_zero": "{{count}} modeļu",
     "modelCount_one": "{{count}} modelis",
     "modelCount_other": "{{count}} modeļi",
+    "local": "Lokāls",
     "remote": "Attālināts",
     "test": "Pārbaudīt",
     "remove": "Noņemt",
@@ -291,15 +311,22 @@
     "memory": "Atmiņa",
     "skills": "Prasmes",
     "tasks": "Uzdevumi",
-    "instance": "Instance"
+    "instance": "Instance",
+    "working": "Darbojas",
+    "failingSince": "Nedarbojas kopš {{when}}",
+    "untested": "Vēl nav pārbaudīts",
+    "testAgain": "Pārbaudīt vēlreiz"
   },
   "connection": {
     "title": "Pievienot savienojumu",
+    "kind": "Izvēlies pakalpojumu sniedzēju",
     "name": "Nosaukums",
     "address": "Adrese",
+    "addressHint": "Jebkurš serveris ar OpenAI saderīgu API, piemēram, http://192.168.1.10:8000/v1. Adreses tavā tīklā var izmantot tikai servera administrators.",
     "apiKey": "API atslēga",
     "apiKeyOptional": "API atslēga (nav obligāta)",
     "where": "Kur tas darbojas",
+    "ownHardware": "Savā aparatūrā",
     "elsewhere": "Pie pakalpojumu sniedzēja",
     "test": "Pārbaudīt savienojumu",
     "testing": "Pārbauda savienojumu…",
@@ -319,7 +346,8 @@
       "connect": "Savienot",
       "tls": "Drošs savienojums",
       "authenticate": "Pārbaudīt atslēgu",
-      "list_models": "Uzskaitīt modeļus"
+      "list_models": "Uzskaitīt modeļus",
+      "request": "Pajautāt modelim"
     },
     "reasons": {
       "name_not_found": "Nosaukums nav atrasts",
@@ -329,15 +357,21 @@
       "address_not_allowed": "Šī adrese nav atļauta",
       "http_error": "Serveris atbildēja ar kļūdu",
       "unauthorized": "Atslēga netika pieņemta",
-      "not_a_model_server": "Adrese atbild, bet tas nav modeļa serveris"
+      "not_a_model_server": "Adrese atbild, bet tas nav modeļa serveris",
+      "loopback_unreachable": "Sibillo pašas adresē neviens neatbild",
+      "model_refused": "Modelis noraidīja pieprasījumu"
     },
     "fixes": {
       "name_not_found": "Šis serveris nevar atrast šo nosaukumu. Izmanto mašīnas IP adresi vai piešķir tai fiksētu nosaukumu maršrutētājā.",
       "connection_refused": "Mašīna atbild, bet neviena programma neklausās šajā portā. Pārbaudi, vai modeļa serveris darbojas un klausās tīklā: Ollama klausās tikai uz 127.0.0.1, ja vien OLLAMA_HOST nav iestatīts uz 0.0.0.0.",
       "timeout": "Mašīna var būt izslēgta vai miega režīmā, vai arī ugunsmūris pārtrauc savienojumu. Pārbaudi, vai šis serveris spēj to sasniegt.",
+      "tls_untrusted": "Savā lokālajā tīklā izmanto http:// adresi vai iedod serverim sertifikātu no uzticamas iestādes.",
+      "address_not_allowed": "Atļautas ir tikai publiskas https adreses, ja vien servera administrators neiestata adresi: pieprasījumi iziet no servera un nedrīkst sasniegt tavu lokālo tīklu.",
       "http_error": "Pārbaudi adresi: lielākā daļa serveru sagaida /v1 beigās, piemēram, http://192.168.1.10:11434/v1.",
       "unauthorized": "Nokopē atslēgu vēlreiz. OpenRouter atslēgas sākas ar sk-or-, un dzēsta vai atspējota atslēga pārstāj darboties.",
-      "not_a_model_server": "Pārbaudi adresi: tā sasniedz kaut ko citu, piemēram, maršrutētāja lapu."
+      "not_a_model_server": "Pārbaudi adresi: tā sasniedz kaut ko citu, piemēram, maršrutētāja lapu.",
+      "loopback_unreachable": "127.0.0.1 un localhost ved uz pašu Sibillo, kas darbojas savos konteineros. Palaid modeļu serveri tā, lai tas klausītos tīklu, un izmanto sava datora adresi tavā tīklā, piemēram, http://192.168.1.10:8000/v1.",
+      "model_refused": "Pakalpojumu sniedzējs noraidīja pieprasījumu: tehniskā informācija parāda iemeslu. Kontā var vairs nebūt kredīta, vai modelis var neatbalstīt rīkus."
     },
     "editTitle": "Mainīt {{name}}",
     "editDescription": "Mainīt šo savienojumu. Jauna adrese vai atslēga tiek pārbaudīta pirms saglabāšanas.",
@@ -347,16 +381,38 @@
     "newAddressKeyHint": "Jaunai adresei atkal vajadzīga atslēga, vai arī noņem to: pašreizējā atslēga tiek sūtīta tikai tai adresei, kurai tā tika dota.",
     "removeKey": "Noņemt API atslēgu",
     "contextWindow": "Konteksta logs",
+    "contextWindowHint": "Lielākais tokenu skaits, ko šā servera modelis lasa reizē. Sibillo pašas instrukcijas un rīki aizņem aptuveni 9000, tāpēc iestati 32768, ja dators to ļauj. Ollama to nosaka OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeļi, kas redz attēlus",
     "imageModelsHint": "Šī servera modeļu nosaukumi, kas pieņem attēlus, viens katrā rindā. Tikai šiem tiek sūtīti attēli, ko pievieno. Ollama serveris to norāda pats.",
     "save": "Saglabāt",
-    "saved": "{{name}} ir saglabāts"
+    "saved": "{{name}} ir saglabāts",
+    "remoteProviders": "Attālinātie pakalpojumu sniedzēji",
+    "remoteProvidersHint": "Modeļi, kas darbojas pie pakalpojumu sniedzēja. Nepieciešama API atslēga, un par izmantoto maksā sniedzējam.",
+    "localProviders": "Tavā tīklā",
+    "localProvidersHint": "Modeļi, kas darbojas kādā tavā datorā. Tos var pievienot tikai servera administrators.",
+    "other": "Cits OpenAI saderīgs serveris",
+    "another": "Izvēlies citu pakalpojumu sniedzēju",
+    "addTitle": "Savienot {{name}}",
+    "createKey": "Izveido API atslēgu vietnē {{site}}",
+    "keyHint": "Ielīmē atslēgu šeit. Sibillo to glabā šifrētu un sūta tikai {{name}}.",
+    "startCommand": "Palaid {{name}} tā, lai tas klausītos tavu tīklu:",
+    "networkAddress": "Ievadi šā datora adresi tavā tīklā, piemēram, http://192.168.1.10:{{port}}/v1. Nevis 127.0.0.1 vai localhost: Sibillo darbojas savos konteineros, kur tās ved uz pašu Sibillo.",
+    "howto": {
+      "ollama": "Ollama lietotnē tās vidē iestati OLLAMA_HOST uz 0.0.0.0 un OLLAMA_CONTEXT_LENGTH uz 32768, un pēc tam to restartē.",
+      "dwarfstar": "--ctx iestata konteksta logu, ko Sibillo no tā nolasa. --batched-session ļauj vairākiem cilvēkiem to izmantot vienlaikus.",
+      "lmstudio": "LM Studio atver cilni Developer, palaid serveri un ieslēdz \"Serve on Local Network\".",
+      "llamacpp": "--jinja ļauj modeļiem izsaukt rīkus.",
+      "vllm": "Izvēlies sava modeļa saimes rīku parsētāju: hermes ir domāts Qwen."
+    },
+    "answeredTool": "{{model}} atbildēja un izsauca rīku.",
+    "answeredText": "{{model}} atbildēja, neizsaucot rīku: tas darbojas bez rīkiem."
   },
   "errors": {
     "title": "Kaut kas nogāja greizi",
     "notFound": "Šāda saruna neeksistē.",
     "dismiss": "Aizvērt",
     "openSettings": "Atvērt iestatījumus",
+    "model_unavailable": "Sarunas modeli nevar izmantot. Izvēlies citu modeli ziņu lodziņā vai lūdz administratoram pārbaudīt tā savienojumu iestatījumos.",
     "model_request_failed": "Modelis atteicās izpildīt pieprasījumu vai nespēja atbildēt. Mēģini vēlreiz vai izvēlies citu modeli ziņojuma lodziņā.",
     "model_refused": "Modelis atteicās atbildēt uz šo pieprasījumu. Pārformulē ziņojumu vai izvēlies citu modeli ziņojuma lodziņā. Tas teica:",
     "sandbox_unavailable": "Tavu darbvietu nevarēja palaist. Mēģini vēlreiz pēc minūtes; ja joprojām neizdodas, pastāsti servera administratoram.",
@@ -366,7 +422,9 @@
     "network": "Serveri nevar sasniegt. Pārbaudi savienojumu un mēģini vēlreiz.",
     "model_egress_refused": "Šī čata modelis darbojas attālināti, un ir atļauti tikai vietējie modeļi, tāpēc nekas netika nosūtīts. Izvēlies vietējo modeli ziņojuma lodziņā.",
     "model_tool_misuse": "Modelis turpināja nepareizi izmantot kādu no saviem rīkiem, tāpēc nevarēja turpināt. Mēģini vēlreiz vai izvēlies citu modeli ziņojuma lodziņā.",
-    "run_step_limit": "Asistents apstājās pēc daudziem soļiem, pirms bija pabeidzis. Lūdz tam turpināt, un tas turpinās no vietas, kur apstājās."
+    "model_context_exceeded": "Modelim beidzās vieta, pirms tas varēja atbildēt: saruna neietilpst tā konteksta logā. Sāc jaunu sarunu vai izvēlies citu modeli. Ja arī jaunā saruna neizdodas, logs Sibillo ir par mazu: lūdz administratoram to palielināt modeļa serverī un savienojuma iestatījumos, ja iespējams, līdz 32768 tokeniem (Ollama: OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistents apstājās pēc daudziem soļiem, pirms bija pabeidzis. Lūdz tam turpināt, un tas turpinās no vietas, kur apstājās.",
+    "budget_exhausted": "Administratora tev iestatītais budžets ir izlietots, tāpēc nekas netika nosūtīts. Lūdz to palielināt vai pagaidi nākamo periodu."
   },
   "update": {
     "ready": "Ir gatava jauna Sibillo versija",
@@ -380,6 +438,7 @@
     "context": "Izmantotais konteksts",
     "contextValue": "Konteksts: {{used}} no {{size}} tokeniem · {{percent}}%",
     "page": "Lietojums",
+    "hint": "Ko tavi pieprasījumi izmantoja modeļos un cik palicis no administratora tev iestatītā budžeta.",
     "title": "Lietojums",
     "noBudget": "Budžeta nav: nekas nav ierobežots.",
     "usedOf": "{{used}} no {{limit}}",
@@ -461,6 +520,9 @@
     "title": "Asistents",
     "hint": "Kā sākas tavas jaunās sarunas. Katra saruna tos var mainīt savos iestatījumos.",
     "model": "Tavs noklusējuma modelis",
+    "modelHint": "Tavām jaunajām sarunām tas aizstāj visiem noklusējuma modeli, kas attiecas, kamēr tu neizvēlies nevienu.",
+    "tenantModel": "Visiem noklusējums: {{name}}",
+    "noTenantModel": "Visiem nav noklusējuma modeļa",
     "language": "Valoda",
     "languageHint": "Valoda, kādā asistents atbild, ja vien tu neraksti citā valodā vai nepalūdz citu.",
     "languageOfMessages": "Tavu ziņu valoda",
@@ -581,6 +643,7 @@
     "handsFree": "Brīvroku",
     "leave": "Iziet no brīvroku režīma",
     "hint": "Pieskaries pogai vai nospied austiņu vai automašīnas nākamā celiņa pogu, lai sāktu runāt, un vēlreiz, kad viss ir pateikts. Pēc katras atbildes tas atkal klausās pats.",
+    "local": "Tava balss paliek tavā tīklā.",
     "remote": "Tava balss tiek nosūtīta uz {{connection}}.",
     "readAloud": "Lasīt skaļi",
     "stopReading": "Pārtraukt lasīšanu",
@@ -624,7 +687,13 @@
     "request": {
       "internet": "Asistents lūdz piekļuvi internetam. Atbildi ekrānā.",
       "other": "Ekrānā gaida pieprasījums: {{tool}}."
-    }
+    },
+    "left": "aptuveni {{time}} atlicis",
+    "leftAtLeast": "vismaz {{time}} atlicis",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Līdz šim nolasīts"
   },
   "approvals": {
     "title": "Nepieciešams apstiprinājums",
@@ -646,6 +715,7 @@
     "reasons": {
       "untrusted_content": "Asistents šajā čatā ir lasījis saturu no citurienes, piemēram, tīmekļa lapas vai komandu izvadi, kas varētu mēģināt viņu pierunāt izsūtīt tavus datus. Pārbaudi, vai tiešām to arī lūdzi.",
       "tool_default": "Šis rīks vienmēr pirms palaišanas prasa apstiprinājumu.",
+      "permission": "Administrators lūdza, lai šis rīks pirms palaišanas jautā tev.",
       "consequential": "To nevar atsaukt vai arī tas iedarbojas reālajā pasaulē, tāpēc tas katru reizi prasa apstiprinājumu.",
       "device": "Rīka izsaukumi uz tavām ierīcēm un savienotajiem pakalpojumiem vienmēr prasa apstiprinājumu.",
       "task_proposal": "Asistents ierosina uzdevumu vai izmaiņas tajā, kas darbosies pats ar rīka izsaukumiem, ko drīkst veikt bez jautāšanas. Izlasi to pirms apstiprināšanas.",
@@ -657,10 +727,12 @@
       "approved": "Apstiprināts vienreiz",
       "denied": "Noraidīts",
       "expired": "Beidzies",
+      "refused": "Administrators izslēdza",
       "inChat": "Atļauts šajā čatā",
       "forTurn": "Atļauts šim piegājienam",
       "granted": "Šim uzdevumam piešķirta atļauja",
-      "not_granted": "Šim uzdevumam nav piešķirta atļauja"
+      "not_granted": "Šim uzdevumam nav piešķirta atļauja",
+      "reviewed": "Pārbaudes modelis apstiprināja: tas tikai lasa"
     },
     "allowedInChat": "Atļauts šajā čatā",
     "allowedHint": "Tas, ko atļāvi, kad asistents jautāja. Atsauc to, un asistents jautās vēlreiz.",
@@ -676,6 +748,41 @@
       "untrusted": "Šajā čatā ir saturs no citurienes, piemēram, tīmekļa lapas vai komandu izvade, kas varētu mēģināt pierunāt asistentu izsūtīt tavus datus. Pārbaudi, vai tiešām to arī lūdzi.",
       "waiting": "Gaida atļauju",
       "asked": "Asistents to pieprasa; atbildē ir paskaidrots, kāpēc."
+    },
+    "details": "Sīkāka informācija",
+    "unknownDevice": "Kāda no tavām ierīcēm",
+    "review": {
+      "harmful": "Pārbaudes modelis uzskata, ka šis izsaukums var nodarīt kaitējumu. Pirms atļauj, izlasi to uzmanīgi.",
+      "changes": "Pārbaudes modelis uzskata, ka šis izsaukums kaut ko maina vai nosūta."
+    },
+    "actions": {
+      "current_location": "Iegūt tā atrašanās vietu no tavas ierīces {{device}}",
+      "take_photo": "Uzņemt fotoattēlu ar tavas ierīces {{device}} kameru",
+      "pick_file": "Paņemt failu, ko tu izvēlies savā ierīcē {{device}}",
+      "device_run_command": "Palaist komandu tavā ierīcē {{device}}",
+      "device_read_file": "Nolasīt failu tavā ierīcē {{device}}",
+      "device_write_file": "Ierakstīt failu tavā ierīcē {{device}}",
+      "device_edit_file": "Mainīt failu tavā ierīcē {{device}}",
+      "device_list_directory": "Uzskaitīt direktoriju tavā ierīcē {{device}}",
+      "device_find_files": "Meklēt failus tavā ierīcē {{device}}",
+      "device_search_text": "Meklēt tekstu failos tavā ierīcē {{device}}",
+      "run_command": "Palaist komandu izolētajā vidē",
+      "start_command": "Sākt komandu izolētajā vidē",
+      "said": "{{action}}; asistents saka: \"{{said}}\"",
+      "web_search": "Meklēt tīmeklī",
+      "read_page": "Nolasīt tīmekļa lapu",
+      "propose_task": "Saglabāt uzdevumu, kas darbojas pats, ar tajā uzskaitītajām atļaujām",
+      "update_task": "Mainīt vienu no saviem uzdevumiem ar izmaiņā uzskaitītajām atļaujām",
+      "save_skill": "Saglabāt prasmi {{name}}"
+    },
+    "destinations": {
+      "device": "Tava ierīce {{device}}, pēc tam asistents",
+      "sandbox": "Sarunas izolētā vide",
+      "search": "Sibillo meklēšanas pakalpojums, kas vaicā publiskām meklētājprogrammām",
+      "page": "{{host}}, no sarunas izolētās vides",
+      "tasks": "Tavi uzdevumi, kas darbojas, nejautājot par atļaujām, ko tie piešķir",
+      "skills": "Tavas prasmes, kas tiek dotas tavām vēlākajām sarunām",
+      "skillsReplacing": "Tavas prasmes, kas tiek dotas tavām vēlākajām sarunām un aizstāj prasmi ar tādu pašu nosaukumu"
     }
   },
   "permissions": {
@@ -693,6 +800,7 @@
     "fromTool": "Iestatīts šim rīkam",
     "fromClass": "No: {{name}}",
     "save": "Saglabāt atļaujas",
+    "lockedByAdmin": "Administrators izslēdza",
     "settings": {
       "default": "Noklusējums",
       "allow": "Atļaut",
@@ -703,13 +811,18 @@
       "reads_private_data": "Lasa lietotāja datus",
       "ingests_untrusted": "Lasa saturu no citurienes",
       "external_communication": "Sūta datus uz āru",
-      "irreversible": "Nevar atsaukt"
+      "irreversible": "Nevar atsaukt",
+      "physical": "Darbojas fiziskajā pasaulē"
     }
   },
   "egress": {
     "title": "Tikai vietējie modeļi",
+    "hint": "Lokālie modeļi darbojas tavā aparatūrā: tavas ziņas nekad nepamet tavu tīklu. Attālinātie modeļi darbojas pie pakalpojumu sniedzēja.",
     "own": "Izmantot tikai vietējos modeļus",
     "ownHint": "Attālinātie modeļi tev kļūst nepieejami, arī balss, ja tā darbojas attālināti.",
+    "byTenant": "Administrators visiem izvēlējās tikai lokālos modeļus.",
+    "byAdmin": "Administrators tev izvēlējās tikai lokālos modeļus.",
+    "tenantHint": "Kad ieslēgts, neviens nevar izmantot attālinātos modeļus: viņu ziņas nekad nepamet tavu tīklu.",
     "everyone": "Tikai vietējie modeļi visiem",
     "forUser": "Tikai vietējie modeļi",
     "forUserHint": "Šis lietotājs nevar izmantot attālinātos modeļus. Šo iestatījumu nevar izslēgt; lietotājs to var izvēlēties arī savos iestatījumos."
@@ -742,6 +855,7 @@
     "continueWith": "Turpināt: {{name}}",
     "title": "Pierakstīšanās: {{name}}",
     "titleWithout": "Identitātes pakalpojumu sniedzējs",
+    "hint": "Pierakstries caur {{name}}, kontu, ko izmanto citiem saviem pakalpojumiem, bez paroles ierakstīšanas šeit.",
     "notLinked": "Nav sasaistīts",
     "notLinkedHint": "Sasaisti savu kontu: {{name}}. Tava parole un passkeys turpina darboties.",
     "link": "Sasaistīt kontu: {{name}}",
@@ -821,6 +935,7 @@
   },
   "members": {
     "title": "Dalībnieki",
+    "hint": "Cilvēki, kas izmanto Sibillo. Dalībnieks, kas zaudējis ierīci ar savu passkey, var pierakstīties vēlreiz, kad tu noņem viņa passkey.",
     "noPasskeys": "Nav passkey",
     "passkeys_zero": "{{count}} passkey atslēgu",
     "passkeys_one": "{{count}} passkey atslēga",
@@ -843,7 +958,8 @@
     "initialPasswordHint": "Vismaz 12 rakstzīmes. Nodod to pats: nākamajā pierakstīšanās reizē viņi to nomainīs.",
     "role": "Loma",
     "roles": {
-      "member": "Dalībnieks"
+      "member": "Dalībnieks",
+      "tenant_admin": "Administrators"
     },
     "manage": "Pārvaldīt {{username}}",
     "open": "Pārvaldīt",
@@ -856,6 +972,7 @@
     "stateDisabled": "Atspējots: nevar pierakstīties, un viņu dati tiek saglabāti.",
     "disable": "Atspējot kontu",
     "enable": "Iespējot kontu",
+    "lastAdmin": "Vismaz vienam administratoram jāpaliek ieslēgtam.",
     "password": "Parole",
     "passwordHint": "Ja viņi to aizmirsa: nākamajā pierakstīšanās reizē viņi izvēlas jaunu, un visas viņu ierīces tiek izrakstītas.",
     "reset": "Iestatīt jaunu sākotnējo paroli",
@@ -997,6 +1114,8 @@
       "none": "Vēl nav neviena servera.",
       "noneHint": "MCP serveris nodrošina asistentam pakalpojuma rīkus, piemēram, tavu kalendāru, pastu vai Home Assistant. Pievieno vienu, savieno savu kontu un izvēlies rīkus, ko tas drīkst izmantot.",
       "add": "Pievienot serveri",
+      "off": "Administrators izslēdza MCP serverus: tavi serveri netiek izmantoti, un jaunus pievienot nevar.",
+      "denied": "Administrators tev atņēma MCP serverus: tavi serveri netiek izmantoti, un jaunus pievienot nevar.",
       "tools": "Rīki: {{tools}}",
       "noTools": "Vēl nav izvēlēts neviens rīks.",
       "events": "Notikumi: {{events}}",
@@ -1037,6 +1156,7 @@
       "hint": "Tā adrese runā Streamable HTTP. Pēc tam tu savieno savu kontu, ja tas nepieciešams, un izvēlies tā rīkus.",
       "name": "Nosaukums",
       "address": "Adrese",
+      "addressHint": "Piemēram, https://mcp.example.com/mcp vai adrese tavā lokālajā tīklā, ko instances administrators atvēra, piemēram, http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefikss",
       "prefixHint": "Ieteikts no nosaukuma: mazie burti, cipari un atsevišķas pasvītrojuma zīmes. Modelis tā rīkus redz kā prefix__tool. To vēlāk nevar mainīt.",
       "signIn": "Pierakstīšanās",
@@ -1110,6 +1230,7 @@
       "allowed": "Dalībnieki drīkst izmantot MCP serverus",
       "allowedHint": "Kad izslēgts, neviens serveris netiek izmantots, un nevienu nevar pievienot.",
       "origins": "Iekšējās izcelsmes",
+      "originsHint": "Adreses tavā lokālajā tīklā, kurās katrs dalībnieks var pievienot serveri, piemēram, Home Assistant. Tās maina tikai instances administrators.",
       "noOrigins": "Nav nevienas: dalībnieku serveri sasniedz tikai publiskas https adreses.",
       "origin": "Izcelsme",
       "originHint": "Piemēram, http://homeassistant.local:8123: http vai https, resursdators un ports, un nekas cits.",
@@ -1294,6 +1415,7 @@
   },
   "budget": {
     "title": "Budžets",
+    "hint": "Ierobežojumi tam, ko patērē {{name}} pieprasījumi: attālinātie modeļi maksā naudu, lokālie izmanto tavu aparatūru, un tos skaita tokenos. Periods sākas pusnaktī šīs ierīces laika joslā, {{zone}}.",
     "cost": "Izmaksu limits ({{currency}})",
     "costHint": "Attālinātajiem modeļiem. Tukšs – nav limita.",
     "costPeriod": "Izmaksu limita periods",
@@ -1323,7 +1445,8 @@
       }
     },
     "until": "Tas atsāksies {{until}}.",
-    "warning": "Tu esi izmantojis {{share}}. Tas atsāksies {{until}}."
+    "warning": "Tu esi izmantojis {{share}}. Tas atsāksies {{until}}.",
+    "exhausted": "Administratora iestatītais budžets ir izlietots: {{share}}. Nekas vairs netiek nosūtīts līdz {{until}}."
   },
   "devices": {
     "title": "Ierīces",
@@ -1336,6 +1459,7 @@
     "lastSeen": "Pēdējo reizi redzēta {{date}}",
     "neverConnected": "Vēl nav savienota",
     "browserOn": "{{browser}} ({{os}})",
+    "someBrowser": "Pārlūkprogramma",
     "battery": "Akumulators {{level}}%",
     "batteryCharging": "Akumulators {{level}}%, notiek uzlāde",
     "rename": "Pārdēvēt",
@@ -1426,8 +1550,30 @@
     "releasesHint": "Ko katra versija piedāvā, tās labojumi un ko darīt pirms atjaunināšanas.",
     "releases": "Laidieni un izmaiņu žurnāls",
     "privacyTitle": "Sibillo nekad nepārbauda atjauninājumus",
+    "privacy": "Sibillo nekad pats nepārbauda jaunas versijas: tas nekam nesūta neko, ne projektam, ne citiem, lai aizsargātu tavu privātumu. Pārbaude ir tavā ziņā: laiku pa laikam apskati laidienus, īpaši drošības labojumus.",
     "howTitle": "Kā atjaunināt",
     "how": "Serverī, instalācijas mapē:",
     "newCompose": "Ja laidienam nepieciešama jauna Compose datne, Sibillo pirms jebkādu izmaiņu veikšanas apstājas un par to paziņo. Šī komanda ieraksta jauno datni un saglabā tavus iestatījumus; pēc tam palaid to vēlreiz:"
+  },
+  "queue": {
+    "title": "Gaida nosūtīšanu",
+    "sendNow": "Sūtīt tagad",
+    "remove": "Noņemt",
+    "files_zero": "{{count}} failu",
+    "files_one": "{{count}} fails",
+    "files_other": "{{count}} failu"
+  },
+  "approvalMode": {
+    "title": "Rīku izsaukumu apstiprināšana",
+    "hint": "Izsaukumi ierīcēm un MCP serveriem, kā arī rīkiem, kas iestatīti jautāt, gaida apstiprinājumu. Pārbaudes modelis var atļaut tos, kas tikai lasa.",
+    "ask": "Vienmēr jautāt",
+    "askHint": "Katrs izsaukums, kam vajadzīgs apstiprinājums, gaida savu lietotāju.",
+    "review": "Automātiski apstiprināt lasīšanas izsaukumus",
+    "reviewHint": "Pārbaudes modelis vispirms pārbauda katru izsaukumu. Izsaukumi, kas tikai lasa, tiek izpildīti uzreiz; pārējie gaida savu lietotāju kopā ar modeļa viedokli un brīdinājumu par tiem, kas var nodarīt kaitējumu.",
+    "model": "Pārbaudes modelis",
+    "modelHint": "Katrs pārbaudītais izsaukums tiek nosūtīts tam: lokālais modelis tos patur tavā tīklā.",
+    "defaultModel": "Noklusējuma modelis",
+    "useDefault": "Izmantot noklusējuma modeli",
+    "warning": "Modeli var maldināt tas, ko tas pārbauda, vai tas vienkārši var kļūdīties, un izsaukumi, ko tas atļauj, tiek izpildīti bez jebkura skatītāja. Izsaukumi, ko nevar atsaukt vai kas darbojas fiziskajā pasaulē, interneta piekļuve un uzdevumi vienmēr gaida savu lietotāju."
   }
 }

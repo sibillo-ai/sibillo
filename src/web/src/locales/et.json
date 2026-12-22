@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Tere tulemast tagasi",
+    "subtitle": "Logi oma assistenti sisse.",
     "username": "Kasutajanimi",
     "password": "Parool",
     "submit": "Logi sisse",
@@ -38,6 +39,12 @@
     "folderName": "Kausta nimi",
     "createFolder": "Loo",
     "pinned": "Kinnitatud",
+    "when": {
+      "today": "Täna",
+      "yesterday": "Eile",
+      "week": "Eelmised 7 päeva",
+      "month": "Eelmised 30 päeva"
+    },
     "dropToPin": "Kinnitamiseks lohista siia",
     "resizeList": "Muuda vestluste loendi suurust",
     "byTask": "Ülesanne: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Saada",
     "stop": "Peata",
     "chatOnly": "See mudel oskab ainult vestelda: ta ei saa otsida, faile lugeda ega kirjutada ega käske käivitada.",
+    "noModel": "Mudelit pole veel seadistatud. Admin saab selle lisada seadetes.",
     "refused": "Selle chati mudel töötab kaugelt ja lubatud on ainult kohalikud mudelid. Jätkamiseks vali kohalik mudel.",
-    "chooseModel": "Vali mudel"
+    "chooseModel": "Vali mudel",
+    "answersRequests": "Sõnumi saatmine lükkab tagasi päringud, mis ootavad sinu vastust."
   },
   "picker": {
     "title": "Vali mudel",
     "search": "Otsi mudeleid",
     "searchPlaceholder_one": "Otsi {{count}} mudelist",
     "searchPlaceholder_other": "Otsi kõigist {{count}} mudelist",
+    "local": "Kohalik",
     "remote": "Kaug",
+    "runsLocally": "Töötab sinu enda serveris",
+    "runsRemotely": "Töötab kaugühenduses, aadressil {{connection}}: sinu sõnad lahkuvad sinu võrgust",
+    "free": "Tasuta · kohalik",
     "price": "Sisend ${{input}} · väljund ${{output}} miljoni tokeni kohta",
     "unknownPrice": "Hind pole teada",
     "chatOnly": "Ainult chat",
@@ -211,6 +224,7 @@
     "wrote": "Kirjutas faili",
     "ran": "Liivakasti käsk",
     "commandFor": "Liivakasti käsk: {{purpose}}",
+    "ranOnDevice": "Käsk seadmes",
     "callRunning": "Töötab",
     "callDone": "Valmis",
     "asked": "Küsis sinult",
@@ -250,8 +264,12 @@
     "backToSettings": "Tagasi seadetesse",
     "backToConversations": "Tagasi vestlustesse",
     "yours": "Sinu",
+    "tenant": "Kõigile",
+    "tenantNote": "Need seaded kehtivad kõigile. Neid näevad ainult adminid.",
     "models": "Mudelid",
     "appearance": "Välimus",
+    "defaultModel": "Kõigi vaikemudel",
+    "defaultHint": "Uued vestlused algavad selle mudeliga, kui kasutaja pole valinud oma vaikimisi mudelit. Igaüks saab vestluses mudelit vahetada.",
     "noDefault": "Vaikimisi mudel puudub",
     "voice": "Hääl",
     "voiceHint": "Millised mudelid muudavad kõne tekstiks ja loevad vastuseid ette. Ilma nendeta on hääl väljas.",
@@ -267,9 +285,11 @@
     "servedWindow": "Server käitab mudelit {{model}} kontekstiaknaga {{served}} tokenit, mis on väiksem kui selle ühenduse {{configured}}, seega pikad vestlused tihendatakse varem ja mõned päringud ei mahu ära.",
     "servedWindowFix": "Et anda sellele {{configured}} tokenit, määra Ollama serveris OLLAMA_CONTEXT_LENGTH={{configured}} ja taaskäivita see, või vähenda selle ühenduse kontekstiakent vastavaks.",
     "noConnections": "Ühendusi veel pole.",
+    "noConnectionsHint": "Ühendus mudeliteenuse pakkujaga või sinu võrgu mudeliserveriga toob selle mudelid kõigile.",
     "add": "Lisa ühendus",
     "modelCount_one": "{{count}} mudel",
     "modelCount_other": "{{count}} mudelit",
+    "local": "Kohalik",
     "remote": "Kaug",
     "test": "Testi",
     "remove": "Eemalda",
@@ -288,15 +308,22 @@
     "memory": "Mälu",
     "skills": "Oskused",
     "tasks": "Ülesanded",
-    "instance": "Eksemplar"
+    "instance": "Eksemplar",
+    "working": "Töötab",
+    "failingSince": "Ei tööta alates {{when}}",
+    "untested": "Pole veel testitud",
+    "testAgain": "Testi uuesti"
   },
   "connection": {
     "title": "Lisa ühendus",
+    "kind": "Vali pakkuja",
     "name": "Nimi",
     "address": "Aadress",
+    "addressHint": "Iga server, millel on OpenAI-ga ühilduv API, näiteks http://192.168.1.10:8000/v1. Sinu võrgu aadresse saab kasutada ainult serveri administraator.",
     "apiKey": "API võti",
     "apiKeyOptional": "API võti (valikuline)",
     "where": "Kus see töötab",
+    "ownHardware": "Sinu enda riistvaral",
     "elsewhere": "Teenusepakkuja juures",
     "test": "Testi ühendust",
     "testing": "Ühenduse testimine…",
@@ -314,7 +341,8 @@
       "connect": "Ühenduse loomine",
       "tls": "Turvaline ühendus",
       "authenticate": "Võtme kontrollimine",
-      "list_models": "Mudelite loetlemine"
+      "list_models": "Mudelite loetlemine",
+      "request": "Küsi mudelilt"
     },
     "reasons": {
       "name_not_found": "Nime ei leitud",
@@ -324,15 +352,21 @@
       "address_not_allowed": "See aadress ei ole lubatud",
       "http_error": "Server vastas veaga",
       "unauthorized": "Võtit ei võetud vastu",
-      "not_a_model_server": "Aadress vastab, kuid see ei ole mudeliserver"
+      "not_a_model_server": "Aadress vastab, kuid see ei ole mudeliserver",
+      "loopback_unreachable": "Sibillo enda aadressil ei vasta miski",
+      "model_refused": "Mudel keeldus päringust"
     },
     "fixes": {
       "name_not_found": "See server ei leia seda nime. Kasuta masina IP-aadressi või anna sellele ruuteris püsiv nimi.",
       "connection_refused": "Masin vastab, kuid sellel pordil ei kuula ükski programm. Kontrolli, kas mudeliserver töötab ja kuulab võrgus: Ollama kuulab ainult aadressil 127.0.0.1, kui OLLAMA_HOST ei ole seatud väärtusele 0.0.0.0.",
       "timeout": "Masin võib olla välja lülitatud või unerežiimis või tulemüür katkestab ühenduse. Kontrolli, kas see server pääseb sellele ligi.",
+      "tls_untrusted": "Kohalikus võrgus kasuta selle asemel http:// aadressi või anna serverile sertifikaat usaldatud väljastajalt.",
+      "address_not_allowed": "Lubatud on ainult avalikud https-aadressid, välja arvatud juhul, kui serveri administraator aadressi määrab: päringud lahkuvad serverist ja ei tohi jõuda sinu kohalikku võrku.",
       "http_error": "Kontrolli aadressi: enamik servereid ootab lõpus /v1, näiteks http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopeeri võti uuesti. OpenRouteri võtmed algavad tähega sk-or-, ja kustutatud või keelatud võti lakkab töötamast.",
-      "not_a_model_server": "Kontrolli aadressi: see jõuab millegi muu juurde, näiteks ruuteri lehele."
+      "not_a_model_server": "Kontrolli aadressi: see jõuab millegi muu juurde, näiteks ruuteri lehele.",
+      "loopback_unreachable": "127.0.0.1 ja localhost viivad Sibillo enda juurde, mis töötab omaette konteinerites. Käivita mudeliserver nii, et see kuulaks võrku, ning kasuta selle arvuti aadressi oma võrgus, näiteks http://192.168.1.10:8000/v1.",
+      "model_refused": "Pakkuja keeldus päringust: tehnilised üksikasjad ütlevad, miks. Kontol ei pruugi enam krediiti olla või mudel ei pruugi tööriistu toetada."
     },
     "editTitle": "Muuda ühendust {{name}}",
     "editDescription": "Muuda seda ühendust. Uut aadressi või võtit testitakse enne salvestamist.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Uue aadressi puhul tuleb võti uuesti sisestada või see eemaldada: praegust võtit saadetakse ainult aadressile, mille jaoks see anti.",
     "removeKey": "Eemalda API võti",
     "contextWindow": "Kontekstiaken",
+    "contextWindowHint": "Suurim arv tokeneid, mida selle serveri mudel korraga loeb. Sibillo enda juhised ja tööriistad võtavad umbes 9000, seega anna 32768, kui arvuti lubab. Ollamas määratakse see muutujaga OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mudelid, mis näevad pilte",
     "imageModelsHint": "Selle serveri mudelite nimed, mis võtavad vastu pilte, üks rea kohta. Ainult neile saadetakse sinu lisatud pildid. Ollama server teatab seda ise.",
     "save": "Salvesta",
-    "saved": "{{name}} on salvestatud"
+    "saved": "{{name}} on salvestatud",
+    "remoteProviders": "Kaugpakkujad",
+    "remoteProvidersHint": "Mudelid, mis töötavad pakkuja juures. Vajad API-võtit ja maksad pakkujale kasutuse eest.",
+    "localProviders": "Sinu võrgus",
+    "localProvidersHint": "Mudelid, mis töötavad sinu arvutis. Need saab lisada ainult serveri administraator.",
+    "other": "Muu OpenAI-ga ühilduv server",
+    "another": "Vali teine pakkuja",
+    "addTitle": "Ühenda {{name}}",
+    "createKey": "Loo API-võti aadressil {{site}}",
+    "keyHint": "Kleebi võti siia. Sibillo hoiab seda krüptitult ja saadab selle ainult teenusele {{name}}.",
+    "startCommand": "Käivita {{name}} nii, et see kuulaks sinu võrku:",
+    "networkAddress": "Anna selle arvuti aadress oma võrgus, näiteks http://192.168.1.10:{{port}}/v1. Ära kasuta 127.0.0.1 ega localhost: Sibillo töötab omaette konteinerites, kus need viivad Sibillo enda juurde.",
+    "howto": {
+      "ollama": "Ollama rakenduses määra selle keskkonnas OLLAMA_HOST väärtuseks 0.0.0.0 ja OLLAMA_CONTEXT_LENGTH väärtuseks 32768 ning käivita see uuesti.",
+      "dwarfstar": "--ctx määrab konteksti akna, mille Sibillo sealt loeb. --batched-session lubab mitmel inimesel seda korraga kasutada.",
+      "lmstudio": "Ava LM Studios vahekaart Developer, käivita server ja lülita sisse \"Serve on Local Network\".",
+      "llamacpp": "--jinja lubab mudelitel tööriistu kutsuda.",
+      "vllm": "Vali oma mudeli perekonna tööriistasõelur: hermes sobib Qwenile."
+    },
+    "answeredTool": "{{model}} vastas ja kutsus tööriista.",
+    "answeredText": "{{model}} vastas ilma tööriista kutsumata: ta töötab ilma tööriistadeta."
   },
   "errors": {
     "title": "Midagi läks valesti",
     "notFound": "Seda vestlust ei ole olemas.",
     "dismiss": "Sulge",
     "openSettings": "Ava seaded",
+    "model_unavailable": "Vestluse mudelit ei saa kasutada. Vali sõnumikastis teine mudel või palu adminil kontrollida selle ühendust seadetes.",
     "model_request_failed": "Mudel keeldus päringust või ei suutnud vastata. Proovi uuesti või vali sõnumikastis teine mudel.",
     "model_refused": "Mudel keeldus sellele päringule vastamast. Sõnasta sõnum teisiti või vali sõnumikastis teine mudel. See ütles:",
     "sandbox_unavailable": "Sinu tööruumi ei õnnestunud käivitada. Proovi minuti pärast uuesti; kui viga kordub, ütle sellest serveri administraatorile.",
@@ -361,7 +417,9 @@
     "network": "Serverile ei õnnestu ligi pääseda. Kontrolli oma võrguühendust ja proovi uuesti.",
     "model_egress_refused": "Selle chati mudel töötab kaugelt ja lubatud on ainult kohalikud mudelid, seega ei saadetud midagi. Vali sõnumikastis kohalik mudel.",
     "model_tool_misuse": "Mudel kasutas ühte oma tööriista korduvalt valesti, mistõttu ei saanud see jätkata. Proovi uuesti või vali sõnumikastis teine mudel.",
-    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi."
+    "model_context_exceeded": "Mudelil sai vastamiseks ruum otsa: vestlus ei mahu tema konteksti aknasse. Alusta uut vestlust või vali teine mudel. Kui ka uus vestlus ebaõnnestub, on aken Sibillo jaoks liiga väike: palu adminil suurendada seda mudeli serveris ja ühenduse seadetes, võimalusel 32768 tokenini (Ollamas OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Assistent peatus pärast paljusid samme enne lõpetamist. Palu tal jätkata ja ta jätkab sealt, kus pooleli jäi.",
+    "budget_exhausted": "Admini sulle seatud eelarve on otsas, seetõttu midagi ei saadetud. Palu adminil seda suurendada või oota järgmist perioodi."
   },
   "update": {
     "ready": "Sibillo uus versioon on valmis",
@@ -375,6 +433,7 @@
     "context": "Kasutatud kontekst",
     "contextValue": "Kontekst {{used}} / {{size}} tokenit · {{percent}}%",
     "page": "Kasutus",
+    "hint": "Mida sinu päringud mudelitel kasutasid ja kui palju on admini sulle seatud eelarvest alles.",
     "title": "Kasutus",
     "noBudget": "Eelarvet pole: midagi ei ole piiratud.",
     "usedOf": "{{used}} / {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Assistent",
     "hint": "Kuidas sinu uued vestlused algavad. Iga vestlus saab neid oma seadetes muuta.",
     "model": "Sinu vaikemudel",
+    "modelHint": "Sinu uutes vestlustes tühistab see kõigi vaikemudeli, mis kehtib siis, kui sa ise ühtegi ei vali.",
+    "tenantModel": "Kõigi vaikimisi: {{name}}",
+    "noTenantModel": "Kõigile pole vaikemudelit",
     "language": "Keel",
     "languageHint": "Keel, milles assistent vastab, kui sa ei kirjuta muus keeles ega küsi teist keelt.",
     "languageOfMessages": "Sinu sõnumite keel",
@@ -573,6 +635,7 @@
     "handsFree": "Käed-vabad",
     "leave": "Välju käed-vabad režiimist",
     "hint": "Rääkimise alustamiseks puuduta nuppu või vajuta kõrvaklappide või auto järgmise loo nuppu, ja vajuta uuesti, kui oled lõpetanud. Pärast iga vastust hakkab see ise uuesti kuulama.",
+    "local": "Sinu hääl jääb sinu võrku.",
     "remote": "Sinu hääl läheb {{connection}} juurde.",
     "readAloud": "Loe ette",
     "stopReading": "Lõpeta lugemine",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Assistent palub ligipääsu internetile. Vasta ekraanil.",
       "other": "Ekraanil ootab päring: {{tool}}."
-    }
+    },
+    "left": "umbes {{time}} jäänud",
+    "leftAtLeast": "vähemalt {{time}} jäänud",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Seni loetud"
   },
   "approvals": {
     "title": "Vajab kinnitust",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Assistent on selles chatis lugenud mujalt pärinevat sisu, näiteks veebilehti või käsu väljundit, mis võib püüda teda suunata sinu andmeid välja saatma. Kontrolli, et see on see, mida sa palusid.",
       "tool_default": "See tööriist küsib alati enne käivitamist.",
+      "permission": "Admin palus, et see tööriist küsiks sinult enne käivitamist.",
       "consequential": "Seda ei saa tagasi võtta või see tegutseb päris maailmas, seega küsib see iga kord.",
       "device": "Kutsed sinu seadmetele ja ühendatud teenustele küsivad alati.",
       "task_proposal": "Assistent pakub ülesannet või muudatust selles, mis töötab iseseisvalt ja teeb kutseid, mida ta võib teha ilma küsimata. Loe see enne kinnitamist läbi.",
@@ -646,10 +716,12 @@
       "approved": "Kinnitatud üks kord",
       "denied": "Keelatud",
       "expired": "Aegunud",
+      "refused": "Admin lülitas välja",
       "inChat": "Lubatud selles chatis",
       "forTurn": "Lubatud selle vooru jaoks",
       "granted": "Sellele ülesandele lubatud",
-      "not_granted": "Sellele ülesandele pole lubatud"
+      "not_granted": "Sellele ülesandele pole lubatud",
+      "reviewed": "Kinnitas kontrollmudel: see ainult loeb"
     },
     "allowedInChat": "Lubatud selles chatis",
     "allowedHint": "Mida sa lubasid, kui assistent küsis. Võta see tagasi ja ta küsib uuesti.",
@@ -665,6 +737,41 @@
       "untrusted": "Selles chatis on mujalt pärinevat sisu, näiteks veebilehti või käsu väljundit, mis võib püüda assistenti suunata sinu andmeid välja saatma. Kontrolli, et see on see, mida sa palusid.",
       "waiting": "Ootab seda",
       "asked": "Assistent küsib seda; tema vastus ütleb, miks."
+    },
+    "details": "Üksikasjad",
+    "unknownDevice": "Sinu seade",
+    "review": {
+      "harmful": "Kontrollmudel arvab, et see kutse võib kahju tekitada. Loe see hoolikalt läbi enne, kui lubad.",
+      "changes": "Kontrollmudel arvab, et see kutse midagi muudab või saadab."
+    },
+    "actions": {
+      "current_location": "Võta selle asukoht seadmest {{device}}",
+      "take_photo": "Tee foto seadme {{device}} kaameraga",
+      "pick_file": "Võta seadmes {{device}} valitud fail",
+      "device_run_command": "Käivita käsk seadmes {{device}}",
+      "device_read_file": "Loe fail seadmes {{device}}",
+      "device_write_file": "Kirjuta fail seadmesse {{device}}",
+      "device_edit_file": "Muuda faili seadmes {{device}}",
+      "device_list_directory": "Loetle kaust seadmes {{device}}",
+      "device_find_files": "Leia failid seadmes {{device}}",
+      "device_search_text": "Otsi seadme {{device}} failidest teksti",
+      "run_command": "Käivita käsk liivakastis",
+      "start_command": "Alusta käsku liivakastis",
+      "said": "{{action}}; assistent ütleb: \"{{said}}\"",
+      "web_search": "Otsi veebist",
+      "read_page": "Loe veebilehte",
+      "propose_task": "Salvesta iseseisvalt töötav ülesanne koos seal loetletud lubadega",
+      "update_task": "Muuda üht oma ülesannet koos muudatuses loetletuga",
+      "save_skill": "Salvesta oskus {{name}}"
+    },
+    "destinations": {
+      "device": "Sinu seade {{device}}, seejärel assistent",
+      "sandbox": "Vestluse liivakast",
+      "search": "Sibillo otsinguteenus, mis esitab päringu avalikele otsingumootoritele",
+      "page": "{{host}}, vestluse liivakastist",
+      "tasks": "Sinu ülesanded, mis töötavad ilma küsimata lubade järele, mida nad annavad",
+      "skills": "Sinu oskused, antud sinu hilisematele vestlustele",
+      "skillsReplacing": "Sinu oskused, antud sinu hilisematele vestlustele, asendades sama nimega oskuse"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Sellele tööriistale seatud",
     "fromClass": "Allikas: {{name}}",
     "save": "Salvesta õigused",
+    "lockedByAdmin": "Admin lülitas välja",
     "settings": {
       "default": "Vaikeväärtus",
       "allow": "Luba",
@@ -692,13 +800,18 @@
       "reads_private_data": "Loeb sinu andmeid",
       "ingests_untrusted": "Loeb mujalt pärinevat sisu",
       "external_communication": "Saadab andmeid välja",
-      "irreversible": "Ei saa tagasi võtta"
+      "irreversible": "Ei saa tagasi võtta",
+      "physical": "Tegutseb füüsilises maailmas"
     }
   },
   "egress": {
     "title": "Ainult kohalikud mudelid",
+    "hint": "Kohalikud mudelid töötavad sinu enda riistvaral: sinu sõnumid ei lahku sinu võrgust kunagi. Kaugmudelid töötavad pakkuja juures.",
     "own": "Kasuta ainult kohalikke mudeleid",
     "ownHint": "Kaugmudelid muutuvad sinu jaoks kättesaamatuks, sealhulgas hääl, kui see töötab kaugelt.",
+    "byTenant": "Admin valis kõigile ainult kohalikud mudelid.",
+    "byAdmin": "Admin valis sulle ainult kohalikud mudelid.",
+    "tenantHint": "Kui see on sees, ei saa keegi kaugmudeleid kasutada: nende sõnumid ei lahku kunagi sinu võrgust.",
     "everyone": "Ainult kohalikud mudelid kõigile",
     "forUser": "Ainult kohalikud mudelid",
     "forUserHint": "See kasutaja ei saa kaugmudeleid kasutada. Ta ei saa seda välja lülitada; ta saab selle ise valida."
@@ -731,6 +844,7 @@
     "continueWith": "Jätka teenusega {{name}}",
     "title": "Sisselogimine teenusega {{name}}",
     "titleWithout": "Identiteedipakkuja",
+    "hint": "Logi sisse kontoga {{name}}, mida kasutad oma muudes teenustes, ilma parooli siia sisestamata.",
     "notLinked": "Pole seotud",
     "notLinkedHint": "Seo oma {{name}} konto, et sellega sisse logida. Su parool ja pääsuvõtmed jäävad tööle.",
     "link": "Seo oma {{name}} konto",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Liikmed",
+    "hint": "Inimesed, kes Sibillot kasutavad. Liige, kes kaotas oma passkey-ga seadme, saab uuesti sisse logida, kui eemaldad tema passkey-d.",
     "noPasskeys": "Passkeyd puuduvad",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeyd",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Vähemalt 12 märki. Anna see ise edasi: nad vahetavad selle oma järgmisel sisselogimisel.",
     "role": "Roll",
     "roles": {
-      "member": "Liige"
+      "member": "Liige",
+      "tenant_admin": "Admin"
     },
     "manage": "Halda: {{username}}",
     "open": "Halda",
@@ -844,6 +960,7 @@
     "stateDisabled": "Keelatud: sisse logida ei saa, kuid nende andmed säilivad.",
     "disable": "Keela konto",
     "enable": "Luba konto",
+    "lastAdmin": "Vähemalt üks admin peab jääma sisselülitatuks.",
     "password": "Parool",
     "passwordHint": "Kui nad on parooli unustanud: nad valivad järgmisel sisselogimisel uue ja kõik nende seadmed logitakse välja.",
     "reset": "Anna uus algparool",
@@ -981,6 +1098,8 @@
       "none": "Ühtegi serverit veel pole.",
       "noneHint": "MCP-server toob assistendile teenuse tööriistad, näiteks sinu kalendri, e-posti või Home Assistanti omad. Lisa üks, ühenda oma konto ja vali tööriistad, mida see tohib kasutada.",
       "add": "Lisa server",
+      "off": "Admin lülitas MCP-serverid välja: sinu servereid ei kasutata ning uusi ei saa lisada.",
+      "denied": "Admin võttis sinult MCP-serverid ära: sinu servereid ei kasutata ning uusi ei saa lisada.",
       "tools": "Tööriistad: {{tools}}",
       "noTools": "Ühtegi tööriista pole veel valitud.",
       "events": "Sündmused: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Selle aadress kasutab Streamable HTTP-d. Järgmisena ühendad oma konto, kui seda vaja on, ja valid selle tööriistad.",
       "name": "Nimi",
       "address": "Aadress",
+      "addressHint": "Näiteks https://mcp.example.com/mcp või sinu kohaliku võrgu aadress, mille instantsi admin avas, näiteks http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Nime põhjal pakutud: väiketähed, numbrid ja üksikud alakriipsud. Mudel näeb selle tööriistu kujul prefix__tool. Seda ei saa hiljem muuta.",
       "signIn": "Sisselogimine",
@@ -1094,6 +1214,7 @@
       "allowed": "Liikmed võivad MCP-serverid kasutada",
       "allowedHint": "Kui see on välja lülitatud, ei kasutata kellegi servereid ja ühtegi ei saa lisada.",
       "origins": "Sisemised päritolud",
+      "originsHint": "Sinu kohaliku võrgu aadressid, kuhu iga liige võib serveri lisada, näiteks Home Assistanti oma. Neid muudab ainult instantsi admin.",
       "noOrigins": "Ühtegi pole: liikmete serverid pääsevad ainult avalikele https-aadressidele.",
       "origin": "Päritolu",
       "originHint": "Näiteks http://homeassistant.local:8123: http või https, host ja port, mitte midagi muud.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Eelarve",
+    "hint": "Piirangud sellele, mida {{name}} päringud kasutavad: kaugmudelid maksavad raha, kohalikud kasutavad sinu enda riistvara ja neid loetakse tokenites. Periood algab kesköö ajal selle seadme ajavööndis, {{zone}}.",
     "cost": "Kulupiirang ({{currency}})",
     "costHint": "Kaugmudelite puhul. Tühi tähendab piiranguta.",
     "costPeriod": "Kulupiirangu periood",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "See algab uuesti {{until}}.",
-    "warning": "Oled kasutanud {{share}}. See algab uuesti {{until}}."
+    "warning": "Oled kasutanud {{share}}. See algab uuesti {{until}}.",
+    "exhausted": "Admini seatud eelarve on kasutatud: {{share}}. Midagi enam ei saadeta kuni {{until}}."
   },
   "devices": {
     "title": "Seadmed",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Viimati nähtud {{date}}",
     "neverConnected": "Pole veel ühendatud",
     "browserOn": "{{browser}}, {{os}}",
+    "someBrowser": "Brauser",
     "battery": "Aku {{level}}%",
     "batteryCharging": "Aku {{level}}%, laeb",
     "rename": "Nimeta ümber",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Mida iga versioon toob, selle parandused ja mida teha enne uuendamist.",
     "releases": "Väljaanded ja muudatuste loend",
     "privacyTitle": "Sibillo ei kontrolli kunagi uuendusi",
+    "privacy": "Sibillo ei kontrolli uusi versioone iseseisvalt: see ei saada projektile ega kellelegi teisele midagi, et sinu privaatsust kaitsta. Kontrollimine on sinu enda otsustada: vaata aeg-ajalt väljalaskeid, eriti turvaparandusi.",
     "howTitle": "Kuidas uuendada",
     "how": "Serveris paigalduskausta sees:",
     "newCompose": "Kui väljaanne vajab uut Compose-faili, peatub Sibillo enne, kui midagi muudab, ja teatab sellest. See käsk kirjutab uue faili ja jätab sinu seaded alles; seejärel käivita see uuesti:"
+  },
+  "queue": {
+    "title": "Ootab saatmist",
+    "sendNow": "Saada kohe",
+    "remove": "Eemalda",
+    "files_one": "{{count}} fail",
+    "files_other": "{{count}} faili"
+  },
+  "approvalMode": {
+    "title": "Tööriistakutsete kinnitamine",
+    "hint": "Kutsed seadmetele ja MCP-serveritele ning tööriistadele, mis on seatud küsima, ootavad kinnitust. Kontrollmudel võib lubada need, mis ainult loevad.",
+    "ask": "Küsi alati",
+    "askHint": "Iga kinnitust vajav kutse ootab oma kasutajat.",
+    "review": "Kinnita lugemiskutsed automaatselt",
+    "reviewHint": "Kontrollmudel vaatab iga kutse enne üle. Kutsed, mis ainult loevad, käivituvad kohe; teised ootavad oma kasutajat koos mudeli arvamuse ja hoiatusega nende kohta, mis võivad kahju tekitada.",
+    "model": "Kontrollmudel",
+    "modelHint": "Iga kontrollitav kutse saadetakse sinna: kohalik mudel hoiab need sinu võrgus.",
+    "defaultModel": "Vaikemudel",
+    "useDefault": "Kasuta vaikemudelit",
+    "warning": "Mudelit võib eksitada see, mida ta kontrollib, või ta võib lihtsalt eksida, ning tema lubatud kutsed käivituvad ilma, et keegi vaataks. Kutsed, mida ei saa tagasi võtta või mis mõjutavad füüsilist maailma, internetiühendus ja ülesanded ootavad alati oma kasutajat."
   }
 }

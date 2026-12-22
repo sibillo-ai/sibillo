@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Vitaj späť",
+    "subtitle": "Prihlás sa k svojmu asistentovi.",
     "username": "Používateľské meno",
     "password": "Heslo",
     "submit": "Prihlásiť sa",
@@ -38,6 +39,12 @@
     "folderName": "Názov priečinka",
     "createFolder": "Vytvoriť",
     "pinned": "Pripnuté",
+    "when": {
+      "today": "Dnes",
+      "yesterday": "Včera",
+      "week": "Predchádzajúcich 7 dní",
+      "month": "Predchádzajúcich 30 dní"
+    },
     "dropToPin": "Presuň sem na pripnutie",
     "resizeList": "Zmeniť šírku zoznamu konverzácií",
     "byTask": "Úloha: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Odoslať",
     "stop": "Zastaviť",
     "chatOnly": "Tento model vie len chatovať: nevie vyhľadávať, čítať ani zapisovať súbory, ani spúšťať príkazy.",
+    "noModel": "Model zatiaľ nie je nastavený. Správca ho môže pridať v Nastaveniach.",
     "refused": "Model tohto chatu beží vzdialene a povolené sú len lokálne modely. Ak chceš pokračovať, vyber lokálny model.",
-    "chooseModel": "Vybrať model"
+    "chooseModel": "Vybrať model",
+    "answersRequests": "Odoslaním správy sa zamietnu žiadosti, ktoré čakajú na tvoju odpoveď."
   },
   "picker": {
     "title": "Vybrať model",
@@ -166,7 +175,11 @@
     "searchPlaceholder_few": "Hľadať v {{count}} modeloch",
     "searchPlaceholder_many": "Hľadať v {{count}} modeloch",
     "searchPlaceholder_other": "Hľadať vo všetkých {{count}} modeloch",
+    "local": "Lokálny",
     "remote": "Vzdialený",
+    "runsLocally": "Beží na tvojom serveri",
+    "runsRemotely": "Beží vzdialene, v {{connection}}: tvoje slová opúšťajú tvoju sieť",
+    "free": "Zadarmo · lokálny",
     "price": "${{input}} za vstup · ${{output}} za výstup za milión tokenov",
     "unknownPrice": "Cena nie je známa",
     "chatOnly": "Iba chat",
@@ -213,6 +226,7 @@
     "wrote": "Zapísaný súbor",
     "ran": "Príkaz v izolovanom prostredí",
     "commandFor": "Príkaz v izolovanom prostredí: {{purpose}}",
+    "ranOnDevice": "Príkaz na zariadení",
     "callRunning": "Prebieha",
     "callDone": "Hotovo",
     "asked": "Otázka pre teba",
@@ -254,8 +268,12 @@
     "backToSettings": "Späť do nastavení",
     "backToConversations": "Späť ku konverzáciám",
     "yours": "Tvoje",
+    "tenant": "Všetci",
+    "tenantNote": "Tieto nastavenia platia pre všetkých. Vidia ich len správcovia.",
     "models": "Modely",
     "appearance": "Vzhľad",
+    "defaultModel": "Predvolený model pre všetkých",
+    "defaultHint": "Nové konverzácie začínajú týmto modelom, ak si používateľ nezvolil vlastný predvolený. Model v konverzácii môže zmeniť ktokoľvek.",
     "noDefault": "Žiadny predvolený model",
     "voice": "Hlas",
     "voiceHint": "Ktoré modely prevádzajú hovorené repliky na text a čítajú odpovede nahlas. Bez nich je hlas vypnutý.",
@@ -271,11 +289,13 @@
     "servedWindow": "Server spúšťa {{model}} s kontextovým oknom {{served}} tokenov, menším, než je {{configured}} tohto pripojenia, takže dlhé konverzácie sa skôr skomprimujú a niektoré požiadavky sa nezmestia.",
     "servedWindowFix": "Ak mu chceš dať {{configured}} tokenov, nastav na serveri Ollama OLLAMA_CONTEXT_LENGTH={{configured}} a reštartuj ho, alebo zníž kontextové okno tohto pripojenia, aby zodpovedalo.",
     "noConnections": "Zatiaľ žiadne pripojenia.",
+    "noConnectionsHint": "Pripojenie k poskytovateľovi modelov alebo k modelovému serveru vo tvojej sieti sprístupní jeho modely všetkým.",
     "add": "Pridať pripojenie",
     "modelCount_one": "{{count}} model",
     "modelCount_few": "{{count}} modely",
     "modelCount_many": "{{count}} modelov",
     "modelCount_other": "{{count}} modelu",
+    "local": "Lokálny",
     "remote": "Vzdialené",
     "test": "Otestovať",
     "remove": "Odstrániť",
@@ -294,15 +314,22 @@
     "memory": "Pamäť",
     "skills": "Zručnosti",
     "tasks": "Úlohy",
-    "instance": "Inštalácia"
+    "instance": "Inštalácia",
+    "working": "Funguje",
+    "failingSince": "Nefunguje od {{when}}",
+    "untested": "Zatiaľ netestované",
+    "testAgain": "Otestovať znova"
   },
   "connection": {
     "title": "Pridať pripojenie",
+    "kind": "Vyber poskytovateľa",
     "name": "Názov",
     "address": "Adresa",
+    "addressHint": "Ľubovoľný server s API kompatibilným s OpenAI, napríklad http://192.168.1.10:8000/v1. Adresy vo tvojej sieti fungujú len pre správcu servera.",
     "apiKey": "API kľúč",
     "apiKeyOptional": "API kľúč (voliteľný)",
     "where": "Kde beží",
+    "ownHardware": "Na vlastnom hardvéri",
     "elsewhere": "U poskytovateľa",
     "test": "Otestovať pripojenie",
     "testing": "Pripojenie sa testuje…",
@@ -324,7 +351,8 @@
       "connect": "Pripojiť",
       "tls": "Zabezpečené pripojenie",
       "authenticate": "Overiť kľúč",
-      "list_models": "Vypísať modely"
+      "list_models": "Vypísať modely",
+      "request": "Opýtať sa modelu"
     },
     "reasons": {
       "name_not_found": "Názov sa nenašiel",
@@ -334,15 +362,21 @@
       "address_not_allowed": "Táto adresa nie je povolená",
       "http_error": "Server odpovedal chybou",
       "unauthorized": "Kľúč nebol prijatý",
-      "not_a_model_server": "Adresa odpovedá, ale nejde o server modelov"
+      "not_a_model_server": "Adresa odpovedá, ale nejde o server modelov",
+      "loopback_unreachable": "Na vlastnej adrese Sibillo nič neodpovedá",
+      "model_refused": "Model žiadosť odmietol"
     },
     "fixes": {
       "name_not_found": "Tento server nevie nájsť daný názov. Použi IP adresu zariadenia alebo mu v routeri nastav pevný názov.",
       "connection_refused": "Zariadenie odpovedá, ale na tomto porte nepočúva žiadny program. Skontroluj, či server modelov beží a počúva v sieti: Ollama počúva len na 127.0.0.1, pokiaľ nie je OLLAMA_HOST nastavený na 0.0.0.0.",
       "timeout": "Zariadenie môže byť vypnuté alebo v režime spánku, prípadne firewall pripojenie blokuje. Skontroluj, či sa k nemu tento server dokáže pripojiť.",
+      "tls_untrusted": "Vo svojej lokálnej sieti použi radšej http://, alebo daj serveru certifikát od dôveryhodnej certifikačnej autority.",
+      "address_not_allowed": "Povolené sú len verejné adresy https, pokiaľ správca servera adresu nenastaví: žiadosti odchádzajú zo servera a nesmú sa dostať do tvojej lokálnej siete.",
       "http_error": "Skontroluj adresu: väčšina serverov očakáva na konci /v1, napríklad http://192.168.1.10:11434/v1.",
       "unauthorized": "Skopíruj kľúč znova. V OpenRouteri začínajú kľúče na sk-or- a vymazaný alebo deaktivovaný kľúč prestane fungovať.",
-      "not_a_model_server": "Skontroluj adresu: ukazuje na niečo iné, napríklad na stránku routera."
+      "not_a_model_server": "Skontroluj adresu: ukazuje na niečo iné, napríklad na stránku routera.",
+      "loopback_unreachable": "127.0.0.1 a localhost vedú na samotné Sibillo, ktoré beží vo vlastných kontajneroch. Spusti modelový server tak, aby počúval na sieti, a použi adresu počítača vo tvojej sieti, napríklad http://192.168.1.10:8000/v1.",
+      "model_refused": "Poskytovateľ žiadosť odmietol: technické podrobnosti ukazujú dôvod. Na účte môže byť minutý kredit alebo model nepodporuje nástroje."
     },
     "editTitle": "Upraviť {{name}}",
     "editDescription": "Uprav toto pripojenie. Pred uložením sa otestuje nová adresa alebo kľúč.",
@@ -352,16 +386,38 @@
     "newAddressKeyHint": "Nová adresa znova potrebuje kľúč, alebo ho odstráň: aktuálny kľúč sa posiela len na adresu, pre ktorú bol zadaný.",
     "removeKey": "Odstrániť API kľúč",
     "contextWindow": "Kontextové okno",
+    "contextWindowHint": "Najviac tokenov, ktoré model na tomto serveri prečíta naraz. Vlastné pokyny a nástroje Sibillo zaberajú asi 9000, takže nastav 32768, ak to počítač dovolí. Pri Ollama sa to nastavuje premennou OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modely, ktoré vidia obrázky",
     "imageModelsHint": "Názvy modelov tohto servera, ktoré prijímajú obrázky, každý na samostatnom riadku. Len týmto modelom sa posielajú obrázky, ktoré priložíš. Server Ollama to oznámi sám.",
     "save": "Uložiť",
-    "saved": "{{name}} je uložené"
+    "saved": "{{name}} je uložené",
+    "remoteProviders": "Vzdialení poskytovatelia",
+    "remoteProvidersHint": "Modely, ktoré bežia u poskytovateľa. Potrebuješ kľúč API a poskytovateľovi platíš za to, čo využiješ.",
+    "localProviders": "Vo tvojej sieti",
+    "localProvidersHint": "Modely, ktoré bežia na tvojom počítači. Pridať ich môže len správca servera.",
+    "other": "Iný server kompatibilný s OpenAI",
+    "another": "Vyber iného poskytovateľa",
+    "addTitle": "Pripojiť {{name}}",
+    "createKey": "Vytvor kľúč API na {{site}}",
+    "keyHint": "Vlož kľúč sem. Sibillo ho ukladá zašifrovaný a posiela len do {{name}}.",
+    "startCommand": "Spusti {{name}} tak, aby počúval vo tvojej sieti:",
+    "networkAddress": "Zadaj adresu tohto počítača vo tvojej sieti, napríklad http://192.168.1.10:{{port}}/v1. Nie 127.0.0.1 ani localhost: Sibillo beží vo vlastných kontajneroch, kde tieto adresy vedú na samotné Sibillo.",
+    "howto": {
+      "ollama": "V aplikácii Ollama nastav v jej prostredí OLLAMA_HOST na 0.0.0.0 a OLLAMA_CONTEXT_LENGTH na 32768 a potom ju reštartuj.",
+      "dwarfstar": "--ctx nastavuje okno kontextu, z ktorého Sibillo číta. --batched-session umožní, aby ho naraz používalo viac ľudí.",
+      "lmstudio": "V LM Studiu otvor kartu „Developer“, spusti server a zapni „Serve on Local Network“.",
+      "llamacpp": "--jinja umožňuje modelom volať nástroje.",
+      "vllm": "Vyber parser nástrojov pre rodinu svojho modelu: hermes je pre Qwen."
+    },
+    "answeredTool": "{{model}} odpovedal a zavolal nástroj.",
+    "answeredText": "{{model}} odpovedal bez volania nástroja: beží bez nástrojov."
   },
   "errors": {
     "title": "Niečo sa pokazilo",
     "notFound": "Táto konverzácia neexistuje.",
     "dismiss": "Zavrieť",
     "openSettings": "Otvoriť nastavenia",
+    "model_unavailable": "Model tejto konverzácie sa nedá použiť. Vyber iný model v poli na správu, alebo požiadaj správcu, aby skontroloval jeho pripojenie v Nastaveniach.",
     "model_request_failed": "Model požiadavku odmietol alebo neodpovedal. Skús to znova alebo vyber iný model v poli pre správu.",
     "model_refused": "Model odmietol odpovedať na túto požiadavku. Preformuluj správu alebo vyber iný model v poli pre správu. Uviedol:",
     "sandbox_unavailable": "Tvoj pracovný priestor sa nepodarilo spustiť. Skús to znova o minútu; ak to stále zlyháva, povedz to správcovi servera.",
@@ -371,7 +427,9 @@
     "network": "Server sa nedá dosiahnuť. Skontroluj svoje pripojenie a skús to znova.",
     "model_egress_refused": "Model tohto chatu je vzdialený a povolené sú len lokálne modely, preto sa nič neposlalo. Vyber lokálny model v poli pre správu.",
     "model_tool_misuse": "Model stále používal jeden zo svojich nástrojov nesprávnym spôsobom, preto nemohol pokračovať. Skús to znova alebo vyber iný model v poli pre správu.",
-    "run_step_limit": "Asistent sa zastavil po mnohých krokoch, skôr než dokončil prácu. Požiadaj ho, aby pokračoval; nadviaže tam, kde skončil."
+    "model_context_exceeded": "Modelu došlo miesto skôr, než stihol odpovedať: konverzácia sa nevojde do jeho okna kontextu. Začni novú konverzáciu alebo vyber iný model. Ak zlyhá aj nová konverzácia, okno je pre Sibillo príliš malé: požiadaj správcu, aby ho zväčšil na serveri modelu aj v nastaveniach pripojenia, ak možno na 32768 tokenov (pri Ollama OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistent sa zastavil po mnohých krokoch, skôr než dokončil prácu. Požiadaj ho, aby pokračoval; nadviaže tam, kde skončil.",
+    "budget_exhausted": "Rozpočet, ktorý ti nastavil správca, je vyčerpaný, preto sa nič neodoslalo. Požiadaj ho o navýšenie alebo počkaj na ďalšie obdobie."
   },
   "update": {
     "ready": "Nová verzia Sibillo je pripravená",
@@ -385,6 +443,7 @@
     "context": "Využitý kontext",
     "contextValue": "Kontext {{used}} z {{size}} tokenov · {{percent}} %",
     "page": "Využitie",
+    "hint": "Koľko spotrebovali tvoje žiadosti na modely a koľko zostáva z rozpočtu, ktorý ti nastavil správca.",
     "title": "Využitie",
     "noBudget": "Žiadny rozpočet: nič nie je obmedzené.",
     "usedOf": "{{used}} z {{limit}}",
@@ -469,6 +528,9 @@
     "title": "Asistent",
     "hint": "Ako začínajú tvoje nové konverzácie. Každá konverzácia si ich môže zmeniť vo vlastných nastaveniach.",
     "model": "Tvoj predvolený model",
+    "modelHint": "Pre tvoje nové chaty prepisuje predvolený model pre všetkých, ktorý platí, kým nič nevyberieš.",
+    "tenantModel": "Predvolený pre všetkých: {{name}}",
+    "noTenantModel": "Žiadny predvolený model pre všetkých",
     "language": "Jazyk",
     "languageHint": "Jazyk, v ktorom asistent odpovedá, ak nepíšeš v inom alebo oň nepožiadaš.",
     "languageOfMessages": "Jazyk tvojich správ",
@@ -589,6 +651,7 @@
     "handsFree": "Hlasový režim",
     "leave": "Opustiť hlasový režim",
     "hint": "Ťukni na tlačidlo alebo stlač tlačidlo ďalšej skladby na slúchadlách či v aute, aby si začal hovoriť, a znova, keď skončíš. Po každej odpovedi začne samo počúvať.",
+    "local": "Tvoj hlas zostáva vo tvojej sieti.",
     "remote": "Tvoj hlas ide do {{connection}}.",
     "readAloud": "Čítať nahlas",
     "stopReading": "Zastaviť čítanie",
@@ -633,7 +696,13 @@
     "request": {
       "internet": "Asistent žiada o prístup na internet. Odpovedz na obrazovke.",
       "other": "Na obrazovke čaká žiadosť: {{tool}}."
-    }
+    },
+    "left": "zostáva asi {{time}}",
+    "leftAtLeast": "zostáva aspoň {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Zatiaľ prečítané"
   },
   "approvals": {
     "title": "Vyžaduje sa schválenie",
@@ -657,6 +726,7 @@
     "reasons": {
       "untrusted_content": "Asistent si v tomto chate prečítal obsah odinakiaľ, napríklad webové stránky alebo výstup príkazu, ktorý sa ho môže snažiť naviesť, aby poslal tvoje údaje von. Skontroluj, či to zodpovedá tvojej požiadavke.",
       "tool_default": "Tento nástroj sa vždy pred spustením najprv opýta.",
+      "permission": "Správca požiadal, aby sa ťa tento nástroj pred spustením opýtal.",
       "consequential": "Toto sa nedá vrátiť späť alebo pôsobí v reálnom svete, preto sa pýta vždy.",
       "device": "Volania na tvoje zariadenia a pripojené služby sa vždy pýtajú.",
       "task_proposal": "Asistent navrhuje úlohu alebo jej zmenu, ktorá beží sama, s volaniami, ktoré môže vykonať bez pýtania. Prečítaj si ju pred schválením.",
@@ -668,10 +738,12 @@
       "approved": "Schválené raz",
       "denied": "Zamietnuté",
       "expired": "Platnosť vypršala",
+      "refused": "Vypnuté správcom",
       "inChat": "Povolené v tomto chate",
       "forTurn": "Povolené pre toto kolo",
       "granted": "Povolené pre túto úlohu",
-      "not_granted": "Nepovolené pre túto úlohu"
+      "not_granted": "Nepovolené pre túto úlohu",
+      "reviewed": "Schválil kontrolný model: len číta"
     },
     "allowedInChat": "Povolené v tomto chate",
     "allowedHint": "Čo bolo povolené, keď sa asistent pýtal. Keď to vezmeš späť, bude sa pýtať znova.",
@@ -687,6 +759,41 @@
       "untrusted": "Tento chat obsahuje obsah odinakiaľ, napríklad webové stránky alebo výstup príkazu, ktorý sa môže snažiť naviesť asistenta, aby poslal tvoje údaje von. Skontroluj, či to zodpovedá tvojej požiadavke.",
       "waiting": "Čaká sa naň",
       "asked": "Asistent oň žiada; vo svojej odpovedi vysvetlí prečo."
+    },
+    "details": "Podrobnosti",
+    "unknownDevice": "Jedno z tvojich zariadení",
+    "review": {
+      "harmful": "Kontrolný model si myslí, že toto volanie môže spôsobiť škodu. Pred povolením si ho pozorne prečítaj.",
+      "changes": "Kontrolný model si myslí, že toto volanie niečo mení alebo odosiela."
+    },
+    "actions": {
+      "current_location": "Zistiť jeho polohu zo zariadenia {{device}}",
+      "take_photo": "Odfotiť fotoaparátom zariadenia {{device}}",
+      "pick_file": "Vziať súbor, ktorý vyberieš na zariadení {{device}}",
+      "device_run_command": "Spustiť príkaz na zariadení {{device}}",
+      "device_read_file": "Prečítať súbor na zariadení {{device}}",
+      "device_write_file": "Zapísať súbor na zariadení {{device}}",
+      "device_edit_file": "Zmeniť súbor na zariadení {{device}}",
+      "device_list_directory": "Vypísať priečinok na zariadení {{device}}",
+      "device_find_files": "Nájsť súbory na zariadení {{device}}",
+      "device_search_text": "Hľadať v súboroch na zariadení {{device}}",
+      "run_command": "Spustiť príkaz v izolovanom prostredí",
+      "start_command": "Začať príkaz v izolovanom prostredí",
+      "said": "{{action}}; asistent hovorí: „{{said}}“",
+      "web_search": "Hľadať na webe",
+      "read_page": "Prečítať webovú stránku",
+      "propose_task": "Uložiť úlohu, ktorá beží sama, s povoleniami, ktoré uvádza",
+      "update_task": "Zmeniť jednu z tvojich úloh s tým, čo zmena uvádza",
+      "save_skill": "Uložiť zručnosť {{name}}"
+    },
+    "destinations": {
+      "device": "Tvoje zariadenie {{device}}, potom asistent",
+      "sandbox": "Izolované prostredie konverzácie",
+      "search": "Vyhľadávacia služba Sibillo, ktorá sa pýta verejných vyhľadávačov",
+      "page": "{{host}}, z izolovaného prostredia konverzácie",
+      "tasks": "Tvoje úlohy, ktoré bežia bez pýtania sa na to, čo im bolo povolené",
+      "skills": "Tvoje zručnosti, odovzdané tvojim neskorším konverzáciám",
+      "skillsReplacing": "Tvoje zručnosti, odovzdané tvojim neskorším konverzáciám, nahrádzajúce zručnosť s týmto názvom"
     }
   },
   "permissions": {
@@ -704,6 +811,7 @@
     "fromTool": "Nastavené pre tento nástroj",
     "fromClass": "Z: {{name}}",
     "save": "Uložiť povolenia",
+    "lockedByAdmin": "Vypnuté správcom",
     "settings": {
       "default": "Predvolené",
       "allow": "Povoliť",
@@ -714,13 +822,18 @@
       "reads_private_data": "Číta tvoje údaje",
       "ingests_untrusted": "Číta obsah odinakiaľ",
       "external_communication": "Posiela údaje von",
-      "irreversible": "Nedá sa vrátiť"
+      "irreversible": "Nedá sa vrátiť",
+      "physical": "Koná vo fyzickom svete"
     }
   },
   "egress": {
     "title": "Len lokálne modely",
+    "hint": "Lokálne modely bežia na tvojom hardvéri: tvoje správy nikdy neopustia tvoju sieť. Vzdialené modely bežia u poskytovateľa.",
     "own": "Používať len lokálne modely",
     "ownHint": "Vzdialené modely pre teba nebudú dostupné, vrátane hlasu, ak beží vzdialene.",
+    "byTenant": "Správca vybral pre všetkých len lokálne modely.",
+    "byAdmin": "Správca vybral pre teba len lokálne modely.",
+    "tenantHint": "Ak je zapnuté, nikto nemôže používať vzdialené modely: ich správy nikdy neopustia tvoju sieť.",
     "everyone": "Len lokálne modely pre všetkých",
     "forUser": "Len lokálne modely",
     "forUserHint": "Tento používateľ nemôže používať vzdialené modely. Nedá sa to vypnúť; používateľ si to môže zvoliť aj sám."
@@ -753,6 +866,7 @@
     "continueWith": "Pokračovať s {{name}}",
     "title": "Prihlásenie cez {{name}}",
     "titleWithout": "Poskytovateľ identity",
+    "hint": "Prihlás sa cez {{name}}, účet, ktorý používaš pre svoje ďalšie služby, bez písania hesla sem.",
     "notLinked": "Nepripojené",
     "notLinkedHint": "Pripoj svoj účet {{name}}, aby si sa ním mohol prihlásiť. Heslo a passkeys ďalej fungujú.",
     "link": "Pripojiť účet {{name}}",
@@ -832,6 +946,7 @@
   },
   "members": {
     "title": "Členovia",
+    "hint": "Ľudia, ktorí používajú Sibillo. Člen, ktorý stratil zariadenie s prístupovým kľúčom, sa môže znova prihlásiť, keď mu odstrániš prístupové kľúče.",
     "noPasskeys": "Žiadne passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_few": "{{count}} passkey",
@@ -855,7 +970,8 @@
     "initialPasswordHint": "Aspoň 12 znakov. Daj ho im osobne: pri ďalšom prihlásení si ho nahradia.",
     "role": "Rola",
     "roles": {
-      "member": "Člen"
+      "member": "Člen",
+      "tenant_admin": "Správca"
     },
     "manage": "Spravovať: {{username}}",
     "open": "Spravovať",
@@ -868,6 +984,7 @@
     "stateDisabled": "Vypnutý: nemôže sa prihlásiť, ale jeho údaje sa uchovajú.",
     "disable": "Vypnúť účet",
     "enable": "Zapnúť účet",
+    "lastAdmin": "Aspoň jeden správca musí zostať zapnutý.",
     "password": "Heslo",
     "passwordHint": "Ak si ho niekto zabudne: pri ďalšom prihlásení si zvolí nové a všetky jeho zariadenia sa odhlásia.",
     "reset": "Vydať nové počiatočné heslo",
@@ -1013,6 +1130,8 @@
       "none": "Zatiaľ žiadny server.",
       "noneHint": "Server MCP prináša asistentovi nástroje služby, napríklad tvoj kalendár, poštu alebo Home Assistant. Pridaj jeden, pripoj svoj účet a vyber nástroje, ktoré môže používať.",
       "add": "Pridať server",
+      "off": "Správca vypol servery MCP: tvoje servery sa nepoužívajú a žiadny sa nedá pridať.",
+      "denied": "Správca ti odobral servery MCP: tvoje servery sa nepoužívajú a žiadny sa nedá pridať.",
       "tools": "Nástroje: {{tools}}",
       "noTools": "Zatiaľ nie je vybraný žiadny nástroj.",
       "events": "Udalosti: {{events}}",
@@ -1053,6 +1172,7 @@
       "hint": "Jeho adresa komunikuje cez Streamable HTTP. Potom pripojíš svoj účet, ak ho vyžaduje, a vyberieš jeho nástroje.",
       "name": "Názov",
       "address": "Adresa",
+      "addressHint": "Napríklad https://mcp.example.com/mcp alebo adresa vo tvojej lokálnej sieti, ktorú správca inštancie sprístupnil, napríklad http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Navrhnutý z názvu: malé písmená, číslice a jednotlivé podčiarkniky. Model vidí jeho nástroje ako prefix__tool. Neskôr sa nedá zmeniť.",
       "signIn": "Prihlásenie",
@@ -1126,6 +1246,7 @@
       "allowed": "Členovia môžu používať servery MCP",
       "allowedHint": "Keď je vypnuté, servery nikoho sa nepoužívajú a nedá sa pridať žiadny.",
       "origins": "Interné adresy",
+      "originsHint": "Adresy vo tvojej lokálnej sieti, na ktorých môže každý člen pridať server, napríklad Home Assistant. Mení ich len správca inštancie.",
       "noOrigins": "Žiadne: servery členov dosiahnu len verejné https adresy.",
       "origin": "Adresa",
       "originHint": "Napríklad http://homeassistant.local:8123: http alebo https, hostiteľ a port a nič viac.",
@@ -1320,6 +1441,7 @@
   },
   "budget": {
     "title": "Rozpočet",
+    "hint": "Limity na to, čo spotrebúvajú žiadosti používateľa {{name}}: vzdialené modely stoja peniaze, lokálne zaťažujú tvoj hardvér, počíta sa to v tokenoch. Obdobie začína o polnoci podľa času tohto zariadenia, {{zone}}.",
     "cost": "Limit nákladov ({{currency}})",
     "costHint": "Pri vzdialených modeloch. Prázdne pole znamená bez limitu.",
     "costPeriod": "Obdobie limitu nákladov",
@@ -1349,7 +1471,8 @@
       }
     },
     "until": "Začne sa znova {{until}}.",
-    "warning": "Využitie: {{share}}. Začne sa znova {{until}}."
+    "warning": "Využitie: {{share}}. Začne sa znova {{until}}.",
+    "exhausted": "Rozpočet, ktorý nastavil správca, je vyčerpaný: {{share}}. Nič ďalšie sa neodošle do {{until}}."
   },
   "devices": {
     "title": "Zariadenia",
@@ -1362,6 +1485,7 @@
     "lastSeen": "Naposledy online: {{date}}",
     "neverConnected": "Ešte nepripojené",
     "browserOn": "{{browser}} na {{os}}",
+    "someBrowser": "Prehliadač",
     "battery": "Batéria {{level}} %",
     "batteryCharging": "Batéria {{level}} %, nabíja sa",
     "rename": "Premenovať",
@@ -1453,8 +1577,31 @@
     "releasesHint": "Čo prináša každá verzia, jej opravy a čo urobiť pred aktualizáciou.",
     "releases": "Vydania a zoznam zmien",
     "privacyTitle": "Sibillo nikdy nekontroluje aktualizácie",
+    "privacy": "Sibillo nikdy sám nekontroluje nové verzie: nič neodosiela projektu ani nikomu inému, aby chránil tvoje súkromie. Kontrola je na tebe: občas pozri vydania, hlavne kvôli bezpečnostným opravám.",
     "howTitle": "Ako aktualizovať",
     "how": "Na serveri, v priečinku inštalácie:",
     "newCompose": "Keď vydanie potrebuje nový súbor Compose, Sibillo sa zastaví skôr, ako čokoľvek zmení, a oznámi to. Tento príkaz zapíše nový súbor a zachová tvoje nastavenia; potom ho spusti znova:"
+  },
+  "queue": {
+    "title": "Čaká na odoslanie",
+    "sendNow": "Odoslať hneď",
+    "remove": "Odstrániť",
+    "files_one": "{{count}} súbor",
+    "files_few": "{{count}} súbory",
+    "files_many": "{{count}} súborov",
+    "files_other": "{{count}} súboru"
+  },
+  "approvalMode": {
+    "title": "Schvaľovanie volaní nástrojov",
+    "hint": "Volania zariadení a serverov MCP a nástrojov nastavených na Pýtať sa čakajú na schválenie. Kontrolný model môže povoliť tie, ktoré len čítajú.",
+    "ask": "Vždy sa opýtať",
+    "askHint": "Každé volanie, ktoré potrebuje schválenie, čaká na svojho používateľa.",
+    "review": "Automaticky schvaľovať volania len na čítanie",
+    "reviewHint": "Kontrolný model najprv skontroluje každé volanie. Volania, ktoré len čítajú, bežia hneď; ostatné čakajú na svojho používateľa spolu s jeho názorom a s varovaním pri tých, ktoré môžu spôsobiť škodu.",
+    "model": "Kontrolný model",
+    "modelHint": "Každé kontrolované volanie sa mu odosiela: lokálny model ich udrží vo tvojej sieti.",
+    "defaultModel": "Predvolený model",
+    "useDefault": "Použiť predvolený model",
+    "warning": "Model sa môže nechať zmiasť tým, čo kontroluje, alebo sa jednoducho mýliť, a volania, ktoré povolí, bežia bez niečieho dohľadu. Volania, ktoré sa nedajú vrátiť späť alebo konajú vo fyzickom svete, prístup na internet a úlohy vždy čakajú na svojho používateľa."
   }
 }

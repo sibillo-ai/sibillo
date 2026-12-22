@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Selamat kembali",
+    "subtitle": "Log masuk ke pembantu anda.",
     "username": "Nama pengguna",
     "password": "Kata laluan",
     "submit": "Log masuk",
@@ -38,6 +39,12 @@
     "folderName": "Nama folder",
     "createFolder": "Cipta",
     "pinned": "Disemat",
+    "when": {
+      "today": "Hari ini",
+      "yesterday": "Semalam",
+      "week": "7 hari sebelumnya",
+      "month": "30 hari sebelumnya"
+    },
     "dropToPin": "Lepaskan di sini untuk semat",
     "resizeList": "Ubah saiz senarai perbualan",
     "byTask": "Tugasan: {{name}}",
@@ -156,14 +163,20 @@
     "send": "Hantar",
     "stop": "Hentikan",
     "chatOnly": "Model ini hanya boleh bersembang: ia tidak boleh mencari, membaca atau menulis fail, atau menjalankan arahan.",
+    "noModel": "Belum ada model yang disediakan. Pentadbir boleh menambahkannya dalam Tetapan.",
     "refused": "Model sembang ini berjalan jauh, dan hanya model setempat dibenarkan. Pilih model setempat untuk teruskan.",
-    "chooseModel": "Pilih model"
+    "chooseModel": "Pilih model",
+    "answersRequests": "Menghantar mesej akan menolak permintaan yang menunggu jawapan anda."
   },
   "picker": {
     "title": "Pilih model",
     "search": "Cari model",
     "searchPlaceholder_other": "Cari semua {{count}} model",
+    "local": "Tempatan",
     "remote": "Jauh",
+    "runsLocally": "Berjalan di pelayan anda sendiri",
+    "runsRemotely": "Berjalan dari jauh, di {{connection}}: perkataan anda keluar dari rangkaian anda",
+    "free": "Percuma · tempatan",
     "price": "${{input}} masuk · ${{output}} keluar setiap juta token",
     "unknownPrice": "Harga tidak diketahui",
     "chatOnly": "Sembang sahaja",
@@ -210,6 +223,7 @@
     "wrote": "Telah menulis fail",
     "ran": "Arahan sandbox",
     "commandFor": "Arahan sandbox: {{purpose}}",
+    "ranOnDevice": "Arahan pada peranti",
     "callRunning": "Sedang berjalan",
     "callDone": "Selesai",
     "asked": "Bertanya kepada anda",
@@ -248,8 +262,12 @@
     "backToSettings": "Kembali ke tetapan",
     "backToConversations": "Kembali ke perbualan",
     "yours": "Milik anda",
+    "tenant": "Semua orang",
+    "tenantNote": "Tetapan ini terpakai untuk semua orang. Hanya pentadbir yang melihatnya.",
     "models": "Model",
     "appearance": "Penampilan",
+    "defaultModel": "Model lalai untuk semua orang",
+    "defaultHint": "Perbualan baharu bermula dengan model ini, melainkan pengguna memilih lalai sendiri. Sesiapa sahaja boleh menukar model dalam perbualan.",
     "noDefault": "Tiada model lalai",
     "voice": "Suara",
     "voiceHint": "Model yang menukar giliran bersuara menjadi teks dan membaca jawapan dengan kuat. Tanpanya, suara dimatikan.",
@@ -265,8 +283,10 @@
     "servedWindow": "Pelayan menjalankan {{model}} dengan tetingkap konteks {{served}} token, lebih kecil daripada {{configured}} sambungan ini, jadi perbualan panjang dipadatkan lebih awal dan sesetengah permintaan tidak dapat dimuatkan.",
     "servedWindowFix": "Untuk memberikannya {{configured}} token, tetapkan OLLAMA_CONTEXT_LENGTH={{configured}} pada pelayan Ollama dan mulakannya semula, atau turunkan tetingkap konteks sambungan ini supaya sepadan.",
     "noConnections": "Tiada sambungan lagi.",
+    "noConnectionsHint": "Sambungan ke pembekal model, atau ke pelayan model dalam rangkaian anda, menyediakan modelnya untuk semua orang.",
     "add": "Tambah sambungan",
     "modelCount_other": "{{count}} model",
+    "local": "Tempatan",
     "remote": "Jauh",
     "test": "Uji",
     "remove": "Buang",
@@ -285,15 +305,22 @@
     "memory": "Ingatan",
     "skills": "Kemahiran",
     "tasks": "Tugasan",
-    "instance": "Contoh"
+    "instance": "Contoh",
+    "working": "Berfungsi",
+    "failingSince": "Gagal sejak {{when}}",
+    "untested": "Belum diuji",
+    "testAgain": "Uji semula"
   },
   "connection": {
     "title": "Tambah sambungan",
+    "kind": "Pilih pembekal",
     "name": "Nama",
     "address": "Alamat",
+    "addressHint": "Mana-mana pelayan dengan API yang serasi dengan OpenAI, seperti http://192.168.1.10:8000/v1. Alamat dalam rangkaian anda hanya berfungsi untuk pentadbir pelayan.",
     "apiKey": "Kunci API",
     "apiKeyOptional": "Kunci API (pilihan)",
     "where": "Di mana ia berjalan",
+    "ownHardware": "Pada perkakasan anda sendiri",
     "elsewhere": "Di penyedia",
     "test": "Uji sambungan",
     "testing": "Menguji sambungan…",
@@ -309,7 +336,8 @@
       "connect": "Sambung",
       "tls": "Sambungan selamat",
       "authenticate": "Semak kunci",
-      "list_models": "Senaraikan model"
+      "list_models": "Senaraikan model",
+      "request": "Tanya model"
     },
     "reasons": {
       "name_not_found": "Nama itu tidak ditemui",
@@ -319,15 +347,21 @@
       "address_not_allowed": "Alamat ini tidak dibenarkan",
       "http_error": "Pelayan menjawab dengan ralat",
       "unauthorized": "Kunci tidak diterima",
-      "not_a_model_server": "Alamat itu menjawab, tetapi ia bukan pelayan model"
+      "not_a_model_server": "Alamat itu menjawab, tetapi ia bukan pelayan model",
+      "loopback_unreachable": "Tiada yang menjawab di alamat Sibillo sendiri",
+      "model_refused": "Model menolak permintaan itu"
     },
     "fixes": {
       "name_not_found": "Pelayan ini tidak dapat menemui nama itu. Gunakan alamat IP mesin, atau berikan nama tetap dalam penghala anda.",
       "connection_refused": "Mesin itu menjawab, tetapi tiada program mendengar pada port itu. Pastikan pelayan model berjalan dan mendengar pada rangkaian: Ollama hanya mendengar pada 127.0.0.1 melainkan OLLAMA_HOST ditetapkan kepada 0.0.0.0.",
       "timeout": "Mesin itu mungkin dimatikan atau dalam mod tidur, atau tembok api menggugurkan sambungan. Pastikan pelayan ini dapat mencapainya.",
+      "tls_untrusted": "Dalam rangkaian tempatan anda, gunakan http:// sebagai gantinya, atau berikan pelayan sijil daripada pihak berkuasa yang dipercayai.",
+      "address_not_allowed": "Hanya alamat https awam dibenarkan, melainkan pentadbir pelayan menetapkan alamatnya: permintaan keluar dari pelayan dan tidak boleh sampai ke rangkaian tempatan anda.",
       "http_error": "Semak alamat: kebanyakan pelayan menjangka /v1 di hujungnya, seperti http://192.168.1.10:11434/v1.",
       "unauthorized": "Salin semula kunci itu. Untuk OpenRouter, kunci bermula dengan sk-or-, dan kunci yang dipadam atau dilumpuhkan tidak lagi berfungsi.",
-      "not_a_model_server": "Semak alamat: ia sampai ke sesuatu yang lain, seperti halaman penghala."
+      "not_a_model_server": "Semak alamat: ia sampai ke sesuatu yang lain, seperti halaman penghala.",
+      "loopback_unreachable": "127.0.0.1 dan localhost menuju ke Sibillo sendiri, yang berjalan dalam bekasnya sendiri. Mulakan pelayan model supaya ia mendengar pada rangkaian, dan gunakan alamat komputer dalam rangkaian anda, seperti http://192.168.1.10:8000/v1.",
+      "model_refused": "Pembekal menolak permintaan itu: butiran teknikal menerangkan sebabnya. Akaun mungkin tiada kredit lagi, atau model mungkin tidak menyokong alat."
     },
     "editTitle": "Tukar {{name}}",
     "editDescription": "Tukar sambungan ini. Alamat atau kunci baharu diuji sebelum disimpan.",
@@ -337,16 +371,38 @@
     "newAddressKeyHint": "Alamat baharu memerlukan kunci itu semula, atau buangkannya: kunci semasa hanya dihantar ke alamat yang ia diberikan.",
     "removeKey": "Buang kunci API",
     "contextWindow": "Tetingkap konteks",
+    "contextWindowHint": "Bilangan token terbanyak yang dibaca oleh model pelayan ini sekali gus. Arahan dan alat Sibillo sendiri mengambil kira-kira 9000, jadi berikan 32768 jika komputer membenarkan. Pada Ollama, ia ditetapkan oleh OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Model yang melihat imej",
     "imageModelsHint": "Nama model pelayan ini yang menerima imej, satu setiap baris. Hanya model ini dihantar imej yang anda lampirkan. Pelayan Ollama memberitahunya sendiri.",
     "save": "Simpan",
-    "saved": "{{name}} telah disimpan"
+    "saved": "{{name}} telah disimpan",
+    "remoteProviders": "Pembekal jauh",
+    "remoteProvidersHint": "Model yang berjalan pada pembekal. Anda perlukan kunci API, dan membayar pembekal untuk apa yang anda guna.",
+    "localProviders": "Dalam rangkaian anda",
+    "localProvidersHint": "Model yang berjalan pada komputer anda. Hanya pentadbir pelayan boleh menambahkannya.",
+    "other": "Pelayan lain yang serasi dengan OpenAI",
+    "another": "Pilih pembekal lain",
+    "addTitle": "Sambungkan {{name}}",
+    "createKey": "Cipta kunci API di {{site}}",
+    "keyHint": "Tampal kunci di sini. Sibillo menyimpannya dalam bentuk disulitkan, dan hanya menghantarnya kepada {{name}}.",
+    "startCommand": "Mulakan {{name}} supaya ia mendengar pada rangkaian anda:",
+    "networkAddress": "Berikan alamat komputer itu dalam rangkaian anda, seperti http://192.168.1.10:{{port}}/v1. Bukan 127.0.0.1 atau localhost: Sibillo berjalan dalam bekasnya sendiri, dan alamat itu menuju ke Sibillo sendiri.",
+    "howto": {
+      "ollama": "Dengan aplikasi Ollama, tetapkan OLLAMA_HOST kepada 0.0.0.0 dan OLLAMA_CONTEXT_LENGTH kepada 32768 dalam persekitarannya, kemudian mulakan semula.",
+      "dwarfstar": "--ctx menetapkan tetingkap konteks, yang dibaca Sibillo daripadanya. --batched-session membolehkan beberapa orang menggunakannya serentak.",
+      "lmstudio": "Dalam LM Studio, buka tab Developer, mulakan pelayan, dan hidupkan Serve on Local Network.",
+      "llamacpp": "--jinja membolehkan model memanggil alat.",
+      "vllm": "Pilih tool parser bagi keluarga model anda: hermes untuk Qwen."
+    },
+    "answeredTool": "{{model}} menjawab dan memanggil alat.",
+    "answeredText": "{{model}} menjawab tanpa memanggil alat: ia berjalan tanpa alat."
   },
   "errors": {
     "title": "Ada sesuatu yang tidak kena",
     "notFound": "Perbualan ini tidak wujud.",
     "dismiss": "Tutup",
     "openSettings": "Buka tetapan",
+    "model_unavailable": "Model perbualan ini tidak boleh digunakan. Pilih model lain dalam kotak mesej, atau minta pentadbir menyemak sambungannya dalam Tetapan.",
     "model_request_failed": "Model menolak permintaan itu atau gagal menjawab. Cuba lagi, atau pilih model lain dalam kotak mesej.",
     "model_refused": "Model enggan menjawab permintaan ini. Susun semula mesej anda, atau pilih model lain dalam kotak mesej. Ia berkata:",
     "sandbox_unavailable": "Ruang kerja anda tidak dapat dimulakan. Cuba lagi sebentar lagi; jika masih gagal, beritahu pentadbir pelayan.",
@@ -356,7 +412,9 @@
     "network": "Pelayan tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
     "model_egress_refused": "Model sembang ini berjalan jauh, dan hanya model setempat dibenarkan, jadi tiada apa-apa dihantar. Pilih model setempat dalam kotak mesej.",
     "model_tool_misuse": "Model terus menggunakan salah satu alatnya dengan cara yang salah, jadi ia tidak dapat meneruskan. Cuba lagi, atau pilih model lain dalam kotak mesej.",
-    "run_step_limit": "Pembantu berhenti selepas banyak langkah, sebelum selesai. Minta ia meneruskan, dan ia akan menyambung dari tempat ia berhenti."
+    "model_context_exceeded": "Model kehabisan ruang sebelum sempat menjawab: perbualan ini tidak muat dalam tetingkap konteksnya. Mulakan perbualan baharu atau pilih model lain. Jika perbualan baharu juga gagal, tetingkap itu terlalu kecil untuk Sibillo: minta pentadbir menaikkannya pada pelayan model dan dalam tetapan sambungan, kepada 32768 token jika boleh (untuk Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Pembantu berhenti selepas banyak langkah, sebelum selesai. Minta ia meneruskan, dan ia akan menyambung dari tempat ia berhenti.",
+    "budget_exhausted": "Bajet yang ditetapkan pentadbir untuk anda sudah habis, jadi tiada apa yang dihantar. Minta mereka menaikkannya, atau tunggu tempoh seterusnya."
   },
   "update": {
     "ready": "Versi baharu Sibillo sudah sedia",
@@ -370,6 +428,7 @@
     "context": "Konteks digunakan",
     "contextValue": "Konteks {{used}} daripada {{size}} token · {{percent}}%",
     "page": "Penggunaan",
+    "hint": "Permintaan anda kepada model yang digunakan, dan baki bajet yang ditetapkan pentadbir untuk anda.",
     "title": "Penggunaan",
     "noBudget": "Tiada bajet: tiada had dikenakan.",
     "usedOf": "{{used}} daripada {{limit}}",
@@ -445,6 +504,9 @@
     "title": "Pembantu",
     "hint": "Cara perbualan baharu anda bermula. Setiap perbualan boleh mengubahnya dalam tetapannya sendiri.",
     "model": "Model lalai anda",
+    "modelHint": "Untuk sembang baharu anda, ini menggantikan model lalai untuk semua orang, yang terpakai selagi anda tidak memilih apa-apa.",
+    "tenantModel": "Lalai untuk semua orang: {{name}}",
+    "noTenantModel": "Tiada model lalai untuk semua orang",
     "language": "Bahasa",
     "languageHint": "Bahasa yang digunakan pembantu untuk menjawab, melainkan anda menulis dalam bahasa lain atau memintanya.",
     "languageOfMessages": "Bahasa mesej anda",
@@ -565,6 +627,7 @@
     "handsFree": "Bebas tangan",
     "leave": "Keluar mod bebas tangan",
     "hint": "Ketik butang, atau tekan butang trek seterusnya pada fon telinga atau kereta anda, untuk mula bercakap dan sekali lagi apabila selesai. Selepas setiap jawapan, ia mendengar semula dengan sendirinya.",
+    "local": "Suara anda kekal dalam rangkaian anda.",
     "remote": "Suara anda dihantar ke {{connection}}.",
     "readAloud": "Baca dengan kuat",
     "stopReading": "Berhenti membaca",
@@ -606,7 +669,13 @@
     "request": {
       "internet": "Pembantu meminta akses internet. Jawab pada skrin.",
       "other": "Ada permintaan menunggu pada skrin: {{tool}}."
-    }
+    },
+    "left": "lebih kurang {{time}} lagi",
+    "leftAtLeast": "sekurang-kurangnya {{time}} lagi",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Dibaca setakat ini"
   },
   "approvals": {
     "title": "Kelulusan diperlukan",
@@ -624,6 +693,7 @@
     "reasons": {
       "untrusted_content": "Pembantu telah membaca kandungan dari tempat lain dalam sembang ini, seperti halaman web atau output arahan, yang mungkin cuba mengarahkannya untuk menghantar data anda keluar. Pastikan ini yang anda minta.",
       "tool_default": "Alat ini sentiasa bertanya sebelum ia berjalan.",
+      "permission": "Pentadbir meminta alat ini bertanya kepada anda sebelum ia berjalan.",
       "consequential": "Ini tidak boleh dibatalkan, atau bertindak dalam dunia nyata, jadi ia bertanya setiap kali.",
       "device": "Panggilan ke peranti anda dan perkhidmatan yang disambungkan sentiasa bertanya.",
       "task_proposal": "Pembantu mencadangkan tugasan, atau perubahan kepada satu, yang berjalan sendiri dengan panggilan yang mungkin dibuatnya tanpa bertanya. Baca sebelum anda meluluskan.",
@@ -635,10 +705,12 @@
       "approved": "Diluluskan sekali",
       "denied": "Ditolak",
       "expired": "Tamat tempoh",
+      "refused": "Dimatikan oleh pentadbir",
       "inChat": "Dibenarkan dalam sembang ini",
       "forTurn": "Dibenarkan untuk giliran ini",
       "granted": "Diberikan izin kepada tugasan ini",
-      "not_granted": "Tidak dibenarkan kepada tugasan ini"
+      "not_granted": "Tidak dibenarkan kepada tugasan ini",
+      "reviewed": "Diluluskan oleh model semakan: ia hanya membaca"
     },
     "allowedInChat": "Dibenarkan dalam sembang ini",
     "allowedHint": "Apa yang anda benarkan apabila pembantu bertanya. Tarik balik dan ia akan bertanya lagi.",
@@ -654,6 +726,41 @@
       "untrusted": "Sembang ini mempunyai kandungan dari tempat lain, seperti halaman web atau output arahan, yang mungkin cuba mengarahkan pembantu untuk menghantar data anda keluar. Pastikan ini yang anda minta.",
       "waiting": "Menunggu untuknya",
       "asked": "Pembantu memintanya; jawapannya menyatakan sebabnya."
+    },
+    "details": "Butiran",
+    "unknownDevice": "Salah satu peranti anda",
+    "review": {
+      "harmful": "Model semakan berpendapat panggilan ini boleh membawa kemudaratan. Baca dengan teliti sebelum anda membenarkannya.",
+      "changes": "Model semakan berpendapat panggilan ini mengubah atau menghantar sesuatu."
+    },
+    "actions": {
+      "current_location": "Ambil lokasinya daripada peranti anda {{device}}",
+      "take_photo": "Ambil gambar dengan kamera peranti anda {{device}}",
+      "pick_file": "Ambil fail yang anda pilih pada peranti anda {{device}}",
+      "device_run_command": "Jalankan arahan pada peranti anda {{device}}",
+      "device_read_file": "Baca fail pada peranti anda {{device}}",
+      "device_write_file": "Tulis fail pada peranti anda {{device}}",
+      "device_edit_file": "Ubah fail pada peranti anda {{device}}",
+      "device_list_directory": "Senaraikan direktori pada peranti anda {{device}}",
+      "device_find_files": "Cari fail pada peranti anda {{device}}",
+      "device_search_text": "Cari teks dalam fail pada peranti anda {{device}}",
+      "run_command": "Jalankan arahan dalam sandbox",
+      "start_command": "Mulakan arahan dalam sandbox",
+      "said": "{{action}}; pembantu berkata: \"{{said}}\"",
+      "web_search": "Cari di web",
+      "read_page": "Baca halaman web",
+      "propose_task": "Simpan tugasan yang berjalan sendiri, dengan izin yang disenaraikannya",
+      "update_task": "Tukar salah satu tugasan anda, dengan apa yang disenaraikan oleh perubahan itu",
+      "save_skill": "Simpan kemahiran {{name}}"
+    },
+    "destinations": {
+      "device": "Peranti anda {{device}}, kemudian pembantu",
+      "sandbox": "Sandbox perbualan",
+      "search": "Perkhidmatan carian Sibillo, yang bertanya enjin carian awam",
+      "page": "{{host}}, daripada sandbox perbualan",
+      "tasks": "Tugasan anda, yang berjalan tanpa bertanya untuk izin yang diberikannya",
+      "skills": "Kemahiran anda, yang diberikan kepada perbualan anda seterusnya",
+      "skillsReplacing": "Kemahiran anda, yang diberikan kepada perbualan anda seterusnya, menggantikan kemahiran anda yang bernama sama"
     }
   },
   "permissions": {
@@ -671,6 +778,7 @@
     "fromTool": "Ditetapkan untuk alat ini",
     "fromClass": "Dari: {{name}}",
     "save": "Simpan kebenaran",
+    "lockedByAdmin": "Dimatikan oleh pentadbir",
     "settings": {
       "default": "Lalai",
       "allow": "Benarkan",
@@ -681,13 +789,18 @@
       "reads_private_data": "Membaca data anda",
       "ingests_untrusted": "Membaca kandungan dari tempat lain",
       "external_communication": "Hantar data keluar",
-      "irreversible": "Tidak boleh dibatalkan"
+      "irreversible": "Tidak boleh dibatalkan",
+      "physical": "Bertindak dalam dunia fizikal"
     }
   },
   "egress": {
     "title": "Model setempat sahaja",
+    "hint": "Model setempat berjalan pada perkakasan anda sendiri: mesej anda tidak pernah meninggalkan rangkaian anda. Model jauh berjalan pada pembekal.",
     "own": "Gunakan model setempat sahaja",
     "ownHint": "Model jauh menjadi tidak tersedia untuk anda, termasuk suara apabila ia berjalan jauh.",
+    "byTenant": "Pentadbir memilih model setempat sahaja untuk semua orang.",
+    "byAdmin": "Pentadbir memilih model setempat sahaja untuk anda.",
+    "tenantHint": "Apabila dihidupkan, tiada sesiapa boleh menggunakan model jauh: mesej mereka tidak pernah meninggalkan rangkaian anda.",
     "everyone": "Model setempat sahaja untuk semua",
     "forUser": "Model setempat sahaja",
     "forUserHint": "Pengguna ini tidak boleh menggunakan model jauh. Mereka tidak boleh mematikannya; mereka boleh memilihnya sendiri."
@@ -720,6 +833,7 @@
     "continueWith": "Teruskan dengan {{name}}",
     "title": "Log masuk dengan {{name}}",
     "titleWithout": "Pembekal identiti",
+    "hint": "Log masuk melalui {{name}}, akaun yang anda guna untuk perkhidmatan lain, tanpa menaip kata laluan anda di sini.",
     "notLinked": "Tidak dipautkan",
     "notLinkedHint": "Pautkan akaun {{name}} anda untuk log masuk dengan akaun itu. Kata laluan dan passkey anda terus berfungsi.",
     "link": "Pautkan akaun {{name}} anda",
@@ -799,6 +913,7 @@
   },
   "members": {
     "title": "Ahli",
+    "hint": "Orang yang menggunakan Sibillo. Ahli yang kehilangan peranti bersama passkeynya boleh log masuk semula selepas anda mengeluarkan passkeynya.",
     "noPasskeys": "Tiada passkey",
     "passkeys_other": "{{count}} passkey",
     "remove": "Alih keluar passkey",
@@ -819,7 +934,8 @@
     "initialPasswordHint": "Sekurang-kurangnya 12 aksara. Berikannya sendiri kepada mereka: mereka akan menggantikannya pada log masuk seterusnya.",
     "role": "Peranan",
     "roles": {
-      "member": "Ahli"
+      "member": "Ahli",
+      "tenant_admin": "Pentadbir"
     },
     "manage": "Urus {{username}}",
     "open": "Urus",
@@ -832,6 +948,7 @@
     "stateDisabled": "Dilumpuhkan: tidak boleh log masuk, dan data mereka disimpan.",
     "disable": "Lumpuhkan akaun",
     "enable": "Dayakan akaun",
+    "lastAdmin": "Sekurang-kurangnya seorang pentadbir mesti kekal diaktifkan.",
     "password": "Kata laluan",
     "passwordHint": "Jika mereka terlupa: mereka memilih yang baharu pada log masuk seterusnya, dan setiap peranti mereka akan dilog keluar.",
     "reset": "Beri kata laluan awal baharu",
@@ -965,6 +1082,8 @@
       "none": "Belum ada pelayan.",
       "noneHint": "Pelayan MCP membawa alat sesuatu perkhidmatan, seperti kalendar, mel atau Home Assistant anda, kepada pembantu. Tambah satu, sambungkan akaun anda dan pilih alat yang boleh digunakannya.",
       "add": "Tambah pelayan",
+      "off": "Pentadbir mematikan pelayan MCP: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
+      "denied": "Pentadbir mengambil pelayan MCP daripada anda: pelayan anda tidak digunakan, dan tiada yang boleh ditambah.",
       "tools": "Alat: {{tools}}",
       "noTools": "Belum ada alat dipilih.",
       "events": "Peristiwa: {{events}}",
@@ -1005,6 +1124,7 @@
       "hint": "Alamatnya menggunakan Streamable HTTP. Selepas itu anda sambungkan akaun anda, jika perlu, dan pilih alatnya.",
       "name": "Nama",
       "address": "Alamat",
+      "addressHint": "Contohnya https://mcp.example.com/mcp, atau alamat dalam rangkaian tempatan anda yang telah dibuka oleh pentadbir kejadian, seperti http://homeassistant.local:8123/api/mcp.",
       "prefix": "Awalan",
       "prefixHint": "Dicadangkan daripada nama: huruf kecil, digit dan garis bawah tunggal. Model melihat alatnya sebagai prefix__tool. Ia tidak boleh diubah kemudian.",
       "signIn": "Log masuk",
@@ -1078,6 +1198,7 @@
       "allowed": "Ahli boleh menggunakan pelayan MCP",
       "allowedHint": "Apabila dimatikan, tiada pelayan sesiapa digunakan, dan tiada yang boleh ditambah.",
       "origins": "Origin dalaman",
+      "originsHint": "Alamat dalam rangkaian tempatan tempat setiap ahli boleh menambah pelayan, seperti milik Home Assistant. Hanya pentadbir kejadian yang menukarnya.",
       "noOrigins": "Tiada: pelayan ahli hanya mencapai alamat https awam.",
       "origin": "Origin",
       "originHint": "Contohnya http://homeassistant.local:8123: http atau https, hos dan port, dan tiada yang lain.",
@@ -1242,6 +1363,7 @@
   },
   "budget": {
     "title": "Bajet",
+    "hint": "Had bagi apa yang digunakan oleh permintaan {{name}}: model jauh menelan kos, model setempat menggunakan perkakasan anda sendiri, dikira dalam token. Tempoh bermula pada tengah malam mengikut zon masa peranti ini, {{zone}}.",
     "cost": "Had kos ({{currency}})",
     "costHint": "Untuk model jauh. Kosongkan untuk tiada had.",
     "costPeriod": "Tempoh had kos",
@@ -1271,7 +1393,8 @@
       }
     },
     "until": "Ia akan dimulakan semula pada {{until}}.",
-    "warning": "Anda telah menggunakan {{share}}. Ia akan dimulakan semula pada {{until}}."
+    "warning": "Anda telah menggunakan {{share}}. Ia akan dimulakan semula pada {{until}}.",
+    "exhausted": "Bajet yang ditetapkan pentadbir sudah habis: {{share}}. Tiada apa-apa lagi dihantar sehingga {{until}}."
   },
   "devices": {
     "title": "Peranti",
@@ -1284,6 +1407,7 @@
     "lastSeen": "Kali terakhir dilihat {{date}}",
     "neverConnected": "Belum bersambung lagi",
     "browserOn": "{{browser}} pada {{os}}",
+    "someBrowser": "Pelayar",
     "battery": "Bateri {{level}}%",
     "batteryCharging": "Bateri {{level}}%, sedang dicas",
     "rename": "Namakan semula",
@@ -1372,8 +1496,28 @@
     "releasesHint": "Apa yang dibawa oleh setiap versi, pembetulannya, dan apa yang perlu dilakukan sebelum mengemas kini.",
     "releases": "Keluaran dan log perubahan",
     "privacyTitle": "Sibillo tidak pernah menyemak kemas kini",
+    "privacy": "Sibillo tidak pernah menyemak versi baharu dengan sendirinya: ia tidak menghantar apa-apa kepada projek atau sesiapa pun, bagi menghormati privasi anda. Menyemak terserah kepada anda: lihat keluaran sekali-sekala, terutamanya untuk pembetulan keselamatan.",
     "howTitle": "Cara mengemas kini",
     "how": "Di pelayan, dalam folder pemasangan:",
     "newCompose": "Apabila keluaran memerlukan fail Compose baharu, Sibillo berhenti sebelum mengubah apa-apa dan memberitahu anda. Arahan ini menulis fail baharu dan mengekalkan tetapan anda; kemudian mulakan semula:"
+  },
+  "queue": {
+    "title": "Menunggu untuk dihantar",
+    "sendNow": "Hantar sekarang",
+    "remove": "Alih keluar",
+    "files_other": "{{count}} fail"
+  },
+  "approvalMode": {
+    "title": "Meluluskan panggilan alat",
+    "hint": "Panggilan kepada peranti dan pelayan MCP, serta panggilan alat yang ditetapkan kepada Tanya, menunggu kelulusan. Model semakan boleh membenarkan panggilan yang hanya membaca.",
+    "ask": "Sentiasa tanya",
+    "askHint": "Setiap panggilan yang memerlukan kelulusan menunggu penggunanya.",
+    "review": "Lulus automatik panggilan baca sahaja",
+    "reviewHint": "Model semakan menyemak setiap panggilan dahulu. Panggilan yang hanya membaca berjalan serta-merta; yang lain menunggu penggunanya, bersama pendapat model itu, dan amaran bagi mana-mana yang boleh membawa kemudaratan.",
+    "model": "Model semakan",
+    "modelHint": "Setiap panggilan yang disemak dihantar kepadanya: model setempat memastikannya kekal dalam rangkaian anda.",
+    "defaultModel": "Model lalai",
+    "useDefault": "Guna model lalai",
+    "warning": "Model boleh disesatkan oleh apa yang disemaknya, atau sekadar tersilap, dan panggilan yang dibenarkannya berjalan tanpa diperhatikan oleh sesiapa. Panggilan yang tidak boleh dibatalkan atau bertindak dalam dunia fizikal, akses internet, dan tugasan sentiasa menunggu penggunanya."
   }
 }

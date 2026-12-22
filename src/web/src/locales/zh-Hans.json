@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "欢迎回来",
+    "subtitle": "登录你的助手。",
     "username": "用户名",
     "password": "密码",
     "submit": "登录",
@@ -38,6 +39,12 @@
     "folderName": "文件夹名称",
     "createFolder": "创建",
     "pinned": "置顶",
+    "when": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "week": "过去 7 天",
+      "month": "过去 30 天"
+    },
     "dropToPin": "拖到此处置顶",
     "resizeList": "调整对话列表大小",
     "byTask": "任务：{{name}}",
@@ -156,14 +163,20 @@
     "send": "发送",
     "stop": "停止",
     "chatOnly": "此模型只能聊天：不能搜索、读取或写入文件，也不能运行命令。",
+    "noModel": "尚未设置模型。管理员可以在设置中添加。",
     "refused": "此聊天使用的模型在云端运行，而这里只允许使用本地模型。请选择本地模型以继续。",
-    "chooseModel": "选择模型"
+    "chooseModel": "选择模型",
+    "answersRequests": "发送消息会拒绝正在等待你回答的请求。"
   },
   "picker": {
     "title": "选择模型",
     "search": "搜索模型",
     "searchPlaceholder_other": "搜索全部 {{count}} 个模型",
+    "local": "本地",
     "remote": "云端",
+    "runsLocally": "在你自己的服务器上运行",
+    "runsRemotely": "在云端运行，位于 {{connection}}：你的文字会离开你的网络",
+    "free": "免费 · 本地",
     "price": "每百万 token：输入 ${{input}} · 输出 ${{output}}",
     "unknownPrice": "价格未知",
     "chatOnly": "仅聊天",
@@ -210,6 +223,7 @@
     "wrote": "已写入文件",
     "ran": "沙盒命令",
     "commandFor": "沙盒命令：{{purpose}}",
+    "ranOnDevice": "在设备上执行的命令",
     "callRunning": "运行中",
     "callDone": "完成",
     "asked": "询问了你",
@@ -248,8 +262,12 @@
     "backToSettings": "返回设置",
     "backToConversations": "返回对话",
     "yours": "你的",
+    "tenant": "所有人",
+    "tenantNote": "这些设置对所有人生效，只有管理员能看到。",
     "models": "模型",
     "appearance": "外观",
+    "defaultModel": "所有人的默认模型",
+    "defaultHint": "新对话默认使用此模型，除非用户自己选择了默认模型。任何人都可以在对话中切换模型。",
     "noDefault": "无默认模型",
     "voice": "语音",
     "voiceHint": "哪些模型把语音输入转成文字并朗读回答。不设置的话，语音功能将关闭。",
@@ -265,8 +283,10 @@
     "servedWindow": "服务器运行 {{model}} 时上下文窗口为 {{served}} token，小于此连接配置的 {{configured}} token，因此长对话会更早被压缩，有些请求也无法容纳。",
     "servedWindowFix": "要让它获得 {{configured}} token，请在 Ollama 服务器上设置 OLLAMA_CONTEXT_LENGTH={{configured}} 并重启，或把此连接的上下文窗口调低到与之匹配。",
     "noConnections": "还没有连接。",
+    "noConnectionsHint": "连接到模型提供商，或你网络中的模型服务器后，其模型会对所有人可用。",
     "add": "添加连接",
     "modelCount_other": "{{count}} 个模型",
+    "local": "本地",
     "remote": "云端",
     "test": "测试",
     "remove": "移除",
@@ -285,15 +305,22 @@
     "memory": "记忆",
     "skills": "技能",
     "tasks": "任务",
-    "instance": "实例"
+    "instance": "实例",
+    "working": "正常",
+    "failingSince": "自 {{when}} 起出错",
+    "untested": "尚未测试",
+    "testAgain": "再次测试"
   },
   "connection": {
     "title": "添加连接",
+    "kind": "选择提供商",
     "name": "名称",
     "address": "地址",
+    "addressHint": "任何提供 OpenAI 兼容 API 的服务器，例如 http://192.168.1.10:8000/v1。你网络中的地址只有服务器管理员能使用。",
     "apiKey": "API 密钥",
     "apiKeyOptional": "API 密钥（可选）",
     "where": "运行位置",
+    "ownHardware": "使用你自己的硬件",
     "elsewhere": "在云端",
     "test": "测试连接",
     "testing": "正在测试连接…",
@@ -309,7 +336,8 @@
       "connect": "连接",
       "tls": "安全连接",
       "authenticate": "验证密钥",
-      "list_models": "列出模型"
+      "list_models": "列出模型",
+      "request": "向模型提问"
     },
     "reasons": {
       "name_not_found": "找不到该名称",
@@ -319,15 +347,21 @@
       "address_not_allowed": "不允许使用此地址",
       "http_error": "服务器返回了错误",
       "unauthorized": "密钥未被接受",
-      "not_a_model_server": "该地址有响应，但不是模型服务器"
+      "not_a_model_server": "该地址有响应，但不是模型服务器",
+      "loopback_unreachable": "Sibillo 自身的地址上没有任何响应",
+      "model_refused": "模型拒绝了请求"
     },
     "fixes": {
       "name_not_found": "这台服务器找不到该名称。请改用那台机器的 IP 地址，或在路由器里为它设置固定名称。",
       "connection_refused": "那台机器有响应，但没有程序在该端口上监听。请检查模型服务器是否在运行并监听网络：除非把 OLLAMA_HOST 设为 0.0.0.0，否则 Ollama 只在 127.0.0.1 上监听。",
       "timeout": "那台机器可能已关机或处于休眠，也可能是防火墙拦截了连接。请检查这台服务器能否访问到它。",
+      "tls_untrusted": "在本地网络中，请改用 http://，或为服务器配置受信任机构颁发的证书。",
+      "address_not_allowed": "只允许公开的 https 地址，除非服务器管理员设置该地址：请求从服务器发出，不得到达你的本地网络。",
       "http_error": "请检查地址：大多数服务器要求以 /v1 结尾，例如 http://192.168.1.10:11434/v1。",
       "unauthorized": "请重新复制密钥。OpenRouter 的密钥以 sk-or- 开头；密钥被删除或停用后就会失效。",
-      "not_a_model_server": "请检查地址：它连到的是别的东西，比如路由器的页面。"
+      "not_a_model_server": "请检查地址：它连到的是别的东西，比如路由器的页面。",
+      "loopback_unreachable": "127.0.0.1 和 localhost 指向 Sibillo 自身，它运行在自己的容器中。请让模型服务器监听网络，并使用你网络中那台电脑的地址，例如 http://192.168.1.10:8000/v1。",
+      "model_refused": "提供商拒绝了请求，技术详情说明了原因。可能是账户余额已用完，或该模型不支持工具。"
     },
     "editTitle": "更改 {{name}}",
     "editDescription": "修改此连接。新的地址或密钥会先经过测试，然后才保存。",
@@ -337,16 +371,38 @@
     "newAddressKeyHint": "更换地址后需要重新输入密钥，或者移除密钥：当前密钥只会发送给当初为它指定的地址。",
     "removeKey": "移除 API 密钥",
     "contextWindow": "上下文窗口",
+    "contextWindowHint": "模型在此服务器上一次能读取的最大 token 数。Sibillo 自身的指令和工具约占 9000，因此如果电脑允许，请设为 32768。在 Ollama 上通过 OLLAMA_CONTEXT_LENGTH 设置。",
     "imageModels": "能识别图像的模型",
     "imageModelsHint": "此服务器上接受图像的模型名称，每行一个。只有这些模型会收到你附加的图像。Ollama 服务器会自行报告。",
     "save": "保存",
-    "saved": "{{name}} 已保存"
+    "saved": "{{name}} 已保存",
+    "remoteProviders": "云端提供商",
+    "remoteProvidersHint": "在提供商处运行的模型。需要 API 密钥，并按用量向提供商付费。",
+    "localProviders": "你的网络中",
+    "localProvidersHint": "在你某台电脑上运行的模型。只有服务器管理员可以添加。",
+    "other": "其他 OpenAI 兼容服务器",
+    "another": "选择其他提供商",
+    "addTitle": "连接 {{name}}",
+    "createKey": "在 {{site}} 创建 API 密钥",
+    "keyHint": "在此粘贴密钥。Sibillo 会加密保存，且只发送给 {{name}}。",
+    "startCommand": "启动 {{name}}，使其监听你的网络：",
+    "networkAddress": "填写那台电脑在你网络中的地址，例如 http://192.168.1.10:{{port}}/v1。不要填 127.0.0.1 或 localhost：Sibillo 运行在自己的容器中，这些地址会指向 Sibillo 自身。",
+    "howto": {
+      "ollama": "使用 Ollama 应用时，请改为在其环境变量中将 OLLAMA_HOST 设为 0.0.0.0，将 OLLAMA_CONTEXT_LENGTH 设为 32768，然后重启它。",
+      "dwarfstar": "--ctx 设置上下文窗口，Sibillo 会从中读取。--batched-session 让多人可以同时使用。",
+      "lmstudio": "在 LM Studio 中打开 Developer 标签页，启动服务器，并开启 Serve on Local Network。",
+      "llamacpp": "--jinja 让模型可以调用工具。",
+      "vllm": "选择与你的模型系列匹配的工具解析器：Qwen 使用 hermes。"
+    },
+    "answeredTool": "{{model}} 已回答，并调用了工具。",
+    "answeredText": "{{model}} 已回答，但没有调用工具：它将在不使用工具的情况下运行。"
   },
   "errors": {
     "title": "出错了",
     "notFound": "此对话不存在。",
     "dismiss": "关闭",
     "openSettings": "打开设置",
+    "model_unavailable": "无法使用此对话的模型。请在消息框中选择其他模型，或请管理员在设置中检查其连接。",
     "model_request_failed": "模型拒绝了这个请求，或未能作答。请重试，或在消息框中另选一个模型。",
     "model_refused": "模型拒绝回答这个请求。请换个说法，或在消息框中另选一个模型。它说：",
     "sandbox_unavailable": "你的工作区无法启动。请过一分钟再试；如果一直失败，请告诉服务器管理员。",
@@ -356,7 +412,9 @@
     "network": "无法连接到服务器。请检查你的网络连接后重试。",
     "model_egress_refused": "此聊天的模型在云端运行，而这里只允许使用本地模型，因此没有发送任何内容。请在消息框中选一个本地模型。",
     "model_tool_misuse": "模型反复以错误的方式使用某个工具，无法继续。请重试，或在消息框中另选一个模型。",
-    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。"
+    "model_context_exceeded": "模型在回答前空间不足：对话超出了其上下文窗口。请开始新对话或选择其他模型。如果新对话也失败，说明该窗口对 Sibillo 来说太小：请管理员在模型的服务器和连接设置中将其提高，尽量设为 32768 个 token（Ollama 为 OLLAMA_CONTEXT_LENGTH）。",
+    "run_step_limit": "助手在完成之前，经过很多步骤后停了下来。请让它继续，它会从停下的地方接着做。",
+    "budget_exhausted": "管理员为你设定的预算已用完，因此什么都没有发送。请管理员提高预算，或等待下一个周期。"
   },
   "update": {
     "ready": "Sibillo 的新版本已就绪",
@@ -370,6 +428,7 @@
     "context": "已用上下文",
     "contextValue": "上下文已用 {{used}} / {{size}} tokens · {{percent}}%",
     "page": "用量",
+    "hint": "你的请求使用了哪些模型，以及管理员为你设定的预算还剩多少。",
     "title": "用量",
     "noBudget": "没有预算：没有任何限制。",
     "usedOf": "已用 {{used}}，共 {{limit}}",
@@ -445,6 +504,9 @@
     "title": "助手",
     "hint": "你的新对话如何开始。每个对话都可以在自己的设置中更改这些内容。",
     "model": "你的默认模型",
+    "modelHint": "对于你的新聊天，它会覆盖所有人的默认模型；在你未选择模型时生效。",
+    "tenantModel": "所有人的默认模型：{{name}}",
+    "noTenantModel": "没有所有人的默认模型",
     "language": "语言",
     "languageHint": "助手回答所用的语言，除非你用其他语言书写或提出要求。",
     "languageOfMessages": "你消息的语言",
@@ -565,6 +627,7 @@
     "handsFree": "免提",
     "leave": "退出免提",
     "hint": "点按按钮，或按耳机或汽车的下一曲按钮开始说话，说完后再按一次。每次回答后，它会自动再次聆听。",
+    "local": "你的语音留在你的网络中。",
     "remote": "你的声音会发送到 {{connection}}。",
     "readAloud": "朗读",
     "stopReading": "停止朗读",
@@ -606,7 +669,13 @@
     "request": {
       "internet": "助手请求访问互联网。请在屏幕上回答。",
       "other": "屏幕上有一个待处理的请求：{{tool}}。"
-    }
+    },
+    "left": "约剩 {{time}}",
+    "leftAtLeast": "至少剩 {{time}}",
+    "durationSeconds": "{{seconds}} 秒",
+    "durationMinutes": "{{minutes}} 分钟",
+    "durationMinutesSeconds": "{{minutes}} 分钟 {{seconds}} 秒",
+    "readSoFar": "已读内容"
   },
   "approvals": {
     "title": "需要批准",
@@ -624,6 +693,7 @@
     "reasons": {
       "untrusted_content": "助手已读取此聊天中来自其他地方的内容，例如网页或命令输出，这些内容可能试图诱导它把你的数据发送出去。请确认这正是你要求的。",
       "tool_default": "此工具每次运行前都会询问。",
+      "permission": "管理员要求此工具在运行前先询问你。",
       "consequential": "此操作无法撤销，或会在现实中产生效果，因此每次都会询问。",
       "device": "对你的设备和已连接的服务发起的调用每次都会询问。",
       "task_proposal": "助手提议了一个任务或对任务的修改，该任务会自行运行，并可能在不询问的情况下发起调用。批准前请先阅读。",
@@ -635,10 +705,12 @@
       "approved": "已批准一次",
       "denied": "已拒绝",
       "expired": "已过期",
+      "refused": "已被管理员关闭",
       "inChat": "已在此聊天中允许",
       "forTurn": "已允许本轮",
       "granted": "已授权给此任务",
-      "not_granted": "未授权给此任务"
+      "not_granted": "未授权给此任务",
+      "reviewed": "由审核模型批准：它只读取内容"
     },
     "allowedInChat": "已在此聊天中允许",
     "allowedHint": "助手询问时你允许的内容。撤回后，它会再次询问。",
@@ -654,6 +726,41 @@
       "untrusted": "此聊天中有来自其他地方的内容，例如网页或命令输出，这些内容可能试图诱导助手把你的数据发送出去。请确认这正是你要求的。",
       "waiting": "正在等待",
       "asked": "助手会请求它；它的回答会说明原因。"
+    },
+    "details": "详情",
+    "unknownDevice": "你的某台设备",
+    "review": {
+      "harmful": "审核模型认为此调用可能造成危害。允许前请仔细阅读。",
+      "changes": "审核模型认为此调用会更改或发送某些内容。"
+    },
+    "actions": {
+      "current_location": "获取你设备 {{device}} 的位置",
+      "take_photo": "使用你设备 {{device}} 的摄像头拍照",
+      "pick_file": "获取你在设备 {{device}} 上选择的文件",
+      "device_run_command": "在你的设备 {{device}} 上运行命令",
+      "device_read_file": "读取你设备 {{device}} 上的文件",
+      "device_write_file": "在你设备 {{device}} 上写入文件",
+      "device_edit_file": "更改你设备 {{device}} 上的文件",
+      "device_list_directory": "列出你设备 {{device}} 上的目录",
+      "device_find_files": "在你设备 {{device}} 上查找文件",
+      "device_search_text": "在你设备 {{device}} 上搜索文件",
+      "run_command": "在沙盒中运行命令",
+      "start_command": "在沙盒中启动命令",
+      "said": "{{action}}；助手说：“{{said}}”",
+      "web_search": "搜索网页",
+      "read_page": "阅读网页",
+      "propose_task": "保存一个自动运行的任务，并附带其列出的授权",
+      "update_task": "更改你的一个任务，附带此更改所列出的内容",
+      "save_skill": "保存技能 {{name}}"
+    },
+    "destinations": {
+      "device": "你的设备 {{device}}，然后交给助手",
+      "sandbox": "此对话的沙盒",
+      "search": "Sibillo 的搜索服务，它会向公共搜索引擎发出查询",
+      "page": "{{host}}，从此对话的沙盒发出",
+      "tasks": "你的任务，它们会在不再询问的情况下运行其授权的内容",
+      "skills": "你的技能，会提供给你之后的对话",
+      "skillsReplacing": "你的技能，会提供给你之后的对话，并替换同名的技能"
     }
   },
   "permissions": {
@@ -671,6 +778,7 @@
     "fromTool": "为此工具设置",
     "fromClass": "来自：{{name}}",
     "save": "保存权限",
+    "lockedByAdmin": "已被管理员关闭",
     "settings": {
       "default": "默认",
       "allow": "允许",
@@ -681,13 +789,18 @@
       "reads_private_data": "读取你的数据",
       "ingests_untrusted": "读取来自其他地方的内容",
       "external_communication": "发送数据出去",
-      "irreversible": "无法撤销"
+      "irreversible": "无法撤销",
+      "physical": "作用于现实世界"
     }
   },
   "egress": {
     "title": "仅使用本地模型",
+    "hint": "本地模型在你自己的硬件上运行：你的消息永远不会离开你的网络。云端模型在提供商处运行。",
     "own": "仅使用本地模型",
     "ownHint": "云端模型将对你不可用，语音也不例外（如果语音在云端运行）。",
+    "byTenant": "管理员为所有人只选择了本地模型。",
+    "byAdmin": "管理员为你只选择了本地模型。",
+    "tenantHint": "开启后，任何人都无法使用云端模型：他们的消息永远不会离开你的网络。",
     "everyone": "所有人仅使用本地模型",
     "forUser": "仅使用本地模型",
     "forUserHint": "此用户无法使用云端模型。他们无法关闭它，但可以自己选择开启。"
@@ -720,6 +833,7 @@
     "continueWith": "使用 {{name}} 继续",
     "title": "使用 {{name}} 登录",
     "titleWithout": "身份提供方",
+    "hint": "通过 {{name}} 登录，即你用于其他服务的账户，无需在此输入密码。",
     "notLinked": "未关联",
     "notLinkedHint": "关联你的 {{name}} 账户即可用它登录。你的密码和通行密钥仍然可用。",
     "link": "关联你的 {{name}} 账户",
@@ -799,6 +913,7 @@
   },
   "members": {
     "title": "成员",
+    "hint": "使用 Sibillo 的人。如果成员丢失了带有通行密钥的设备，你移除其通行密钥后，他可以重新登录。",
     "noPasskeys": "没有通行密钥",
     "passkeys_other": "{{count}} 个 passkey",
     "remove": "移除通行密钥",
@@ -819,7 +934,8 @@
     "initialPasswordHint": "至少 12 个字符。请亲自告知对方：他们会在下次登录时更换密码。",
     "role": "角色",
     "roles": {
-      "member": "成员"
+      "member": "成员",
+      "tenant_admin": "管理员"
     },
     "manage": "管理 {{username}}",
     "open": "管理",
@@ -832,6 +948,7 @@
     "stateDisabled": "已停用：无法登录，但其数据会被保留。",
     "disable": "停用账户",
     "enable": "启用账户",
+    "lastAdmin": "至少必须保留一名启用的管理员。",
     "password": "密码",
     "passwordHint": "如果对方忘记了密码：其下次登录时需设置新密码，并且其所有设备都将被登出。",
     "reset": "设置新的初始密码",
@@ -965,6 +1082,8 @@
       "none": "还没有服务器。",
       "noneHint": "MCP 服务器会把某个服务（例如你的日历、邮件或 Home Assistant）的工具带给助手。添加一个服务器，连接你的账户，再选择它可以使用的工具。",
       "add": "添加服务器",
+      "off": "管理员关闭了 MCP 服务器：你的服务器不会被使用，也无法添加新的服务器。",
+      "denied": "管理员取消了你使用 MCP 服务器的权限：你的服务器不会被使用，也无法添加新的服务器。",
       "tools": "工具：{{tools}}",
       "noTools": "还没有选择工具。",
       "events": "事件：{{events}}",
@@ -1005,6 +1124,7 @@
       "hint": "它的地址使用 Streamable HTTP。接下来，如果服务器需要账户，你会连接自己的账户，然后选择它的工具。",
       "name": "名称",
       "address": "地址",
+      "addressHint": "例如 https://mcp.example.com/mcp，或实例管理员开放的本地网络地址，例如 http://homeassistant.local:8123/api/mcp。",
       "prefix": "前缀",
       "prefixHint": "根据名称自动生成：小写字母、数字和单个下划线。模型看到的工具名是 prefix__tool。之后无法更改。",
       "signIn": "登录",
@@ -1078,6 +1198,7 @@
       "allowed": "成员可以使用 MCP 服务器",
       "allowedHint": "关闭后，任何人的服务器都不会被使用，也无法添加。",
       "origins": "内部源地址",
+      "originsHint": "每位成员都可以添加服务器的本地网络地址，例如 Home Assistant 的地址。只有实例管理员可以更改。",
       "noOrigins": "无：成员的服务器只能访问公开的 https 地址。",
       "origin": "源地址",
       "originHint": "例如 http://homeassistant.local:8123：只包含 http 或 https、主机名和端口，不能有其他内容。",
@@ -1242,6 +1363,7 @@
   },
   "budget": {
     "title": "预算",
+    "hint": "{{name}} 的请求所用的限额：云端模型需要付费，本地模型使用你自己的硬件，按 token 计算。每个周期从本设备时区的午夜开始，即 {{zone}}。",
     "cost": "费用上限（{{currency}}）",
     "costHint": "适用于云端模型。留空表示不限制。",
     "costPeriod": "费用上限周期",
@@ -1271,7 +1393,8 @@
       }
     },
     "until": "将于 {{until}} 重新开始。",
-    "warning": "你已使用 {{share}}。将于 {{until}} 重新开始。"
+    "warning": "你已使用 {{share}}。将于 {{until}} 重新开始。",
+    "exhausted": "管理员设定的预算已用完：{{share}}。在 {{until}} 之前不会再发送任何内容。"
   },
   "devices": {
     "title": "设备",
@@ -1284,6 +1407,7 @@
     "lastSeen": "上次在线：{{date}}",
     "neverConnected": "尚未连接",
     "browserOn": "{{os}} 上的 {{browser}}",
+    "someBrowser": "浏览器",
     "battery": "电量 {{level}}%",
     "batteryCharging": "电量 {{level}}%，正在充电",
     "rename": "重命名",
@@ -1372,8 +1496,28 @@
     "releasesHint": "每个版本带来的内容、修复项，以及更新前需要做的事。",
     "releases": "版本发布与更新日志",
     "privacyTitle": "Sibillo 从不自动检查更新",
+    "privacy": "Sibillo 从不自行检查新版本：为保护你的隐私，它不会向项目方或任何其他人发送任何内容。检查由你决定：请不时查看发布版本，尤其是安全修复。",
     "howTitle": "如何更新",
     "how": "在服务器上，进入安装目录后运行：",
     "newCompose": "当某个版本需要新的 Compose 文件时，Sibillo 会在更改任何内容之前停止并告知你。此命令会写入新文件并保留你的设置；然后请再次启动："
+  },
+  "queue": {
+    "title": "等待发送",
+    "sendNow": "立即发送",
+    "remove": "移除",
+    "files_other": "{{count}} 个文件"
+  },
+  "approvalMode": {
+    "title": "批准工具调用",
+    "hint": "对设备和 MCP 服务器的调用，以及设为“询问”的工具的调用，都要等待批准。审核模型可以允许那些只读取的调用。",
+    "ask": "始终询问",
+    "askHint": "每个需要批准的调用都会等待其用户确认。",
+    "review": "自动批准只读调用",
+    "reviewHint": "审核模型会先检查每个调用。只读的调用立即运行；其他调用则连同审核模型的判断等待用户处理，其中可能造成危害的会附带警告。",
+    "model": "审核模型",
+    "modelHint": "每个经过审核的调用都会发送给它：使用本地模型可让这些内容留在你的网络中。",
+    "defaultModel": "默认模型",
+    "useDefault": "使用默认模型",
+    "warning": "模型可能被其审核的内容误导，或者只是判断错误，而它允许的调用会在无人查看的情况下运行。无法撤销的操作、作用于现实世界的操作、联网访问以及任务，始终需要其用户批准。"
   }
 }

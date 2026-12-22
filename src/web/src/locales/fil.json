@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Maligayang pagbabalik",
+    "subtitle": "Mag-sign in sa iyong assistant.",
     "username": "Username",
     "password": "Password",
     "submit": "Mag-sign in",
@@ -38,6 +39,12 @@
     "folderName": "Pangalan ng folder",
     "createFolder": "Gumawa",
     "pinned": "Naka-pin",
+    "when": {
+      "today": "Ngayon",
+      "yesterday": "Kahapon",
+      "week": "Nakaraang 7 araw",
+      "month": "Nakaraang 30 araw"
+    },
     "dropToPin": "I-drop dito para i-pin",
     "resizeList": "Baguhin ang laki ng listahan ng usapan",
     "byTask": "Gawain: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Ipadala",
     "stop": "Itigil",
     "chatOnly": "Ang model na ito ay maaari lamang makipag-chat: hindi ito makakapaghanap, makakabasa o makakasulat ng mga file, o makakapagpatakbo ng mga command.",
+    "noModel": "Wala pang modelong naka-set up. Puwedeng magdagdag ang admin ng isa sa Mga setting.",
     "refused": "Ang model ng chat na ito ay tumatakbo nang remote, at mga lokal na model lamang ang pinapayagan. Pumili ng lokal na model upang magpatuloy.",
-    "chooseModel": "Pumili ng model"
+    "chooseModel": "Pumili ng model",
+    "answersRequests": "Kapag nagpadala ka ng mensahe, tatanggihan ang mga kahilingang naghihintay ng sagot mo."
   },
   "picker": {
     "title": "Pumili ng model",
     "search": "Maghanap ng model",
     "searchPlaceholder_one": "Hanapin sa {{count}} model",
     "searchPlaceholder_other": "Hanapin sa lahat ng {{count}} model",
+    "local": "Lokal",
     "remote": "Remote",
+    "runsLocally": "Tumatakbo sa sarili mong server",
+    "runsRemotely": "Tumatakbo nang remote, sa {{connection}}: umaalis sa network mo ang mga sinasabi mo",
+    "free": "Libre · lokal",
     "price": "${{input}} ang papasok · ${{output}} ang palabas kada milyong token",
     "unknownPrice": "Hindi alam ang presyo",
     "chatOnly": "Chat lang",
@@ -211,6 +224,7 @@
     "wrote": "Nagsulat ng file",
     "ran": "Command sa hiwalay na computer",
     "commandFor": "Command sa hiwalay na computer: {{purpose}}",
+    "ranOnDevice": "Utos sa isang device",
     "callRunning": "Tumatakbo",
     "callDone": "Tapos",
     "asked": "Nagtanong sa iyo",
@@ -250,8 +264,12 @@
     "backToSettings": "Bumalik sa mga setting",
     "backToConversations": "Bumalik sa mga usapan",
     "yours": "Sa iyo",
+    "tenant": "Lahat",
+    "tenantNote": "Nalalapat sa lahat ang mga setting na ito. Admin lang ang nakakakita nito.",
     "models": "Mga model",
     "appearance": "Itsura",
+    "defaultModel": "Default na model para sa lahat",
+    "defaultHint": "Sa modelong ito nagsisimula ang mga bagong usapan, maliban kung pumili ang user ng sarili niyang default. Puwedeng magpalit ng model ang sinuman sa loob ng usapan.",
     "noDefault": "Walang default na model",
     "voice": "Boses",
     "voiceHint": "Kung aling mga model ang gumagawa ng teksto mula sa pagsasalita at nagbabasa ng mga sagot nang malakas. Kung wala ang mga ito, patay ang boses.",
@@ -267,9 +285,11 @@
     "servedWindow": "Ang server ay nagpapatakbo ng {{model}} na may context window na {{served}} token, mas maliit kaysa {{configured}} ng koneksyong ito, kaya mas mabilis ma-compact ang mahahabang usapan at may mga request na hindi kasya.",
     "servedWindowFix": "Para bigyan ito ng {{configured}} token, itakda ang OLLAMA_CONTEXT_LENGTH={{configured}} sa Ollama server at i-restart ito, o ibaba ang context window ng koneksyong ito para tumugma.",
     "noConnections": "Wala pang koneksyon.",
+    "noConnectionsHint": "Kapag may koneksyon sa provider ng model, o sa model server sa network mo, mapapakinabangan ng lahat ang mga model nito.",
     "add": "Magdagdag ng koneksyon",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} model",
+    "local": "Lokal",
     "remote": "Remote",
     "test": "Subukan",
     "remove": "Alisin",
@@ -288,15 +308,22 @@
     "memory": "Alaala",
     "skills": "Mga kasanayan",
     "tasks": "Mga gawain",
-    "instance": "Instance"
+    "instance": "Instance",
+    "working": "Gumagana",
+    "failingSince": "Pumapalya mula {{when}}",
+    "untested": "Hindi pa nasusubukan",
+    "testAgain": "Subukan ulit"
   },
   "connection": {
     "title": "Magdagdag ng koneksyon",
+    "kind": "Pumili ng provider",
     "name": "Pangalan",
     "address": "Address",
+    "addressHint": "Anumang server na may OpenAI-compatible na API, gaya ng http://192.168.1.10:8000/v1. Sa administrator lang ng server gumagana ang mga address sa network mo.",
     "apiKey": "API key",
     "apiKeyOptional": "API key (opsyonal)",
     "where": "Saan ito tumatakbo",
+    "ownHardware": "Sa sarili mong hardware",
     "elsewhere": "Sa isang provider",
     "test": "Subukan ang koneksyon",
     "testing": "Sinusubukan ang koneksyon…",
@@ -314,7 +341,8 @@
       "connect": "Kumonekta",
       "tls": "Secure na koneksyon",
       "authenticate": "Suriin ang key",
-      "list_models": "Ilista ang mga model"
+      "list_models": "Ilista ang mga model",
+      "request": "Magtanong sa model"
     },
     "reasons": {
       "name_not_found": "Hindi natagpuan ang pangalan",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Hindi pinapayagan ang address na ito",
       "http_error": "Sumagot ang server na may error",
       "unauthorized": "Hindi tinanggap ang key",
-      "not_a_model_server": "Sumasagot ang address, pero hindi ito model server"
+      "not_a_model_server": "Sumasagot ang address, pero hindi ito model server",
+      "loopback_unreachable": "Walang sumasagot sa sariling address ng Sibillo",
+      "model_refused": "Tinanggihan ng model ang kahilingan"
     },
     "fixes": {
       "name_not_found": "Hindi mahanap ng server na ito ang pangalang iyon. Gamitin ang IP address ng machine, o bigyan ito ng fixed na pangalan sa iyong router.",
       "connection_refused": "Sumasagot ang machine, pero walang programang nakikinig sa port na iyon. Siguraduhing tumatakbo ang model server at nakikinig ito sa network: nakikinig lang ang Ollama sa 127.0.0.1 maliban kung nakatakda ang OLLAMA_HOST sa 0.0.0.0.",
       "timeout": "Baka naka-off o nakatulog ang machine, o may firewall na pumipigil sa koneksyon. Siguraduhing naaabot ito ng server na ito.",
+      "tls_untrusted": "Sa lokal na network mo, gamitin na lang ang http://, o bigyan ang server ng certificate mula sa pinagkakatiwalaang awtoridad.",
+      "address_not_allowed": "Mga pampublikong https address lang ang pinapayagan, maliban kung itinakda ng administrator ng server ang address: sa server nanggagaling ang mga kahilingan at hindi dapat makarating sa lokal na network mo.",
       "http_error": "Suriin ang address: karamihan ng server ay nangangailangan ng /v1 sa dulo, tulad ng http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopyahin muli ang key. Para sa OpenRouter, nagsisimula sa sk-or- ang mga key, at hindi na gumagana ang nabura o na-disable na key.",
-      "not_a_model_server": "Suriin ang address: may ibang naaabot ito, tulad ng page ng router."
+      "not_a_model_server": "Suriin ang address: may ibang naaabot ito, tulad ng page ng router.",
+      "loopback_unreachable": "Ang 127.0.0.1 at localhost ay tumuturo sa mismong Sibillo, na tumatakbo sa sarili nitong mga container. Patakbuhin ang model server para makinig ito sa network, at gamitin ang address ng computer mo sa network, gaya ng http://192.168.1.10:8000/v1.",
+      "model_refused": "Tinanggihan ng provider ang kahilingan: ipinapaliwanag ng mga teknikal na detalye kung bakit. Maaaring wala nang credit ang account, o hindi tumatanggap ng mga kasangkapan ang model."
     },
     "editTitle": "Palitan ang {{name}}",
     "editDescription": "Palitan ang koneksyon na ito. Sinusubukan muna ang bagong address o key bago i-save.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Kailangan ng bagong address ang key muli, o alisin ito: ipinapadala ang kasalukuyang key sa address lang kung saan ito ibinigay.",
     "removeKey": "Alisin ang API key",
     "contextWindow": "Context window",
+    "contextWindowHint": "Ang pinakamaraming token na kayang basahin ng model ng server na ito nang sabay-sabay. Mga 9000 ang nakukuha ng sarili nang instruksyon at kasangkapan ng Sibillo, kaya ibigay ang 32768 kung kaya ng computer. Sa Ollama, itinatakda ito ng OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Mga model na nakakakita ng larawan",
     "imageModelsHint": "Ang mga pangalan ng model ng server na ito na tumatanggap ng larawan, isa bawat linya. Sila lang ang binibigyan ng mga larawang ikinakabit mo. Sinasabi ito mismo ng Ollama server.",
     "save": "I-save",
-    "saved": "Nai-save ang {{name}}"
+    "saved": "Nai-save ang {{name}}",
+    "remoteProviders": "Mga remote na provider",
+    "remoteProvidersHint": "Mga model na tumatakbo sa provider. Kailangan mo ng API key, at magbabayad ka sa provider para sa ginagamit mo.",
+    "localProviders": "Sa network mo",
+    "localProvidersHint": "Mga model na tumatakbo sa computer mo. Sa administrator lang ng server maaaring magdagdag ng mga ito.",
+    "other": "Iba pang server na OpenAI-compatible",
+    "another": "Pumili ng ibang provider",
+    "addTitle": "Ikonekta ang {{name}}",
+    "createKey": "Gumawa ng API key sa {{site}}",
+    "keyHint": "I-paste dito ang key. Itinatago ito ng Sibillo nang naka-encrypt, at ipinapadala lang sa {{name}}.",
+    "startCommand": "Simulan ang {{name}} para makinig ito sa network mo:",
+    "networkAddress": "Ibigay ang address ng computer na iyon sa network mo, gaya ng http://192.168.1.10:{{port}}/v1. Huwag ang 127.0.0.1 o localhost: tumatakbo ang Sibillo sa sarili nitong mga container, at sa Sibillo mismo tumuturo ang mga iyon.",
+    "howto": {
+      "ollama": "Sa app na Ollama, itakda ang OLLAMA_HOST sa 0.0.0.0 at ang OLLAMA_CONTEXT_LENGTH sa 32768 sa environment nito, saka ito i-restart.",
+      "dwarfstar": "Itinatakda ng --ctx ang context window, na binabasa ito ng Sibillo. Pinapayagan ng --batched-session na sabay-sabay itong magamit ng ilang tao.",
+      "lmstudio": "Sa LM Studio, buksan ang tab na Developer, simulan ang server, at i-on ang Serve on Local Network.",
+      "llamacpp": "Pinapayagan ng --jinja ang mga model na tumawag ng mga kasangkapan.",
+      "vllm": "Piliin ang tool parser ng pamilya ng model mo: hermes ang para sa Qwen."
+    },
+    "answeredTool": "Sumagot ang {{model}} at tumawag ng kasangkapan.",
+    "answeredText": "Sumagot ang {{model}} nang hindi tumatawag ng kasangkapan: tumatakbo ito nang walang mga kasangkapan."
   },
   "errors": {
     "title": "May nangyaring mali",
     "notFound": "Wala ang usapan na ito.",
     "dismiss": "Isara",
     "openSettings": "Buksan ang settings",
+    "model_unavailable": "Hindi magamit ang model ng usapan. Pumili ng ibang model sa kahon ng mensahe, o hilingin sa admin na tingnan ang koneksyon nito sa Mga setting.",
     "model_request_failed": "Tinanggihan ng model ang request o hindi ito sumagot. Subukan muli, o pumili ng ibang model sa message box.",
     "model_refused": "Ayaw sagutin ng model ang request na ito. Baguhin ang pagkakasabi ng mensahe mo, o pumili ng ibang model sa message box. Ganito ang sinabi nito:",
     "sandbox_unavailable": "Hindi na-start ang folder ng usapan mo. Subukan muli pagkalipas ng isang minuto; kung paulit-ulit na ganito, sabihin sa tagapangasiwa ng server.",
@@ -361,7 +417,9 @@
     "network": "Hindi maabot ang server. Suriin ang koneksyon mo at subukan muli.",
     "model_egress_refused": "Remote ang model ng chat na ito, at lokal na model lang ang pinapayagan, kaya walang naipadala. Pumili ng lokal na model sa message box.",
     "model_tool_misuse": "Paulit-ulit na mali ang paggamit ng model sa isa sa mga kasangkapan nito, kaya hindi ito makapagpatuloy. Subukan muli, o pumili ng ibang model sa message box.",
-    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito."
+    "model_context_exceeded": "Naubusan ng espasyo ang model bago makasagot: hindi kasya ang usapan sa context window nito. Magsimula ng bagong usapan o pumili ng ibang model. Kung pumalya rin ang bagong usapan, masyadong maliit ang window para sa Sibillo: hilingin sa admin na itaas ito sa server ng model at sa mga setting ng koneksyon, sa 32768 token kung puwede (para sa Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Huminto ang assistant pagkatapos ng maraming hakbang, bago pa ito matapos. Hilingin itong magpatuloy, at magpapatuloy ito mula sa hinintuan nito.",
+    "budget_exhausted": "Ubos na ang badyet na itinakda ng admin para sa iyo, kaya walang naipadala. Hilingin sa kanila na itaas ito, o maghintay ng susunod na period."
   },
   "update": {
     "ready": "Handa na ang bagong bersyon ng Sibillo",
@@ -375,6 +433,7 @@
     "context": "Nagamit na context",
     "contextValue": "Context {{used}} sa {{size}} token · {{percent}}%",
     "page": "Paggamit",
+    "hint": "Ano ang nagamit ng mga kahilingan mo sa mga model, at kung magkano pa ang natitira sa badyet na itinakda ng admin para sa iyo.",
     "title": "Paggamit",
     "noBudget": "Walang budget: walang limitasyon.",
     "usedOf": "{{used}} sa {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Assistant",
     "hint": "Paano nagsisimula ang mga bago mong usapan. Maaaring baguhin ang mga ito sa sariling setting ng bawat usapan.",
     "model": "Ang default mong model",
+    "modelHint": "Para sa mga bago mong chat, pinapalitan nito ang default na model para sa lahat, na nalalapat habang wala kang pinipiling iba.",
+    "tenantModel": "Default para sa lahat: {{name}}",
+    "noTenantModel": "Walang default na model para sa lahat",
     "language": "Wika",
     "languageHint": "Ang wikang ginagamit ng assistant sa pagsagot, maliban kung magsulat ka sa ibang wika o hilingin mo ito.",
     "languageOfMessages": "Ang wika ng mga mensahe mo",
@@ -573,6 +635,7 @@
     "handsFree": "Hands-free",
     "leave": "Umalis sa hands-free",
     "hint": "I-tap ang button, o pindutin ang next-track na button ng headset o sasakyan mo, para magsimulang magsalita at muli kapag tapos ka na. Pagkatapos ng bawat sagot, kusa itong nakikinig muli.",
+    "local": "Nananatili sa network mo ang boses mo.",
     "remote": "Napupunta sa {{connection}} ang boses mo.",
     "readAloud": "Basahin nang malakas",
     "stopReading": "Ihinto ang pagbasa",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Humingi ng access sa internet ang assistant. Sagutin sa screen.",
       "other": "May nakabinbing kahilingan sa screen: {{tool}}."
-    }
+    },
+    "left": "mga {{time}} na lang",
+    "leftAtLeast": "hindi bababa sa {{time}} na lang",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Nabasa na hanggang dito"
   },
   "approvals": {
     "title": "Kailangan ng pahintulot",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "May nabasa ang assistant na nilalaman mula sa ibang lugar sa chat na ito, tulad ng mga web page o resulta ng command, na maaaring sinusubukang iligaw ito para ipadala ang iyong data sa labas. Tiyakin na ito ang hiniling mo.",
       "tool_default": "Laging nagtatanong ang kasangkapang ito bago ito tumakbo.",
+      "permission": "Hiniling ng admin na magtanong muna sa iyo ang kasangkapang ito bago ito tumakbo.",
       "consequential": "Hindi na ito maibabalik, o kumikilos ito sa totoong mundo, kaya nagtatanong ito sa bawat pagkakataon.",
       "device": "Laging nagtatanong ang mga pagtawag sa iyong mga device at konektadong serbisyo.",
       "task_proposal": "May iminumungkahi ang assistant na gawain, o pagbabago sa isang gawain, na tumatakbo nang mag-isa kasama ang mga paggamit ng kasangkapan na maaari nitong gawin nang hindi nagtatanong. Basahin ito bago ka pumayag.",
@@ -646,10 +716,12 @@
       "approved": "Pinayagan nang isang beses",
       "denied": "Tinanggihan",
       "expired": "Nag-expire",
+      "refused": "Pinatay ng admin",
       "inChat": "Pinayagan sa chat na ito",
       "forTurn": "Pinayagan sa turn na ito",
       "granted": "Binigyan ng awtomatikong pahintulot ang gawaing ito",
-      "not_granted": "Hindi binigyan ng awtomatikong pahintulot ang gawaing ito"
+      "not_granted": "Hindi binigyan ng awtomatikong pahintulot ang gawaing ito",
+      "reviewed": "Inaprubahan ng model na nagsusuri: binabasa lang nito ang data"
     },
     "allowedInChat": "Pinayagan sa chat na ito",
     "allowedHint": "Ang pinayagan mo nang magtanong ang assistant. Bawiin ito at magtatanong muli ito.",
@@ -665,6 +737,41 @@
       "untrusted": "May nilalaman ang chat na ito mula sa ibang lugar, tulad ng mga web page o resulta ng command, na maaaring sinusubukang iligaw ang assistant para ipadala ang iyong data sa labas. Tiyakin na ito ang hiniling mo.",
       "waiting": "Hinihintay ito",
       "asked": "Hinihiling ito ng assistant; sinasabi ng sagot nito kung bakit."
+    },
+    "details": "Mga detalye",
+    "unknownDevice": "Isa sa mga device mo",
+    "review": {
+      "harmful": "Sa tingin ng model na nagsusuri, maaaring makasama ang tawag na ito. Basahin nang mabuti bago mo ito payagan.",
+      "changes": "Sa tingin ng model na nagsusuri, binabago o ipinapadala ng tawag na ito ang isang bagay."
+    },
+    "actions": {
+      "current_location": "Kunin ang lokasyon nito mula sa device mo na {{device}}",
+      "take_photo": "Kumuha ng larawan gamit ang camera ng device mo na {{device}}",
+      "pick_file": "Kunin ang file na pipiliin mo sa device mo na {{device}}",
+      "device_run_command": "Magpatakbo ng utos sa device mo na {{device}}",
+      "device_read_file": "Basahin ang file sa device mo na {{device}}",
+      "device_write_file": "Sumulat ng file sa device mo na {{device}}",
+      "device_edit_file": "Baguhin ang file sa device mo na {{device}}",
+      "device_list_directory": "Ilista ang direktoryo sa device mo na {{device}}",
+      "device_find_files": "Maghanap ng mga file sa device mo na {{device}}",
+      "device_search_text": "Maghanap ng teksto sa mga file sa device mo na {{device}}",
+      "run_command": "Magpatakbo ng utos sa sandbox",
+      "start_command": "Simulan ang utos sa sandbox",
+      "said": "{{action}}; sabi ng assistant: \"{{said}}\"",
+      "web_search": "Maghanap sa web",
+      "read_page": "Basahin ang web page",
+      "propose_task": "I-save ang gawaing tatakbo nang mag-isa, kasama ang mga awtomatikong pahintulot na nakalista rito",
+      "update_task": "Baguhin ang isa sa mga gawain mo, kasama ang nakalista sa pagbabago",
+      "save_skill": "I-save ang kasanayang {{name}}"
+    },
+    "destinations": {
+      "device": "Ang device mo na {{device}}, saka ang assistant",
+      "sandbox": "Ang sandbox ng usapan",
+      "search": "Serbisyo sa paghahanap ng Sibillo, na nagtatanong sa mga pampublikong search engine",
+      "page": "{{host}}, mula sa sandbox ng usapan",
+      "tasks": "Ang mga gawain mo, na tumatakbo nang hindi nagtatanong para sa mga pahintulot na ibinibigay nito",
+      "skills": "Ang mga kasanayan mo, na ibinibigay sa susunod mong mga usapan",
+      "skillsReplacing": "Ang mga kasanayan mo, na ibinibigay sa susunod mong mga usapan, kapalit ng kasanayang may parehong pangalan"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Itinakda para sa kasangkapang ito",
     "fromClass": "Mula sa: {{name}}",
     "save": "I-save ang mga pahintulot",
+    "lockedByAdmin": "Pinatay ng admin",
     "settings": {
       "default": "Default",
       "allow": "Payagan",
@@ -692,13 +800,18 @@
       "reads_private_data": "Nagbabasa ng iyong data",
       "ingests_untrusted": "Nagbabasa ng nilalaman mula sa ibang lugar",
       "external_communication": "Nagpapadala ng data sa labas",
-      "irreversible": "Hindi maibabalik"
+      "irreversible": "Hindi maibabalik",
+      "physical": "Kumikilos sa pisikal na mundo"
     }
   },
   "egress": {
     "title": "Mga lokal na model lamang",
+    "hint": "Tumatakbo ang mga lokal na model sa sarili mong hardware: hindi kailanman lumalabas sa network mo ang mga mensahe mo. Tumatakbo ang mga remote na model sa isang provider.",
     "own": "Gumamit lamang ng mga lokal na model",
     "ownHint": "Hindi na magagamit sa iyo ang mga remote na model, kasama ang boses kapag remote itong tumatakbo.",
+    "byTenant": "Pinili ng admin na mga lokal na model lang para sa lahat.",
+    "byAdmin": "Pinili ng admin na mga lokal na model lang para sa iyo.",
+    "tenantHint": "Kapag naka-on, walang puwedeng gumamit ng mga remote na model: hindi kailanman lumalabas sa network mo ang mga mensahe nila.",
     "everyone": "Mga lokal na model lamang para sa lahat",
     "forUser": "Mga lokal na model lamang",
     "forUserHint": "Hindi makakagamit ng mga remote na model ang gumagamit na ito. Hindi nila ito maaaring i-off; maaari nilang piliin ito para sa kanilang sarili."
@@ -731,6 +844,7 @@
     "continueWith": "Magpatuloy gamit ang {{name}}",
     "title": "Mag-sign in gamit ang {{name}}",
     "titleWithout": "Identity provider",
+    "hint": "Mag-sign in sa pamamagitan ng {{name}}, ang account na ginagamit mo sa iba pang serbisyo mo, nang hindi tina-type ang password mo dito.",
     "notLinked": "Hindi naka-link",
     "notLinkedHint": "I-link ang iyong {{name}} account para makapag-sign in gamit ito. Patuloy na gagana ang iyong password at mga passkey.",
     "link": "I-link ang iyong {{name}} account",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Mga miyembro",
+    "hint": "Ang mga taong gumagamit ng Sibillo. Ang miyembrong nawalan ng device na may passkey nila ay makakapag-sign in ulit kapag inalis mo ang kanilang mga passkey.",
     "noPasskeys": "Walang passkey",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Hindi bababa sa 12 karakter. Ibigay mo ito sa kanila mismo: papalitan nila ito sa susunod nilang pag-sign in.",
     "role": "Tungkulin",
     "roles": {
-      "member": "Miyembro"
+      "member": "Miyembro",
+      "tenant_admin": "Admin"
     },
     "manage": "Pamahalaan si {{username}}",
     "open": "Pamahalaan",
@@ -844,6 +960,7 @@
     "stateDisabled": "Naka-disable: hindi makapag-sign in, at nananatili ang kanilang datos.",
     "disable": "I-disable ang account",
     "enable": "I-enable ang account",
+    "lastAdmin": "Kailangang may kahit isang admin na nananatiling naka-enable.",
     "password": "Password",
     "passwordHint": "Kung nakalimutan nila ito: pipili sila ng bago sa susunod nilang pag-sign in, at mao-sign out ang lahat ng device nila.",
     "reset": "Magbigay ng bagong paunang password",
@@ -981,6 +1098,8 @@
       "none": "Wala pang server.",
       "noneHint": "Dinadala ng MCP server sa assistant ang mga kasangkapan ng isang serbisyo, tulad ng iyong kalendaryo, mail o Home Assistant. Magdagdag ng isa, ikonekta ang iyong account at piliin ang mga kasangkapang maaari nitong gamitin.",
       "add": "Magdagdag ng server",
+      "off": "Pinatay ng admin ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
+      "denied": "Inalis ng admin sa iyo ang mga MCP server: hindi ginagamit ang mga server mo, at wala nang maidaragdag.",
       "tools": "Mga kasangkapan: {{tools}}",
       "noTools": "Wala pang napiling kasangkapan.",
       "events": "Mga event: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Gumagamit ng Streamable HTTP ang address nito. Susunod, ikokonekta mo ang iyong account, kung kailangan nito, at pipiliin ang mga kasangkapan nito.",
       "name": "Pangalan",
       "address": "Address",
+      "addressHint": "Gaya ng https://mcp.example.com/mcp, o address sa lokal na network mo na binuksan ng admin ng instance, gaya ng http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Iminumungkahi mula sa pangalan: maliliit na titik, mga digit at isahang underscore. Nakikita ng model ang mga kasangkapan nito bilang prefix__tool. Hindi na ito mababago mamaya.",
       "signIn": "Pag-sign in",
@@ -1094,6 +1214,7 @@
       "allowed": "Maaaring gumamit ng mga MCP server ang mga miyembro",
       "allowedHint": "Kapag patay ito, walang server na ginagamit, at walang maidaragdag.",
       "origins": "Mga panloob na origin",
+      "originsHint": "Mga address sa lokal na network kung saan puwedeng magdagdag ng server ang bawat miyembro, gaya ng sa Home Assistant. Ang admin ng instance lang ang nagbabago nito.",
       "noOrigins": "Wala: ang mga server ng mga miyembro ay nakakaabot lang sa mga pampublikong https address.",
       "origin": "Origin",
       "originHint": "Tulad ng http://homeassistant.local:8123: http o https, isang host at isang port, at wala nang iba.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Budget",
+    "hint": "Mga limitasyon sa ginagamit ng mga kahilingan ng {{name}}: may gastos ang mga remote na model, habang ang mga lokal ay sa sarili mong hardware, binibilang sa token. Nagsisimula ang isang period sa hatinggabi ayon sa time zone ng device na ito, {{zone}}.",
     "cost": "Limitasyon sa gastos ({{currency}})",
     "costHint": "Para sa mga remote na model. Iwanang walang laman para walang limitasyon.",
     "costPeriod": "Panahon ng limitasyon sa gastos",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "Magsisimula itong muli sa {{until}}.",
-    "warning": "Nagamit mo na ang {{share}}. Magsisimula itong muli sa {{until}}."
+    "warning": "Nagamit mo na ang {{share}}. Magsisimula itong muli sa {{until}}.",
+    "exhausted": "Ubos na ang badyet na itinakda ng admin: {{share}}. Walang ipapadala pa hanggang {{until}}."
   },
   "devices": {
     "title": "Mga device",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Huling nakita {{date}}",
     "neverConnected": "Hindi pa nakakonekta",
     "browserOn": "{{browser}} sa {{os}}",
+    "someBrowser": "Browser",
     "battery": "Baterya {{level}}%",
     "batteryCharging": "Baterya {{level}}%, nagcha-charge",
     "rename": "Palitan ang pangalan",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Ang dala ng bawat bersyon, ang mga pag-aayos nito, at ang dapat gawin bago mag-update.",
     "releases": "Mga release at changelog",
     "privacyTitle": "Hindi kailanman tumitingin ang Sibillo ng mga update",
+    "privacy": "Hindi kailanman tumitingin ang Sibillo ng mga bagong bersyon nang mag-isa: wala itong ipinapadala sa proyekto o kaninuman, para protektahan ang privacy mo. Ikaw ang bahalang tumingin: sulyapan paminsan-minsan ang mga release, lalo na ang mga ayos sa seguridad.",
     "howTitle": "Paano mag-update",
     "how": "Sa server, sa folder ng installation:",
     "newCompose": "Kapag ang isang release ay nangangailangan ng bagong Compose file, hihinto ang Sibillo bago magbago ng anuman at sasabihin ito. Isinusulat ng command na ito ang bagong file at pinananatili ang iyong mga setting; pagkatapos, simulan ulit ito:"
+  },
+  "queue": {
+    "title": "Naghihintay na maipadala",
+    "sendNow": "Ipadala na ngayon",
+    "remove": "Alisin",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} na file"
+  },
+  "approvalMode": {
+    "title": "Pag-apruba sa mga tawag ng kasangkapan",
+    "hint": "Naghihintay ng pag-apruba ang mga tawag sa mga device at MCP server, at ang mga kasangkapang nakatakda sa Magtanong. Puwedeng payagan ng model na nagsusuri ang mga tawag na pagbasa lang ang ginagawa.",
+    "ask": "Laging magtanong",
+    "askHint": "Naghihintay sa user nito ang bawat tawag na nangangailangan ng pag-apruba.",
+    "review": "Awtomatikong aprubahan ang mga tawag na pagbasa lang",
+    "reviewHint": "Sinusuri muna ng model na nagsusuri ang bawat tawag. Agad tumatakbo ang mga pagbasa lang; ang iba ay naghihintay sa user nila, kasama ang naisip ng model, at may babala para sa anumang maaaring makasama.",
+    "model": "Model na nagsusuri",
+    "modelHint": "Ipinapadala rito ang bawat tawag na sinusuri: pinananatili ng lokal na model sa network mo ang mga ito.",
+    "defaultModel": "Ang default na model",
+    "useDefault": "Gamitin ang default na model",
+    "warning": "Maaaring maligaw ang model sa sinusuri nito, o magkamali lang, at tatakbo nang walang nakatingin ang mga tawag na pinayagan nito. Ang mga tawag na hindi na maibabalik o kumikilos sa pisikal na mundo, ang access sa internet, at ang mga gawain ay laging naghihintay sa user nila."
   }
 }

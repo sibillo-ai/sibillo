@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Mirë se u ktheve",
+    "subtitle": "Hyr te asistenti yt.",
     "username": "Emri i përdoruesit",
     "password": "Fjalëkalimi",
     "submit": "Hyr",
@@ -38,6 +39,12 @@
     "folderName": "Emri i dosjes",
     "createFolder": "Krijo",
     "pinned": "Të fiksuara",
+    "when": {
+      "today": "Sot",
+      "yesterday": "Dje",
+      "week": "7 ditët e fundit",
+      "month": "30 ditët e fundit"
+    },
     "dropToPin": "Lësho këtu për ta fiksuar",
     "resizeList": "Ndrysho madhësinë e listës së bisedave",
     "byTask": "Detyrë: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Dërgo",
     "stop": "Ndalo",
     "chatOnly": "Ky model mund vetëm të bisedojë: nuk mund të kërkojë në internet, të lexojë ose të shkruajë skedarë, as të ekzekutojë komanda.",
+    "noModel": "Nuk është konfiguruar ende asnjë model. Një admin mund të shtojë një te Cilësimet.",
     "refused": "Modeli i këtij chat-i është i largët dhe lejohen vetëm modelet lokale. Zgjidh një model lokal për të vazhduar.",
-    "chooseModel": "Zgjidh një model"
+    "chooseModel": "Zgjidh një model",
+    "answersRequests": "Dërgimi i një mesazhi refuzon kërkesat që presin përgjigjen tënde."
   },
   "picker": {
     "title": "Zgjidh një model",
     "search": "Kërko modele",
     "searchPlaceholder_one": "Kërko në {{count}} model",
     "searchPlaceholder_other": "Kërko në të gjithë {{count}} modelet",
+    "local": "Lokal",
     "remote": "I largët",
+    "runsLocally": "Funksionon në serverin tënd",
+    "runsRemotely": "Funksionon së largu, te {{connection}}: fjalët e tua largohen nga rrjeti yt",
+    "free": "Falas · lokal",
     "price": "{{input}} $ në hyrje · {{output}} $ në dalje për milion tokenë",
     "unknownPrice": "Çmimi nuk dihet",
     "chatOnly": "Vetëm chat",
@@ -211,6 +224,7 @@
     "wrote": "Shkroi një skedar",
     "ran": "Komandë në sandbox",
     "commandFor": "Komandë në sandbox: {{purpose}}",
+    "ranOnDevice": "Komandë në një pajisje",
     "callRunning": "Në ekzekutim",
     "callDone": "Përfunduar",
     "asked": "Të pyeti",
@@ -250,8 +264,12 @@
     "backToSettings": "Kthehu te cilësimet",
     "backToConversations": "Kthehu te bisedat",
     "yours": "Të tuajat",
+    "tenant": "Të gjithë",
+    "tenantNote": "Këto cilësime zbatohen për të gjithë. Vetëm adminët i shohin.",
     "models": "Modelet",
     "appearance": "Pamja",
+    "defaultModel": "Modeli i parazgjedhur për të gjithë",
+    "defaultHint": "Bisedat e reja fillojnë me këtë model, përveç nëse një përdorues ka zgjedhur një parazgjedhje të vetën. Çdokush mund ta ndryshojë modelin brenda një bisede.",
     "noDefault": "Nuk ka model parazgjedhur",
     "voice": "Zëri",
     "voiceHint": "Cilët modele i shndërrojnë kthesat e folura në tekst dhe i lexojnë përgjigjet me zë. Pa ata, zëri është i fikur.",
@@ -267,9 +285,11 @@
     "servedWindow": "Serveri e ekzekuton {{model}} me një dritare konteksti prej {{served}} tokenësh, më të vogël se {{configured}} e kësaj lidhjeje, kështu që bisedat e gjata kompaktohen më shpejt dhe disa kërkesa nuk përshtaten.",
     "servedWindowFix": "Për t'i dhënë {{configured}} tokenë, vendos OLLAMA_CONTEXT_LENGTH={{configured}} në serverin Ollama dhe rindiz atë, ose ul dritaren e kontekstit të kësaj lidhjeje që të përputhet.",
     "noConnections": "Nuk ka ende lidhje.",
+    "noConnectionsHint": "Një lidhje me një ofrues modeli, ose me një server modelesh në rrjetin tënd, i sjell modelet e saj te të gjithë.",
     "add": "Shto një lidhje",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} modele",
+    "local": "Lokal",
     "remote": "I largët",
     "test": "Testo",
     "remove": "Hiq",
@@ -288,15 +308,22 @@
     "memory": "Kujtesa",
     "skills": "Aftësitë",
     "tasks": "Detyrat",
-    "instance": "Instalimi"
+    "instance": "Instalimi",
+    "working": "Funksionon",
+    "failingSince": "Dështon që {{when}}",
+    "untested": "Ende i patestuar",
+    "testAgain": "Testo përsëri"
   },
   "connection": {
     "title": "Shto një lidhje",
+    "kind": "Zgjidh një ofrues",
     "name": "Emri",
     "address": "Adresa",
+    "addressHint": "Çdo server me një API të përputhshme me OpenAI, si http://192.168.1.10:8000/v1. Adresat në rrjetin tënd funksionojnë vetëm për administratorin e serverit.",
     "apiKey": "Çelësi API",
     "apiKeyOptional": "Çelësi API (opsional)",
     "where": "Ku funksionon",
+    "ownHardware": "Në harduerin tënd",
     "elsewhere": "Te një ofrues",
     "test": "Testo lidhjen",
     "testing": "Po testohet lidhja…",
@@ -314,7 +341,8 @@
       "connect": "Lidhja",
       "tls": "Lidhje e sigurt",
       "authenticate": "Kontrolli i çelësit",
-      "list_models": "Listimi i modeleve"
+      "list_models": "Listimi i modeleve",
+      "request": "Kërko një model"
     },
     "reasons": {
       "name_not_found": "Emri nuk u gjet",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Kjo adresë nuk lejohet",
       "http_error": "Serveri u përgjigj me një gabim",
       "unauthorized": "Çelësi nuk u pranua",
-      "not_a_model_server": "Adresa përgjigjet, por nuk është server modelesh"
+      "not_a_model_server": "Adresa përgjigjet, por nuk është server modelesh",
+      "loopback_unreachable": "Asgjë nuk përgjigjet te adresa e vetë Sibillo",
+      "model_refused": "Modeli e refuzoi kërkesën"
     },
     "fixes": {
       "name_not_found": "Ky server nuk e gjen atë emër. Përdor adresën IP të makinës, ose jepi një emër të fiksuar në router.",
       "connection_refused": "Makina përgjigjet, por asnjë program nuk dëgjon në atë portë. Kontrollo që serveri i modeleve funksionon dhe dëgjon në rrjet: Ollama dëgjon vetëm në 127.0.0.1, përveç nëse OLLAMA_HOST është vendosur në 0.0.0.0.",
       "timeout": "Makina mund të jetë e fikur ose në gjumë, ose një firewall e hedh poshtë lidhjen. Kontrollo që ky server mund ta arrijë.",
+      "tls_untrusted": "Në rrjetin tënd lokal, përdor http:// në vend të kësaj, ose jep serverit një certifikatë nga një autoritet i besuar.",
+      "address_not_allowed": "Lejohen vetëm adresa publike https, përveç nëse administratori i serverit cakton adresën: kërkesat largohen nga serveri dhe nuk duhet të arrijnë rrjetin tënd lokal.",
       "http_error": "Kontrollo adresën: shumica e serverëve presin /v1 në fund, si p.sh. http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopjo përsëri çelësin. Për OpenRouter, çelësat fillojnë me sk-or-, dhe një çelës i fshirë ose i çaktivizuar nuk funksionon më.",
-      "not_a_model_server": "Kontrollo adresën: ajo arrin diçka tjetër, si faqja e një router."
+      "not_a_model_server": "Kontrollo adresën: ajo arrin diçka tjetër, si faqja e një router.",
+      "loopback_unreachable": "127.0.0.1 dhe localhost të çojnë te vetë Sibillo, që funksionon në kontejnerët e vet. Nis serverin e modelit në mënyrë që të dëgjojë rrjetin, dhe përdor adresën e kompjuterit tënd në rrjet, si http://192.168.1.10:8000/v1.",
+      "model_refused": "Ofruesi e refuzoi kërkesën: detajet teknike tregojnë pse. Llogaria mund të mos ketë më kredi, ose modeli mund të mos pranojë mjete."
     },
     "editTitle": "Ndrysho {{name}}",
     "editDescription": "Ndrysho këtë lidhje. Një adresë ose çelës i ri testohet përpara se të ruhet.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Një adresë e re kërkon përsëri çelësin, ose hiqe: çelësi aktual dërgohet vetëm në adresën për të cilën është dhënë.",
     "removeKey": "Hiq çelësin API",
     "contextWindow": "Dritarja e kontekstit",
+    "contextWindowHint": "Numri më i madh i token-ëve që një model i këtij serveri lexon njëherësh. Udhëzimet dhe mjetet e vetë Sibillo zënë rreth 9000, ndaj jepi 32768 nëse kompjuteri e lejon. Te Ollama, caktohet me OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modele që shohin imazhe",
     "imageModelsHint": "Emrat e modeleve të këtij serveri që pranojnë imazhe, një për rresht. Vetëm këtyre u dërgohen imazhet që bashkëngjit. Një server Ollama e thotë vetë.",
     "save": "Ruaj",
-    "saved": "{{name}} u ruajt"
+    "saved": "{{name}} u ruajt",
+    "remoteProviders": "Ofrues të largët",
+    "remoteProvidersHint": "Modele që funksionojnë te ofruesi. Të duhet një çelës API, dhe paguan ofruesin për atë që përdor.",
+    "localProviders": "Në rrjetin tënd",
+    "localProvidersHint": "Modele që funksionojnë në një kompjuter tënd. Vetëm administratori i serverit mund t'i shtojë.",
+    "other": "Një server tjetër i përputhshëm me OpenAI",
+    "another": "Zgjidh një ofrues tjetër",
+    "addTitle": "Lidh {{name}}",
+    "createKey": "Krijo një çelës API te {{site}}",
+    "keyHint": "Ngjite çelësin këtu. Sibillo e mban të enkriptuar, dhe e dërgon vetëm te {{name}}.",
+    "startCommand": "Nis {{name}} në mënyrë që të dëgjojë në rrjetin tënd:",
+    "networkAddress": "Jep adresën e atij kompjuteri në rrjetin tënd, si http://192.168.1.10:{{port}}/v1. Jo 127.0.0.1 ose localhost: Sibillo funksionon në kontejnerët e vet, ku ato të çojnë te vetë Sibillo.",
+    "howto": {
+      "ollama": "Me aplikacionin Ollama, vendos OLLAMA_HOST në 0.0.0.0 dhe OLLAMA_CONTEXT_LENGTH në 32768 te mjedisi i tij, dhe rinis.",
+      "dwarfstar": "--ctx cakton dritaren e kontekstit, nga e cila lexon Sibillo. --batched-session lejon disa persona ta përdorin njëkohësisht.",
+      "lmstudio": "Në LM Studio, hap skedën Developer, nis serverin, dhe ndiz Serve on Local Network.",
+      "llamacpp": "--jinja lejon modelet të thërrasin mjete.",
+      "vllm": "Zgjidh analizuesin e mjeteve të familjes së modelit tënd: hermes është për Qwen."
+    },
+    "answeredTool": "{{model}} u përgjigj dhe thirri një mjet.",
+    "answeredText": "{{model}} u përgjigj, pa thirrur një mjet: funksionon pa mjete."
   },
   "errors": {
     "title": "Diçka shkoi keq",
     "notFound": "Kjo bisedë nuk ekziston.",
     "dismiss": "Mbyll",
     "openSettings": "Hap cilësimet",
+    "model_unavailable": "Modeli i bisedës nuk mund të përdoret. Zgjidh një model tjetër te kutia e mesazhit, ose kërko nga një admin të kontrollojë lidhjen e tij te Cilësimet.",
     "model_request_failed": "Modeli e refuzoi kërkesën ose nuk arriti të përgjigjet. Provo përsëri, ose zgjidh një model tjetër në kutinë e mesazhit.",
     "model_refused": "Modeli nuk pranoi t'i përgjigjet kësaj kërkese. Riformulo mesazhin, ose zgjidh një model tjetër në kutinë e mesazhit. Tha:",
     "sandbox_unavailable": "Hapësira e punës nuk mund të nisej. Provo përsëri pas një minute; nëse vazhdon të dështojë, njofto Adminin e serverit.",
@@ -361,7 +417,9 @@
     "network": "Serveri nuk arrihet. Kontrollo lidhjen dhe provo përsëri.",
     "model_egress_refused": "Modeli i këtij chat-i është i largët dhe lejohen vetëm modelet lokale, prandaj asgjë nuk u dërgua. Zgjidh një model lokal në kutinë e mesazhit.",
     "model_tool_misuse": "Modeli vazhdoi ta përdorte një nga mjetet e tij në mënyrë të gabuar, prandaj nuk mundi të vazhdonte. Provo përsëri, ose zgjidh një model tjetër në kutinë e mesazhit.",
-    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal."
+    "model_context_exceeded": "Modeli mbeti pa hapësirë përpara se të mund të përgjigjej: biseda nuk përshtatet në dritaren e tij të kontekstit. Nis një bisedë të re ose zgjidh një model tjetër. Nëse edhe një bisedë e re dështon, dritarja është shumë e vogël për Sibillo: kërko nga një admin ta rrisë te serveri i modelit dhe te cilësimet e lidhjes, në 32768 token nëse është e mundur (për Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistenti u ndal pas shumë hapash, përpara se të mbaronte. Kërkoji të vazhdojë dhe ai vazhdon nga aty ku u ndal.",
+    "budget_exhausted": "Buxheti që vendosi një admin për ty është shfrytëzuar tërësisht, kështu që asgjë nuk u dërgua. Kërko nga ai ta rrisë, ose prit periudhën e ardhshme."
   },
   "update": {
     "ready": "Një version i ri i Sibillo është gati",
@@ -375,6 +433,7 @@
     "context": "Konteksti i përdorur",
     "contextValue": "Konteksti {{used}} nga {{size}} tokenë · {{percent}}%",
     "page": "Përdorimi",
+    "hint": "Çfarë përdorën kërkesat e tua te modelet, dhe ç'mbetet nga buxheti që vendosi një admin për ty.",
     "title": "Përdorimi",
     "noBudget": "Pa buxhet: asgjë nuk është e kufizuar.",
     "usedOf": "{{used}} nga {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Asistenti",
     "hint": "Si nisin bisedat e tua të reja. Çdo bisedë mund t'i ndryshojë këto në cilësimet e veta.",
     "model": "Modeli yt i parazgjedhur",
+    "modelHint": "Për bisedat e tua të reja, ai e zëvendëson modelin e parazgjedhur për të gjithë, që zbatohet kur ti nuk zgjedh asnjë.",
+    "tenantModel": "Parazgjedhja për të gjithë: {{name}}",
+    "noTenantModel": "Asnjë model i parazgjedhur për të gjithë",
     "language": "Gjuha",
     "languageHint": "Gjuha në të cilën përgjigjet asistenti, përveç kur shkruan në një gjuhë tjetër ose e kërkon.",
     "languageOfMessages": "Gjuha e mesazheve të tua",
@@ -573,6 +635,7 @@
     "handsFree": "Duar lirë",
     "leave": "Dil nga duar lirë",
     "hint": "Prek butonin, ose shtyp butonin e këngës tjetër të kufjeve ose të makinës, për të filluar të flasësh dhe përsëri kur të mbarosh. Pas çdo përgjigjeje, dëgjon përsëri vetë.",
+    "local": "Zëri yt mbetet në rrjetin tënd.",
     "remote": "Zëri yt shkon te {{connection}}.",
     "readAloud": "Lexo me zë të lartë",
     "stopReading": "Ndalo leximin",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Asistenti kërkon të hyjë në internet. Përgjigju në ekran.",
       "other": "Një kërkesë pret në ekran: {{tool}}."
-    }
+    },
+    "left": "rreth {{time}} të mbetura",
+    "leftAtLeast": "të paktën {{time}} të mbetura",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Lexuar deri tani"
   },
   "approvals": {
     "title": "Kërkohet miratim",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Asistenti ka lexuar përmbajtje nga diku tjetër në këtë chat, si faqe web ose rezultate komandash, që mund të përpiqen ta drejtojnë të dërgojë të dhënat e tua jashtë. Kontrollo që kjo është ajo që kërkove.",
       "tool_default": "Ky mjet pyet gjithmonë përpara se të ekzekutohet.",
+      "permission": "Një admin kërkoi që ky mjet të pyes ty përpara se të funksionojë.",
       "consequential": "Kjo nuk mund të zhbëhet, ose vepron në botën reale, prandaj kërkon miratim çdo herë.",
       "device": "Thirrjet te pajisjet e tua dhe shërbimet e lidhura kërkojnë gjithmonë miratim.",
       "task_proposal": "Asistenti propozon një detyrë, ose një ndryshim në një detyrë, që ekzekutohet vetë me thirrjet që mund të bëjë pa pyetur. Lexoje përpara se ta miratosh.",
@@ -646,10 +716,12 @@
       "approved": "Miratuar një herë",
       "denied": "Refuzuar",
       "expired": "Skaduar",
+      "refused": "Çaktivizuar nga një admin",
       "inChat": "Lejuar në këtë chat",
       "forTurn": "Lejuar për këtë kthesë",
       "granted": "Leje për këtë detyrë",
-      "not_granted": "Nuk ka leje për këtë detyrë"
+      "not_granted": "Nuk ka leje për këtë detyrë",
+      "reviewed": "Miratuar nga modeli i rishikimit: vetëm lexon"
     },
     "allowedInChat": "Lejuar në këtë chat",
     "allowedHint": "Ajo që lejove kur asistenti pyeti. Tërhiqe dhe ai do të pyesë përsëri.",
@@ -665,6 +737,41 @@
       "untrusted": "Ky chat ka përmbajtje nga diku tjetër, si faqe web ose rezultate komandash, që mund të përpiqen ta drejtojnë asistentin të dërgojë të dhënat e tua jashtë. Kontrollo që kjo është ajo që kërkove.",
       "waiting": "Në pritje të saj",
       "asked": "Asistenti e kërkon; përgjigjja e tij thotë pse."
+    },
+    "details": "Detajet",
+    "unknownDevice": "Një nga pajisjet e tua",
+    "review": {
+      "harmful": "Modeli i rishikimit mendon se kjo thirrje mund të shkaktojë dëm. Lexoje me kujdes përpara se ta lejosh.",
+      "changes": "Modeli i rishikimit mendon se kjo thirrje ndryshon ose dërgon diçka."
+    },
+    "actions": {
+      "current_location": "Merr vendndodhjen nga pajisja jote {{device}}",
+      "take_photo": "Bëj një foto me kamerën e pajisjes sate {{device}}",
+      "pick_file": "Merr një skedar që zgjedh ti në pajisjen tënde {{device}}",
+      "device_run_command": "Ekzekuto një komandë në pajisjen tënde {{device}}",
+      "device_read_file": "Lexo një skedar në pajisjen tënde {{device}}",
+      "device_write_file": "Shkruaj një skedar në pajisjen tënde {{device}}",
+      "device_edit_file": "Ndrysho një skedar në pajisjen tënde {{device}}",
+      "device_list_directory": "Listo një direktori në pajisjen tënde {{device}}",
+      "device_find_files": "Gjej skedarë në pajisjen tënde {{device}}",
+      "device_search_text": "Kërko skedarë në pajisjen tënde {{device}}",
+      "run_command": "Ekzekuto një komandë në sandbox",
+      "start_command": "Nis një komandë në sandbox",
+      "said": "{{action}}; asistenti thotë: \"{{said}}\"",
+      "web_search": "Kërko në internet",
+      "read_page": "Lexo një faqe interneti",
+      "propose_task": "Ruaj një detyrë që funksionon vetvetiu, me lejet që liston",
+      "update_task": "Ndrysho një nga detyrat e tua, me atë që liston ndryshimi",
+      "save_skill": "Ruaj aftësinë {{name}}"
+    },
+    "destinations": {
+      "device": "Pajisja jote {{device}}, pastaj asistenti",
+      "sandbox": "Sandbox-i i bisedës",
+      "search": "Shërbimi i kërkimit të Sibillo, që pyet motorët publikë të kërkimit",
+      "page": "{{host}}, nga sandbox-i i bisedës",
+      "tasks": "Detyrat e tua, që funksionojnë pa pyetur për atë që lejojnë",
+      "skills": "Aftësitë e tua, që u jepen bisedave të tua të mëvonshme",
+      "skillsReplacing": "Aftësitë e tua, që u jepen bisedave të tua të mëvonshme, duke zëvendësuar aftësinë tënde me të njëjtin emër"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Vendosur për këtë mjet",
     "fromClass": "Nga: {{name}}",
     "save": "Ruaj lejet",
+    "lockedByAdmin": "Çaktivizuar nga një admin",
     "settings": {
       "default": "Parazgjedhje",
       "allow": "Lejo",
@@ -692,13 +800,18 @@
       "reads_private_data": "Lexon të dhënat e tua",
       "ingests_untrusted": "Lexon përmbajtje nga diku tjetër",
       "external_communication": "Dërgon të dhëna jashtë",
-      "irreversible": "Nuk mund të zhbëhet"
+      "irreversible": "Nuk mund të zhbëhet",
+      "physical": "Vepron në botën fizike"
     }
   },
   "egress": {
     "title": "Vetëm modele lokale",
+    "hint": "Modelet lokale funksionojnë në harduerin tënd: mesazhet e tua nuk largohen kurrë nga rrjeti yt. Modelet e largëta funksionojnë te një ofrues.",
     "own": "Përdor vetëm modele lokale",
     "ownHint": "Modelet e largëta nuk do të jenë të disponueshme për ty, përfshirë zërin kur funksionon në distancë.",
+    "byTenant": "Një admin zgjodhi vetëm modele lokale për të gjithë.",
+    "byAdmin": "Një admin zgjodhi vetëm modele lokale për ty.",
+    "tenantHint": "Kur është ndezur, askush nuk mund të përdorë modele të largëta: mesazhet e tyre nuk largohen kurrë nga rrjeti yt.",
     "everyone": "Vetëm modele lokale për të gjithë",
     "forUser": "Vetëm modele lokale",
     "forUserHint": "Ky përdorues nuk mund të përdorë modele të largëta. Nuk mund ta fikë; mund ta zgjedhë vetë."
@@ -731,6 +844,7 @@
     "continueWith": "Vazhdo me {{name}}",
     "title": "Hyrja me {{name}}",
     "titleWithout": "Ofruesi i identitetit",
+    "hint": "Hyr përmes {{name}}, llogarisë që përdor për shërbimet e tua të tjera, pa shkruar fjalëkalimin këtu.",
     "notLinked": "Jo i lidhur",
     "notLinkedHint": "Lidh llogarinë tënde me {{name}}. Fjalëkalimi dhe passkey-t vazhdojnë të funksionojnë.",
     "link": "Lidh llogarinë tënde me {{name}}",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Anëtarët",
+    "hint": "Njerëzit që e përdorin Sibillo. Një anëtar që ka humbur pajisjen me passkey-n e tij mund të hyjë sërish pasi t'i heqësh passkey-t.",
     "noPasskeys": "Pa passkey-t",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Të paktën 12 karaktere. Jepja vetë: në hyrjen e ardhshme e ndryshojnë.",
     "role": "Roli",
     "roles": {
-      "member": "Anëtar"
+      "member": "Anëtar",
+      "tenant_admin": "Admin"
     },
     "manage": "Menaxho {{username}}",
     "open": "Menaxho",
@@ -844,6 +960,7 @@
     "stateDisabled": "I çaktivizuar: nuk mund të hyjë, por të dhënat ruhen.",
     "disable": "Çaktivizo llogarinë",
     "enable": "Aktivizo llogarinë",
+    "lastAdmin": "Të paktën një admin duhet të mbetet i aktivizuar.",
     "password": "Fjalëkalimi",
     "passwordHint": "Nëse e harron: në hyrjen e ardhshme zgjedh një të ri, dhe të gjitha pajisjet e tij dalin nga llogaria.",
     "reset": "Jep një fjalëkalim të ri fillestar",
@@ -981,6 +1098,8 @@
       "none": "Ende asnjë server.",
       "noneHint": "Një server MCP i sjell asistentit mjetet e një shërbimi, si kalendari yt, posta jote ose Home Assistant. Shto një të tillë, lidh llogarinë tënde dhe zgjidh mjetet që mund të përdorë.",
       "add": "Shto një server",
+      "off": "Një admin i çaktivizoi serverët MCP: serverët e tu nuk përdoren, dhe asnjë nuk mund të shtohet.",
+      "denied": "Një admin të hoqi serverët MCP: serverët e tu nuk përdoren, dhe asnjë nuk mund të shtohet.",
       "tools": "Mjetet: {{tools}}",
       "noTools": "Ende asnjë mjet i zgjedhur.",
       "events": "Ngjarjet: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Adresa e tij flet Streamable HTTP. Më pas lidh llogarinë tënde, nëse i duhet një e tillë, dhe zgjidh mjetet e tij.",
       "name": "Emri",
       "address": "Adresa",
+      "addressHint": "Si https://mcp.example.com/mcp, ose një adresë në rrjetin tënd lokal që administratori i instancës e ka hapur, si http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefiks",
       "prefixHint": "Propozohet nga emri: shkronja të vogla, shifra dhe nënviza të vetme. Modeli i sheh mjetet e tij si prefix__tool. Nuk mund të ndryshohet më vonë.",
       "signIn": "Hyrja",
@@ -1094,6 +1214,7 @@
       "allowed": "Anëtarët mund të përdorin serverë MCP",
       "allowedHint": "Kur është fikur, serverët e askujt nuk përdoren dhe asnjë nuk mund të shtohet.",
       "origins": "Origjinat e brendshme",
+      "originsHint": "Adresat në rrjetin tënd lokal ku çdo anëtar mund të shtojë një server, si ai i Home Assistant. Vetëm administratori i instancës i ndryshon.",
       "noOrigins": "Asnjë: serverët e anëtarëve arrijnë vetëm adresa publike https.",
       "origin": "Origjina",
       "originHint": "Si http://homeassistant.local:8123: http ose https, një host dhe një portë, dhe asgjë tjetër.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Buxheti",
+    "hint": "Kufizime për atë që përdorin kërkesat e {{name}}: modelet e largëta kushtojnë para, ato lokale harduerin tënd, të numëruara në token. Një periudhë fillon në mesnatë sipas orës së kësaj pajisjeje, {{zone}}.",
     "cost": "Kufiri i kostos ({{currency}})",
     "costHint": "Për modelet e largëta. Bosh do të thotë pa kufi.",
     "costPeriod": "Periudha e kufirit të kostos",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "Fillon përsëri më {{until}}.",
-    "warning": "Është përdorur {{share}}. Fillon përsëri më {{until}}."
+    "warning": "Është përdorur {{share}}. Fillon përsëri më {{until}}.",
+    "exhausted": "Buxheti që vendosi një admin është shfrytëzuar tërësisht: {{share}}. Asgjë tjetër nuk dërgohet deri në {{until}}."
   },
   "devices": {
     "title": "Pajisjet",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Hera e fundit në linjë: {{date}}",
     "neverConnected": "Ende nuk është lidhur",
     "browserOn": "{{browser}} në {{os}}",
+    "someBrowser": "Shfletues",
     "battery": "Bateria {{level}}%",
     "batteryCharging": "Bateria {{level}}%, duke u ngarkuar",
     "rename": "Riemëro",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Çfarë sjell çdo version, rregullimet e tij dhe çfarë të bësh para përditësimit.",
     "releases": "Lëshimet dhe ndryshimet",
     "privacyTitle": "Sibillo nuk kontrollon kurrë për përditësime",
+    "privacy": "Sibillo nuk kontrollon kurrë vetë për versione të reja: nuk dërgon asgjë te projekti apo te askush tjetër, për të respektuar privatësinë tënde. Kontrollimi është në dorën tënde: shiko herë pas here publikimet, sidomos për rregullimet e sigurisë.",
     "howTitle": "Si të përditësosh",
     "how": "Në server, në dosjen e instalimit:",
     "newCompose": "Kur një lëshim ka nevojë për një skedar të ri Compose, Sibillo ndalet përpara se të ndryshojë ndonjë gjë dhe e thotë këtë. Kjo komandë shkruan skedarin e ri dhe ruan cilësimet e tua; pastaj nise përsëri:"
+  },
+  "queue": {
+    "title": "Në pritje për t'u dërguar",
+    "sendNow": "Dërgo tani",
+    "remove": "Hiq",
+    "files_one": "{{count}} skedar",
+    "files_other": "{{count}} skedarë"
+  },
+  "approvalMode": {
+    "title": "Miratimi i thirrjeve të mjeteve",
+    "hint": "Thirrjet te pajisjet dhe serverët MCP, dhe të mjetet e vendosura në Pyet, presin miratim. Një model rishikimi mund të lejojë ato që vetëm lexojnë.",
+    "ask": "Pyet gjithmonë",
+    "askHint": "Çdo thirrje që ka nevojë për miratim pret përdoruesin e saj.",
+    "review": "Mirato automatikisht thirrjet vetëm për lexim",
+    "reviewHint": "Një model rishikimi kontrollon çdo thirrje më parë. Thirrjet që vetëm lexojnë ekzekutohen menjëherë; të tjerat presin përdoruesin e tyre, me atë që mendoi modeli, dhe një paralajmërim për ato që mund të shkaktojnë dëm.",
+    "model": "Modeli i rishikimit",
+    "modelHint": "Çdo thirrje e rishikuar i dërgohet atij: një model lokal i mban ato në rrjetin tënd.",
+    "defaultModel": "Modeli i parazgjedhur",
+    "useDefault": "Përdor modelin e parazgjedhur",
+    "warning": "Një model mund të mashtrohet nga ajo që rishikon, ose thjesht të gabojë, dhe thirrjet që ai lejon ekzekutohen pa që askush t'i shikojë. Thirrjet që nuk mund të zhbëhen ose që veprojnë në botën fizike, aksesi në internet dhe detyrat presin gjithmonë përdoruesin e tyre."
   }
 }

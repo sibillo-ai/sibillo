@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Tekrar hoş geldin",
+    "subtitle": "Asistanına giriş yap.",
     "username": "Kullanıcı adı",
     "password": "Şifre",
     "submit": "Giriş yap",
@@ -38,6 +39,12 @@
     "folderName": "Klasör adı",
     "createFolder": "Oluştur",
     "pinned": "Sabitlenenler",
+    "when": {
+      "today": "Bugün",
+      "yesterday": "Dün",
+      "week": "Önceki 7 gün",
+      "month": "Önceki 30 gün"
+    },
     "dropToPin": "Sabitlemek için buraya bırak",
     "resizeList": "Konuşma listesini yeniden boyutlandır",
     "byTask": "Görev: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Gönder",
     "stop": "Durdur",
     "chatOnly": "Bu model yalnızca sohbet edebilir: arama yapamaz, dosya okuyup yazamaz, komut çalıştıramaz.",
+    "noModel": "Henüz bir model ayarlanmadı. Bir yönetici Ayarlar'dan ekleyebilir.",
     "refused": "Bu sohbetin modeli uzaktan çalışıyor ve yalnızca yerel modellere izin veriliyor. Devam etmek için yerel bir model seç.",
-    "chooseModel": "Model seç"
+    "chooseModel": "Model seç",
+    "answersRequests": "Mesaj göndermek, yanıtını bekleyen istekleri reddeder."
   },
   "picker": {
     "title": "Model seç",
     "search": "Model ara",
     "searchPlaceholder_one": "{{count}} modelde ara",
     "searchPlaceholder_other": "Tüm {{count}} modelde ara",
+    "local": "Yerel",
     "remote": "Uzak",
+    "runsLocally": "Kendi sunucunda çalışır",
+    "runsRemotely": "{{connection}} üzerinde uzaktan çalışır: sözlerin ağından çıkar",
+    "free": "Ücretsiz · yerel",
     "price": "Milyon token başına ${{input}} giriş · ${{output}} çıkış",
     "unknownPrice": "Fiyat bilinmiyor",
     "chatOnly": "Yalnızca sohbet",
@@ -211,6 +224,7 @@
     "wrote": "Dosya yazdı",
     "ran": "Güvenli alan komutu",
     "commandFor": "Güvenli alan komutu: {{purpose}}",
+    "ranOnDevice": "Bir cihazda komut",
     "callRunning": "Çalışıyor",
     "callDone": "Bitti",
     "asked": "Sana sordu",
@@ -250,8 +264,12 @@
     "backToSettings": "Ayarlara dön",
     "backToConversations": "Konuşmalara dön",
     "yours": "Senin",
+    "tenant": "Herkes",
+    "tenantNote": "Bu ayarlar herkes için geçerlidir. Yalnızca yöneticiler görür.",
     "models": "Modeller",
     "appearance": "Görünüm",
+    "defaultModel": "Herkes için varsayılan model",
+    "defaultHint": "Yeni konuşmalar bu modelle başlar; bir kullanıcı kendi varsayılanını seçmediyse. Herkes bir konuşmada modeli değiştirebilir.",
     "noDefault": "Varsayılan model yok",
     "voice": "Ses",
     "voiceHint": "Konuşulan turları metne çeviren ve yanıtları sesli okuyan modeller. Bunlar olmadan ses kapalıdır.",
@@ -267,9 +285,11 @@
     "servedWindow": "Sunucu {{model}} modelini {{served}} token bağlam penceresiyle çalıştırıyor; bu, bu bağlantının {{configured}} değerinden küçük olduğu için uzun konuşmalar daha erken sıkıştırılır ve bazı istekler sığmaz.",
     "servedWindowFix": "Ona {{configured}} token vermek için Ollama sunucusunda OLLAMA_CONTEXT_LENGTH={{configured}} ayarını yapıp yeniden başlat ya da bu bağlantının bağlam penceresini buna uyacak şekilde düşür.",
     "noConnections": "Henüz bağlantı yok.",
+    "noConnectionsHint": "Bir model sağlayıcıya ya da ağındaki bir model sunucusuna bağlantı, modellerini herkese sunar.",
     "add": "Bağlantı ekle",
     "modelCount_one": "{{count}} model",
     "modelCount_other": "{{count}} model",
+    "local": "Yerel",
     "remote": "Uzak",
     "test": "Test et",
     "remove": "Kaldır",
@@ -288,15 +308,22 @@
     "memory": "Hafıza",
     "skills": "Yetenekler",
     "tasks": "Görevler",
-    "instance": "Kurulum"
+    "instance": "Kurulum",
+    "working": "Çalışıyor",
+    "failingSince": "{{when}} tarihinden beri hata veriyor",
+    "untested": "Henüz test edilmedi",
+    "testAgain": "Yeniden test et"
   },
   "connection": {
     "title": "Bağlantı ekle",
+    "kind": "Bir sağlayıcı seç",
     "name": "Ad",
     "address": "Adres",
+    "addressHint": "OpenAI uyumlu bir API'si olan herhangi bir sunucu, örneğin http://192.168.1.10:8000/v1. Ağındaki adresler yalnızca sunucunun yöneticisi için çalışır.",
     "apiKey": "API anahtarı",
     "apiKeyOptional": "API anahtarı (isteğe bağlı)",
     "where": "Nerede çalışır",
+    "ownHardware": "Kendi donanımında",
     "elsewhere": "Bir sağlayıcıda",
     "test": "Bağlantıyı test et",
     "testing": "Bağlantı test ediliyor…",
@@ -314,7 +341,8 @@
       "connect": "Bağlan",
       "tls": "Güvenli bağlantı",
       "authenticate": "Anahtarı kontrol et",
-      "list_models": "Modelleri listele"
+      "list_models": "Modelleri listele",
+      "request": "Bir modele sor"
     },
     "reasons": {
       "name_not_found": "Ad bulunamadı",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Bu adrese izin verilmiyor",
       "http_error": "Sunucu bir hatayla yanıt verdi",
       "unauthorized": "Anahtar kabul edilmedi",
-      "not_a_model_server": "Adres yanıt veriyor ama burası bir model sunucusu değil"
+      "not_a_model_server": "Adres yanıt veriyor ama burası bir model sunucusu değil",
+      "loopback_unreachable": "Sibillo'nun kendi adresinde hiçbir şey yanıt vermiyor",
+      "model_refused": "Model isteği reddetti"
     },
     "fixes": {
       "name_not_found": "Bu sunucu o adı bulamıyor. Makinenin IP adresini kullan ya da yönlendiricide ona sabit bir ad ver.",
       "connection_refused": "Makine yanıt veriyor ama o portta dinleyen bir program yok. Model sunucusunun çalıştığını ve ağda dinlediğini kontrol et: Ollama, OLLAMA_HOST 0.0.0.0 olarak ayarlanmadıkça yalnızca 127.0.0.1 üzerinde dinler.",
       "timeout": "Makine kapalı ya da uykuda olabilir veya bir güvenlik duvarı bağlantıyı düşürüyor olabilir. Bu sunucunun ona ulaşabildiğini kontrol et.",
+      "tls_untrusted": "Yerel ağında bunun yerine http:// kullan ya da sunucuya güvenilir bir kurumdan sertifika ver.",
+      "address_not_allowed": "Yalnızca genel https adreslerine izin verilir, sunucunun yöneticisi adresi ayarlamadıkça: istekler sunucudan çıkar ve yerel ağına ulaşmamalıdır.",
       "http_error": "Adresi kontrol et: çoğu sunucu sonunda /v1 bekler, örneğin http://192.168.1.10:11434/v1.",
       "unauthorized": "Anahtarı yeniden kopyala. OpenRouter'da anahtarlar sk-or- ile başlar; silinen veya devre dışı bırakılan bir anahtar artık çalışmaz.",
-      "not_a_model_server": "Adresi kontrol et: başka bir şeye ulaşıyor, örneğin bir yönlendiricinin sayfasına."
+      "not_a_model_server": "Adresi kontrol et: başka bir şeye ulaşıyor, örneğin bir yönlendiricinin sayfasına.",
+      "loopback_unreachable": "127.0.0.1 ve localhost, kendi konteynerlerinde çalışan Sibillo'nun kendisine gider. Model sunucusunu ağa açık olacak şekilde başlat ve ağındaki bilgisayarın adresini kullan, örneğin http://192.168.1.10:8000/v1.",
+      "model_refused": "Sağlayıcı isteği reddetti: teknik ayrıntılar nedenini söyler. Hesabında kredi kalmamış olabilir ya da model araçları kabul etmiyor olabilir."
     },
     "editTitle": "{{name}} bağlantısını değiştir",
     "editDescription": "Bu bağlantıyı değiştir. Yeni bir adres veya anahtar, kaydedilmeden önce test edilir.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Yeni bir adres için anahtarı yeniden girmen gerekir; ya da anahtarı kaldır: mevcut anahtar yalnızca verildiği adrese gönderilir.",
     "removeKey": "API anahtarını kaldır",
     "contextWindow": "Bağlam penceresi",
+    "contextWindowHint": "Bu sunucudaki bir modelin aynı anda okuyabildiği en fazla token sayısı. Sibillo'nun kendi yönergeleri ve araçları yaklaşık 9000 yer kaplar, bu yüzden bilgisayar izin veriyorsa 32768 ver. Ollama'da OLLAMA_CONTEXT_LENGTH ile ayarlanır.",
     "imageModels": "Görselleri gören modeller",
     "imageModelsHint": "Bu sunucunun görselleri kabul eden modellerinin adları, her satırda bir tane. Yalnızca bunlara eklediğin görseller gönderilir. Bir Ollama sunucusu bunu kendisi söyler.",
     "save": "Kaydet",
-    "saved": "{{name}} kaydedildi"
+    "saved": "{{name}} kaydedildi",
+    "remoteProviders": "Uzak sağlayıcılar",
+    "remoteProvidersHint": "Sağlayıcıda çalışan modeller. Bir API anahtarı gerekir ve kullandığın kadar sağlayıcıya ödersin.",
+    "localProviders": "Ağında",
+    "localProvidersHint": "Sana ait bir bilgisayarda çalışan modeller. Yalnızca sunucunun yöneticisi ekleyebilir.",
+    "other": "OpenAI uyumlu başka bir sunucu",
+    "another": "Başka bir sağlayıcı seç",
+    "addTitle": "{{name}} bağla",
+    "createKey": "{{site}} adresinde bir API anahtarı oluştur",
+    "keyHint": "Anahtarı buraya yapıştır. Sibillo onu şifreli tutar ve yalnızca {{name}} hizmetine gönderir.",
+    "startCommand": "{{name}} uygulamasını ağında dinleyecek şekilde başlat:",
+    "networkAddress": "O bilgisayarın ağındaki adresini ver, örneğin http://192.168.1.10:{{port}}/v1. 127.0.0.1 ya da localhost değil: Sibillo kendi konteynerlerinde çalışır ve bu adresler orada Sibillo'nun kendisine gider.",
+    "howto": {
+      "ollama": "Ollama uygulamasında, bunun yerine ortamına OLLAMA_HOST değerini 0.0.0.0, OLLAMA_CONTEXT_LENGTH değerini 32768 olarak ayarla ve yeniden başlat.",
+      "dwarfstar": "--ctx bağlam penceresini ayarlar; Sibillo bunu oradan okur. --batched-session, birkaç kişinin aynı anda kullanmasına izin verir.",
+      "lmstudio": "LM Studio'da Developer sekmesini aç, sunucuyu başlat ve Serve on Local Network seçeneğini aç.",
+      "llamacpp": "--jinja, modellerin araç çağırmasına izin verir.",
+      "vllm": "Modelinin ailesine uygun araç ayrıştırıcısını seç: Qwen için hermes."
+    },
+    "answeredTool": "{{model}} yanıtladı ve bir araç çağırdı.",
+    "answeredText": "{{model}} yanıtladı, ama bir araç çağırmadı: araçsız çalışıyor."
   },
   "errors": {
     "title": "Bir şeyler ters gitti",
     "notFound": "Bu konuşma yok.",
     "dismiss": "Kapat",
     "openSettings": "Ayarları aç",
+    "model_unavailable": "Konuşmanın modeli kullanılamıyor. Mesaj kutusundan başka bir model seç ya da bir yöneticiden Ayarlar'daki bağlantısını kontrol etmesini iste.",
     "model_request_failed": "Model isteği reddetti ya da yanıt veremedi. Yeniden dene ya da mesaj kutusundan başka bir model seç.",
     "model_refused": "Model bu isteği yanıtlamayı reddetti. Mesajını yeniden ifade et ya da mesaj kutusundan başka bir model seç. Şöyle dedi:",
     "sandbox_unavailable": "Çalışma alanın başlatılamadı. Bir dakika sonra yeniden dene; sorun sürerse sunucu yöneticisine söyle.",
@@ -361,7 +417,9 @@
     "network": "Sunucuya ulaşılamıyor. Bağlantını kontrol et ve yeniden dene.",
     "model_egress_refused": "Bu sohbetin modeli uzakta çalışıyor ve yalnızca yerel modellere izin veriliyor; bu yüzden hiçbir şey gönderilmedi. Mesaj kutusundan yerel bir model seç.",
     "model_tool_misuse": "Model araçlarından birini sürekli yanlış kullandı ve devam edemedi. Yeniden dene ya da mesaj kutusundan başka bir model seç.",
-    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder."
+    "model_context_exceeded": "Model yanıt veremeden yer bitti: konuşma bağlam penceresine sığmıyor. Yeni bir konuşma başlat ya da başka bir model seç. Yeni bir konuşma da başarısız olursa pencere Sibillo için çok küçük demektir: bir yöneticiden modelin sunucusunda ve bağlantının ayarlarında, mümkünse 32768 token'a çıkarmasını iste (Ollama için OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Asistan çok sayıda adımdan sonra, işi bitmeden durdu. Devam etmesini iste; kaldığı yerden devam eder.",
+    "budget_exhausted": "Bir yöneticinin senin için belirlediği bütçe tükenmiş, bu yüzden hiçbir şey gönderilmedi. Yöneticiden bütçeyi artırmasını iste ya da bir sonraki döneme kadar bekle."
   },
   "update": {
     "ready": "Sibillo'nun yeni bir sürümü hazır",
@@ -375,6 +433,7 @@
     "context": "Kullanılan bağlam",
     "contextValue": "Bağlam: {{used}} / {{size}} token · %{{percent}}",
     "page": "Kullanım",
+    "hint": "İsteklerinin modellerde ne kadar kullandığı ve bir yöneticinin senin için belirlediği bütçeden ne kaldığı.",
     "title": "Kullanım",
     "noBudget": "Bütçe yok: hiçbir şey sınırlandırılmıyor.",
     "usedOf": "{{limit}} içinden {{used}}",
@@ -453,6 +512,9 @@
     "title": "Asistan",
     "hint": "Yeni konuşmalarının nasıl başlayacağı. Her konuşma bunları kendi ayarlarında değiştirebilir.",
     "model": "Varsayılan modelin",
+    "modelHint": "Yeni sohbetlerin için, bir model seçmediğin sürece geçerli olan herkes için varsayılan modeli geçersiz kılar.",
+    "tenantModel": "Herkes için varsayılan: {{name}}",
+    "noTenantModel": "Herkes için varsayılan model yok",
     "language": "Dil",
     "languageHint": "Asistanın yanıt verdiği dil; başka bir dilde yazmadığın veya istemediğin sürece.",
     "languageOfMessages": "Mesajlarının dili",
@@ -573,6 +635,7 @@
     "handsFree": "Eller serbest",
     "leave": "Eller serbestten çık",
     "hint": "Konuşmaya başlamak için düğmeye dokun ya da kulaklığının veya arabanın sonraki parça düğmesine bas; bitince yine aynısını yap. Her yanıttan sonra kendiliğinden yeniden dinler.",
+    "local": "Sesin ağında kalır.",
     "remote": "Sesin {{connection}} bağlantısına gider.",
     "readAloud": "Sesli oku",
     "stopReading": "Okumayı durdur",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Asistan internete erişmek istiyor. Ekrandan yanıtla.",
       "other": "Ekranda bir istek bekliyor: {{tool}}."
-    }
+    },
+    "left": "yaklaşık {{time}} kaldı",
+    "leftAtLeast": "en az {{time}} kaldı",
+    "durationSeconds": "{{seconds}} sn",
+    "durationMinutes": "{{minutes}} dk",
+    "durationMinutesSeconds": "{{minutes}} dk {{seconds}} sn",
+    "readSoFar": "Şimdiye kadar okunan"
   },
   "approvals": {
     "title": "Onay gerekli",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Asistan bu sohbette başka yerlerden, örneğin web sayfalarından veya komut çıktılarından içerik okudu; bu içerik onu verilerini dışarı göndermeye yönlendirmeye çalışıyor olabilir. Bunun istediğin şey olduğundan emin ol.",
       "tool_default": "Bu araç çalışmadan önce her zaman sorar.",
+      "permission": "Bir yönetici bu aracın çalışmadan önce sana sormasını istedi.",
       "consequential": "Bu geri alınamaz veya gerçek dünyada işlem yapar, bu yüzden her seferinde sorar.",
       "device": "Cihazlarına ve bağlı servislere yapılan çağrılar her zaman sorar.",
       "task_proposal": "Asistan, kendi kendine çalışan ve izin almadan yapabileceği çağrılarla yürüyen bir görev veya bir görev değişikliği öneriyor. Onaylamadan önce oku.",
@@ -646,10 +716,12 @@
       "approved": "Bir kez onaylandı",
       "denied": "Reddedildi",
       "expired": "Süresi doldu",
+      "refused": "Bir yönetici tarafından kapatıldı",
       "inChat": "Bu sohbette izin verildi",
       "forTurn": "Bu tur için izin verildi",
       "granted": "Bu göreve izin verildi",
-      "not_granted": "Bu göreve izin verilmedi"
+      "not_granted": "Bu göreve izin verilmedi",
+      "reviewed": "İnceleyen model tarafından onaylandı: yalnızca okur"
     },
     "allowedInChat": "Bu sohbette izin verildi",
     "allowedHint": "Asistan sorduğunda izin verdiğin şeyler. Geri çekersen yeniden sorar.",
@@ -665,6 +737,41 @@
       "untrusted": "Bu sohbette başka yerlerden, örneğin web sayfalarından veya komut çıktılarından içerik var; bu içerik asistanı verilerini dışarı göndermeye yönlendirmeye çalışıyor olabilir. Bunun istediğin şey olduğundan emin ol.",
       "waiting": "Onu bekliyor",
       "asked": "Asistan bunu istiyor; yanıtı nedenini söylüyor."
+    },
+    "details": "Ayrıntılar",
+    "unknownDevice": "Cihazlarından biri",
+    "review": {
+      "harmful": "İnceleyen model, bu çağrının zarara yol açabileceğini düşünüyor. İzin vermeden önce dikkatle oku.",
+      "changes": "İnceleyen model, bu çağrının bir şeyi değiştirdiğini ya da gönderdiğini düşünüyor."
+    },
+    "actions": {
+      "current_location": "Konumunu {{device}} cihazından al",
+      "take_photo": "{{device}} cihazının kamerasıyla fotoğraf çek",
+      "pick_file": "{{device}} cihazında seçeceğin bir dosyayı al",
+      "device_run_command": "{{device}} cihazında bir komut çalıştır",
+      "device_read_file": "{{device}} cihazında bir dosyayı oku",
+      "device_write_file": "{{device}} cihazına bir dosya yaz",
+      "device_edit_file": "{{device}} cihazında bir dosyayı değiştir",
+      "device_list_directory": "{{device}} cihazında bir klasörü listele",
+      "device_find_files": "{{device}} cihazında dosya bul",
+      "device_search_text": "{{device}} cihazında dosyalarda ara",
+      "run_command": "Güvenli alanda bir komut çalıştır",
+      "start_command": "Güvenli alanda bir komut başlat",
+      "said": "{{action}}; asistan şunu diyor: \"{{said}}\"",
+      "web_search": "İnternette ara",
+      "read_page": "Bir web sayfasını oku",
+      "propose_task": "Listelediği izinlerle, kendi başına çalışan bir görev kaydet",
+      "update_task": "Görevlerinden birini, değişikliğin listelediği şeylerle değiştir",
+      "save_skill": "{{name}} yeteneğini kaydet"
+    },
+    "destinations": {
+      "device": "{{device}} cihazın, sonra asistan",
+      "sandbox": "Konuşmanın güvenli alanı",
+      "search": "Sibillo'nun arama servisi, genel arama motorlarına soruyor",
+      "page": "{{host}}, konuşmanın güvenli alanından",
+      "tasks": "Görevlerin, izin verdikleri için sormadan çalışır",
+      "skills": "Sonraki konuşmalarına verilen yeteneklerin",
+      "skillsReplacing": "Sonraki konuşmalarına verilen yeteneklerin, aynı adlı yeteneğinin yerine geçer"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Bu araç için ayarlandı",
     "fromClass": "Kaynak: {{name}}",
     "save": "İzinleri kaydet",
+    "lockedByAdmin": "Bir yönetici tarafından kapatıldı",
     "settings": {
       "default": "Varsayılan",
       "allow": "İzin ver",
@@ -692,13 +800,18 @@
       "reads_private_data": "Verilerini okur",
       "ingests_untrusted": "Başka yerlerden içerik okur",
       "external_communication": "Veri gönderir",
-      "irreversible": "Geri alınamaz"
+      "irreversible": "Geri alınamaz",
+      "physical": "Fiziksel dünyada işlem yapar"
     }
   },
   "egress": {
     "title": "Yalnızca yerel modeller",
+    "hint": "Yerel modeller kendi donanımında çalışır: mesajların ağından asla çıkmaz. Uzak modeller bir sağlayıcıda çalışır.",
     "own": "Yalnızca yerel modelleri kullan",
     "ownHint": "Uzak modeller senin için kullanılamaz hale gelir; ses uzaktan çalışıyorsa ses de dahil.",
+    "byTenant": "Bir yönetici herkes için yalnızca yerel modelleri seçti.",
+    "byAdmin": "Bir yönetici senin için yalnızca yerel modelleri seçti.",
+    "tenantHint": "Açıkken kimse uzak modelleri kullanamaz: mesajları asla ağından çıkmaz.",
     "everyone": "Herkes için yalnızca yerel modeller",
     "forUser": "Yalnızca yerel modeller",
     "forUserHint": "Bu kullanıcı uzak modelleri kullanamaz. Bunu kapatamaz; kendisi seçebilir."
@@ -731,6 +844,7 @@
     "continueWith": "{{name}} ile devam et",
     "title": "{{name}} ile giriş",
     "titleWithout": "Kimlik sağlayıcı",
+    "hint": "Diğer hizmetlerinde kullandığın hesapla {{name}} üzerinden giriş yap; şifreni burada yazmadan.",
     "notLinked": "Bağlı değil",
     "notLinkedHint": "Hesabını {{name}} ile bağlayarak onunla giriş yapabilirsin. Şifren ve passkey'lerin çalışmaya devam eder.",
     "link": "{{name}} hesabını bağla",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Üyeler",
+    "hint": "Sibillo'yu kullanan kişiler. Passkey'li cihazını kaybeden bir üye, passkey'lerini sen kaldırdıktan sonra yeniden giriş yapabilir.",
     "noPasskeys": "Passkey yok",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkey",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "En az 12 karakter. Parolayı kendiniz verin: bir sonraki girişlerinde değiştirirler.",
     "role": "Rol",
     "roles": {
-      "member": "Üye"
+      "member": "Üye",
+      "tenant_admin": "Yönetici"
     },
     "manage": "{{username}} kullanıcısını yönet",
     "open": "Yönet",
@@ -844,6 +960,7 @@
     "stateDisabled": "Devre dışı: giriş yapamaz ve verileri saklanır.",
     "disable": "Hesabı devre dışı bırak",
     "enable": "Hesabı etkinleştir",
+    "lastAdmin": "En az bir yönetici etkin kalmalı.",
     "password": "Parola",
     "passwordHint": "Unuttuysa: bir sonraki girişte yeni bir parola seçer ve tüm cihazlarındaki oturumları kapatılır.",
     "reset": "Yeni bir ilk parola ver",
@@ -981,6 +1098,8 @@
       "none": "Henüz sunucu yok.",
       "noneHint": "Bir MCP sunucusu, takvimin, e-postan veya Home Assistant gibi bir servisin araçlarını asistana kazandırır. Bir tane ekle, hesabını bağla ve kullanabileceği araçları seç.",
       "add": "Sunucu ekle",
+      "off": "Bir yönetici MCP sunucularını kapattı: senin sunucuların kullanılmaz ve yenisi eklenemez.",
+      "denied": "Bir yönetici senden MCP sunucularını aldı: senin sunucuların kullanılmaz ve yenisi eklenemez.",
       "tools": "Araçlar: {{tools}}",
       "noTools": "Henüz araç seçilmedi.",
       "events": "Olaylar: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Adresi Streamable HTTP konuşur. Ardından, gerekiyorsa hesabını bağlar ve araçlarını seçersin.",
       "name": "Ad",
       "address": "Adres",
+      "addressHint": "https://mcp.example.com/mcp gibi, ya da örneğin http://homeassistant.local:8123/api/mcp gibi, yerel ağındaki, kurulumun yöneticisinin açtığı bir adres.",
       "prefix": "Ön ek",
       "prefixHint": "Addan önerilir: küçük harfler, rakamlar ve tek alt çizgiler. Model, araçlarını prefix__tool olarak görür. Sonradan değiştirilemez.",
       "signIn": "Giriş",
@@ -1094,6 +1214,7 @@
       "allowed": "Üyeler MCP sunucularını kullanabilir",
       "allowedHint": "Kapalıyken kimsenin sunucusu kullanılmaz ve yeni sunucu eklenemez.",
       "origins": "Dahili origin'ler",
+      "originsHint": "Her üyenin bir sunucu ekleyebileceği, yerel ağdaki adresler; örneğin Home Assistant'ınki gibi. Yalnızca kurulumun yöneticisi değiştirir.",
       "noOrigins": "Yok: üyelerin sunucuları yalnızca herkese açık https adreslerine erişebilir.",
       "origin": "Origin",
       "originHint": "Örneğin http://homeassistant.local:8123: http ya da https, bir ana makine ve bir port; başka bir şey değil.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Bütçe",
+    "hint": "{{name}} isteklerinin kullandığı şeylerin sınırları: uzak modeller para harcar, yerel olanlar kendi donanımını kullanır ve token olarak sayılır. Bir dönem, bu cihazın saat diliminde gece yarısı, {{zone}}, başlar.",
     "cost": "Maliyet sınırı ({{currency}})",
     "costHint": "Uzak modellerde. Sınır yoksa boş bırakın.",
     "costPeriod": "Maliyet sınırı dönemi",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "{{until}} tarihinde yeniden başlar.",
-    "warning": "{{share}} kullandınız. {{until}} tarihinde yeniden başlar."
+    "warning": "{{share}} kullandınız. {{until}} tarihinde yeniden başlar.",
+    "exhausted": "Bir yöneticinin belirlediği bütçe tükendi: {{share}}. {{until}} tarihine kadar başka bir şey gönderilmez."
   },
   "devices": {
     "title": "Cihazlar",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Son görülme: {{date}}",
     "neverConnected": "Henüz bağlanmadı",
     "browserOn": "{{os}} üzerinde {{browser}}",
+    "someBrowser": "Tarayıcı",
     "battery": "Pil %{{level}}",
     "batteryCharging": "Pil %{{level}}, şarj oluyor",
     "rename": "Yeniden adlandır",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Her sürümün getirdikleri, düzeltmeleri ve güncellemeden önce yapılması gerekenler.",
     "releases": "Sürümler ve değişiklik günlüğü",
     "privacyTitle": "Sibillo güncellemeleri hiçbir zaman kendiliğinden kontrol etmez",
+    "privacy": "Sibillo yeni sürümleri kendi kendine asla kontrol etmez: gizliliğine saygı için projeye ya da başka birine hiçbir şey göndermez. Kontrol etmek sana kalmış: sürüm notlarına arada bir göz at, özellikle güvenlik düzeltmeleri için.",
     "howTitle": "Nasıl güncellenir",
     "how": "Sunucuda, kurulumun klasöründe:",
     "newCompose": "Bir sürüm yeni bir Compose dosyası gerektirdiğinde Sibillo hiçbir şeyi değiştirmeden durur ve bunu bildirir. Bu komut yeni dosyayı yazar ve ayarlarınızı korur; ardından yeniden başlatın:"
+  },
+  "queue": {
+    "title": "Gönderilmek üzere bekliyor",
+    "sendNow": "Şimdi gönder",
+    "remove": "Kaldır",
+    "files_one": "{{count}} dosya",
+    "files_other": "{{count}} dosya"
+  },
+  "approvalMode": {
+    "title": "Araç çağrılarını onaylama",
+    "hint": "Cihazlara ve MCP sunucularına yapılan çağrılar ile Sor olarak ayarlanmış araçların çağrıları onay bekler. İnceleyen bir model yalnızca okuyanları onaylayabilir.",
+    "ask": "Her zaman sor",
+    "askHint": "Onay gerektiren her çağrı kullanıcısını bekler.",
+    "review": "Yalnızca okuyan çağrıları otomatik onayla",
+    "reviewHint": "Her çağrıyı önce bir inceleyen model kontrol eder. Yalnızca okuyan çağrılar hemen çalışır; diğerleri, modelin düşündüğü şeyle ve zarara yol açabilecek olanlar için bir uyarıyla birlikte kullanıcılarını bekler.",
+    "model": "İnceleyen model",
+    "modelHint": "İncelenen her çağrı ona gönderilir: yerel bir model bunları ağında tutar.",
+    "defaultModel": "Varsayılan model",
+    "useDefault": "Varsayılan modeli kullan",
+    "warning": "Bir model incelediği şeyle kandırılabilir ya da basitçe yanılabilir; onun izin verdiği çağrılar kimse bakmadan çalışır. Geri alınamayan ya da fiziksel dünyada işlem yapan çağrılar, internet erişimi ve görevler her zaman kullanıcılarını bekler."
   }
 }

@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Dobrodošli nazaj",
+    "subtitle": "Prijavi se v svojega asistenta.",
     "username": "Uporabniško ime",
     "password": "Geslo",
     "submit": "Prijava",
@@ -38,6 +39,12 @@
     "folderName": "Ime mape",
     "createFolder": "Ustvari",
     "pinned": "Pripeto",
+    "when": {
+      "today": "Danes",
+      "yesterday": "Včeraj",
+      "week": "Zadnjih 7 dni",
+      "month": "Zadnjih 30 dni"
+    },
     "dropToPin": "Spusti tukaj, da pripneš",
     "resizeList": "Spremeni velikost seznama pogovorov",
     "byTask": "Opravilo: {{name}}",
@@ -156,8 +163,10 @@
     "send": "Pošlji",
     "stop": "Ustavi",
     "chatOnly": "Ta model lahko samo klepeta: ne more iskati, brati ali pisati datotek ali izvajati ukazov.",
+    "noModel": "Model še ni nastavljen. Skrbnik ga lahko doda v Nastavitvah.",
     "refused": "Model tega klepeta je oddaljen, dovoljeni pa so samo lokalni modeli. Izberi lokalni model za nadaljevanje.",
-    "chooseModel": "Izberi model"
+    "chooseModel": "Izberi model",
+    "answersRequests": "Z odpošiljanjem sporočila se zavrnejo zahteve, ki čakajo na tvoj odgovor."
   },
   "picker": {
     "title": "Izberi model",
@@ -166,7 +175,11 @@
     "searchPlaceholder_two": "Išči po vseh {{count}} modelih",
     "searchPlaceholder_few": "Išči po vseh {{count}} modelih",
     "searchPlaceholder_other": "Išči po vseh {{count}} modelih",
+    "local": "Lokalno",
     "remote": "Oddaljeni",
+    "runsLocally": "Deluje na tvojem strežniku",
+    "runsRemotely": "Deluje oddaljeno, pri {{connection}}: tvoje besede zapustijo tvoje omrežje",
+    "free": "Brezplačno · lokalno",
     "price": "${{input}} za vhod · ${{output}} za izhod na milijon žetonov",
     "unknownPrice": "Cena ni znana",
     "chatOnly": "Samo klepet",
@@ -213,6 +226,7 @@
     "wrote": "Zapisal datoteko",
     "ran": "Ukaz v peskovniku",
     "commandFor": "Ukaz v peskovniku: {{purpose}}",
+    "ranOnDevice": "Ukaz na napravi",
     "callRunning": "V teku",
     "callDone": "Končano",
     "asked": "Vprašal te je",
@@ -254,8 +268,12 @@
     "backToSettings": "Nazaj na nastavitve",
     "backToConversations": "Nazaj na pogovore",
     "yours": "Tvoje",
+    "tenant": "Vsi",
+    "tenantNote": "Te nastavitve veljajo za vse. Vidijo jih samo skrbniki.",
     "models": "Modeli",
     "appearance": "Videz",
+    "defaultModel": "Privzeti model za vse",
+    "defaultHint": "Nove pogovore se začnejo s tem modelom, razen če si je uporabnik izbral lasten privzeti model. Model lahko v pogovoru zamenja kdorkoli.",
     "noDefault": "Ni privzetega modela",
     "voice": "Glas",
     "voiceHint": "Kateri modeli pretvorijo govorne izmenjave v besedilo in odgovore berejo na glas. Brez njih je glas izklopljen.",
@@ -271,11 +289,13 @@
     "servedWindow": "Strežnik izvaja {{model}} z oknom konteksta {{served}} žetonov, manjšim od {{configured}} na tej povezavi, zato se dolgi pogovori prej strnejo in nekatere zahteve se ne morejo prilegati.",
     "servedWindowFix": "Če želiš, da ima {{configured}} žetonov, na strežniku Ollama nastavi OLLAMA_CONTEXT_LENGTH={{configured}} in ga znova zaženi, ali pa znižaj okno konteksta te povezave, da se ujema.",
     "noConnections": "Še ni povezav.",
+    "noConnectionsHint": "Povezava s ponudnikom modelov ali s strežnikom modelov v tvojem omrežju da njegove modele na voljo vsem.",
     "add": "Dodaj povezavo",
     "modelCount_one": "{{count}} model",
     "modelCount_two": "{{count}} modela",
     "modelCount_few": "{{count}} modeli",
     "modelCount_other": "{{count}} modelov",
+    "local": "Lokalno",
     "remote": "Oddaljena",
     "test": "Preizkusi",
     "remove": "Odstrani",
@@ -294,15 +314,22 @@
     "memory": "Spomin",
     "skills": "Veščine",
     "tasks": "Opravila",
-    "instance": "Namestitev"
+    "instance": "Namestitev",
+    "working": "Deluje",
+    "failingSince": "Ne deluje od {{when}}",
+    "untested": "Še ni preizkušeno",
+    "testAgain": "Preizkusi znova"
   },
   "connection": {
     "title": "Dodaj povezavo",
+    "kind": "Izberi ponudnika",
     "name": "Ime",
     "address": "Naslov",
+    "addressHint": "Kateri koli strežnik z API-jem, združljivim z OpenAI, na primer http://192.168.1.10:8000/v1. Naslovi v tvojem omrežju delujejo samo za skrbnika strežnika.",
     "apiKey": "API ključ",
     "apiKeyOptional": "API ključ (neobvezno)",
     "where": "Kje deluje",
+    "ownHardware": "Na lastni strojni opremi",
     "elsewhere": "Pri ponudniku",
     "test": "Preizkusi povezavo",
     "testing": "Preizkušanje povezave…",
@@ -324,7 +351,8 @@
       "connect": "Poveži",
       "tls": "Varna povezava",
       "authenticate": "Preveri ključ",
-      "list_models": "Naštej modele"
+      "list_models": "Naštej modele",
+      "request": "Vprašaj model"
     },
     "reasons": {
       "name_not_found": "Imena ni bilo mogoče najti",
@@ -334,15 +362,21 @@
       "address_not_allowed": "Ta naslov ni dovoljen",
       "http_error": "Strežnik je odgovoril z napako",
       "unauthorized": "Ključ ni bil sprejet",
-      "not_a_model_server": "Naslov se odziva, vendar to ni strežnik modelov"
+      "not_a_model_server": "Naslov se odziva, vendar to ni strežnik modelov",
+      "loopback_unreachable": "Na naslovu samega Sibillo nič ne odgovarja",
+      "model_refused": "Model je zahtevo zavrnil"
     },
     "fixes": {
       "name_not_found": "Ta strežnik ne najde tega imena. Uporabi IP naslov naprave ali ji v usmerjevalniku dodeli stalno ime.",
       "connection_refused": "Stroj se odziva, a na tistih vratih ne posluša noben program. Preveri, ali strežnik modelov deluje in posluša na omrežju: Ollama posluša samo na 127.0.0.1, razen če je OLLAMA_HOST nastavljen na 0.0.0.0.",
       "timeout": "Stroj je morda izklopljen ali v mirovanju, ali pa požarni zid zavrže povezavo. Preveri, ali ga ta strežnik lahko doseže.",
+      "tls_untrusted": "V lokalnem omrežju raje uporabi http://, ali pa strežniku dodeli potrdilo od zaupanja vrednega izdajatelja.",
+      "address_not_allowed": "Dovoljeni so samo javni naslovi https, razen če skrbnik strežnika nastavi naslov: zahteve odhajajo s strežnika in ne smejo doseči tvojega lokalnega omrežja.",
       "http_error": "Preveri naslov: večina strežnikov pričakuje /v1 na koncu, na primer http://192.168.1.10:11434/v1.",
       "unauthorized": "Znova kopiraj ključ. Pri OpenRouterju se ključi začnejo s sk-or-, izbrisan ali onemogočen ključ pa preneha delovati.",
-      "not_a_model_server": "Preveri naslov: doseže nekaj drugega, na primer stran usmerjevalnika."
+      "not_a_model_server": "Preveri naslov: doseže nekaj drugega, na primer stran usmerjevalnika.",
+      "loopback_unreachable": "127.0.0.1 in localhost vodita do samega Sibillo, ki teče v lastnih vsebnikih. Zaženi strežnik modelov tako, da posluša na omrežju, in uporabi naslov računalnika v tvojem omrežju, na primer http://192.168.1.10:8000/v1.",
+      "model_refused": "Ponudnik je zahtevo zavrnil: tehnične podrobnosti povedo, zakaj. Na računu morda ni več kredita ali model ne podpira orodij."
     },
     "editTitle": "Spremeni {{name}}",
     "editDescription": "Spremeni to povezavo. Nov naslov ali ključ se preizkusi, preden se shrani.",
@@ -352,16 +386,38 @@
     "newAddressKeyHint": "Nov naslov zahteva ponoven vnos ključa, ali pa ključ odstrani: trenutni ključ se pošlje le na naslov, za katerega je bil dan.",
     "removeKey": "Odstrani API ključ",
     "contextWindow": "Kontekstno okno",
+    "contextWindowHint": "Največ žetonov, ki jih model na tem strežniku prebere naenkrat. Lastna navodila in orodja Sibillo zasedejo okoli 9000, zato nastavi 32768, če računalnik to dopušča. Pri Ollama se nastavi z OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeli, ki vidijo slike",
     "imageModelsHint": "Imena modelov tega strežnika, ki sprejemajo slike, po eno na vrstico. Samo tem se pošljejo slike, ki jih priložiš. Strežnik Ollama to sporoči sam.",
     "save": "Shrani",
-    "saved": "Povezava z {{name}} je shranjena"
+    "saved": "Povezava z {{name}} je shranjena",
+    "remoteProviders": "Oddaljeni ponudniki",
+    "remoteProvidersHint": "Modeli, ki tečejo pri ponudniku. Potrebuješ API ključ in ponudniku plačuješ, kar uporabiš.",
+    "localProviders": "V tvojem omrežju",
+    "localProvidersHint": "Modeli, ki tečejo na tvojem računalniku. Dodati jih lahko samo skrbnik strežnika.",
+    "other": "Drug strežnik, združljiv z OpenAI",
+    "another": "Izberi drugega ponudnika",
+    "addTitle": "Poveži {{name}}",
+    "createKey": "Ustvari API ključ na {{site}}",
+    "keyHint": "Ključ prilepi sem. Sibillo ga hrani šifriranega in pošlje samo v {{name}}.",
+    "startCommand": "Zaženi {{name}}, da bo poslušal v tvojem omrežju:",
+    "networkAddress": "Vpiši naslov tega računalnika v tvojem omrežju, na primer http://192.168.1.10:{{port}}/v1. Ne 127.0.0.1 ali localhost: Sibillo teče v lastnih vsebnikih, kjer ti naslovi vodijo do samega Sibillo.",
+    "howto": {
+      "ollama": "V aplikaciji Ollama v njenem okolju nastavi OLLAMA_HOST na 0.0.0.0 in OLLAMA_CONTEXT_LENGTH na 32768, nato jo znova zaženi.",
+      "dwarfstar": "--ctx nastavi okno konteksta, ki ga Sibillo iz njega bere. --batched-session omogoči, da ga naenkrat uporablja več ljudi.",
+      "lmstudio": "V LM Studiu odpri zavihek Developer, zaženi strežnik in vklopi »Serve on Local Network«.",
+      "llamacpp": "--jinja omogoča modelom klicati orodja.",
+      "vllm": "Izberi razčlenjevalnik orodij za družino svojega modela: hermes je za Qwen."
+    },
+    "answeredTool": "{{model}} je odgovoril in poklical orodje.",
+    "answeredText": "{{model}} je odgovoril brez klica orodja: teče brez orodij."
   },
   "errors": {
     "title": "Nekaj je šlo narobe",
     "notFound": "Ta pogovor ne obstaja.",
     "dismiss": "Zapri",
     "openSettings": "Odpri nastavitve",
+    "model_unavailable": "Modela tega pogovora ni mogoče uporabiti. Izberi drug model v polju za sporočilo ali prosi skrbnika, naj preveri njegovo povezavo v Nastavitvah.",
     "model_request_failed": "Model je zahtevo zavrnil ali ni uspel odgovoriti. Poskusi znova ali v polju za sporočilo izberi drug model.",
     "model_refused": "Model ni hotel odgovoriti na to zahtevo. Preoblikuj sporočilo ali v polju za sporočilo izberi drug model. Povedal je:",
     "sandbox_unavailable": "Tvojega delovnega prostora ni bilo mogoče zagnati. Poskusi znova čez minuto; če se napaka ponavlja, povej administratorju strežnika.",
@@ -371,7 +427,9 @@
     "network": "Strežnik ni dosegljiv. Preveri svojo povezavo in poskusi znova.",
     "model_egress_refused": "Model tega klepeta je oddaljen, dovoljeni pa so samo lokalni modeli, zato ni bilo nič poslano. V polju za sporočilo izberi lokalni model.",
     "model_tool_misuse": "Model je eno od svojih orodij vedno znova uporabljal napačno, zato ni mogel nadaljevati. Poskusi znova ali v polju za sporočilo izberi drug model.",
-    "run_step_limit": "Pomočnik se je ustavil po številnih korakih, preden je končal. Prosi ga, naj nadaljuje, in nadaljeval bo od tam, kjer se je ustavil."
+    "model_context_exceeded": "Model je zmanjkal prostora, preden je lahko odgovoril: pogovor se ne prilega njegovemu oknu konteksta. Začni nov pogovor ali izberi drug model. Če tudi nov pogovor ne uspe, je okno za Sibillo premajhno: prosi skrbnika, naj ga poveča na strežniku modela in v nastavitvah povezave, če mogoče na 32768 žetonov (pri Ollama: OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Pomočnik se je ustavil po številnih korakih, preden je končal. Prosi ga, naj nadaljuje, in nadaljeval bo od tam, kjer se je ustavil.",
+    "budget_exhausted": "Proračun, ki ti ga je nastavil skrbnik, je porabljen, zato ni bilo nič poslano. Prosi ga, naj ga zviša, ali počakaj na naslednje obdobje."
   },
   "update": {
     "ready": "Nova različica Sibillo je pripravljena",
@@ -385,6 +443,7 @@
     "context": "Zaseden kontekst",
     "contextValue": "Kontekst {{used}} od {{size}} žetonov · {{percent}} %",
     "page": "Poraba",
+    "hint": "Koliko so porabile tvoje zahteve za modele in koliko je še ostalo od proračuna, ki ti ga je nastavil skrbnik.",
     "title": "Poraba",
     "noBudget": "Ni proračuna: nič ni omejeno.",
     "usedOf": "{{used}} od {{limit}}",
@@ -469,6 +528,9 @@
     "title": "Pomočnik",
     "hint": "Kako se začnejo tvoji novi pogovori. Vsak pogovor lahko to spremeni v svojih nastavitvah.",
     "model": "Tvoj privzeti model",
+    "modelHint": "Za tvoje nove klepete prepiše privzeti model za vse, ki velja, dokler ničesar ne izbereš.",
+    "tenantModel": "Privzeto za vse: {{name}}",
+    "noTenantModel": "Ni privzetega modela za vse",
     "language": "Jezik",
     "languageHint": "Jezik, v katerem odgovarja pomočnik, razen če pišeš v drugem ali ga zanj prosiš.",
     "languageOfMessages": "Jezik tvojih sporočil",
@@ -589,6 +651,7 @@
     "handsFree": "Prostoročno",
     "leave": "Zapusti prostoročno",
     "hint": "Dotakni se gumba ali pritisni gumb za naslednjo skladbo na slušalkah ali v avtu, da začneš govoriti, in znova, ko končaš. Po vsakem odgovoru spet posluša sam.",
+    "local": "Tvoj glas ostane v tvojem omrežju.",
     "remote": "Tvoj glas se pošlje v {{connection}}.",
     "readAloud": "Beri na glas",
     "stopReading": "Ustavi branje",
@@ -633,7 +696,13 @@
     "request": {
       "internet": "Pomočnik prosi za dostop do interneta. Odgovori na zaslonu.",
       "other": "Na zaslonu čaka zahteva: {{tool}}."
-    }
+    },
+    "left": "še približno {{time}}",
+    "leftAtLeast": "še vsaj {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Doslej prebrano"
   },
   "approvals": {
     "title": "Potrebna je odobritev",
@@ -657,6 +726,7 @@
     "reasons": {
       "untrusted_content": "Asistent je v tem klepetu prebral vsebino od drugod, na primer spletne strani ali izpis ukazov, ki lahko poskuša prepričati asistenta, naj pošlje tvoje podatke ven. Preveri, ali je to res tvoja zahteva.",
       "tool_default": "To orodje vedno vpraša, preden se zažene.",
+      "permission": "Skrbnik je zahteval, da te to orodje vpraša, preden se zažene.",
       "consequential": "Tega ni mogoče razveljaviti ali pa deluje v resničnem svetu, zato vpraša vsakič.",
       "device": "Klici na tvoje naprave in povezane storitve vedno vprašajo.",
       "task_proposal": "Asistent predlaga opravilo ali spremembo opravila, ki se izvaja samodejno s klici, ki jih lahko opravi brez vprašanja. Preberi, preden odobriš.",
@@ -668,10 +738,12 @@
       "approved": "Odobreno enkrat",
       "denied": "Zavrnjeno",
       "expired": "Poteklo",
+      "refused": "Izklopil skrbnik",
       "inChat": "Dovoljeno v tem klepetu",
       "forTurn": "Dovoljeno za ta krog",
       "granted": "Pooblastilo podeljeno temu opravilu",
-      "not_granted": "Pooblastilo ni podeljeno temu opravilu"
+      "not_granted": "Pooblastilo ni podeljeno temu opravilu",
+      "reviewed": "Odobril pregledni model: samo bere"
     },
     "allowedInChat": "Dovoljeno v tem klepetu",
     "allowedHint": "Kaj je bilo dovoljeno, ko je asistent vprašal. Če to prekličeš, bo znova vprašal.",
@@ -687,6 +759,41 @@
       "untrusted": "V tem klepetu je vsebina od drugod, na primer spletne strani ali izpis ukazov, ki lahko poskuša prepričati asistenta, naj pošlje tvoje podatke ven. Preveri, ali je to res tvoja zahteva.",
       "waiting": "Čakanje na dostop",
       "asked": "Asistent ga prosi; v svojem odgovoru pove, zakaj."
+    },
+    "details": "Podrobnosti",
+    "unknownDevice": "Ena od tvojih naprav",
+    "review": {
+      "harmful": "Pregledni model meni, da bi ta klic lahko povzročil škodo. Preberi ga pozorno, preden ga dovoliš.",
+      "changes": "Pregledni model meni, da ta klic kaj spremeni ali pošlje."
+    },
+    "actions": {
+      "current_location": "Pridobi njegovo lokacijo iz tvoje naprave {{device}}",
+      "take_photo": "Fotografiraj s kamero tvoje naprave {{device}}",
+      "pick_file": "Vzemi datoteko, ki jo izbereš na napravi {{device}}",
+      "device_run_command": "Zaženi ukaz na napravi {{device}}",
+      "device_read_file": "Preberi datoteko na napravi {{device}}",
+      "device_write_file": "Zapiši datoteko na napravi {{device}}",
+      "device_edit_file": "Spremeni datoteko na napravi {{device}}",
+      "device_list_directory": "Izpiši mapo na napravi {{device}}",
+      "device_find_files": "Poišči datoteke na napravi {{device}}",
+      "device_search_text": "Išči po datotekah na napravi {{device}}",
+      "run_command": "Zaženi ukaz v peskovniku",
+      "start_command": "Začni ukaz v peskovniku",
+      "said": "{{action}}; asistent pravi: »{{said}}«",
+      "web_search": "Išči po spletu",
+      "read_page": "Preberi spletno stran",
+      "propose_task": "Shrani opravilo, ki teče samo, s pooblastili, ki jih navaja",
+      "update_task": "Spremeni eno od svojih opravil s tem, kar sprememba navaja",
+      "save_skill": "Shrani veščino {{name}}"
+    },
+    "destinations": {
+      "device": "Tvoja naprava {{device}}, nato asistent",
+      "sandbox": "Peskovnik pogovora",
+      "search": "Iskalna storitev Sibillo, ki sprašuje javne iskalnike",
+      "page": "{{host}}, iz peskovnika pogovora",
+      "tasks": "Tvoja opravila, ki tečejo brez vprašanja za to, kar jim je dovoljeno",
+      "skills": "Tvoje veščine, dane tvojim poznejšim pogovorom",
+      "skillsReplacing": "Tvoje veščine, dane tvojim poznejšim pogovorom, ki nadomeščajo veščino s tem imenom"
     }
   },
   "permissions": {
@@ -704,6 +811,7 @@
     "fromTool": "Nastavljeno za to orodje",
     "fromClass": "Iz: {{name}}",
     "save": "Shrani dovoljenja",
+    "lockedByAdmin": "Izklopil skrbnik",
     "settings": {
       "default": "Privzeto",
       "allow": "Dovoli",
@@ -714,13 +822,18 @@
       "reads_private_data": "Bere tvoje podatke",
       "ingests_untrusted": "Bere vsebino od drugod",
       "external_communication": "Pošilja podatke ven",
-      "irreversible": "Nepovratno"
+      "irreversible": "Nepovratno",
+      "physical": "Deluje v fizičnem svetu"
     }
   },
   "egress": {
     "title": "Samo lokalni modeli",
+    "hint": "Lokalni modeli tečejo na tvoji strojni opremi: tvoja sporočila nikoli ne zapustijo tvojega omrežja. Oddaljeni modeli tečejo pri ponudniku.",
     "own": "Uporabljaj samo lokalne modele",
     "ownHint": "Oddaljeni modeli ti ne bodo na voljo, tudi glas, če deluje oddaljeno.",
+    "byTenant": "Skrbnik je za vse izbral samo lokalne modele.",
+    "byAdmin": "Skrbnik je za tebe izbral samo lokalne modele.",
+    "tenantHint": "Ko je vklopljeno, oddaljenih modelov ne more uporabljati nihče: njihova sporočila nikoli ne zapustijo tvojega omrežja.",
     "everyone": "Samo lokalni modeli za vse",
     "forUser": "Samo lokalni modeli",
     "forUserHint": "Ta uporabnik ne more uporabljati oddaljenih modelov. Tega ne more izklopiti; lahko pa ga vklopi, če želi."
@@ -753,6 +866,7 @@
     "continueWith": "Nadaljuj z {{name}}",
     "title": "Prijava z {{name}}",
     "titleWithout": "Ponudnik identitete",
+    "hint": "Prijavi se prek {{name}}, računa, ki ga uporabljaš za druge storitve, brez vpisovanja gesla tukaj.",
     "notLinked": "Ni povezano",
     "notLinkedHint": "Poveži svoj račun {{name}}, da se z njim prijaviš. Geslo in passkeyji še naprej delujejo.",
     "link": "Poveži svoj račun {{name}}",
@@ -832,6 +946,7 @@
   },
   "members": {
     "title": "Člani",
+    "hint": "Ljudje, ki uporabljajo Sibillo. Član, ki je izgubil napravo s svojim ključem za dostop, se lahko znova prijavi, ko mu odstraniš ključe za dostop.",
     "noPasskeys": "Ni passkeyev",
     "passkeys_one": "{{count}} passkey",
     "passkeys_two": "{{count}} passkeya",
@@ -855,7 +970,8 @@
     "initialPasswordHint": "Vsaj 12 znakov. Daj ga jim osebno: ob naslednji prijavi ga bodo zamenjali.",
     "role": "Vloga",
     "roles": {
-      "member": "Član"
+      "member": "Član",
+      "tenant_admin": "Skrbnik"
     },
     "manage": "Upravljanje: {{username}}",
     "open": "Upravljaj",
@@ -868,6 +984,7 @@
     "stateDisabled": "Onemogočen: ne more se prijaviti, podatki pa se ohranijo.",
     "disable": "Onemogoči račun",
     "enable": "Omogoči račun",
+    "lastAdmin": "Vsaj en skrbnik mora ostati omogočen.",
     "password": "Geslo",
     "passwordHint": "Če ga pozabi: ob naslednji prijavi si izbere novo, vse njegove naprave pa se odjavijo.",
     "reset": "Izdaj novo začetno geslo",
@@ -1013,6 +1130,8 @@
       "none": "Ni še nobenega strežnika.",
       "noneHint": "MCP strežnik pomočniku prinese orodja storitve, na primer tvoj koledar, tvojo pošto ali Home Assistant. Dodaj ga, poveži svoj račun in izberi orodja, ki jih sme uporabljati.",
       "add": "Dodaj strežnik",
+      "off": "Skrbnik je izklopil strežnike MCP: tvoji strežniki se ne uporabljajo in dodati ni mogoče nobenega.",
+      "denied": "Skrbnik ti je odvzel strežnike MCP: tvoji strežniki se ne uporabljajo in dodati ni mogoče nobenega.",
       "tools": "Orodja: {{tools}}",
       "noTools": "Nobeno orodje še ni izbrano.",
       "events": "Dogodki: {{events}}",
@@ -1053,6 +1172,7 @@
       "hint": "Njegov naslov uporablja Streamable HTTP. Nato povežeš svoj račun, če ga potrebuje, in izbereš njegova orodja.",
       "name": "Ime",
       "address": "Naslov",
+      "addressHint": "Na primer https://mcp.example.com/mcp ali naslov v tvojem lokalnem omrežju, ki ga je odprl skrbnik instance, na primer http://homeassistant.local:8123/api/mcp.",
       "prefix": "Predpona",
       "prefixHint": "Predlagano iz imena: male črke, števke in enojni podčrtaji. Model vidi njegova orodja kot prefix__tool. Pozneje je ni mogoče spremeniti.",
       "signIn": "Prijava",
@@ -1126,6 +1246,7 @@
       "allowed": "Člani smejo uporabljati MCP strežnike",
       "allowedHint": "Ko je izklopljeno, se ne uporablja noben strežnik in nobenega ni mogoče dodati.",
       "origins": "Notranji izvori",
+      "originsHint": "Naslovi v lokalnem omrežju, na katerih lahko vsak član doda strežnik, na primer Home Assistant. Spreminja jih samo skrbnik instance.",
       "noOrigins": "Ni jih: strežniki članov dosežejo le javne naslove https.",
       "origin": "Izvor",
       "originHint": "Na primer http://homeassistant.local:8123: http ali https, gostitelj in vrata, nič drugega.",
@@ -1320,6 +1441,7 @@
   },
   "budget": {
     "title": "Proračun",
+    "hint": "Omejitve za to, kar porabljajo zahteve uporabnika {{name}}: oddaljeni modeli stanejo denar, lokalni pa obremenjujejo tvojo strojno opremo, šteje se v žetonih. Obdobje se začne ob polnoči po času te naprave, {{zone}}.",
     "cost": "Omejitev stroškov ({{currency}})",
     "costHint": "Pri oddaljenih modelih. Prazno pomeni brez omejitve.",
     "costPeriod": "Obdobje omejitve stroškov",
@@ -1349,7 +1471,8 @@
       }
     },
     "until": "Začne se znova {{until}}.",
-    "warning": "Porabljeno: {{share}}. Začne se znova {{until}}."
+    "warning": "Porabljeno: {{share}}. Začne se znova {{until}}.",
+    "exhausted": "Proračun, ki ga je nastavil skrbnik, je porabljen: {{share}}. Do {{until}} se ne pošlje nič več."
   },
   "devices": {
     "title": "Naprave",
@@ -1362,6 +1485,7 @@
     "lastSeen": "Nazadnje na spletu: {{date}}",
     "neverConnected": "Še ni bila povezana",
     "browserOn": "{{browser}} v {{os}}",
+    "someBrowser": "Brskalnik",
     "battery": "Baterija {{level}} %",
     "batteryCharging": "Baterija {{level}} %, polnjenje",
     "rename": "Preimenuj",
@@ -1453,8 +1577,31 @@
     "releasesHint": "Kaj prinaša vsaka različica, njeni popravki in kaj narediti pred posodobitvijo.",
     "releases": "Izdaje in dnevnik sprememb",
     "privacyTitle": "Sibillo nikoli ne preverja posodobitev",
+    "privacy": "Sibillo nikoli sam ne preverja novih različic: nič ne pošilja projektu ali komurkoli drugemu, da spoštuje tvojo zasebnost. Preverjanje je na tebi: občasno si oglej izdaje, zlasti varnostne popravke.",
     "howTitle": "Kako posodobiti",
     "how": "Na strežniku, v mapi namestitve:",
     "newCompose": "Ko izdaja potrebuje novo datoteko Compose, se Sibillo ustavi, preden karkoli spremeni, in to sporoči. Ta ukaz zapiše novo datoteko in ohrani tvoje nastavitve; nato ga znova zaženi:"
+  },
+  "queue": {
+    "title": "Čaka na pošiljanje",
+    "sendNow": "Pošlji zdaj",
+    "remove": "Odstrani",
+    "files_one": "{{count}} datoteka",
+    "files_two": "{{count}} datoteki",
+    "files_few": "{{count}} datoteke",
+    "files_other": "{{count}} datotek"
+  },
+  "approvalMode": {
+    "title": "Odobravanje klicev orodij",
+    "hint": "Klici naprav in strežnikov MCP ter orodij, nastavljenih na Vprašaj, čakajo na odobritev. Pregledni model lahko dovoli tiste, ki samo berejo.",
+    "ask": "Vedno vpraša",
+    "askHint": "Vsak klic, ki potrebuje odobritev, čaka na svojega uporabnika.",
+    "review": "Samodejno odobri klice samo za branje",
+    "reviewHint": "Pregledni model najprej preveri vsak klic. Klici, ki samo berejo, se takoj zaženejo; drugi čakajo na svojega uporabnika, skupaj z njegovim mnenjem in opozorilom pri tistih, ki bi lahko škodovali.",
+    "model": "Pregledni model",
+    "modelHint": "Vsak pregledan klic se pošlje vanj: lokalni model jih ohrani v tvojem omrežju.",
+    "defaultModel": "Privzeti model",
+    "useDefault": "Uporabi privzeti model",
+    "warning": "Model se lahko pusti zavesti s tem, kar pregleduje, ali pa se preprosto zmoti, klici, ki jih dovoli, pa tečejo brez nadzora. Klici, ki jih ni mogoče razveljaviti ali delujejo v fizičnem svetu, dostop do interneta in opravila vedno čakajo na svojega uporabnika."
   }
 }

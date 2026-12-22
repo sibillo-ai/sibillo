@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "De novo por aquí",
+    "subtitle": "Inicia sesión no teu asistente.",
     "username": "Nome de usuario",
     "password": "Contrasinal",
     "submit": "Iniciar sesión",
@@ -38,6 +39,12 @@
     "folderName": "Nome da carpeta",
     "createFolder": "Crear",
     "pinned": "Fixadas",
+    "when": {
+      "today": "Hoxe",
+      "yesterday": "Onte",
+      "week": "Últimos 7 días",
+      "month": "Últimos 30 días"
+    },
     "dropToPin": "Solta aquí para fixar",
     "resizeList": "Axustar o tamaño da lista de conversas",
     "byTask": "Tarefa: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Enviar",
     "stop": "Deter",
     "chatOnly": "Este modelo só pode conversar: non pode buscar, ler nin escribir ficheiros, nin executar comandos.",
+    "noModel": "Aínda non hai ningún modelo configurado. Un administrador pode engadir un en Axustes.",
     "refused": "O modelo deste chat é remoto e só se permiten modelos locais. Escolle un modelo local para continuar.",
-    "chooseModel": "Escoller un modelo"
+    "chooseModel": "Escoller un modelo",
+    "answersRequests": "Ao enviar unha mensaxe, recházanse as solicitudes que agardan pola túa resposta."
   },
   "picker": {
     "title": "Escoller un modelo",
     "search": "Buscar modelos",
     "searchPlaceholder_one": "Buscar no {{count}} modelo",
     "searchPlaceholder_other": "Buscar nos {{count}} modelos",
+    "local": "Local",
     "remote": "Remoto",
+    "runsLocally": "Funciona no teu propio servidor",
+    "runsRemotely": "Funciona en remoto, en {{connection}}: as túas palabras saen da túa rede",
+    "free": "Gratuíto · local",
     "price": "${{input}} de entrada · ${{output}} de saída por millón de tokens",
     "unknownPrice": "Prezo descoñecido",
     "chatOnly": "Só chat",
@@ -211,6 +224,7 @@
     "wrote": "Escribiu un ficheiro",
     "ran": "Comando no contorno illado",
     "commandFor": "Comando no contorno illado: {{purpose}}",
+    "ranOnDevice": "Comando nun dispositivo",
     "callRunning": "En execución",
     "callDone": "Feito",
     "asked": "Preguntouche",
@@ -250,8 +264,12 @@
     "backToSettings": "Volver aos axustes",
     "backToConversations": "Volver ás conversas",
     "yours": "Os teus",
+    "tenant": "Todos",
+    "tenantNote": "Estes axustes aplícanse a todos. Só os administradores os ven.",
     "models": "Modelos",
     "appearance": "Aparencia",
+    "defaultModel": "Modelo predeterminado para todos",
+    "defaultHint": "As conversas novas comezan con este modelo, salvo que un usuario escolla un predeterminado propio. Calquera pode cambiar de modelo nunha conversa.",
     "noDefault": "Sen modelo predeterminado",
     "voice": "Voz",
     "voiceHint": "Que modelos converten as quendas faladas en texto e len as respostas en voz alta. Sen eles, a voz está desactivada.",
@@ -267,9 +285,11 @@
     "servedWindow": "O servidor executa {{model}} cunha xanela de contexto de {{served}} tokens, menor que os {{configured}} desta conexión, polo que as conversas longas compáctanse antes e algunhas solicitudes non caben.",
     "servedWindowFix": "Para darlle {{configured}} tokens, define OLLAMA_CONTEXT_LENGTH={{configured}} no servidor Ollama e reiníciao, ou baixa a xanela de contexto desta conexión para que coincida.",
     "noConnections": "Aínda non hai conexións.",
+    "noConnectionsHint": "Unha conexión a un provedor de modelos, ou a un servidor de modelos da túa rede, pon os seus modelos a disposición de todos.",
     "add": "Engadir unha conexión",
     "modelCount_one": "{{count}} modelo",
     "modelCount_other": "{{count}} modelos",
+    "local": "Local",
     "remote": "Remoto",
     "test": "Probar",
     "remove": "Eliminar",
@@ -288,15 +308,22 @@
     "memory": "Memoria",
     "skills": "Habilidades",
     "tasks": "Tarefas",
-    "instance": "Instancia"
+    "instance": "Instancia",
+    "working": "Funciona",
+    "failingSince": "Falla desde {{when}}",
+    "untested": "Aínda sen probar",
+    "testAgain": "Probar de novo"
   },
   "connection": {
     "title": "Engadir unha conexión",
+    "kind": "Escolle un provedor",
     "name": "Nome",
     "address": "Enderezo",
+    "addressHint": "Calquera servidor con API compatible con OpenAI, como http://192.168.1.10:8000/v1. As direccións da túa rede só funcionan para o administrador do servidor.",
     "apiKey": "Chave da API",
     "apiKeyOptional": "Clave da API (opcional)",
     "where": "Onde se executa",
+    "ownHardware": "No teu propio hardware",
     "elsewhere": "Nun provedor",
     "test": "Probar a conexión",
     "testing": "Probando a conexión…",
@@ -314,7 +341,8 @@
       "connect": "Conectar",
       "tls": "Conexión segura",
       "authenticate": "Comprobar a clave",
-      "list_models": "Listar os modelos"
+      "list_models": "Listar os modelos",
+      "request": "Pregunta a un modelo"
     },
     "reasons": {
       "name_not_found": "Non se atopou o nome",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Este enderezo non está permitido",
       "http_error": "O servidor respondeu cun erro",
       "unauthorized": "Non se aceptou a clave",
-      "not_a_model_server": "O enderezo responde, pero non é un servidor de modelos"
+      "not_a_model_server": "O enderezo responde, pero non é un servidor de modelos",
+      "loopback_unreachable": "Non responde nada na dirección propia de Sibillo",
+      "model_refused": "O modelo rexeitou a solicitude"
     },
     "fixes": {
       "name_not_found": "Este servidor non atopa ese nome. Usa o enderezo IP da máquina ou dálle un nome fixo no teu router.",
       "connection_refused": "A máquina responde, pero ningún programa escoita nese porto. Comproba que o servidor de modelos está en execución e escoita na rede: Ollama só escoita en 127.0.0.1 a menos que OLLAMA_HOST estea definido como 0.0.0.0.",
       "timeout": "Pode que a máquina estea apagada ou durmida, ou que unha devasa descarte a conexión. Comproba que este servidor poida chegar a ela.",
+      "tls_untrusted": "Na rede local, usa http:// no lugar de https://, ou dálle ao servidor un certificado dunha autoridade de confianza.",
+      "address_not_allowed": "Só se permiten direccións públicas https, salvo que o administrador do servidor estableza a dirección: as solicitudes saen do servidor e non deben chegar á túa rede local.",
       "http_error": "Comproba o enderezo: a maioría dos servidores esperan /v1 ao final, como http://192.168.1.10:11434/v1.",
       "unauthorized": "Copia a clave de novo. En OpenRouter, as claves comezan por sk-or-, e unha clave borrada ou desactivada deixa de funcionar.",
-      "not_a_model_server": "Comproba o enderezo: chega a outra cousa, como a páxina dun router."
+      "not_a_model_server": "Comproba o enderezo: chega a outra cousa, como a páxina dun router.",
+      "loopback_unreachable": "127.0.0.1 e localhost levan a Sibillo mesmo, que funciona nos seus propios contedores. Inicia o servidor de modelos para que escoite na rede e usa a dirección do ordenador na túa rede, como http://192.168.1.10:8000/v1.",
+      "model_refused": "O provedor rexeitou a solicitude: os detalles técnicos explican o motivo. Pode que a conta non teña crédito ou que o modelo non admita ferramentas."
     },
     "editTitle": "Cambiar {{name}}",
     "editDescription": "Cambia esta conexión. O novo enderezo ou a nova clave próbanse antes de gardarse.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "Un enderezo novo necesita outra vez a clave, ou elimínaa: a clave actual só se envía ao enderezo para o que se deu.",
     "removeKey": "Eliminar a clave da API",
     "contextWindow": "Ventá de contexto",
+    "contextWindowHint": "O número máximo de tokens que un modelo deste servidor le de unha vez. As instrucións e as ferramentas propias de Sibillo ocupan uns 9000, así que dálle 32768 se o ordenador o permite. En Ollama defínese con OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modelos que ven imaxes",
     "imageModelsHint": "Os nomes dos modelos deste servidor que aceptan imaxes, un por liña. Só a estes se lles envían as imaxes que adxuntas. Un servidor Ollama xa o indica el mesmo.",
     "save": "Gardar",
-    "saved": "{{name}} está gardado"
+    "saved": "{{name}} está gardado",
+    "remoteProviders": "Provedores remotos",
+    "remoteProvidersHint": "Modelos que funcionan no provedor. Precisas unha clave de API e pagas ao provedor polo que uses.",
+    "localProviders": "Na túa rede",
+    "localProvidersHint": "Modelos que funcionan nun ordenador teu. Só o administrador do servidor os pode engadir.",
+    "other": "Outro servidor compatible con OpenAI",
+    "another": "Escolle outro provedor",
+    "addTitle": "Conectar {{name}}",
+    "createKey": "Crea unha clave de API en {{site}}",
+    "keyHint": "Pega aquí a clave. Sibillo gárdaa cifrada e envíaa só a {{name}}.",
+    "startCommand": "Inicia {{name}} para que escoite na túa rede:",
+    "networkAddress": "Indica a dirección dese ordenador na túa rede, como http://192.168.1.10:{{port}}/v1. Non 127.0.0.1 nin localhost: Sibillo funciona nos seus propios contedores, onde esas direccións levan a Sibillo mesmo.",
+    "howto": {
+      "ollama": "Coa app de Ollama, define OLLAMA_HOST como 0.0.0.0 e OLLAMA_CONTEXT_LENGTH como 32768 nas súas variables de entorno, e reiníciaa.",
+      "dwarfstar": "--ctx define a ventá de contexto, que Sibillo lle lee. --batched-session permite que varias persoas o usen ao mesmo tempo.",
+      "lmstudio": "En LM Studio, abre a pestana Developer, inicia o servidor e activa Serve on Local Network.",
+      "llamacpp": "--jinja permite que os modelos usen ferramentas.",
+      "vllm": "Escolle o analizador de ferramentas da familia do teu modelo: hermes é para Qwen."
+    },
+    "answeredTool": "{{model}} respondeu e usou unha ferramenta.",
+    "answeredText": "{{model}} respondeu sen usar ferramentas: funciona sen ferramentas."
   },
   "errors": {
     "title": "Algo fallou",
     "notFound": "Esta conversa non existe.",
     "dismiss": "Descartar",
     "openSettings": "Abrir a configuración",
+    "model_unavailable": "Non se pode usar o modelo da conversa. Escolle outro modelo na caixa de mensaxes, ou pide a un administrador que revise a conexión en Axustes.",
     "model_request_failed": "O modelo rexeitou a petición ou non foi quen de responder. Téntao de novo ou escolle outro modelo na caixa de mensaxe.",
     "model_refused": "O modelo preferiu non responder a esta petición. Reformula a mensaxe ou escolle outro modelo na caixa de mensaxe. Dixo:",
     "sandbox_unavailable": "Non se puido iniciar o teu espazo de traballo. Téntao de novo dentro dun minuto; se segue a fallar, avisa o administrador do servidor.",
@@ -361,7 +417,9 @@
     "network": "Non se pode chegar ao servidor. Comproba a túa conexión e téntao de novo.",
     "model_egress_refused": "O modelo deste chat é remoto e só se permiten modelos locais, así que non se enviou nada. Escolle un modelo local na caixa de mensaxe.",
     "model_tool_misuse": "O modelo insistiu en usar mal unha das súas ferramentas e non puido continuar. Téntao de novo ou escolle outro modelo na caixa de mensaxe.",
-    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou."
+    "model_context_exceeded": "O modelo quedou sen espazo antes de poder responder: a conversa non cabe na súa ventá de contexto. Inicia unha conversa nova ou escolle outro modelo. Se tamén falla unha conversa nova, a ventá é demasiado pequena para Sibillo: pide a un administrador que a aumente no servidor do modelo e nos axustes da conexión, ata 32768 tokens se é posible (en Ollama, OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "O asistente parou despois de moitos pasos, antes de rematar. Píde lle que continúe e segue desde onde parou.",
+    "budget_exhausted": "Esgotouse o orzamento que un administrador che asignou, así que non se enviou nada. Pídelle que o aumente ou agarda ao seguinte período."
   },
   "update": {
     "ready": "Xa está lista unha nova versión de Sibillo",
@@ -375,6 +433,7 @@
     "context": "Contexto usado",
     "contextValue": "Contexto {{used}} de {{size}} tokens · {{percent}}%",
     "page": "Uso",
+    "hint": "O que gastaron as túas solicitudes aos modelos e o que queda do orzamento que un administrador che asignou.",
     "title": "Uso",
     "noBudget": "Sen orzamento: non hai ningún límite.",
     "usedOf": "{{used}} de {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Asistente",
     "hint": "Como comezan as túas conversas novas. Cada conversa pode cambiar estes valores nos seus propios axustes.",
     "model": "O teu modelo predeterminado",
+    "modelHint": "Nas túas conversas novas, substitúe o modelo predeterminado de todos, que se aplica mentres non escolles ningún.",
+    "tenantModel": "Predeterminado para todos: {{name}}",
+    "noTenantModel": "Ningún modelo predeterminado para todos",
     "language": "Idioma",
     "languageHint": "O idioma en que responde o asistente, a non ser que escribas noutro ou o pidas.",
     "languageOfMessages": "O idioma das túas mensaxes",
@@ -573,6 +635,7 @@
     "handsFree": "Mans libres",
     "leave": "Saír de mans libres",
     "hint": "Toca o botón, ou preme o botón de seguinte pista dos auriculares ou do coche, para comezar a falar, e outra vez cando remates. Despois de cada resposta, volve escoitar por si só.",
+    "local": "A túa voz queda na túa rede.",
     "remote": "A túa voz vai a {{connection}}.",
     "readAloud": "Ler en voz alta",
     "stopReading": "Parar de ler",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "O asistente pide acceso a internet. Responde na pantalla.",
       "other": "Hai unha solicitude pendente na pantalla: {{tool}}."
-    }
+    },
+    "left": "quedan uns {{time}}",
+    "leftAtLeast": "quedan polo menos {{time}}",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Lido ata agora"
   },
   "approvals": {
     "title": "Aprobación necesaria",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "O asistente leu contido doutros lugares neste chat, como páxinas web ou a saída de comandos, que podería estar tentando inducilo a enviar os teus datos fóra. Comproba que isto é o que pediches.",
       "tool_default": "Esta ferramenta sempre pregunta antes de executarse.",
+      "permission": "Un administrador pediu que esta ferramenta che pregunte antes de executarse.",
       "consequential": "Isto non se pode desfacer, ou actúa no mundo real, así que pregunta cada vez.",
       "device": "As chamadas aos teus dispositivos e servizos conectados sempre preguntan.",
       "task_proposal": "O asistente propón unha tarefa, ou un cambio nunha, que se executa por si mesma coas chamadas que pode facer sen preguntar. Le isto antes de aprobar.",
@@ -646,10 +716,12 @@
       "approved": "Aprobado unha vez",
       "denied": "Denegado",
       "expired": "Caducado",
+      "refused": "Desactivado por un administrador",
       "inChat": "Permitido neste chat",
       "forTurn": "Permitido nesta quenda",
       "granted": "Concedido a esta tarefa",
-      "not_granted": "Non permitido a esta tarefa"
+      "not_granted": "Non permitido a esta tarefa",
+      "reviewed": "Aprobado polo modelo revisor: só le"
     },
     "allowedInChat": "Permitido neste chat",
     "allowedHint": "O que permitiches cando o asistente preguntou. Retírao e volverá preguntar.",
@@ -665,6 +737,41 @@
       "untrusted": "Este chat ten contido doutros lugares, como páxinas web ou a saída de comandos, que podería estar tentando inducir o asistente a enviar os teus datos fóra. Comproba que isto é o que pediches.",
       "waiting": "Á espera diso",
       "asked": "O asistente pídeo; a súa resposta di por que."
+    },
+    "details": "Detalles",
+    "unknownDevice": "Un dos teus dispositivos",
+    "review": {
+      "harmful": "O modelo revisor pensa que esta chamada podería causar danos. Léea con atención antes de permitila.",
+      "changes": "O modelo revisor pensa que esta chamada cambia ou envía algo."
+    },
+    "actions": {
+      "current_location": "Obter a súa localización desde o teu dispositivo {{device}}",
+      "take_photo": "Tirar unha foto coa cámara do teu dispositivo {{device}}",
+      "pick_file": "Usar un ficheiro que escolles no teu dispositivo {{device}}",
+      "device_run_command": "Executar un comando no teu dispositivo {{device}}",
+      "device_read_file": "Ler un ficheiro do teu dispositivo {{device}}",
+      "device_write_file": "Escribir un ficheiro no teu dispositivo {{device}}",
+      "device_edit_file": "Cambiar un ficheiro do teu dispositivo {{device}}",
+      "device_list_directory": "Listar un cartafol do teu dispositivo {{device}}",
+      "device_find_files": "Buscar ficheiros no teu dispositivo {{device}}",
+      "device_search_text": "Buscar texto nos ficheiros do teu dispositivo {{device}}",
+      "run_command": "Executar un comando no contorno illado",
+      "start_command": "Iniciar un comando no contorno illado",
+      "said": "{{action}}; o asistente di: «{{said}}»",
+      "web_search": "Buscar na web",
+      "read_page": "Ler unha páxina web",
+      "propose_task": "Gardar unha tarefa que se executa soa, cos permisos que indica",
+      "update_task": "Cambiar unha das túas tarefas, co que indica o cambio",
+      "save_skill": "Gardar a habilidade {{name}}"
+    },
+    "destinations": {
+      "device": "O teu dispositivo {{device}}, e despois o asistente",
+      "sandbox": "O contorno illado da conversa",
+      "search": "O servizo de busca de Sibillo, que consulta buscadores públicos",
+      "page": "{{host}}, desde o contorno illado da conversa",
+      "tasks": "As túas tarefas, que se executan sen preguntar polos permisos que conceden",
+      "skills": "As túas habilidades, dadas ás túas conversas posteriores",
+      "skillsReplacing": "As túas habilidades, dadas ás túas conversas posteriores, substituíndo a túa habilidade con ese nome"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Configurado para esta ferramenta",
     "fromClass": "De: {{name}}",
     "save": "Gardar permisos",
+    "lockedByAdmin": "Desactivado por un administrador",
     "settings": {
       "default": "Predeterminado",
       "allow": "Permitir",
@@ -692,13 +800,18 @@
       "reads_private_data": "Le os teus datos",
       "ingests_untrusted": "Le contido doutros lugares",
       "external_communication": "Envía datos fóra",
-      "irreversible": "Non se pode desfacer"
+      "irreversible": "Non se pode desfacer",
+      "physical": "Actúa no mundo físico"
     }
   },
   "egress": {
     "title": "Só modelos locais",
+    "hint": "Os modelos locais funcionan no teu propio hardware: as túas mensaxes nunca saen da túa rede. Os modelos remotos funcionan nun provedor.",
     "own": "Usar só modelos locais",
     "ownHint": "Os modelos remotos quedan indispoñibles para ti, incluída a voz cando se executa en remoto.",
+    "byTenant": "Un administrador escolleu só modelos locais para todos.",
+    "byAdmin": "Un administrador escolleu só modelos locais para ti.",
+    "tenantHint": "Cando está activado, ninguén pode usar modelos remotos: as súas mensaxes nunca saen da túa rede.",
     "everyone": "Só modelos locais para todos",
     "forUser": "Só modelos locais",
     "forUserHint": "Este usuario non pode usar modelos remotos. Non pode desactivalo; pode escollelo por si."
@@ -731,6 +844,7 @@
     "continueWith": "Continuar con {{name}}",
     "title": "Iniciar sesión con {{name}}",
     "titleWithout": "Provedor de identidade",
+    "hint": "Inicia sesión con {{name}}, a conta que usas para os teus outros servizos, sen escribir aquí o teu contrasinal.",
     "notLinked": "Sen vincular",
     "notLinkedHint": "Vincula a túa conta de {{name}} para iniciar sesión con ela. O contrasinal e as passkeys seguen funcionando.",
     "link": "Vincular a túa conta de {{name}}",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Membros",
+    "hint": "As persoas que usan Sibillo. Un membro que perdeu o dispositivo coa súa passkey pode volver iniciar sesión cando lle elimines as passkeys.",
     "noPasskeys": "Sen passkeys",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeys",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Polo menos 12 caracteres. Entrégallo ti mesmo: cambiarao no seu próximo inicio de sesión.",
     "role": "Función",
     "roles": {
-      "member": "Membro"
+      "member": "Membro",
+      "tenant_admin": "Administrador"
     },
     "manage": "Xestionar a {{username}}",
     "open": "Xestionar",
@@ -844,6 +960,7 @@
     "stateDisabled": "Desactivada: non pode iniciar sesión, e os seus datos consérvanse.",
     "disable": "Desactivar a conta",
     "enable": "Activar a conta",
+    "lastAdmin": "Debe quedar activado polo menos un administrador.",
     "password": "Contrasinal",
     "passwordHint": "Se o esqueceu: escolle un novo no seu próximo inicio de sesión, e pecharase a sesión en todos os seus dispositivos.",
     "reset": "Dar un novo contrasinal inicial",
@@ -981,6 +1098,8 @@
       "none": "Aínda non hai ningún servidor.",
       "noneHint": "Un servidor MCP achega ao asistente as ferramentas dun servizo, como o teu calendario, o teu correo ou Home Assistant. Engade un, conecta a túa conta e escolle as ferramentas que pode usar.",
       "add": "Engadir un servidor",
+      "off": "Un administrador desactivou os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
+      "denied": "Un administrador retirouche os servidores MCP: os teus servidores non se usan e non se pode engadir ningún.",
       "tools": "Ferramentas: {{tools}}",
       "noTools": "Aínda non hai ningunha ferramenta escollida.",
       "events": "Eventos: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "O seu enderezo fala Streamable HTTP. A continuación, conecta a túa conta, se precisa unha, e escolle as súas ferramentas.",
       "name": "Nome",
       "address": "Enderezo",
+      "addressHint": "Por exemplo, https://mcp.example.com/mcp, ou unha dirección da túa rede local que o administrador da instancia abriu, como http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefixo",
       "prefixHint": "Propónse a partir do nome: letras minúsculas, díxitos e guións baixos individuais. O modelo ve as súas ferramentas como prefix__tool. Non se pode cambiar despois.",
       "signIn": "Iniciar sesión",
@@ -1094,6 +1214,7 @@
       "allowed": "Os membros poden usar servidores MCP",
       "allowedHint": "Cando está desactivado, non se usan os servidores de ninguén e non se pode engadir ningún.",
       "origins": "Orixes internas",
+      "originsHint": "Direccións da rede local nas que todos os membros poden engadir un servidor, como a de Home Assistant. Só o administrador da instancia as cambia.",
       "noOrigins": "Ningunha: os servidores dos membros só acceden a enderezos https públicos.",
       "origin": "Orixe",
       "originHint": "Como http://homeassistant.local:8123: http ou https, un host e un porto, e nada máis.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Orzamento",
+    "hint": "Límites do que usan as solicitudes de {{name}}: os modelos remotos cústan diñeiro, os locais o teu propio hardware, e contanse en tokens. Un período comeza á medianoite, na hora deste dispositivo: {{zone}}.",
     "cost": "Límite de custo ({{currency}})",
     "costHint": "Nos modelos remotos. Baleiro para non ter límite.",
     "costPeriod": "Período do límite de custo",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "Volverá comezar o {{until}}.",
-    "warning": "Usaches {{share}}. Volverá comezar o {{until}}."
+    "warning": "Usaches {{share}}. Volverá comezar o {{until}}.",
+    "exhausted": "Esgotouse o orzamento que definiu un administrador: {{share}}. Non se envía nada máis ata {{until}}."
   },
   "devices": {
     "title": "Dispositivos",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Visto por última vez o {{date}}",
     "neverConnected": "Aínda sen conectar",
     "browserOn": "{{browser}} en {{os}}",
+    "someBrowser": "Navegador",
     "battery": "Batería {{level}}%",
     "batteryCharging": "Batería {{level}}%, cargando",
     "rename": "Cambiar o nome",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Que trae cada versión, as súas correccións e o que hai que facer antes de actualizar.",
     "releases": "Publicacións e rexistro de cambios",
     "privacyTitle": "Sibillo nunca comproba as actualizacións",
+    "privacy": "Sibillo nunca comproba por si mesmo se hai novas versións: non envía nada ao proxecto nin a ninguén, para respectar a túa privacidade. Comprobalo depende de ti: consulta as versións de cando en vez, sobre todo as correccións de seguridade.",
     "howTitle": "Como actualizar",
     "how": "No servidor, na carpeta da instalación:",
     "newCompose": "Cando unha publicación necesita un novo ficheiro Compose, Sibillo para antes de cambiar nada e di isto. Este comando escribe o ficheiro novo e conserva os teus axustes; despois arrinca de novo:"
+  },
+  "queue": {
+    "title": "Agardando para enviar",
+    "sendNow": "Enviar agora",
+    "remove": "Eliminar",
+    "files_one": "{{count}} ficheiro",
+    "files_other": "{{count}} ficheiros"
+  },
+  "approvalMode": {
+    "title": "Aprobar chamadas de ferramentas",
+    "hint": "As chamadas a dispositivos e servidores MCP, e as das ferramentas configuradas en Preguntar, agardan aprobación. Un modelo revisor pode permitir as que só len.",
+    "ask": "Preguntar sempre",
+    "askHint": "Cada chamada que necesita aprobación agarda ao seu usuario.",
+    "review": "Aprobar automaticamente as chamadas de só lectura",
+    "reviewHint": "Un modelo revisor comproba antes cada chamada. As que só len execútanse de inmediato; as demais agardan ao seu usuario, co que pensou o revisor, e cun aviso para as que poidan causar danos.",
+    "model": "Modelo revisor",
+    "modelHint": "Cada chamada revisada envíase a este modelo: un modelo local mantenas na túa rede.",
+    "defaultModel": "O modelo predeterminado",
+    "useDefault": "Usar o modelo predeterminado",
+    "warning": "Un modelo pode ser inducido a erro polo que revisa, ou simplemente equivocarse, e as chamadas que permite execútanse sen que ninguén as mire. As chamadas que non se poden desfacer ou que actúan no mundo físico, o acceso a internet e as tarefas agardan sempre ao seu usuario."
   }
 }

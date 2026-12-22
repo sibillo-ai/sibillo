@@ -4,6 +4,7 @@
   },
   "signIn": {
     "title": "Välkommen tillbaka",
+    "subtitle": "Logga in på din assistent.",
     "username": "Användarnamn",
     "password": "Lösenord",
     "submit": "Logga in",
@@ -38,6 +39,12 @@
     "folderName": "Mappnamn",
     "createFolder": "Skapa",
     "pinned": "Fästa",
+    "when": {
+      "today": "Idag",
+      "yesterday": "Igår",
+      "week": "Senaste 7 dagarna",
+      "month": "Senaste 30 dagarna"
+    },
     "dropToPin": "Släpp här för att fästa",
     "resizeList": "Ändra storlek på konversationslistan",
     "byTask": "Uppgift: {{name}}",
@@ -156,15 +163,21 @@
     "send": "Skicka",
     "stop": "Stopp",
     "chatOnly": "Den här modellen kan bara chatta: den kan inte söka, läsa eller skriva filer eller köra kommandon.",
+    "noModel": "Ingen modell är inställd än. En administratör kan lägga till en i inställningarna.",
     "refused": "Modellen i den här chatten körs externt, och bara lokala modeller är tillåtna. Välj en lokal modell för att fortsätta.",
-    "chooseModel": "Välj en modell"
+    "chooseModel": "Välj en modell",
+    "answersRequests": "Om du skickar ett meddelande avvisas de förfrågningar som väntar på ditt svar."
   },
   "picker": {
     "title": "Välj en modell",
     "search": "Sök modeller",
     "searchPlaceholder_one": "Sök bland {{count}} modell",
     "searchPlaceholder_other": "Sök bland alla {{count}} modeller",
+    "local": "Lokal",
     "remote": "Extern",
+    "runsLocally": "Körs på din egen server",
+    "runsRemotely": "Körs externt, hos {{connection}}: dina ord lämnar ditt nätverk",
+    "free": "Gratis · lokal",
     "price": "${{input}} in · ${{output}} ut per miljon tokens",
     "unknownPrice": "Priset är okänt",
     "chatOnly": "Endast chatt",
@@ -211,6 +224,7 @@
     "wrote": "Skrev en fil",
     "ran": "Sandlådekommando",
     "commandFor": "Sandlådekommando: {{purpose}}",
+    "ranOnDevice": "Kommando på en enhet",
     "callRunning": "Körs",
     "callDone": "Klart",
     "asked": "Frågade dig",
@@ -250,8 +264,12 @@
     "backToSettings": "Tillbaka till inställningarna",
     "backToConversations": "Tillbaka till konversationerna",
     "yours": "Dina",
+    "tenant": "Alla",
+    "tenantNote": "Dessa inställningar gäller för alla. Bara administratörer ser dem.",
     "models": "Modeller",
     "appearance": "Utseende",
+    "defaultModel": "Standardmodell för alla",
+    "defaultHint": "Nya konversationer börjar med denna modell, om inte en användare har valt en egen standard. Alla kan byta modell i en konversation.",
     "noDefault": "Ingen standardmodell",
     "voice": "Röst",
     "voiceHint": "Vilka modeller som omvandlar talade turer till text och läser svaren högt. Utan dem är rösten avstängd.",
@@ -267,9 +285,11 @@
     "servedWindow": "Servern kör {{model}} med ett kontextfönster på {{served}} tokens, mindre än den här anslutningens {{configured}}, så långa konversationer komprimeras tidigare och vissa förfrågningar får inte plats.",
     "servedWindowFix": "För att ge den {{configured}} tokens, ställ in OLLAMA_CONTEXT_LENGTH={{configured}} på Ollama-servern och starta om den, eller sänk den här anslutningens kontextfönster så att det matchar.",
     "noConnections": "Inga anslutningar ännu.",
+    "noConnectionsHint": "En anslutning till en modelleverantör, eller till en modellserver i ditt nätverk, gör dess modeller tillgängliga för alla.",
     "add": "Lägg till en anslutning",
     "modelCount_one": "{{count}} modell",
     "modelCount_other": "{{count}} modeller",
+    "local": "Lokal",
     "remote": "Extern",
     "test": "Testa",
     "remove": "Ta bort",
@@ -288,15 +308,22 @@
     "memory": "Minne",
     "skills": "Färdigheter",
     "tasks": "Uppgifter",
-    "instance": "Instans"
+    "instance": "Instans",
+    "working": "Fungerar",
+    "failingSince": "Fel sedan {{when}}",
+    "untested": "Inte testad än",
+    "testAgain": "Testa igen"
   },
   "connection": {
     "title": "Lägg till en anslutning",
+    "kind": "Välj en leverantör",
     "name": "Namn",
     "address": "Adress",
+    "addressHint": "Vilken server som helst med ett OpenAI-kompatibelt API, till exempel http://192.168.1.10:8000/v1. Adresser i ditt nätverk fungerar bara för serveradministratören.",
     "apiKey": "API-nyckel",
     "apiKeyOptional": "API-nyckel (valfritt)",
     "where": "Var den körs",
+    "ownHardware": "På egen hårdvara",
     "elsewhere": "Hos en leverantör",
     "test": "Testa anslutningen",
     "testing": "Testar anslutningen…",
@@ -314,7 +341,8 @@
       "connect": "Anslut",
       "tls": "Säker anslutning",
       "authenticate": "Kontrollera nyckeln",
-      "list_models": "Lista modellerna"
+      "list_models": "Lista modellerna",
+      "request": "Fråga en modell"
     },
     "reasons": {
       "name_not_found": "Namnet hittades inte",
@@ -324,15 +352,21 @@
       "address_not_allowed": "Den här adressen är inte tillåten",
       "http_error": "Servern svarade med ett fel",
       "unauthorized": "Nyckeln accepterades inte",
-      "not_a_model_server": "Adressen svarar, men det är inte en modellserver"
+      "not_a_model_server": "Adressen svarar, men det är inte en modellserver",
+      "loopback_unreachable": "Inget svarar på Sibillos egen adress",
+      "model_refused": "Modellen avvisade förfrågan"
     },
     "fixes": {
       "name_not_found": "Den här servern kan inte hitta det namnet. Använd maskinens IP-adress, eller ge den ett fast namn i din router.",
       "connection_refused": "Maskinen svarar, men inget program lyssnar på den porten. Kontrollera att modellservern körs och lyssnar på nätverket: Ollama lyssnar bara på 127.0.0.1 om inte OLLAMA_HOST är satt till 0.0.0.0.",
       "timeout": "Maskinen kan vara avstängd eller i viloläge, eller så blockerar en brandvägg anslutningen. Kontrollera att den här servern kan nå den.",
+      "tls_untrusted": "Använd http:// i stället på ditt lokala nätverk, eller ge servern ett certifikat från en betrodd utfärdare.",
+      "address_not_allowed": "Endast offentliga https-adresser är tillåtna, om inte serveradministratören anger adressen: förfrågningar skickas från servern och får inte nå ditt lokala nätverk.",
       "http_error": "Kontrollera adressen: de flesta servrar förväntar sig /v1 i slutet, till exempel http://192.168.1.10:11434/v1.",
       "unauthorized": "Kopiera nyckeln igen. För OpenRouter börjar nycklar med sk-or-, och en borttagen eller inaktiverad nyckel slutar fungera.",
-      "not_a_model_server": "Kontrollera adressen: den når något annat, till exempel en routers sida."
+      "not_a_model_server": "Kontrollera adressen: den når något annat, till exempel en routers sida.",
+      "loopback_unreachable": "127.0.0.1 och localhost leder till Sibillo självt, som körs i sina egna containrar. Starta modellservern så att den lyssnar på nätverket, och använd adressen till datorn på ditt nätverk, till exempel http://192.168.1.10:8000/v1.",
+      "model_refused": "Leverantören avvisade förfrågan: de tekniska detaljerna visar varför. Kontot kan sakna kredit, eller så kan modellen inte använda verktyg."
     },
     "editTitle": "Ändra {{name}}",
     "editDescription": "Ändra den här anslutningen. En ny adress eller nyckel testas innan den sparas.",
@@ -342,16 +376,38 @@
     "newAddressKeyHint": "En ny adress kräver nyckeln igen, eller ta bort den: den nuvarande nyckeln skickas bara till adressen den angavs för.",
     "removeKey": "Ta bort API-nyckeln",
     "contextWindow": "Kontextfönster",
+    "contextWindowHint": "Det största antal tokens som en modell på denna server läser samtidigt. Sibillos egna instruktioner och verktyg tar cirka 9000, så ge den 32768 om datorn tillåter det. I Ollama ställs den in med OLLAMA_CONTEXT_LENGTH.",
     "imageModels": "Modeller som ser bilder",
     "imageModelsHint": "Namnen på den här serverns modeller som tar emot bilder, en per rad. Bilderna du bifogar skickas bara till dessa. En Ollama-server säger det själv.",
     "save": "Spara",
-    "saved": "{{name}} har sparats"
+    "saved": "{{name}} har sparats",
+    "remoteProviders": "Externa leverantörer",
+    "remoteProvidersHint": "Modeller som körs hos leverantören. Du behöver en API-nyckel och betalar leverantören för det du använder.",
+    "localProviders": "I ditt nätverk",
+    "localProvidersHint": "Modeller som körs på en av dina datorer. Bara serveradministratören kan lägga till dem.",
+    "other": "Annan OpenAI-kompatibel server",
+    "another": "Välj en annan leverantör",
+    "addTitle": "Anslut {{name}}",
+    "createKey": "Skapa en API-nyckel hos {{site}}",
+    "keyHint": "Klistra in nyckeln här. Sibillo sparar den krypterad och skickar den bara till {{name}}.",
+    "startCommand": "Starta {{name}} så att den lyssnar på ditt nätverk:",
+    "networkAddress": "Ange datorns adress på ditt nätverk, till exempel http://192.168.1.10:{{port}}/v1. Inte 127.0.0.1 eller localhost: Sibillo körs i sina egna containrar, där de leder till Sibillo självt.",
+    "howto": {
+      "ollama": "Ställ i stället in OLLAMA_HOST till 0.0.0.0 och OLLAMA_CONTEXT_LENGTH till 32768 i miljön i Ollama-appen, och starta om den.",
+      "dwarfstar": "--ctx anger kontextfönstret, som Sibillo läser av. --batched-session låter flera personer använda den samtidigt.",
+      "lmstudio": "Öppna fliken Developer i LM Studio, starta servern och slå på Serve on Local Network.",
+      "llamacpp": "--jinja låter modeller anropa verktyg.",
+      "vllm": "Välj verktygstolken för din modells familj: hermes är för Qwen."
+    },
+    "answeredTool": "{{model}} svarade och anropade ett verktyg.",
+    "answeredText": "{{model}} svarade utan att anropa ett verktyg: den körs utan verktyg."
   },
   "errors": {
     "title": "Något gick fel",
     "notFound": "Den här konversationen finns inte.",
     "dismiss": "Stäng",
     "openSettings": "Öppna inställningar",
+    "model_unavailable": "Konversationens modell kan inte användas. Välj en annan modell i meddelanderutan, eller be en administratör kontrollera anslutningen i inställningarna.",
     "model_request_failed": "Modellen avvisade begäran eller kunde inte svara. Försök igen, eller välj en annan modell i meddelanderutan.",
     "model_refused": "Modellen avböjde att svara på den här begäran. Formulera om ditt meddelande, eller välj en annan modell i meddelanderutan. Den sa:",
     "sandbox_unavailable": "Din arbetsyta kunde inte startas. Försök igen om en minut; om det fortsätter misslyckas, säg till serveradministratören.",
@@ -361,7 +417,9 @@
     "network": "Servern kan inte nås. Kontrollera din anslutning och försök igen.",
     "model_egress_refused": "Den här chattens modell körs externt, och bara lokala modeller är tillåtna, så inget skickades. Välj en lokal modell i meddelanderutan.",
     "model_tool_misuse": "Modellen fortsatte använda ett av sina verktyg på fel sätt, så den kunde inte fortsätta. Försök igen, eller välj en annan modell i meddelanderutan.",
-    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade."
+    "model_context_exceeded": "Modellen fick slut på utrymme innan den kunde svara: konversationen ryms inte i dess kontextfönster. Starta en ny konversation eller välj en annan modell. Om en ny konversation också misslyckas är fönstret för litet för Sibillo: be en administratör höja det på modellens server och i anslutningens inställningar, helst till 32768 tokens (i Ollama OLLAMA_CONTEXT_LENGTH).",
+    "run_step_limit": "Assistenten stannade efter många steg, innan den var klar. Be den fortsätta, så fortsätter den där den slutade.",
+    "budget_exhausted": "Budgeten som en administratör har satt för dig är slut, så inget skickades. Be dem höja den, eller vänta till nästa period."
   },
   "update": {
     "ready": "En ny version av Sibillo är klar",
@@ -375,6 +433,7 @@
     "context": "Använd kontext",
     "contextValue": "Kontext {{used}} av {{size}} tokens · {{percent}} %",
     "page": "Användning",
+    "hint": "Vad dina förfrågningar till modellerna har använt, och hur mycket som finns kvar av budgeten som en administratör har satt för dig.",
     "title": "Användning",
     "noBudget": "Ingen budget: inget är begränsat.",
     "usedOf": "{{used}} av {{limit}}",
@@ -453,6 +512,9 @@
     "title": "Assistent",
     "hint": "Hur dina nya konversationer börjar. Varje konversation kan ändra detta i sina egna inställningar.",
     "model": "Din standardmodell",
+    "modelHint": "För dina nya chattar ersätter den standardmodellen för alla, som gäller så länge du inte väljer någon.",
+    "tenantModel": "Standard för alla: {{name}}",
+    "noTenantModel": "Ingen standardmodell för alla",
     "language": "Språk",
     "languageHint": "Språket som assistenten svarar på, om du inte skriver på ett annat eller ber om det.",
     "languageOfMessages": "Språket i dina meddelanden",
@@ -573,6 +635,7 @@
     "handsFree": "Handsfree",
     "leave": "Lämna handsfree",
     "hint": "Tryck på knappen, eller på knappen för nästa spår på headsetet eller i bilen, för att börja tala och igen när du är klar. Efter varje svar lyssnar den igen av sig själv.",
+    "local": "Din röst stannar i ditt nätverk.",
     "remote": "Din röst skickas till {{connection}}.",
     "readAloud": "Läs högt",
     "stopReading": "Sluta läsa",
@@ -615,7 +678,13 @@
     "request": {
       "internet": "Assistenten ber om åtkomst till internet. Svara på skärmen.",
       "other": "En begäran väntar på skärmen: {{tool}}."
-    }
+    },
+    "left": "ungefär {{time}} kvar",
+    "leftAtLeast": "minst {{time}} kvar",
+    "durationSeconds": "{{seconds}} s",
+    "durationMinutes": "{{minutes}} min",
+    "durationMinutesSeconds": "{{minutes}} min {{seconds}} s",
+    "readSoFar": "Lästa hittills"
   },
   "approvals": {
     "title": "Godkännande krävs",
@@ -635,6 +704,7 @@
     "reasons": {
       "untrusted_content": "Assistenten har läst innehåll från annat håll i den här chatten, till exempel webbsidor eller kommandoutdata, som kan försöka styra den till att skicka ut dina data. Kontrollera att det här är vad du bad om.",
       "tool_default": "Det här verktyget frågar alltid innan det körs.",
+      "permission": "En administratör har begärt att det här verktyget frågar dig innan det körs.",
       "consequential": "Det här kan inte ångras, eller påverkar den verkliga världen, så det frågar varje gång.",
       "device": "Anrop till dina enheter och anslutna tjänster frågar alltid.",
       "task_proposal": "Assistenten föreslår en uppgift, eller en ändring av en, som körs på egen hand med de anrop den får göra utan att fråga. Läs igenom den innan du godkänner.",
@@ -646,10 +716,12 @@
       "approved": "Godkänt en gång",
       "denied": "Nekat",
       "expired": "Utgånget",
+      "refused": "Avstängt av en administratör",
       "inChat": "Tillåtet i den här chatten",
       "forTurn": "Tillåtet för den här omgången",
       "granted": "Tillstånd beviljat till den här uppgiften",
-      "not_granted": "Inget tillstånd till den här uppgiften"
+      "not_granted": "Inget tillstånd till den här uppgiften",
+      "reviewed": "Godkänt av granskningsmodellen: den läser bara"
     },
     "allowedInChat": "Tillåtet i den här chatten",
     "allowedHint": "Det du tillät när assistenten frågade. Återkalla det och den frågar igen.",
@@ -665,6 +737,41 @@
       "untrusted": "Den här chatten har innehåll från annat håll, till exempel webbsidor eller kommandoutdata, som kan försöka styra assistenten till att skicka ut dina data. Kontrollera att det här är vad du bad om.",
       "waiting": "Väntar på det",
       "asked": "Assistenten ber om det; dess svar säger varför."
+    },
+    "details": "Detaljer",
+    "unknownDevice": "En av dina enheter",
+    "review": {
+      "harmful": "Granskningsmodellen tror att det här verktygsanropet kan orsaka skada. Läs det noga innan du tillåter det.",
+      "changes": "Granskningsmodellen tror att det här verktygsanropet ändrar eller skickar något."
+    },
+    "actions": {
+      "current_location": "Hämta dess plats från din enhet {{device}}",
+      "take_photo": "Ta ett foto med kameran på din enhet {{device}}",
+      "pick_file": "Använd en fil du väljer på din enhet {{device}}",
+      "device_run_command": "Kör ett kommando på din enhet {{device}}",
+      "device_read_file": "Läs en fil på din enhet {{device}}",
+      "device_write_file": "Skriv en fil på din enhet {{device}}",
+      "device_edit_file": "Ändra en fil på din enhet {{device}}",
+      "device_list_directory": "Lista en mapp på din enhet {{device}}",
+      "device_find_files": "Hitta filer på din enhet {{device}}",
+      "device_search_text": "Sök i filer på din enhet {{device}}",
+      "run_command": "Kör ett kommando i sandlådan",
+      "start_command": "Starta ett kommando i sandlådan",
+      "said": "{{action}}; assistenten säger: \"{{said}}\"",
+      "web_search": "Sök på webben",
+      "read_page": "Läs en webbsida",
+      "propose_task": "Spara en uppgift som körs av sig själv, med de tillstånd den anger",
+      "update_task": "Ändra en av dina uppgifter, med det ändringen anger",
+      "save_skill": "Spara färdigheten {{name}}"
+    },
+    "destinations": {
+      "device": "Din enhet {{device}}, sedan assistenten",
+      "sandbox": "Konversationens sandlåda",
+      "search": "Sibillos söktjänst, som frågar publika sökmotorer",
+      "page": "{{host}}, från konversationens sandlåda",
+      "tasks": "Dina uppgifter, som körs utan att fråga om vad de får",
+      "skills": "Dina färdigheter, som ges till dina senare konversationer",
+      "skillsReplacing": "Dina färdigheter, som ges till dina senare konversationer och ersätter din färdighet med det namnet"
     }
   },
   "permissions": {
@@ -682,6 +789,7 @@
     "fromTool": "Inställt för det här verktyget",
     "fromClass": "Från: {{name}}",
     "save": "Spara behörigheter",
+    "lockedByAdmin": "Avstängt av en administratör",
     "settings": {
       "default": "Standard",
       "allow": "Tillåt",
@@ -692,13 +800,18 @@
       "reads_private_data": "Läser dina data",
       "ingests_untrusted": "Läser innehåll från annat håll",
       "external_communication": "Skickar ut data",
-      "irreversible": "Kan inte ångras"
+      "irreversible": "Kan inte ångras",
+      "physical": "Agerar i den fysiska världen"
     }
   },
   "egress": {
     "title": "Endast lokala modeller",
+    "hint": "Lokala modeller körs på din egen hårdvara: dina meddelanden lämnar aldrig ditt nätverk. Externa modeller körs hos en leverantör.",
     "own": "Använd endast lokala modeller",
     "ownHint": "Externa modeller blir otillgängliga för dig, även rösten när den körs externt.",
+    "byTenant": "En administratör har valt endast lokala modeller för alla.",
+    "byAdmin": "En administratör har valt endast lokala modeller för dig.",
+    "tenantHint": "När det är på kan ingen använda externa modeller: deras meddelanden lämnar aldrig ditt nätverk.",
     "everyone": "Endast lokala modeller för alla",
     "forUser": "Endast lokala modeller",
     "forUserHint": "Den här användaren kan inte använda externa modeller. Det går inte att stänga av; användaren kan välja det själv."
@@ -731,6 +844,7 @@
     "continueWith": "Fortsätt med {{name}}",
     "title": "Logga in med {{name}}",
     "titleWithout": "Identitetsleverantör",
+    "hint": "Logga in via {{name}}, kontot du använder för dina andra tjänster, utan att skriva ditt lösenord här.",
     "notLinked": "Inte kopplat",
     "notLinkedHint": "Koppla ditt {{name}}-konto för att logga in med det. Ditt lösenord och dina passkeys fortsätter att fungera.",
     "link": "Koppla ditt {{name}}-konto",
@@ -810,6 +924,7 @@
   },
   "members": {
     "title": "Medlemmar",
+    "hint": "Personerna som använder Sibillo. En medlem som har tappat enheten med sin passkey kan logga in igen när du har tagit bort deras passkeys.",
     "noPasskeys": "Inga passnycklar",
     "passkeys_one": "{{count}} passkey",
     "passkeys_other": "{{count}} passkeys",
@@ -831,7 +946,8 @@
     "initialPasswordHint": "Minst 12 tecken. Ge det till dem personligen: de byter det vid sin nästa inloggning.",
     "role": "Roll",
     "roles": {
-      "member": "Medlem"
+      "member": "Medlem",
+      "tenant_admin": "Administratör"
     },
     "manage": "Hantera {{username}}",
     "open": "Hantera",
@@ -844,6 +960,7 @@
     "stateDisabled": "Inaktiverad: kan inte logga in, och deras data sparas.",
     "disable": "Inaktivera konto",
     "enable": "Aktivera konto",
+    "lastAdmin": "Minst en administratör måste vara aktiverad.",
     "password": "Lösenord",
     "passwordHint": "Om de har glömt det: de väljer ett nytt vid nästa inloggning, och alla deras enheter loggas ut.",
     "reset": "Ge ett nytt startlösenord",
@@ -981,6 +1098,8 @@
       "none": "Ingen server ännu.",
       "noneHint": "En MCP-server ger assistenten verktygen från en tjänst, till exempel din kalender, din e-post eller Home Assistant. Lägg till en, anslut ditt konto och välj vilka verktyg den får använda.",
       "add": "Lägg till en server",
+      "off": "En administratör har stängt av MCP-servrar: dina servrar används inte, och inga kan läggas till.",
+      "denied": "En administratör har tagit MCP-servrar från dig: dina servrar används inte, och inga kan läggas till.",
       "tools": "Verktyg: {{tools}}",
       "noTools": "Inget verktyg valt ännu.",
       "events": "Händelser: {{events}}",
@@ -1021,6 +1140,7 @@
       "hint": "Dess adress använder Streamable HTTP. Sedan ansluter du ditt konto, om det behövs, och väljer dess verktyg.",
       "name": "Namn",
       "address": "Adress",
+      "addressHint": "Till exempel https://mcp.example.com/mcp, eller en adress i ditt lokala nätverk som instansadministratören har öppnat, till exempel http://homeassistant.local:8123/api/mcp.",
       "prefix": "Prefix",
       "prefixHint": "Föreslås utifrån namnet: små bokstäver, siffror och enstaka understreck. Modellen ser dess verktyg som prefix__tool. Det kan inte ändras senare.",
       "signIn": "Inloggning",
@@ -1094,6 +1214,7 @@
       "allowed": "Medlemmar får använda MCP-servrar",
       "allowedHint": "När det är av används ingens servrar och inga kan läggas till.",
       "origins": "Interna ursprung",
+      "originsHint": "Adresser i ditt lokala nätverk där alla medlemmar får lägga till en server, till exempel Home Assistants. Bara instansadministratören ändrar dem.",
       "noOrigins": "Inga: medlemmarnas servrar når bara publika https-adresser.",
       "origin": "Ursprung",
       "originHint": "Till exempel http://homeassistant.local:8123: http eller https, en värd och en port, inget annat.",
@@ -1268,6 +1389,7 @@
   },
   "budget": {
     "title": "Budget",
+    "hint": "Gränser för vad förfrågningarna från {{name}} använder: externa modeller kostar pengar, lokala använder din egen hårdvara, och det räknas i tokens. En period börjar vid midnatt i enhetens tidszon, {{zone}}.",
     "cost": "Kostnadsgräns ({{currency}})",
     "costHint": "För externa modeller. Tomt för ingen gräns.",
     "costPeriod": "Period för kostnadsgräns",
@@ -1297,7 +1419,8 @@
       }
     },
     "until": "Det börjar om den {{until}}.",
-    "warning": "Du har använt {{share}}. Det börjar om den {{until}}."
+    "warning": "Du har använt {{share}}. Det börjar om den {{until}}.",
+    "exhausted": "Budgeten som en administratör har satt är slut: {{share}}. Inget mer skickas förrän {{until}}."
   },
   "devices": {
     "title": "Enheter",
@@ -1310,6 +1433,7 @@
     "lastSeen": "Senast sedd {{date}}",
     "neverConnected": "Inte ansluten än",
     "browserOn": "{{browser}} på {{os}}",
+    "someBrowser": "Webbläsare",
     "battery": "Batteri {{level}} %",
     "batteryCharging": "Batteri {{level}} %, laddas",
     "rename": "Byt namn",
@@ -1399,8 +1523,29 @@
     "releasesHint": "Vad varje version innebär, dess rättelser och vad du ska göra innan du uppdaterar.",
     "releases": "Utgåvor och ändringslogg",
     "privacyTitle": "Sibillo kontrollerar aldrig efter uppdateringar",
+    "privacy": "Sibillo kontrollerar aldrig nya versioner av sig själv: den skickar ingenting till projektet eller till någon annan, för att respektera din integritet. Att kontrollera är upp till dig: titta på utgåvorna då och då, framför allt för säkerhetsrättelser.",
     "howTitle": "Så uppdaterar du",
     "how": "På servern, i installationens mapp:",
     "newCompose": "När en utgåva kräver en ny Compose-fil stoppar Sibillo innan något ändras och säger till om det. Det här kommandot skriver den nya filen och behåller dina inställningar; starta sedan om den:"
+  },
+  "queue": {
+    "title": "Väntar på att skickas",
+    "sendNow": "Skicka nu",
+    "remove": "Ta bort",
+    "files_one": "{{count}} fil",
+    "files_other": "{{count}} filer"
+  },
+  "approvalMode": {
+    "title": "Godkännande av verktygsanrop",
+    "hint": "Verktygsanrop till enheter och MCP-servrar, samt till verktyg som är inställda på Fråga, väntar på godkännande. En granskningsmodell kan tillåta de som bara läser.",
+    "ask": "Fråga alltid",
+    "askHint": "Varje verktygsanrop som behöver godkännande väntar på sin användare.",
+    "review": "Godkänn verktygsanrop som bara läser automatiskt",
+    "reviewHint": "En granskningsmodell kontrollerar varje verktygsanrop först. Anrop som bara läser körs direkt; de andra väntar på sin användare, med vad modellen tyckte, och en varning för dem som kan orsaka skada.",
+    "model": "Granskningsmodell",
+    "modelHint": "Varje granskat verktygsanrop skickas dit: en lokal modell håller dem i ditt nätverk.",
+    "defaultModel": "Standardmodellen",
+    "useDefault": "Använd standardmodellen",
+    "warning": "En modell kan vilseledas av det den granskar, eller helt enkelt ha fel, och de verktygsanrop den tillåter körs utan att någon tittar. Verktygsanrop som inte kan ångras eller agerar i den fysiska världen, internetåtkomst och uppgifter väntar alltid på sin användare."
   }
 }
