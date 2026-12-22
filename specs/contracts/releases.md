@@ -26,6 +26,11 @@ An instance release `vX.Y.Z` also keeps its released database:
 [test-harness.md](test-harness.md#upgrades)). An alpha pre-release keeps
 none (OPS-005, ADR-0155).
 
+`python3 tools/release_notes.py <tag>` prints the section of `CHANGELOG.md`
+that names the version, `## [X.Y.Z] - DATE`, or for an alpha the unreleased
+one, with its links to the repository's files at the tag; it exits `1` when
+there is none (REPO-014, ADR-0171).
+
 `python3 tools/check_release.py <tag>` exits `0` when the tag is one of
 these and matches its sources, its kept contract included, and `1`
 otherwise, saying why.
@@ -63,7 +68,8 @@ The workflow builds from the tagged commit, and refuses a tag that
    `ghcr.io/sibillo-ai/<image>`, tagged with the version (`0.1.0`)
    and the channel (`stable`), and signs the index with keyless cosign.
 3. Publishes a GitHub Release named after the tag, a pre-release for an
-   alpha, whose notes list each image with its digest and how to verify it,
+   alpha, whose notes hold the version's section of `CHANGELOG.md`, how to
+   install and update, and each image with its digest and how to verify it,
    with `images.txt` (`ghcr.io/sibillo-ai/<image>:<version>@sha256:<digest>`,
    one a line) and `compose.yaml`.
 
