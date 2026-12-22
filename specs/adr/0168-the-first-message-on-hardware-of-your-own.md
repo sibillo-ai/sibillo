@@ -41,7 +41,9 @@ README, with an Ollama server and its small model `qwen3.5:4b`:
    small for any conversation get one text, which says what to do in each.
 4. **A title never reasons, and is short.** Its request turns reasoning off,
    unless the model is known not to reason, and allows at most 1000 tokens,
-   for models that reason anyway.
+   for models that reason anyway. Its text sets the message apart and asks
+   only to name its topic: without reasoning, a small model otherwise answers
+   the message, or does what it says.
 5. **On a server of your own, the title comes after the answer.** For a
    model whose connection is local, the title is asked for once the run has
    its answer, or its request for the user, or has failed; the run still ends
