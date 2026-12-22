@@ -259,7 +259,9 @@ limit before it says or calls anything, with `model.context_exceeded`.
 Neither MUST fail as `internal.error`. Clients MUST say that the model, not
 Sibillo, could not go on, and what the user can do: choose another model,
 or, for `model.context_exceeded`, give the model's server a larger context
-window, such as Ollama's `num_ctx`, or start a new conversation (UX-014).
+window, such as Ollama's `num_ctx`, or start a new conversation, and that a
+new conversation does not help where the first message already fails
+(UX-014, ADR-0168).
 
 Rationale: small local models do both, and an internal error sends the
 user, or a tenant admin, looking for a fault of the system. Found by
@@ -275,7 +277,10 @@ the first eval suite (ADR-0092).
 When a model's server reports that the prompt of a request reached the
 model's context window, less one token, the run MUST fail with
 `model.context_exceeded` (MOD-017) and MUST NOT keep that answer: the server
-cut the prompt, and the model did not see all of it (ADR-0093).
+cut the prompt, and the model did not see all of it (ADR-0093). The window
+that a connection has until an admin sets it MUST be at least twice what
+the first request of a conversation takes, with every built-in tool on
+(ADR-0168).
 
 Rationale: a server such as Ollama drops the oldest part of a prompt that
 is too large, instructions and the user's message first, and the answer
@@ -291,9 +296,9 @@ reads as if nobody had asked anything.
 A connection to an Ollama server SHOULD be recognized when it is added, its
 address changes or its models are listed again, and its models' tools and
 reasoning SHOULD come from the capabilities the server lists (MOD-014,
-CNV-013). After every response from such a connection, the window the
-server runs the model with SHOULD be recorded, and the context window used
-for the model SHOULD be the smaller of it and the connection's (MOD-007,
+CNV-013). When its test has asked a model, and after every response from such
+a connection, the window the server runs the model with SHOULD be recorded,
+and the context window used for the model SHOULD be the smaller of it and the connection's (MOD-007,
 AGT-016, MOD-018). Where a model's window is smaller than its connection's,
 clients SHOULD tell tenant admins in the connection's settings, with both
 windows and how to raise the server's (ADR-0093).

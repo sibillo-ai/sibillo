@@ -89,8 +89,11 @@ Rationale: journeys J2 and J3.
 - **Verification:** integration
 
 A new conversation SHOULD receive a short title generated from its first
-message by the conversation's own model, while the first answer is being
-written, unless the user has already named it. Title generation is a model call and is subject to the data egress
+message by the conversation's own model, unless the user has already named
+it: while the first answer is being written, or once it is written when the
+model's connection is local, since such a server may answer one request at
+a time. The request MUST turn reasoning off where the model can reason, and
+MUST limit the length of the answer (ADR-0168). Title generation is a model call and is subject to the data egress
 policy (MOD-003), to the user's budget (MOD-004) and to the cost ledger
 (MOD-006, ADR-0073). The first answer, and any request it ends with for the
 user, MUST NOT wait for the title (ADR-0146).

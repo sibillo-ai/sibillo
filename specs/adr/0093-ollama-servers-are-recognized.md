@@ -44,7 +44,7 @@ after a request.
    from the capabilities `/api/show` lists, `tools` and `thinking`, instead of
    being unknown (MOD-014, CNV-013). These requests follow the connection's
    address rules (MOD-009).
-3. **The served window.** After every model response from an Ollama
+3. **The served window** (amended by ADR-0168: also when connecting)**.** After every model response from an Ollama
    connection, before point 1's check, the gateway asks `/api/ps` and records
    the window of the model, its *served context window*. The window Sibillo
    uses for the model, for the context meter (MOD-007), compaction (AGT-016)

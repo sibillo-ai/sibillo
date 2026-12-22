@@ -8,13 +8,16 @@ ADR-0007, ADR-0018.
 - **Status:** implemented
 - **Priority:** MUST
 - **Phase:** 0
-- **Verification:** e2e
+- **Verification:** e2e, design
 
 The system MUST be deployable on a single host with Docker Compose, with
 every component running in a container, from a documented configuration file.
 The host MUST need Docker Engine with Compose and nothing else: no other
 software installed, and no change to its Docker configuration or to its
-firewall (SBX-025, ADR-0114).
+firewall (SBX-025, ADR-0114). A slow host MUST NOT make the first start fail:
+a service that is still starting MUST NOT be reported unhealthy for at least
+5 minutes, and the sandbox engine, which imports the sandbox image, for at
+least 15 (ADR-0168).
 
 ## OPS-002: Supported platforms are checked
 

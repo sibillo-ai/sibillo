@@ -892,7 +892,7 @@ A tenant's access to one provider (MOD-008, MOD-022, ADR-0069, ADR-0159).
 | `transcription_model` | text | the model of this connection that transcribes the tenant's spoken turns; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_model` | text | the model of this connection that reads aloud for the tenant; at most one connection per tenant has one (API-006, ADR-0088) |
 | `speech_voice` | text | the voice of `speech_model`; set exactly when it is |
-| `context_window` | integer | for a local server or `openai_compatible`, the context window of its models in tokens, at least 512, 8192 unless set; null for a remote provider (ADR-0073) |
+| `context_window` | integer | for a local server or `openai_compatible`, the context window of its models in tokens, at least 512, 32768 unless set; null for a remote provider (ADR-0073, ADR-0168) |
 | `image_models` | text[] | not null, default empty; the models a tenant admin says accept images, which count for those whose provider does not say, at most 200 names of at most 200 characters (MOD-020, ADR-0110) |
 | `models_refreshed_at` | timestamptz | when its models were last listed |
 | `server_product` | text | `ollama` when Sibillo recognized the server behind a connection of kind `ollama` or `openai_compatible`; else null (MOD-019, ADR-0093) |
@@ -1060,8 +1060,9 @@ sign-in.
 ### `served_context_windows`
 
 The window each model of a recognized Ollama server last said it runs with
-(MOD-019, ADR-0093). The worker records it after a response, for whichever
-user of the tenant the run is for, so any user of the tenant may write it;
+(MOD-019, ADR-0093). The API records it when a connection's test has asked a
+model (ADR-0168), and the worker after a response, for whichever user of
+the tenant the run is for, so any user of the tenant may write it;
 it only ever lowers the window Sibillo uses, and the model list itself stays
 with tenant admins.
 

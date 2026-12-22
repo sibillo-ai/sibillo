@@ -4766,7 +4766,7 @@ components:
         kind: { $ref: "#/components/schemas/ConnectionKind" }
         base_url: { type: string, format: uri, maxLength: 2000, description: "Address of the API, such as `http://192.168.1.10:11434/v1`." }
         location: { $ref: "#/components/schemas/Location" }
-        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 8192 when not given." }
+        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 32768 when not given (ADR-0168)." }
         image_models: { $ref: "#/components/schemas/ImageModels" }
         api_key: { type: string, minLength: 1, maxLength: 1000, writeOnly: true }
     UpdateConnectionRequest:
@@ -4778,7 +4778,7 @@ components:
         name: { type: string, minLength: 1, maxLength: 100 }
         base_url: { type: string, format: uri, maxLength: 2000 }
         location: { $ref: "#/components/schemas/Location" }
-        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 8192 when not given." }
+        context_window: { type: integer, minimum: 512, maximum: 10000000, description: "For a local server or `openai_compatible` only; 32768 when not given (ADR-0168)." }
         image_models: { $ref: "#/components/schemas/ImageModels" }
         api_key: { oneOf: [{ type: string, minLength: 1, maxLength: 1000 }, { type: "null" }], writeOnly: true }
     ImageModels:
