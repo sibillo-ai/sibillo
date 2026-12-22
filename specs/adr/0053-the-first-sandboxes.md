@@ -24,7 +24,7 @@ tested.
    healthy, the driver stops every running sandbox and refuses new ones until
    the guard is healthy again and a new canary passes (SBX-015). No volume or
    socket is shared between them.
-2. **The canary** is a sandbox like any other, started at driver startup and
+2. **The canary** (amended by ADR-0169: what failed is verified again) is a sandbox like any other, started at driver startup and
    after every recovery. It must run under `runsc`, reach no address of the
    host through the sandbox bridge, and fail to connect to `10.0.0.1`
    (SBX-003). The driver accepts requests only after it passes.

@@ -90,7 +90,9 @@ is still active MUST NOT stop a backup; nothing unencrypted MUST reach the
 backup folder; and a restore MUST refuse an archive it cannot authenticate
 with the backup key, or one with entries its manifest does not list
 (ADR-0130). While a restore loads the database, no other client but a
-superuser MUST be connected to it (ADR-0154).
+superuser MUST be connected to it (ADR-0154). A restore given another backup
+key than the archive's, or a path without an archive, MUST say which to
+correct (ADR-0169).
 
 ## OPS-007: Verifiable release images
 

@@ -191,7 +191,9 @@ A sandbox's network restrictions MUST be applied and verified before any code
 runs in the sandbox. If they cannot be applied or verified, the sandbox MUST
 NOT start. If they stop being in place while sandboxes are running, the
 sandbox driver MUST stop those sandboxes, including any started while they
-were missing. Stopping, restarting or a failure of the component that
+were missing. While isolation is not verified, the driver MUST verify it again
+by itself, so that a failure that passes does not refuse sandboxes until
+somebody restarts it (ADR-0169). Stopping, restarting or a failure of the component that
 applies them MUST NOT take them away (ADR-0120).
 
 ## SBX-016: Workspace disk limit

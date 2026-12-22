@@ -3205,7 +3205,7 @@ paths:
             text/event-stream:
               schema:
                 type: string
-                description: SSE messages whose `data` field is a JSON-encoded AG-UI event.
+                description: SSE messages whose `data` field is a JSON-encoded AG-UI event, and a comment line after every 15 seconds without one (ADR-0169).
               x-event-schema: { $ref: "#/components/schemas/AgUiEvent" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
@@ -3297,7 +3297,7 @@ paths:
             text/event-stream:
               schema:
                 type: string
-                description: SSE messages whose `data` field is a JSON-encoded AG-UI event.
+                description: SSE messages whose `data` field is a JSON-encoded AG-UI event, and a comment line after every 15 seconds without one (ADR-0169).
               x-event-schema: { $ref: "#/components/schemas/AgUiEvent" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "403": { $ref: "#/components/responses/PasswordChangeRequired" }
