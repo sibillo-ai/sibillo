@@ -78,6 +78,10 @@ add a connection: choose a provider, a server on your network such as
 Ollama or DwarfStar, or a key from OpenAI, Anthropic, OpenRouter or another,
 and choose the default model. That's it.
 
+A model of your own needs a context window of 32768 tokens, and Ollama often
+starts with less: set `OLLAMA_CONTEXT_LENGTH=32768` on its server. Sibillo
+warns you when the window is smaller.
+
 Keep `.env` private: it is never overwritten, and there are no default
 passwords anywhere. To use Sibillo from your phone, put it behind your HTTPS
 reverse proxy: see [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md).
@@ -90,8 +94,14 @@ reverse proxy: see [Reach it from other devices](docs/how-to/reach-it-from-other
 - Privileged containers allowed, cgroup v2 and loop devices, as every common
   distribution provides: the sandboxes run in a Docker of their own inside
   one privileged container, and each workspace is a disk of its own.
+- 2 GB of memory at least, 4 GB recommended, beside what your models take if
+  they run on the same computer: each sandbox may use up to 1 GB while it
+  works.
 - About 8 GB of disk. No hardware virtualization, and nothing else installed
   on the host: gVisor comes inside Sibillo's images.
+
+On a small board or a slow disk, the first start can take several minutes: the
+sandbox engine unpacks its image once.
 
 </details>
 
@@ -137,7 +147,7 @@ before updating, and see [Updates, backups and logs](docs/how-to/maintenance.md)
 <summary><b>Back up and restore</b></summary>
 
 Every night at 03:00 UTC, Sibillo backs up everything into
-`deploy/backups/`, as one encrypted archive with the database, the secret key
+`backups/`, in the installation's directory, as one encrypted archive with the database, the secret key
 and every workspace, and keeps the newest 14. To make one now:
 
 ```bash
@@ -146,11 +156,11 @@ docker compose exec backup python -m sibillo_server backup
 
 **Keep a copy of `SIBILLO_BACKUP_KEY`, from `.env`, away from the server**:
 without it, no archive can be restored. Copy the archives elsewhere too, for
-example with restic: `restic -r sftp:nas:/backups/sibillo backup deploy/backups`.
+example with restic: `restic -r sftp:nas:/backups/sibillo backup backups`.
 
 To restore into a fresh installation of the same version: install with
 `init` and `up` but without `setup`, put your saved key in the new `.env`
-and the archive in `deploy/backups/`, then:
+and the archive in `backups/`, then:
 
 ```bash
 docker compose run --rm restore /backups/sibillo-20261106T030000Z.tar.age

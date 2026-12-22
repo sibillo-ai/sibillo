@@ -1,6 +1,8 @@
 # Updates, backups and logs
 
-Keeping an installation up to date, backed up and healthy.
+Keeping an installation up to date, backed up and healthy. The files and
+folders named here, such as `.env` and `backups/`, are in the installation's
+directory: the one where you ran `init`, or `deploy/` in a checkout.
 
 ## Updating
 
@@ -49,7 +51,7 @@ docker compose run --rm setup
 ## Backups
 
 The `backup` service backs everything up every night at 03:00 UTC
-(`SIBILLO_BACKUP_TIME`) into `deploy/backups/` (`SIBILLO_BACKUP_DIR`), and keeps the
+(`SIBILLO_BACKUP_TIME`) into `backups/` (`SIBILLO_BACKUP_DIR`), and keeps the
 newest 14 archives (`SIBILLO_BACKUP_KEEP`). Each archive is one encrypted file
 with the database, the secret key and every workspace (ADR-0077). To make
 one now:
@@ -58,7 +60,7 @@ one now:
 docker compose exec backup python -m sibillo_server backup
 ```
 
-Archives are encrypted with `SIBILLO_BACKUP_KEY` from `deploy/.env`. **Keep a
+Archives are encrypted with `SIBILLO_BACKUP_KEY` from `.env`. **Keep a
 copy of that key away from the server**, for example in your password
 manager: without it, no archive can be restored. An installation from
 before backups gets its key with `docker compose run --rm --no-deps init`,
@@ -71,8 +73,8 @@ is ever written to the backup folder, even when a backup is stopped halfway
 (ADR-0130).
 
 Copy the archives elsewhere too, for example with restic:
-`restic -r sftp:nas:/backups/sibillo backup deploy/backups`. They are
-already encrypted, and authenticated with your backup key: a restore refuses
+`restic -r sftp:nas:/backups/sibillo backup backups`, as root, which
+owns them. They are already encrypted, and authenticated with your backup key: a restore refuses
 an archive that was not made with it, so a copy someone else changed cannot
 be restored. Archives made before this check cannot be restored by this
 version.
@@ -84,8 +86,8 @@ version of Sibillo:
 
 1. Install as the [README](../../README.md#quick-start) says, with `init` and `up`,
    but without `setup`.
-2. In the new `deploy/.env`, replace `SIBILLO_BACKUP_KEY` with your saved key,
-   then put the archive into `deploy/backups/`.
+2. In the new `.env`, replace `SIBILLO_BACKUP_KEY` with your saved key,
+   then put the archive into `backups/`.
 3. Restore, then restart with the restored secret key:
 
 ```bash

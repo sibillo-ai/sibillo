@@ -4,7 +4,8 @@ How to open Sibillo from your phone and your other computers, safely.
 
 By default the web app and the API listen only on `127.0.0.1:8080`. To reach
 them from your phone, put them behind the reverse proxy you already use for
-HTTPS (Caddy, Traefik, nginx), then set in `deploy/.env`:
+HTTPS (Caddy, Traefik, nginx), then set in `.env`, in the
+installation's directory:
 
 ```bash
 SIBILLO_PUBLISH=127.0.0.1:8080
@@ -14,7 +15,7 @@ SIBILLO_TRUSTED_PROXIES=172.18.0.1
 `SIBILLO_TRUSTED_PROXIES` is the address the API sees the proxy connect from, so
 that rate limits count the real client (ADR-0047). For a proxy on the same
 host it is the gateway of the deployment's network:
-`docker network inspect sibillo_internal --format '{{(index .IPAM.Config 0).Gateway}}'`.
+`docker network inspect sibillo_egress --format '{{(index .IPAM.Config 0).Gateway}}'`.
 Run `docker compose up --detach --wait` again after changing `.env`.
 
 The web app needs HTTPS, or `localhost`: it signs in with a `Secure` cookie,

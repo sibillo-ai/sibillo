@@ -144,7 +144,7 @@ The assistant searches the web through SearXNG, a search engine that runs
 on your server as the `search` service and asks public search engines on
 the assistant's behalf: they see your server's address and the query, never
 who asked (ADR-0075). It keeps no logs. The engines it uses are set in
-`deploy/search/settings.yml`: SearXNG's defaults, plus Google. Edit the file
+`search/settings.yml`, in the installation's directory: SearXNG's defaults, plus Google. Edit the file
 and run `docker compose restart search` to change them. Pages the assistant
 reads are fetched from the conversation's sandbox.
 

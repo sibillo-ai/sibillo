@@ -37,6 +37,23 @@ stays compatible within its major version (API-005).
   an existing database, once after the update:
   `docker compose exec postgres psql -U postgres sibillo -c 'REINDEX INDEX conversations_title_search_idx' -c 'REINDEX INDEX conversation_messages_search_idx'`.
 
+### Fixed
+
+- The first start and the first message on hardware of your own (ADR-0168),
+  found by installing Sibillo on a clean and slow machine:
+  - a connection to a server of your own starts with a window of 32768 tokens
+    instead of 8192, in which no message fitted any more; Ollama's real
+    window is known, and warned about, as soon as you connect it; and the
+    error says what to do when a new conversation fails too (MOD-017,
+    MOD-018, MOD-019). A connection made before keeps its window: raise it in
+    **Settings**, then **Models**;
+  - the answer of a local model no longer waits for the conversation's title,
+    which is asked for after it, without reasoning (CNV-006);
+  - a slow first start is no longer taken for a failure (OPS-001).
+- The guides name the files of an installation made with `init`, such as
+  `backups/`, and the network whose gateway a reverse proxy connects from;
+  the README says how much memory Sibillo needs.
+
 ### Changed
 
 - The API and the database before they freeze (API-005, OPS-005, ADR-0167).

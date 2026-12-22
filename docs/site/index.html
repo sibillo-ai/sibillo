@@ -548,7 +548,7 @@ pre .p { color: #f07a66; user-select: none; -webkit-user-select: none; }
         <summary>What the server needs</summary>
         <div class="body">
           <p>Docker Engine running as root, not rootless, with a recent Compose plugin (2.40 is the one tested). Privileged containers allowed, cgroup v2 and loop devices, as every common distribution provides: the sandboxes run in a Docker of their own inside one privileged container, and each workspace is a disk of its own.</p>
-          <p>About 8 GB of disk. No hardware virtualization, and nothing else installed on the host: gVisor comes inside Sibillo's images.</p>
+          <p>2 GB of memory at least, 4 GB recommended, beside what your models take. About 8 GB of disk. No hardware virtualization, and nothing else installed on the host: gVisor comes inside Sibillo's images.</p>
         </div>
       </details>
       <details class="det">
