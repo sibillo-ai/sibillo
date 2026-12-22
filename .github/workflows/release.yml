@@ -49,7 +49,7 @@ jobs:
           version="${TAG#v}"
           case "$version" in
             *-alpha.*) channel=alpha; prerelease=true ;;
-            *) channel="${version%.*}"; prerelease=false ;;
+            *) channel=stable; prerelease=false ;;
           esac
           {
             echo "version=$version"
