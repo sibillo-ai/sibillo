@@ -597,3 +597,12 @@ def test_a_skills_front_matter_is_bounded_before_it_is_read(server: Server, toke
         long = "---\nname: long\ndescription: " + "y" * 17_000 + "\n---\n\nBody.\n"
         assert_problem(client.post("/me/skills", json={"skill_md": long}), 422, "skill.invalid")
     assert time.monotonic() - started < 10
+
+
+@pytest.mark.spec("AGT-017")
+def test_an_import_whose_download_never_ends_fails_as_an_import(server: Server, database: Database) -> None:
+    token = login(server, create_account(database, create_tenant(database)))
+    with server.client(token) as client:
+        url = "https://never-answers.example/skill.zip"
+        assert_problem(client.post("/me/skills/import", json={"url": url}), 502, "skill.import_failed")
+        assert client.get("/me/skills").json()["own"] == []

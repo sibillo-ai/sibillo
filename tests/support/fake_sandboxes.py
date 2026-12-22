@@ -406,6 +406,9 @@ async def _command(box: _Box, words: list[str], seconds: int | None) -> tuple[st
     if name == "mkfifo" and args:
         box.others.update(argument.removeprefix(f"{WORKSPACE}/") for argument in args)
         return "", "", 0
+    if name == "curl" and args and "never-answers" in args[-1]:
+        # A download that outlasts the command's time.
+        return "", "timeout", 124
     if name == "ls":
         names = sorted({child.split("/")[0] for child in (*box.files, *box.folders)})
         return "".join(f"{entry}\n" for entry in names), "", 0
