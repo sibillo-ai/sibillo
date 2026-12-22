@@ -36,10 +36,10 @@ def _server_version() -> str:
 
 
 def _channel(version: str) -> str:
-    """The channel of a PEP 440 version: `alpha` for an alpha, `X.Y` for a release."""
+    """The channel of a PEP 440 version: `alpha` for an alpha, `stable` for a release (ADR-0170)."""
     match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(a\d+)?", version)
     assert match, f"the server's version {version} is not X.Y.Z or X.Y.ZaN"
-    return "alpha" if match.group(4) else f"{match.group(1)}.{match.group(2)}"
+    return "alpha" if match.group(4) else "stable"
 
 
 @pytest.mark.spec("OPS-012", "REPO-012")
@@ -163,6 +163,14 @@ def test_the_images_are_built_natively_for_both_architectures_signed_and_describ
     jobs = cast(dict[str, dict[str, Any]], _workflow()["jobs"])
     matrices = [cast(dict[str, Any], job.get("strategy", {}).get("matrix", {})) for job in jobs.values()]
     assert any(sorted(matrix.get("image", [])) == sorted(PUBLISHED) for matrix in matrices)
+
+
+@pytest.mark.spec("OPS-012", "REPO-014")
+def test_the_release_workflow_publishes_the_channel_the_compose_file_pulls() -> None:
+    # A channel of one line, such as 0.1, would never bring the next one to an installation (ADR-0170).
+    text = WORKFLOW.read_text()
+    assert "*-alpha.*) channel=alpha; prerelease=true ;;" in text
+    assert "*) channel=stable; prerelease=false ;;" in text
 
 
 # --- Upgrades (OPS-005, ADR-0155, ADR-0156) ---
