@@ -42,7 +42,7 @@ RUN mkdir /.engine \
         --directory / . \
     && sha256sum /.engine/rootfs.tar /.engine/environment /.engine/workdir | sha256sum | cut -c1-16 > /.engine/id
 
-FROM docker:29.10.0-dind@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
+FROM docker:29.10.2-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
 COPY --from=gvisor /gvisor/usr/bin/runsc /usr/local/bin/runsc
 COPY --from=gvisor /gvisor/usr/bin/gvisor-bin /usr/local/bin/gvisor-bin
 # gVisor is under the Apache License 2.0 (REPO-015).
