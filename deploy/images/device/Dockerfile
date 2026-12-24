@@ -4,7 +4,7 @@
 #
 # gives an image whose /out holds the static binaries, the .deb and .rpm packages, the tarballs and SHA256SUMS;
 # `docker create IMAGE` and `docker cp CONTAINER:/out/. DIR` copy them out.
-FROM golang:1.27.4-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS build
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS build
 ENV GOTOOLCHAIN=local GOFLAGS=-buildvcs=false CGO_ENABLED=0 GOOS=linux
 WORKDIR /src
 COPY src/device/ ./
