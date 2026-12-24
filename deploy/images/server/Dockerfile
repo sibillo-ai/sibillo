@@ -2,7 +2,7 @@
 # (ADR-0028, ADR-0054). Built from the repository root:
 # `docker build -f deploy/images/server/Dockerfile .`
 # The web app (ADR-0067), built with Node, which the running image does not need.
-FROM node:24.14.1-trixie-slim@sha256:9707cd4542f400df5078df04f9652a272429112f15202d22b5b8bdd148df494f AS web
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS web
 WORKDIR /build/src/web
 RUN corepack enable
 COPY specs/contracts/openapi.yaml /build/specs/contracts/openapi.yaml
